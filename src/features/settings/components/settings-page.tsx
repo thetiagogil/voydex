@@ -1,3 +1,4 @@
+import { tourTarget } from "@/config/tour";
 import type { PlayTracking } from "@/config/play-tracking";
 import type { LookAndFeel } from "@/features/settings/client/preferences-actions";
 import type { ProfileIconChoice } from "@/features/settings/types";
@@ -51,7 +52,7 @@ const sectionRows: Record<
   }
 > = {
   about: {
-    description: () => "How it works, Privacy and Terms",
+    description: () => "The tour, How it works, Privacy and Terms",
     icon: appIcons.status.info,
   },
   account: {
@@ -146,6 +147,7 @@ export const SettingsPage = ({
                 icon={sectionRows[row.key].icon}
                 title={row.title}
                 description={sectionRows[row.key].description({ email })}
+                {...(row.key === "data" ? tourTarget("settings-data") : null)}
               />
             ))}
           </PageRows>

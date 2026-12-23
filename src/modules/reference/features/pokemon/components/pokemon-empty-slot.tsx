@@ -19,6 +19,7 @@ import { cn } from "@/shared/utils/cn";
  */
 export const PokemonEmptySlot = ({
   className,
+  "data-tour": tour,
   href,
   label,
   onClick,
@@ -29,6 +30,8 @@ export const PokemonEmptySlot = ({
   text = "Open slot",
 }: {
   className?: string;
+  /* The name the tour points at a slot you can tap. */
+  "data-tour"?: string;
   href?: string;
   /* The slot's name when it is a picture, not a link. */
   label: string;
@@ -74,6 +77,7 @@ export const PokemonEmptySlot = ({
       <button
         type="button"
         onClick={onClick}
+        data-tour={tour}
         className={cn(
           slotClassName,
           "focus-ring hover:text-ink-2 transition-colors",

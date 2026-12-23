@@ -1,0 +1,155 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+
+import type { TourStep } from "@/features/app-shell/utils/tour-parts";
+import { Button } from "@/shared/components/ui/button";
+import {
+  Popover,
+  PopoverClose,
+  PopoverContent,
+  PopoverTitle,
+} from "@/shared/components/ui/popover";
+
+/* Room left between what a step points at and its ring. */
+const ringRoom = 4;
+
+type Box = {
+  height: number;
+  left: number;
+  radius: string;
+  top: number;
+  width: number;
+};
+
+/* Where the pointed element is, followed as the page scrolls or resizes. */
+const useBox = (element: Element) => {
+  const [box, setBox] = useState<Box | null>(null);
+
+  useEffect(() => {
+    const measure = () => {
+      const { height, left, top, width } = element.getBoundingClientRect();
+
+      setBox({
+        height: height + 2 * ringRoom,
+        left: left - ringRoom,
+        radius: getComputedStyle(element).borderRadius,
+        top: top - ringRoom,
+        width: width + 2 * ringRoom,
+      });
+    };
+    const observer = new ResizeObserver(measure);
+
+    const { bottom, top } = element.getBoundingClientRect();
+
+    /* Off the screen, or low enough to sit under the phone's bar. */
+    if (top < 0 || bottom > window.innerHeight - 80) {
+      element.scrollIntoView({ block: "center" });
+    }
+
+    measure();
+    observer.observe(element);
+    observer.observe(document.body);
+    window.addEventListener("resize", measure);
+    window.addEventListener("scroll", measure, true);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+      window.removeEventListener("scroll", measure, true);
+    };
+  }, [element]);
+
+  return box;
+};
+
+/*
+ * One step of the tour: the page dims round what it is about, with a gold
+ * ring, and a small card beside it says what it is for.
+ */
+export const TourPointer = ({
+  count,
+  element,
+  index,
+  onClose,
+  onNext,
+  onSkip,
+  step,
+}: {
+  count: number;
+  element: Element;
+  index: number;
+  /* Escape: this part is done, the rest still come. */
+  onClose: () => void;
+  onNext: () => void;
+  /* No more of the tour. */
+  onSkip: () => void;
+  step: TourStep;
+}) => {
+  const box = useBox(element);
+  /* Enter goes on. It never ends the tour. */
+  const nextRef = useRef<HTMLButtonElement>(null);
+  const isLast = index === count - 1;
+
+  if (!box) return null;
+
+  return (
+    <>
+      {createPortal(
+        <div aria-hidden className="fixed inset-0 z-45 overflow-hidden">
+          <div
+            data-tour-ring
+            className="outline-gold fixed shadow-[0_0_0_200vmax_var(--scrim)] outline-3"
+            style={{
+              borderRadius: box.radius === "0px" ? "14px" : box.radius,
+              height: box.height,
+              left: box.left,
+              top: box.top,
+              width: box.width,
+            }}
+          />
+        </div>,
+        document.body,
+      )}
+      <Popover
+        open
+        modal
+        onOpenChange={(open, details) => {
+          if (!open && details.reason === "escape-key") onClose();
+        }}
+      >
+        <PopoverContent
+          /* A new card for each step, so it is read out and takes the focus. */
+          key={step.target}
+          anchor={element}
+          side="bottom"
+          sideOffset={ringRoom + 10}
+          collisionPadding={12}
+          data-tour-card
+          initialFocus={nextRef}
+          className="w-72 gap-2 p-4"
+        >
+          <PopoverTitle>{step.title}</PopoverTitle>
+          <p className="text-ink-2 copy-note">{step.text}</p>
+          <div className="mt-2 flex items-center justify-between gap-2">
+            <p className="text-ink-3 copy-meta">
+              {count > 1 ? `${index + 1} of ${count}` : null}
+            </p>
+            <div className="flex gap-2">
+              <PopoverClose
+                render={<Button type="button" variant="quiet" />}
+                onClick={onSkip}
+              >
+                Skip tour
+              </PopoverClose>
+              <Button ref={nextRef} type="button" onClick={onNext}>
+                {isLast ? "Done" : "Next"}
+              </Button>
+            </div>
+          </div>
+        </PopoverContent>
+      </Popover>
+    </>
+  );
+};

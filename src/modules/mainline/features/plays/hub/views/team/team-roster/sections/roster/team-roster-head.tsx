@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { tourTarget } from "@/config/tour";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { SegmentedControl } from "@/shared/components/choices/segmented-control";
 import { PageHeader } from "@/shared/components/page/page-header";
@@ -64,6 +65,7 @@ export const TeamRosterHead = ({
             type="button"
             disabled={!canAdd}
             onClick={onAdd}
+            {...tourTarget("team-add")}
             aria-label={
               canAdd ? undefined : "Add Pokémon: your team and reserve are full"
             }

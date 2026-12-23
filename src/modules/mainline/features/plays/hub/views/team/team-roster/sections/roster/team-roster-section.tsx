@@ -1,5 +1,6 @@
 "use client";
 
+import { tourTarget } from "@/config/tour";
 import type { MainlinePlayTeamMember } from "@/modules/mainline/features/plays/shared/types";
 import { playTeamSize } from "@/modules/mainline/features/plays/shared/utils/play-team-slots";
 import type { GameMechanicsProfile } from "@/modules/reference/features/games/domain/game-mechanics";
@@ -235,6 +236,8 @@ export const TeamRosterSection = ({
                 text="Add Pokémon"
                 ring
                 onClick={onAdd}
+                /* A phone has no Add button above the team: the slot is it. */
+                {...tourTarget("team-add")}
                 target={drag.isOver(position)}
               />
             ) : (

@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 
 import { appRoutes } from "@/config/routes";
+import { tourTarget } from "@/config/tour";
 import { useAppAccount } from "@/features/app-shell/components/app-account-provider";
 import { AccountAvatar } from "@/features/app-shell/components/navigation/account-avatar";
 import { CodexTabMenu } from "@/features/app-shell/components/navigation/codex-menu";
@@ -46,6 +47,9 @@ export const AppTabBar = () => {
           icon={<AppIcon icon={getMainlineViewIcon(link.href)} size="xl" />}
           isCurrent={isCurrentTab(pathname, link)}
           label={link.shortLabel}
+          {...tourTarget(
+            link.href === appRoutes.mainlinePlays ? "nav-plays" : "nav-planner",
+          )}
         />
       ))}
       <CodexTabMenu />
@@ -63,6 +67,7 @@ export const AppTabBar = () => {
         detail={offline ? `, ${offline.label}` : undefined}
         isCurrent={youLinks.some((link) => isCurrentLink(pathname, link))}
         label="You"
+        {...tourTarget("nav-you")}
       />
     </BottomTabBar>
   );

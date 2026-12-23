@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
+import { offerTour } from "@/config/tour";
 import { TrainerSetup } from "@/features/settings/components/trainer-setup";
 import {
   readTrainerSetup,
@@ -85,6 +86,7 @@ export const NewDeviceTrainer = ({
       onDone={async () => {
         await prepare().catch(() => undefined);
         rememberReady("device");
+        offerTour();
         onDone();
       }}
     />
@@ -166,6 +168,7 @@ export const TrainerGate = ({
             try {
               await prepare?.().catch(() => undefined);
               rememberReady(owner);
+              offerTour();
               setChecked({ complete: true, owner });
             } finally {
               finishing.current = false;

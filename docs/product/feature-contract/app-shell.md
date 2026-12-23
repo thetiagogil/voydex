@@ -62,6 +62,18 @@ copy, and move focus to the invalid field or summary. Pending state disables
 only the submitted action. An expired session explicitly asks the user to log
 in again, preserves safe read intent, and never silently replays a write.
 
+**The first tour** (2026-12-23): once the trainer step is saved, the app asks
+"Take the tour?". Not now turns it off. Taken, it shows one short part for
+each place the first time you get there (Home or Plays, a Play, its Team and
+Progress, the Planner and a Plan, the Codex's lists and a Pokémon's entry,
+Collection, Statistics, Library and Settings). Each step dims the page round
+the button it is about. Skip tour ends all of it, Escape ends only the part
+on screen, and Settings, About Voydex, starts it again. The answer and the
+parts seen are a note in this browser, not part of your data or its backups.
+A step points at its button by name (`tourTarget`), so a button that moves
+keeps its step, and one this screen doesn't have is left out. The parts and
+their words are in `src/features/app-shell/utils/tour-parts.ts`.
+
 ## Global Settings
 
 Global Settings is one `/app/settings` page outside product modules, open to
