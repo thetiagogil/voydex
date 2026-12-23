@@ -160,8 +160,11 @@ Auth identity and allow reviewed foreign-key cascades to remove the profile and
 dependent owner-scoped data, including the account's backups (their rows cascade; the operation also removes their files, just before). A
 client must never delete application rows first or report success before Auth
 identity deletion succeeds. Then the account's data leaves the device, as after
-Log out, and the device's own comes back. Another device logged in to the
-account keeps its copy and is logged out when its session runs out. Sign out changes only
+Log out, and the device's own comes back. Another device that
+holds the account's data finds out the next time Voydex is open there online
+(its login ended, or a backup failed) and clears itself the same way. Only a
+recorded deletion does that (`private.deleted_accounts`): a login that ran out,
+or an account that is merely missing, never clears a device. Sign out changes only
 the current session and must not delete user data.
 
 ## Shared System States

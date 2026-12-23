@@ -103,7 +103,9 @@ export const legalTexts: Record<LegalPageKind, LegalText> = {
             <p>
               Voydex keeps your account and backups because you asked for them:
               they are what the account is for. They stay until you delete your
-              account, and then they go too.
+              account, and then they go too. Only the account&apos;s random
+              number is kept, with the date, so your other devices can tell it
+              was deleted.
             </p>
             <p>
               Sign-in and web host records are kept by those services to run
@@ -156,8 +158,8 @@ export const legalTexts: Record<LegalPageKind, LegalText> = {
             <li>
               Delete your account from {settings}. Your login, your backups and
               your account&apos;s data on that device go at once, for good.
-              Another device you&apos;re logged in on keeps its own copy until
-              you clear it there.
+              Another device you&apos;re logged in on clears its copy the next
+              time Voydex is open there with internet.
             </li>
             <li>
               If you think Voydex mishandles your data, you can complain to

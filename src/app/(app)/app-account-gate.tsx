@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 
 import {
   logOutWithoutBackup,
+  useEndOnFrontPage,
   useEndOnLogIn,
 } from "@/features/app-shell/client/sign-out";
 import { AccountGate } from "@/features/settings/components/account-gate";
@@ -13,16 +14,19 @@ import { prepareMainlineTabs } from "./prepare-mainline-tabs";
 
 /*
  * The app's account step (the wait after logging in), with what only the
- * route can hand it: Mainline's pages to read ahead, and the way to Log in
- * when you log out from a step that couldn't open the account.
+ * route can hand it: Mainline's pages to read ahead, the way to Log in when
+ * you log out from a step that couldn't open the account, and the way to the
+ * front page when the account turns out to be deleted.
  */
 export const AppAccountGate = ({ children }: { children: ReactNode }) => {
   const endOnLogIn = useEndOnLogIn();
+  const endOnFrontPage = useEndOnFrontPage();
   const userId = useAuthSession()?.userId ?? null;
 
   return (
     <AccountGate
       prepare={prepareMainlineTabs}
+      onAccountDeleted={endOnFrontPage}
       onLogOut={async () => {
         if (userId) await logOutWithoutBackup(userId);
 

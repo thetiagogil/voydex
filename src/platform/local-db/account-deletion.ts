@@ -44,3 +44,20 @@ export const deleteAccountOnline = async (
 
   throw failed(new Error("Backup files kept appearing."));
 };
+
+/*
+ * Whether the account was deleted (from another device), asked by its id
+ * since its login is gone. Only a clear yes counts: offline, failing or an
+ * account that is merely missing reads as no, so nobody's Plays are ever
+ * cleared on a guess.
+ */
+export const wasAccountDeleted = async (
+  supabase: Pick<BrowserSupabaseClient, "rpc">,
+  { userId }: { userId: string },
+) => {
+  const { data, error } = await supabase.rpc("was_account_deleted", {
+    p_user_id: userId,
+  });
+
+  return !error && data === true;
+};

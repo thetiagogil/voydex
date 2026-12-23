@@ -1,6 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { deleteAccountOnline } from "@/platform/local-db/account-deletion";
+import {
+  deleteAccountOnline,
+  wasAccountDeleted,
+} from "@/platform/local-db/account-deletion";
 import type { BrowserSupabaseClient } from "@/platform/supabase/browser-client";
 
 const userId = "user-1";
@@ -95,5 +98,32 @@ describe("deleteAccountOnline", () => {
     await expect(deleteAccountOnline(supabase, { userId })).rejects.toThrow(
       "Your account wasn't deleted",
     );
+  });
+});
+
+describe("wasAccountDeleted", () => {
+  const answering = (answer: { data: unknown; error: unknown }) =>
+    ({ rpc: async () => answer }) as unknown as BrowserSupabaseClient;
+
+  it("is a yes only when the account was deleted", async () => {
+    expect(
+      await wasAccountDeleted(answering({ data: true, error: null }), {
+        userId,
+      }),
+    ).toBe(true);
+    expect(
+      await wasAccountDeleted(answering({ data: false, error: null }), {
+        userId,
+      }),
+    ).toBe(false);
+  });
+
+  it("is a no when nobody answers, so no Play is cleared on a guess", async () => {
+    expect(
+      await wasAccountDeleted(
+        answering({ data: null, error: { code: "PGRST202" } }),
+        { userId },
+      ),
+    ).toBe(false);
   });
 });

@@ -376,7 +376,7 @@ test.describe("Account backups: your Plays on every device, never merged", () =>
 
     const dialog = await askToDelete(page);
 
-    await expect(dialog).toContainText(email);
+    await expect(dialog).toContainText("deleted for good");
     await expectAccessible(page);
 
     /* Escape, a tap outside and the corner button all mean no. */
@@ -461,5 +461,86 @@ test.describe("Account backups: your Plays on every device, never merged", () =>
         .getByRole("radio")
         .first(),
     ).toBeVisible(forTheAnswer);
+  });
+
+  test("your other devices clear themselves once the account is deleted @phone", async ({
+    browser,
+    page,
+  }) => {
+    test.setTimeout(180_000);
+
+    const email = newTestEmail("delete-everywhere");
+    const name = uniquePlayName("Everywhere");
+    const own = uniquePlayName("Was here first");
+
+    await logInToNewAccount(page, email);
+    await startPlay(page, { game: "Pokémon Red, 1996", name, partner: null });
+    await waitForBackup(page);
+
+    /* Two more devices hold the account; one had a Play of its own before. */
+    const running = await browser.newContext({ storageState: newDevice });
+    const expired = await browser.newContext({ storageState: newDevice });
+    const second = await running.newPage();
+    const third = await expired.newPage();
+
+    try {
+      await passTrainerStep(second);
+      await startPlay(second, {
+        game: "Pokémon Red, 1996",
+        name: own,
+        partner: null,
+      });
+      await passTrainerStep(third);
+
+      for (const device of [second, third]) {
+        await logIn(device, email);
+        await device.waitForURL("**/app**");
+        await device.goto("/app/plays", { waitUntil: "networkidle" });
+        await expect(device.getByText(name)).toBeVisible(forTheAnswer);
+      }
+
+      /* A login that only ran out keeps the Plays: the account still exists. */
+      const forgetLogin = () =>
+        third.evaluate(() => {
+          for (const key of Object.keys(localStorage))
+            if (key.startsWith("sb-")) localStorage.removeItem(key);
+        });
+      const asked = third.waitForResponse("**/rpc/was_account_deleted");
+
+      await forgetLogin();
+      await third.reload({ waitUntil: "networkidle" });
+      expect(await (await asked).json()).toBe(false);
+      await expect(third.getByText(name)).toBeVisible(forTheAnswer);
+
+      const dialog = await askToDelete(page);
+
+      await dialog
+        .getByRole("textbox", { name: "Your password" })
+        .fill(testPassword);
+      await dialog.getByRole("button", { name: "Delete account" }).click();
+      await page.waitForURL((url) => url.pathname === "/");
+
+      /* Still logged in: the next backup fails, and it finds out why. */
+      await rename(second, "Too late");
+      /* Its login ran out: it finds out as it opens. */
+      await third.reload();
+
+      /* Side by side: the note is gone again after a few seconds. */
+      await Promise.all(
+        [second, third].map(async (device) => {
+          await expect(
+            device.getByText("This account was deleted"),
+          ).toBeVisible({ timeout: 30_000 });
+          await device.waitForURL((url) => url.pathname === "/");
+        }),
+      );
+
+      await second.goto("/app/plays", { waitUntil: "networkidle" });
+      await expect(second.getByText(own)).toBeVisible(forTheAnswer);
+      await expect(second.getByText(name)).toBeHidden();
+    } finally {
+      await running.close();
+      await expired.close();
+    }
   });
 });

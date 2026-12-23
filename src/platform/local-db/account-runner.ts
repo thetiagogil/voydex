@@ -3,7 +3,10 @@
 import { useSyncExternalStore } from "react";
 
 import { createAccountBackups } from "@/platform/local-db/account-backups";
-import { deleteAccountOnline } from "@/platform/local-db/account-deletion";
+import {
+  deleteAccountOnline,
+  wasAccountDeleted,
+} from "@/platform/local-db/account-deletion";
 import { ownDataStore } from "@/platform/local-db/device-copy";
 import {
   type AccountBackupEntry,
@@ -366,6 +369,9 @@ const announce = () => {
   ownSave = false;
 };
 
+const isAccountDeleted = (userId: string) =>
+  wasAccountDeleted(getBrowserSupabaseClient(), { userId }).catch(() => false);
+
 const accountBackups = (userId: string) =>
   createAccountBackups(getBrowserSupabaseClient(), { userId });
 
@@ -429,13 +435,18 @@ const run = async ({
      * Just logged in: the device's own data goes aside (a copy, beside the
      * database), and the account's newest backup takes its place. Another
      * account's data left here (its session ended without Log out) gives
-     * way only when it has nothing that isn't in that account's backups.
+     * way only when it has nothing that isn't in that account's backups, or
+     * that account was deleted.
      */
     if (state.accountId !== userId) {
       opening = true;
       setOpenProblem(null);
 
-      if (state.accountId && (await hasUnsavedChanges(db))) {
+      if (
+        state.accountId &&
+        (await hasUnsavedChanges(db)) &&
+        !(await isAccountDeleted(state.accountId))
+      ) {
         throw new LocalDbError(
           "This device has changes from another account that aren't backed up yet. Log out, log in to that account so they back up, then log in here again.",
         );
@@ -777,6 +788,31 @@ export const deleteAccountAndLeave = (
 
     await waitForWrites().catch(() => undefined);
   });
+
+/*
+ * The account whose data is on this device may have been deleted from
+ * another one. If it was, its data leaves here too, as after Log out, and
+ * the answer is true. A login that only ran out keeps everything.
+ */
+export const leaveDeletedAccount = async () => {
+  const { db } = await openLocalDb();
+  const { accountId: held } = await readDeviceAccount(db);
+
+  if (!held || !(await isAccountDeleted(held))) return false;
+
+  /* Logged in to another account meanwhile: opening that one replaces it. */
+  if (accountId !== null && accountId !== held) return false;
+
+  await asAccount(held, () =>
+    leave(held, async () => {
+      /* Its login is gone already, so only this browser signs out. */
+      await getBrowserSupabaseClient().auth.signOut({ scope: "local" });
+    }),
+  );
+  await waitForWrites().catch(() => undefined);
+
+  return true;
+};
 
 /*
  * Starts backing up for the signed-in account (opening it first, if this
