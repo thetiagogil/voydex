@@ -54,6 +54,20 @@ export const canEditTeamMember = (member: MainlinePlayTeamMember) =>
   member.roster_state_slug === "active" ||
   member.roster_state_slug === "reserve";
 
+/* In a battle form it reads as that form, say "Mega Venusaur" at "Lv. 50". */
+export const getShownTeamMember = (
+  member: MainlinePlayTeamMember,
+  battleForm: MemberBattleForm | null,
+): MainlinePlayTeamMember =>
+  battleForm
+    ? {
+        ...member,
+        form_name: battleForm.name,
+        form_slug: battleForm.slug,
+        is_default_form: false,
+      }
+    : member;
+
 /*
  * Under the name: who it is and its level. Its gender follows as a symbol
  * (`getTeamMemberGender`), and where it sits as a badge

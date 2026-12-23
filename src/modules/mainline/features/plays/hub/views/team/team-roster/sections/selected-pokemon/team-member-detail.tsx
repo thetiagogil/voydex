@@ -19,10 +19,7 @@ import {
   type TeamMemberMomentsData,
 } from "./team-member-moments";
 import { useBattleFormPick } from "./use-battle-form-pick";
-import {
-  TeamMemberProfile,
-  teamMemberNameClassName,
-} from "./team-member-profile";
+import { TeamMemberProfile } from "./team-member-profile";
 
 /*
  * A brand-new Play's empty roster (v3 `.ro-start`): the team starts with
@@ -109,7 +106,7 @@ export const TeamMemberDetail = ({
           />
         }
         title={
-          <h3 id={titleId} className={teamMemberNameClassName}>
+          <h3 id={titleId} className="title-page wrap-break-word">
             {getPlayTeamMemberName(member)}
           </h3>
         }

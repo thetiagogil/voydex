@@ -1142,13 +1142,15 @@ layout. The look is the same Center look.
   Play has a Pokémon (`getTeamRosterLayout`). It is the computer's own
   section (`TeamRosterSection`), its grid changing by width.
   The ones that left fold under Past members, the same cards in white. A
-  Pokémon of yours opens one tall sheet of quick edits
-  (`TeamMemberQuickSheet`): its name stays beside the close, its level has
+  Pokémon of yours opens its one sheet (`TeamMemberSheet`) on its edit
+  state, tall and made of quick edits: its name stays beside the close, its level has
   − and + on its card (`NumberStepper`), Evolve, Move (the twelve slots) and Change form sit in
   a row, More holds the rest, and every fact saves the moment it is picked
   (a typed one when it is left), so there is no Save and no Review
   changes. Its footer says the last change with Undo, as a toast would sit
-  under the sheet.
+  under the sheet. The same sheet's view state reads the record under the
+  same head: More's Battle forms swaps to it in place, and a past member
+  has only that.
 - **Plan and Analysis on a phone have no page title**: the Team tab's row
   already names them, as it does the Roster. Plan pins one row (which
   Plan, as a picker showing its name, and an outlined Edit), then one line

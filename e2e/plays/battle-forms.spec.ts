@@ -103,6 +103,52 @@ test.describe("Battle forms", () => {
     await expect(profile.getByRole("status")).toHaveCount(0);
   });
 
+  test("a phone's sheet swaps to the battle forms and back @phone", async ({
+    isMobile,
+    page,
+  }) => {
+    test.skip(!isMobile, "A wider screen opens on the view (team.spec.ts).");
+    const playId = await startPlay(page, {
+      game: "Pokémon X, 2013",
+      name: uniquePlayName("Kalos phone Megas"),
+      partner: null,
+    });
+
+    await page.goto(`/app/plays/play/team?id=${playId}&add=charizard`, {
+      waitUntil: "networkidle",
+    });
+    const details = page.getByRole("dialog", { name: "Charizard" });
+
+    await details.getByRole("button", { name: "Add Charizard" }).click();
+    await expect(details).toBeHidden(forTheAnswer);
+    await page
+      .getByRole("button", { name: /\bCharizard\b.*, Active slot 1$/ })
+      .click();
+    const sheet = page.getByRole("dialog", { name: "Charizard" });
+    const level = sheet.getByRole("spinbutton", { exact: true, name: "Level" });
+
+    await expect(level).toBeVisible();
+    await sheet.getByRole("button", { name: "More actions" }).click();
+    await page.getByRole("menuitem", { name: "Battle forms" }).click();
+
+    /* The same sheet, on its view, with the form menu in its head. */
+    const menu = sheet.getByRole("combobox", { name: "Battle form" });
+
+    await expect(menu).toBeVisible();
+    await expect(level).toHaveCount(0);
+    await expect(page.getByRole("dialog")).toHaveCount(1);
+    await pickForm(page, menu, "Mega X");
+    await expect(sheet).toContainText("Mega Charizard X");
+    await expect(sheet).toContainText("Dragon");
+    await expectAccessible(page);
+
+    /* Edit goes back, to the Pokémon as it is kept. */
+    await sheet.getByRole("button", { name: "Edit Charizard" }).click();
+    await expect(level).toBeVisible();
+    await expect(sheet).not.toContainText("Dragon");
+    await expect(page.getByRole("dialog")).toHaveCount(1);
+  });
+
   test("Gigantamax needs the Factor, which the editor saves", async ({
     page,
   }) => {

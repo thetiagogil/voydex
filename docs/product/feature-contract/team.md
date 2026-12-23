@@ -44,8 +44,17 @@ read leaves them out, not the Roster. Home's "Continue with {name}" opens here t
 and the selected detail; Plan and Analysis are its sibling views in the Team
 menu. A link may name the member to open on
 (`/app/plays/play/team?id=[playId]&pokemon=[playPokemonId]`, as an Overview
-team card does). On narrow screens, member selection opens a focused Team detail
-sheet with a clear return to the roster.
+team card does).
+
+A Pokémon has **one sheet** (`TeamMemberSheet`), with a view and an edit
+state under one head, and it swaps between them in place. The view reads what
+the panel beside the roster does: battle forms, facts, moves, notes and
+latest moments. Where there is room for that panel, only Edit opens the
+sheet. Without it, a card opens the sheet: on its view on a tablet, on its
+edit on a phone, whose More, then Battle forms, swaps to the view. A Pokémon
+that has left the team has only the view. On a phone every change saves as it
+is made, with Undo in the footer. Elsewhere the edit is a form that waits for
+Save.
 
 When a roster or slot workflow exposes a detailed position, all twelve possible
 positions use the same compact row geometry across occupied, selected,
@@ -164,7 +173,7 @@ ability, nature and held item (each only where the game records it) and the
 four moves in place, loaded once the Pokémon is picked. The server checks them
 as Edit's save does, takes the first open slot, the moment joins History and
 the toast offers Undo, which deletes the Pokémon and that moment together.
-Replacing a Pokémon has no Build section. **Edit Pokémon** is the same kind of sheet: Who (with shiny and can Gigantamax), Slot,
+Replacing a Pokémon has no Build section. **Edit Pokémon** is the edit state of that one sheet, as a form: Who (with shiny and can Gigantamax), Slot,
 Details (nature, ability, held item, Poké Ball, and where and at what level it
 was met; held items are only the holdable items the Play's exact game has,
 grouped by category), Moves (in Add, Edit and the Team Planner, the move

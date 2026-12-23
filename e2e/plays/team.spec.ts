@@ -403,6 +403,54 @@ test.describe("Team", () => {
     await expectAccessible(page);
   });
 
+  test("swaps from view to edit in one sheet where there is no panel", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 820, height: 1180 });
+    await page
+      .getByRole("button", { name: /\bSquirtle\b.*, Active slot 1$/ })
+      .click();
+    const sheet = page.getByRole("dialog", { name: "Squirtle" });
+
+    /* Its view first: what is recorded, and nothing to fill in. */
+    await expect(sheet).toBeVisible();
+    await expect(sheet).toContainText("Team slot 1");
+    await expect(sheet.getByRole("textbox")).toHaveCount(0);
+    const moments = sheet.getByText("Nothing recorded for Squirtle yet.");
+
+    await expect(moments).toBeVisible();
+    await expectAccessible(page);
+
+    /* Edit swaps it in place: still one sheet, read from its title again. */
+    const element = await sheet.elementHandle();
+    await sheet.getByRole("button", { name: "Edit Squirtle" }).click();
+    const nickname = sheet.getByRole("textbox", { name: "Nickname" });
+
+    await expect(nickname).toBeVisible();
+    await expect(page.getByRole("dialog")).toHaveCount(1);
+    expect(await element!.evaluate((node) => node.isConnected)).toBe(true);
+    await expect(
+      sheet.getByRole("heading", { name: "Squirtle" }).first(),
+    ).toBeFocused();
+    await expect(moments).toHaveCount(0);
+
+    /* A form left with Cancel saves nothing, and its card opens the view again. */
+    await nickname.fill("Squirty");
+    await sheet.getByRole("button", { name: "Cancel" }).click();
+    await expect(sheet).toBeHidden();
+    await page
+      .getByRole("button", { name: /\bSquirtle\b.*, Active slot 1$/ })
+      .click();
+    await sheet.getByRole("button", { name: "Edit Squirtle" }).click();
+    await expect(nickname).toHaveValue("");
+    await nickname.fill("Squirty");
+    const saved = waitForAction(page);
+    await sheet.getByRole("button", { name: "Save", exact: true }).click();
+    await saved;
+    await expect(page.getByText("Squirty saved")).toBeVisible(forTheAnswer);
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+  });
+
   test("saves from a Save button that never takes the nickname", async ({
     page,
   }) => {
@@ -432,6 +480,10 @@ test.describe("Team", () => {
     await save.click();
     await saved;
     await expect(page.getByText("Squirty saved")).toBeVisible(forTheAnswer);
+    /* Closed, the sheet hands focus back to the button that opened it. */
+    await expect(
+      page.getByRole("button", { name: "Edit Squirty" }),
+    ).toBeFocused();
   });
 
   test("shows the reserve as its Pokémon and one add card, which a drag can land on", async ({

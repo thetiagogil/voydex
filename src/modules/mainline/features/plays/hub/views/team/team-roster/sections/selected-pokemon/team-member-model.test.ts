@@ -9,6 +9,7 @@ import type { MemberBattleForm } from "@/modules/reference/features/pokemon/data
 
 import {
   canEditTeamMember,
+  getShownTeamMember,
   getTeamMemberFacts,
   getTeamMemberGender,
   getTeamMemberMeta,
@@ -71,6 +72,23 @@ describe("getTeamMemberMeta", () => {
         slot: 8,
       }),
     ).toEqual(["Lv. 48"]);
+  });
+});
+
+describe("getShownTeamMember", () => {
+  it("reads as its battle form while one is picked, and as itself otherwise", () => {
+    const mega = {
+      name: "Mega Rillaboom",
+      slug: "mega-rillaboom",
+    } as MemberBattleForm;
+
+    const plain = { ...buddy, nickname: null };
+
+    expect(getTeamMemberMeta(getShownTeamMember(plain, mega))).toEqual([
+      "Mega Rillaboom",
+      "Lv. 48",
+    ]);
+    expect(getShownTeamMember(plain, null)).toBe(plain);
   });
 });
 
