@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  useLayoutEffect,
   useRef,
   type ComponentProps,
   type ReactElement,
@@ -88,6 +89,23 @@ export const OverlayDialog = (props: OverlayDialogProps) => {
     trigger,
   } = props;
   const bare = props.bare === true;
+  /*
+   * What had focus as the dialog opened, noted before its content is drawn:
+   * a field that focuses itself (`autoFocus`) would otherwise be taken for
+   * it, and closing would send focus to the top of the page.
+   */
+  const opener = useRef<Element | null>(null);
+
+  useLayoutEffect(() => {
+    if (open) opener.current = document.activeElement;
+  }, [open]);
+
+  const returnToOpener = () =>
+    opener.current instanceof HTMLElement &&
+    opener.current !== document.body &&
+    opener.current.isConnected
+      ? opener.current
+      : true;
 
   return (
     <Dialog open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange}>
@@ -98,7 +116,7 @@ export const OverlayDialog = (props: OverlayDialogProps) => {
         fullScreenOnPhone={fullScreenOnPhone}
         showCloseButton={!bare}
         initialFocus={initialFocus ?? (bare ? undefined : titleRef)}
-        finalFocus={finalFocus}
+        finalFocus={finalFocus ?? returnToOpener}
         className={cn(
           "gap-0 p-0",
           /* A bare dialog scrolls as a whole, as the primitive does. */

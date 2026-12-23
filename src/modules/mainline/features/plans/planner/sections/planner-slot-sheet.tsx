@@ -2,7 +2,7 @@
 
 import { SheetSection } from "@/shared/components/overlays/sheet-section";
 import { ButtonLink } from "@/shared/components/actions/button-link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import { useIsMobile } from "@/shared/hooks/use-mobile";
 
@@ -99,6 +99,11 @@ export const PlannerSlotSheet = ({
   const [draftFor, setDraftFor] = useState<number | null>(null);
   const [isDiscardOpen, setIsDiscardOpen] = useState(false);
   /*
+   * The slot Save moved the Pokémon to. Its card is drawn anew there, so
+   * focus follows it instead of falling back to the top of the page.
+   */
+  const movedTo = useRef<number | null>(null);
+  /*
    * On a phone the slot picker waits behind Move, so the Pokémon and its
    * note come first.
    */
@@ -146,7 +151,10 @@ export const PlannerSlotSheet = ({
     setDraft((current) => ({ ...current, ...changes }));
   const save = () => {
     if (Object.keys(draft).length) onUpdate(slotIndex, draft);
-    if (targetSlot !== slotIndex) onMove(slotIndex, targetSlot);
+    if (targetSlot !== slotIndex) {
+      movedTo.current = targetSlot;
+      onMove(slotIndex, targetSlot);
+    }
     onClose();
   };
   /* Closing with unsaved changes asks first. */
@@ -168,6 +176,17 @@ export const PlannerSlotSheet = ({
       open={isOpen}
       onOpenChange={(open) => {
         if (!open) requestClose();
+      }}
+      finalFocus={() => {
+        const slot = movedTo.current;
+
+        movedTo.current = null;
+
+        return slot === null
+          ? true
+          : document.querySelector<HTMLElement>(
+              `[data-planner-slot="${slot}"] button`,
+            );
       }}
       description={`Plan slot ${slotIndex + 1}`}
       title={pokemon.name}

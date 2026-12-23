@@ -83,6 +83,13 @@
       );
     }
 
+    /* And below the row pinned under it (`PhonePinnedBar`): 36px controls, 8px round them. */
+    html:has([data-phone-title-bar]):has([data-phone-pinned-bar]) {
+      scroll-padding-top: calc(
+        var(--bar-h) + env(safe-area-inset-top) + 3.25rem + 0.75rem
+      );
+    }
+
     html:has([data-tab-bar]) {
       scroll-padding-bottom: calc(4.25rem + env(safe-area-inset-bottom));
     }
