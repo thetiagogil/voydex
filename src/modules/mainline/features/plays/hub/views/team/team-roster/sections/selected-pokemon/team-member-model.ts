@@ -245,7 +245,7 @@ export const getTeamMemberFacts = (
 const compactFactLabels = ["Nature", "Ability", "Held item"];
 
 /*
- * The same facts for the compact roster. The ball is a picture before the
+ * The same facts for the compact roster. The ball is a picture after the
  * name (`null` when none is recorded), and what few games have, such as a
  * Tera Type, is only in the sheet.
  */

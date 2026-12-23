@@ -35,7 +35,7 @@ export const PokemonWideCard = ({
   target = false,
   types,
 }: {
-  /* The ball it was caught in, before its name. */
+  /* The ball it was caught in, after its name, so names line up without one. */
   ball?: ReactNode;
   /* What it is set up with, under its name. */
   facts?: ReactNode;
@@ -86,16 +86,14 @@ export const PokemonWideCard = ({
               className={cn("shrink-0", facts ? "size-16" : "size-24")}
             />
             <div className="grid min-w-0 flex-1 gap-1">
-              <p className="flex min-w-0 items-center gap-1.5">
-                {ball ? (
-                  <span className="relative z-20 -ml-1 flex shrink-0">
-                    {ball}
-                  </span>
-                ) : null}
+              <p className="flex min-h-6 min-w-0 items-center gap-1.5">
                 <span className="title-bar descender-room truncate">
                   {name}
                 </span>
                 {shiny ? <ShinyMark /> : null}
+                {ball ? (
+                  <span className="relative z-20 flex shrink-0">{ball}</span>
+                ) : null}
               </p>
               <div className="text-ink-tint copy-meta min-w-0">{line}</div>
               <div className="flex min-h-6 min-w-0 items-center gap-2">

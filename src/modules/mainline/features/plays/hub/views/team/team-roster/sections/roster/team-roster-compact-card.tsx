@@ -31,7 +31,7 @@ import {
 /*
  * A roster Pokémon on one card for a quick look at the whole team: its
  * nature, ability and held item (what its game has) and its moves, with its
- * ball before its name. A nickname stands alone, with no species beside it.
+ * ball after its name. A nickname stands alone, with no species beside it.
  * The card opens the Pokémon's sheet, which has the rest.
  */
 export const TeamRosterCompactCard = ({
