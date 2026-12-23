@@ -42,6 +42,19 @@ const IconTipSample = () => (
         </Button>
       }
     />
+    <IconTip
+      keys="⌘K"
+      label="Search and filter"
+      trigger={
+        <Button
+          variant="secondary"
+          size="icon"
+          aria-label="Search and filter, with its quick key"
+        >
+          <AppIcon icon={appIcons.actions.search} />
+        </Button>
+      }
+    />
   </Specimen>
 );
 

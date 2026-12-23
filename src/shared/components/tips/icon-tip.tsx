@@ -15,10 +15,13 @@ import {
  * hidden text); the tip only shows the label to sighted users.
  */
 export const IconTip = ({
+  keys,
   label,
   side,
   trigger,
 }: {
+  /* The quick key that does the same, quieter after the label. */
+  keys?: string;
   /* Without a label there is no tip, only the trigger. */
   label: string | null | undefined;
   /* Where it opens: above unless the trigger needs it elsewhere. */
@@ -28,7 +31,12 @@ export const IconTip = ({
   label ? (
     <Tooltip>
       <TooltipTrigger render={trigger} />
-      <TooltipContent side={side}>{label}</TooltipContent>
+      <TooltipContent side={side}>
+        {label}
+        {keys ? (
+          <kbd className="text-ink-2 ml-2 font-[inherit]">{keys}</kbd>
+        ) : null}
+      </TooltipContent>
     </Tooltip>
   ) : (
     trigger
