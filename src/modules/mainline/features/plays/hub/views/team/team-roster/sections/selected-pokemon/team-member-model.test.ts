@@ -9,6 +9,7 @@ import type { MemberBattleForm } from "@/modules/reference/features/pokemon/data
 
 import {
   canEditTeamMember,
+  getCompactTeamMemberFacts,
   getTeamMemberFacts,
   getTeamMemberGender,
   getTeamMemberMeta,
@@ -344,6 +345,64 @@ describe("getTeamMoves", () => {
         pp: null,
         type: electricType,
       },
+    ]);
+  });
+});
+
+describe("getCompactTeamMemberFacts", () => {
+  it("lists the build, with the ball and where it was met as one mark", () => {
+    const { caught, rows } = getCompactTeamMemberFacts(buddy, modernGame);
+
+    expect(rows.map(({ label, value }) => [label, value])).toEqual([
+      ["Nature", "Adamant"],
+      ["Ability", "Overgrow"],
+      ["Held item", "Miracle Seed"],
+    ]);
+    expect(caught?.ball?.value).toBe("Poké Ball");
+    expect(caught?.met).toBe("Slumbering Weald at Lv. 5");
+  });
+
+  it("shows only what the game has", () => {
+    const { caught, rows } = getCompactTeamMemberFacts(
+      buddy,
+      firstGenerationGame,
+    );
+
+    expect(rows).toEqual([]);
+    expect(caught?.ball?.value).toBe("Poké Ball");
+  });
+
+  it("keeps the mark for either half, and drops it when neither is recorded", () => {
+    const unmet = { ...buddy, met_level: null, met_location_label: null };
+
+    expect(getCompactTeamMemberFacts(unmet, modernGame).caught).toMatchObject({
+      ball: { value: "Poké Ball" },
+      met: null,
+    });
+    expect(
+      getCompactTeamMemberFacts(
+        { ...buddy, ball_item_name: null, ballItemSlug: null },
+        modernGame,
+      ).caught,
+    ).toEqual({ ball: null, met: "Slumbering Weald at Lv. 5" });
+    expect(
+      getCompactTeamMemberFacts(
+        { ...unmet, ball_item_name: null, ballItemSlug: null },
+        modernGame,
+      ).caught,
+    ).toBeNull();
+  });
+
+  it("keeps an empty fact in its row, so every card lines up", () => {
+    expect(
+      getCompactTeamMemberFacts(
+        { ...buddy, ability_name: null, held_item_name: null },
+        modernGame,
+      ).rows.map(({ label, value }) => [label, value]),
+    ).toEqual([
+      ["Nature", "Adamant"],
+      ["Ability", "Not recorded"],
+      ["Held item", "None"],
     ]);
   });
 });

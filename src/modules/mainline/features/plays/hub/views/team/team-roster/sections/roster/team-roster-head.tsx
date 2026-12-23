@@ -1,19 +1,35 @@
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { SegmentedControl } from "@/shared/components/choices/segmented-control";
 import { PageHeader } from "@/shared/components/page/page-header";
 import { Button } from "@/shared/components/ui/button";
 import { FactRow } from "@/shared/components/surfaces/fact-row";
 
-/* The page head: Team, one line of counts, and the page's main button. */
+import type { TeamRosterView } from "./team-roster-model";
+
+const viewOptions = [
+  { label: "Comfortable", value: "comfortable" },
+  { label: "Compact", value: "compact" },
+] satisfies { label: string; value: TeamRosterView }[];
+
+/*
+ * The page head: Team, one line of counts, how the roster is laid out and the
+ * page's main button.
+ */
 export const TeamRosterHead = ({
   canAdd,
   onAdd,
+  onViewChange,
   summary,
+  view,
 }: {
   /* False once the team and the reserve are both full. */
   canAdd: boolean;
   onAdd: () => void;
+  onViewChange: (view: TeamRosterView) => void;
   /* Its counts, as facts set apart by space. */
   summary: string[];
+  /* Null while there is no Pokémon to lay out: the switch waits for one. */
+  view: TeamRosterView | null;
 }) => {
   return (
     <PageHeader
@@ -22,17 +38,29 @@ export const TeamRosterHead = ({
       description={<FactRow facts={summary} />}
       className="pt-0 sm:pt-0"
       action={
-        <Button
-          type="button"
-          disabled={!canAdd}
-          onClick={onAdd}
-          aria-label={
-            canAdd ? undefined : "Add Pokémon: your team and reserve are full"
-          }
-        >
-          <AppIcon icon={appIcons.actions.create} inline="start" />
-          Add Pokémon
-        </Button>
+        <>
+          {view ? (
+            <SegmentedControl
+              ariaLabel="Roster view"
+              variant="segment"
+              size="sm"
+              options={viewOptions}
+              value={view}
+              onValueChange={onViewChange}
+            />
+          ) : null}
+          <Button
+            type="button"
+            disabled={!canAdd}
+            onClick={onAdd}
+            aria-label={
+              canAdd ? undefined : "Add Pokémon: your team and reserve are full"
+            }
+          >
+            <AppIcon icon={appIcons.actions.create} inline="start" />
+            Add Pokémon
+          </Button>
+        </>
       }
     />
   );

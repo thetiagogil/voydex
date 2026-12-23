@@ -578,4 +578,76 @@ test.describe("Team", () => {
       }),
     ).toBeVisible();
   });
+
+  test("shows the whole team in full in the Compact view, and remembers it", async ({
+    page,
+  }) => {
+    const activeTeam = page.getByRole("region", { name: /^Active team/ });
+    const comfortable = page.getByRole("button", { name: "Comfortable" });
+    const compact = page.getByRole("button", { name: "Compact" });
+    const wideCards = page.locator("[data-pokemon-wide-card]");
+    const squirtle = activeTeam.getByRole("button", {
+      name: /\bSquirtle\b.*, Active slot 1$/,
+    });
+
+    /* Comfortable until you choose: cards, and the picked one beside them. */
+    await expect(comfortable).toHaveAttribute("aria-pressed", "true");
+    await expect(wideCards).toHaveCount(0);
+    await expect(
+      page.getByRole("button", { name: "Edit Squirtle" }),
+    ).toBeVisible();
+
+    /* The switch works from the keyboard and keeps its focus. */
+    await comfortable.focus();
+    await page.keyboard.press("Tab");
+    await expect(compact).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(compact).toHaveAttribute("aria-pressed", "true");
+    await expect(compact).toBeFocused();
+
+    /* All of it on the card: nothing to press, and no panel beside it. */
+    await expect(wideCards).toHaveCount(1);
+    await expect(wideCards.first()).toContainText("Squirtle");
+    await expect(
+      page.getByRole("button", { name: "Edit Squirtle" }),
+    ).toHaveCount(0);
+    await expectAccessible(page);
+
+    /* A card opens the Pokémon's sheet, and Escape gives the focus back. */
+    await squirtle.focus();
+    await page.keyboard.press("Enter");
+    const sheet = page.getByRole("dialog").last();
+    await expect(
+      sheet.getByRole("button", { name: "Edit Squirtle" }),
+    ).toBeVisible();
+    await expectAccessible(page);
+    await page.keyboard.press("Escape");
+    await expect(sheet).toBeHidden();
+    await expect(squirtle).toBeFocused();
+
+    await page.reload();
+    await expect(compact).toHaveAttribute("aria-pressed", "true");
+    await expect(wideCards).toHaveCount(1);
+
+    await comfortable.click();
+    await expect(wideCards).toHaveCount(0);
+    await expect(
+      page.getByRole("button", { name: "Edit Squirtle" }),
+    ).toBeVisible();
+  });
+
+  test("has no Compact view on a phone, even when it was chosen wider @phone", async ({
+    page,
+  }) => {
+    await page.evaluate(() =>
+      window.localStorage.setItem("voydex-team-roster-view", "compact"),
+    );
+    await page.reload();
+
+    await expect(
+      page.getByRole("button", { name: /\bSquirtle\b.*, Active slot 1$/ }),
+    ).toBeVisible();
+    await expect(page.getByRole("button", { name: "Compact" })).toHaveCount(0);
+    await expect(page.locator("[data-pokemon-wide-card]")).toHaveCount(0);
+  });
 });

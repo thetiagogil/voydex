@@ -241,6 +241,30 @@ export const getTeamMemberFacts = (
   return facts;
 };
 
+/*
+ * The same facts for the compact roster, where a card shows them in short
+ * rows: its ball and where you met it are one mark (`caught`), as they are
+ * one memory, and null when neither is recorded.
+ */
+export const getCompactTeamMemberFacts = (
+  member: MainlinePlayTeamMember,
+  mechanics: GameMechanicsProfile,
+): {
+  caught: { ball: TeamMemberFact | null; met: string | null } | null;
+  rows: TeamMemberFact[];
+} => {
+  const facts = getTeamMemberFacts(member, mechanics);
+  const isBall = (fact: TeamMemberFact) => fact.item?.kind === "ball";
+  const ball = facts.find((fact) => isBall(fact) && !fact.empty) ?? null;
+  const met =
+    facts.find((fact) => fact.section === "met" && !fact.empty)?.value ?? null;
+
+  return {
+    caught: ball || met ? { ball, met } : null,
+    rows: facts.filter((fact) => fact.section !== "met" && !isBall(fact)),
+  };
+};
+
 /* The recorded moves, in the order the Pokémon knows them. */
 export const getTeamMoves = (moves: MainlinePlayTeamMove[]): TeamMove[] => {
   return moves

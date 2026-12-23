@@ -177,6 +177,18 @@ const ExplanatoryTipSample = () => (
         triggerVariant="raised"
       />
     </Specimen>
+    <Specimen
+      label="mark"
+      note="A small picture that stands for the words: a ball, a note"
+    >
+      <ExplanatoryTip
+        content="Soft spot for this one."
+        triggerLabel="Your note"
+        triggerVariant="mark"
+      >
+        <AppIcon icon={appIcons.product.note} size="md" />
+      </ExplanatoryTip>
+    </Specimen>
   </>
 );
 
