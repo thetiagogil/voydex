@@ -12,7 +12,8 @@ import { cn } from "@/shared/utils/cn";
  * An open slot: the dashed tile where one of your Pokémon would stand (a
  * team slot, a Plan's slot). It stands exactly as tall as the
  * `PokemonCollectorCard` beside it, so a row is the same height empty as
- * full. With `href` it is a link that fills the slot, with `onClick` a
+ * full (`wide` beside a `PokemonWideCard`, whose height follows what it
+ * shows: the slot fills its row, and is short in a row of its own). With `href` it is a link that fills the slot, with `onClick` a
  * button (its words name it either way); `ring` puts the plus ring over the
  * words.
  */
@@ -36,7 +37,7 @@ export const PokemonEmptySlot = ({
   /* Off beside cards that show no types (`showTypes={false}`). */
   showTypes?: boolean;
   /* The size of the cards it sits among. */
-  size?: CollectorCardSize;
+  size?: CollectorCardSize | "wide";
   /* Marked as where a dragged Pokémon would land: the accent ring. */
   target?: boolean;
   /* What it says inside; "Open slot" unless the slot means something else. */
@@ -48,12 +49,15 @@ export const PokemonEmptySlot = ({
    */
   const slotClassName = cn(
     "empty-slot text-ink-3 copy-note @container/collector relative block h-full w-full min-w-0 rounded-lg p-1",
+    size === "wide" && "min-h-24",
     target && dropTargetRingClassName,
     className,
   );
   const body = (
     <>
-      <CollectorCardGhost showTypes={showTypes} size={size} />
+      {size === "wide" ? null : (
+        <CollectorCardGhost showTypes={showTypes} size={size} />
+      )}
       <span className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-2 text-center">
         {ring ? (
           <IconDisc size="xl">
