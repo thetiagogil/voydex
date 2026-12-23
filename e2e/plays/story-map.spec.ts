@@ -10,7 +10,8 @@ import { startPlay, uniquePlayName } from "../support/plays";
  * opens on where you are and a place opens in a sheet.
  */
 test.describe("Story map", () => {
-  test("draws a Kanto journey, opens a road and lights where a Pokémon is found", async ({
+  test("draws a Kanto journey, opens a road and lights where a Pokémon is found @phone", async ({
+    isMobile,
     page,
   }) => {
     const playId = await startPlay(page, {
@@ -28,10 +29,15 @@ test.describe("Story map", () => {
       .click();
 
     const map = page.getByRole("group", { name: "Kanto map" });
+    /* The drawing itself, which an open sheet hides from the roles. */
+    const drawn = page.locator('[data-slot="region-map"]');
 
     await expect(map).toBeVisible(forTheAnswer);
-    /* It opens on where you are, however little of the map fits. */
-    await expect(map.locator("[data-map-here]")).toBeInViewport();
+
+    if (isMobile) {
+      /* It opens on where you are, however little of the map fits. */
+      await expect(drawn.locator("[data-map-here]")).toBeInViewport();
+    }
 
     await map.getByRole("button", { name: /^Route 1(,|$)/ }).click();
 
@@ -43,7 +49,7 @@ test.describe("Story map", () => {
     await expect(detail.getByText("Pokémon found here")).toBeVisible(
       forTheAnswer,
     );
-    await expect(map.locator('[data-picked="kanto-route-1"]')).toHaveCount(1);
+    await expect(drawn.locator('[data-picked="kanto-route-1"]')).toHaveCount(1);
     await expectAccessible(page);
 
     await detail
@@ -55,14 +61,14 @@ test.describe("Story map", () => {
     await expect(page.getByRole("dialog")).toHaveCount(0);
     await expect(page.getByText("Where to find Pidgey")).toBeVisible();
     await expect(
-      map.locator('[data-lit="kanto-route-1"]').first(),
+      drawn.locator('[data-lit="kanto-route-1"]').first(),
     ).toBeAttached();
     await expectAccessible(page);
 
     await page
       .getByRole("button", { name: "Stop showing where Pidgey is found" })
       .click();
-    await expect(map.locator("[data-lit]")).toHaveCount(0);
+    await expect(drawn.locator("[data-lit]")).toHaveCount(0);
 
     /* The view you picked is the one Story opens on next time. */
     await page.reload({ waitUntil: "networkidle" });

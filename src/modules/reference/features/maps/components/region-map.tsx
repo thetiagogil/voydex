@@ -584,7 +584,12 @@ export const RegionMap = ({
                         className={cn(
                           "focus-ring group/place rounded-full",
                           marks.length
-                            ? cn("absolute", nameSide)
+                            ? /* A name is short: its tap area is 24px at least. */
+                              cn(
+                                "absolute grid min-h-6 min-w-6 place-items-center",
+                                nameSide,
+                                "mt-0 mb-0",
+                              )
                             : "relative grid place-items-center after:absolute after:-inset-2 pointer-coarse:after:-inset-3.5",
                         )}
                       >

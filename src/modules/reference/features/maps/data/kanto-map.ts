@@ -120,7 +120,7 @@ export const kantoMap: RegionMap = {
     },
     "kanto-route-2": { kind: "route", roads: [[viridian, pewter]] },
     "kanto-viridian-forest": {
-      at: [3.17, 2.5],
+      at: [3.17, 3.1],
       kind: "spot",
       label: "right",
     },
