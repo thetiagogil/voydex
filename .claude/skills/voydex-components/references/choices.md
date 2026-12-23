@@ -33,7 +33,7 @@ Only when the job is exactly this one.
 
 | Job                                        | Component       | Variants and sizes                                              | On a phone       | Never                        |
 | ------------------------------------------ | --------------- | --------------------------------------------------------------- | ---------------- | ---------------------------- |
-| A team slot, 1 to 6                        | `SlotPicker`    | Sprite and number per slot (being moved onto pills in #515)     | Same on a phone. | Another slot row             |
+| A team slot, 1 to 6                        | `SlotPicker`    | Sprite and number per slot, a pill 60px tall, six to a row      | Same on a phone. | Another slot row             |
 | One picture from a row of them (your icon) | `PictureChoice` | 48px disc, `tint` on a type's wash, the pick ringed in the blue | Same on a phone. | A raw `<button>` with a ring |
 
 ## Inside parts
@@ -43,4 +43,4 @@ Drawn by the pieces above. A screen never uses one itself.
 | Job             | Component        | Variants and sizes               | On a phone                                        | Never                 |
 | --------------- | ---------------- | -------------------------------- | ------------------------------------------------- | --------------------- |
 | The radio's dot | `RadioGroupItem` | 18px ring that fills once picked | Drawn the same, with a 44px tall tap below 768px. | Radios drawn by hand  |
-| Tick one thing  | `Checkbox`       | 16px box                         | Drawn the same, with a 44px tall tap below 768px. | A hand-drawn tick box |
+| Tick one thing  | `Checkbox`       | 18px box                         | Drawn the same, with a 44px tall tap below 768px. | A hand-drawn tick box |

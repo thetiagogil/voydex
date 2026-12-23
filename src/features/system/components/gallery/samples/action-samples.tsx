@@ -1,9 +1,10 @@
 import { useState } from "react";
 
+import { ButtonLink } from "@/shared/components/actions/button-link";
 import { Link } from "@/shared/components/actions/link";
 import { TextLink } from "@/shared/components/actions/text-link";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
-import { Button, buttonVariants } from "@/shared/components/ui/button";
+import { Button } from "@/shared/components/ui/button";
 import { ButtonGroup } from "@/shared/components/ui/button-group";
 
 import { BackLink } from "@/shared/components/actions/back-link";
@@ -178,13 +179,11 @@ const ButtonLinkSample = () => (
     label="buttonVariants on a Link"
     note="Goes somewhere, with a button's weight"
   >
-    <Link href="#buttons" className={buttonVariants()}>
-      Browse the Codex
-    </Link>
-    <Link href="#buttons" className={buttonVariants({ variant: "secondary" })}>
+    <ButtonLink href="#buttons">Browse the Codex</ButtonLink>
+    <ButtonLink href="#buttons" variant="secondary">
       <AppIcon icon={appIcons.actions.back} inline="start" />
       Plans
-    </Link>
+    </ButtonLink>
   </Specimen>
 );
 
@@ -236,12 +235,9 @@ const LinkSample = () => (
     note="No look of its own: it dresses as a button, a card or a text link"
   >
     <Link href={toPieceHref("link")}>Plain words</Link>
-    <Link
-      href={toPieceHref("link")}
-      className={buttonVariants({ variant: "secondary" })}
-    >
+    <ButtonLink href={toPieceHref("link")} variant="secondary">
       As a button
-    </Link>
+    </ButtonLink>
   </Specimen>
 );
 

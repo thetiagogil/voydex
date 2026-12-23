@@ -1,7 +1,7 @@
 "use client";
 
 import { SheetSection } from "@/shared/components/overlays/sheet-section";
-import { Link } from "@/shared/components/actions/link";
+import { ButtonLink } from "@/shared/components/actions/button-link";
 import { useState } from "react";
 
 import { useIsMobile } from "@/shared/hooks/use-mobile";
@@ -36,7 +36,7 @@ import { PokemonTypeList } from "@/modules/reference/features/pokemon/components
 import { isPokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { SlotPicker } from "@/shared/components/choices/slot-picker";
-import { Button, buttonVariants } from "@/shared/components/ui/button";
+import { Button } from "@/shared/components/ui/button";
 import { Textarea } from "@/shared/components/ui/textarea";
 import { ConfirmDialog } from "@/shared/components/overlays/confirm-dialog";
 
@@ -207,16 +207,16 @@ export const PlannerSlotSheet = ({
                 Move
               </Button>
             ) : null}
-            <Link
+            <ButtonLink
               href={appRoutes.codexPokemonEntry(
                 versionGroup.slug,
                 pokemon.speciesSlug,
               )}
-              className={buttonVariants({ variant: "secondary" })}
+              variant="secondary"
             >
               <AppIcon icon={appIcons.modules.codex} inline="start" />
               Open in Codex
-            </Link>
+            </ButtonLink>
           </div>
         ),
       })}

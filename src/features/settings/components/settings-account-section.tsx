@@ -6,9 +6,8 @@ import { SettingsLogOutButton } from "@/features/settings/components/settings-lo
 import { SETTINGS_ACTION_CLASS_NAME } from "@/features/settings/components/settings-action";
 import { appRoutes } from "@/config/routes";
 import { DetailSectionCard } from "@/shared/components/surfaces/detail-section-card";
-import { Link } from "@/shared/components/actions/link";
+import { ButtonLink } from "@/shared/components/actions/button-link";
 import { SettingsRow } from "@/shared/components/rows/settings-row";
-import { buttonVariants } from "@/shared/components/ui/button";
 
 type SettingsAccountSectionProps = {
   /* The signed-in account's email; null when you haven't signed in. */
@@ -35,15 +34,13 @@ export const SettingsAccountSection = ({
         title="Have an account?"
         description="Log in to back up your Plays online and bring them to your other devices. The Plays on this device stay apart from your account's and come back when you log out. Voydex isn't making new accounts for now."
       >
-        <Link
+        <ButtonLink
           href={appRoutes.loginFrom(appRoutes.settings)}
-          className={buttonVariants({
-            className: SETTINGS_ACTION_CLASS_NAME,
-            variant: "secondary",
-          })}
+          className={SETTINGS_ACTION_CLASS_NAME}
+          variant="secondary"
         >
           Log in
-        </Link>
+        </ButtonLink>
       </SettingsRow>
     </DetailSectionCard>
   );

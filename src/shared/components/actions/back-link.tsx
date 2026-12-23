@@ -1,6 +1,5 @@
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
-import { Link } from "@/shared/components/actions/link";
-import { buttonVariants } from "@/shared/components/ui/button";
+import { ButtonLink } from "@/shared/components/actions/button-link";
 import { cn } from "@/shared/utils/cn";
 
 type BackLinkProps = {
@@ -24,15 +23,13 @@ export const BackLink = ({
   label,
   size = "default",
 }: BackLinkProps) => (
-  <Link
+  <ButtonLink
     href={href}
-    className={buttonVariants({
-      className: cn("w-fit shrink-0", className),
-      size,
-      variant: "secondary",
-    })}
+    size={size}
+    variant="secondary"
+    className={cn("w-fit shrink-0", className)}
   >
     <AppIcon icon={appIcons.actions.back} inline="start" />
     {label}
-  </Link>
+  </ButtonLink>
 );

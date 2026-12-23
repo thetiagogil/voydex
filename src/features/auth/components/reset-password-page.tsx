@@ -2,7 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 
-import { Link } from "@/shared/components/actions/link";
+import { ButtonLink } from "@/shared/components/actions/button-link";
 
 import { parseAuthErrorCode } from "@/features/auth/auth-errors";
 import {
@@ -18,7 +18,6 @@ import { saveNewPassword } from "@/features/auth/client/auth-actions";
 import { useAuthFormAction } from "@/features/auth/client/use-auth-form-action";
 import { useAuthSession } from "@/platform/local-db/account-session";
 import { PageLoadingState } from "@/shared/components/page/page-loading-state";
-import { buttonVariants } from "@/shared/components/ui/button";
 import {
   Field,
   FieldDescription,
@@ -49,12 +48,13 @@ export const ResetPasswordPage = () => {
         title="That link didn't work"
         lede="It may have expired or been used already, or it was opened on another device. Ask for a new one and open it here."
       >
-        <Link
+        <ButtonLink
           href={getForgotPasswordHref({ next })}
-          className={buttonVariants({ className: "w-full", size: "lg" })}
+          className="w-full"
+          size="lg"
         >
           Send a new link
-        </Link>
+        </ButtonLink>
       </AuthFrame>
     );
   }

@@ -3,8 +3,8 @@
 import { appRoutes } from "@/config/routes";
 import { SystemState } from "@/features/system/components/system-state";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
-import { Link } from "@/shared/components/actions/link";
-import { Button, buttonVariants } from "@/shared/components/ui/button";
+import { ButtonLink } from "@/shared/components/actions/button-link";
+import { Button } from "@/shared/components/ui/button";
 
 /*
  * What an offline visit shows for a page this device hasn't kept (a Codex
@@ -22,13 +22,10 @@ export const OfflinePage = () => (
           <AppIcon icon={appIcons.actions.retry} inline="start" />
           Try again
         </Button>
-        <Link
-          href={appRoutes.mainline}
-          className={buttonVariants({ variant: "secondary" })}
-        >
+        <ButtonLink href={appRoutes.mainline} variant="secondary">
           <AppIcon icon={appIcons.actions.home} inline="start" />
           Back home
-        </Link>
+        </ButtonLink>
       </>
     }
   />

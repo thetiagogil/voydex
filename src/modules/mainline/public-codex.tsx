@@ -24,7 +24,7 @@ import { getGameShortName } from "@/modules/reference/features/games/utils/game-
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { DetailSectionCard } from "@/shared/components/surfaces/detail-section-card";
 import { IconTip } from "@/shared/components/tips/icon-tip";
-import { buttonVariants } from "@/shared/components/ui/button";
+import { ButtonLink } from "@/shared/components/actions/button-link";
 import { localUserId } from "@/platform/local-db/device-schema";
 import {
   QuietLocalDbBoundary,
@@ -136,13 +136,14 @@ const CodexPlaysJumpIcon = ({
   <IconTip
     label={label}
     trigger={
-      <a
+      <ButtonLink
         href={href}
         aria-label={label}
-        className={buttonVariants({ size: "icon", variant: "secondary" })}
+        size="icon"
+        variant="secondary"
       >
         <AppIcon icon={appIcons.product.play} />
-      </a>
+      </ButtonLink>
     }
   />
 );
@@ -281,9 +282,7 @@ export const CodexInYourPlays = onDevice(
         speciesSlug={speciesSlug}
       />
     ) : (
-      <NewPlayTrigger className={buttonVariants({ variant: "secondary" })}>
-        Start a Play
-      </NewPlayTrigger>
+      <NewPlayTrigger variant="secondary">Start a Play</NewPlayTrigger>
     );
 
     return (
@@ -376,7 +375,7 @@ export const CodexGameYourPlays = onDevice(
         }
         action={
           <div className="flex flex-wrap gap-2">
-            <NewPlayTrigger gameSlug={gameSlug} className={buttonVariants()}>
+            <NewPlayTrigger gameSlug={gameSlug}>
               <AppIcon icon={appIcons.actions.create} inline="start" />
               Start a {gameShortName} Play
             </NewPlayTrigger>

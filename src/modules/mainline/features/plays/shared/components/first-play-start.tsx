@@ -3,8 +3,7 @@ import { NewPlayTrigger } from "@/modules/mainline/features/plays/shared/compone
 import { getPokemonFormImageUrl } from "@/modules/reference/features/pokemon/data/pokemon-images";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { EmptyState } from "@/shared/components/surfaces/empty-state";
-import { Link } from "@/shared/components/actions/link";
-import { buttonVariants } from "@/shared/components/ui/button";
+import { ButtonLink } from "@/shared/components/actions/button-link";
 
 const art = {
   name: "Pikachu",
@@ -25,17 +24,14 @@ export const FirstPlayStart = ({ className }: { className?: string }) => (
     description="Pick the game you're playing and meet your partner. Voydex keeps the rest as you go."
     action={
       <>
-        <NewPlayTrigger className={buttonVariants()}>
+        <NewPlayTrigger>
           <AppIcon icon={appIcons.actions.create} inline="start" />
           Start a Play
         </NewPlayTrigger>
-        <Link
-          href={appRoutes.codexPokemon}
-          className={buttonVariants({ variant: "secondary" })}
-        >
+        <ButtonLink href={appRoutes.codexPokemon} variant="secondary">
           <AppIcon icon={appIcons.actions.browseCodex} inline="start" />
           Browse the Codex
-        </Link>
+        </ButtonLink>
       </>
     }
   />

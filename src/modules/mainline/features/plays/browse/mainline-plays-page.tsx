@@ -1,7 +1,7 @@
 "use client";
 
 import { BackLink } from "@/shared/components/actions/back-link";
-import { Link } from "@/shared/components/actions/link";
+import { ButtonLink } from "@/shared/components/actions/button-link";
 
 import { appRoutes } from "@/config/routes";
 import { ArchivedPlaysList } from "@/modules/mainline/features/plays/browse/components/archived-plays-list";
@@ -23,7 +23,6 @@ import { EmptyState } from "@/shared/components/surfaces/empty-state";
 import { PageBand } from "@/shared/components/page/page-band";
 import { PageHeader } from "@/shared/components/page/page-header";
 import { PhoneBarTools } from "@/shared/components/page/phone-title-bar";
-import { buttonVariants } from "@/shared/components/ui/button";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
 
 type MainlinePlaysPageProps = {
@@ -98,10 +97,7 @@ const PhonePlaysHead = () => (
   <>
     <h1 className="sr-only">Plays</h1>
     <PhoneBarTools>
-      <NewPlayTrigger
-        aria-label="New Play"
-        className={buttonVariants({ variant: "bar", size: "icon" })}
-      >
+      <NewPlayTrigger aria-label="New Play" variant="bar" size="icon">
         <AppIcon icon={appIcons.actions.create} size="lg" />
       </NewPlayTrigger>
     </PhoneBarTools>
@@ -124,17 +120,15 @@ const PlaysPageContent = ({
   }
 
   const archived = data.archivedCount ? (
-    <Link
+    <ButtonLink
       href={appRoutes.mainlinePlaysArchived}
-      className={buttonVariants({
-        className: "self-start",
-        variant: "quiet",
-      })}
+      className="self-start"
+      variant="quiet"
     >
       <AppIcon icon={appIcons.product.archived} inline="start" />
       Archived{" "}
       <span className="text-ink-3 tabular-nums">{data.archivedCount}</span>
-    </Link>
+    </ButtonLink>
   ) : null;
 
   if (phone) {

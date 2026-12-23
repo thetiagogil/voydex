@@ -3,7 +3,6 @@ import { NewPlayTrigger } from "@/modules/mainline/features/plays/shared/compone
 import type { PlayBrowseItem } from "@/modules/mainline/features/plays/shared/types";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { PageHeader } from "@/shared/components/page/page-header";
-import { buttonVariants } from "@/shared/components/ui/button";
 import { FactRow } from "@/shared/components/surfaces/fact-row";
 
 type PlaysPageHeaderProps = {
@@ -21,7 +20,7 @@ export const PlaysPageHeader = ({ plays }: PlaysPageHeaderProps) => {
       description={<FactRow facts={getPlayLibraryDescription(plays)} />}
       action={
         plays.length ? (
-          <NewPlayTrigger className={buttonVariants()}>
+          <NewPlayTrigger>
             <AppIcon icon={appIcons.actions.create} inline="start" />
             New Play
           </NewPlayTrigger>

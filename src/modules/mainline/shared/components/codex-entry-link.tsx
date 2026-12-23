@@ -4,8 +4,7 @@ import { useSyncExternalStore } from "react";
 
 import { isInstalled } from "@/platform/local-db/storage";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
-import { Link } from "@/shared/components/actions/link";
-import { buttonVariants } from "@/shared/components/ui/button";
+import { ButtonLink } from "@/shared/components/actions/button-link";
 
 const noChange = () => () => undefined;
 
@@ -23,14 +22,14 @@ export const CodexEntryLink = ({ href }: { href: string }) => {
   );
 
   return (
-    <Link
+    <ButtonLink
       href={href}
-      className={buttonVariants({ variant: "secondary" })}
+      variant="secondary"
       {...(newTab ? { rel: "noopener", target: "_blank" } : {})}
     >
       <AppIcon icon={appIcons.modules.codex} inline="start" />
       Open in Codex
       {newTab ? <span className="sr-only"> (opens in a new tab)</span> : null}
-    </Link>
+    </ButtonLink>
   );
 };

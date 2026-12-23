@@ -1,7 +1,7 @@
 "use client";
 
 import { BackLink } from "@/shared/components/actions/back-link";
-import { Link } from "@/shared/components/actions/link";
+import { ButtonLink } from "@/shared/components/actions/button-link";
 import { useState } from "react";
 
 import { appRoutes } from "@/config/routes";
@@ -23,7 +23,7 @@ import {
   PhoneBarTools,
   PhoneBarButton,
 } from "@/shared/components/page/phone-title-bar";
-import { Button, buttonVariants } from "@/shared/components/ui/button";
+import { Button } from "@/shared/components/ui/button";
 
 type MainlineMyPlansPageProps = {
   plans: MyPlan[];
@@ -141,17 +141,15 @@ export const MainlineMyPlansPage = ({
       )}
 
       {archived.length ? (
-        <Link
+        <ButtonLink
           href={appRoutes.mainlinePlansArchived}
-          className={buttonVariants({
-            className: "self-start",
-            variant: "quiet",
-          })}
+          className="self-start"
+          variant="quiet"
         >
           <AppIcon icon={appIcons.product.archived} inline="start" />
           Archived{" "}
           <span className="text-ink-3 tabular-nums">{archived.length}</span>
-        </Link>
+        </ButtonLink>
       ) : null}
       <NewPlanDialog open={isNewPlanOpen} onOpenChange={setIsNewPlanOpen} />
     </div>

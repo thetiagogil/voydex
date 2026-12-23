@@ -64,11 +64,16 @@ export const actions: CatalogueFamily = {
     {
       id: "button-link",
       job: "A link styled as a button",
-      names: ["Button"],
-      use: "`Button` with `render={<Link />}`, or `buttonVariants()` on a `Link`",
-      options: ["The same variants and sizes as `Button`"],
+      names: ["ButtonLink"],
+      options: [
+        "The same `variant`, `size` and `wrap` as `Button`",
+        "a place on the same page (`#your-plays`) jumps there without a page change",
+      ],
       phone: "Drawn the same, with a button's 44px tap below 768px.",
-      never: ["Typing the button's classes by hand"],
+      never: [
+        "`Button` rendered as a link (a screen reader hears a button)",
+        "`buttonVariants()` on a link or a raw button (`design:check` fails on it)",
+      ],
     },
     {
       id: "button-group",

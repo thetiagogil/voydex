@@ -1,7 +1,7 @@
 "use client";
 
 import { formatPlayCount } from "@/modules/mainline/features/plays/shared/utils/play-browse-display";
-import { Link } from "@/shared/components/actions/link";
+import { ButtonLink } from "@/shared/components/actions/button-link";
 import { useState } from "react";
 
 import { appRoutes } from "@/config/routes";
@@ -14,7 +14,6 @@ import { GameCover } from "@/modules/reference/features/games/components/game-co
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { OverlaySheet } from "@/shared/components/overlays/overlay-sheet";
 import { SheetSection } from "@/shared/components/overlays/sheet-section";
-import { buttonVariants } from "@/shared/components/ui/button";
 import { cn } from "@/shared/utils/cn";
 import { FactRow } from "@/shared/components/surfaces/fact-row";
 
@@ -99,16 +98,16 @@ export const CollectionGameSheet = ({
             {title}
           </div>
           <div className="mt-4">
-            <Link
+            <ButtonLink
               href={appRoutes.codexVersionGroup(
                 game.versionGroupSlug,
                 game.slug,
               )}
-              className={buttonVariants({ variant: "secondary" })}
+              variant="secondary"
             >
               <AppIcon icon={appIcons.modules.codex} inline="start" />
               Open in Codex
-            </Link>
+            </ButtonLink>
           </div>
         </div>
       )}

@@ -5,9 +5,15 @@ import { expect, test } from "../support/test";
  * 4.5 to 1 on every look, measured on the gallery, which only `next dev`
  * draws. See the Design System, Loading.
  */
-test("a busy button's words reach 4.5:1 on every look", async ({ page }) => {
-  const gallery = await page.goto("/gallery?piece=main-button");
-  test.skip(!gallery?.ok(), "Only the dev server draws the gallery.");
+test("a busy button's words reach 4.5:1 on every look", async ({
+  page,
+  request,
+}) => {
+  /* The built app answers the gallery's address too, with Not found. */
+  const built = await request.get("/sw.js");
+  test.skip(built.ok(), "Only the dev server draws the gallery.");
+
+  await page.goto("/gallery?piece=main-button");
 
   const busy = page.locator('[data-slot="button"][aria-busy="true"]');
   const spinners = busy.locator('[data-slot="spinner"]');

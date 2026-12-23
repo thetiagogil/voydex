@@ -5,9 +5,9 @@ import { toast } from "sonner";
 
 import { appRoutes } from "@/config/routes";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
-import { Link } from "@/shared/components/actions/link";
+import { ButtonLink } from "@/shared/components/actions/button-link";
 import { OverlayDialog } from "@/shared/components/overlays/overlay-dialog";
-import { Button, buttonVariants } from "@/shared/components/ui/button";
+import { Button } from "@/shared/components/ui/button";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
 
 import { MainlinePlannerPage } from "../mainline-planner-page";
@@ -80,13 +80,13 @@ export const CodexPlanTeam = ({
 
   if (isPhone) {
     return (
-      <Link
+      <ButtonLink
         href={appRoutes.mainlinePlanNew(versionGroupSlug, versionGameSlug)}
-        className={buttonVariants({ variant: "secondary" })}
+        variant="secondary"
       >
         <AppIcon icon={appIcons.product.team} inline="start" />
         Plan a team
-      </Link>
+      </ButtonLink>
     );
   }
 

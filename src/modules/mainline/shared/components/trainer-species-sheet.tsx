@@ -1,7 +1,7 @@
 "use client";
 
 import { formatPlayCount } from "@/modules/mainline/features/plays/shared/utils/play-browse-display";
-import { Link } from "@/shared/components/actions/link";
+import { ButtonLink } from "@/shared/components/actions/button-link";
 import { useState } from "react";
 
 import { appRoutes } from "@/config/routes";
@@ -25,7 +25,6 @@ import { SheetSection } from "@/shared/components/overlays/sheet-section";
 import { StatTile } from "@/shared/components/surfaces/stat-tile";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { OverlaySheet } from "@/shared/components/overlays/overlay-sheet";
-import { buttonVariants } from "@/shared/components/ui/button";
 import { FactRow } from "@/shared/components/surfaces/fact-row";
 
 type TrainerSpeciesSheetProps = {
@@ -169,28 +168,23 @@ export const TrainerSpeciesSheet = ({
         actions: (
           <div className="flex flex-wrap gap-2">
             {collectionHref && hasPlays ? (
-              <Link
-                href={collectionHref}
-                className={buttonVariants({
-                  variant: "secondary",
-                })}
-              >
+              <ButtonLink href={collectionHref} variant="secondary">
                 <AppIcon
                   icon={appIcons.views.mainline.collection}
                   inline="start"
                 />
                 See in Collection
-              </Link>
+              </ButtonLink>
             ) : null}
-            <Link
+            <ButtonLink
               href={
                 codexHref ?? appRoutes.codexPokemonSpecies(entry.speciesSlug)
               }
-              className={buttonVariants({ variant: "secondary" })}
+              variant="secondary"
             >
               <AppIcon icon={appIcons.modules.codex} inline="start" />
               Open in Codex
-            </Link>
+            </ButtonLink>
           </div>
         ),
       })}

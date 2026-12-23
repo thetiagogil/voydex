@@ -427,6 +427,17 @@ const appPages = [
   "/app/codex/games/rb/pokedexes/kanto",
 ] as const;
 
+/* The pages outside the app: the front page, logging in and the plain ones. */
+const frontPages = [
+  "/",
+  "/login",
+  "/forgot-password",
+  "/reset-password",
+  "/privacy",
+  "/terms",
+  "/no-such-page",
+] as const;
+
 /* A Play's views, after `/app/plays/play`. */
 const playViews = [
   "",
@@ -443,6 +454,7 @@ const playViews = [
 
 /* Pages apart from the Play's, in parts that run beside each other. */
 const pageGroups = {
+  "the front door's": frontPages,
   "the app's": appPages.filter((path) => !path.startsWith("/app/codex")),
   "the Codex's": appPages.filter((path) => path.startsWith("/app/codex")),
 };

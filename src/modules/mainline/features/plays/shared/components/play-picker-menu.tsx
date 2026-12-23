@@ -2,14 +2,14 @@
 
 import { useState } from "react";
 
-import { Link } from "@/shared/components/actions/link";
+import { ButtonLink } from "@/shared/components/actions/button-link";
 
 import { appRoutes } from "@/config/routes";
 import { useNewPlayDialog } from "@/modules/mainline/features/plays/shared/client/new-play-dialog-context";
 import { GameOptionCover } from "@/modules/reference/features/games/components/game-option-cover";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { MenuOptionContent } from "@/shared/components/overlays/menu-option-content";
-import { Button, buttonVariants } from "@/shared/components/ui/button";
+import { Button } from "@/shared/components/ui/button";
 import {
   Combobox,
   ComboboxContent,
@@ -60,10 +60,6 @@ const NewPlayRow = ({
   onDone: () => void;
 }) => {
   const opener = useNewPlayDialog();
-  const className = buttonVariants({
-    className: "mt-1.5 w-full",
-    variant: "secondary",
-  });
   const content = (
     <>
       <AppIcon icon={appIcons.actions.create} inline="start" />
@@ -72,20 +68,25 @@ const NewPlayRow = ({
   );
 
   return opener ? (
-    <button
+    <Button
       type="button"
-      className={className}
+      variant="secondary"
+      className="mt-1.5 w-full"
       onClick={() => {
         onDone();
         opener.open();
       }}
     >
       {content}
-    </button>
+    </Button>
   ) : (
-    <Link href={appRoutes.mainlineNewPlay()} className={className}>
+    <ButtonLink
+      href={appRoutes.mainlineNewPlay()}
+      variant="secondary"
+      className="mt-1.5 w-full"
+    >
       {content}
-    </Link>
+    </ButtonLink>
   );
 };
 
