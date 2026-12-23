@@ -11579,6 +11579,28 @@ COMMENT ON COLUMN public.user_backups.byte_size IS 'The file''s size; the backup
 COMMENT ON COLUMN public.user_backups.saved_at IS 'When the device saved the backup, by its own clock; created_at orders them.';
 
 -- ============================================================================
+-- Source: database/schema/07_backups/01_tables/002_deleted_accounts.sql
+-- ============================================================================
+-- ============================================================================
+-- Table: private.deleted_accounts
+-- The random id of every account deleted with public.delete_account(), and
+-- nothing else about it. A device still holding a deleted account's data
+-- asks about that id (public.was_account_deleted) and clears itself. An
+-- account that is only missing (a restored or new database) is never taken
+-- for a deleted one. Hosted Supabase only: the device never has it.
+-- ============================================================================
+CREATE TABLE private.deleted_accounts (
+    user_id uuid PRIMARY KEY,
+    deleted_at timestamptz NOT NULL DEFAULT NOW()
+);
+
+ALTER TABLE private.deleted_accounts ENABLE ROW LEVEL SECURITY;
+
+REVOKE ALL ON TABLE private.deleted_accounts FROM PUBLIC, anon, authenticated;
+
+COMMENT ON TABLE private.deleted_accounts IS 'The ids of accounts deleted with public.delete_account, so another device that still holds one''s data can clear itself (public.was_account_deleted). No foreign key: the account is gone.';
+
+-- ============================================================================
 -- Source: database/schema/07_backups/02_functions/001_add_user_backup.sql
 -- ============================================================================
 -- ============================================================================
@@ -11765,12 +11787,13 @@ COMMENT ON FUNCTION public.keep_awake () IS 'The scheduled keep-awake ping: retu
 -- ============================================================================
 -- Function: public.delete_account()
 -- Deletes the signed-in account, and only that one: its login goes, and
--- every row it owns goes with it (foreign keys to auth.users cascade). Its
--- backup files must go first, through the Storage API (only that removes
--- the stored file itself), so while any is left this deletes nothing and
--- says so: the app clears the folder and asks again. The locks are the ones
--- uploads and add_user_backup take, so none slips in between the look and
--- the delete.
+-- every row it owns goes with it (foreign keys to auth.users cascade). Only
+-- its random id is kept (private.deleted_accounts), so its other devices
+-- can find out and clear themselves. Its backup files must go first, through
+-- the Storage API (only that removes the stored file itself), so while any
+-- is left this deletes nothing and says so: the app clears the folder and
+-- asks again. The locks are the ones uploads and add_user_backup take, so
+-- none slips in between the look and the delete.
 -- ============================================================================
 CREATE FUNCTION public.delete_account ()
     RETURNS boolean
@@ -11799,6 +11822,10 @@ BEGIN
             AND (storage.foldername (name))[1] = v_user_id::text) THEN
     RETURN FALSE;
 END IF;
+INSERT INTO private.deleted_accounts (user_id)
+    VALUES (v_user_id)
+ON CONFLICT (user_id)
+    DO NOTHING;
     DELETE FROM auth.users
     WHERE id = v_user_id;
     RETURN TRUE;
@@ -11811,7 +11838,40 @@ REVOKE ALL ON FUNCTION public.delete_account () FROM anon;
 
 GRANT EXECUTE ON FUNCTION public.delete_account () TO authenticated;
 
-COMMENT ON FUNCTION public.delete_account () IS 'Deletes the signed-in account and everything it owns, and returns true (also when it is already gone); returns false, deleting nothing, while its folder in the backups bucket still holds a file. Runs as SECURITY DEFINER, since no client role may delete from auth.users, and takes no argument, so it can only act on the caller.';
+COMMENT ON FUNCTION public.delete_account () IS 'Deletes the signed-in account and everything it owns, and returns true (also when it is already gone); returns false, deleting nothing, while its folder in the backups bucket still holds a file. Notes the id in private.deleted_accounts for its other devices. Runs as SECURITY DEFINER, since no client role may delete from auth.users, and takes no argument, so it can only act on the caller.';
+
+-- ============================================================================
+-- Source: database/schema/07_backups/02_functions/006_was_account_deleted.sql
+-- ============================================================================
+-- ============================================================================
+-- Function: public.was_account_deleted(p_user_id)
+-- Whether that account was deleted with public.delete_account(). A device
+-- that still holds an account's data asks once its login is gone. It has to
+-- answer signed out, since a deleted account can't log in, and it only says
+-- yes or no about an id nobody can guess.
+-- ============================================================================
+CREATE FUNCTION public.was_account_deleted (p_user_id uuid)
+    RETURNS boolean
+    LANGUAGE sql
+    STABLE
+    SECURITY DEFINER
+    SET search_path = ''
+    AS $$
+    SELECT
+        EXISTS (
+            SELECT
+                1
+            FROM
+                private.deleted_accounts
+            WHERE
+                user_id = p_user_id);
+$$;
+
+REVOKE ALL ON FUNCTION public.was_account_deleted (uuid) FROM PUBLIC;
+
+GRANT EXECUTE ON FUNCTION public.was_account_deleted (uuid) TO anon, authenticated;
+
+COMMENT ON FUNCTION public.was_account_deleted (uuid) IS 'Whether this account was deleted with public.delete_account; false for an account that exists, never existed or is only missing. Runs as SECURITY DEFINER, since no client role reads private.deleted_accounts, and answers signed out, since a deleted account cannot log in.';
 
 -- ============================================================================
 -- Source: database/schema/07_backups/03_policies/001_rls_and_grants.sql

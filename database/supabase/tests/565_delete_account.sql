@@ -58,7 +58,7 @@ VALUES
     ('backups', pg_temp.journey_id () || '/still-here.json.gz', pg_temp.journey_id ()::text),
     ('backups', '00000000-0000-0000-0000-0000000005b2/other.json.gz', '00000000-0000-0000-0000-0000000005b2');
 SELECT
-    plan (12);
+    plan (17);
 SELECT
     is_empty ($$
         SELECT
@@ -89,6 +89,10 @@ SELECT
             public.delete_account () $$, '42501', 'Log in to delete your account', 'a call that names nobody deletes nobody');
 SELECT
     set_config('request.jwt.claim.sub', MD5('voydex-test:account:journey')::uuid::text, TRUE);
+SELECT
+    IS (public.was_account_deleted (MD5('voydex-test:account:journey')::uuid),
+        FALSE,
+        'an account that is still here was not deleted');
 -- Its backup files go first, through the Storage API.
 SELECT
     IS (public.delete_account (),
@@ -103,6 +107,10 @@ SELECT
             FROM
                 before_deletion),
             'and it still owns everything');
+SELECT
+    IS (public.was_account_deleted (pg_temp.journey_id ()),
+        FALSE,
+        'nor does it count as deleted before it is');
 SELECT
     set_config('storage.allow_delete_query', 'true', TRUE);
 DELETE FROM storage.objects
@@ -151,6 +159,21 @@ SELECT
                 storage.objects
             WHERE
                 name = '00000000-0000-0000-0000-0000000005b2/other.json.gz'), 1::bigint, 'and its files');
+-- Its other devices are signed out by then, and find out.
+SET LOCAL ROLE anon;
+SELECT
+    IS (public.was_account_deleted (MD5('voydex-test:account:journey')::uuid),
+        TRUE,
+        'a signed-out device can ask whether the account was deleted');
+SELECT
+    IS (public.was_account_deleted ('00000000-0000-0000-0000-0000000005b3'),
+        FALSE,
+        'an account that is only missing never counts as deleted');
+SELECT
+    throws_ok ($$
+        SELECT
+            user_id FROM private.deleted_accounts $$, '42501', NULL, 'nobody can list the deleted accounts');
+RESET ROLE;
 SELECT
     *
 FROM

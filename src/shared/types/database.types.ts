@@ -1867,6 +1867,7 @@ export type Database = {
       };
       delete_account: { Args: Record<PropertyKey, never>; Returns: boolean };
       keep_awake: { Args: Record<PropertyKey, never>; Returns: string };
+      was_account_deleted: { Args: { p_user_id: string }; Returns: boolean };
     };
     Enums: {
       [_ in never]: never;

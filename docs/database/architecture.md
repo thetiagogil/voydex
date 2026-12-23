@@ -51,7 +51,7 @@ three places:
   the schema of the app that serves them.
 - `database/schema/07_backups` is hosted only: the account backups table,
   the private `backups` storage bucket, their size caps, the
-  account deletion function and the keep-awake ping function. The device schema leaves it out
+  account deletion functions, the ids of deleted accounts and the keep-awake ping function. The device schema leaves it out
   (`stripHostedOnly` in `scripts/database/device-schema.mjs`).
 - Your tables (`public` profiles, preferences and tags, `gameplay`,
   `planning` and the `mainline_` views) carry no row security, and the API
