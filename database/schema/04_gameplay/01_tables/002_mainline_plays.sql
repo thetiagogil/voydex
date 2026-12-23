@@ -11,12 +11,10 @@ CREATE TABLE gameplay.mainline_plays (
     name text NOT NULL,
     trainer_name text,
     platform_id integer REFERENCES reference.platforms (id) ON UPDATE CASCADE ON DELETE RESTRICT,
-    custom_platform_name text,
     started_on date,
     completed_on date,
     playtime_minutes integer,
     notes text,
-    save_notes text,
     archived_at timestamptz,
     last_opened_at timestamptz,
     created_at timestamptz NOT NULL DEFAULT NOW(),
@@ -27,12 +25,9 @@ CREATE TABLE gameplay.mainline_plays (
     CONSTRAINT plays_id_user_game_version_group_unique UNIQUE (id, user_id, game_id, version_group_id),
     CONSTRAINT plays_name_length_check CHECK (CHAR_LENGTH(BTRIM(name)) BETWEEN 1 AND 200),
     CONSTRAINT plays_trainer_name_length_check CHECK (trainer_name IS NULL OR CHAR_LENGTH(BTRIM(trainer_name)) BETWEEN 1 AND 120),
-    CONSTRAINT plays_custom_platform_name_length_check CHECK (custom_platform_name IS NULL OR CHAR_LENGTH(BTRIM(custom_platform_name)) BETWEEN 1 AND 120),
-    CONSTRAINT plays_custom_platform_without_platform_check CHECK (custom_platform_name IS NULL OR platform_id IS NULL),
     CONSTRAINT plays_completed_not_before_started_check CHECK (completed_on IS NULL OR started_on IS NULL OR completed_on >= started_on),
     CONSTRAINT plays_playtime_nonnegative_check CHECK (playtime_minutes IS NULL OR playtime_minutes >= 0),
-    CONSTRAINT plays_notes_length_check CHECK (notes IS NULL OR CHAR_LENGTH(BTRIM(notes)) BETWEEN 1 AND 10000),
-    CONSTRAINT plays_save_notes_length_check CHECK (save_notes IS NULL OR CHAR_LENGTH(BTRIM(save_notes)) BETWEEN 1 AND 10000)
+    CONSTRAINT plays_notes_length_check CHECK (notes IS NULL OR CHAR_LENGTH(BTRIM(notes)) BETWEEN 1 AND 10000)
 );
 
 -- Opening a Play only moves last_opened_at: it isn't a change to the Play.

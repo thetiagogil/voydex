@@ -25,8 +25,6 @@ CREATE TABLE tracking.mainline_milestone_decision_options (
     CONSTRAINT mainline_milestone_decision_options_milestone_sort_order_unique UNIQUE (milestone_id, sort_order)
 );
 
-CREATE INDEX mainline_milestone_decision_options_milestone_idx ON tracking.mainline_milestone_decision_options (milestone_id);
-
 CREATE INDEX mainline_milestone_decision_options_pokemon_form_idx ON tracking.mainline_milestone_decision_options (pokemon_species_id, pokemon_form_id)
 WHERE
     pokemon_species_id IS NOT NULL;

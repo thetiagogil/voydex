@@ -24,6 +24,4 @@ CREATE TABLE tracking.mainline_collectible_entries (
     CONSTRAINT mainline_collectible_entries_id_collectible_unique UNIQUE (id, collectible_id)
 );
 
-CREATE INDEX mainline_collectible_entries_collectible_idx ON tracking.mainline_collectible_entries (collectible_id);
-
 COMMENT ON TABLE tracking.mainline_collectible_entries IS 'Individual curated collectible entries within a collectible group.';

@@ -25,7 +25,6 @@ SELECT
     mainline_milestones.snapshot_policy_id,
     mainline_snapshot_policies.slug AS snapshot_policy_slug,
     mainline_snapshot_policies.name AS snapshot_policy_name,
-    mainline_milestones.parent_milestone_id,
     mainline_milestones.slug AS milestone_slug,
     COALESCE(
         milestone_game_texts.name, mainline_milestones.name
@@ -66,8 +65,7 @@ COALESCE(prerequisites.prerequisites, '[]'::jsonb) AS prerequisites,
 COALESCE(decision_options.decision_options, '[]'::jsonb) AS decision_options,
 COALESCE(pokemon_refs.pokemon_refs, '[]'::jsonb) AS pokemon_refs,
 COALESCE(opponent_refs.opponent_refs, '[]'::jsonb) AS opponent_refs,
-COALESCE(badge_refs.badge_refs, '[]'::jsonb) AS badge_refs,
-COALESCE(collectible_refs.collectible_refs, '[]'::jsonb) AS collectible_refs
+COALESCE(badge_refs.badge_refs, '[]'::jsonb) AS badge_refs
 FROM
     gameplay.mainline_plays
     LEFT JOIN gameplay.mainline_play_settings ON mainline_play_settings.play_id = mainline_plays.id
@@ -165,18 +163,6 @@ WHERE
             JOIN tracking.mainline_badges ON mainline_badges.id = mainline_milestone_badge_refs.badge_id
                 AND mainline_badges.version_group_id = mainline_milestone_badge_refs.version_group_id
         WHERE
-            mainline_milestone_badge_refs.milestone_id = mainline_milestones.id) AS badge_refs ON TRUE
-    LEFT JOIN LATERAL (
-        SELECT
-            jsonb_agg(jsonb_build_object('relation_kind', mainline_milestone_collectible_refs.relation_kind, 'collectible_id', mainline_collectibles.id, 'collectible_slug', mainline_collectibles.slug, 'collectible_name', mainline_collectibles.name, 'collectible_entry_id', mainline_collectible_entries.id, 'collectible_entry_slug', mainline_collectible_entries.slug, 'collectible_entry_name', mainline_collectible_entries.name, 'notes', mainline_milestone_collectible_refs.notes, 'sort_order', mainline_milestone_collectible_refs.sort_order)
-            ORDER BY mainline_milestone_collectible_refs.sort_order) AS collectible_refs
-        FROM
-            tracking.mainline_milestone_collectible_refs
-            JOIN tracking.mainline_collectibles ON mainline_collectibles.id = mainline_milestone_collectible_refs.collectible_id
-                AND mainline_collectibles.version_group_id = mainline_milestone_collectible_refs.version_group_id
-        LEFT JOIN tracking.mainline_collectible_entries ON mainline_collectible_entries.id = mainline_milestone_collectible_refs.collectible_entry_id
-            AND mainline_collectible_entries.collectible_id = mainline_milestone_collectible_refs.collectible_id
-    WHERE
-        mainline_milestone_collectible_refs.milestone_id = mainline_milestones.id) AS collectible_refs ON TRUE;
+            mainline_milestone_badge_refs.milestone_id = mainline_milestones.id) AS badge_refs ON TRUE;
 
 COMMENT ON VIEW views.mainline_play_milestone_detail IS 'Story milestones available to each play with their place, progress, prerequisites, decisions, static refs (its battles: its own, and those on the way to it with their place), and linked completion event state. Uses security_invoker.';
