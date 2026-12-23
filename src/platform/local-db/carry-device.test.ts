@@ -44,6 +44,21 @@ const createStore = (make: () => Promise<PGlite>, kept?: PGlite) => {
   };
 };
 
+/* The browser's locks, which not every Node has: one caller at a time. */
+const createLocks = () => {
+  let last: Promise<unknown> = Promise.resolve();
+
+  return {
+    request: (_name: string, run: () => Promise<unknown>) => {
+      const turn = last.then(run);
+
+      last = turn.catch(() => undefined);
+
+      return turn;
+    },
+  };
+};
+
 const readName = async (db: Parameters<typeof runQuery>[0]) => {
   const [row] = await runQuery<{ name: string | null }>(
     db,
@@ -77,6 +92,7 @@ describe("startCarriedDevice", () => {
   });
 
   beforeEach(async () => {
+    vi.stubGlobal("navigator", { locks: createLocks() });
     const device = await createTestDevice(createOlderTestDb);
 
     await device.exec("UPDATE public.profiles SET display_name = 'Red'");
@@ -87,6 +103,7 @@ describe("startCarriedDevice", () => {
   });
 
   afterEach(async () => {
+    vi.unstubAllGlobals();
     await current.remove();
     await older.remove();
   });
