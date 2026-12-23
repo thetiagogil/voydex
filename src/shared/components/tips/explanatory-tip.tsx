@@ -1,6 +1,12 @@
 "use client";
 
-import { useRef, useState, type ComponentProps, type ReactNode } from "react";
+import {
+  useId,
+  useRef,
+  useState,
+  type ComponentProps,
+  type ReactNode,
+} from "react";
 
 import {
   Popover,
@@ -131,6 +137,7 @@ export const ExplanatoryTip = ({
   triggerVariant = "words",
 }: ExplanatoryTipProps) => {
   const [open, setOpen] = useState(false);
+  const contentId = useId();
   const openedByKeyboardFocus = useRef(false);
   const pinned = useRef(false);
   const pointerFocus = useRef(false);
@@ -184,6 +191,8 @@ export const ExplanatoryTip = ({
         }
         /* In a list's row it is no control of its own: never a tab stop. */
         {...(inert ? { role: "presentation", tabIndex: -1 } : {})}
+        /* Focus stays here while the tip shows, so the trigger reads it. */
+        aria-describedby={open && !inert ? contentId : undefined}
         render={
           trigger ??
           (triggerVariant === "words" ? (
@@ -285,6 +294,12 @@ export const ExplanatoryTip = ({
           ))}
       </PopoverTrigger>
       <PopoverContent
+        id={contentId}
+        /*
+         * Tabbing onto the trigger opens the tip but leaves focus, and its
+         * ring, on the trigger. A press moves focus into the tip.
+         */
+        initialFocus={() => !openedByKeyboardFocus.current}
         align={align}
         alignOffset={alignOffset}
         side={side}

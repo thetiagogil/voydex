@@ -37,6 +37,7 @@ export const PhonePinnedBar = ({
   <div
     role={search ? "search" : "group"}
     aria-label={label}
+    data-phone-pinned-bar=""
     className={cn(
       "bg-band sticky top-[calc(var(--bar-h)+env(safe-area-inset-top))] z-30 -mx-(--page-gutter) grid min-w-0 gap-2 px-(--page-gutter) py-2",
       joined && "-mt-4",

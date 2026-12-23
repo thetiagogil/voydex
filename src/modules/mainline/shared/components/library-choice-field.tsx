@@ -368,6 +368,9 @@ export const LibraryChoiceField = ({
         onInputValueChange={setQuery}
         open={isOpen}
         onOpenChange={(open) => {
+          /* One at a time: the new one is still being made. */
+          if (open && isCreating) return;
+
           setIsOpen(open);
 
           if (!open) setQuery("");
@@ -396,7 +399,8 @@ export const LibraryChoiceField = ({
       >
         <ComboboxTrigger
           showChevron={false}
-          disabled={isBusy}
+          /* Never while a new one is made: it holds the focus meanwhile. */
+          disabled={disabled}
           aria-label={addLabel}
           aria-busy={isCreating || undefined}
           render={<ChoiceChip variant="add">{addLabel}</ChoiceChip>}
