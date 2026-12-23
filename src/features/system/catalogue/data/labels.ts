@@ -37,6 +37,7 @@ export const labels: CatalogueFamily = {
         "`neutral` white with a thin line",
         "meaning fills `ok`, `warn`, `calm`, `danger`, `gold`",
         "`tint` (a type's tint), `paper`. `sm` 24px, `md` 28px",
+        "`cell` 28px and as wide as its cell, for a figure in a grid",
         '`fill="white"` keeps a meaning\'s ink on a white pill',
       ],
       phone: "Same on a phone.",

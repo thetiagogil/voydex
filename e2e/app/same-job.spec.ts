@@ -412,6 +412,7 @@ const appPages = [
   "/app/plays",
   "/app/plans",
   "/app/planner?vg=rb",
+  "/app/simulator?version=red",
   "/app/library",
   "/app/library?tab=tags",
   "/app/library?tab=rules",

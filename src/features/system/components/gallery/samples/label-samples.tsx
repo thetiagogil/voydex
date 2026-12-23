@@ -128,6 +128,11 @@ const BadgeSample = () => (
     <Specimen label="Badge sizes" note="sm 24px and md 28px">
       <Badge size="sm">sm</Badge>
       <Badge size="md">md</Badge>
+      <span className="w-20">
+        <Badge size="cell" variant="ok">
+          cell
+        </Badge>
+      </span>
       <Badge size="md" variant="ok">
         <AppIcon icon={appIcons.status.active} />
         With a mark

@@ -22,6 +22,7 @@ import { PageHeader } from "@/shared/components/page/page-header";
 import {
   PhoneBarTools,
   PhoneBarButton,
+  PhoneBarLink,
 } from "@/shared/components/page/phone-title-bar";
 import { Button } from "@/shared/components/ui/button";
 
@@ -90,12 +91,8 @@ export const MainlineMyPlansPage = ({
 
   const gameCount = new Set(plans.map((plan) => plan.versionGroupSlug)).size;
   /* New Plan asks for the game first; on a phone the head's sits on the red bar. */
-  const newPlan = (className?: string) => (
-    <Button
-      type="button"
-      className={className}
-      onClick={() => setIsNewPlanOpen(true)}
-    >
+  const newPlan = () => (
+    <Button type="button" onClick={() => setIsNewPlanOpen(true)}>
       <AppIcon icon={appIcons.actions.create} inline="start" />
       New Plan
     </Button>
@@ -104,6 +101,11 @@ export const MainlineMyPlansPage = ({
   const head = (
     <div className="flex flex-col gap-1">
       <PhoneBarTools>
+        <PhoneBarLink
+          href={appRoutes.mainlineSimulator}
+          label="Simulator"
+          icon={appIcons.product.battle}
+        />
         <PhoneBarButton
           label="New Plan"
           icon={appIcons.actions.create}
@@ -118,7 +120,15 @@ export const MainlineMyPlansPage = ({
             ? `${formatPlanCount(plans.length)} across ${gameCount} ${gameCount === 1 ? "game" : "games"}`
             : "None yet"
         }
-        action={plans.length ? newPlan("max-md:hidden") : undefined}
+        action={
+          <div className="flex flex-wrap gap-2 max-md:hidden">
+            <ButtonLink href={appRoutes.mainlineSimulator} variant="secondary">
+              <AppIcon icon={appIcons.product.battle} inline="start" />
+              Simulator
+            </ButtonLink>
+            {plans.length ? newPlan() : null}
+          </div>
+        }
       />
     </div>
   );

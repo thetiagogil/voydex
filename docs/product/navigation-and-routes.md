@@ -28,7 +28,8 @@ only for backups. Mainline, Settings, You and the Codex take this frame.
   account icon sits on the right. Home, Plays, Planner and Statistics are
   links: Planner opens Plans (`/app/plans`), as Plays opens your Plays,
   and New Plan there opens the Team Planner (`/app/planner`), whose back
-  arrow on phones leads to Plans. Collection and the Codex (a name, no
+  arrow on phones leads to Plans. The Simulator (`/app/simulator`) opens
+  from Plans too, and keeps the Planner current. Collection and the Codex (a name, no
   icon) each open a menu of their pages, as a Play's Team and Progress
   tabs open theirs, so every page is one step away: the Collection's
   Pokémon, Favourites and Games
@@ -229,6 +230,7 @@ reference/filter context; they are not currently a required top-level view.
   /planner              the Team Planner on a blank Plan: ?vg=
   /plans                Plans
     /plan               ?id= names the Plan, ?vg=
+  /simulator            the battle simulator: ?version= names the game
   /statistics
   /collection           ?species=
   /library              ?tab=rules|tags
@@ -318,6 +320,7 @@ Codex is an optional contextual entry, never a required funnel.
 ```txt
 Team Planner (/app/planner) -> Save -> /app/plans/plan?id=
 Plans -> a Plan -> Team Planner
+Plans -> Simulator (/app/simulator), back to Plans
 A Play's Team -> Plan -> Follow a Plan, or Plan a team (the Planner on the
   Play's version group)
 ```

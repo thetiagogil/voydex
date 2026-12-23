@@ -64,8 +64,10 @@ The active source follows these ownership rules:
   type filter is the reference module's `PokemonTypeFilter`, shared with the
   rest of Mainline.
 - Mainline's features are `home` (Mainline Home), `plays`, `plans` (the Team
-  Planner and Plans), `stats`, `collection` and `codex` (the Pokémon and
-  Games reference). `src/modules/mainline/shared`
+  Planner and Plans), `simulator` (any battle, set up by hand), `stats`,
+  `collection` and `codex` (the Pokémon and Games reference). The Simulator
+  takes what it needs of Story's battle reading and the Planner's lists
+  through `public-simulator-sources.ts`. `src/modules/mainline/shared`
   holds what several of them read: the team type analysis (Team Analysis and
   the Planner), the trainer's Pokémon reader and model (Collection and
   Statistics), the build-option readers (the roster editor and the Planner's slot

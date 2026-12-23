@@ -74,6 +74,7 @@ describe("app navigation", () => {
     expect(planner.href).toBe("/app/plans");
     expect(isCurrentBarItem("/app/planner", planner)).toBe(true);
     expect(isCurrentBarItem("/app/plans", planner)).toBe(true);
+    expect(isCurrentBarItem("/app/simulator", planner)).toBe(true);
     expect(isCurrentBarItem("/app/plays", planner)).toBe(false);
   });
 
@@ -182,6 +183,10 @@ describe("app navigation", () => {
     expect(getPhoneBarPage("/app/plans/plan")).toEqual({
       back: { href: "/app/plans", label: "Back to Planner" },
       title: "Team Planner",
+    });
+    expect(getPhoneBarPage("/app/simulator")).toEqual({
+      back: { href: "/app/plans", label: "Back to Planner" },
+      title: "Simulator",
     });
     expect(getPhoneBarPage("/app/settings")).toEqual({
       back: { href: "/app/you", label: "Back to You" },

@@ -70,7 +70,7 @@ const ActionRow = ({ blockedReason, icon, label, onSelect }: PlainAction) => {
 };
 
 /*
- * The "⋯" of a thing you own, a Play or a Plan: its actions in groups, a
+ * The "⋯" of a thing you own, a Play, a Plan or a saved setup: its actions in groups, a
  * line between two groups. Rename and Delete are the menu's own, with their
  * words, the dialog each opens and what they say once done. A thing that is
  * deleted somewhere else leaves Delete out.
@@ -86,7 +86,7 @@ export const OwnedActionsMenu = ({
   groups: OwnedAction[][];
   /* An action is on its way: the button waits. */
   isWorking: boolean;
-  kind: "Plan" | "Play";
+  kind: "Plan" | "Play" | "Setup";
   name: string;
   /* `ghost` on a card, `secondary` in a row of buttons. */
   variant?: "ghost" | "secondary";

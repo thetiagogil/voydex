@@ -27,8 +27,12 @@ const youSectionHrefs = new Set<string>([
   appRoutes.mainlineStats,
 ]);
 
-/* The Team Planner's two pages: the planner itself and Plans. */
-const plannerSections = [appRoutes.mainlinePlanNew(), appRoutes.mainlinePlans];
+/* The Planner's pages: a Plan's own, your Plans and the Simulator. */
+const plannerSections = [
+  appRoutes.mainlinePlanNew(),
+  appRoutes.mainlinePlans,
+  appRoutes.mainlineSimulator,
+];
 
 /*
  * The app's bar: Mainline's views sit in the middle in the order the module
@@ -118,6 +122,11 @@ export const getPhoneBarPage = (
       };
     case appRoutes.mainlinePlans:
       return { title: "Planner" };
+    case appRoutes.mainlineSimulator:
+      return {
+        back: backTo(appRoutes.mainlinePlans, "Planner"),
+        title: "Simulator",
+      };
     case appRoutes.codexPokemon:
       return { title: "Pokémon" };
     case appRoutes.codexGames:

@@ -36,6 +36,9 @@ above as the source of truth but moves where they live:
 - **User-owned tables** (profile, preferences, Plays and everything under them,
   Plans, tags, rules, backlog and favourites) live on the user's device. The
   device is the one source of truth for them; nothing else holds a live copy.
+- **The Simulator's setups** (#519) are the exception: the one you're on and
+  the ones you saved stay in this browser's own storage, one set per trainer.
+  They hold no facts of a Play, so they are in no backup, file or account.
 - **`reference` and `tracking`** are the same for everyone. They ship as
   versioned game data files built from the seeds, one per game, and the
   device keeps a copy of each game it uses.
