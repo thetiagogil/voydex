@@ -14,7 +14,7 @@ import { Field, FieldError, FieldLabel } from "@/shared/components/ui/field";
 import { Input } from "@/shared/components/ui/input";
 
 import { PlayPlaytimeFields } from "@/modules/mainline/features/plays/hub/components/play-playtime-fields";
-import { PlayStatusRadioGroup } from "@/modules/mainline/features/plays/hub/components/play-status-radio-group";
+import { PlayStatusRadioGroup } from "@/modules/mainline/features/plays/shared/components/play-status-radio-group";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
 import { updatePlayGeneralSettingsAction } from "../../client/play-settings-actions";
 import type { MainlinePlaySettingsData } from "../../types";

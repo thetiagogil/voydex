@@ -22,6 +22,7 @@ import { FactRow } from "@/shared/components/surfaces/fact-row";
 import {
   FoldHead,
   FoldPanel,
+  FoldSection,
   FoldToggle,
   useFold,
 } from "@/shared/components/surfaces/fold";
@@ -281,6 +282,19 @@ const AccordionSample = () => (
   </Specimen>
 );
 
+const FoldSectionSample = () => (
+  <Specimen
+    label="FoldSection"
+    note="A quieter part under the button that names it"
+    ground="ground"
+    className={column}
+  >
+    <FoldSection id="gallery-fold-section" label="Past members">
+      <p className="copy-body text-ink-2">Pidgey, retired in Cerulean City.</p>
+    </FoldSection>
+  </Specimen>
+);
+
 const FoldPanelSample = () => {
   const fold = useFold({ defaultOpen: true });
   const [query, setQuery] = useState("");
@@ -490,6 +504,7 @@ export const surfaceSamples: GallerySamples = {
   accordion: { Sample: AccordionSample },
   carousel: { Sample: CarouselSample },
   "fact-row": { Sample: FactRowSample },
+  "fold-section": { Sample: FoldSectionSample },
   "fold-panel": { Sample: FoldPanelSample },
   "list-with-panel": { Sample: ListWithPanelSample },
   "pending-data": { Sample: PendingDataSample },
