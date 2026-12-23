@@ -29,12 +29,13 @@ import { cva, type VariantProps } from "class-variance-authority";
  *
  * `pending` is the one look of a button whose action is running (a save, a
  * restore, a log in): it ignores presses at once, keeps its focus and its
- * words, and once the wait passes 200ms it turns pale as if switched off and
- * a `Spinner` takes its icon's place (before the words when it has none). A
+ * words, and once the wait passes 200ms a `Spinner` takes its icon's place
+ * (before the words when it has none) and the red button loses its shadow. It
+ * never turns pale, even if also `disabled`, so its words stay readable. A
  * button never swaps its words for "Saving…".
  */
 const buttonStyles = cva(
-  "group/button relative inline-flex shrink-0 items-center justify-center rounded-full bg-clip-padding border-[1.5px] border-transparent font-sans whitespace-nowrap transition-[background-color,color,box-shadow] duration-120 ease-out select-none disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-busy:cursor-wait has-[>[data-slot=spinner]]:opacity-50 has-[>[data-slot=spinner]]:shadow-none has-[>[data-slot=spinner]]:[&>svg:not([data-slot=spinner])]:hidden aria-invalid:border-danger [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 focus-ring",
+  "group/button relative inline-flex shrink-0 items-center justify-center rounded-full bg-clip-padding border-[1.5px] border-transparent font-sans whitespace-nowrap transition-[background-color,color,box-shadow] duration-120 ease-out select-none disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-busy:cursor-wait aria-busy:disabled:opacity-100 aria-busy:aria-disabled:opacity-100 has-[>[data-slot=spinner]]:shadow-none has-[>[data-slot=spinner]]:[&>svg:not([data-slot=spinner])]:hidden aria-invalid:border-danger [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 focus-ring",
   {
     variants: {
       variant: {
