@@ -46,7 +46,7 @@ test.describe("Collection", () => {
       .getByRole("option", { exact: true, name: "Generation II" })
       .click();
     await close();
-    await expect(page.getByText("Nothing matches.")).toBeVisible();
+    await expect(page.getByText("No Pokémon match.")).toBeVisible();
     await page
       .getByRole("button", { name: /^Reset/ })
       .first()
@@ -79,7 +79,7 @@ test.describe("Collection", () => {
       .getByRole("option", { exact: true, name: "Generation II" })
       .click();
     await gameFilters.close();
-    await expect(page.getByText("Nothing matches.")).toBeVisible();
+    await expect(page.getByText("No games match.")).toBeVisible();
     await page
       .getByRole("button", { name: /^Reset/ })
       .first()

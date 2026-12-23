@@ -305,7 +305,7 @@ export const MyPlansBrowser = ({ head, plans }: MyPlansBrowserProps) => {
           <MyPlansGrid plans={shown} />
         ) : (
           <EmptyState
-            variant="bare"
+            variant="no-match"
             title="No Plans match."
             action={<ResetListButton onClick={resetList} />}
           />

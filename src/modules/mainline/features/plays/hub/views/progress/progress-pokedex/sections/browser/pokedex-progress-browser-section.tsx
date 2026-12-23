@@ -390,8 +390,8 @@ export const PokedexProgressBrowserSection = ({
         </>
       ) : (
         <EmptyState
-          title="No matching Pokémon"
-          description={`No entries in ${scope.name} match the current filters.`}
+          variant="no-match"
+          title="No Pokémon match."
           action={
             hasFilters ? <ResetListButton onClick={resetList} /> : undefined
           }

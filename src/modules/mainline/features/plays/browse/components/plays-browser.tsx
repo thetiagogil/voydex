@@ -213,9 +213,8 @@ export const PlaysBrowser = ({
               </ul>
             ) : (
               <EmptyState
-                headingLevel="h2"
-                title="No Plays found"
-                description="Try another search, game, generation, status or tag."
+                variant="no-match"
+                title="No Plays match."
                 action={<ResetListButton onClick={resetList} />}
               />
             )}
@@ -257,10 +256,8 @@ export const PlaysBrowser = ({
           </ul>
         ) : (
           <EmptyState
-            headingLevel="h2"
-            className="mt-5"
-            title="No Plays found"
-            description="Try another search, game, generation, status or tag."
+            variant="no-match"
+            title="No Plays match."
             action={<ResetListButton onClick={resetList} />}
           />
         )}

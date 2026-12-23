@@ -133,9 +133,9 @@ export const GamesBrowser = ({ data }: GamesBrowserProps) => {
         <GamesShelf sections={sections} />
       ) : (
         <EmptyState
-          variant="bare"
+          variant="no-match"
           className="mt-6 max-md:mt-3"
-          title="No games match that search or filter."
+          title="No games match."
           action={<ResetListButton onClick={resetList} />}
         />
       )}

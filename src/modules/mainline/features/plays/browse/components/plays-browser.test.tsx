@@ -96,7 +96,7 @@ describe("PlaysBrowser on a phone", () => {
 
     expect(namesIn(section(markup, "Continue"))).toEqual(["Run 1"]);
     expect(markup).not.toContain('aria-label="Play library"');
-    expect(markup).not.toContain("No Plays found");
+    expect(markup).not.toContain("No Plays match.");
   });
 
   it("shows the search and Filters once the list is longer than a screen", () => {
@@ -126,7 +126,7 @@ describe("PlaysBrowser on a phone", () => {
   it("says so when nothing matches, with the way back", () => {
     const markup = render(buildPlays(2), { params: { q: "Johto" } });
 
-    expect(markup).toContain("No Plays found");
+    expect(markup).toContain("No Plays match.");
     expect(markup).not.toContain('aria-label="Continue"');
   });
 

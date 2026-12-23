@@ -386,7 +386,7 @@ export const PlannerPoolSection = ({
           </section>
         ))
       ) : (
-        <EmptyState variant="bare" title="Nothing matches." />
+        <EmptyState variant="no-match" title="No Pokémon match." />
       )}
       {visibleCount < listedCount ? (
         <LoadMoreTrigger label="Show more Pokémon" onLoadMore={loadMore} />
