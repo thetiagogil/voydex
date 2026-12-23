@@ -16,7 +16,6 @@ import {
 
 import { CollectibleEntriesSection } from "./sections/entries/collectible-entries-section";
 import { CollectiblesPageHead } from "./sections/head/collectibles-page-head";
-import { CollectiblesPhoneSection } from "./sections/phone/collectibles-phone-section";
 import {
   updateCollectibleEntryProgress,
   updateCollectibleEntryProgressBulk,
@@ -42,8 +41,8 @@ const buildInitialCollectibleState = (
   );
 
 /*
- * Collectibles: the page head, the hero in gold and the checklist; a phone
- * shows one area at a time instead (`CollectiblesPhoneSection`). Marking
+ * Collectibles: the page head and the checklist, which names the set itself
+ * on a phone, where the page has no head. Marking
  * is optimistic; a failed save puts the tokens back and says why. The sort
  * lives here, so the area summaries are worked out once for the hero and
  * the checklist, and it stays when you switch collectible.
@@ -211,9 +210,32 @@ export const MainlinePlayProgressCollectibles = ({
     stateByEntryId,
   });
 
-  if (isPhone) {
-    return (
-      <CollectiblesPhoneSection
+  return (
+    <div className="grid min-w-0 grid-cols-1 gap-6">
+      {isPhone ? null : (
+        <FoldHead
+          toggle={
+            <FoldToggle
+              controls={fold.panelId}
+              open={fold.open}
+              onOpenChange={fold.setOpen}
+            />
+          }
+        >
+          <CollectiblesPageHead
+            group={activeGroup}
+            groups={data.groups}
+            onGroupChange={selectGroup}
+            areaCount={areaSummaries.length}
+            completeAreaCount={
+              areaSummaries.filter((area) => area.isComplete).length
+            }
+            stateByEntryId={stateByEntryId}
+          />
+        </FoldHead>
+      )}
+
+      <CollectibleEntriesSection
         key={activeGroup.id}
         areaLevel={areaLevel}
         areaSummaries={areaSummaries}
@@ -227,47 +249,8 @@ export const MainlinePlayProgressCollectibles = ({
           void toggleEntry(entry);
         }}
         onGroupChange={selectGroup}
-        stateByEntryId={stateByEntryId}
-      />
-    );
-  }
-
-  return (
-    <div className="grid min-w-0 grid-cols-1 gap-6">
-      <FoldHead
-        toggle={
-          <FoldToggle
-            controls={fold.panelId}
-            open={fold.open}
-            onOpenChange={fold.setOpen}
-          />
-        }
-      >
-        <CollectiblesPageHead
-          group={activeGroup}
-          groups={data.groups}
-          onGroupChange={selectGroup}
-          areaCount={areaSummaries.length}
-          completeAreaCount={
-            areaSummaries.filter((area) => area.isComplete).length
-          }
-          stateByEntryId={stateByEntryId}
-        />
-      </FoldHead>
-
-      <CollectibleEntriesSection
-        key={activeGroup.id}
-        areaLevel={areaLevel}
-        areaSummaries={areaSummaries}
-        group={activeGroup}
-        isEntryPending={isEntryPending}
-        onAreaStateChange={(label, entries, isCollected) => {
-          void updateAreaEntries(label, entries, isCollected);
-        }}
-        onEntryToggle={(entry) => {
-          void toggleEntry(entry);
-        }}
         onSortChange={setSort}
+        phone={isPhone}
         searchOpen={fold.open}
         searchPanelId={fold.panelId}
         sort={sort}

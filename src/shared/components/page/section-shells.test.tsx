@@ -69,6 +69,23 @@ describe("RangeHeading", () => {
 
     expect(html).not.toContain("tabular-nums");
   });
+
+  it("puts the count under the title for a phone's long titles", () => {
+    const html = renderToStaticMarkup(
+      <RangeHeading
+        countBelow
+        title="After the west chamber"
+        count="3 of 8 found"
+        actions={<button type="button">More</button>}
+      />,
+    );
+
+    /* The title and its count share one column, so neither meets the button. */
+    expect(html).toMatch(
+      /<div class="grid[^"]*"><h2[^>]*>After the west chamber<\/h2><span[^>]*>3 of 8 found<\/span><\/div>/,
+    );
+    expect(html).not.toContain("flex-wrap");
+  });
 });
 
 describe("Toolbar", () => {
