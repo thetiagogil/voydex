@@ -113,8 +113,8 @@ export const CollectionGamesShelf = ({
           </GameShelfGrid>
         ) : (
           <EmptyState
-            variant="bare"
-            title="Nothing matches."
+            variant="no-match"
+            title="No games match."
             action={<ResetListButton onClick={resetList} />}
           />
         )}
