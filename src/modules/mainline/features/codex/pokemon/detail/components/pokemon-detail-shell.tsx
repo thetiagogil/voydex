@@ -260,6 +260,11 @@ export const PokemonDetailShell = ({
       key="stats"
       layout={layout}
       generationName={generation.generation.name}
+      gameName={
+        scope.statsDifferByGame
+          ? getVersionGroupShortName(activeVersionGroup.name)
+          : undefined
+      }
       stats={stats}
     />
   ) : null;

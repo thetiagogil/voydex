@@ -158,6 +158,40 @@ describe("resolvePokemonDetailScope's base stats", () => {
     expect(attackIn("swsh")).toBe(84);
     expect(attackIn("bdsp")).toBe(60);
   });
+
+  it("says when the generation's games give the form different stats", () => {
+    const attributes = { base_attack: 60, form_id: 100 };
+    const generation = {
+      ...generationEight,
+      forms: [
+        {
+          attributes,
+          form: { id: 100, is_default: true, slug: "arcanine" },
+        },
+      ],
+    } as unknown as PokemonGenerationDetail;
+    const differsIn = (slug: string, attack: number) =>
+      resolvePokemonDetailScope(
+        {
+          ...data,
+          baseStatOverrides: [
+            {
+              ...attributes,
+              base_attack: attack,
+              species_id: 1,
+              version_group_id: swsh.id,
+            } as PokemonVersionGroupAttributes,
+          ],
+          generationDetails: [generation],
+        },
+        { versionGroup: slug },
+      )?.statsDifferByGame;
+
+    expect(differsIn("swsh", 84)).toBe(true);
+    expect(differsIn("bdsp", 84)).toBe(true);
+    /* A game's own row that matches the generation changes nothing. */
+    expect(differsIn("swsh", 60)).toBe(false);
+  });
 });
 
 describe("getFirstFoundBaseVersionGroup", () => {
