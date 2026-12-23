@@ -308,6 +308,91 @@ test.describe("Story battles", () => {
     );
     await expectAccessible(page);
   });
+
+  test("plays a battle turn by turn @phone", async ({ page }) => {
+    const playId = await startPlay(page, {
+      game: "Pokémon Red, 1996",
+      name: uniquePlayName("Kanto replay"),
+      partner: "Squirtle",
+    });
+
+    const { report } = await openBattle(
+      page,
+      playId,
+      /^Boulder Badge/,
+      /^Brock/,
+      "Brock",
+    );
+    const watch = report.getByRole("button", { name: "Watch the battle" });
+    await watch.click();
+    const replay = page.getByRole("dialog", { name: "Against Brock" });
+
+    /* It opens on both sides coming out, with the win chance, and plays by itself. */
+    await expect(replay).toContainText("You win almost every time");
+    await expect(replay.getByRole("button", { name: "Pause" })).toBeVisible();
+    await expect(replay).toContainText("Turn 1");
+
+    /* A step of yours stops it: Squirtle has no moves recorded, so it hits by type. */
+    await replay.getByRole("button", { name: "Next step" }).click();
+    await expect(replay.getByRole("button", { name: "Play" })).toBeVisible();
+    await expectAccessible(page);
+
+    /* The end: Brock's two are out, and yours is still standing. */
+    await replay.getByRole("button", { name: "Skip to the end" }).click();
+    await expect(replay).toContainText(
+      "Squirtle uses a Water move. It hits for 4×",
+    );
+    await expect(replay).toContainText("Onix faints.");
+    await expect(replay).toContainText(/You win with \d+% of its HP left\./);
+    await expect(
+      replay.getByRole("meter", { name: "Onix's HP" }),
+    ).toHaveAttribute("aria-valuetext", "0%");
+    await expect(
+      replay.getByRole("button", { name: "Skip to the end" }),
+    ).toBeDisabled();
+
+    /* One on one: any of yours against any of theirs. */
+    await replay.getByRole("button", { name: "One on one" }).click();
+    await expect(replay).toContainText("Geodude comes out.");
+    await replay.getByRole("combobox", { name: "Their Pokémon" }).click();
+    await page.getByRole("option", { name: /Onix/ }).click();
+    await expect(replay).toContainText("Onix comes out.");
+    await expect(replay).toContainText("Squirtle wins almost every time");
+    await expectAccessible(page);
+
+    /* Closing it goes back to the report, on the button that opened it. */
+    await replay.getByRole("button", { name: "Close" }).click();
+    await expect(replay).toBeHidden();
+    await expect(watch).toBeFocused();
+  });
+
+  test("steps through a battle without moving where the page keeps still", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    const playId = await startPlay(page, {
+      game: "Pokémon Red, 1996",
+      name: uniquePlayName("Kanto still"),
+      partner: "Squirtle",
+    });
+
+    const { report } = await openBattle(
+      page,
+      playId,
+      /^Boulder Badge/,
+      /^Brock/,
+      "Brock",
+    );
+    await report.getByRole("button", { name: "Watch the battle" }).click();
+    const replay = page.getByRole("dialog", { name: "Against Brock" });
+
+    await expect(replay).toContainText("Geodude comes out.");
+    await expect(replay.getByRole("button", { name: "Pause" })).toHaveCount(0);
+    await expect(replay.getByRole("button", { name: "Play" })).toHaveCount(0);
+    await replay.getByRole("button", { name: "Next step" }).click();
+    await expect(replay).toContainText("Turn 1");
+  });
+
   test("switches between the teams a rival could bring while your starter isn't recorded", async ({
     page,
   }) => {

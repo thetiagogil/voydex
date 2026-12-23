@@ -1956,7 +1956,8 @@ describe("buildStoryMatchupsModel in Legends: Z-A", () => {
 
       return 1;
     },
-    replayDuel: () => ({ log: [], score: 1 }),
+    replayDuel: () => ({ chance: 1, log: [], score: 1 }),
+    replayTeam: () => ({ chance: 1, log: [], score: 1 }),
     team: (_yours: BattleSide[], theirs: BattleSide[]) => {
       faced.push(...theirs.map((side) => side.pokemon.label));
 

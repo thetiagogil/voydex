@@ -241,7 +241,8 @@ or each of the two half the time), Dynamax, Terastal and Z-Moves where their
 Pokémon use them. Legends: Arceus plays by its own rules in its Standard
 style (its stat and damage formulas, 2.5× and 0.4× for a double weakness or
 resistance, turns that come by Speed on a timeline, everyone at effort level
-0); Legends: Z-A, fought in real time, keeps the battle math below. Each of
+0); Legends: Z-A, fought in real time, is played
+as a rough estimate, move by move. Each of
 yours hits with its recorded damaging moves (Hidden Power is left out,
 Judgment and its kind take its type, Tera Blast its Tera Type), or with its
 own types at a power usual for its level while none is recorded, as theirs
@@ -256,9 +257,22 @@ against theirs when one faints, HP and status carrying over. **Strong** at a
 each of your Pokémon wins, is close or loses each duel by the same lines and
 its role (Strong, Even, At risk) follows from those (Strong loses none and
 is close in one at most, At risk loses half or more). The words stay
-levels and types: no percentage shows. The same fight always gives the same
+levels and types: the report shows no percentage. The same fight always gives the same
 answer, as it is seeded by who is in it, and Story works it out a battle at a
-time so the page keeps answering. Without the estimate (Legends: Z-A), each
+time so the page keeps answering. **Watch the battle**, under the verdict of a
+battle ahead that has an estimate, opens a dialog that shows one of the fights
+behind the win chance, step by step: who is out on each side with their level,
+status, HP bar and how many their side has left, and what just happened (the
+move, its multiplier, a critical hit, a miss, HP drained, a berry eaten, a
+status, a lost turn, a faint). The fight shown is a typical one: it ends as
+most of them do, and is the one of middling length among those. The win chance
+stands under the title, to the nearest 5% ("You win about 70% of the time"),
+or as "almost every time" and "almost never" at 95% and 5%. "One on one" plays
+any one of yours against any one of theirs from full HP instead. It plays by
+itself, with pause, a step back and forward, skip and watch again. Where the
+page keeps still (Motion None, or the device's reduced motion) it doesn't, and
+you step through it. Stat changes aren't told. Legends: Z-A has no turns, so its
+steps are counted as moves. Without the estimate, each
 of yours meets each of theirs by the games' damage formula (`reference`
 battle math: a hit's expected damage from power, stats, the same-type bonus,
 type effectiveness and accuracy), what knocking it out costs is the share of

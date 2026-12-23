@@ -31,6 +31,7 @@ import {
 import type { StoryMatchupBattle } from "../../data/story-matchups-model";
 import { LoneMoves, LoneWeaknesses } from "./story-battle-lone";
 import { BattleTeam, BesideYou } from "./story-battle-opponents";
+import { StoryBattleReplay } from "./story-battle-replay";
 import { StoryBattleTeam } from "./story-battle-team";
 import { matchupStates } from "./story-matchup-state";
 
@@ -341,6 +342,16 @@ export const StoryBattleReport = ({
           note="How you'd fare needs their team, which isn't in Voydex yet."
         />
       )}
+
+      {!isWon && battle.playerSide === "own-team" && reading?.fight ? (
+        <StoryBattleReplay
+          /* Another battle, or another of its teams, starts from its own beginning. */
+          key={`${battle.id}:${version?.key ?? ""}`}
+          className="mt-3"
+          fight={reading.fight}
+          opponentName={battle.name}
+        />
+      ) : null}
 
       {lone ? (
         <>
