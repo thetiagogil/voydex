@@ -181,6 +181,21 @@ export const mainline: CatalogueFamily = {
       never: ["Build fields laid out per sheet"],
     },
     {
+      id: "owned-actions-menu",
+      level: "special",
+      job: 'The "⋯" actions of a Play or a Plan',
+      also: ["more actions", "rename", "delete", "archive"],
+      names: ["OwnedActionsMenu"],
+      options: [
+        "`groups` of actions, a line between two",
+        "`rename` and `delete` bring their words, their dialog and their toast",
+        "an action's `blockedReason` disables it and says why",
+        "`variant` `ghost` on a card, `secondary` in a row of buttons",
+      ],
+      phone: "Opens as a sheet from the bottom, as `DropdownMenu`.",
+      never: ["`DropdownMenu` with its own Rename or Delete"],
+    },
+    {
       id: "name-dialog",
       job: "A name for a Plan or a Play",
       names: ["NameDialog"],

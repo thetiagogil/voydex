@@ -74,6 +74,51 @@ test.describe("Plays list", () => {
     await expect(library.getByRole("link")).toHaveCount(1, forTheAnswer);
   });
 
+  test("renames a Play, changes its status and archives it from its ⋯ @phone", async ({
+    page,
+  }) => {
+    const name = uniquePlayName("Old name");
+    const renamed = uniquePlayName("New name");
+    const pick = async (play: string, action: string) => {
+      await page.getByRole("button", { name: `${play}: more actions` }).click();
+      await page.getByRole("menuitem", { name: action }).click();
+    };
+
+    await startPlay(page, {
+      game: "Pokémon Red, 1996",
+      name,
+      partner: null,
+    });
+    await page.goto("/app/plays", { waitUntil: "networkidle" });
+
+    /* A Play is deleted in its settings, which say what goes with it. */
+    await page.getByRole("button", { name: `${name}: more actions` }).click();
+    await expect(page.getByRole("menuitem")).toHaveText([
+      "Rename",
+      "Change status",
+      "Archive",
+    ]);
+    await page.getByRole("menuitem", { name: "Rename" }).click();
+
+    const rename = page.getByRole("dialog", { name: "Rename Play" });
+    await rename.getByRole("textbox", { name: "Play name" }).fill(renamed);
+    await rename.getByRole("button", { name: "Rename" }).click();
+    await expect(rename).toBeHidden(forTheAnswer);
+    await expect(page.getByText(`Renamed to ${renamed}`)).toBeVisible();
+
+    await pick(renamed, "Change status");
+    const status = page.getByRole("dialog", { name: "Status" });
+    await status.getByRole("radio", { name: "Paused" }).click();
+    await status.getByRole("button", { name: "Save" }).click();
+    await expect(status).toBeHidden(forTheAnswer);
+
+    const card = page.getByRole("link", { name: new RegExp(renamed) });
+    await pick(renamed, "Archive");
+    await expect(card).toBeHidden(forTheAnswer);
+    await page.getByRole("button", { name: "Undo" }).click();
+    await expect(card).toBeVisible(forTheAnswer);
+  });
+
   test("puts the Play you touched last on top, even for a team change", async ({
     page,
   }) => {

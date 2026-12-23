@@ -4,6 +4,7 @@ import { useId, useState } from "react";
 
 import { CollectionGameSheet } from "@/modules/mainline/shared/components/collection-game-sheet";
 import { NameDialog } from "@/modules/mainline/shared/components/name-dialog";
+import { OwnedActionsMenu } from "@/modules/mainline/shared/components/owned-actions-menu";
 import {
   PickCard,
   PickCardBody,
@@ -26,6 +27,7 @@ import type { CollectionGame } from "@/modules/mainline/shared/data/collection-g
 import type { TrainerPokemonEntry } from "@/modules/mainline/shared/data/trainer-pokemon-model";
 import { GameCover } from "@/modules/reference/features/games/components/game-cover";
 import { GameShelfPicker } from "@/modules/reference/features/games/components/game-shelf-picker";
+import { appIcons } from "@/shared/components/labels/app-icon";
 import { Button } from "@/shared/components/ui/button";
 import { Card } from "@/shared/components/ui/card";
 import { Field, FieldLabel } from "@/shared/components/ui/field";
@@ -97,6 +99,82 @@ const NameDialogSample = () => {
     </>
   );
 };
+
+const OwnedActionsMenuCover = () => (
+  <OverPage className="items-center justify-center">
+    <Card size="sm" className="copy-strong w-2/5">
+      <p>Rename</p>
+      <p>Archive</p>
+      <p className="text-danger-deep">Delete</p>
+    </Card>
+  </OverPage>
+);
+
+const noAnswer = async () => null;
+
+const OwnedActionsMenuSample = () => (
+  <>
+    <Specimen label="a Play's" note="ghost, on a card. Deleted in its settings">
+      <OwnedActionsMenu
+        kind="Play"
+        name={samplePlays.sword.name}
+        isWorking={false}
+        groups={[
+          [
+            { type: "rename", onRename: noAnswer },
+            {
+              type: "action",
+              icon: appIcons.status.ready,
+              label: "Change status",
+              onSelect: () => {},
+            },
+          ],
+          [
+            {
+              type: "action",
+              icon: appIcons.product.archived,
+              label: "Archive",
+              onSelect: () => {},
+            },
+          ],
+        ]}
+      />
+    </Specimen>
+    <Specimen
+      label="a Plan's"
+      note="secondary, in a row of buttons, Archive waiting for a save"
+    >
+      <OwnedActionsMenu
+        kind="Plan"
+        name="Rain team"
+        isWorking={false}
+        variant="secondary"
+        groups={[
+          [
+            { type: "rename", onRename: noAnswer },
+            {
+              type: "action",
+              blockedReason: "Save or undo your changes first",
+              icon: appIcons.product.archived,
+              label: "Archive",
+              onSelect: () => {},
+            },
+          ],
+          [
+            {
+              type: "delete",
+              losses: "Its Pokémon and their builds go with it.",
+              onDelete: noAnswer,
+            },
+          ],
+        ]}
+      />
+    </Specimen>
+    <Specimen label="working" note="An action is on its way">
+      <OwnedActionsMenu kind="Plan" name="Sun team" isWorking groups={[]} />
+    </Specimen>
+  </>
+);
 
 const PlayTeamsDialogCover = () => (
   <OverPage className="items-center justify-center">
@@ -343,6 +421,11 @@ export const mainlineOverlaySamples: GallerySamples = {
     Cover: NameDialogCover,
     phoneHeight: 480,
     Sample: NameDialogSample,
+  },
+  "owned-actions-menu": {
+    Cover: OwnedActionsMenuCover,
+    phoneHeight: 480,
+    Sample: OwnedActionsMenuSample,
   },
   "pick-card": {
     Cover: PickCardCover,

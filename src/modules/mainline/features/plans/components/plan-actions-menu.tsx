@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useTransition } from "react";
 import { toast } from "sonner";
 
 import { appRoutes } from "@/config/routes";
@@ -9,23 +9,15 @@ import {
   PlayTeamsDialog,
   usePlayTeamsDialog,
 } from "@/modules/mainline/shared/components/play-teams-dialog";
-import { NameDialog } from "@/modules/mainline/shared/components/name-dialog";
+import {
+  type OwnedAction,
+  OwnedActionsMenu,
+} from "@/modules/mainline/shared/components/owned-actions-menu";
 import { deletePlanAction } from "@/modules/mainline/features/plans/client/delete-plan-action";
 import { readPlanFollowersAction } from "@/modules/mainline/features/plans/client/plan-followers-action";
 import { setPlanArchivedAction } from "@/modules/mainline/features/plans/client/plan-archive-action";
 import { renamePlanAction } from "@/modules/mainline/features/plans/client/plan-rename-action";
-import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
-import { ConfirmDialog } from "@/shared/components/overlays/confirm-dialog";
-import { Button } from "@/shared/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/shared/components/ui/dropdown-menu";
-import { Spinner } from "@/shared/components/ui/spinner";
-import { IconTip } from "@/shared/components/tips/icon-tip";
+import { appIcons } from "@/shared/components/labels/app-icon";
 
 export type PlanActionsPlan = {
   id: string;
@@ -40,7 +32,6 @@ type PlanActionsMenuProps = {
    * disabled while it's set.
    */
   archiveBlockedReason?: string;
-  className?: string;
   /* Where the menu sits: a card's corner, or the Planner's button row. */
   placement: "card" | "planner";
   plan: PlanActionsPlan;
@@ -61,15 +52,12 @@ type PlanActionsMenuProps = {
  */
 export const PlanActionsMenu = ({
   archiveBlockedReason,
-  className,
   onRename,
   onShare,
   placement,
   plan,
 }: PlanActionsMenuProps) => {
   const router = useRouter();
-  const [isRenameOpen, setIsRenameOpen] = useState(false);
-  const [isDeleteOpen, setIsDeleteOpen] = useState(false);
   const [isWorking, startWorking] = useTransition();
   const plays = usePlayTeamsDialog(() => readPlanFollowersAction(plan.id));
 
@@ -87,128 +75,95 @@ export const PlanActionsMenu = ({
       );
     });
 
-  const deletePlan = async () => {
-    const result = await deletePlanAction(plan.id);
+  const lookActions: OwnedAction[] = [];
 
-    if (result.status === "error") return result.message;
+  if (plan.linkedPlayCount) {
+    lookActions.push({
+      type: "action",
+      icon: appIcons.views.mainline.plays,
+      label: "See Plays",
+      onSelect: plays.show,
+    });
+  }
 
-    toast.success(`${plan.name} deleted`);
+  if (onShare) {
+    lookActions.push({
+      type: "action",
+      icon: appIcons.actions.share,
+      label: "Share",
+      onSelect: onShare,
+    });
+  }
 
-    if (placement === "planner") router.push(appRoutes.mainlinePlans);
+  const changeActions: OwnedAction[] = plan.isArchived
+    ? [
+        {
+          type: "action",
+          icon: appIcons.actions.restore,
+          label: "Restore",
+          onSelect: toggleArchived,
+        },
+      ]
+    : [
+        onRename
+          ? { type: "rename", onOpen: onRename }
+          : {
+              type: "rename",
+              placeholder: "For example, Mono Water team",
+              onRename: async (name) => {
+                const result = await renamePlanAction(plan.id, name);
 
-    return null;
-  };
+                return result.status === "error" ? result.message : null;
+              },
+            },
+        {
+          type: "action",
+          blockedReason: archiveBlockedReason,
+          icon: appIcons.product.archived,
+          label: "Archive",
+          onSelect: toggleArchived,
+        },
+      ];
 
   return (
     <>
-      <DropdownMenu>
-        <DropdownMenuTrigger
-          render={
-            <Button
-              type="button"
-              variant={placement === "card" ? "ghost" : "secondary"}
-              size="icon"
-              aria-label={`${plan.name}: more actions`}
-              disabled={isWorking}
-              className={className}
-            />
-          }
-        >
-          {isWorking ? <Spinner /> : <AppIcon icon={appIcons.actions.more} />}
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="w-auto min-w-52">
-          {plan.linkedPlayCount ? (
-            <DropdownMenuItem onClick={plays.show}>
-              <AppIcon icon={appIcons.views.mainline.plays} />
-              See Plays
-            </DropdownMenuItem>
-          ) : null}
-          {onShare ? (
-            <DropdownMenuItem onClick={onShare}>
-              <AppIcon icon={appIcons.actions.share} />
-              Share
-            </DropdownMenuItem>
-          ) : null}
-          {plan.linkedPlayCount || onShare ? <DropdownMenuSeparator /> : null}
-          {plan.isArchived ? null : (
-            <DropdownMenuItem
-              onClick={() => (onRename ? onRename() : setIsRenameOpen(true))}
-            >
-              <AppIcon icon={appIcons.actions.edit} />
-              Rename
-            </DropdownMenuItem>
-          )}
-          {/* A disabled item takes no pointer, so its reason sits on a wrapper. */}
-          <IconTip
-            label={plan.isArchived ? undefined : archiveBlockedReason}
-            trigger={
-              <div role="presentation">
-                <DropdownMenuItem
-                  disabled={Boolean(archiveBlockedReason) && !plan.isArchived}
-                  onClick={toggleArchived}
-                >
-                  <AppIcon
-                    icon={
-                      plan.isArchived
-                        ? appIcons.actions.restore
-                        : appIcons.product.archived
-                    }
-                  />
-                  {plan.isArchived ? "Restore" : "Archive"}
-                </DropdownMenuItem>
-              </div>
-            }
-          />
-          <DropdownMenuSeparator />
-          <DropdownMenuItem
-            variant="destructive"
-            onClick={() => setIsDeleteOpen(true)}
-          >
-            <AppIcon icon={appIcons.actions.clear} />
-            Delete
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
+      <OwnedActionsMenu
+        kind="Plan"
+        name={plan.name}
+        isWorking={isWorking}
+        variant={placement === "card" ? "ghost" : "secondary"}
+        groups={[
+          lookActions,
+          changeActions,
+          [
+            {
+              type: "delete",
+              losses: `Its Pokémon and their builds go with it.${
+                plan.linkedPlayCount
+                  ? ` The ${plan.linkedPlayCount === 1 ? "Play that follows it stops" : `${plan.linkedPlayCount} Plays that follow it stop`} comparing against it.`
+                  : ""
+              }`,
+              onDelete: async () => {
+                const result = await deletePlanAction(plan.id);
 
-      {isRenameOpen ? (
-        <NameDialog
-          label="Plan name"
-          placeholder="For example, Mono Water team"
-          open
-          onOpenChange={setIsRenameOpen}
-          initialName={plan.name}
-          title="Rename Plan"
-          submitLabel="Rename"
-          onSubmit={async (name) => {
-            const result = await renamePlanAction(plan.id, name);
+                if (result.status === "error") return result.message;
 
-            if (result.status === "error") return result.message;
+                if (placement === "planner") {
+                  router.push(appRoutes.mainlinePlans);
+                }
 
-            toast.success(`Renamed to ${result.name}`);
-
-            return null;
-          }}
-        />
-      ) : null}
+                return null;
+              },
+            },
+          ],
+        ]}
+      />
 
       <PlayTeamsDialog
         dialog={plays.dialog}
         title="Plays following this Plan"
         description="Each Play's team now. Open one to go to it."
         empty="No Play follows this Plan yet."
-      />
-
-      <ConfirmDialog
-        open={isDeleteOpen}
-        onOpenChange={setIsDeleteOpen}
-        title={`Delete ${plan.name}?`}
-        description={`Its Pokémon and their builds go with it.${
-          plan.linkedPlayCount
-            ? ` The ${plan.linkedPlayCount === 1 ? "Play that follows it stops" : `${plan.linkedPlayCount} Plays that follow it stop`} comparing against it.`
-            : ""
-        } This can't be undone.`}
-        confirmLabel="Delete Plan"
-        onConfirm={deletePlan}
       />
     </>
   );
