@@ -9,6 +9,7 @@ import {
 } from "@/shared/components/overlays/offline-data-dialog";
 import { useOnline } from "@/shared/hooks/use-online";
 
+import { toggleShowTips, useShowTips } from "@/shared/hooks/use-show-tips";
 import type { TrainerIcon } from "@/features/settings/types";
 import { PageBand } from "@/shared/components/page/page-band";
 import { appRoutes } from "@/config/routes";
@@ -91,6 +92,25 @@ const YouOfflineDataRow = () => {
 };
 
 /*
+ * Phones: "Show tips", which the account menu holds from 768px. It stays on
+ * as you move to other pages.
+ */
+const YouShowTipsRow = () => {
+  const showTips = useShowTips();
+
+  return (
+    <PageRowButton
+      aria-pressed={showTips}
+      className="md:hidden"
+      description="Light up what says more"
+      icon={appIcons.status.info}
+      onClick={toggleShowTips}
+      title="Show tips"
+    />
+  );
+};
+
+/*
  * You, the last tab on phones: your trainer card on the band (with your
  * title and figures where the route passes `profile`), then the pages about
  * you (Statistics, Collection, Library, Settings), your profile's sections
@@ -150,6 +170,7 @@ export const YouPage = ({
           description="Your rules and tags"
         />
         <YouOfflineDataRow />
+        <YouShowTipsRow />
         <PageRow
           href={appRoutes.settings}
           icon={appIcons.actions.settings}

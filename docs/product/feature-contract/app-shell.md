@@ -78,6 +78,13 @@ look, and both end on Log in (so neither has a Log in row). Leave the app
 leaves everything on the device as it is, and the front page then shows
 until you continue from it.
 
+**Show tips** (#434) dims the page and rings everything that says more, so
+people find the tips. The account menu has it from 768px, You has it on
+phones, and the ? key works anywhere in the app. The page keeps working:
+hover or tap a ringed thing and its tip opens as usual. It stays on from
+page to page, is never saved, and ends on Done (or Escape). With no hover
+(a touch screen) only what a tap opens is ringed.
+
 Signed out, Account is one row, Have an account?, with Log in (it
 returns to Settings). Signed in, Account shows your email with Change email (confirmed by a link Supabase
 sends; the change takes effect once it is opened), Change password and Log

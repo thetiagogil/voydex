@@ -45,6 +45,7 @@ export const HoverInfo = ({
     >
       <TooltipTrigger
         render={<div ref={field} className="min-w-0" />}
+        data-tip={card ? "hover" : undefined}
         /* A key opens the list or moves on, so the tip has had its say. */
         onKeyDown={() => setOpen(false)}
       >

@@ -161,6 +161,8 @@ const OptionTipRow = ({
 
           return cloneElement(row, rowProps);
         }}
+        /* A row of an open list, not something on the page to light. */
+        data-tip={undefined}
         onPointerEnter={notePointer}
         onPointerMove={notePointer}
         onPointerLeave={() => clearTimeout(afterScroll.current)}

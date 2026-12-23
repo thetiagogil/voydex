@@ -191,6 +191,8 @@ export const ExplanatoryTip = ({
         }
         /* In a list's row it is no control of its own: never a tab stop. */
         {...(inert ? { role: "presentation", tabIndex: -1 } : {})}
+        /* For "Show tips": whether a tap opens it, or only the pointer. */
+        data-tip={inert ? undefined : pinOnPress ? "press" : "hover"}
         /* Focus stays here while the tip shows, so the trigger reads it. */
         aria-describedby={open && !inert ? contentId : undefined}
         render={

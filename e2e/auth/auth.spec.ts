@@ -84,6 +84,7 @@ test.describe("Log in", () => {
     await expect(local.items).toHaveText([
       /^Library/,
       /^Settings/,
+      /^Show tips/,
       /^Leave the app/,
     ]);
     await page.keyboard.press("Escape");
@@ -96,6 +97,7 @@ test.describe("Log in", () => {
     await expect(online.items).toHaveText([
       /^Library/,
       /^Settings/,
+      /^Show tips/,
       /^Log out/,
     ]);
     expect(online.look).toEqual(local.look);

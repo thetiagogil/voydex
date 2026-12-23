@@ -10,6 +10,7 @@ import { AppTabBar } from "@/features/app-shell/components/navigation/app-tab-ba
 import { LogOutDialog } from "@/features/app-shell/components/log-out-dialog";
 import { MotionPreferenceMark } from "@/features/app-shell/components/motion-preference-mark";
 import { PageLeftAt } from "@/features/app-shell/components/page-left-at";
+import { ShowTipsLayer } from "@/features/app-shell/components/show-tips-layer";
 import { NavigationLinks } from "@/features/app-shell/components/navigation/navigation-links";
 import { OfflineStatus } from "@/features/app-shell/components/navigation/offline-status";
 import { SiteAccountAction } from "@/features/app-shell/components/navigation/site-account-action";
@@ -69,6 +70,7 @@ export const AppShell = ({
     >
       {isApp ? <MotionPreferenceMark /> : null}
       {isApp ? <LogOutDialog /> : null}
+      {isApp ? <ShowTipsLayer /> : null}
       {isApp ? <AppPhoneBar /> : null}
       {isApp ? (
         <AppNavbar

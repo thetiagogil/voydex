@@ -3,6 +3,7 @@
 import { Link } from "@/shared/components/actions/link";
 import { usePathname } from "next/navigation";
 
+import { toggleShowTips, useShowTips } from "@/shared/hooks/use-show-tips";
 import { useAppAccount } from "@/features/app-shell/components/app-account-provider";
 import { useWayOut } from "@/features/app-shell/client/sign-out";
 import { AccountAvatar } from "@/features/app-shell/components/navigation/account-avatar";
@@ -23,8 +24,8 @@ import {
 } from "@/shared/components/ui/dropdown-menu";
 
 /*
- * You on the top bar: your icon opens Library, Settings and the one way
- * out, nothing more (your profile lives on its page). The way out is Log
+ * You on the top bar: your icon opens Library, Settings, "Show tips" and
+ * the one way out, nothing more (your profile lives on its page). The way out is Log
  * out once you're logged in and Leave the app before that, the same row in
  * the same place, and both end on Log in, so there is no Log in row. A
  * floating layer, so it takes the float shadow and no edge. Phones reach
@@ -34,6 +35,7 @@ export const UserMenu = () => {
   const account = useAppAccount();
   const wayOut = useWayOut();
   const pathname = usePathname();
+  const showTips = useShowTips();
   const isSettingsCurrent = isCurrentLink(pathname, accountLink);
   const isLibraryCurrent = isCurrentLink(pathname, libraryLink);
 
@@ -80,6 +82,13 @@ export const UserMenu = () => {
               description="Profile, look and feel"
               leading={<AppIcon icon={appIcons.actions.settings} size="lg" />}
               title={accountLink.label}
+            />
+          </DropdownMenuItem>
+          <DropdownMenuItem onClick={toggleShowTips}>
+            <MenuOptionContent
+              description="Light up what says more, or press ?"
+              leading={<AppIcon icon={appIcons.status.info} size="lg" />}
+              title={showTips ? "Hide tips" : "Show tips"}
             />
           </DropdownMenuItem>
         </DropdownMenuGroup>

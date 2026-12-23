@@ -162,6 +162,7 @@ test.describe("Entry flow", () => {
     await expect(page.getByRole("menuitem")).toHaveText([
       /^Library/,
       /^Settings/,
+      /^Show tips/,
       /^Leave the app/,
     ]);
     await expectAccessible(page);

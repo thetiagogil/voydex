@@ -23,8 +23,20 @@ const Tooltip = ({ ...props }: TooltipPrimitive.Root.Props) => {
   return <TooltipPrimitive.Root data-slot="tooltip" {...props} />;
 };
 
-const TooltipTrigger = ({ ...props }: TooltipPrimitive.Trigger.Props) => {
-  return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" {...props} />;
+/*
+ * `data-tip` is how "Show tips" finds what says more under the pointer. A
+ * trigger with no tip to give passes it as `undefined`.
+ */
+const TooltipTrigger = ({
+  ...props
+}: TooltipPrimitive.Trigger.Props & { "data-tip"?: "hover" }) => {
+  return (
+    <TooltipPrimitive.Trigger
+      data-tip="hover"
+      data-slot="tooltip-trigger"
+      {...props}
+    />
+  );
 };
 
 /*
