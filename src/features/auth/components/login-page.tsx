@@ -16,8 +16,7 @@ import { DevAccountPicker } from "@/features/auth/components/dev-account-picker"
 import { useRememberedAuthEmail } from "@/features/auth/client/auth-email";
 import { readDevTestAccounts } from "@/features/auth/dev-test-accounts";
 import { useAuthSession } from "@/platform/local-db/account-session";
-import { Link } from "@/shared/components/actions/link";
-import { buttonVariants } from "@/shared/components/ui/button";
+import { ButtonLink } from "@/shared/components/actions/button-link";
 
 /*
  * Log in: the two ways into the app on one card. With an account, a quiet
@@ -59,16 +58,14 @@ export const LoginPage = () => {
       lede="Log in to bring your Plays to this device."
       alternative={
         <>
-          <Link
+          <ButtonLink
             href={landing}
-            className={buttonVariants({
-              className: "w-full",
-              size: "lg",
-              variant: "secondary",
-            })}
+            className="w-full"
+            size="lg"
+            variant="secondary"
           >
             Continue without an account
-          </Link>
+          </ButtonLink>
           <p className="copy-meta text-ink-2 text-center">
             Your Plays are saved on this device only.
           </p>

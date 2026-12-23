@@ -150,7 +150,7 @@ const sourceRules = [
         "intro-stages.tsx",
       ),
       path.join("src", "shared", "components", "ui", "card.tsx"),
-      path.join("src", "shared", "components", "rows", "toolbar.tsx"),
+      path.join("src", "shared", "components", "rows", "filter-toolbar.tsx"),
       path.join(
         "src",
         "features",

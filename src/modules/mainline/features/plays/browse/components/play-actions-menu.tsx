@@ -9,20 +9,14 @@ import {
   readPlayStatuses,
   type PlayStatusOption,
 } from "@/modules/mainline/features/plays/shared/client/play-statuses-reader";
+import { PlayStatusRadioGroup } from "@/modules/mainline/features/plays/shared/components/play-status-radio-group";
 import type { PlayBrowseItem } from "@/modules/mainline/features/plays/shared/types";
 import { OwnedActionsMenu } from "@/modules/mainline/shared/components/owned-actions-menu";
 import { getLocalQueryClient } from "@/platform/local-db/open-local-db";
 import { appIcons } from "@/shared/components/labels/app-icon";
 import { OverlayDialog } from "@/shared/components/overlays/overlay-dialog";
 import { Button } from "@/shared/components/ui/button";
-import {
-  Field,
-  FieldContent,
-  FieldError,
-  FieldLabel,
-  FieldSet,
-} from "@/shared/components/ui/field";
-import { RadioGroup, RadioGroupItem } from "@/shared/components/ui/radio-group";
+import { FieldError, FieldSet } from "@/shared/components/ui/field";
 import { Spinner } from "@/shared/components/ui/spinner";
 
 type PlayActionsPlay = {
@@ -104,25 +98,14 @@ const PlayStatusDialog = ({
       <div className="grid gap-4">
         {Array.isArray(statuses) ? (
           <FieldSet>
-            <RadioGroup
-              aria-label="Status"
-              value={String(value)}
+            <PlayStatusRadioGroup
+              statuses={statuses}
+              value={value}
               onValueChange={(next) => {
-                setValue(Number(next));
+                setValue(next);
                 setSaveError(null);
               }}
-            >
-              {statuses.map((status) => (
-                <FieldLabel key={status.id} className="cursor-pointer">
-                  <Field orientation="horizontal" className="min-h-12 gap-3">
-                    <RadioGroupItem value={String(status.id)} />
-                    <FieldContent>
-                      <span className="copy-strong">{status.name}</span>
-                    </FieldContent>
-                  </Field>
-                </FieldLabel>
-              ))}
-            </RadioGroup>
+            />
           </FieldSet>
         ) : typeof statuses === "string" ? null : (
           <Spinner className="text-progress size-6 justify-self-center" />

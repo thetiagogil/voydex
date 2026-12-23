@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /*
- * One component per job, and the look lives in the component. Three rules
+ * One component per job, and the look lives in the component. Four rules
  * hold it, on the app's source:
  *
  * - `layout only`: on a shared control or label (a Button, a select's
@@ -16,6 +16,10 @@
  * - `exported look`: a class string exported for others to wear (a
  *   `fooClassName`) hands a component's look to raw elements. It becomes a
  *   component, or stays inside the one component that wears it.
+ * - `borrowed look`: `buttonVariants()` on anything outside the shared
+ *   components dresses it as a button the browser check can't see (it finds
+ *   controls by their `data-control`). A link is a `ButtonLink`, anything
+ *   else a `Button`.
  *
  * Any finding fails: there is no list of known ones (#516 emptied it).
  */
@@ -32,7 +36,8 @@ const rootDir = rootArgument
   ? path.resolve(rootArgument)
   : path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 
-const primitivesDir = path.join("src", "shared", "components", "ui");
+const sharedComponentsDir = path.join("src", "shared", "components");
+const primitivesDir = path.join(sharedComponentsDir, "ui");
 /* Dev-only specimens draw mock-ups on purpose. */
 const galleryDir = path.join(
   "src",
@@ -47,6 +52,7 @@ const controlHosts = new Set([
   "BackLink",
   "Badge",
   "Button",
+  "ButtonLink",
   "Checkbox",
   "CheckboxCard",
   "ChoiceChip",
@@ -56,9 +62,11 @@ const controlHosts = new Set([
   "Input",
   "InputGroup",
   "InputGroupButton",
+  "NewPlayTrigger",
   "NumberStepper",
   "PasswordInput",
   "PickedMark",
+  "RadioCard",
   "RemovableChip",
   "ResetListButton",
   "SearchControl",
@@ -133,6 +141,34 @@ const scanFile = (file) => {
     ...new Set(stringsOf(node).flatMap(lookClassesIn)),
   ];
 
+  /* Constants of this file made by `buttonVariants()`. */
+  const buttonLooks = new Set();
+  const callsButtonVariants = (node) =>
+    Boolean(node) &&
+    ((ts.isCallExpression(node) &&
+      node.expression.getText(source) === "buttonVariants") ||
+      Boolean(ts.forEachChild(node, callsButtonVariants)));
+  const borrowsButtonLook = (node) =>
+    callsButtonVariants(node) ||
+    Boolean(
+      node &&
+      ((ts.isIdentifier(node) && buttonLooks.has(node.text)) ||
+        ts.forEachChild(node, borrowsButtonLook)),
+    );
+  const findButtonLooks = (node) => {
+    if (
+      ts.isVariableDeclaration(node) &&
+      ts.isIdentifier(node.name) &&
+      node.initializer &&
+      ts.isCallExpression(node.initializer) &&
+      callsButtonVariants(node.initializer)
+    ) {
+      buttonLooks.add(node.name.text);
+    }
+    ts.forEachChild(node, findButtonLooks);
+  };
+  findButtonLooks(source);
+
   const inPrimitives = file.startsWith(primitivesDir + path.sep);
   const sharedComponentDirs = [
     path.join("src", "shared", "components"),
@@ -161,6 +197,15 @@ const scanFile = (file) => {
         if (looks.length) {
           report("layout only", node, `<${tag}> ${looks.join(" ")}`);
         }
+      }
+
+      if (
+        !file.startsWith(sharedComponentsDir + path.sep) &&
+        !controlHosts.has(tag) &&
+        name === "className" &&
+        borrowsButtonLook(value)
+      ) {
+        report("borrowed look", node, `<${tag}> buttonVariants()`);
       }
 
       if (!isSharedComponent && rawControls.has(tag) && name === "className") {
