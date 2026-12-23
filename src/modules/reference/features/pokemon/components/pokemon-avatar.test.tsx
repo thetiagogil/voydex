@@ -29,6 +29,13 @@ describe("PokemonAvatar", () => {
     expect(markup).toContain('alt=""');
   });
 
+  it("wears a colour given to it in place of its type's", () => {
+    expect(render({})).not.toContain("--side-yours");
+    expect(render({ colour: "var(--side-yours)" })).toContain(
+      "--t:var(--side-yours)",
+    );
+  });
+
   it("has no tip without a name: there is nothing to say", () => {
     expect(render({ name: "" })).not.toContain("tooltip-trigger");
   });

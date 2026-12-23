@@ -15,20 +15,24 @@ import {
 import { Button } from "@/shared/components/ui/button";
 
 /*
- * The head of the Simulator's band, as the Team Planner's: the path back
- * with the game as a picker, then the title and Save, which moves to the
- * red bar on a phone.
+ * The head of the Simulator's band: the path back, the title with the
+ * saved setups and Save (both move to the red bar on a phone), then the
+ * game as a control of its own, since everything on the page follows it.
  */
 export const SimulatorTopSection = ({
   canSave,
   onGameChange,
   onSave,
+  onShowSaved,
+  savedCount,
   versionGameSlug,
   versionGroups,
 }: {
   canSave: boolean;
   onGameChange: (versionGameSlug: string) => void;
   onSave: () => void;
+  onShowSaved: () => void;
+  savedCount: number;
   versionGameSlug: string;
   versionGroups: PlannerVersionGroupOption[];
 }) => {
@@ -40,44 +44,48 @@ export const SimulatorTopSection = ({
       value: game.slug,
     })),
   );
-  const gameLabel =
-    options.find((option) => option.value === versionGameSlug)?.label ?? "Game";
+  const savedLabel = savedCount
+    ? `Saved setups (${savedCount})`
+    : "Saved setups";
 
   return (
     <div className="flex flex-col gap-1">
       <PageTrail
         trail={[{ href: appRoutes.mainlinePlans, label: "Planner" }]}
-        trailEnd={
-          <SelectControl
-            ariaLabel={`Game: ${gameLabel}`}
-            options={options}
-            placeholder={gameLabel}
-            searchPlaceholder="Search games"
-            triggerContent={<span className="truncate">{gameLabel}</span>}
-            value={versionGameSlug}
-            variant="trail"
-            onValueChange={(slug) => {
-              if (slug !== versionGameSlug) onGameChange(slug);
-            }}
-          />
-        }
       />
       <PageHeader
         title="Simulator"
         quietOnPhones
         description="Put any two teams from one game against each other and see who wins"
         action={
-          <Button
-            type="button"
-            className="max-md:hidden"
-            disabled={!canSave}
-            onClick={onSave}
-          >
-            Save setup
-          </Button>
+          <div className="flex flex-wrap gap-2 max-md:hidden">
+            <Button type="button" variant="secondary" onClick={onShowSaved}>
+              {savedLabel}
+            </Button>
+            <Button type="button" disabled={!canSave} onClick={onSave}>
+              Save setup
+            </Button>
+          </div>
         }
       />
+      <SelectControl
+        ariaLabel="Game"
+        className="mt-2 w-full sm:w-72"
+        options={options}
+        placeholder="Game"
+        prefix="Game"
+        searchPlaceholder="Search games"
+        value={versionGameSlug}
+        onValueChange={(slug) => {
+          if (slug !== versionGameSlug) onGameChange(slug);
+        }}
+      />
       <PhoneBarTools>
+        <PhoneBarButton
+          label={savedLabel}
+          icon={appIcons.views.mainline.library}
+          onClick={onShowSaved}
+        />
         <PhoneBarButton
           label="Save setup"
           icon={appIcons.actions.save}

@@ -14,7 +14,6 @@ import { useSimulatorAnswer } from "@/modules/mainline/features/simulator/client
 import { useSimulatorSetup } from "@/modules/mainline/features/simulator/client/use-simulator-setup";
 import {
   addPokemon,
-  clearSide,
   getAssumedLevel,
   hasWorkToLose,
   isEmptySetup,
@@ -27,14 +26,17 @@ import {
   suggestSetupName,
   withSavedSetup,
 } from "@/modules/mainline/features/simulator/data/simulator-storage";
+import { sideTitles } from "@/modules/mainline/features/simulator/data/simulator-sides";
 import {
   SimulatorMatchupsSection,
+  SimulatorPlaysSection,
   SimulatorVerdictSection,
 } from "@/modules/mainline/features/simulator/sections/simulator-answer-section";
 import { SimulatorAssumedSection } from "@/modules/mainline/features/simulator/sections/simulator-assumed-section";
 import { SimulatorBuildSheet } from "@/modules/mainline/features/simulator/sections/simulator-build-sheet";
-import { SimulatorSavedSection } from "@/modules/mainline/features/simulator/sections/simulator-saved-section";
+import { SimulatorSavedSheet } from "@/modules/mainline/features/simulator/sections/simulator-saved-sheet";
 import { SimulatorSideSection } from "@/modules/mainline/features/simulator/sections/simulator-side-section";
+import { SimulatorVersusMark } from "@/modules/mainline/features/simulator/sections/simulator-versus-mark";
 import { SimulatorSourceSheet } from "@/modules/mainline/features/simulator/sections/simulator-source-sheet";
 import { SimulatorTopSection } from "@/modules/mainline/features/simulator/sections/simulator-top-section";
 import type {
@@ -54,11 +56,7 @@ import {
 import { getGameShortName } from "@/modules/reference/features/games/utils/game-display";
 import { ConfirmDialog } from "@/shared/components/overlays/confirm-dialog";
 import { PageBand } from "@/shared/components/page/page-band";
-
-const sideTitles: Record<SimulatorSideKey, string> = {
-  theirs: "Their side",
-  yours: "Your side",
-};
+import { FoldSection } from "@/shared/components/surfaces/fold";
 
 const keepFailed = "This browser couldn't keep it. Its storage may be full.";
 
@@ -113,6 +111,7 @@ export const MainlineSimulatorPage = ({
   } | null>(null);
   const [saved, setSaved] = useState(() => readSavedSetups(trainerId));
   const [isSaveOpen, setIsSaveOpen] = useState(false);
+  const [isSavedOpen, setIsSavedOpen] = useState(false);
   /* Another game's setup waiting for a yes, as this one would go. */
   const [leavingFor, setLeavingFor] = useState<{
     sides: SimulatorSides | null;
@@ -190,16 +189,10 @@ export const MainlineSimulatorPage = ({
   const renderSide = (key: SimulatorSideKey) => (
     <SimulatorSideSection
       id={`simulator-${key}`}
-      title={sideTitles[key]}
+      sideKey={key}
       side={sides[key]}
       facts={facts}
-      onAdd={() => setFilling(key)}
-      onClear={() =>
-        changeWithUndo(
-          (current) => clearSide(current, key),
-          `${sideTitles[key]} cleared`,
-        )
-      }
+      onChange={() => setFilling(key)}
       onOpen={(index) =>
         setBuilding((last) => ({
           index,
@@ -220,6 +213,9 @@ export const MainlineSimulatorPage = ({
     );
   };
   const buildSide = building ? sides[building.key] : null;
+  /* One against one has no table of matchups to fold away. */
+  const hasMatchups =
+    sides.yours.pokemon.length > 1 || sides.theirs.pokemon.length > 1;
 
   return (
     <div className="flex flex-col gap-4 sm:gap-6">
@@ -228,6 +224,8 @@ export const MainlineSimulatorPage = ({
           canSave={!isEmptySetup(sides)}
           onGameChange={changeGame}
           onSave={() => setIsSaveOpen(true)}
+          onShowSaved={() => setIsSavedOpen(true)}
+          savedCount={saved.length}
           versionGameSlug={versionGameSlug}
           versionGroups={versionGroups}
         />
@@ -235,25 +233,39 @@ export const MainlineSimulatorPage = ({
 
       <SimulatorVerdictSection state={answer} />
 
-      <div className="grid gap-x-8 gap-y-6 lg:grid-cols-2">
+      <div className="relative grid gap-y-3 lg:grid-cols-2 lg:gap-x-14">
         {renderSide("yours")}
+        <SimulatorVersusMark between />
         {renderSide("theirs")}
+        <SimulatorVersusMark />
       </div>
 
-      <SimulatorMatchupsSection state={answer} />
+      <SimulatorPlaysSection state={answer} />
 
       {answer.status === "empty" ? null : (
-        <SimulatorAssumedSection
-          fighters={answer.fighters}
-          hasGameTrainer={sides.theirs.pokemon.some(
-            (pokemon) => pokemon.opponent,
-          )}
-          sides={sides}
-          specials={specials}
-        />
+        <FoldSection
+          id="simulator-details"
+          label={
+            hasMatchups ? "All matchups and what it assumes" : "What it assumes"
+          }
+        >
+          <div className="flex flex-col gap-4 sm:gap-6">
+            <SimulatorMatchupsSection state={answer} />
+            <SimulatorAssumedSection
+              fighters={answer.fighters}
+              hasGameTrainer={sides.theirs.pokemon.some(
+                (pokemon) => pokemon.opponent,
+              )}
+              sides={sides}
+              specials={specials}
+            />
+          </div>
+        </FoldSection>
       )}
 
-      <SimulatorSavedSection
+      <SimulatorSavedSheet
+        open={isSavedOpen}
+        onOpenChange={setIsSavedOpen}
         getGameName={getGameName}
         setups={saved}
         onOpen={openSaved}

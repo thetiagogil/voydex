@@ -5,16 +5,9 @@ import {
 } from "@/modules/mainline/features/simulator/data/simulator-answer";
 import type { SimulatorFighters } from "@/modules/mainline/features/simulator/data/simulator-battle";
 import { getAssumedLevel } from "@/modules/mainline/features/simulator/data/simulator-setup";
-import type {
-  SimulatorSideKey,
-  SimulatorSides,
-} from "@/modules/mainline/features/simulator/types";
+import { sideTitles } from "@/modules/mainline/features/simulator/data/simulator-sides";
+import type { SimulatorSides } from "@/modules/mainline/features/simulator/types";
 import { DetailSectionCard } from "@/shared/components/surfaces/detail-section-card";
-
-const sideTitles: Record<SimulatorSideKey, string> = {
-  theirs: "Their side",
-  yours: "Your side",
-};
 
 /*
  * What the answer rests on: each thing a side leaves open with the value
@@ -75,11 +68,11 @@ export const SimulatorAssumedSection = ({
     })}
     <p className="text-ink-2 copy-note md:col-span-2">
       The battle is played many times over with its own luck: damage rolls,
-      critical hits and misses. Your side always uses its strongest hit and
+      critical hits and misses. Your team always uses its strongest hit and
       sends its best answer next.{" "}
       {hasGameTrainer
-        ? "Their side keeps its order and plays the way the game's trainers do."
-        : "Their side plays the same way."}{" "}
+        ? "Their team keeps its order and plays the way the game's trainers do."
+        : "Their team plays the same way."}{" "}
       Nobody switches mid-fight or uses items from the Bag.
       {specials.length
         ? ` Only the game's own opponents use ${specials.join(" or ")}.`

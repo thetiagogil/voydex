@@ -98,10 +98,95 @@ export const describeAnswer = (chance: number) => {
   const tone = getChanceTone(chance);
 
   return tone === "ok"
-    ? "Your side should win"
+    ? "Your team should win"
     : tone === "danger"
-      ? "Their side should win"
+      ? "Their team should win"
       : "It could go either way";
+};
+
+/* One on one in a word, by the same lines: "Lokix beats Banette". */
+export const describeDuel = (chance: number) => {
+  const tone = getChanceTone(chance);
+
+  return tone === "ok"
+    ? "beats"
+    : tone === "danger"
+      ? "can't beat"
+      : "is even with";
+};
+
+/* Your best answer to one of theirs: who, and how often it wins. */
+export type BestAnswer = {
+  chance: number;
+  /* Their place on their side, and the place of yours that does best. */
+  their: number;
+  your: number;
+};
+
+/*
+ * For each of theirs, in their order: which of yours does best against it
+ * one on one. The first of yours wins a tie, as it comes out first.
+ */
+export const getBestAnswers = (duels: SimulatorAnswer["duels"]): BestAnswer[] =>
+  (duels[0] ?? []).map((_, their) => {
+    const your = duels.reduce(
+      (best, row, index) => (row[their] > duels[best][their] ? index : best),
+      0,
+    );
+
+    return { chance: duels[your][their], their, your };
+  });
+
+const listNames = (names: string[]) =>
+  new Intl.ListFormat("en", { style: "long", type: "conjunction" }).format(
+    names,
+  );
+
+/*
+ * Why the battle comes out as it does, in a sentence or two: who on your
+ * team does the most, and which of theirs nobody of yours beats one on
+ * one. A team that wins anyway hears its strength first. Null for one
+ * against one, where the answer is the whole story.
+ */
+export const describeReason = (
+  { duels, team }: SimulatorAnswer,
+  names: { theirs: string[]; yours: string[] },
+) => {
+  const theirCount = names.theirs.length;
+
+  if (theirCount === 1 && names.yours.length === 1) return null;
+
+  const unanswered = getBestAnswers(duels)
+    .filter(({ chance }) => getChanceTone(chance) === "danger")
+    .map(({ their }) => names.theirs[their]);
+  const wins = duels.map(
+    (row) => row.filter((chance) => getChanceTone(chance) === "ok").length,
+  );
+  const most = Math.max(...wins);
+
+  if (unanswered.length === theirCount) {
+    return getChanceTone(team) === "danger"
+      ? "None of yours wins one on one, and together they don't wear them down either."
+      : "None of yours wins one on one. Your team gets there by wearing them down, one after another.";
+  }
+
+  const top = most
+    ? `${names.yours[wins.indexOf(most)]} does the most: it beats ${
+        most === theirCount
+          ? `all ${theirCount} of theirs`
+          : `${most} of their ${theirCount}`
+      } one on one.`
+    : null;
+
+  if (!unanswered.length) {
+    return top ?? "Each of theirs has an even match on your team.";
+  }
+
+  const them = unanswered.length > 1 ? "them" : "it";
+
+  return getChanceTone(team) === "ok"
+    ? `${top ? `${top} ` : ""}Watch out for ${listNames(unanswered)}: nobody on your team beats ${them} one on one.`
+    : `Nobody on your team beats ${listNames(unanswered)} one on one.${top ? ` ${top}` : ""}`;
 };
 
 /* One thing the page assumed, and which Pokémon of a side it stands for. */

@@ -271,6 +271,15 @@ const IconDiscSample = () => (
         </IconDisc>
       ))}
     </Specimen>
+    <Specimen
+      label="IconDisc, paper"
+      note="A short word on the page's wall, between two teams"
+      ground="ground"
+    >
+      <IconDisc size="lg" tone="paper">
+        VS
+      </IconDisc>
+    </Specimen>
   </>
 );
 
@@ -300,6 +309,12 @@ const MeterSample = () => (
   >
     <Meter aria-label="Attack" value={80} max={150} fill="var(--calm)" />
     <Meter aria-label="Speed" value={130} max={150} fill="var(--ok)" />
+    <Meter
+      aria-label="Your team's chance to win"
+      value={35}
+      fill="var(--side-yours)"
+      rest="var(--side-theirs)"
+    />
   </Specimen>
 );
 

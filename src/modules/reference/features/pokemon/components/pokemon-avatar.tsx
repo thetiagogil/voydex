@@ -27,6 +27,7 @@ import { cn } from "@/shared/utils/cn";
 export const PokemonAvatar = ({
   art = "pokemon",
   className,
+  colour,
   decorative = false,
   detail,
   eager,
@@ -41,6 +42,11 @@ export const PokemonAvatar = ({
 }: {
   art?: "pokemon" | "portrait";
   className?: string;
+  /*
+   * A colour its disc wears in place of its type's: its side's in a battle
+   * (`var(--side-yours)`), where which team it is on matters more.
+   */
+  colour?: string;
   decorative?: boolean;
   /* The quiet words beside its name in the tip: "Lv. 48", "#006". */
   detail?: string | null;
@@ -76,6 +82,7 @@ export const PokemonAvatar = ({
       data-no-pokemon-tip={art === "portrait" ? "trainer" : noTip}
       art={art}
       className={className}
+      colour={colour}
       eager={eager}
       imageUrl={imageUrl}
       letters={letters}

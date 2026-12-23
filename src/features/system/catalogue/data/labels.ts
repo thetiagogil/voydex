@@ -112,7 +112,7 @@ export const labels: CatalogueFamily = {
       job: "An icon or letter on a round tile beside words",
       names: ["IconDisc"],
       options: [
-        "`quiet`, `band`, `count` (the inset grey with the counting blue, beside a figure) or `letter` (a letter in place of an icon)",
+        "`quiet`, `band`, `count` (the inset grey with the counting blue, beside a figure), `letter` (a letter in place of an icon) or `paper` (a short word on white, on the page's wall: the VS between two teams)",
         "`xs` 24, `sm` 32, `md` 36, `lg` 44, `xl` 48px",
       ],
       phone: "Same on a phone.",
@@ -148,7 +148,10 @@ export const labels: CatalogueFamily = {
       level: "special",
       job: "A measure on a known scale",
       names: ["Meter"],
-      options: ["Flat track, the fill in the given colour"],
+      options: [
+        "Flat track, the fill in the given colour",
+        "`rest` the other end in a colour of its own, where two sides share the bar (a battle's chance)",
+      ],
       phone: "Same on a phone.",
       never: ["`Progress` for a stat"],
     },

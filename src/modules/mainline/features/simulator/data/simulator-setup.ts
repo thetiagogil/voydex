@@ -121,9 +121,6 @@ export const swapPokemon = (
   return withSide(sides, key, { ...sides[key], pokemon });
 };
 
-export const clearSide = (sides: SimulatorSides, key: SimulatorSideKey) =>
-  withSide(sides, key, { name: null, pokemon: [] });
-
 const getTopLevel = (side: SimulatorSide) =>
   Math.max(0, ...side.pokemon.map((pokemon) => pokemon.level ?? 0));
 

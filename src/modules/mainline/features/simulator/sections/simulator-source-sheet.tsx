@@ -101,7 +101,7 @@ const TeamRow = ({
       groups={[
         {
           slots: team.members.map(({ imageUrl, name, pokemon }, index) => ({
-            disabledReason: isFull ? "This side is full" : undefined,
+            disabledReason: isFull ? "This team is full" : undefined,
             image: { name, url: imageUrl },
             label: `Add ${name}${pokemon.level ? `, level ${pokemon.level}` : ""}`,
             mark: pokemon.level ? String(pokemon.level) : "–",
@@ -153,7 +153,7 @@ export const SimulatorSourceSheet = ({
   }
 
   const isFull = count >= simulatorSideSize;
-  const side = shownSide === "yours" ? "your side" : "their side";
+  const side = shownSide === "yours" ? "your team" : "their team";
   const search = query.trim();
   const teams =
     tab === "pokemon"
@@ -191,7 +191,7 @@ export const SimulatorSourceSheet = ({
       onOpenChange={onOpenChange}
       size="lg"
       tall
-      title={shownSide === "yours" ? "Fill your side" : "Fill their side"}
+      title={shownSide === "yours" ? "Choose your team" : "Choose their team"}
       description={`Everything here is from ${gameName}, as a battle keeps to one game`}
       toolbar={
         <div className="grid gap-3">

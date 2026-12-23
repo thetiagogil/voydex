@@ -11,6 +11,11 @@ type MeterProps = {
   fill: string;
   max?: number;
   min?: number;
+  /*
+   * The rest of the bar in a colour of its own, where the scale is a pull
+   * between two sides (a battle's chance: yours, then theirs).
+   */
+  rest?: string;
   value: number;
   /* What a screen reader announces, when the bar's scale isn't the value's. */
   valueText?: string;
@@ -18,7 +23,8 @@ type MeterProps = {
 
 /*
  * A measurement on a known scale (role `meter`), drawn as v3's bar: a track
- * pressed in at the top and a fill in the given colour. For how far along
+ * pressed in at the top and a fill in the given colour, with `rest` the
+ * other side's colour where two share the scale. For how far along
  * something is, use `Progress`.
  */
 export const Meter = ({
@@ -27,6 +33,7 @@ export const Meter = ({
   fill,
   max = 100,
   min = 0,
+  rest,
   value,
   valueText,
 }: MeterProps) => {
@@ -42,6 +49,7 @@ export const Meter = ({
     >
       <MeterPrimitive.Track
         data-slot="meter-track"
+        style={rest ? { backgroundColor: rest } : undefined}
         className="bg-track relative h-3.5 overflow-hidden rounded-full"
       >
         <MeterPrimitive.Indicator

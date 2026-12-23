@@ -3,7 +3,6 @@ import { describe, expect, it } from "vitest";
 import type { SimulatorPokemon, SimulatorSourceTeam } from "../types";
 import {
   addPokemon,
-  clearSide,
   emptySides,
   getAssumedLevel,
   hasWorkToLose,
@@ -72,7 +71,8 @@ describe("a setup's sides", () => {
     expect(swapped.yours.pokemon[0]).toMatchObject({ formId: 2, level: 40 });
     expect(formIds(swapped.yours)).toEqual([2, 1, 3]);
     expect(formIds(removePokemon(swapped, "yours", 0).yours)).toEqual([1, 3]);
-    expect(isEmptySetup(clearSide(swapped, "yours"))).toBe(true);
+    expect(isEmptySetup(swapped)).toBe(false);
+    expect(isEmptySetup(emptySides())).toBe(true);
     expect(formIds(before.yours)).toEqual([1, 2, 3]);
     expect(before.yours.pokemon[1].level).toBeNull();
   });

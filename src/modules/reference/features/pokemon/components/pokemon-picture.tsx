@@ -1,6 +1,9 @@
 import type { ComponentProps } from "react";
 
-import { getPokemonTypeCssVariables } from "@/modules/reference/features/pokemon/components/pokemon-type-styles";
+import {
+  getPokemonTypeCssVariables,
+  type PokemonTypeCssVariables,
+} from "@/modules/reference/features/pokemon/components/pokemon-type-styles";
 import { isPokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { FallbackImage } from "@/shared/components/labels/fallback-image";
@@ -26,6 +29,7 @@ export const PokemonPicture = ({
   alt,
   art = "pokemon",
   className,
+  colour,
   eager = false,
   ground = "tint",
   imageUrl,
@@ -38,6 +42,8 @@ export const PokemonPicture = ({
   alt: string;
   art?: "pokemon" | "portrait";
   className?: string;
+  /* A colour to tint it in place of a type's, such as its side's in a battle. */
+  colour?: string;
   /* Loads at once and ahead of the rest, for a picture in view when the page opens. */
   eager?: boolean;
   ground?: "tint" | "white";
@@ -49,9 +55,13 @@ export const PokemonPicture = ({
 }) => (
   <span
     {...props}
-    style={getPokemonTypeCssVariables(
-      tintSlug && isPokemonTypeSlug(tintSlug) ? tintSlug : null,
-    )}
+    style={
+      colour
+        ? ({ "--t": colour } satisfies PokemonTypeCssVariables)
+        : getPokemonTypeCssVariables(
+            tintSlug && isPokemonTypeSlug(tintSlug) ? tintSlug : null,
+          )
+    }
     className={cn(
       "grid aspect-square place-items-center overflow-hidden",
       pokemonPictureShapeClassNames[shape],

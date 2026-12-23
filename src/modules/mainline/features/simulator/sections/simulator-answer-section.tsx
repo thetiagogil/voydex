@@ -4,15 +4,24 @@ import type { SimulatorAnswerState } from "@/modules/mainline/features/simulator
 import {
   describeAnswer,
   describeChance,
+  describeDuel,
+  describeReason,
   formatChance,
+  getBestAnswers,
   getChanceTone,
 } from "@/modules/mainline/features/simulator/data/simulator-answer";
 import type { SimulatorFighter } from "@/modules/mainline/features/simulator/data/simulator-battle";
+import {
+  sideColours,
+  sideTitles,
+} from "@/modules/mainline/features/simulator/data/simulator-sides";
+import type { SimulatorSideKey } from "@/modules/mainline/features/simulator/types";
 import { PokemonAvatar } from "@/modules/reference/features/pokemon/components/pokemon-avatar";
 import { TextLink } from "@/shared/components/actions/text-link";
 import { DetailSectionCard } from "@/shared/components/surfaces/detail-section-card";
 import { Alert, AlertDescription } from "@/shared/components/ui/alert";
 import { Badge } from "@/shared/components/ui/badge";
+import { Card, CardContent } from "@/shared/components/ui/card";
 import { Meter } from "@/shared/components/ui/meter";
 import {
   Table,
@@ -24,26 +33,61 @@ import {
 } from "@/shared/components/ui/table";
 import { cn } from "@/shared/utils/cn";
 
-const toneFills = {
-  danger: "var(--danger)",
-  neutral: "var(--mute)",
-  ok: "var(--ok)",
-} as const;
+const sideInkClassNames: Record<SimulatorSideKey, string> = {
+  theirs: "text-side-theirs-ink",
+  yours: "text-side-yours-ink",
+};
 
-const FighterPicture = ({ fighter }: { fighter: SimulatorFighter }) => (
+/* A Pokémon of the battle, small, on its side's colour. */
+const FighterPicture = ({
+  className = "size-9",
+  fighter,
+  noTip,
+  side,
+}: {
+  className?: string;
+  fighter: SimulatorFighter;
+  /* Its name and level stand beside it. */
+  noTip?: "shown";
+  side: SimulatorSideKey;
+}) => (
   <PokemonAvatar
-    className="size-9"
+    className={className}
+    colour={sideColours[side]}
     imageUrl={fighter.form.imageUrl}
     name={fighter.name}
     detail={`Lv. ${fighter.side.pokemon.level}`}
     typeSlugs={fighter.form.types.map((type) => type.slug)}
+    noTip={noTip}
   />
 );
 
+/* One end of the bar: whose it is and its chance. */
+const VerdictEnd = ({
+  chance,
+  side,
+}: {
+  chance: number;
+  side: SimulatorSideKey;
+}) => (
+  <p
+    aria-hidden
+    className={cn(
+      "flex flex-col",
+      sideInkClassNames[side],
+      side === "theirs" && "col-start-3 items-end text-right",
+    )}
+  >
+    <span className="copy-label">{sideTitles[side]}</span>
+    <span className="figure tabular-nums">{formatChance(chance)}</span>
+  </p>
+);
+
 /*
- * Who wins, first on the page so it stays in view as you build: the whole
- * battle's chance, in a figure, in words and as a bar. A change to the
- * setup keeps the last answer, faded, until the new one is in.
+ * Who wins, first on the page so it stays in view as you build: one bar
+ * pulled between the two teams' colours with each one's chance at its end,
+ * the answer in words, and why. A change to the setup keeps the last
+ * answer, faded, until the new one is in.
  */
 export const SimulatorVerdictSection = ({
   state: { answer, retry, status },
@@ -51,81 +95,180 @@ export const SimulatorVerdictSection = ({
   state: SimulatorAnswerState;
 }) => {
   const isWorking = status === "working";
+  const reason = answer
+    ? describeReason(answer, {
+        theirs: answer.fighters.theirs.map((fighter) => fighter.name),
+        yours: answer.fighters.yours.map((fighter) => fighter.name),
+      })
+    : null;
+
+  return (
+    <section aria-labelledby="simulator-verdict">
+      <h2 id="simulator-verdict" className="sr-only">
+        Who wins
+      </h2>
+      <Card>
+        <CardContent>
+          {status === "failed" ? (
+            <Alert variant="destructive">
+              <AlertDescription>
+                The battle couldn&apos;t be worked out.{" "}
+                <TextLink tone="inherit" onClick={retry}>
+                  Try again
+                </TextLink>
+              </AlertDescription>
+            </Alert>
+          ) : (
+            <div
+              aria-busy={isWorking}
+              className={cn(
+                "grid grid-cols-[auto_minmax(0,1fr)_auto] items-end gap-x-4 gap-y-3 transition-opacity motion-reduce:transition-none",
+                isWorking && answer && "opacity-60",
+              )}
+            >
+              {answer ? (
+                <>
+                  <VerdictEnd side="yours" chance={answer.team} />
+                  <VerdictEnd side="theirs" chance={1 - answer.team} />
+                  <Meter
+                    aria-label="Your team's chance to win"
+                    className="col-span-3"
+                    fill={sideColours.yours}
+                    rest={sideColours.theirs}
+                    /* Never so far to one end that a team's colour is gone. */
+                    value={Math.min(
+                      Math.max(Math.round(answer.team * 100), 4),
+                      96,
+                    )}
+                    valueText={describeChance(answer.team)}
+                  />
+                </>
+              ) : null}
+              <p
+                role="status"
+                className={cn(
+                  "text-ink copy-body col-span-3",
+                  answer &&
+                    "sm:col-span-1 sm:col-start-2 sm:row-start-1 sm:pb-1 sm:text-center",
+                )}
+              >
+                {answer ? (
+                  <>
+                    <b className="font-extrabold">
+                      {describeAnswer(answer.team)}
+                    </b>
+                    <span className="sr-only">
+                      . Your team wins {describeChance(answer.team)} of the
+                      time.
+                    </span>
+                  </>
+                ) : isWorking ? (
+                  "Playing the battle"
+                ) : (
+                  "Put at least one Pokémon on each side to find out."
+                )}
+              </p>
+              {reason ? (
+                <p className="text-ink-2 copy-note col-span-3">{reason}</p>
+              ) : null}
+            </div>
+          )}
+        </CardContent>
+      </Card>
+    </section>
+  );
+};
+
+const isOneAgainstOne = (answer: NonNullable<SimulatorAnswerState["answer"]>) =>
+  answer.fighters.yours.length === 1 && answer.fighters.theirs.length === 1;
+
+/*
+ * How it plays out: for each of theirs, the one of yours that does best
+ * against it one on one, the two facing each other in their teams' colours.
+ * One against one has nothing to add to the answer itself, so it isn't here.
+ */
+export const SimulatorPlaysSection = ({
+  state: { answer, status },
+}: {
+  state: SimulatorAnswerState;
+}) => {
+  if (!answer || status === "failed" || isOneAgainstOne(answer)) return null;
 
   return (
     <DetailSectionCard
-      title="Who wins"
-      aside={isWorking ? "Playing the battle" : "Your side's chance"}
+      title="How it plays out"
+      description="Your best answer to each of theirs, one on one"
     >
-      {status === "failed" ? (
-        <Alert variant="destructive">
-          <AlertDescription>
-            The battle couldn&apos;t be worked out.{" "}
-            <TextLink tone="inherit" onClick={retry}>
-              Try again
-            </TextLink>
-          </AlertDescription>
-        </Alert>
-      ) : (
-        <div
-          aria-busy={isWorking}
-          className={cn(
-            "grid items-center gap-x-6 gap-y-3 transition-opacity motion-reduce:transition-none sm:grid-cols-[auto_minmax(0,1fr)]",
-            isWorking && answer && "opacity-60",
-          )}
-        >
-          {answer ? (
-            <p
-              aria-hidden
-              className="figure text-select-ink min-w-24 tabular-nums"
-            >
-              {formatChance(answer.team)}
-            </p>
-          ) : null}
-          <div className={cn("grid gap-2", !answer && "sm:col-span-2")}>
-            <p role="status" className="text-ink copy-body">
-              {answer ? (
-                <>
-                  <b className="font-extrabold">
-                    {describeAnswer(answer.team)}.
-                  </b>{" "}
-                  Your side wins {describeChance(answer.team)} of the time.
-                </>
-              ) : isWorking ? (
-                "Playing the battle"
-              ) : (
-                "Put at least one Pokémon on each side to find out."
-              )}
-            </p>
-            <Meter
-              aria-label="Your side's chance to win"
-              fill={toneFills[getChanceTone(answer?.team ?? 0.5)]}
-              value={Math.round((answer?.team ?? 0) * 100)}
-              valueText={answer ? describeChance(answer.team) : "Not known yet"}
-            />
-          </div>
-        </div>
-      )}
+      <ul
+        aria-busy={status === "working"}
+        className={cn(
+          "grid gap-3 transition-opacity motion-reduce:transition-none sm:grid-cols-2 lg:grid-cols-3",
+          status === "working" && "opacity-60",
+        )}
+      >
+        {getBestAnswers(answer.duels).map(({ chance, their, your }) => {
+          const yours = answer.fighters.yours[your];
+          const theirs = answer.fighters.theirs[their];
+
+          return (
+            <li key={their}>
+              <Card variant="inset" size="sm" className="h-full">
+                <CardContent className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-start gap-2 text-center">
+                  <span className="flex min-w-0 flex-col items-center gap-1">
+                    <FighterPicture
+                      fighter={yours}
+                      side="yours"
+                      className="size-14"
+                      noTip="shown"
+                    />
+                    <span className="text-ink copy-label wrap-anywhere">
+                      {yours.name}
+                    </span>
+                  </span>
+                  <span className="flex flex-col items-center gap-1 pt-3">
+                    <Badge variant={getChanceTone(chance)}>
+                      <span aria-hidden className="tabular-nums">
+                        {formatChance(chance)}
+                      </span>
+                      <span className="sr-only">
+                        wins {describeChance(chance)},
+                      </span>
+                    </Badge>
+                    <span className="text-ink-2 copy-note">
+                      {describeDuel(chance)}
+                    </span>
+                  </span>
+                  <span className="flex min-w-0 flex-col items-center gap-1">
+                    <FighterPicture
+                      fighter={theirs}
+                      side="theirs"
+                      className="size-14"
+                      noTip="shown"
+                    />
+                    <span className="text-ink copy-label wrap-anywhere">
+                      {theirs.name}
+                    </span>
+                  </span>
+                </CardContent>
+              </Card>
+            </li>
+          );
+        })}
+      </ul>
     </DetailSectionCard>
   );
 };
 
 /*
- * Every matchup one on one, yours down the side and theirs across the top.
- * One against one has nothing to add to the answer itself, so it isn't here.
+ * Every matchup one on one, yours down the side and theirs across the top:
+ * the long version of How it plays out, for checking a result.
  */
 export const SimulatorMatchupsSection = ({
   state: { answer, status },
 }: {
   state: SimulatorAnswerState;
 }) => {
-  if (
-    !answer ||
-    status === "failed" ||
-    (answer.fighters.yours.length === 1 && answer.fighters.theirs.length === 1)
-  ) {
-    return null;
-  }
+  if (!answer || status === "failed" || isOneAgainstOne(answer)) return null;
 
   return (
     <DetailSectionCard
@@ -152,7 +295,7 @@ export const SimulatorMatchupsSection = ({
                   className="px-0.5 text-center"
                 >
                   <span className="inline-flex justify-center">
-                    <FighterPicture fighter={fighter} />
+                    <FighterPicture fighter={fighter} side="theirs" />
                   </span>
                 </TableHead>
               ))}
@@ -163,7 +306,7 @@ export const SimulatorMatchupsSection = ({
               <TableRow key={row}>
                 <TableHead scope="row" className="px-0 py-1.5 align-middle">
                   <span className="flex min-w-0 items-center gap-2">
-                    <FighterPicture fighter={fighter} />
+                    <FighterPicture fighter={fighter} side="yours" />
                     <span
                       aria-hidden
                       className="text-ink copy-label truncate max-sm:hidden"

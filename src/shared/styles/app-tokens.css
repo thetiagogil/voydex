@@ -85,6 +85,14 @@
   --calm: #2a6fd6;
   --calm-ink: #1d4f9c;
   --calm-soft: #e1ecfb;
+  /*
+   * A battle's two sides, as the first two games: yours in the blue, theirs
+   * in the red. Only where two teams face each other (the Simulator).
+   */
+  --side-yours: var(--calm);
+  --side-yours-ink: var(--calm-ink);
+  --side-theirs: var(--action);
+  --side-theirs-ink: var(--action-ink);
   /* A move's kind in the colours players know from the games. */
   --move-physical: #e4572e;
   --move-special: #3a86dc;
@@ -280,6 +288,10 @@
   --color-calm: var(--calm);
   --color-calm-ink: var(--calm-ink);
   --color-calm-soft: var(--calm-soft);
+  --color-side-yours: var(--side-yours);
+  --color-side-yours-ink: var(--side-yours-ink);
+  --color-side-theirs: var(--side-theirs);
+  --color-side-theirs-ink: var(--side-theirs-ink);
   --color-move-physical: var(--move-physical);
   --color-move-special: var(--move-special);
   --color-move-status: var(--move-status);
