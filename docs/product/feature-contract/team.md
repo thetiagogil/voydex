@@ -47,14 +47,14 @@ menu. A link may name the member to open on
 team card does).
 
 A Pokémon has **one sheet** (`TeamMemberSheet`), with a view and an edit
-state under one head, and it swaps between them in place. The view reads what
-the panel beside the roster does: battle forms, facts, moves, notes and
-latest moments. Where there is room for that panel, only Edit opens the
-sheet. Without it, a card opens the sheet: on its view on a tablet, on its
-edit on a phone, whose More, then Battle forms, swaps to the view. A Pokémon
-that has left the team has only the view. On a phone every change saves as it
-is made, with Undo in the footer. Elsewhere the edit is a form that waits for
-Save.
+state, and it swaps between them in place. The view is what the panel beside
+the roster shows, big art included: battle forms, facts, moves, notes and
+latest moments. The edit has a small head, so its fields start higher. Where
+there is room for that panel, only Edit opens the sheet. Without it, a card
+opens the sheet: on its view on a tablet, on its edit on a phone, whose More,
+then Battle forms, swaps to the view. A Pokémon that has left the team has
+only the view. On a phone every change saves as it is made, with Undo in the
+footer. Elsewhere the edit is a form that waits for Save.
 
 When a roster or slot workflow exposes a detailed position, all twelve possible
 positions use the same compact row geometry across occupied, selected,

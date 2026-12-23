@@ -12,30 +12,39 @@ import type {
   MemberBattle,
   MemberBattleForm,
 } from "@/modules/reference/features/pokemon/data/battle-mechanics";
+import { getItemImageUrl } from "@/modules/reference/features/items/data/item-images";
 import { GenderIcon } from "@/modules/reference/features/pokemon/components/gender-icon";
+import { NatureEffect } from "@/modules/reference/features/pokemon/components/nature-effect";
 import { PokemonTypeList } from "@/modules/reference/features/pokemon/components/pokemon-type-list";
 import { getPokemonTypeCssVariables } from "@/modules/reference/features/pokemon/components/pokemon-type-styles";
 import { isPokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { ExplanatoryTip } from "@/shared/components/tips/explanatory-tip";
 import { FallbackImage } from "@/shared/components/labels/fallback-image";
+import { ItemIcon } from "@/shared/components/labels/item-icon";
+import { Alert, AlertDescription } from "@/shared/components/ui/alert";
+import { cn } from "@/shared/utils/cn";
 
 import {
+  getBattleMoves,
   getShownTeamMember,
+  getTeamMemberFacts,
   getTeamMemberGender,
   getTeamMemberMeta,
   getTeamMemberPosition,
+  getTeamMoves,
 } from "./team-member-model";
-import { TeamMemberRecord } from "./team-member-record";
+import { TeamMemberMoves } from "./team-member-moves";
+import { TipNamed } from "@/shared/components/tips/tip-parts";
 import { FactRow } from "@/shared/components/surfaces/fact-row";
 
 /*
- * The selected Pokémon in the panel beside the roster: its art on the
- * type's tint (lively), with the shiny tag top left and its actions top
- * right, then a quiet record of who it is, what it knows and where you met
- * it. Where the game has battle forms, a form menu on its art shows one
- * (Mega, Primal, Gigantamax): the art, types, ability and moves become the
- * form's. The member itself stays its stored form. Its sheet's view draws
- * the same record (`TeamMemberRecord`) under the sheet's head.
+ * The selected Pokémon: its art on the type's tint (lively), with the shiny
+ * tag top left and its actions top right, then a quiet record of who it is,
+ * what it knows and where you met it. Where the game has battle forms, a
+ * form menu on its art shows one (Mega, Primal, Gigantamax): the art, types,
+ * ability and moves become the form's, with a note when what it holds or
+ * knows can't reach it. The member itself stays its stored form.
  */
 export const TeamMemberProfile = ({
   actions,
@@ -46,6 +55,7 @@ export const TeamMemberProfile = ({
   member,
   notice,
   title,
+  toolbar,
 }: {
   /* Icon buttons in the art's top right corner (Edit, Open in Codex). */
   actions?: ReactNode;
@@ -55,6 +65,11 @@ export const TeamMemberProfile = ({
   battleForm?: MemberBattleForm | null;
   /* The form menu, in the art's bottom right corner. */
   formMenu?: ReactNode;
+  /*
+   * Under the art in place of `actions` and `formMenu`, such as in a phone's
+   * sheet, where the close button sits over the art's corner.
+   */
+  toolbar?: ReactNode;
   mechanics: GameMechanicsProfile;
   member: MainlinePlayTeamMember;
   /* A note under its types, such as the rules it breaks. */
@@ -68,11 +83,21 @@ export const TeamMemberProfile = ({
     types.primaryType && isPokemonTypeSlug(types.primaryType.slug)
       ? types.primaryType.slug
       : null;
+  const facts = getTeamMemberFacts(member, mechanics, battleForm);
   const gender = getTeamMemberGender(member, mechanics);
+  const moves = battleForm?.maxMoves
+    ? getBattleMoves(battleForm.maxMoves)
+    : getTeamMoves(member.moves);
+  const zMoves = battle?.zCrystal && !battleForm ? battle.zMoves : null;
 
   return (
     <div style={getPokemonTypeCssVariables(primaryType)} className="min-w-0">
-      <div className="type-tint relative -mx-2 -mt-1.5 mb-4.5 grid h-62.5 place-items-center overflow-hidden rounded-lg">
+      <div
+        className={cn(
+          "type-tint relative -mx-2 -mt-1.5 grid h-62.5 place-items-center overflow-hidden rounded-lg",
+          toolbar ? "mb-3" : "mb-4.5",
+        )}
+      >
         <span
           aria-hidden
           className="absolute size-52.5 rounded-full bg-white/55"
@@ -102,6 +127,11 @@ export const TeamMemberProfile = ({
           className="relative size-42.5 sm:size-55"
         />
       </div>
+      {toolbar ? (
+        <div className="mb-4.5 flex flex-wrap items-center justify-between gap-2">
+          {toolbar}
+        </div>
+      ) : null}
 
       {title}
       <FactRow
@@ -124,13 +154,115 @@ export const TeamMemberProfile = ({
         badgeSize="lg"
         className="flex-wrap gap-2"
       />
-      <TeamMemberRecord
-        battle={battle}
-        battleForm={battleForm}
-        mechanics={mechanics}
-        member={member}
-        notice={notice}
-      />
+      {battleForm?.warning ? (
+        <Alert role="status" variant="warning" className="mt-4.5">
+          <AppIcon icon={appIcons.status.warning} />
+          <AlertDescription className="text-pretty">
+            {battleForm.warning}
+          </AlertDescription>
+        </Alert>
+      ) : null}
+      {notice}
+
+      {[
+        facts.filter((fact) => fact.section !== "met"),
+        facts.filter((fact) => fact.section === "met"),
+      ].map((group, index) =>
+        group.length ? (
+          <dl
+            key={index === 0 ? "details" : "met"}
+            className={cn(
+              "grid gap-x-4 gap-y-4 sm:grid-cols-2",
+              index === 0 ? "mt-5 pt-4.5" : "mt-3.5",
+            )}
+          >
+            {group.map((fact) => (
+              <div key={fact.label} className="min-w-0">
+                <dt className="text-ink-2 copy-label flex h-5 items-center gap-1.5">
+                  {fact.label}
+                </dt>
+                <dd
+                  className={cn(
+                    "text-15 mt-0.5 flex min-h-6 items-center gap-2 wrap-break-word",
+                    fact.empty ? "text-ink-3 font-semibold" : "font-extrabold",
+                  )}
+                >
+                  {fact.item ? (
+                    <ItemIcon
+                      kind={fact.item.kind}
+                      name={fact.value}
+                      src={getItemImageUrl(fact.item.slug)}
+                    />
+                  ) : null}
+                  {fact.detail || fact.info ? (
+                    <span className="min-w-0">
+                      <ExplanatoryTip
+                        content={
+                          <TipNamed
+                            leading={
+                              fact.item ? (
+                                <ItemIcon
+                                  kind={fact.item.kind}
+                                  name={fact.value}
+                                  src={getItemImageUrl(fact.item.slug)}
+                                />
+                              ) : undefined
+                            }
+                            name={fact.value}
+                            sub={fact.label}
+                          >
+                            {fact.detail ?? fact.info}
+                          </TipNamed>
+                        }
+                      >
+                        {fact.value}
+                      </ExplanatoryTip>
+                    </span>
+                  ) : (
+                    <span className="min-w-0">{fact.value}</span>
+                  )}
+                </dd>
+                {fact.nature ? (
+                  <dd className="mt-0.5">
+                    <NatureEffect
+                      increased={fact.nature.increased}
+                      decreased={fact.nature.decreased}
+                      size="label"
+                    />
+                  </dd>
+                ) : null}
+                {/* One line, so a long effect never moves the rows below; the name opens it all. */}
+                {fact.detail ? (
+                  <dd className="text-ink-2 copy-meta h-5 truncate leading-5">
+                    {fact.detail}
+                  </dd>
+                ) : null}
+              </div>
+            ))}
+          </dl>
+        ) : null,
+      )}
+
+      {moves.length ? (
+        <TeamMemberMoves
+          moves={moves}
+          title={battleForm?.maxMoves ? "Max Moves" : "Moves"}
+        />
+      ) : null}
+
+      {zMoves && battle?.zCrystal ? (
+        <TeamMemberMoves
+          empty={`None of its moves can use ${battle.zCrystal.name}.`}
+          moves={getBattleMoves(zMoves)}
+          title={`Z-Moves with ${battle.zCrystal.name}`}
+        />
+      ) : null}
+
+      {member.personal_notes ? (
+        <p className="tile text-ink-2 copy-body mt-4.5 leading-relaxed">
+          “{member.personal_notes}”
+        </p>
+      ) : null}
     </div>
   );
 };

@@ -1148,8 +1148,8 @@ layout. The look is the same Center look.
   a row, More holds the rest, and every fact saves the moment it is picked
   (a typed one when it is left), so there is no Save and no Review
   changes. Its footer says the last change with Undo, as a toast would sit
-  under the sheet. The same sheet's view state reads the record under the
-  same head: More's Battle forms swaps to it in place, and a past member
+  under the sheet. The same sheet's view state is the panel's profile, big
+  art and all: More's Battle forms swaps to it in place, and a past member
   has only that.
 - **Plan and Analysis on a phone have no page title**: the Team tab's row
   already names them, as it does the Roster. Plan pins one row (which

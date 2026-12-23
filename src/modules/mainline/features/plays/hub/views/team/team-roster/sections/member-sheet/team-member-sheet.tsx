@@ -13,7 +13,6 @@ import {
 import { getTeamMemberEditorSupport } from "@/modules/mainline/features/plays/shared/utils/team-member-editor-model";
 import { pokemonSheetHead } from "@/modules/mainline/shared/components/pokemon-sheet-head";
 import type { GameMechanicsProfile } from "@/modules/reference/features/games/domain/game-mechanics";
-import { GenderIcon } from "@/modules/reference/features/pokemon/components/gender-icon";
 import { PokemonTypeList } from "@/modules/reference/features/pokemon/components/pokemon-type-list";
 import {
   battleFormMechanics,
@@ -21,11 +20,8 @@ import {
 } from "@/modules/reference/features/pokemon/data/battle-mechanics";
 import { isPokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
 import { NumberStepper } from "@/shared/components/fields/number-stepper";
-import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
-import { StatusBadge } from "@/shared/components/labels/status-badge";
 import { OverlaySheet } from "@/shared/components/overlays/overlay-sheet";
 import { FactRow } from "@/shared/components/surfaces/fact-row";
-import { Badge } from "@/shared/components/ui/badge";
 import { FieldError } from "@/shared/components/ui/field";
 
 import { useSheetChangeReport } from "../../client/use-sheet-change-report";
@@ -45,16 +41,13 @@ import { TeamMemberEditorReview } from "../editor/team-member-editor-review";
 import { TeamMemberActions } from "../selected-pokemon/team-member-actions";
 import {
   canEditTeamMember,
-  getShownTeamMember,
-  getTeamMemberGender,
   getTeamMemberMeta,
-  getTeamMemberPosition,
 } from "../selected-pokemon/team-member-model";
 import {
   TeamMemberMoments,
   type TeamMemberMomentsData,
 } from "../selected-pokemon/team-member-moments";
-import { TeamMemberRecord } from "../selected-pokemon/team-member-record";
+import { TeamMemberProfile } from "../selected-pokemon/team-member-profile";
 import { useBattleFormPick } from "../selected-pokemon/use-battle-form-pick";
 import { DraftFooter, LastChangeFooter } from "./team-member-edit-footer";
 import { TeamMemberEditForm } from "./team-member-edit-form";
@@ -64,12 +57,13 @@ import { TeamMemberQuickActions } from "./team-member-quick-actions";
 export type TeamMemberSheetState = "edit" | "view";
 
 /*
- * A Pokémon of yours, in one sheet with two states under one head. `view`
- * reads what it has recorded, its battle forms and its latest moments; one
- * that has left the team has only this. `edit` changes it: on a phone
- * (`savesAtOnce`) every fact saves the moment it changes, and the footer
- * says the last change with Undo; elsewhere it is a form whose changes can
- * be reviewed and wait for Save. The state swaps in place.
+ * A Pokémon of yours, in one sheet with two states. `view` is what the panel
+ * beside the roster shows, under its big art: what it has recorded, its
+ * battle forms and its latest moments; one that has left the team has only
+ * this. `edit` changes it, under a small head: on a phone (`savesAtOnce`)
+ * every fact saves the moment it changes, and the footer says the last
+ * change with Undo; elsewhere it is a form whose changes can be reviewed and
+ * wait for Save. The state swaps in place.
  */
 export const TeamMemberSheet = ({
   battle,
@@ -187,43 +181,12 @@ export const TeamMemberSheet = ({
     quick.commit("notes");
   };
 
-  /* Its view reads as the battle form picked, its edit as it is stored. */
-  const shownForm = isEditing ? null : battleForm;
-  const shown = getShownTeamMember(member, shownForm);
-  const types = shownForm ?? member;
-  const gender = getTeamMemberGender(member, mechanics);
-  const headFacts = isEditing
-    ? savesAtOnce
-      ? /* Its level is on the card already, to change. */
-        [getTeamMemberIdentity(member)]
-      : getTeamMemberMeta(member)
-    : [
-        ...getTeamMemberMeta(shown),
-        gender ? <GenderIcon key="gender" gender={gender} labelled /> : null,
-        /* The place says it is in reserve; only leaving needs the badge. */
-        canEdit ? null : (
-          <StatusBadge key="position" dot={false}>
-            {getTeamMemberPosition(member)}
-          </StatusBadge>
-        ),
-        member.is_shiny ? (
-          <Badge key="shiny" variant="paper" size="sm" className="type-ink">
-            <AppIcon icon={appIcons.product.shiny} />
-            Shiny
-          </Badge>
-        ) : null,
-      ];
+  const headFacts = savesAtOnce
+    ? /* Its level is on the card already, to change. */
+      [getTeamMemberIdentity(member)]
+    : getTeamMemberMeta(member);
 
-  const headActions = !isEditing ? (
-    <div className="flex flex-wrap items-center justify-between gap-2">
-      {renderFormMenu() ?? <span />}
-      <TeamMemberActions
-        member={member}
-        onEdit={() => onStateChange("edit")}
-        versionGroupSlug={versionGroupSlug}
-      />
-    </div>
-  ) : savesAtOnce ? (
+  const headActions = savesAtOnce ? (
     <div className="flex items-center justify-between gap-3">
       <label htmlFor={`${id}-level`} className="copy-strong">
         Level
@@ -251,11 +214,9 @@ export const TeamMemberSheet = ({
   );
 
   const viewBody = (
-    <TeamMemberRecord
+    <TeamMemberProfile
       battle={battle}
       battleForm={battleForm}
-      /* The head's own space is over it: its first part adds none. */
-      className="*:first:mt-0 *:first:pt-0"
       mechanics={mechanics}
       member={member}
       notice={
@@ -264,6 +225,22 @@ export const TeamMemberSheet = ({
           warnings={warnings}
           className="mt-4.5"
         />
+      }
+      title={
+        /* The sheet's own (hidden) title names it; this one is for the eye. */
+        <h3 aria-hidden className="title-page wrap-break-word">
+          {name}
+        </h3>
+      }
+      toolbar={
+        <>
+          {renderFormMenu() ?? <span />}
+          <TeamMemberActions
+            member={member}
+            onEdit={() => onStateChange("edit")}
+            versionGroupSlug={versionGroupSlug}
+          />
+        </>
       }
     />
   );
@@ -341,13 +318,15 @@ export const TeamMemberSheet = ({
       step={state}
       tall={savesAtOnce && canEdit}
       title={name}
+      /* The view draws the name under its art, as the panel does. */
+      titleHidden={!isEditing}
       description={canEdit ? getTeamMemberPlaceLabel(member) : undefined}
       meta={
         <div className="grid gap-2">
           <FactRow as="p" className="text-ink-2 copy-note" facts={headFacts} />
           <PokemonTypeList
-            primaryType={types.primaryType}
-            secondaryType={types.secondaryType}
+            primaryType={member.primaryType}
+            secondaryType={member.secondaryType}
             badgeDisplay="icon-label"
             badgeSize="sm"
             className="flex gap-1.5"
@@ -355,15 +334,19 @@ export const TeamMemberSheet = ({
         </div>
       }
       headBleed
-      head={pokemonSheetHead({
-        actions: headActions,
-        imageUrl: getPlayTeamMemberImageUrl(shown),
-        name,
-        type:
-          types.primaryType && isPokemonTypeSlug(types.primaryType.slug)
-            ? types.primaryType.slug
-            : null,
-      })}
+      head={
+        isEditing
+          ? pokemonSheetHead({
+              actions: headActions,
+              imageUrl: getPlayTeamMemberImageUrl(member),
+              name,
+              type:
+                member.primaryType && isPokemonTypeSlug(member.primaryType.slug)
+                  ? member.primaryType.slug
+                  : null,
+            })
+          : undefined
+      }
       footer={
         !isEditing ? undefined : savesAtOnce ? (
           <LastChangeFooter last={last} />
