@@ -8,6 +8,11 @@ import { cn } from "@/shared/utils/cn";
 
 type PageHeaderProps = {
   action?: ReactNode;
+  /*
+   * A small action, such as a select: from `sm` up it keeps its one row and
+   * a long line beside it wraps instead.
+   */
+  actionKeepsRow?: boolean;
   className?: string;
   description?: ReactNode;
   /* For a section or region labelled by this heading. */
@@ -41,6 +46,7 @@ type PageHeaderProps = {
  */
 export const PageHeader = ({
   action,
+  actionKeepsRow = false,
   className,
   description,
   headingId,
@@ -87,7 +93,12 @@ export const PageHeader = ({
           <p className="text-ink-2 copy-body mt-1 max-w-3xl">{note}</p>
         ) : null}
       </div>
-      <div className="flex min-w-0 flex-wrap items-center gap-3 empty:hidden sm:ml-auto">
+      <div
+        className={cn(
+          "flex min-w-0 flex-wrap items-center gap-3 empty:hidden sm:ml-auto",
+          actionKeepsRow && "sm:shrink-0",
+        )}
+      >
         <PageHeadTool />
         {action}
       </div>
