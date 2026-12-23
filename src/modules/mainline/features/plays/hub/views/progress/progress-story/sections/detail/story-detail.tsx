@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { MilestoneMarker } from "@/modules/mainline/features/plays/shared/components/milestone-marker";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { IconDisc } from "@/shared/components/labels/icon-disc";
 import { OverlaySheet } from "@/shared/components/overlays/overlay-sheet";
 import { SheetSection } from "@/shared/components/overlays/sheet-section";
 import { Button } from "@/shared/components/ui/button";
@@ -196,9 +197,9 @@ export const StoryDetail = ({
       typeSlug={milestone.typeSlug}
     />
   ) : (
-    <span className="bg-surface-2 text-ink-2 grid size-12 shrink-0 place-items-center rounded-full">
+    <IconDisc size="xl">
       <AppIcon icon={appIcons.product.location} />
-    </span>
+    </IconDisc>
   );
   const body: ReactNode = reportInPlace ? (
     report

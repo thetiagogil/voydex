@@ -5,8 +5,7 @@ import { useSyncExternalStore } from "react";
 import { readHasPlays, readSignedIn } from "@/config/front-door";
 import { appRoutes } from "@/config/routes";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
-import { Link } from "@/shared/components/actions/link";
-import { buttonVariants } from "@/shared/components/ui/button";
+import { ButtonLink } from "@/shared/components/actions/button-link";
 
 const subscribe = () => () => undefined;
 
@@ -21,10 +20,7 @@ export const StartAction = () => {
   const hasPlays = useSyncExternalStore(subscribe, readHasPlays, () => false);
 
   return (
-    <Link
-      href={appRoutes.mainline}
-      className={buttonVariants({ className: "max-sm:w-full", size: "lg" })}
-    >
+    <ButtonLink href={appRoutes.mainline} className="max-sm:w-full" size="lg">
       {hasPlays ? (
         <>
           <AppIcon icon={appIcons.actions.continue} inline="start" />
@@ -33,7 +29,7 @@ export const StartAction = () => {
       ) : (
         "Start a Play"
       )}
-    </Link>
+    </ButtonLink>
   );
 };
 

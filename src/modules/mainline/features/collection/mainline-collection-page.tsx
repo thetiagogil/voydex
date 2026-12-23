@@ -1,4 +1,4 @@
-import { Link } from "@/shared/components/actions/link";
+import { ButtonLink } from "@/shared/components/actions/button-link";
 
 import { appRoutes } from "@/config/routes";
 import { CollectionViewSwitch } from "@/modules/mainline/features/collection/components/collection-view-switch";
@@ -15,7 +15,6 @@ import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { EmptyState } from "@/shared/components/surfaces/empty-state";
 import { PageBand } from "@/shared/components/page/page-band";
 import { PageHeader } from "@/shared/components/page/page-header";
-import { buttonVariants } from "@/shared/components/ui/button";
 
 type MainlineCollectionPageProps = {
   data: CollectionPageData;
@@ -112,12 +111,9 @@ export const MainlineCollectionPage = ({
               title="No favourites yet"
               description="Tap the heart on any Pokémon in the Codex and it waits for you here."
               action={
-                <Link
-                  href={appRoutes.codexPokemon}
-                  className={buttonVariants()}
-                >
+                <ButtonLink href={appRoutes.codexPokemon}>
                   Browse the Codex
-                </Link>
+                </ButtonLink>
               }
             />
           </>
@@ -157,7 +153,7 @@ export const MainlineCollectionPage = ({
               title="Nothing here yet"
               description="Every game you play gets a place here, with your Plays of it."
               action={
-                <NewPlayTrigger className={buttonVariants()}>
+                <NewPlayTrigger>
                   <AppIcon icon={appIcons.actions.create} inline="start" />
                   Start a Play
                 </NewPlayTrigger>
@@ -202,15 +198,14 @@ export const MainlineCollectionPage = ({
             description="Every Pokémon that joins one of your teams gets a place here, with the Plays it was part of."
             action={
               data.latestPlayId ? (
-                <Link
+                <ButtonLink
                   href={appRoutes.mainlinePlayTeamAdd(data.latestPlayId)}
-                  className={buttonVariants()}
                 >
                   <AppIcon icon={appIcons.actions.create} inline="start" />
                   Add to your team
-                </Link>
+                </ButtonLink>
               ) : (
-                <NewPlayTrigger className={buttonVariants()}>
+                <NewPlayTrigger>
                   <AppIcon icon={appIcons.actions.create} inline="start" />
                   Start a Play
                 </NewPlayTrigger>
