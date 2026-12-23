@@ -640,6 +640,11 @@
   /* v3's wiggle: the team's Pokémon waiting to be tapped as the one replaced. */
   --animate-wiggle: wiggle 1.4s ease-in-out infinite;
   /*
+   * A map's lit places (where a Pokémon is found) fading out and back in,
+   * as the games' own Pokédex map blinks them.
+   */
+  --animate-map-glow: map-glow 2.4s ease-in-out infinite;
+  /*
    * The front page's shelf of games drifting by: two copies of the row slide
    * one copy's width, so it never ends. Slow enough to read as a picture.
    */
@@ -677,6 +682,16 @@
   @keyframes shelf-drift {
     to {
       transform: translateX(-50%);
+    }
+  }
+
+  @keyframes map-glow {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.35;
     }
   }
 

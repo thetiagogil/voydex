@@ -1,0 +1,320 @@
+import { describe, expect, it } from "vitest";
+
+import type { RegionMap } from "@/modules/reference/features/maps/types";
+
+import type {
+  StoryMilestone,
+  StoryPlace,
+  StoryScope,
+  StorySection,
+} from "../types";
+import {
+  buildStoryMap,
+  getStoryMapPokemonPlaces,
+  isStoryMapTopMilestone,
+} from "./story-map-model";
+import type { StoryPlacePokemonGroup } from "./story-place-pokemon";
+
+const town: StoryPlace = { id: 1, name: "First Town" };
+const road: StoryPlace = { id: 2, name: "Route 1" };
+const city: StoryPlace = { id: 3, name: "Second City" };
+const gym: StoryPlace = { id: 4, name: "Second Gym" };
+const tower: StoryPlace = { id: 5, name: "Old Tower" };
+const cave: StoryPlace = { id: 6, name: "Far Cave" };
+
+const slugs = new Map([
+  [town.id, "first-town"],
+  [road.id, "route-1"],
+  [city.id, "second-city"],
+  [gym.id, "second-gym"],
+  [tower.id, "old-tower"],
+  [cave.id, "far-cave"],
+]);
+
+const map: RegionMap = {
+  frame: [0, 0, 10, 10],
+  hills: [],
+  land: [],
+  name: "Test",
+  places: {
+    "far-cave": { at: [8, 8], kind: "spot" },
+    "first-town": { at: [1, 1], kind: "town" },
+    "old-tower": { inside: "second-city", kind: "inside" },
+    "route-1": {
+      kind: "route",
+      roads: [
+        [
+          [1, 1],
+          [5, 1],
+        ],
+      ],
+    },
+    "second-city": { at: [5, 1], kind: "town" },
+    "second-gym": { inside: "second-city", kind: "inside" },
+  },
+  slug: "test",
+  trees: [],
+  waves: [],
+};
+
+const milestone = (
+  id: number,
+  overrides: Partial<StoryMilestone> = {},
+): StoryMilestone =>
+  ({
+    badge: null,
+    id,
+    isCompleted: false,
+    name: `Milestone ${id}`,
+    opensAfter: null,
+    place: null,
+    prerequisites: [],
+    sequence: id,
+    typeSlug: "story",
+    ...overrides,
+  }) as StoryMilestone;
+
+const group = (formId: number): StoryPlacePokemonGroup => ({
+  pokemon: [
+    {
+      formId,
+      handover: null,
+      levels: null,
+      name: `Pokémon ${formId}`,
+      slug: `pokemon-${formId}`,
+      typeSlugs: [],
+    },
+  ],
+  way: "Tall grass",
+  waySlug: "tall-grass",
+});
+
+/* A story: leave the town, walk the road, win the gym in the city. */
+const scope = ({
+  milestones,
+  placePokemon = [],
+  steps = [town, road, city],
+}: {
+  milestones: StoryMilestone[];
+  placePokemon?: [number, StoryPlacePokemonGroup[]][];
+  steps?: StoryPlace[];
+}): StoryScope => {
+  const section: StorySection = {
+    chapterKind: "main-story",
+    completedCount: 0,
+    id: 1,
+    milestones,
+    name: "Main Story",
+    playsInAnyOrder: false,
+    slug: "main-story",
+    totalCount: milestones.length,
+  };
+  const last = milestones.at(-1)?.id ?? null;
+
+  return {
+    nextMilestone: milestones.find((item) => !item.isCompleted) ?? null,
+    placePokemon: new Map(placePokemon),
+    sections: [section],
+    steps: steps.map((place, index) => ({
+      battleId: null,
+      id: index + 1,
+      /* The road and the towns lead to the last milestone. */
+      milestoneId: index === steps.length - 1 ? last : null,
+      note: null,
+      place,
+    })),
+  } as unknown as StoryScope;
+};
+
+describe("buildStoryMap", () => {
+  it("gives no map when a place of the story is not on any", () => {
+    expect(
+      buildStoryMap(
+        scope({ milestones: [milestone(1, { place: gym })] }),
+        new Map([...slugs, [town.id, "somewhere-else"]]),
+        [map],
+      ),
+    ).toBeNull();
+  });
+
+  it("gathers a milestone inside a town onto the town", () => {
+    const storyMap = buildStoryMap(
+      scope({ milestones: [milestone(1, { place: gym })] }),
+      slugs,
+      [map],
+    );
+
+    expect(
+      storyMap?.places.map((place) => [
+        place.slug,
+        place.milestones.map((item) => item.id),
+      ]),
+    ).toEqual([
+      ["first-town", []],
+      ["route-1", []],
+      ["second-city", [1]],
+    ]);
+    expect(storyMap?.slugByPlaceId.get(gym.id)).toBe("second-city");
+  });
+
+  it("keeps a choice and a legendary off the map", () => {
+    const storyMap = buildStoryMap(
+      scope({
+        milestones: [
+          milestone(1, { place: town, typeSlug: "decision" }),
+          milestone(2, { place: gym, typeSlug: "legendary" }),
+          milestone(3, { place: gym, typeSlug: "gym" }),
+        ],
+      }),
+      slugs,
+      [map],
+    );
+
+    expect(
+      storyMap?.places.flatMap((place) =>
+        place.milestones.map((item) => item.id),
+      ),
+    ).toEqual([3]);
+  });
+
+  it("marks a place walked once a milestone there is recorded", () => {
+    const storyMap = buildStoryMap(
+      scope({
+        milestones: [
+          milestone(1, { isCompleted: true, place: town }),
+          milestone(2, { place: gym }),
+        ],
+      }),
+      slugs,
+      [map],
+    );
+
+    expect(storyMap?.places.map((place) => [place.slug, place.walked])).toEqual(
+      [
+        ["first-town", true],
+        ["route-1", false],
+        ["second-city", false],
+      ],
+    );
+  });
+
+  it("stands you at your next objective's place", () => {
+    expect(
+      buildStoryMap(
+        scope({
+          milestones: [
+            milestone(1, { isCompleted: true, place: town }),
+            milestone(2, { place: gym }),
+          ],
+        }),
+        slugs,
+        [map],
+      )?.hereSlug,
+    ).toBe("second-city");
+  });
+
+  it("stands you at the last recorded place once the story is done", () => {
+    expect(
+      buildStoryMap(
+        scope({
+          milestones: [
+            milestone(1, { isCompleted: true, place: town }),
+            milestone(2, { isCompleted: true, place: gym }),
+          ],
+        }),
+        slugs,
+        [map],
+      )?.hereSlug,
+    ).toBe("second-city");
+  });
+
+  it("opens a place with the visit the route has for it", () => {
+    const storyMap = buildStoryMap(
+      scope({ milestones: [milestone(1, { place: gym })] }),
+      slugs,
+      [map],
+    );
+
+    expect(
+      storyMap?.places.find((place) => place.slug === "route-1")?.entry?.place,
+    ).toEqual(road);
+  });
+
+  it("draws a place only a milestone names, with no visit of its own", () => {
+    const storyMap = buildStoryMap(
+      scope({
+        milestones: [
+          milestone(1, { place: gym }),
+          milestone(2, { place: cave }),
+        ],
+      }),
+      slugs,
+      [map],
+    );
+    const drawn = storyMap?.places.find((place) => place.slug === "far-cave");
+
+    expect(drawn?.entry).toBeNull();
+    expect(drawn?.milestones.map((item) => item.id)).toEqual([2]);
+  });
+
+  it("lists a place inside a town that has Pokémon of its own", () => {
+    const storyMap = buildStoryMap(
+      scope({
+        milestones: [
+          milestone(1, { place: gym }),
+          milestone(2, { place: tower }),
+        ],
+        placePokemon: [[tower.id, [group(92)]]],
+      }),
+      slugs,
+      [map],
+    );
+
+    expect(
+      storyMap?.places
+        .find((place) => place.slug === "second-city")
+        ?.inner.map(({ place }) => place.name),
+    ).toEqual(["Old Tower"]);
+  });
+});
+
+describe("getStoryMapPokemonPlaces", () => {
+  it("names every drawn place a Pokémon is found at, and the place inside it", () => {
+    const story = scope({
+      milestones: [
+        milestone(1, { place: gym }),
+        milestone(2, { place: tower }),
+      ],
+      placePokemon: [
+        [road.id, [group(19), group(16)]],
+        [tower.id, [group(92), group(19)]],
+        [town.id, [group(16)]],
+      ],
+    });
+    const storyMap = buildStoryMap(story, slugs, [map]);
+
+    expect(storyMap && getStoryMapPokemonPlaces(storyMap, story, 19)).toEqual([
+      { names: ["Route 1"], slug: "route-1" },
+      { names: ["Old Tower"], slug: "second-city" },
+    ]);
+    expect(storyMap && getStoryMapPokemonPlaces(storyMap, story, 150)).toEqual(
+      [],
+    );
+  });
+});
+
+describe("isStoryMapTopMilestone", () => {
+  it("is a badge or the League", () => {
+    expect(
+      isStoryMapTopMilestone(
+        milestone(1, {
+          badge: { imageUrl: null, type: "rock" },
+        }),
+      ),
+    ).toBe(true);
+    expect(isStoryMapTopMilestone(milestone(2, { typeSlug: "champion" }))).toBe(
+      true,
+    );
+    expect(isStoryMapTopMilestone(milestone(3))).toBe(false);
+  });
+});

@@ -14,6 +14,7 @@ import { Switch } from "@/shared/components/ui/switch";
 
 import type { StoryScope } from "../../types";
 import { useStoryHidesRecorded } from "../route/use-story-hides-recorded";
+import type { StoryView } from "../map/use-story-view";
 import { FactRow } from "@/shared/components/surfaces/fact-row";
 
 const getPercent = (scope: StoryScope) =>
@@ -28,6 +29,11 @@ type StoryPageHeadProps = {
   scope: StoryScope;
   scopes: StoryScope[];
   showsPlaces?: boolean;
+  /*
+   * The List and Map switch (#109), where the scope's region has a map. On
+   * the map Hide recorded has nothing to hide, so it steps aside.
+   */
+  view?: { onChange: (view: StoryView) => void; value: StoryView } | null;
   /*
    * The stamp card, beside Hide recorded from 1024px up. The line never wraps
    * there: a long row of stamps scrolls inside its card instead.
@@ -123,6 +129,41 @@ const StoryPhoneOptions = ({
   );
 };
 
+/* Story as a list or on the map, as one switch. */
+export const StoryViewSwitch = ({
+  className,
+  fullWidth = false,
+  onChange,
+  value,
+}: {
+  className?: string;
+  fullWidth?: boolean;
+  onChange: (view: StoryView) => void;
+  value: StoryView;
+}) => (
+  <SegmentedControl
+    ariaLabel="Story view"
+    className={className}
+    fullWidth={fullWidth}
+    onValueChange={onChange}
+    options={[
+      {
+        icon: <AppIcon icon={appIcons.views.display.list} />,
+        label: "List",
+        value: "list",
+      },
+      {
+        icon: <AppIcon icon={appIcons.views.display.map} />,
+        label: "Map",
+        value: "map",
+      },
+    ]}
+    size="sm"
+    value={value}
+    variant="segment"
+  />
+);
+
 /*
  * The Story page head: one line of progress for the open scope, and a pill
  * for each scope when the game has DLC. A phone drops it (the red bar names
@@ -159,14 +200,23 @@ export const StoryPageHead = (props: StoryPageHeadProps) => {
       action={
         <div className="flex min-w-0 flex-wrap items-center gap-6 sm:ml-auto lg:flex-nowrap">
           {props.stamps}
-          <label className="text-ink-2 copy-meta flex shrink-0 cursor-pointer items-center gap-2">
-            <Switch
-              size="sm"
-              checked={hidesRecorded}
-              onCheckedChange={setHidesRecorded}
+          {props.view?.value === "map" ? null : (
+            <label className="text-ink-2 copy-meta flex shrink-0 cursor-pointer items-center gap-2">
+              <Switch
+                size="sm"
+                checked={hidesRecorded}
+                onCheckedChange={setHidesRecorded}
+              />
+              Hide recorded
+            </label>
+          )}
+          {props.view ? (
+            <StoryViewSwitch
+              className="shrink-0"
+              onChange={props.view.onChange}
+              value={props.view.value}
             />
-            Hide recorded
-          </label>
+          ) : null}
           {scopes.length > 1 ? (
             <SegmentedControl
               ariaLabel="Story scope"

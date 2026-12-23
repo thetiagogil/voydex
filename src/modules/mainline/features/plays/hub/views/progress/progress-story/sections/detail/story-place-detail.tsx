@@ -16,6 +16,7 @@ import { StoryMilestoneBattles } from "./story-milestone-battles";
 import {
   StoryPokemonByWay,
   StoryPokemonFaces,
+  type StoryPokemonFind,
 } from "./story-place-pokemon-list";
 
 /*
@@ -30,6 +31,7 @@ import {
 export const StoryPlaceDetail = ({
   battles,
   compact,
+  find,
   note,
   onBattleSelect,
   place,
@@ -37,6 +39,8 @@ export const StoryPlaceDetail = ({
 }: {
   battles: StoryMatchupBattle[];
   compact: boolean;
+  /* On Story's map: each Pokémon is a pick that lights where it is found. */
+  find?: StoryPokemonFind;
   /* What happens there, in full. */
   note: string | null;
   onBattleSelect: (battle: StoryMatchupBattle) => void;
@@ -72,12 +76,17 @@ export const StoryPlaceDetail = ({
           ) : undefined
         }
       >
+        {find && glance.length ? (
+          <p className="text-ink-3 copy-note">
+            Pick one to see on the map where it is found.
+          </p>
+        ) : null}
         {!glance.length ? (
           <p className="text-ink-3 copy-note">No wild Pokémon here.</p>
         ) : compact ? (
-          <StoryPokemonFaces pokemon={glance} />
+          <StoryPokemonFaces find={find} pokemon={glance} />
         ) : (
-          <StoryPokemonByWay groups={pokemon} />
+          <StoryPokemonByWay find={find} groups={pokemon} />
         )}
       </SheetSection>
       {compact && glance.length ? (

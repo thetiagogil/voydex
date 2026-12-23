@@ -1,0 +1,171 @@
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it } from "vitest";
+
+import type { RegionMap as RegionMapData } from "../types";
+import { RegionMap, type RegionMapPlaceView } from "./region-map";
+
+const map: RegionMapData = {
+  frame: [0, 0, 10, 10],
+  hills: [],
+  land: [],
+  name: "Test",
+  places: {
+    cave: { at: [8, 8], kind: "spot" },
+    "route-1": {
+      kind: "route",
+      roads: [
+        [
+          [1, 1],
+          [5, 1],
+        ],
+      ],
+    },
+    "route-2": {
+      kind: "route",
+      roads: [
+        [
+          [5, 1],
+          [5, 8],
+        ],
+      ],
+    },
+    town: { at: [1, 1], kind: "town" },
+    tunnel: {
+      kind: "tunnel",
+      roads: [
+        [
+          [1, 1],
+          [1, 8],
+        ],
+      ],
+    },
+  },
+  slug: "test",
+  trees: [],
+  waves: [],
+};
+
+const places: RegionMapPlaceView[] = [
+  {
+    id: "place-town",
+    marks: [
+      {
+        key: "badge",
+        label: "First Badge, recorded",
+        node: <i>badge</i>,
+        onSelect: () => {},
+        selected: false,
+      },
+    ],
+    name: "First Town",
+    slug: "town",
+    walked: true,
+  },
+  { name: "Route 1", slug: "route-1", walked: true },
+  { name: "Route 2", slug: "route-2", walked: false },
+  { name: "Far Cave", slug: "cave", walked: false },
+];
+
+const render = (
+  props: Partial<Parameters<typeof RegionMap>[0]> = {},
+  shown = places,
+) =>
+  renderToStaticMarkup(
+    <RegionMap
+      label="Test map"
+      map={map}
+      onPlaceSelect={() => {}}
+      places={shown}
+      selectedSlug={null}
+      {...props}
+    />,
+  );
+
+describe("RegionMap", () => {
+  it("names the map and makes each place of the story a button", () => {
+    const markup = render();
+
+    expect(markup).toContain('aria-label="Test map"');
+    expect(markup).toContain('aria-label="Route 1, passed"');
+    expect(markup).toContain('aria-label="Route 2"');
+    expect(markup).toContain('aria-label="First Badge, recorded"');
+    expect(markup).toContain("Far Cave");
+  });
+
+  it("draws the roads you've walked in blue and leaves the rest white", () => {
+    const markup = render();
+
+    expect(markup).toContain('data-walked="route-1"');
+    expect(markup).not.toContain('data-walked="route-2"');
+  });
+
+  it("leaves a place the story doesn't name without a button", () => {
+    expect(render()).not.toContain('data-map-place="tunnel"');
+  });
+
+  it("marks the open road and wears its name", () => {
+    const markup = render({ selectedSlug: "route-2" });
+
+    expect(markup).toContain('data-picked="route-2"');
+    expect(markup).toContain('data-map-tag="route-2"');
+    expect(markup).not.toContain('data-map-tag="route-1"');
+  });
+
+  it("lights a Pokémon's places and names the lit roads", () => {
+    const markup = render({ litSlugs: new Set(["route-1", "cave"]) });
+
+    expect(markup).toContain('data-lit="route-1"');
+    expect(markup).toContain('data-lit="cave"');
+    expect(markup).not.toContain('data-lit="route-2"');
+    expect(markup).toContain('data-map-tag="route-1"');
+  });
+
+  it("drops the lit roads' names once they would crowd", () => {
+    const many = Array.from({ length: 9 }, (_, index) => `road-${index}`);
+    const crowded: RegionMapData = {
+      ...map,
+      places: Object.fromEntries(
+        many.map((slug, index) => [
+          slug,
+          {
+            kind: "route" as const,
+            roads: [
+              [
+                [1, index + 0.5],
+                [9, index + 0.5],
+              ],
+            ],
+          },
+        ]),
+      ),
+    };
+
+    expect(
+      render(
+        { litSlugs: new Set(many), map: crowded },
+        many.map((slug) => ({ name: slug, slug, walked: false })),
+      ),
+    ).not.toContain("data-map-tag");
+  });
+
+  it("stands you over the place you are at and says so on it", () => {
+    const markup = render({
+      here: { label: "you are here", node: <i>you</i>, slug: "cave" },
+    });
+
+    expect(markup).toContain('data-map-here="cave"');
+    expect(markup).toContain("Far Cave<span");
+    expect(markup).toContain(", you are here");
+  });
+
+  it("opens what is inside a town from its tags", () => {
+    expect(
+      render({}, [
+        {
+          ...places[0],
+          tags: [{ key: "tower", label: "Old Tower", onSelect: () => {} }],
+        },
+      ]),
+    ).toContain("Old Tower</button>");
+  });
+});

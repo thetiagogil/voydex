@@ -239,6 +239,8 @@ export type MainlinePlayProgressStoryData = {
   formTypeSlugs: Record<number, PokemonTypeSlug[]>;
   milestones: StoryMilestoneSource[];
   placePokemon: StoryPlacePokemonSource[];
+  /* Every roadmap and milestone place's slug by its id, which finds it on a map. */
+  placeSlugs: [number, string][];
   steps: StoryRoadmapStepSource[];
   snapshotEvents: StorySnapshotEventSource[];
   /*

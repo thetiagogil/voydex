@@ -14,7 +14,58 @@ import {
   appIcons,
   type AppIconComponent,
 } from "@/shared/components/labels/app-icon";
+import { PictureChoice } from "@/shared/components/choices/picture-choice";
+import { FallbackImage } from "@/shared/components/labels/fallback-image";
 import { FactRow } from "@/shared/components/surfaces/fact-row";
+import { PokemonTip } from "@/modules/reference/features/pokemon/components/pokemon-tip";
+import { getPokemonTypeCssVariables } from "@/modules/reference/features/pokemon/components/pokemon-type-styles";
+
+/*
+ * On Story's map a place's Pokémon are picks (#109): the picked one's
+ * places light up on the map, and picking it again puts them out.
+ */
+export type StoryPokemonFind = {
+  formId: number | null;
+  onPick: (pokemon: { formId: number; name: string }) => void;
+};
+
+/* One Pokémon to pick, its places lit on the map while it is pressed. */
+const StoryPokemonPick = ({
+  find,
+  pokemon,
+  tipRows,
+}: {
+  find: StoryPokemonFind;
+  pokemon: Pick<StoryPlacePokemon, "formId" | "name" | "slug" | "typeSlugs">;
+  tipRows?: { chip: string | null; name: string }[];
+}) => (
+  <PokemonTip
+    pokemon={{
+      imageUrl: imageOf(pokemon),
+      name: pokemon.name,
+      rows: tipRows,
+      typeSlugs: pokemon.typeSlugs,
+    }}
+    trigger={
+      <PictureChoice
+        label={`Where to find ${pokemon.name}`}
+        picked={find.formId === pokemon.formId}
+        tint
+        onClick={() => find.onPick(pokemon)}
+        style={getPokemonTypeCssVariables(
+          pokemon.typeSlugs.find(isPokemonTypeSlug) ?? null,
+        )}
+      >
+        <FallbackImage
+          data-no-pokemon-tip="covered"
+          src={imageOf(pokemon)}
+          name={pokemon.name}
+          className="size-full object-contain"
+        />
+      </PictureChoice>
+    }
+  />
+);
 
 const imageOf = (pokemon: { name: string; slug: string }) =>
   getPokemonFormImageUrl({ name: pokemon.name, slug: pokemon.slug }, "sm");
@@ -103,15 +154,27 @@ export const getStoryPokemonSets = (
  * types as icons and facts on three lines beside a bigger picture, so a
  * place's types read at a glance and two still fit side by side on a phone.
  */
-const StoryPokemonLine = ({ pokemon }: { pokemon: StoryPlacePokemon }) => (
+const StoryPokemonLine = ({
+  find,
+  pokemon,
+}: {
+  find?: StoryPokemonFind;
+  pokemon: StoryPlacePokemon;
+}) => (
   <li className="flex min-w-0 items-center gap-3">
-    <PokemonAvatar
-      className="size-14 shrink-0"
-      decorative
-      imageUrl={imageOf(pokemon)}
-      name={pokemon.name}
-      typeSlugs={pokemon.typeSlugs}
-    />
+    {find ? (
+      <span className="shrink-0">
+        <StoryPokemonPick find={find} pokemon={pokemon} />
+      </span>
+    ) : (
+      <PokemonAvatar
+        className="size-14 shrink-0"
+        decorative
+        imageUrl={imageOf(pokemon)}
+        name={pokemon.name}
+        typeSlugs={pokemon.typeSlugs}
+      />
+    )}
     <span className="grid min-w-0 gap-0.5">
       <b className="text-ink copy-strong truncate">{pokemon.name}</b>
       <span className="flex gap-1">
@@ -134,8 +197,10 @@ const StoryPokemonLine = ({ pokemon }: { pokemon: StoryPlacePokemon }) => (
  * saying who and when, said once for the ones that share it.
  */
 export const StoryPokemonByWay = ({
+  find,
   groups,
 }: {
+  find?: StoryPokemonFind;
   groups: StoryPlacePokemonGroup[];
 }) => (
   <div className="grid gap-6">
@@ -156,7 +221,11 @@ export const StoryPokemonByWay = ({
             ) : null}
             <ul className="grid grid-cols-2 gap-x-4 gap-y-2">
               {set.pokemon.map((pokemon) => (
-                <StoryPokemonLine key={pokemon.formId} pokemon={pokemon} />
+                <StoryPokemonLine
+                  key={pokemon.formId}
+                  find={find}
+                  pokemon={pokemon}
+                />
               ))}
             </ul>
           </div>
@@ -177,20 +246,30 @@ const toTipRows = (pokemon: StoryPlacePokemonWays) =>
  * what levels.
  */
 export const StoryPokemonFaces = ({
+  find,
   pokemon,
 }: {
+  find?: StoryPokemonFind;
   pokemon: StoryPlacePokemonWays[];
 }) => (
   <ul className="flex flex-wrap gap-2">
     {pokemon.map((entry) => (
       <li key={entry.formId}>
-        <PokemonAvatar
-          className="size-11"
-          imageUrl={imageOf(entry)}
-          name={entry.name}
-          tipRows={toTipRows(entry)}
-          typeSlugs={entry.typeSlugs}
-        />
+        {find ? (
+          <StoryPokemonPick
+            find={find}
+            pokemon={entry}
+            tipRows={toTipRows(entry)}
+          />
+        ) : (
+          <PokemonAvatar
+            className="size-11"
+            imageUrl={imageOf(entry)}
+            name={entry.name}
+            tipRows={toTipRows(entry)}
+            typeSlugs={entry.typeSlugs}
+          />
+        )}
       </li>
     ))}
   </ul>
