@@ -1,15 +1,22 @@
 import { PageHeader } from "@/shared/components/page/page-header";
 import { SegmentedControl } from "@/shared/components/choices/segmented-control";
+import { SelectControl } from "@/shared/components/fields/select-control";
 
 import type { MainlinePlayCollectibleGroup } from "../../types";
-import { getCollectibleGroupCounts } from "../../utils/collectibles-progress-model";
+import {
+  getCollectibleGroupCounts,
+  getCollectibleGroupOptions,
+} from "../../utils/collectibles-progress-model";
 import { FactRow } from "@/shared/components/surfaces/fact-row";
+
+/* More collectibles than this don't fit on one row beside the title. */
+const MOST_PILLS = 2;
 
 /*
  * The page head, as Pokédex's: the collectible's name, one line of progress
  * (how much is found and how many areas are complete), what completing the
- * set rewards, and a pill for each collectible the game tracks when there is
- * more than one.
+ * set rewards, and which collectible to show when the game tracks more than
+ * one: a pill each for two, a select for more.
  */
 export const CollectiblesPageHead = ({
   areaCount,
@@ -27,6 +34,11 @@ export const CollectiblesPageHead = ({
   stateByEntryId: ReadonlyMap<number, boolean>;
 }) => {
   const counts = getCollectibleGroupCounts({ group, stateByEntryId });
+  const picker = {
+    ariaLabel: "Collectible",
+    onValueChange: (value: string) => onGroupChange(Number(value)),
+    value: String(group.id),
+  };
 
   return (
     <PageHeader
@@ -68,14 +80,20 @@ export const CollectiblesPageHead = ({
         ) : null
       }
       className="pt-0 sm:pt-0"
+      actionKeepsRow
       action={
-        groups.length > 1 ? (
+        groups.length > MOST_PILLS ? (
+          <SelectControl
+            {...picker}
+            options={getCollectibleGroupOptions({ groups, stateByEntryId })}
+            placeholder={group.name}
+            size="sm"
+            variant="ghost"
+          />
+        ) : groups.length > 1 ? (
           <SegmentedControl
-            ariaLabel="Collectible"
+            {...picker}
             selectedTone="strong"
-            phoneScroll
-            className="sm:ml-auto"
-            onValueChange={(value) => onGroupChange(Number(value))}
             options={groups.map((candidate) => {
               const candidateCounts = getCollectibleGroupCounts({
                 group: candidate,
@@ -88,7 +106,6 @@ export const CollectiblesPageHead = ({
                 value: String(candidate.id),
               };
             })}
-            value={String(group.id)}
           />
         ) : null
       }
