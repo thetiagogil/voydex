@@ -325,7 +325,11 @@ test.describe("Story battles", () => {
     );
     const watch = report.getByRole("button", { name: "Watch the battle" });
     await watch.click();
-    const replay = page.getByRole("dialog", { name: "Against Brock" });
+    /* Beside the route it opens in a dialog of its own; on a phone it takes the sheet. */
+    const back = page.getByRole("button", { name: "Back to Brock" });
+    const replay = page
+      .getByRole("dialog")
+      .filter({ has: page.getByRole("heading", { name: "Against Brock" }) });
 
     /* It opens on both sides coming out, with the win chance, and plays by itself. */
     await expect(replay).toContainText("You win almost every time");
@@ -340,7 +344,7 @@ test.describe("Story battles", () => {
     /* The end: Brock's two are out, and yours is still standing. */
     await replay.getByRole("button", { name: "Skip to the end" }).click();
     await expect(replay).toContainText(
-      "Squirtle uses a Water move. It hits for 4×",
+      /Squirtle uses Water move\s*Takes \d+% HP\s*4×/,
     );
     await expect(replay).toContainText("Onix faints.");
     await expect(replay).toContainText(/You win with \d+% of its HP left\./);
@@ -360,9 +364,17 @@ test.describe("Story battles", () => {
     await expect(replay).toContainText("Squirtle wins almost every time");
     await expectAccessible(page);
 
-    /* Closing it goes back to the report, on the button that opened it. */
-    await replay.getByRole("button", { name: "Close" }).click();
-    await expect(replay).toBeHidden();
+    /* The way out goes back to the report, on the button that opened it. */
+    if (await back.isVisible()) {
+      await back.click();
+      await expect(back).toBeHidden();
+    } else {
+      await replay.getByRole("button", { name: "Close" }).click();
+    }
+
+    await expect(
+      page.getByRole("heading", { name: "Against Brock" }),
+    ).toBeHidden();
     await expect(watch).toBeFocused();
   });
 

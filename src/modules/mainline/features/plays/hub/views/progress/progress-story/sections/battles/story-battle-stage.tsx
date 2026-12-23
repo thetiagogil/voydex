@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
 import type { StatusSlug } from "@/modules/reference/features/battle-estimate/domain/move-effects";
 import { PokemonPortrait } from "@/modules/reference/features/pokemon/components/pokemon-portrait";
@@ -12,6 +12,7 @@ import {
 } from "@/shared/components/labels/status-badge";
 import { Meter } from "@/shared/components/ui/meter";
 import { cn } from "@/shared/utils/cn";
+import { isMotionReduced } from "@/shared/utils/motion";
 
 import type {
   BattleReplayView,
@@ -41,7 +42,11 @@ const statusBadges: Record<
 const getHpFill = (hp: number) =>
   hp > 0.5 ? "var(--ok)" : hp > 0.2 ? "var(--warn)" : "var(--danger)";
 
-/* One side of the battle: who is out, what it has left and who is still to come. */
+/*
+ * One side of the battle: who is out, what it has left and who is still to
+ * come. On a short screen the picture is smaller and the types go, so the
+ * turn under it is on screen without scrolling.
+ */
 const ReplayCorner = ({
   count,
   faces,
@@ -76,7 +81,7 @@ const ReplayCorner = ({
         type={pokemon.types[0]}
         loading="eager"
         className={cn(
-          "w-24 transition-opacity sm:w-36",
+          "w-16 transition-opacity sm:w-24 [@media(min-height:760px)]:w-24 sm:[@media(min-height:900px)]:w-36",
           percent === 0 && "opacity-40",
         )}
         imageClassName={
@@ -129,7 +134,7 @@ const ReplayCorner = ({
           slug,
         }))}
         badgeSize="sm"
-        className="flex-wrap justify-center"
+        className="hidden flex-wrap justify-center [@media(min-height:760px)]:flex"
       />
     </section>
   );
@@ -158,14 +163,12 @@ const TurnMove = ({ isNow, move }: { isNow: boolean; move: ReplayMove }) => (
     style={getPokemonTypeCssVariables(move.type)}
     className={cn(
       "grid min-w-0 gap-1.5 rounded-sm p-2.5 text-left transition-colors sm:p-3",
-      isNow
-        ? "bg-[color-mix(in_oklab,var(--t)_16%,var(--surface))]"
-        : "bg-inset",
+      isNow ? "type-tint" : "bg-surface-2",
     )}
   >
     <div className="flex min-w-0 items-center gap-2">
       <PokemonTypeBadge type={move.type} display="icon" size="md" />
-      <p className="text-ink copy-strong min-w-0 flex-1 leading-tight break-words">
+      <p className="text-ink copy-strong min-w-0 flex-1 leading-tight wrap-break-word">
         {/* Its place says who to the eye. */}
         <span className="sr-only">{move.user} uses </span>
         {move.label}
@@ -218,6 +221,7 @@ const ReplayTurn = ({
   steps: ReplayStep[];
   turnWord: string;
 }) => {
+  const ref = useRef<HTMLDivElement>(null);
   const { turn } = steps[index];
   const first = steps.findIndex((step) => step.turn === turn);
   const events = steps.slice(first, index + 1).flatMap((step, offset) =>
@@ -227,6 +231,15 @@ const ReplayTurn = ({
       key: `${first + offset}-${order}`,
     })),
   );
+
+  /* A long turn on a short screen: the newest stays in view. */
+  useEffect(() => {
+    ref.current?.scrollIntoView({
+      behavior: isMotionReduced() ? "auto" : "smooth",
+      block: "nearest",
+    });
+  }, [index]);
+
   const renderSide = (side: ReplaySide | null) =>
     events
       .filter(({ event }) => event.side === side)
@@ -250,8 +263,9 @@ const ReplayTurn = ({
   return (
     /* Read out as you step; while it plays by itself it would never stop talking. */
     <div
+      ref={ref}
       aria-live={isPlaying ? "off" : "polite"}
-      className="grid min-h-44 content-start gap-2"
+      className="grid min-h-28 content-start gap-2 [@media(min-height:840px)]:min-h-44"
     >
       <p className="text-ink-3 copy-label text-center tabular-nums">
         {turn ? `${turnWord} ${turn}` : "The start"}

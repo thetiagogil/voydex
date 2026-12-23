@@ -7,6 +7,7 @@ import {
   getChanceWords,
   getReplayEnding,
   getReplaySteps,
+  type ReplayStep,
 } from "./story-battle-replay";
 
 const sideOf = (label: string) =>
@@ -36,6 +37,7 @@ const move = (
   side: "your",
   style: null,
   targetHp: 0.5,
+  type: "grass",
   ...fields,
 });
 
@@ -47,11 +49,19 @@ const enter = (side: "their" | "your", index = 0): BattleEvent => ({
   status: null,
 });
 
+/* What each thing in a step says, moves by who used what. */
+const getTexts = (step: ReplayStep) =>
+  step.events.map((event) =>
+    event.kind === "move"
+      ? `${event.move.user}: ${event.move.label}`
+      : event.text,
+  );
+
 const linesOf = (
   log: BattleEvent[],
   yours = [sideOf("Comet")],
   theirs = [sideOf("Slaking")],
-) => getReplaySteps(log, yours, theirs).map((step) => step.lines);
+) => getReplaySteps(log, yours, theirs).map(getTexts);
 
 describe("getReplaySteps", () => {
   it("opens with both sides coming out, theirs first", () => {
@@ -74,14 +84,15 @@ describe("getReplaySteps", () => {
       [sideOf("Slaking")],
     );
 
-    expect(steps.map((step) => step.lines)).toEqual([
+    expect(steps.map(getTexts)).toEqual([
       ["Slaking comes out.", "Comet comes out."],
-      [
-        "Comet uses Giga Drain. It hits for 2×, a critical hit.",
-        "Comet wins back HP with Giga Drain.",
-      ],
+      ["Comet: Giga Drain", "Comet wins back HP with Giga Drain."],
       ["Slaking eats its Sitrus Berry."],
     ]);
+    expect(steps[1].events[0]).toMatchObject({
+      move: { crit: true, damage: 0.6, multiplier: 2, outcome: null },
+      side: "your",
+    });
     expect(steps.map((step) => step.their.hp)).toEqual([1, 0.4, 0.65]);
     expect(steps[1].your.hp).toBe(0.9);
   });
@@ -102,11 +113,11 @@ describe("getReplaySteps", () => {
       [sideOf("Slaking"), sideOf("Vigoroth")],
     );
 
-    expect(steps.map((step) => [step.turn, step.lines])).toEqual([
+    expect(steps.map((step) => [step.turn, getTexts(step)])).toEqual([
       [0, ["Slaking comes out.", "Comet comes out."]],
-      [1, ["Comet uses Giga Drain.", "Slaking faints."]],
+      [1, ["Comet: Giga Drain", "Slaking faints."]],
       [1, ["Vigoroth comes out."]],
-      [2, ["Comet uses Giga Drain."]],
+      [2, ["Comet: Giga Drain"]],
     ]);
     /* The one that fainted stays on its own step at 0, then the next is out. */
     expect(steps[1].their).toMatchObject({ hp: 0, index: 0, left: 1 });
@@ -114,19 +125,49 @@ describe("getReplaySteps", () => {
   });
 
   it("says why a move does nothing", () => {
-    expect(
-      linesOf([
+    const steps = getReplaySteps(
+      [
         turn(1),
-        move({ damage: 0, missed: true }),
-        move({ damage: 0, multiplier: 0 }),
-        move({ charging: true, damage: 0, move: "Solar Beam" }),
+        move({ damage: 0, missed: true, targetHp: 1 }),
+        move({ damage: 0, multiplier: 0, targetHp: 1 }),
+        move({ charging: true, damage: 0, move: "Solar Beam", targetHp: 1 }),
+        move({ damage: 0, isStatus: true, move: "Growl", targetHp: 1 }),
         { hp: 1, kind: "skip", reason: "loafing", side: "their" },
-      ]),
+      ],
+      [sideOf("Comet")],
+      [sideOf("Slaking")],
+    );
+
+    expect(
+      steps.map(({ events: [event] }) =>
+        event.kind === "move" ? event.move.outcome : event.text,
+      ),
     ).toEqual([
-      ["Comet uses Giga Drain. It misses."],
-      ["Comet uses Giga Drain. It has no effect."],
-      ["Comet gets ready to use Solar Beam."],
-      ["Slaking loafs around and does nothing."],
+      "missed",
+      "no-effect",
+      "charging",
+      null,
+      "Slaking loafs around and does nothing.",
+    ]);
+  });
+
+  it("puts each thing on the side it happened to, and the weather on neither", () => {
+    const [step] = getReplaySteps(
+      [
+        turn(1),
+        move({ side: "their", targetHp: 0.5 }),
+        { kind: "status", side: "your", status: "brn" },
+        { kind: "weather", weather: "Rain" },
+        { by: "its burn", hp: 0.4, kind: "hurt", side: "your" },
+      ],
+      [sideOf("Comet")],
+      [sideOf("Slaking")],
+    );
+
+    expect(step.events.map(({ side }) => side)).toEqual([
+      "their",
+      "your",
+      null,
     ]);
   });
 
@@ -137,7 +178,7 @@ describe("getReplaySteps", () => {
         [sideOf("Pikachu")],
         [sideOf("Pikachu")],
       ),
-    ).toEqual([["Their Pikachu uses an Electric move."]]);
+    ).toEqual([["Their Pikachu: Electric move"]]);
   });
 
   it("shows a status until it is cured, by waking up or a berry", () => {
@@ -156,9 +197,9 @@ describe("getReplaySteps", () => {
       [sideOf("Slaking")],
     );
 
-    expect(steps.map((step) => [step.lines, step.your.status])).toEqual([
+    expect(steps.map((step) => [getTexts(step), step.your.status])).toEqual([
       [["Comet falls asleep."], "slp"],
-      [["Comet wakes up and can move again.", "Comet uses Giga Drain."], null],
+      [["Comet wakes up and can move again.", "Comet: Giga Drain"], null],
       [["Comet is paralyzed.", "Comet eats its Cheri Berry."], null],
     ]);
   });
@@ -177,7 +218,7 @@ describe("getChanceWords", () => {
 
 describe("getReplayEnding", () => {
   const last = {
-    lines: [],
+    events: [],
     their: { hp: 0.4, index: 0, left: 1, status: null },
     turn: 9,
     your: { hp: 0.9, index: 0, left: 3, status: null },

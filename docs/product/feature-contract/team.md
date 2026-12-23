@@ -273,11 +273,14 @@ is close in one at most, At risk loses half or more). The words stay
 levels and types: the report shows no percentage. The same fight always gives the same
 answer, as it is seeded by who is in it, and Story works it out a battle at a
 time so the page keeps answering. **Watch the battle**, under the verdict of a
-battle ahead that has an estimate, opens a dialog that shows one of the fights
-behind the win chance, step by step: who is out on each side with their level,
-status, HP bar and how many their side has left, and what just happened (the
-move, its multiplier, a critical hit, a miss, HP drained, a berry eaten, a
-status, a lost turn, a faint). The fight shown is a typical one: it ends as
+battle ahead that has an estimate, shows one of the fights behind the win
+chance, step by step: in a dialog beside Story's route, and on phones and
+tablets in the report's own sheet, with a button back to the report. Each side
+shows who is out with their level, status, HP bar and how many their side has
+left, and under them the turn so far, everything on the side it happened to:
+the move with its type, the HP it took, its multiplier, a critical hit or a
+miss, then HP drained, a berry eaten, a status, a lost turn, a faint. What
+came earlier in the turn is quieter than what just happened. The fight shown is a typical one: it ends as
 most of them do, and is the one of middling length among those. The win chance
 stands under the title, to the nearest 5% ("You win about 70% of the time"),
 or as "almost every time" and "almost never" at 95% and 5%. "One on one" plays
