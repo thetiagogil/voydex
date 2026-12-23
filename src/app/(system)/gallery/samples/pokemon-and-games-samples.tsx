@@ -59,6 +59,7 @@ import { getPokemonTypeCssVariables } from "@/modules/reference/features/pokemon
 import { PokemonWideCard } from "@/modules/reference/features/pokemon/components/pokemon-wide-card";
 import { OpponentAvatar } from "@/modules/reference/features/trainers/components/opponent-avatar";
 import { getTrainerPortraitUrl } from "@/modules/reference/features/trainers/data/trainer-portraits";
+import { ItemIcon } from "@/shared/components/labels/item-icon";
 import { SelectControl } from "@/shared/components/fields/select-control";
 
 import { FallbackImage } from "@/shared/components/labels/fallback-image";
@@ -562,9 +563,8 @@ const PokemonWideCardSample = () => {
       className="flex-col flex-nowrap items-stretch"
     >
       <PokemonWideCard
-        facts={
-          <p className="copy-label mt-2.5">Adamant, Pressure, Leftovers</p>
-        }
+        ball={<ItemIcon kind="ball" name="Poké Ball" />}
+        facts={<p className="copy-label mt-2.5">Adamant, Pressure</p>}
         imageUrl={corviknight.imageUrl}
         line="Lv. 62"
         moves={

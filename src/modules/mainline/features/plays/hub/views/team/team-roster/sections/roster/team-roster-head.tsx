@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { SegmentedControl } from "@/shared/components/choices/segmented-control";
 import { PageHeader } from "@/shared/components/page/page-header";
@@ -7,9 +9,17 @@ import { FactRow } from "@/shared/components/surfaces/fact-row";
 import type { TeamRosterView } from "./team-roster-model";
 
 const viewOptions = [
-  { label: "Comfortable", value: "comfortable" },
-  { label: "Compact", value: "compact" },
-] satisfies { label: string; value: TeamRosterView }[];
+  {
+    icon: <AppIcon icon={appIcons.views.display.grid} />,
+    label: "Comfortable",
+    value: "comfortable",
+  },
+  {
+    icon: <AppIcon icon={appIcons.views.display.list} />,
+    label: "Compact",
+    value: "compact",
+  },
+] satisfies { icon: ReactNode; label: string; value: TeamRosterView }[];
 
 /*
  * The page head: Team, one line of counts, how the roster is laid out and the
@@ -44,6 +54,7 @@ export const TeamRosterHead = ({
               ariaLabel="Roster view"
               variant="segment"
               size="sm"
+              iconOnly
               options={viewOptions}
               value={view}
               onValueChange={onViewChange}

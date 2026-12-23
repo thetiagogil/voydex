@@ -1,5 +1,6 @@
 import { useState } from "react";
 
+import { ItemIcon } from "@/shared/components/labels/item-icon";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { FactRow } from "@/shared/components/surfaces/fact-row";
 import { IconTip } from "@/shared/components/tips/icon-tip";
@@ -179,14 +180,14 @@ const ExplanatoryTipSample = () => (
     </Specimen>
     <Specimen
       label="mark"
-      note="A small picture that stands for the words: a ball, a note"
+      note="A small picture that stands for the words: a ball"
     >
       <ExplanatoryTip
-        content="Soft spot for this one."
-        triggerLabel="Your note"
+        content="Met: Route 1 at Lv. 5"
+        triggerLabel="Poké Ball"
         triggerVariant="mark"
       >
-        <AppIcon icon={appIcons.product.note} size="md" />
+        <ItemIcon kind="ball" name="Poké Ball" />
       </ExplanatoryTip>
     </Specimen>
   </>

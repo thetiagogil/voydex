@@ -242,26 +242,32 @@ export const getTeamMemberFacts = (
 };
 
 /*
- * The same facts for the compact roster, where a card shows them in short
- * rows: its ball and where you met it are one mark (`caught`), as they are
- * one memory, and null when neither is recorded.
+ * The same facts for the compact roster. Its rows are the nature and the
+ * ability, which most games have, so a card keeps one shape across them. The held item and the ball are pictures (`null` when none is
+ * recorded, or the game has none), and a Tera Type is only in the sheet.
  */
 export const getCompactTeamMemberFacts = (
   member: MainlinePlayTeamMember,
   mechanics: GameMechanicsProfile,
 ): {
-  caught: { ball: TeamMemberFact | null; met: string | null } | null;
+  ball: TeamMemberFact | null;
+  heldItem: TeamMemberFact | null;
+  met: string | null;
   rows: TeamMemberFact[];
 } => {
   const facts = getTeamMemberFacts(member, mechanics);
-  const isBall = (fact: TeamMemberFact) => fact.item?.kind === "ball";
-  const ball = facts.find((fact) => isBall(fact) && !fact.empty) ?? null;
-  const met =
-    facts.find((fact) => fact.section === "met" && !fact.empty)?.value ?? null;
+  const findItem = (kind: "ball" | "held") =>
+    facts.find((fact) => fact.item?.kind === kind && !fact.empty) ?? null;
 
   return {
-    caught: ball || met ? { ball, met } : null,
-    rows: facts.filter((fact) => fact.section !== "met" && !isBall(fact)),
+    ball: findItem("ball"),
+    heldItem: findItem("held"),
+    met:
+      facts.find((fact) => fact.section === "met" && !fact.empty)?.value ??
+      null,
+    rows: facts.filter(
+      (fact) => fact.label === "Nature" || fact.label === "Ability",
+    ),
   };
 };
 

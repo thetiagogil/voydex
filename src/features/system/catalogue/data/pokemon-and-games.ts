@@ -72,7 +72,7 @@ export const pokemonAndGames: CatalogueFamily = {
       names: ["PokemonWideCard"],
       options: [
         "The collector card's frame and colour, laid on its side",
-        "slots for a line, marks, facts and moves",
+        "slots for a ball, a held item, a line, marks, facts and moves",
         "the whole card opens it, and tips on it keep working",
       ],
       phone:

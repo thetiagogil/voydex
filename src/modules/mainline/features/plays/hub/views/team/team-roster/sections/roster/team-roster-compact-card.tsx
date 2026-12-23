@@ -13,34 +13,27 @@ import { MoveRows } from "@/modules/reference/features/moves/components/move-row
 import { GenderIcon } from "@/modules/reference/features/pokemon/components/gender-icon";
 import { NatureEffect } from "@/modules/reference/features/pokemon/components/nature-effect";
 import { PokemonWideCard } from "@/modules/reference/features/pokemon/components/pokemon-wide-card";
-import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { WarningMark } from "@/shared/components/labels/corner-bubble";
 import { ItemIcon } from "@/shared/components/labels/item-icon";
 import { FactRow } from "@/shared/components/surfaces/fact-row";
 import { ExplanatoryTip } from "@/shared/components/tips/explanatory-tip";
-import {
-  TipNamed,
-  TipRow,
-  TipRows,
-  TipScroll,
-  TipText,
-} from "@/shared/components/tips/tip-parts";
+import { TipNamed, TipRow, TipRows } from "@/shared/components/tips/tip-parts";
 import { cn } from "@/shared/utils/cn";
 
+import { getTeamMemberIdentity } from "../../utils/team-member-display";
 import { TeamMemberFactValue } from "../selected-pokemon/team-member-fact-value";
 import {
   getCompactTeamMemberFacts,
   getTeamMemberGender,
-  getTeamMemberMeta,
   getTeamMoves,
 } from "../selected-pokemon/team-member-model";
 
 /*
- * A roster Pokémon with all it has recorded on one card, so a whole team
- * reads without opening anything: its nature, ability, held item and Tera
- * Type (what its game has), and its moves. A broken rule, your note, and its
- * ball with where you met it stand behind small marks. The card opens the
- * Pokémon's sheet.
+ * A roster Pokémon on one card for a quick look at the whole team: its
+ * nature and ability (what its game has) and its moves, with its ball before
+ * its name and its held item on its picture. Hovering either says what it
+ * is. A nickname stands alone, with no species beside it. The card opens the
+ * Pokémon's sheet, which has the rest.
  */
 export const TeamRosterCompactCard = ({
   brokenRules,
@@ -63,7 +56,10 @@ export const TeamRosterCompactCard = ({
   const movesId = useId();
   const name = getPlayTeamMemberName(member);
   const gender = getTeamMemberGender(member, mechanics);
-  const { caught, rows } = getCompactTeamMemberFacts(member, mechanics);
+  const { ball, heldItem, met, rows } = getCompactTeamMemberFacts(
+    member,
+    mechanics,
+  );
   const moves = getTeamMoves(member.moves);
 
   return (
@@ -73,6 +69,8 @@ export const TeamRosterCompactCard = ({
       onOpen={() => onSelect(member)}
       openLabel={[
         `${name}${member.level ? ` Lv. ${member.level}` : ""}`,
+        /* The picture's words, for a nickname. */
+        member.nickname ? getTeamMemberIdentity(member) : null,
         member.is_shiny ? "Shiny" : null,
         detail,
       ]
@@ -92,81 +90,69 @@ export const TeamRosterCompactCard = ({
           facts={[
             member.level ? `Lv. ${member.level}` : null,
             gender ? <GenderIcon gender={gender} labelled /> : null,
-            /* Its species under a nickname, or its form: the level is said. */
-            ...getTeamMemberMeta({ ...member, level: null }),
+            /* A nickname stands alone: its picture says what it is. */
+            member.nickname ? null : getTeamMemberIdentity(member),
           ]}
         />
       }
+      ball={
+        ball ? (
+          <ExplanatoryTip
+            triggerVariant="mark"
+            triggerLabel={[ball.value, met && `Met: ${met}`]
+              .filter(Boolean)
+              .join(", ")}
+            content={
+              <TipNamed name={ball.value}>
+                {met ? `Met: ${met}` : "Where you met it isn't recorded."}
+              </TipNamed>
+            }
+          >
+            <ItemIcon
+              kind="ball"
+              name={ball.value}
+              src={getItemImageUrl(ball.item?.slug)}
+            />
+          </ExplanatoryTip>
+        ) : null
+      }
+      item={
+        heldItem ? (
+          <ExplanatoryTip
+            triggerVariant="raised"
+            triggerLabel={`Held item: ${heldItem.value}`}
+            content={
+              <TipNamed name={heldItem.value} sub={heldItem.label}>
+                {heldItem.info}
+              </TipNamed>
+            }
+          >
+            <ItemIcon
+              kind="held"
+              name={heldItem.value}
+              src={getItemImageUrl(heldItem.item?.slug)}
+              className="size-6"
+            />
+          </ExplanatoryTip>
+        ) : null
+      }
       marks={
-        brokenRules.length || member.personal_notes || caught ? (
-          <>
-            {brokenRules.length ? (
-              <ExplanatoryTip
-                triggerVariant="mark"
-                triggerLabel={`Breaks this Play's rules: ${brokenRules.join(", ")}`}
-                content={
-                  <TipNamed name="Breaks this Play's rules" tone="warn">
-                    <TipRows>
-                      {brokenRules.map((rule) => (
-                        <TipRow key={rule} name={rule} />
-                      ))}
-                    </TipRows>
-                  </TipNamed>
-                }
-              >
-                <WarningMark />
-              </ExplanatoryTip>
-            ) : null}
-            {member.personal_notes ? (
-              <ExplanatoryTip
-                triggerVariant="mark"
-                triggerLabel={`Your note on ${name}`}
-                content={
-                  <TipNamed name="Your note">
-                    <TipScroll>
-                      <TipText>{member.personal_notes}</TipText>
-                    </TipScroll>
-                  </TipNamed>
-                }
-              >
-                <AppIcon
-                  icon={appIcons.product.note}
-                  size="md"
-                  className="text-ink-tint"
-                />
-              </ExplanatoryTip>
-            ) : null}
-            {caught ? (
-              <ExplanatoryTip
-                triggerVariant="mark"
-                triggerLabel={[
-                  caught.ball?.value,
-                  caught.met && `Met: ${caught.met}`,
-                ]
-                  .filter(Boolean)
-                  .join(", ")}
-                content={
-                  <TipNamed name={caught.ball?.value ?? "Where you met it"}>
-                    {caught.met ?? "Where you met it isn't recorded."}
-                  </TipNamed>
-                }
-              >
-                {caught.ball ? (
-                  <ItemIcon
-                    kind="ball"
-                    name={caught.ball.value}
-                    src={getItemImageUrl(caught.ball.item?.slug ?? null)}
-                  />
-                ) : (
-                  <AppIcon
-                    icon={appIcons.product.location}
-                    size="md"
-                    className="text-ink-tint"
-                  />
-                )}
-              </ExplanatoryTip>
-            ) : null}
-          </>
+        brokenRules.length ? (
+          <ExplanatoryTip
+            triggerVariant="mark"
+            triggerLabel={`Breaks this Play's rules: ${brokenRules.join(", ")}`}
+            content={
+              <TipNamed name="Breaks this Play's rules" tone="warn">
+                <TipRows>
+                  {brokenRules.map((rule) => (
+                    <TipRow key={rule} name={rule} />
+                  ))}
+                </TipRows>
+              </TipNamed>
+            }
+          >
+            <WarningMark />
+          </ExplanatoryTip>
         ) : null
       }
       facts={

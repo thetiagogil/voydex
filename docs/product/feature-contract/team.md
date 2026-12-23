@@ -47,14 +47,17 @@ menu. A link may name the member to open on
 team card does). On narrow screens, member selection opens a focused Team detail
 sheet with a clear return to the roster.
 
-From a tablet up, a switch in the Roster head chooses how the team is shown,
+From a tablet up, a switch of two icons in the Roster head chooses how the team is shown,
 once the Play has a Pokémon. **Comfortable** (the default) is the list and
 detail above. **Compact** lays every Pokémon out in full with no detail beside
 it: two cards across from 1024px, one below that, the active team and then the
-reserve. Each card shows the picture, name, level, gender and types, what the
-game records of its nature, ability, held item and Tera Type, and its moves. A
-broken rule, the note, and the ball with where it was met are small marks that
-open a tip. Pressing a card opens the same detail in a sheet, and dragging one
+reserve. It is for a quick look, so a card keeps to what most games have: the
+picture, name, level, gender and types, the nature and ability, and the moves.
+The ball stands before the name and the held item on the picture's corner, and
+hovering either says what it is. A nickname stands alone, without the species.
+A game without natures and abilities shows a larger picture instead of a gap.
+The Tera Type and the note are only in the detail. A broken rule is a small
+mark that opens a tip. Pressing a card opens the same detail in a sheet, and dragging one
 onto another slot works as in Comfortable. The choice is kept on the device
 for every Play. Phones have no switch and always show Comfortable.
 

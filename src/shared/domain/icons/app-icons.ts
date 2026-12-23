@@ -127,7 +127,6 @@ import {
   Sparkles,
   Sprout,
   Star,
-  StickyNote,
   Sun,
   Sunset,
   Swords,
@@ -324,8 +323,6 @@ export const appIcons = {
     levelUp: ArrowBigUp,
     location: LocationIcon,
     milestone: ListChecks,
-    /* Something you wrote about it. */
-    note: StickyNote,
     optionalEntries: ShieldCheck,
     play: Backpack,
     playtime: Clock3,
