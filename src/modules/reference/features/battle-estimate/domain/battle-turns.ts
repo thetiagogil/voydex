@@ -1,3 +1,4 @@
+import type { PokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
 import { isFixedDamageMove } from "@/modules/reference/features/pokemon/domain/battle-math";
 import { getDefensiveTypeMultiplier } from "@/modules/reference/features/pokemon/domain/type-effectiveness";
 
@@ -81,6 +82,8 @@ export type BattleEvent =
       style: MoveStyleSlug | null;
       /* What the target has left after the hit. */
       targetHp: number;
+      /* The type it hits with. */
+      type: PokemonTypeSlug;
     }
   /* A Pokémon comes out: which of its side's, counting from 0. */
   | {
@@ -548,6 +551,7 @@ const playMove = (
     side: attacker.side,
     style: use.style,
     targetHp: getHpShare(defender),
+    type: move.typeSlug,
   };
 
   context.log?.push(event);

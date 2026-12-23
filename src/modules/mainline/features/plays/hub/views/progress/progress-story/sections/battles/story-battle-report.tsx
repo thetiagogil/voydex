@@ -25,15 +25,19 @@ import {
   countOpponentsWithMoves,
   formatLevelRange,
   getTeamLimitWords,
+  type StoryFight,
   type StoryOpponentKind,
   type StoryOpponentPokemon,
 } from "../../data/story-battle-reading";
 import type { StoryMatchupBattle } from "../../data/story-matchups-model";
 import { LoneMoves, LoneWeaknesses } from "./story-battle-lone";
 import { BattleTeam, BesideYou } from "./story-battle-opponents";
-import { StoryBattleReplay } from "./story-battle-replay";
+import { StoryBattleReplay, WatchBattleButton } from "./story-battle-replay";
 import { StoryBattleTeam } from "./story-battle-team";
 import { matchupStates } from "./story-matchup-state";
+
+export const getWatchButtonId = (battleId: string) =>
+  `story-watch-battle-${battleId}`;
 
 /* A list of types in a sentence: "Ice, Ground, Fire or Fighting". */
 /* How many types a sentence names before "or 3 more", which opens the rest. */
@@ -208,9 +212,12 @@ const ReportTop = ({
  */
 export const StoryBattleReport = ({
   battle: source,
+  onWatch,
   titleId,
 }: {
   battle: StoryMatchupBattle;
+  /* Shows the battle turn by turn in place; without it, in a dialog. */
+  onWatch?: (fight: StoryFight) => void;
   titleId: string;
 }) => {
   /*
@@ -343,7 +350,17 @@ export const StoryBattleReport = ({
         />
       )}
 
-      {!isWon && battle.playerSide === "own-team" && reading?.fight ? (
+      {isWon ||
+      battle.playerSide !== "own-team" ||
+      !reading?.fight ? null : onWatch ? (
+        <WatchBattleButton
+          id={getWatchButtonId(battle.id)}
+          className="mt-3"
+          onClick={() => {
+            if (reading.fight) onWatch(reading.fight);
+          }}
+        />
+      ) : (
         <StoryBattleReplay
           /* Another battle, or another of its teams, starts from its own beginning. */
           key={`${battle.id}:${version?.key ?? ""}`}
@@ -351,7 +368,7 @@ export const StoryBattleReport = ({
           fight={reading.fight}
           opponentName={battle.name}
         />
-      ) : null}
+      )}
 
       {lone ? (
         <>

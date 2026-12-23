@@ -8,9 +8,9 @@ import { isMotionReduced } from "@/shared/utils/motion";
 import type { StoryFight, StoryFighter } from "../data/story-battle-reading";
 import { getReplaySteps, type ReplayStep } from "../data/story-battle-replay";
 
-/* How long a step stays while the battle plays, and each line past its first. */
+/* How long a step stays while the battle plays, and each thing past its first. */
 const STEP_MS = 1300;
-const LINE_MS = 500;
+const EVENT_MS = 500;
 
 /* Who is in the battle on show: everyone, or one of yours and one of theirs. */
 export type ReplayPick = { their: number; your: number } | null;
@@ -32,7 +32,7 @@ export type BattleReplayView = {
  * plays by itself, unless the page keeps still (Motion None): then each step
  * waits for you.
  */
-export const useBattleReplay = (fight: StoryFight) => {
+export const useBattleReplay = (fight: StoryFight | null) => {
   const [isOpen, setIsOpen] = useState(false);
   const [pick, setPick] = useState<ReplayPick>(null);
   const [playback, setPlayback] = useState<Playback>({
@@ -45,7 +45,7 @@ export const useBattleReplay = (fight: StoryFight) => {
   const [hasFailed, setHasFailed] = useState(false);
 
   const replay = useMemo((): BattleReplayView | null => {
-    if (!isOpen || !engine) {
+    if (!isOpen || !engine || !fight) {
       return null;
     }
 
@@ -70,7 +70,7 @@ export const useBattleReplay = (fight: StoryFight) => {
   const index = Math.min(playback.index, lastIndex);
   const isAtEnd = index >= lastIndex;
   const isPlaying = playback.isPlaying && !isAtEnd;
-  const lineCount = replay?.steps[index].lines.length ?? 0;
+  const eventCount = replay?.steps[index].events.length ?? 1;
 
   useEffect(() => {
     if (!isPlaying) {
@@ -79,11 +79,11 @@ export const useBattleReplay = (fight: StoryFight) => {
 
     const timer = setTimeout(
       () => setPlayback({ index: index + 1, isPlaying: true }),
-      STEP_MS + LINE_MS * (lineCount - 1),
+      STEP_MS + EVENT_MS * (eventCount - 1),
     );
 
     return () => clearTimeout(timer);
-  }, [index, isPlaying, lineCount]);
+  }, [index, isPlaying, eventCount]);
 
   const load = async () => {
     setHasFailed(false);
@@ -100,6 +100,7 @@ export const useBattleReplay = (fight: StoryFight) => {
   };
 
   return {
+    fight,
     changeOpen: (open: boolean) => {
       setIsOpen(open);
 
@@ -127,3 +128,5 @@ export const useBattleReplay = (fight: StoryFight) => {
     replay,
   };
 };
+
+export type BattleReplayControls = ReturnType<typeof useBattleReplay>;

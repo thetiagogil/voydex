@@ -5,13 +5,34 @@ import type {
 } from "@/modules/reference/features/battle-estimate/domain/battle-turns";
 import type { StatusSlug } from "@/modules/reference/features/battle-estimate/domain/move-effects";
 import type { BattleSide } from "@/modules/reference/features/battle-estimate/types";
+import type { PokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
 
 /*
  * A battle the estimate played, as steps to show one at a time: who is out,
  * what each has left, and what just happened in words.
  */
 
-type ReplaySide = "their" | "your";
+export type ReplaySide = "their" | "your";
+
+/* A move as its card shows it. */
+export type ReplayMove = {
+  crit: boolean;
+  /* What it took off the other side, as a share of its full HP. */
+  damage: number;
+  /* "Lava Plume", or "Water move" where only its type is known. */
+  label: string;
+  /* Null for a plain hit, and where the types don't count. */
+  multiplier: number | null;
+  /* What kept it from doing anything this turn. */
+  outcome: "charging" | "missed" | "no-effect" | null;
+  type: PokemonTypeSlug;
+  user: string;
+};
+
+/* One thing that happened, under the side it happened to; the weather is on neither. */
+export type ReplayEvent =
+  | { kind: "move"; move: ReplayMove; side: ReplaySide }
+  | { kind: "note"; side: ReplaySide | null; text: string };
 
 export type ReplayFighter = {
   /* What it has left, from 0 to 1. */
@@ -24,7 +45,7 @@ export type ReplayFighter = {
 };
 
 export type ReplayStep = {
-  lines: string[];
+  events: ReplayEvent[];
   their: ReplayFighter;
   /* 0 before the first turn. */
   turn: number;
@@ -60,43 +81,30 @@ const weatherLines = {
   Sun: "The sunlight turns harsh.",
 } as const;
 
-/* "Comet uses Giga Drain. It hits for 2×, a critical hit." */
-const getMoveLine = (
+const getMove = (
   event: Extract<BattleEvent, { kind: "move" }>,
-  name: string,
-) => {
-  const move = event.byType
-    ? `${/^[aeiou]/i.test(event.move) ? "an" : "a"} ${event.move} move`
+  user: string,
+  damage: number,
+): ReplayMove => ({
+  crit: event.crit,
+  damage,
+  label: event.byType
+    ? `${event.move} move`
     : event.style && event.style !== "standard"
-      ? `${event.move} in ${event.style} style`
-      : event.move;
-
-  if (event.charging) {
-    return `${name} gets ready to use ${move}.`;
-  }
-
-  const used = `${name} uses ${move}.`;
-
-  if (event.missed) {
-    return `${used} It misses.`;
-  }
-
-  if (event.isStatus) {
-    return used;
-  }
-
-  if (event.damage <= 0) {
-    return `${used} It has no effect.`;
-  }
-
-  const isPlain = event.multiplier === null || event.multiplier === 1;
-
-  return isPlain
-    ? event.crit
-      ? `${used} A critical hit.`
-      : used
-    : `${used} It hits for ${event.multiplier}×${event.crit ? ", a critical hit" : ""}.`;
-};
+      ? `${event.move}, ${event.style} style`
+      : event.move,
+  multiplier:
+    event.damage > 0 && event.multiplier !== 1 ? event.multiplier : null,
+  outcome: event.charging
+    ? "charging"
+    : event.missed
+      ? "missed"
+      : !event.isStatus && event.damage <= 0
+        ? "no-effect"
+        : null,
+  type: event.type,
+  user,
+});
 
 /* The names a battle's lines use: theirs says so where both sides share one. */
 const getNames = (yours: BattleSide[], theirs: BattleSide[]) => {
@@ -136,11 +144,11 @@ export const getReplaySteps = (
 
   const nameOf = (side: ReplaySide) => names[side][now[side].index];
   const add = (
-    line: string,
+    event: ReplayEvent,
     { hp, starts = false }: { hp?: ReplaySide; starts?: boolean } = {},
   ) => {
     if (starts || isNewStep || (hp && moved.has(hp))) {
-      steps.push({ lines: [], their: now.their, turn, your: now.your });
+      steps.push({ events: [], their: now.their, turn, your: now.your });
       moved = new Set();
       isNewStep = false;
     }
@@ -151,10 +159,16 @@ export const getReplaySteps = (
 
     const step = steps[steps.length - 1];
 
-    step.lines.push(line);
+    step.events.push(event);
     step.their = { ...now.their };
     step.your = { ...now.your };
   };
+  /* "Comet faints.", under its side. */
+  const note = (
+    side: ReplaySide,
+    words: string,
+    options?: { hp?: ReplaySide; starts?: boolean },
+  ) => add({ kind: "note", side, text: `${nameOf(side)} ${words}.` }, options);
 
   for (const event of log) {
     switch (event.kind) {
@@ -170,7 +184,7 @@ export const getReplaySteps = (
         fighter.hp = event.hp;
         fighter.index = event.index;
         fighter.status = event.status;
-        add(`${nameOf(event.side)} comes out.`, {
+        note(event.side, "comes out", {
           /* Whoever comes out after a faint, not both who open the battle. */
           starts: before === "faint",
         });
@@ -178,38 +192,47 @@ export const getReplaySteps = (
       }
       case "move": {
         const target = event.side === "your" ? "their" : "your";
+        const damage = Math.max(0, now[target].hp - event.targetHp);
 
         now[target].hp = event.targetHp;
-        add(getMoveLine(event, nameOf(event.side)), {
-          hp: event.damage > 0 ? target : undefined,
-          /* The move that follows waking up joins its line. */
-          starts: before !== "recover",
-        });
+        add(
+          {
+            kind: "move",
+            move: getMove(event, nameOf(event.side), damage),
+            side: event.side,
+          },
+          {
+            hp: event.damage > 0 ? target : undefined,
+            /* The move that follows waking up joins its line. */
+            starts: before !== "recover",
+          },
+        );
         break;
       }
       case "skip":
         now[event.side].hp = event.hp;
-        add(`${nameOf(event.side)} ${skipLines[event.reason]}.`, {
+        note(event.side, skipLines[event.reason], {
           hp: event.reason === "confused" ? event.side : undefined,
           starts: true,
         });
         break;
       case "recover":
         now[event.side].status = null;
-        add(
-          `${nameOf(event.side)} ${event.from === "asleep" ? "wakes up" : "thaws out"} and can move again.`,
+        note(
+          event.side,
+          `${event.from === "asleep" ? "wakes up" : "thaws out"} and can move again`,
           { starts: true },
         );
         break;
       case "hurt":
         now[event.side].hp = event.hp;
-        add(`${nameOf(event.side)} is hurt by ${event.by}.`, {
+        note(event.side, `is hurt by ${event.by}`, {
           hp: event.side,
         });
         break;
       case "heal":
         now[event.side].hp = event.hp;
-        add(`${nameOf(event.side)} wins back HP with ${event.by}.`, {
+        note(event.side, `wins back HP with ${event.by}`, {
           hp: event.side,
         });
         break;
@@ -218,7 +241,7 @@ export const getReplaySteps = (
           now[event.side].status = event.status;
         }
 
-        add(`${nameOf(event.side)} ${statusLines[event.status]}.`);
+        note(event.side, statusLines[event.status]);
         break;
       case "berry": {
         const heals = event.hp !== now[event.side].hp;
@@ -228,22 +251,26 @@ export const getReplaySteps = (
         }
 
         now[event.side].hp = event.hp;
-        add(`${nameOf(event.side)} eats its ${event.item}.`, {
+        note(event.side, `eats its ${event.item}`, {
           hp: heals ? event.side : undefined,
         });
         break;
       }
       case "endure":
-        add(`${nameOf(event.side)} holds on with ${event.by}.`);
+        note(event.side, `holds on with ${event.by}`);
         break;
       case "weather":
-        add(weatherLines[event.weather]);
+        add({
+          kind: "note",
+          side: null,
+          text: weatherLines[event.weather],
+        });
         break;
       case "faint":
         now[event.side].hp = 0;
         now[event.side].left -= 1;
         now[event.side].status = null;
-        add(`${nameOf(event.side)} faints.`);
+        note(event.side, "faints");
         break;
     }
 
