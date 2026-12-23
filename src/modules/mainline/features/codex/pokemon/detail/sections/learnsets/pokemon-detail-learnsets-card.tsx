@@ -21,6 +21,7 @@ import { MoveCategoryIcon } from "@/modules/reference/features/moves/components/
 import { PokemonTypeBadge } from "@/modules/reference/features/pokemon/components/pokemon-type-icon";
 import { isPokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
 import type { PokemonLearnsetSummary } from "@/modules/reference/types";
+import { EmptyState } from "@/shared/components/surfaces/empty-state";
 import { FilterBarControls } from "@/shared/components/rows/filter-bar-controls";
 import { SearchControl } from "@/shared/components/fields/search-control";
 import { SegmentedControl } from "@/shared/components/choices/segmented-control";
@@ -310,7 +311,7 @@ export const PokemonDetailLearnsetsCard = ({
               </TableBody>
             </Table>
           ) : (
-            <p className="copy-note text-ink-2 py-4">No moves match.</p>
+            <EmptyState variant="no-match" title="No moves match." />
           )}
         </>
       ) : (

@@ -154,10 +154,15 @@ export const surfaces: CatalogueFamily = {
       names: ["EmptyState"],
       options: [
         "Optional Pokémon on grass and up to two actions",
-        '`variant="card"`',
+        '`variant="card"` for a section or page with nothing in it',
+        '`variant="no-match"` for a search or filter that finds nothing: a pale Poké Ball over "No Plays match." and `ResetListButton`',
+        '`variant="bare"` for one quiet sentence inside a step or a section',
       ],
       phone: "The same, in a card with 20px of padding below 640px.",
-      never: ["A paragraph saying it is empty"],
+      never: [
+        "A paragraph saying it is empty",
+        "a card, or other words, for a search that finds nothing",
+      ],
     },
     {
       id: "pending-data",
