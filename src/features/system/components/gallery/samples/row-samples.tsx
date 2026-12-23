@@ -513,6 +513,19 @@ const RangeHeadingSample = () => (
     >
       <RangeHeading size="sm" title="#001 to #050" count="24 of 50" />
     </Specimen>
+    <Specimen
+      label="countBelow"
+      note="A phone's collectible area"
+      ground="ground"
+      className={column}
+    >
+      <RangeHeading
+        size="sm"
+        countBelow
+        title="After the west chamber"
+        count="3 of 8 found"
+      />
+    </Specimen>
   </>
 );
 

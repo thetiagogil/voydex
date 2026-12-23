@@ -5,7 +5,6 @@
 
 /* Copies from before the check, each group with the issue that merges it. */
 export const known = [
-  { issue: 594, pieces: ["AreaHead"] },
   /* A choice with a radio, words and a line under them, written five times. */
   {
     issue: 607,
@@ -24,7 +23,7 @@ export const alike = [
   {
     why: "Menus of different things, whose rows share no action. The shared part is `DropdownMenu`.",
     pieces: [
-      "AreaMenu",
+      "CollectibleAreaMenu",
       "PokedexProgressEntrySection",
       "StoryMilestoneActions",
       "TeamMemberQuickSheet",

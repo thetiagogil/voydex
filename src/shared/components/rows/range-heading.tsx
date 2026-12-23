@@ -8,6 +8,11 @@ type RangeHeadingProps = {
   className?: string;
   /* The count line beside the heading, such as "24 of 151 caught". */
   count?: ReactNode;
+  /*
+   * Puts the count on a line of its own under the title, for a phone's long
+   * titles: one wraps under itself, never under the actions beside it.
+   */
+  countBelow?: boolean;
   /* `3` under a page or tab heading at level 2. */
   headingLevel?: 2 | 3;
   /*
@@ -33,6 +38,7 @@ export const RangeHeading = ({
   actions,
   className,
   count,
+  countBelow = false,
   headingLevel = 2,
   size = "md",
   title,
@@ -41,15 +47,8 @@ export const RangeHeading = ({
 }: RangeHeadingProps) => {
   const Heading = headingLevel === 3 ? "h3" : "h2";
 
-  return (
-    <div
-      data-slot="range-heading"
-      className={cn(
-        "flex min-w-0 flex-wrap items-baseline gap-y-1.5",
-        size === "sm" ? "gap-x-2" : "gap-x-4",
-        className,
-      )}
-    >
+  const words = (
+    <>
       <Heading
         id={titleId}
         tabIndex={titleFocusable ? -1 : undefined}
@@ -63,8 +62,35 @@ export const RangeHeading = ({
       {count !== undefined && count !== null ? (
         <span className="copy-note text-ink-2 tabular-nums">{count}</span>
       ) : null}
+    </>
+  );
+
+  return (
+    <div
+      data-slot="range-heading"
+      className={cn(
+        "flex min-w-0",
+        countBelow
+          ? "items-start gap-3"
+          : [
+              "flex-wrap items-baseline gap-y-1.5",
+              size === "sm" ? "gap-x-2" : "gap-x-4",
+            ],
+        className,
+      )}
+    >
+      {countBelow ? (
+        <div className="grid min-w-0 flex-1 gap-0.5">{words}</div>
+      ) : (
+        words
+      )}
       {actions ? (
-        <div className="ml-auto flex items-center gap-1 self-center">
+        <div
+          className={cn(
+            "ml-auto flex items-center gap-1",
+            !countBelow && "self-center",
+          )}
+        >
           {actions}
         </div>
       ) : null}

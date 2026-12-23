@@ -1,12 +1,7 @@
 "use client";
 
 import type { MainlinePlayTeamMember } from "@/modules/mainline/features/plays/shared/types";
-import {
-  getPlayTeamMemberImageUrl,
-  getPlayTeamMemberName,
-} from "@/modules/mainline/features/plays/shared/utils/play-team-member-display";
 import { playTeamSize } from "@/modules/mainline/features/plays/shared/utils/play-team-slots";
-import { PokemonCollectorCard } from "@/modules/reference/features/pokemon/components/pokemon-collector-card";
 import { PokemonEmptySlot } from "@/modules/reference/features/pokemon/components/pokemon-empty-slot";
 import {
   slotDragSourceClassName,
@@ -17,6 +12,7 @@ import { cn } from "@/shared/utils/cn";
 
 import { getRosterMove } from "@/modules/mainline/features/plays/shared/utils/roster-moves";
 
+import { TeamRosterCard, TeamRosterGrid } from "./team-roster-card";
 import { getTeamRosterLayout, type TeamRosterGroup } from "./team-roster-model";
 
 /*
@@ -25,6 +21,8 @@ import { getTeamRosterLayout, type TeamRosterGroup } from "./team-roster-model";
  * `head` of `ListWithPanel`), or the team's region has no name.
  */
 type TeamRosterSectionProps = {
+  /* False on a phone, where a Pokémon's sheet moves it instead. */
+  canDrag: boolean;
   /* The names of the Play's rules each Pokémon breaks, by its id. */
   brokenRulesById: Record<string, string[]>;
   /* A move is saving: dragging waits until it lands. */
@@ -37,6 +35,7 @@ type TeamRosterSectionProps = {
   onMove: (playPokemonId: string, toSlot: number) => void;
   onSelect: (member: MainlinePlayTeamMember) => void;
   roster: MainlinePlayTeamMember[];
+  /* The Pokémon the panel beside the roster shows; null where none stands. */
   selectedMemberId: string | null;
 };
 
@@ -45,74 +44,28 @@ const groupTitles: Record<TeamRosterGroup, string> = {
   reserve: "Reserve",
 };
 
-type TeamRosterCardProps = {
-  brokenRules: string[];
-  dropTarget: boolean;
-  member: MainlinePlayTeamMember;
-  onSelect: (member: MainlinePlayTeamMember) => void;
-  selected: boolean;
-  slotName: string;
-};
-
 /* One drag shared by both groups: a Pokémon's id onto a stored slot. */
 type RosterDrag = ReturnType<typeof useSlotDrag<string, number>>;
-
-/*
- * A roster Pokémon as its card, which opens its detail: one name (the
- * nickname, or the species without one), its level beside it, and a warning
- * mark when it breaks the Play's rules.
- */
-const TeamRosterCard = ({
-  brokenRules,
-  dropTarget,
-  member,
-  onSelect,
-  selected,
-  slotName,
-}: TeamRosterCardProps) => {
-  const name = getPlayTeamMemberName(member);
-
-  return (
-    <PokemonCollectorCard
-      size="lg"
-      target={dropTarget}
-      imageUrl={getPlayTeamMemberImageUrl(member)}
-      name={name}
-      level={member.level}
-      types={[member.primaryType, member.secondaryType].filter(
-        (type) => type !== null,
-      )}
-      shiny={member.is_shiny === true}
-      selected={selected}
-      onClick={() => onSelect(member)}
-      detail={slotName}
-      warning={
-        brokenRules.length
-          ? `Breaks this Play's rules: ${brokenRules.join(", ")}`
-          : undefined
-      }
-    />
-  );
-};
 
 /* One place in a group's grid: where a Pokémon is dragged from and dropped. */
 const RosterPlace = ({
   children,
+  canDrag,
   drag,
-  isMoving,
   memberId = null,
   storedSlot,
 }: {
   children: React.ReactNode;
+  /* False on a phone, and while a move is saving. */
+  canDrag: boolean;
   drag: RosterDrag;
-  isMoving: boolean;
   /* The Pokémon standing there, which can be dragged away. */
   memberId?: string | null;
   /* The stored slot, 1 to 12, a drop lands on. */
   storedSlot: number;
 }) => (
   <li
-    {...(memberId ? drag.sourceProps(memberId, { disabled: isMoving }) : {})}
+    {...(memberId ? drag.sourceProps(memberId, { disabled: !canDrag }) : {})}
     {...drag.targetProps(storedSlot, { item: memberId })}
     className={cn(
       "min-w-0",
@@ -175,12 +128,13 @@ const RosterGroup = ({
   return (
     <section aria-labelledby={headingId} aria-describedby={countId}>
       {showsHead ? (
-        <TeamRosterGroupHead className="mb-4" count={count} group={group} />
+        <TeamRosterGroupHead
+          className="mb-3 md:mb-4"
+          count={count}
+          group={group}
+        />
       ) : null}
-      {/* Overview's team grid's gaps, so a card is the same size on both. */}
-      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
-        {children}
-      </ul>
+      <TeamRosterGrid>{children}</TeamRosterGrid>
     </section>
   );
 };
@@ -192,11 +146,12 @@ const RosterGroup = ({
  * nothing until the Play has a Pokémon. Drag a Pokémon onto another place,
  * in either group, to move it there or swap with the one there (the
  * reserve's add card is its first open slot); the editor's Where does the
- * same without dragging. The active team's head is the page's, drawn
+ * same without dragging, as a phone's sheet does. The active team's head is the page's, drawn
  * above the roster with `TeamRosterGroupHead`.
  */
 export const TeamRosterSection = ({
   brokenRulesById,
+  canDrag,
   isMoving,
   onAdd,
   onAddToReserve,
@@ -222,7 +177,7 @@ export const TeamRosterSection = ({
       member={member}
       onSelect={onSelect}
       selected={member.play_pokemon_id === selectedMemberId}
-      slotName={
+      detail={
         storedSlot > playTeamSize
           ? `Reserve slot ${storedSlot - playTeamSize}`
           : `Active slot ${storedSlot}`
@@ -241,7 +196,7 @@ export const TeamRosterSection = ({
           <RosterPlace
             key={position}
             drag={drag}
-            isMoving={isMoving}
+            canDrag={canDrag && !isMoving}
             memberId={member?.play_pokemon_id}
             storedSlot={position}
           >
@@ -271,7 +226,7 @@ export const TeamRosterSection = ({
             <RosterPlace
               key={position}
               drag={drag}
-              isMoving={isMoving}
+              canDrag={canDrag && !isMoving}
               memberId={member.play_pokemon_id}
               storedSlot={position + playTeamSize}
             >
@@ -281,7 +236,7 @@ export const TeamRosterSection = ({
           {reserve.addPosition === null ? null : (
             <RosterPlace
               drag={drag}
-              isMoving={isMoving}
+              canDrag={canDrag && !isMoving}
               storedSlot={reserve.addPosition + playTeamSize}
             >
               <PokemonEmptySlot
