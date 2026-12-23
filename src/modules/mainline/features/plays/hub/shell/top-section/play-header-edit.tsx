@@ -6,7 +6,7 @@ import { toast } from "sonner";
 
 import { TRAINER_NAME_MAX_LENGTH } from "@/config/trainer-name";
 import { PlayPlaytimeFields } from "@/modules/mainline/features/plays/hub/components/play-playtime-fields";
-import { PlayStatusRadioGroup } from "@/modules/mainline/features/plays/hub/components/play-status-radio-group";
+import { PlayStatusRadioGroup } from "@/modules/mainline/features/plays/shared/components/play-status-radio-group";
 import type {
   MainlinePlayShellData,
   PlayHeaderEditing,

@@ -12,7 +12,7 @@ import {
   libraryLink,
 } from "@/features/app-shell/utils/app-navigation";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
-import { AvatarButton } from "@/shared/components/actions/avatar-button";
+import { PlainButton } from "@/shared/components/actions/plain-button";
 import { MenuOptionContent } from "@/shared/components/overlays/menu-option-content";
 import {
   DropdownMenu,
@@ -39,7 +39,9 @@ export const UserMenu = () => {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger render={<AvatarButton aria-label="You" />}>
+      <DropdownMenuTrigger
+        render={<PlainButton variant="picture" aria-label="You" />}
+      >
         {/*
          * Your Pokémon (or your initial in your trainer colour) in a white
          * band: yours, a sticker like the other things you own.

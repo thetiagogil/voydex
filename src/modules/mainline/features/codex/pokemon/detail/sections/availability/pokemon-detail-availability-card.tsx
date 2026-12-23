@@ -20,14 +20,12 @@ import {
   type PokemonDetailWhereToFindWay,
 } from "@/modules/mainline/features/codex/pokemon/detail/sections/availability/pokemon-detail-availability-display";
 import { GameCover } from "@/modules/reference/features/games/components/game-cover";
-import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import {
   DetailSectionCard,
   type DetailSectionLayout,
 } from "@/shared/components/surfaces/detail-section-card";
-import { FoldPanel } from "@/shared/components/surfaces/fold";
+import { FoldSection } from "@/shared/components/surfaces/fold";
 import { TextLink } from "@/shared/components/actions/text-link";
-import { Button } from "@/shared/components/ui/button";
 import { cn } from "@/shared/utils/cn";
 import { FactRow } from "@/shared/components/surfaces/fact-row";
 
@@ -274,8 +272,6 @@ export const PokemonDetailAvailabilityCard = ({
   layout,
   scopeName,
 }: PokemonDetailAvailabilityCardProps) => {
-  const [showOtherGames, setShowOtherGames] = useState(false);
-
   if (!compact) {
     const rows = groups.flatMap((group) => group.rows);
     const gameGroups = groups.filter((group) => group.rows.length);
@@ -345,31 +341,13 @@ export const PokemonDetailAvailabilityCard = ({
         <WhereToFindMissing scopeName={scopeName} />
       )}
       {otherGroups.length ? (
-        <div className="mt-3 grid">
-          <Button
-            type="button"
-            variant="quiet"
-            className="justify-self-start"
-            aria-expanded={showOtherGames}
-            aria-controls={OTHER_GAMES_PANEL_ID}
-            onClick={() => setShowOtherGames((current) => !current)}
-          >
-            Other {scopeName} games
-            <AppIcon
-              icon={appIcons.actions.expand}
-              inline="end"
-              className={cn(
-                "transition-transform motion-reduce:transition-none",
-                showOtherGames && "rotate-180",
-              )}
-            />
-          </Button>
-          <FoldPanel id={OTHER_GAMES_PANEL_ID} open={showOtherGames}>
-            <div className="pt-4">
-              <GameGroups groups={toGameGroups(otherGroups)} />
-            </div>
-          </FoldPanel>
-        </div>
+        <FoldSection
+          id={OTHER_GAMES_PANEL_ID}
+          label={`Other ${scopeName} games`}
+          className="mt-3"
+        >
+          <GameGroups groups={toGameGroups(otherGroups)} />
+        </FoldSection>
       ) : null}
     </DetailSectionCard>
   );

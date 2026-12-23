@@ -13,17 +13,12 @@ import {
 } from "@/platform/local-db/account-runner";
 import type { AccountBackupEntry } from "@/platform/local-db/device-account";
 import { LocalDbError } from "@/platform/local-db/local-db";
+import { RadioCard } from "@/shared/components/choices/radio-card";
 import { OverlayDialog } from "@/shared/components/overlays/overlay-dialog";
 import { Badge } from "@/shared/components/ui/badge";
 import { NeedsInternet } from "@/shared/components/page/needs-internet";
 import { Button } from "@/shared/components/ui/button";
-import {
-  Field,
-  FieldContent,
-  FieldDescription,
-  FieldLabel,
-} from "@/shared/components/ui/field";
-import { RadioGroup, RadioGroupItem } from "@/shared/components/ui/radio-group";
+import { RadioGroup } from "@/shared/components/ui/radio-group";
 import { Spinner } from "@/shared/components/ui/spinner";
 
 type Backups =
@@ -160,20 +155,17 @@ export const SettingsAccountRestoreDialog = ({
           disabled={restoring}
         >
           {backups.backups.map((backup, index) => (
-            <FieldLabel key={backup.id} className="cursor-pointer">
-              <Field orientation="horizontal" className="gap-3">
-                <RadioGroupItem value={backup.id} />
-                <FieldContent>
-                  <span className="copy-strong flex items-center gap-2">
-                    {describeBackupDevice(backup)}
-                    {index === 0 ? <Badge>Newest</Badge> : null}
-                  </span>
-                  <FieldDescription>
-                    Saved {describeBackupTime(backup.savedAt)}
-                  </FieldDescription>
-                </FieldContent>
-              </Field>
-            </FieldLabel>
+            <RadioCard
+              key={backup.id}
+              value={backup.id}
+              title={
+                <span className="flex items-center gap-2">
+                  {describeBackupDevice(backup)}
+                  {index === 0 ? <Badge>Newest</Badge> : null}
+                </span>
+              }
+              description={`Saved ${describeBackupTime(backup.savedAt)}`}
+            />
           ))}
         </RadioGroup>
       )}

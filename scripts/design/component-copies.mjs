@@ -26,6 +26,7 @@ export const jobPieces = {
     "PlayRow",
     "PokemonCard",
     "PokemonCollectorCard",
+    "RadioCard",
   ],
   Dialog: ["ConfirmDialog", "NameDialog", "OverlayDialog"],
   Head: [

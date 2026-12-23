@@ -56,21 +56,11 @@ export const page: CatalogueFamily = {
       options: [
         "Plain letters on the wall",
         "a quiet tool at the end",
+        '`more` the link onward beside the title, such as "Open team"',
         "`size` `lg` for the front page's sections: a page's title size over a paragraph",
       ],
       phone: "The `aside` hides under 560px.",
       never: ["A filled pill title", "a title inside the card"],
-    },
-    {
-      id: "section-more-link",
-      level: "special",
-      job: "A section's link onward",
-      names: ["SectionMoreLink"],
-      options: [
-        'A forward `TextLink` beside a section\'s title, such as "Open team"',
-      ],
-      phone: "Same on a phone.",
-      never: ['A hand-built "See all" link'],
     },
     {
       id: "page-trail",

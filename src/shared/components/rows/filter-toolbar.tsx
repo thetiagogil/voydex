@@ -1,8 +1,9 @@
 "use client";
 
+import { mergeProps } from "@base-ui/react/merge-props";
+import { useRender } from "@base-ui/react/use-render";
 import {
   Children,
-  cloneElement,
   Fragment,
   isValidElement,
   useState,
@@ -12,7 +13,7 @@ import {
 
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { OverlaySheet } from "@/shared/components/overlays/overlay-sheet";
-import { Toolbar, ToolbarGroup } from "@/shared/components/rows/toolbar";
+import { FilterBarControls } from "@/shared/components/rows/filter-bar-controls";
 import { Button } from "@/shared/components/ui/button";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
 import { cn } from "@/shared/utils/cn";
@@ -45,7 +46,7 @@ type FilterToolbarProps = {
    */
   pinned?: ReactNode;
   /* Wraps the toolbar, such as `<form />`. */
-  render?: ComponentProps<typeof Toolbar>["render"];
+  render?: useRender.ComponentProps<"div">["render"];
   /* The sheet's button, such as "Show 43 Plays"; "Show results" by default. */
   resultLabel?: string;
   /*
@@ -65,10 +66,26 @@ const getControls = (node: ReactNode): ReactNode[] =>
   );
 
 /*
- * The one toolbar for a list, on a single line: the search, the filters,
- * then the order, a hairline between each. Controls that belong together
- * (wrapped in one element) share a group. The only second row is the
- * type dots (`row`), under the card. Below 1280px (phones and tablets) the line is the search and a
+ * One control of the line from 1280px, at its own width, with the hairline
+ * before it (v3 `.vsep`). The first one's hairline parts it from the search.
+ */
+const ToolbarControl = ({ children }: { children: ReactNode }) => (
+  <div
+    data-slot="toolbar-group"
+    className="before:bg-line relative hidden max-w-full min-w-0 flex-[0_1_auto] items-center gap-2 self-stretch pl-7 before:absolute before:inset-y-2 before:left-3.5 before:block before:w-px xl:flex"
+  >
+    {children}
+  </div>
+);
+
+/*
+ * The one toolbar for a list, on a single line that never wraps: the search,
+ * which takes what the rest leaves (never under 176px), the filters, then
+ * the order, a hairline between each. Controls that belong together (wrapped
+ * in one element) share a group. It is a card (v3 `.toolbar`) whose corner
+ * follows the 36px pills inside it (`FilterBarControls`): half their height
+ * plus the padding. The only second row is the type dots (`row`), under the
+ * card. Below 1280px (phones and tablets) the line is the search and a
  * Filters button that opens the filters, the row and the order in a sheet
  * from the bottom. On a phone the button is its icon alone, with the count
  * of filters set beside it.
@@ -89,20 +106,17 @@ export const FilterToolbar = ({
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const isMobile = useIsMobile();
   const hasSheet = Boolean(filters || controls || row);
-
-  return (
-    <div className={className}>
-      <Toolbar
-        aria-label={ariaLabel}
-        className={
-          bare
-            ? "overflow-visible rounded-none bg-transparent p-0 shadow-none"
-            : undefined
-        }
-        oneLine
-        render={render}
-        search={
-          <div className="flex gap-2">
+  const ownProps: ComponentProps<"div"> & { "data-slot": string } = {
+    "aria-label": ariaLabel,
+    "data-slot": "card",
+    className: cn(
+      "text-ink grid min-w-0",
+      !bare && "bg-surface shadow-card overflow-hidden rounded-[28px] p-2.5",
+    ),
+    children: (
+      <FilterBarControls>
+        <div className="flex min-w-0 items-center">
+          <div className="flex min-w-0 flex-[1_1_100%] gap-2 sm:min-w-44 sm:flex-[1_1_148px]">
             <div className="min-w-0 flex-1 *:w-full">{search}</div>
             {/* Phones: the sheet. Only its trigger hides once the controls are on the line. */}
             {hasSheet ? (
@@ -154,24 +168,24 @@ export const FilterToolbar = ({
               <div className="flex shrink-0 xl:hidden">{pinned}</div>
             ) : null}
           </div>
-        }
-        trailing={[filters?.("line"), controls?.("line")]
-          .flatMap(getControls)
-          .map((control, index) =>
-            /* A control that is already a group keeps its own classes, such as `shrink-0`. */
-            isValidElement<{ className?: string }>(control) &&
-            control.type === ToolbarGroup ? (
-              cloneElement(control, {
-                className: cn(control.props.className, "hidden xl:flex"),
-                key: index,
-              })
-            ) : (
-              <ToolbarGroup key={index} className={"hidden xl:flex"}>
-                {control}
-              </ToolbarGroup>
-            ),
-          )}
-      />
+          {[filters?.("line"), controls?.("line")]
+            .flatMap(getControls)
+            .map((control, index) => (
+              <ToolbarControl key={index}>{control}</ToolbarControl>
+            ))}
+        </div>
+      </FilterBarControls>
+    ),
+  };
+  const line = useRender({
+    defaultTagName: "div",
+    props: mergeProps<"div">(ownProps, {}),
+    render,
+  });
+
+  return (
+    <div className={className}>
+      {line}
       {row ? (
         <div className={cn("mt-3.5", "max-xl:hidden")}>{row("line")}</div>
       ) : null}

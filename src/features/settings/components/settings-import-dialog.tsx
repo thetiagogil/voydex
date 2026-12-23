@@ -3,15 +3,10 @@
 import { useState } from "react";
 
 import type { BackupFile } from "@/platform/local-db/backup-file";
+import { RadioCard } from "@/shared/components/choices/radio-card";
 import { OverlayDialog } from "@/shared/components/overlays/overlay-dialog";
 import { Button } from "@/shared/components/ui/button";
-import {
-  Field,
-  FieldContent,
-  FieldDescription,
-  FieldLabel,
-} from "@/shared/components/ui/field";
-import { RadioGroup, RadioGroupItem } from "@/shared/components/ui/radio-group";
+import { RadioGroup } from "@/shared/components/ui/radio-group";
 
 const savedOnFormat = new Intl.DateTimeFormat("en-GB", {
   day: "numeric",
@@ -141,15 +136,12 @@ export const SettingsImportDialog = ({
         disabled={importing}
       >
         {modes.map((option) => (
-          <FieldLabel key={option.value} className="cursor-pointer">
-            <Field orientation="horizontal" className="gap-3">
-              <RadioGroupItem value={option.value} />
-              <FieldContent>
-                <span className="copy-strong">{option.label}</span>
-                <FieldDescription>{option.description}</FieldDescription>
-              </FieldContent>
-            </Field>
-          </FieldLabel>
+          <RadioCard
+            key={option.value}
+            value={option.value}
+            title={option.label}
+            description={option.description}
+          />
         ))}
       </RadioGroup>
     </OverlayDialog>

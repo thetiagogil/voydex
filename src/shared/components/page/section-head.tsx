@@ -9,29 +9,6 @@ import { PageHeadTool } from "@/shared/components/page/page-head-tool";
 import { cn } from "@/shared/utils/cn";
 import { IconDisc } from "@/shared/components/labels/icon-disc";
 
-type SectionMoreLinkProps = {
-  className?: string;
-  href: string;
-  label: string;
-};
-
-/* v3 `.more`: the link onward from a section, such as "Open team". */
-export const SectionMoreLink = ({
-  className,
-  href,
-  label,
-}: SectionMoreLinkProps) => {
-  return (
-    <TextLink
-      href={href}
-      arrow="forward"
-      className={cn("whitespace-nowrap", className)}
-    >
-      {label}
-    </TextLink>
-  );
-};
-
 export type SectionHeadProps = {
   /* Trailing control, such as a button or a menu. Sits after `more`. */
   action?: ReactNode;
@@ -48,8 +25,8 @@ export type SectionHeadProps = {
   /* `3` when the section sits under a page or tab heading at level 2. */
   headingLevel?: 2 | 3;
   icon?: AppIconComponent;
-  /* The trailing link onward (v3 `.more`). */
-  more?: SectionMoreLinkProps;
+  /* The trailing link onward (v3 `.more`), such as "Open team". */
+  more?: { href: string; label: string };
   /*
    * `lg` for a page read from top to bottom, such as the front page: a
    * page's title size, over a paragraph instead of a note.
@@ -145,7 +122,15 @@ export const SectionHead = ({
       {/* A tool handed down by the page (the list's search button) leads. */}
       <div className="flex shrink-0 items-center gap-2 self-center empty:hidden">
         <PageHeadTool />
-        {more ? <SectionMoreLink {...more} /> : null}
+        {more ? (
+          <TextLink
+            href={more.href}
+            arrow="forward"
+            className="whitespace-nowrap"
+          >
+            {more.label}
+          </TextLink>
+        ) : null}
         {action}
       </div>
     </div>

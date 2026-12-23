@@ -2,9 +2,9 @@ import { useState } from "react";
 
 import { CheckboxCard } from "@/shared/components/choices/checkbox-card";
 import { ChoiceChip } from "@/shared/components/choices/choice-chip";
+import { RadioCard } from "@/shared/components/choices/radio-card";
 import { SegmentedControl } from "@/shared/components/choices/segmented-control";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
-import { Field, FieldContent, FieldLabel } from "@/shared/components/ui/field";
 import { RadioGroup, RadioGroupItem } from "@/shared/components/ui/radio-group";
 import { Switch } from "@/shared/components/ui/switch";
 
@@ -207,32 +207,76 @@ const CheckboxCardSample = () => {
   );
 };
 
-const RadioGroupSample = () => {
+const RadioCardSample = () => {
   const [status, setStatus] = useState(statuses[0]);
+  const [leader, setLeader] = useState("adaman");
+  const [way, setWay] = useState("replace");
 
   return (
-    <Specimen
-      label="RadioGroup"
-      note="One of a few, in a dialog"
-      className="flex-col flex-nowrap items-stretch"
-    >
-      <RadioGroup
-        aria-label="Status"
-        value={status}
-        onValueChange={(value) => setStatus(String(value))}
+    <>
+      <Specimen
+        label="RadioCard"
+        note="One of a few, in a dialog"
+        className="flex-col flex-nowrap items-stretch"
       >
-        {statuses.map((name) => (
-          <FieldLabel key={name} className="cursor-pointer">
-            <Field orientation="horizontal" className="min-h-12 gap-3">
-              <RadioGroupItem value={name} />
-              <FieldContent>
-                <span className="copy-strong">{name}</span>
-              </FieldContent>
-            </Field>
-          </FieldLabel>
-        ))}
-      </RadioGroup>
-    </Specimen>
+        <RadioGroup
+          aria-label="Status"
+          value={status}
+          onValueChange={(value) => setStatus(String(value))}
+        >
+          {statuses.map((name) => (
+            <RadioCard key={name} value={name} title={name} />
+          ))}
+        </RadioGroup>
+      </Specimen>
+      <Specimen
+        label="description"
+        note="Each choice says what it does"
+        className="flex-col flex-nowrap items-stretch"
+      >
+        <RadioGroup
+          aria-label="How the file comes in"
+          value={way}
+          onValueChange={(value) => setWay(String(value))}
+        >
+          <RadioCard
+            value="replace"
+            title="Replace everything"
+            description="Everything on this device gives way to the file."
+          />
+          <RadioCard
+            value="add"
+            title="Add its Plays and Plans"
+            description="Copies of the file's Plays and Plans join yours."
+          />
+        </RadioGroup>
+      </Specimen>
+      <Specimen
+        label="lg, and picture"
+        note="Side by side, as a Story choice"
+        className="flex-col flex-nowrap items-stretch"
+      >
+        <RadioGroup
+          aria-label="Clan leader"
+          className="grid-cols-2"
+          value={leader}
+          onValueChange={(value) => setLeader(String(value))}
+        >
+          <RadioCard size="lg" value="adaman" title="Adaman" />
+          <RadioCard size="lg" value="irida" title="Irida" />
+          <RadioCard
+            value="helix"
+            title="Helix Fossil"
+            picture={<AppIcon icon={appIcons.product.shiny} size="lg" />}
+          />
+          <RadioCard
+            value="dome"
+            title="Dome Fossil"
+            picture={<AppIcon icon={appIcons.product.shiny} size="lg" />}
+          />
+        </RadioGroup>
+      </Specimen>
+    </>
   );
 };
 
@@ -261,12 +305,26 @@ const CheckboxSample = () => (
   </Specimen>
 );
 
+const RadioSample = () => (
+  <Specimen label="RadioGroupItem">
+    <RadioGroup
+      aria-label="The radio's dot"
+      className="grid-flow-col"
+      defaultValue="picked"
+    >
+      <RadioGroupItem aria-label="Picked" value="picked" />
+      <RadioGroupItem aria-label="Not picked" value="other" />
+    </RadioGroup>
+  </Specimen>
+);
+
 export const choiceSamples: GallerySamples = {
   "segmented-control": { Sample: SegmentedControlSample },
   "choice-chip": { Sample: ChoiceChipSample },
   "checkbox-card": { Sample: CheckboxCardSample },
-  "radio-group": { Sample: RadioGroupSample },
+  "radio-card": { Sample: RadioCardSample },
   switch: { Sample: SwitchSample },
 
   checkbox: { Sample: CheckboxSample },
+  radio: { Sample: RadioSample },
 };

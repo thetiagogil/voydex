@@ -21,7 +21,6 @@ export const actions: CatalogueFamily = {
       ],
     },
   ],
-  seeAlso: ["section-more-link"],
   entries: [
     {
       id: "main-button",
@@ -143,41 +142,21 @@ export const actions: CatalogueFamily = {
       never: ["A hand-built Clear filters button"],
     },
     {
-      id: "avatar-button",
-      level: "special",
-      job: "A button that is a picture (your icon on the bar)",
-      names: ["AvatarButton"],
-      options: [
-        "36px sticker in its white band",
-        "the picture dims through `group-hover/avatar`",
-      ],
-      phone: "Same on a phone.",
-      never: ["A raw `<button>` round an avatar"],
-    },
-    {
       id: "plain-button",
       level: "special",
-      job: "Words or marks that open something, where a pill is too loud",
+      job: "Words, marks or a picture that open something, where a pill is too loud",
       names: ["PlainButton"],
       options: [
         "`inline` quiet text in a line (a Play's trainer, playtime), padding pulled back",
         "`marks` a few marks that open a tip, 28px with a 44px reach on phones",
+        "`picture` a round picture (your icon on the bar), a 36px sticker in its white band that dims through `group-hover/avatar`",
+        "`tile` a small grey tile, its words stacked in the middle, that opens a tip (a region in Statistics). An open place beside it is an `empty-slot` box",
       ],
       phone:
-        "`marks` stays 28px and gets a 44px tap below 768px. `inline` stays as it is.",
-      never: ["A raw `<button>` with a tint"],
-    },
-    {
-      id: "tile-button",
-      level: "special",
-      job: "A grey tile you can press (a region in Statistics)",
-      names: ["TileButton"],
-      options: [
-        "Words stacked in the middle",
-        "an open place beside it is an `empty-slot` box",
+        "`marks` stays 28px and gets a 44px tap below 768px. The others stay as they are.",
+      never: [
+        "A raw `<button>` with a tint, round an avatar or drawn as a tile",
       ],
-      phone: "Same on a phone.",
-      never: ["A raw `<button>` drawn as a tile"],
     },
   ],
 };

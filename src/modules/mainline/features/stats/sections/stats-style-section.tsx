@@ -27,7 +27,6 @@ import {
 } from "@/shared/components/labels/app-icon";
 import { ExplanatoryTip } from "@/shared/components/tips/explanatory-tip";
 import { DetailSectionCard } from "@/shared/components/surfaces/detail-section-card";
-import { SectionMoreLink } from "@/shared/components/page/section-head";
 import { OverlaySheet } from "@/shared/components/overlays/overlay-sheet";
 import { cardTiltClassName, cardTiltHandlers } from "@/shared/utils/card-tilt";
 import { cn } from "@/shared/utils/cn";
@@ -424,11 +423,13 @@ export const StatsStyleSection = ({
               it takes a place here.
             </p>
           ) : null}
-          <SectionMoreLink
+          <TextLink
             href={appRoutes.mainlineCollection}
-            label="See your whole Collection"
-            className="self-start"
-          />
+            arrow="forward"
+            className="self-start whitespace-nowrap"
+          >
+            See your whole Collection
+          </TextLink>
         </DetailSectionCard>
       </div>
 
