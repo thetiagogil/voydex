@@ -4,7 +4,8 @@
 
 Your data lives on the device ([ADR 0008](../decisions/0008-user-data-on-the-device.md)),
 in PGlite, where `auth.uid()` returns one fixed local user who owns every
-row. Hosted Supabase serves only what the device can't hold for itself:
+row. Hosted Supabase holds only login and account backups; the `reference`
+and `tracking` rules below hold on the local stack:
 
 - `reference` and `tracking`: client read-only, with RLS. Signed-out
   visitors read `reference` and, in `tracking`, only `mainline_badges`
@@ -13,8 +14,7 @@ row. Hosted Supabase serves only what the device can't hold for itself:
   Play which games have collectibles), `mainline_opponents` and
   `mainline_opponent_team_members` (the Codex game page lists each game's
   leaders with their place and the ace of their first team); every other
-  `tracking` table is signed-in only. They leave hosted Supabase once the
-  Codex is pre-built (#256).
+  `tracking` table is signed-in only.
 - `public.user_backups` and the private `backups` storage bucket: each
   account reads, adds and deletes only its own rows and the files in its
   own folder (`<user id>/…`); nothing edits a backup. Update policies, where

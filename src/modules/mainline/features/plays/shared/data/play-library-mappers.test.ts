@@ -60,7 +60,7 @@ describe("buildMainlinePlayBrowseItems", () => {
           completed_required_milestone_count: 4,
           milestone_completion_percent: 41.6,
           play_id: "play-1",
-          pokedex_completion_percent: null,
+          pokedex_completion_percent: 25,
           required_collectible_entry_count: 0,
           required_milestone_count: 10,
           required_pokedex_species_count: 120,

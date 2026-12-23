@@ -30,9 +30,9 @@ export const getMainlineTimelinePokemonFormIds = (
 };
 
 const addTimelineFormSlugs = (
-  value: Json | null,
+  value: NonNullable<Json>,
   formSlugByFormId: Map<number, string | null>,
-): Json | null => {
+): NonNullable<Json> => {
   if (!Array.isArray(value)) {
     return value;
   }

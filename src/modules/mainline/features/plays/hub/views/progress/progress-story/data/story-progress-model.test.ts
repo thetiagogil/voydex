@@ -28,7 +28,7 @@ const category = (
 const milestone = (
   overrides: Partial<StoryMilestoneSource> = {},
 ): StoryMilestoneSource => ({
-  badge_refs: null,
+  badge_refs: [],
   category_id: 1,
   category_name: "Main Story",
   category_slug: "main-story",

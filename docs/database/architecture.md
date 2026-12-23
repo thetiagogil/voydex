@@ -37,11 +37,11 @@ uses only `NEXT_PUBLIC_SUPABASE_URL` and
 [ADR 0008](../decisions/0008-user-data-on-the-device.md) runs one schema in
 three places:
 
-| Place                     | What it holds                                                                                                                                                             |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Local Supabase (dev only) | Everything: schema work, seeds, `db:verify`, pgTAP and building game data files                                                                                           |
-| The device (PGlite)       | Each user's own data, plus the game data files for the games they play                                                                                                    |
-| Hosted Supabase           | Login (Auth), `user_backups` with each user's private backup folder, and (until the hosted reset drops them) the `reference` and `tracking` tables nothing reads any more |
+| Place                     | What it holds                                                                        |
+| ------------------------- | ------------------------------------------------------------------------------------ |
+| Local Supabase (dev only) | Everything: schema work, seeds, `db:verify`, pgTAP and building game data files      |
+| The device (PGlite)       | Each user's own data, plus the game data files for the games they play               |
+| Hosted Supabase           | Login (Auth) and `user_backups` with each user's private backup folder, nothing else |
 
 - The device loads the tables, functions and views from `database/schema`.
   `auth.uid()` returns one fixed local user there, so functions that check
@@ -56,10 +56,9 @@ three places:
 - Your tables (`public` profiles, preferences and tags, `gameplay`,
   `planning` and the `mainline_` views) carry no row security, and the API
   roles get no access to them: hosted Supabase never serves them.
-- Hosted Supabase is reset (old user data and accounts dropped, game data
-  re-seeded) before launch, with the owner's approval. The Codex reads
-  pre-built files (#256, below), so no page reads hosted game data; dropping
-  `reference` and `tracking` there leaves only auth and backups.
+- The hosted project was made new on 2026-11-12 with only `07_backups` on
+  it, so there is no old data to reset before launch. The Codex reads
+  pre-built files (#256, below), so no page reads hosted game data.
 
 ### The Device Database
 
@@ -384,9 +383,8 @@ database built from them alone must match every environment.
 - **Before launch** (now): fix schema and data by editing the source files
   directly, then rebuild artifacts and reset. `database/supabase/migrations`
   holds only the generated baseline; the earlier patch migrations were folded
-  into it on 2026-10-19. Do not add patch migrations; the hosted database is
-  reset and re-seeded from source when the owner approves, which also resets
-  its migration history.
+  into it on 2026-10-19. Do not add patch migrations; a change to `07_backups`
+  is run on the hosted project by hand, with the owner's approval.
 - **After launch**: every change to the hosted tables ships as a patch
   migration under `database/supabase/migrations` **and** the matching schema
   edit in the same change, so source and migrations never drift. A
@@ -406,8 +404,7 @@ Every data fix adds a pgTAP check that failed before it (see
   screen has moved (see
   [Frontend Architecture](../app/architecture.md#where-data-lives)).
 - Browser and server Supabase clients are created only under
-  `src/platform/supabase`, for login, account backups and the Codex's game
-  data reads (until #256).
+  `src/platform/supabase`, for login and account backups.
 - UI components do not issue raw schema queries.
 - Public reads use `reference`, `tracking`, and safe `views` contracts.
 - User-owned reads and saves run on the device, where the one local user

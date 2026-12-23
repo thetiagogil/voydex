@@ -43,7 +43,6 @@ describe("getNextObjectiveRecord", () => {
 describe("hasMilestoneDecision", () => {
   it("is a choice only with options to pick", () => {
     expect(hasMilestoneDecision({ decision_options: [] })).toBe(false);
-    expect(hasMilestoneDecision({ decision_options: null })).toBe(false);
     expect(
       hasMilestoneDecision({
         decision_options: [{ id: 1, name: "Bulbasaur" }],

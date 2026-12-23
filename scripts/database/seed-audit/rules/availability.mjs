@@ -2911,6 +2911,19 @@ export function assertPokemonLearnsetRows(context, tableRows) {
     }
     learnsetRowsByVersionGroup.get(row.version_group_id).push(row);
   }
+  /* Built once per scope: an expansion looks up every row it adds in its parents. */
+  const learnsetRowsByDeltaKey = new Map();
+  const getLearnsetRowsByDeltaKey = (versionGroupId) => {
+    if (!learnsetRowsByDeltaKey.has(versionGroupId)) {
+      const rowsByKey = new Map();
+      for (const row of learnsetRowsByVersionGroup.get(versionGroupId) ?? []) {
+        const key = learnsetDeltaKey(row);
+        if (!rowsByKey.has(key)) rowsByKey.set(key, row);
+      }
+      learnsetRowsByDeltaKey.set(versionGroupId, rowsByKey);
+    }
+    return learnsetRowsByDeltaKey.get(versionGroupId);
+  };
   const seededVersionGroupIds = new Set(
     versionGroupRows.map(({ row }) => row.id),
   );
@@ -2953,9 +2966,7 @@ export function assertPokemonLearnsetRows(context, tableRows) {
     ].filter((versionGroupId) => versionGroupId !== row.version_group_id);
     const key = learnsetDeltaKey(row);
     for (const priorScopeId of priorScopeIds) {
-      const duplicate = (
-        learnsetRowsByVersionGroup.get(priorScopeId) ?? []
-      ).find((priorRow) => learnsetDeltaKey(priorRow) === key);
+      const duplicate = getLearnsetRowsByDeltaKey(priorScopeId).get(key);
       if (duplicate) {
         context.errors.push(
           `${relative(filePath)}: Pokémon learnset row ${pokemonLearnsetRowLabel(row)} duplicates parent/dependency scope row ${pokemonLearnsetRowLabel(duplicate)}; child content scopes should seed only delta rows unless using override/remove.`,
