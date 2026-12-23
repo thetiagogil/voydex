@@ -6,8 +6,7 @@ import {
   type NotFoundPokemon,
 } from "@/features/system/utils/not-found-copy";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
-import { buttonVariants } from "@/shared/components/ui/button";
-import { Link } from "@/shared/components/actions/link";
+import { ButtonLink } from "@/shared/components/actions/button-link";
 
 type PublicNotFoundPageProps = {
   /* The Pokémon that looked for the page, when the route passes its art. */
@@ -28,17 +27,14 @@ export const PublicNotFoundPage = ({ pokemon }: PublicNotFoundPageProps) => {
       )}
       actions={
         <>
-          <Link href={appRoutes.home} className={buttonVariants()}>
+          <ButtonLink href={appRoutes.home}>
             <AppIcon icon={appIcons.actions.home} inline="start" />
             Back home
-          </Link>
-          <Link
-            href={modules.codex.defaultHref}
-            className={buttonVariants({ variant: "secondary" })}
-          >
+          </ButtonLink>
+          <ButtonLink href={modules.codex.defaultHref} variant="secondary">
             <AppIcon icon={appIcons.actions.browseCodex} inline="start" />
             Browse the Codex
-          </Link>
+          </ButtonLink>
         </>
       }
     />

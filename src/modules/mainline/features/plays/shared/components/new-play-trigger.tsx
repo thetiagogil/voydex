@@ -1,15 +1,20 @@
 "use client";
 
-import { Link } from "@/shared/components/actions/link";
-import type { ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 
 import { appRoutes } from "@/config/routes";
 import { useNewPlayDialog } from "@/modules/mainline/features/plays/shared/client/new-play-dialog-context";
+import { ButtonLink } from "@/shared/components/actions/button-link";
 import { IconTip } from "@/shared/components/tips/icon-tip";
+import { Button } from "@/shared/components/ui/button";
 
-type NewPlayTriggerProps = {
+type NewPlayTriggerProps = Pick<
+  ComponentProps<typeof Button>,
+  "size" | "variant"
+> & {
   "aria-label"?: string;
   children: ReactNode;
+  /* Only places it: its look is a `Button`'s, by `variant` and `size`. */
   className?: string;
   /* Opens New Play with this game already picked. */
   gameSlug?: string;
@@ -26,7 +31,9 @@ export const NewPlayTrigger = ({
   children,
   className,
   gameSlug,
+  size,
   tip,
+  variant,
   "aria-label": ariaLabel,
 }: NewPlayTriggerProps) => {
   const opener = useNewPlayDialog();
@@ -36,13 +43,15 @@ export const NewPlayTrigger = ({
       <IconTip
         label={tip}
         trigger={
-          <Link
+          <ButtonLink
             href={appRoutes.mainlineNewPlay(gameSlug)}
             aria-label={ariaLabel}
             className={className}
+            size={size}
+            variant={variant}
           >
             {children}
-          </Link>
+          </ButtonLink>
         }
       />
     );
@@ -52,15 +61,17 @@ export const NewPlayTrigger = ({
     <IconTip
       label={tip}
       trigger={
-        <button
+        <Button
           type="button"
           aria-haspopup="dialog"
           aria-label={ariaLabel}
           className={className}
+          size={size}
+          variant={variant}
           onClick={() => opener.open({ gameSlug })}
         >
           {children}
-        </button>
+        </Button>
       }
     />
   );

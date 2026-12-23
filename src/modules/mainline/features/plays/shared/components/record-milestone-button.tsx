@@ -1,14 +1,14 @@
-import { Link } from "@/shared/components/actions/link";
 import type { ComponentProps } from "react";
 
+import { ButtonLink } from "@/shared/components/actions/button-link";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
-import { Button, buttonVariants } from "@/shared/components/ui/button";
-import { cn } from "@/shared/utils/cn";
+import { Button } from "@/shared/components/ui/button";
 
 type RecordMilestoneButtonProps = Omit<
   ComponentProps<typeof Button>,
-  "children" | "size" | "variant"
+  "children" | "className" | "size" | "variant"
 > & {
+  className?: string;
   /* Opens a page instead, such as Story's record form for a choice. */
   href?: string;
   /* "Record Cascade Badge", or a shorter word where the milestone is named beside it. */
@@ -55,12 +55,9 @@ export const RecordMilestoneButton = ({
 
   if (href) {
     return (
-      <Link
-        href={href}
-        className={cn(buttonVariants({ wrap: true }), className)}
-      >
+      <ButtonLink href={href} wrap className={className}>
         {content}
-      </Link>
+      </ButtonLink>
     );
   }
 
