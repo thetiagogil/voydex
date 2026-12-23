@@ -60,6 +60,7 @@ export const readTeamMemberEditorOptions = async (
     formClassById,
     teraTypesResult,
     contentScopesResult,
+    fixedTeraTypeResult,
   ] = await Promise.all([
     readPokemonBuildOptions(supabase, {
       formId,
@@ -97,13 +98,22 @@ export const readTeamMemberEditorOptions = async (
       .from("mainline_play_optional_content_scopes")
       .select("version_group_id")
       .eq("play_id", playId),
+    hasTerastal
+      ? supabase
+          .schema("reference")
+          .from("pokemon_fixed_tera_types")
+          .select("tera_type_id")
+          .eq("form_id", formId)
+          .maybeSingle()
+      : null,
   ]);
 
   if (
     edgesResult.error ||
     speciesFormsResult.error ||
     teraTypesResult?.error ||
-    contentScopesResult.error
+    contentScopesResult.error ||
+    fixedTeraTypeResult?.error
   ) {
     throw new Error("Unable to load what this Pokémon can record.");
   }
@@ -259,6 +269,7 @@ export const readTeamMemberEditorOptions = async (
       const form = targetForms.find((item) => item.id === edge.to_form_id);
       return form ? [toFormOption(form)] : [];
     }),
+    fixedTeraTypeId: fixedTeraTypeResult?.data?.tera_type_id ?? null,
     forms: changeableFormIds.flatMap((id) => {
       const form = targetForms.find((item) => item.id === id);
 

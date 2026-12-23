@@ -12,34 +12,26 @@ import {
 import {
   mainlineTeamRosterStates,
   MainlineTeamValidationError,
+  validateUpdateMainlinePlayPokemon,
+  type UpdateMainlinePlayPokemonInput,
 } from "@/modules/mainline/features/plays/shared/utils/team-member-validation";
 import { assertAddedBuildOffered } from "@/modules/mainline/features/plays/shared/client/add-team-member-build-check";
 import { addMainlinePlayPokemon } from "@/modules/mainline/features/plays/shared/client/add-team-member-command";
 import { createMainlineTeamRepository } from "@/modules/mainline/features/plays/shared/client/team-repository";
+import { updatePlayPokemon } from "@/modules/mainline/features/plays/shared/client/team-member-update-command";
 import {
   findOpenRosterSlot,
   type TeamMemberActionResult,
 } from "@/modules/mainline/features/plays/shared/client/team-member-action-support";
 
 export type AddTeamMemberInput = {
-  /* The build: null (and no moves) when it was not recorded. */
-  abilityId?: number | null;
+  /* Everything its sheet holds, null where it was not recorded. */
+  details: UpdateMainlinePlayPokemonInput;
   formId: number;
-  heldItemId?: number | null;
-  level: number | null;
-  /* In slot order; at most four, each once. */
-  moveIds?: number[];
-  natureId?: number | null;
-  nickname: string | null;
   playId: string;
   placement: "reserve" | "team";
   speciesId: number;
 };
-
-const optionalIdSchema = (label: string) =>
-  positiveIntegerSchema(`Pick a ${label} from the list.`)
-    .nullable()
-    .default(null);
 
 const addTeamMemberInputSchema = z.object({
   playId: playIdSchema,
@@ -50,26 +42,26 @@ const addTeamMemberInputSchema = z.object({
     "That Pokémon isn't in this Play's Pokédex.",
   ),
   formId: positiveIntegerSchema("That Pokémon isn't in this Play's Pokédex."),
-  level: z.number({ error: "Level must be a number." }).nullable(),
-  nickname: z.string({ error: "Nickname must be text." }).nullable(),
-  natureId: optionalIdSchema("nature"),
-  abilityId: optionalIdSchema("ability"),
-  heldItemId: optionalIdSchema("held item"),
-  moveIds: z
-    .array(positiveIntegerSchema("Pick moves from the list."))
-    .max(4, { error: "A team member can have at most four moves." })
-    .refine((moveIds) => new Set(moveIds).size === moveIds.length, {
-      error: "A move can only be known once.",
-    })
-    .default([]),
 });
+
+/* What `add_mainline_play_pokemon` doesn't take: Edit's save records it. */
+const hasMoreDetails = (details: UpdateMainlinePlayPokemonInput) =>
+  details.ballItemId !== null ||
+  details.gender !== "unknown" ||
+  details.hasGigantamaxFactor ||
+  details.metLevel !== null ||
+  details.metLocation !== null ||
+  details.notes !== null ||
+  details.teraTypeId !== null;
 
 /*
  * Add Pokémon (v3 `addMonSheet`): a species of the Play's Pokédexes joins
- * the first open slot of the team or the reserve, with any nature, ability,
- * held item and moves picked in its build, through
+ * the first open slot of the team or the reserve through
  * `add_mainline_play_pokemon`, and the moment joins History. The slot is
- * picked here, so two quick adds can't both claim the same one.
+ * picked here, so two quick adds can't both claim the same one. The facts
+ * that call doesn't take (its ball, where you met it) follow through the
+ * save Edit uses. If they can't be saved it is taken off again, so an add
+ * never lands half recorded.
  */
 export const addMainlinePlayPokemonAction = async (
   rawInput: AddTeamMemberInput,
@@ -80,6 +72,7 @@ export const addMainlinePlayPokemonAction = async (
       rawInput,
       (message) => new MainlineTeamValidationError(message),
     );
+    const details = validateUpdateMainlinePlayPokemon(rawInput.details);
     const supabase = await getLocalQueryClient();
     const claimsResult = await readLocalClaims(supabase);
 
@@ -97,10 +90,10 @@ export const addMainlinePlayPokemonAction = async (
         .limit(1),
       assertAddedBuildOffered(supabase, {
         build: {
-          abilityId: input.abilityId,
-          heldItemId: input.heldItemId,
-          moveIds: input.moveIds,
-          natureId: input.natureId,
+          abilityId: details.abilityId,
+          heldItemId: details.heldItemId,
+          moveIds: details.moveIds,
+          natureId: details.natureId,
         },
         formId: input.formId,
         playId: input.playId,
@@ -117,13 +110,14 @@ export const addMainlinePlayPokemonAction = async (
     });
     const result = await addMainlinePlayPokemon({
       input: {
-        abilityId: input.abilityId,
+        abilityId: details.abilityId,
         formId: input.formId,
-        heldItemId: input.heldItemId,
-        level: input.level,
-        moveIds: input.moveIds,
-        natureId: input.natureId,
-        nickname: input.nickname,
+        heldItemId: details.heldItemId,
+        isShiny: details.isShiny,
+        level: details.level,
+        moveIds: details.moveIds,
+        natureId: details.natureId,
+        nickname: details.nickname,
         playId: input.playId,
         rosterStateId:
           input.placement === "team"
@@ -134,6 +128,35 @@ export const addMainlinePlayPokemonAction = async (
       },
       repository: createMainlineTeamRepository(supabase),
     });
+
+    if (hasMoreDetails(details)) {
+      try {
+        await updatePlayPokemon(supabase, {
+          input: details,
+          playId: input.playId,
+          playPokemonId: result.playPokemonId,
+          pokemon: { form_id: input.formId, species_id: input.speciesId },
+        });
+      } catch (error) {
+        const removal = await supabase
+          .schema("gameplay")
+          .rpc("remove_mainline_play_pokemon", {
+            p_play_pokemon_id: result.playPokemonId,
+            p_remove_added_moment: true,
+          });
+
+        if (removal.error) {
+          /* It stays, so the roster shows it as it was added. */
+          notifyLocalSave();
+          throw new Error(
+            "It was added, but some of its details weren't saved. Edit it to add them.",
+            { cause: error },
+          );
+        }
+
+        throw error;
+      }
+    }
 
     notifyLocalSave();
 

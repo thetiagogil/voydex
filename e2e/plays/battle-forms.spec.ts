@@ -103,6 +103,52 @@ test.describe("Battle forms", () => {
     await expect(profile.getByRole("status")).toHaveCount(0);
   });
 
+  test("a phone's sheet shows a battle form over the same fields @phone", async ({
+    isMobile,
+    page,
+  }) => {
+    test.skip(!isMobile, "A wider screen opens on the view (team.spec.ts).");
+    const playId = await startPlay(page, {
+      game: "Pokémon X, 2013",
+      name: uniquePlayName("Kalos phone Megas"),
+      partner: null,
+    });
+
+    await page.goto(`/app/plays/play/team?id=${playId}&add=charizard`, {
+      waitUntil: "networkidle",
+    });
+    const details = page.getByRole("dialog", { name: "Charizard" });
+
+    await details.getByRole("button", { name: "Add Charizard" }).click();
+    await expect(details).toBeHidden(forTheAnswer);
+    await page
+      .getByRole("button", { name: /\bCharizard\b.*, Active slot 1$/ })
+      .click();
+    const sheet = page.getByRole("dialog", { name: "Charizard" });
+    const level = sheet.getByRole("spinbutton", { exact: true, name: "Level" });
+
+    await expect(level).toBeVisible();
+    /* The form menu is in the head: only the picture and types change. */
+    const menu = sheet.getByRole("combobox", { name: "Battle form" });
+
+    await expect(menu).toBeVisible();
+    await pickForm(page, menu, "Mega X");
+    await expect(sheet).toContainText("In battle as Mega Charizard X");
+    await expect(sheet).toContainText("Tough Claws");
+    await expect(sheet).toContainText("Dragon");
+    await expect(level).toBeVisible();
+    await expect(sheet.getByRole("combobox", { name: "Nature" })).toBeVisible(
+      forTheAnswer,
+    );
+    await expect(page.getByRole("dialog")).toHaveCount(1);
+    await expectAccessible(page);
+
+    /* Base goes back to the Pokémon as it is kept. */
+    await pickForm(page, menu, "Base");
+    await expect(sheet).not.toContainText("In battle as");
+    await expect(level).toBeVisible();
+  });
+
   test("Gigantamax needs the Factor, which the editor saves", async ({
     page,
   }) => {

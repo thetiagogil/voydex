@@ -114,7 +114,7 @@ export const readComponentParts = (rootDir) => {
   return { parts, shared };
 };
 
-/* "TeamMemberQuickSheet" and "team-member-quick-sheet" as their words. */
+/* "TeamMemberQuickActions" and "team-member-quick-actions" as their words. */
 export const wordsOfName = (name) =>
   name
     .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
