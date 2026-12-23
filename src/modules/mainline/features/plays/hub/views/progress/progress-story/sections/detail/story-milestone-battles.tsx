@@ -100,6 +100,45 @@ const BattleState = ({ battle }: { battle: StoryMatchupBattle }) => {
   );
 };
 
+/*
+ * The same in a line of its own: from a tablet up the chip with its word,
+ * and on a phone the verdict's icon alone, so who you face keeps the line.
+ * The word is still read out there.
+ */
+const BattleLineState = ({ battle }: { battle: StoryMatchupBattle }) => {
+  const range = getVerdictRange(battle);
+  const states =
+    battle.state === "won"
+      ? []
+      : range
+        ? [range.best, range.worst]
+        : battle.reading?.state
+          ? [battle.reading.state]
+          : [];
+  const icons =
+    battle.state === "won"
+      ? [{ icon: appIcons.status.active, text: "text-ok-deep" }]
+      : states.map((state) => matchupStates[state]);
+
+  return icons.length ? (
+    <span className="flex shrink-0 items-center gap-1">
+      {icons.map(({ icon, text }) => (
+        <AppIcon
+          key={text}
+          icon={icon}
+          aria-hidden
+          className={cn("size-5 md:hidden", text)}
+        />
+      ))}
+      <span className="max-md:sr-only">
+        <BattleState battle={battle} />
+      </span>
+    </span>
+  ) : (
+    <BattleState battle={battle} />
+  );
+};
+
 /* Their lead in the picture's corner: the Pokémon they send out last, their ace. */
 const BattleFace = ({
   battle,
@@ -213,8 +252,8 @@ const BattleTip = ({ battle }: { battle: StoryMatchupBattle }) => {
 };
 
 /*
- * One battle's button: a line with who you face, their kind and levels and
- * where it stands, or beside the route a short card with only who you face,
+ * One battle's button: two short lines (who you face and their kind, then
+ * their levels and the place) with where it stands, or beside the route a short card with only who you face,
  * their kind and its verdict, so it takes little room. Beside the route
  * their team and levels wait in its tip.
  */
@@ -243,7 +282,7 @@ const BattleButton = ({
     >
       <BattleFace
         battle={battle}
-        className={short ? "size-9" : "size-10"}
+        className={short ? "size-9" : "size-11"}
         markClassName={short ? "size-4" : "size-5"}
       />
       {short ? (
@@ -260,33 +299,28 @@ const BattleButton = ({
         </>
       ) : (
         <>
-          <span className={cn("grid min-w-0 flex-1", place && "gap-0.5")}>
-            <b className="text-ink copy-strong truncate">{battle.name}</b>
-            {/* Its kind from a fixed list is a badge; its levels stay words. */}
-            <span className="flex min-w-0 items-center gap-2">
+          <span className="grid min-w-0 flex-1 gap-0.5">
+            <span className="flex min-w-0 items-baseline gap-2">
+              <b className="text-ink copy-strong min-w-0 truncate">
+                {battle.name}
+              </b>
               {battle.kind ? (
-                <StatusBadge dot={false} className="shrink-0">
+                <span className="text-ink-2 copy-meta max-w-1/2 shrink-0 truncate">
                   {battle.kind}
-                </StatusBadge>
-              ) : null}
-              {place ? null : (
-                <span className="text-ink-3 copy-meta truncate">
-                  {battle.partyLevels}
                 </span>
-              )}
+              ) : null}
             </span>
-            {place ? (
-              <FactRow
-                className="text-ink-3 copy-meta"
-                facts={[battle.partyLevels, place]}
-              />
-            ) : null}
+            <FactRow
+              wrap={false}
+              className="text-ink-3 copy-meta"
+              facts={[battle.partyLevels, place]}
+            />
           </span>
-          <BattleState battle={battle} />
+          <BattleLineState battle={battle} />
           <AppIcon
             icon={appIcons.actions.next}
             size="sm"
-            className="text-ink-3 shrink-0"
+            className="text-ink-3 -ml-2 shrink-0"
           />
         </>
       )}
@@ -328,7 +362,7 @@ export const StoryBattleList = ({
     )}
   >
     {battles.map((battle) => (
-      <li key={battle.id}>
+      <li key={battle.id} className="min-w-0">
         <BattleButton
           battle={battle}
           onSelect={onSelect}

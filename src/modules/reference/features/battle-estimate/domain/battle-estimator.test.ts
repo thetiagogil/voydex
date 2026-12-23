@@ -243,5 +243,15 @@ describe("createBattleEstimator", () => {
     const burned = estimator.duel(player(twin([hit])), boss(twin([hit, burn])));
 
     expect(burned).toBeLessThan(even - 0.2);
+
+    /* One against one, whoever loses is the one that fainted. */
+    const { chance, fainted } = estimator.team(
+      [player(twin([hit]))],
+      [boss(twin([hit]))],
+    );
+
+    expect(chance).toBeGreaterThan(0.2);
+    expect(chance + fainted).toBeGreaterThan(0.9);
+    expect(fainted).toBeLessThan(0.8);
   });
 });

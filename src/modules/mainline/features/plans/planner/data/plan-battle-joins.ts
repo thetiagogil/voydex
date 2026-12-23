@@ -39,7 +39,11 @@ export type PlanJoin = {
   /* Its place on the roadmap: a battle at or after it can have the Pokémon. */
   at: number;
   formId: number;
-  placeName: string;
+  /*
+   * False where Voydex can't tell when you have what it needs, so it may
+   * join later than this.
+   */
+  isSure: boolean;
   /* What it takes beyond walking there: "Surfing", "After you beat Arceus". */
   needs: string | null;
 };
@@ -124,7 +128,7 @@ export const createPlanJoins = ({
 
   const toJoin = (
     encounter: PlanEncounter,
-  ): (PlanJoin & { isSure: boolean; visit: number }) | null => {
+  ): (PlanJoin & { visit: number }) | null => {
     const timing = getEncounterTiming(encounter);
     const handover = getHandoverStop(encounter);
     const visit =
@@ -151,7 +155,6 @@ export const createPlanJoins = ({
             ? encounter.wayName
             : /* Without the level it has later on: ". Lv. 70 after …". */
               (encounter.condition?.replace(/\. Lv\. .*$/, "") ?? null),
-      placeName: encounter.locationName,
       visit,
     };
   };
@@ -169,8 +172,8 @@ export const createPlanJoins = ({
       ? {
           at: pick.at,
           formId: pick.formId,
+          isSure: pick.isSure,
           needs: pick.needs,
-          placeName: pick.placeName,
         }
       : null;
   };

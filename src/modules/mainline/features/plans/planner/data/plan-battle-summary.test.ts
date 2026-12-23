@@ -31,10 +31,9 @@ const battle = (
     ...overrides,
   }) as unknown as StoryMatchupBattle;
 
-const join = { at: 1, formId: 1, needs: null, placeName: "Route 1" };
+const join = { at: 1, formId: 1, isSure: true, needs: null };
 const joins = [1, 2].map((slot) => ({
   join,
-  joinsAs: null,
   slot,
   unplaced: null,
 }));
@@ -64,13 +63,9 @@ describe("summarizePlanBattles", () => {
       "balanced",
       "strong",
     ]);
-    /* Nobody carries the battle where the only one there is At risk. */
-    expect(
-      summary.members.map(({ carries, fights }) => [carries, fights]),
-    ).toEqual([
-      [1, 3],
-      [1, 2],
-    ]);
+    /* Nobody does best where the only one there is At risk. */
+    expect(summary.battles.map(({ best }) => best)).toEqual([null, null, 2, 1]);
+    expect(summary.members.map(({ fights }) => fights)).toEqual([3, 2]);
   });
 
   it("asks for a type only in the battles that aren't Strong", () => {

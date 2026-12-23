@@ -1988,7 +1988,7 @@ describe("buildStoryMatchupsModel in Legends: Z-A", () => {
     team: (_yours: BattleSide[], theirs: BattleSide[]) => {
       faced.push(...theirs.map((side) => side.pokemon.label));
 
-      return 1;
+      return { chance: 1, fainted: 0 };
     },
   } as BattleEstimator;
   const lone = (opponentId: number, name: string): StoryOpponentPartyRow => ({

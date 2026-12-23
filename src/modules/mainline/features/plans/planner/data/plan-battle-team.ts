@@ -51,14 +51,24 @@ export type PlannedPokemon = { line: PlanLine; member: PlanMember };
 
 const highestLevel = 100;
 
-/* Each battle's level for your team: their strongest Pokémon's, and the gap picked. */
+/*
+ * Each battle's level for your team: the average of theirs, and the gap
+ * picked. At their strongest's level, every one of yours would stand above
+ * all but one of theirs.
+ */
 export const getPlanLevel = (
   their: readonly { level: number }[],
   gap: number,
 ) =>
   Math.min(
     highestLevel,
-    Math.max(1, Math.max(1, ...their.map(({ level }) => level)) + gap),
+    Math.max(
+      1,
+      Math.round(
+        their.reduce((sum, { level }) => sum + level, 0) /
+          Math.max(1, their.length),
+      ) + gap,
+    ),
   );
 
 /*

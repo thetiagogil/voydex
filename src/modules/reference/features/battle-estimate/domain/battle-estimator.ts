@@ -171,10 +171,14 @@ export const createBattleEstimator = (
    * Your win chance in a team battle: their Pokémon come out in their order,
    * yours starts with your lead, and when one of yours faints you send the
    * one with the best chance against theirs. HP and status carry over.
+   * With it, how many of yours faint on average.
    */
-  const team = (yours: BattleSide[], theirs: BattleSide[]) => {
+  const team = (
+    yours: BattleSide[],
+    theirs: BattleSide[],
+  ): { chance: number; fainted: number } => {
     if (!yours.length || !theirs.length) {
-      return yours.length ? 1 : 0;
+      return { chance: yours.length ? 1 : 0, fainted: 0 };
     }
 
     const random = createRandom(
@@ -183,6 +187,7 @@ export const createBattleEstimator = (
       ),
     );
     let total = 0;
+    let fainted = 0;
     let runs = 0;
 
     for (let run = 0; run < teamRuns; run += 1) {
@@ -252,10 +257,11 @@ export const createBattleEstimator = (
       }
 
       total += score;
+      fainted += yours.length - waiting.length - (your.hp > 0 ? 1 : 0);
       runs += 1;
     }
 
-    return total / runs;
+    return { chance: total / runs, fainted: fainted / runs };
   };
 
   /* One fight's events, for a turn-by-turn view, seeded by its number. */

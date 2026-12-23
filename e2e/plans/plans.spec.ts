@@ -150,12 +150,12 @@ test.describe("Team Planner", () => {
     await expect(battles.first()).toContainText("Professor Oak's Laboratory");
     await expect(battles.last()).toContainText("Champion");
 
-    /* Who joins where, as what, and who is too late for all of it. */
+    /* Who does best where, and who is too late for all of it. */
     await expect(
-      sheet.getByText("Joins at Professor Oak's Laboratory as Charmander"),
-    ).toBeVisible();
-    await expect(sheet.getByText("Joins at Route 4 as Magikarp")).toBeVisible();
-    await expect(sheet.getByText("After the last battle")).toHaveCount(1);
+      sheet.getByRole("listitem").filter({ hasText: "Mewtwo" }),
+    ).toContainText("Only after the Story");
+    await expect(sheet.getByText("Only after the Story")).toHaveCount(1);
+    await expect(sheet.getByText(/Voydex can't tell/)).toHaveCount(0);
     await expectAccessible(page);
     if (testInfo.project.name === "phone") {
       /* "See more" behind the sheet is only heard here: phones tap its card. */

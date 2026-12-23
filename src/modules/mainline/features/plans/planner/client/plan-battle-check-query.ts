@@ -550,10 +550,6 @@ export const buildPlanBattleCheck = async (
 
         return {
           join: formId === undefined ? null : data.getJoin(formId),
-          joinsAs:
-            formId !== undefined && formId !== member.formId
-              ? (data.facts.formById.get(formId)?.speciesName ?? null)
-              : null,
           slot: member.slot,
           unplaced,
         };

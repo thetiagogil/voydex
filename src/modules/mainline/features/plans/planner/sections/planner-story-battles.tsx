@@ -14,6 +14,7 @@ import {
 } from "@/modules/mainline/public-story-battles";
 import { TypeCoverageChip } from "@/modules/mainline/shared/components/type-coverage-chip";
 import { PokemonAvatar } from "@/modules/reference/features/pokemon/components/pokemon-avatar";
+import { OpponentAvatar } from "@/modules/reference/features/trainers/components/opponent-avatar";
 import { SegmentedControl } from "@/shared/components/choices/segmented-control";
 import { StatusBadge } from "@/shared/components/labels/status-badge";
 import { SheetSection } from "@/shared/components/overlays/sheet-section";
@@ -22,7 +23,7 @@ import { EmptyState } from "@/shared/components/surfaces/empty-state";
 import { Button } from "@/shared/components/ui/button";
 import { Spinner } from "@/shared/components/ui/spinner";
 
-/* How far your levels can be from the strongest Pokémon you face. */
+/* How far your levels can be from the average of the team you face. */
 const levelGaps = [
   { label: "Same as theirs", value: "0" },
   { label: "2 above", value: "2" },
@@ -34,62 +35,102 @@ type BattleFilter = MatchupState | "all";
 const plural = (count: number, word: string) =>
   `${count} ${word}${count === 1 ? "" : "s"}`;
 
-/* Where it joins, in words: "Joins at Route 4 as Magikarp". */
-const getJoinWords = ({ join, joinsAs }: PlanBattleMember) =>
-  join
-    ? `Joins at ${join.placeName}${joinsAs ? ` as ${joinsAs}` : ""}`
-    : "Voydex can't tell when it joins, so it isn't counted";
+/* As many of those you face as fit beside a name on a phone. */
+const facesShown = 5;
 
-/* One planned Pokémon: where it joins, how many battles it is there for and carries. */
+/*
+ * What to know about when you get it, where Voydex can tell: too late for
+ * the whole story, or for half of it.
+ */
+const getLateWords = (
+  { fights, join, unplaced }: PlanBattleMember,
+  battleCount: number,
+) => {
+  if (!join || (!fights && unplaced)) {
+    return { badge: null, note: "Voydex can't tell when you get it." };
+  }
+
+  if (!fights) {
+    return { badge: "Only after the Story", note: "It misses every battle." };
+  }
+
+  if (!join.isSure) {
+    return { badge: null, note: "You may get it later than this counts." };
+  }
+
+  return !unplaced && fights * 2 <= battleCount
+    ? {
+        badge: "Late",
+        note: `There for the last ${fights} of ${battleCount} battles.`,
+      }
+    : null;
+};
+
+/* One planned Pokémon: who it does best against, and whether you get it too late. */
 const MemberRow = ({
   battleCount,
+  best,
   member,
   pokemon,
 }: {
   battleCount: number;
+  best: StoryMatchupBattle[];
   member: PlanBattleMember;
   pokemon: PlannerPokemon;
 }) => {
-  /* Missing half the battles or more is late. */
-  const isLate = Boolean(member.join) && member.fights * 2 <= battleCount;
+  const late = getLateWords(member, battleCount);
+  const more = best.length - facesShown;
 
   return (
-    <li className="tile flex items-center gap-3">
+    <li className="flex items-center gap-3 py-3">
       <PokemonAvatar
         className="size-12 shrink-0"
         imageUrl={pokemon.imageUrl}
         name={pokemon.name}
         typeSlugs={pokemon.types.map((type) => type.slug)}
       />
-      <div className="grid min-w-0 flex-1 gap-0.5">
+      <div className="grid min-w-0 flex-1 gap-1">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
           <b className="text-ink copy-strong">{pokemon.name}</b>
-          {isLate ? (
+          {late?.badge ? (
             <StatusBadge tone="warn" dot={false}>
-              {member.fights ? "Joins late" : "After the last battle"}
+              {late.badge}
             </StatusBadge>
           ) : null}
         </div>
-        <p className="text-ink-2 copy-note">{getJoinWords(member)}</p>
-        {member.join?.needs ? (
-          <p className="text-ink-3 copy-meta">{member.join.needs}</p>
+        {best.length ? (
+          <div className="flex flex-wrap items-center gap-1">
+            {best.slice(0, facesShown).map((battle) => (
+              <OpponentAvatar
+                key={battle.id}
+                ace={null}
+                className="size-7"
+                isTrainer={battle.isTrainer}
+                name={battle.name}
+                portraitUrl={battle.portraitUrl}
+                typeSlug={
+                  battle.specialtyTypes[0]?.slug ??
+                  battle.party?.pokemon.at(-1)?.types[0]?.slug ??
+                  null
+                }
+              />
+            ))}
+            {more > 0 ? (
+              <span className="text-ink-2 copy-meta">{more} more</span>
+            ) : null}
+          </div>
+        ) : member.fights ? (
+          <p className="text-ink-2 copy-meta">Never the best pick</p>
         ) : null}
-        {member.unplaced && member.fights < battleCount ? (
-          <p className="text-ink-3 copy-meta">
-            It could join sooner. {member.unplaced} has its line too, but Voydex
-            doesn&apos;t know when you get there.
-          </p>
-        ) : null}
+        {late ? <p className="text-ink-3 copy-meta">{late.note}</p> : null}
       </div>
-      {member.join ? (
-        <div className="shrink-0 text-right">
-          <b className="text-ink copy-strong block tabular-nums">
-            Carries {member.carries}
-          </b>
-          <span className="text-ink-3 copy-meta tabular-nums">
-            In {member.fights} of {battleCount}
+      {member.fights ? (
+        <span className="shrink-0 text-right">
+          <b className="text-ink copy-strong tabular-nums">{best.length}</b>
+          <span className="sr-only">
+            {best.length === 1 ? " battle" : " battles"}
           </span>
-        </div>
+        </span>
       ) : null}
     </li>
   );
@@ -120,9 +161,19 @@ const CheckResult = ({
   const pokemonBySlot = new Map(
     team.map(({ pokemon, slot }) => [slot, pokemon]),
   );
-  const ordered = members.toSorted(
-    (left, right) => right.carries - left.carries || left.slot - right.slot,
-  );
+  const ordered = members
+    .map((member) => ({
+      best: battles.flatMap(({ battle, best }) =>
+        best === member.slot ? [battle] : [],
+      ),
+      member,
+    }))
+    .toSorted(
+      (left, right) =>
+        right.best.length - left.best.length ||
+        right.member.fights - left.member.fights ||
+        left.member.slot - right.member.slot,
+    );
 
   return (
     <>
@@ -163,19 +214,16 @@ const CheckResult = ({
         />
       </SheetSection>
 
-      <SheetSection title="Who carries it">
-        <p className="text-ink-2 copy-note">
-          Each joins at the first place you can get it. The one that does best
-          in a battle carries it.
-        </p>
-        <ul className="grid gap-2">
-          {ordered.map((member) => {
+      <SheetSection title="Who does best where">
+        <ul className="divide-line grid divide-y">
+          {ordered.map(({ best, member }) => {
             const pokemon = pokemonBySlot.get(member.slot);
 
             return pokemon ? (
               <MemberRow
                 key={member.slot}
                 battleCount={battles.length}
+                best={best}
                 member={member}
                 pokemon={pokemon}
               />
@@ -210,7 +258,7 @@ const CheckResult = ({
 
 /*
  * The planned team against every battle of its game's main story, without a
- * Play: where it struggles, who carries each battle and what nobody has an
+ * Play: where it struggles, who does best where and what nobody has an
  * attack for. Each Pokémon is there from the first place you can get it,
  * as evolved as the levels allow, and the levels follow the battle's.
  */
@@ -239,12 +287,12 @@ export const PlannerStoryBattles = ({
             Reading the battles
           </span>
         ) : (
-          "Next to their strongest Pokémon"
+          "Next to their team's average"
         )
       }
     >
       <SegmentedControl
-        ariaLabel="Your levels, next to their strongest Pokémon"
+        ariaLabel="Your levels, next to their team's average"
         options={levelGaps}
         value={String(gap)}
         onValueChange={(value) => onGapChange(Number(value))}

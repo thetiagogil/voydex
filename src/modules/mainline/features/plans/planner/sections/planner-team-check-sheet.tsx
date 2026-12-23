@@ -220,6 +220,7 @@ export const PlannerTeamCheck = ({
         <DefensiveMatchupsTable
           caption="How much damage each attacking type does to each Pokémon"
           className="hidden md:block"
+          counts={false}
           members={matchupMembers}
           rows={matchups}
         />
@@ -321,7 +322,7 @@ const OpenTeamCheckSheet = ({
     <OverlaySheet
       open
       tall
-      size="xl"
+      size="lg"
       onOpenChange={onOpenChange}
       title={openBattle?.name ?? "Team check"}
       /* The report carries the visible title; the sheet is named all the same. */

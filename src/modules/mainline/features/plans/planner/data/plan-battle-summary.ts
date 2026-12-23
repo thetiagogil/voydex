@@ -9,13 +9,9 @@ import type { PlanJoin } from "./plan-battle-joins";
 
 /* How one planned Pokémon does over the whole story. */
 export type PlanBattleMember = {
-  /* How many battles it does best in, not At risk itself. */
-  carries: number;
   /* How many battles it is there for. */
   fights: number;
   join: PlanJoin | null;
-  /* The Pokémon it joins as, where that isn't the planned one: "Charmander". */
-  joinsAs: string | null;
   slot: number;
   /* A place to catch it that Story's roadmap leaves out, so it may join sooner. */
   unplaced: string | null;
@@ -26,7 +22,12 @@ export type PlanBattleGap = { battles: number; type: Type };
 
 export type PlanBattleSummary = {
   /* The battles your team fights, in Story order. */
-  battles: { battle: StoryMatchupBattle; state: MatchupState | null }[];
+  battles: {
+    battle: StoryMatchupBattle;
+    /* The slot of the one that does best in it; null while all are At risk. */
+    best: number | null;
+    state: MatchupState | null;
+  }[];
   counts: Record<MatchupState, number>;
   gaps: PlanBattleGap[];
   members: PlanBattleMember[];
@@ -74,6 +75,9 @@ const getScore = ({
     : 0) +
   lands.length / 100;
 
+/* The types that would help most: past these, nearly every type helps somewhere. */
+const gapsShown = 5;
+
 /* Which slot a stand-in team member fills, by the id it was given. */
 export const getPlanMemberKey = (slot: number) => `plan-${slot}`;
 
@@ -83,10 +87,7 @@ export const summarizePlanBattles = ({
 }: {
   /* Every battle, in Story order. */
   battles: readonly StoryMatchupBattle[];
-  joins: readonly Pick<
-    PlanBattleMember,
-    "join" | "joinsAs" | "slot" | "unplaced"
-  >[];
+  joins: readonly Omit<PlanBattleMember, "fights">[];
 }): PlanBattleSummary => {
   const fought = battles
     .filter((battle) => battle.playerSide === "own-team" && battle.party)
@@ -95,8 +96,11 @@ export const summarizePlanBattles = ({
 
       return { battle, members, reading, state: reading?.state ?? null };
     });
-  const carriers = fought.map(({ members }) => {
-    /* At risk itself, it carries nothing, even where it does best. */
+  const slotByKey = new Map<string | null, number>(
+    joins.map(({ slot }) => [getPlanMemberKey(slot), slot]),
+  );
+  const getBest = (members: (typeof fought)[number]["members"]) => {
+    /* At risk itself, it isn't the one to send, even where it does best. */
     let best: { key: string | null; score: number } | null = null;
 
     for (const reading of members) {
@@ -109,8 +113,8 @@ export const summarizePlanBattles = ({
       }
     }
 
-    return best?.key ?? null;
-  });
+    return best ? (slotByKey.get(best.key) ?? null) : null;
+  };
   const gaps = new Map<string, PlanBattleGap>();
 
   for (const { reading, state } of fought) {
@@ -128,15 +132,19 @@ export const summarizePlanBattles = ({
     fought.filter((entry) => entry.state === state).length;
 
   return {
-    battles: fought.map(({ battle, state }) => ({ battle, state })),
+    battles: fought.map(({ battle, members, state }) => ({
+      battle,
+      best: getBest(members),
+      state,
+    })),
     counts: {
       balanced: count("balanced"),
       challenging: count("challenging"),
       strong: count("strong"),
     },
-    gaps: [...gaps.values()].toSorted(
-      (left, right) => right.battles - left.battles,
-    ),
+    gaps: [...gaps.values()]
+      .toSorted((left, right) => right.battles - left.battles)
+      .slice(0, gapsShown),
     members: joins.map((member) => {
       const key = getPlanMemberKey(member.slot);
       const present = fought.filter(({ members }) =>
@@ -145,7 +153,6 @@ export const summarizePlanBattles = ({
 
       return {
         ...member,
-        carries: carriers.filter((carrier) => carrier === key).length,
         fights: present.length,
       };
     }),

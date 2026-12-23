@@ -81,7 +81,7 @@ describe("createPlanJoins", () => {
       at: 5,
       formId: 1,
       needs: null,
-      placeName: "Place 5",
+      isSure: true,
     });
   });
 
@@ -99,8 +99,10 @@ describe("createPlanJoins", () => {
       at: 20,
       needs: null,
     });
+    /* Nothing says when you have the rod, so its place is only a guess. */
     expect(getJoin([encounter(1, 2, rod)])(1)).toMatchObject({
       at: 2,
+      isSure: false,
       needs: "Old Rod",
     });
   });

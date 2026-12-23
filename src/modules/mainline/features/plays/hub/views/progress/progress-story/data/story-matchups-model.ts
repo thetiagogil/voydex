@@ -901,6 +901,8 @@ export type StoryTeamBattle = {
 
 type StoryMatchupsInput = {
   chosenChoiceKeys: ReadonlySet<string>;
+  /* A Plan's battles, read at their levels: a win that costs most of the team isn't Strong. */
+  isPlan?: boolean;
   /* The battle estimate for the Play's game; null reads by levels and types alone. */
   estimate?: StoryEstimate | null;
   generationOrder: number;
@@ -942,6 +944,7 @@ export const buildStoryMatchupsModel = (input: StoryMatchupsInput) =>
 /* The same, a battle at a time: each battle the estimate plays out is a step. */
 function* storyMatchupsSteps({
   chosenChoiceKeys,
+  isPlan = false,
   estimate = null,
   generationOrder,
   mechanics,
@@ -1069,6 +1072,7 @@ function* storyMatchupsSteps({
           party && !isWon && ref.player_side === "own-team"
             ? readStoryBattle({
                 allies: allies.flatMap((ally) => ally.pokemon),
+                isPlan,
                 estimate: battleEstimate,
                 generationOrder,
                 members,
@@ -1518,6 +1522,7 @@ export const buildPlanStoryMatchups = ({
     storyMatchupsSteps({
       ...storyRows,
       chosenChoiceKeys,
+      isPlan: true,
       estimate: createStoryEstimate(createEstimator(game), game, storyRows),
       generationOrder,
       mechanics,

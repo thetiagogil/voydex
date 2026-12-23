@@ -82,7 +82,10 @@ export const mainline: CatalogueFamily = {
       id: "defensive-matchups-table",
       job: "The defensive matchups, as a table or a list",
       names: ["DefensiveMatchupsTable", "DefensiveMatchupsList"],
-      options: ["Table from tablets, list on phones"],
+      options: [
+        "Table from tablets, list on phones",
+        "`counts={false}`: no Weak and Resist columns, for a sheet 640px wide",
+      ],
       phone:
         "The list takes the table's place below 768px: a row per type to watch, each opening in place, and See all for the rest.",
       never: ["A second matchup table"],

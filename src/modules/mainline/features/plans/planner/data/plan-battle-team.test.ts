@@ -72,7 +72,7 @@ const line: PlanLine = {
             { formId: 1, fromLevel: 1 },
             { formId: 2, fromLevel: 20 },
           ],
-  join: { at: 5, formId: 1, needs: null, placeName: "Route 4" },
+  join: { at: 5, formId: 1, isSure: true, needs: null },
 };
 
 const battle = (battleId: number, level: number, formSlug = "onix") =>
@@ -86,8 +86,8 @@ const battle = (battleId: number, level: number, formSlug = "onix") =>
   }) as StoryTeamBattle;
 
 describe("getPlanLevel", () => {
-  it("follows their strongest Pokémon by the gap, within 1 to 100", () => {
-    expect(getPlanLevel([{ level: 12 }, { level: 14 }], 0)).toBe(14);
+  it("follows their average level by the gap, within 1 to 100", () => {
+    expect(getPlanLevel([{ level: 12 }, { level: 14 }], 0)).toBe(13);
     expect(getPlanLevel([{ level: 14 }], 2)).toBe(16);
     expect(getPlanLevel([{ level: 99 }], 5)).toBe(100);
   });
@@ -104,9 +104,9 @@ describe("createPlanTeam", () => {
 
     expect(getTeam(battle(4, 14))).toEqual([]);
     expect(getTeam(battle(6, 14))).toMatchObject([
-      { ability_name: "Rattled", form_slug: "magikarp", level: 14 },
+      { ability_name: "Rattled", form_slug: "magikarp", level: 13 },
     ]);
-    expect(getTeam(battle(7, 21))).toMatchObject([
+    expect(getTeam(battle(7, 22))).toMatchObject([
       { ability_name: "Moxie", form_slug: "gyarados", level: 21 },
     ]);
     expect(joinedAs.get(1)).toEqual({ at: 6, formId: 1 });
@@ -120,7 +120,7 @@ describe("createPlanTeam", () => {
       team: [{ line, member }],
     });
 
-    expect(getTeam(battle(6, 16))).toMatchObject([
+    expect(getTeam(battle(6, 17))).toMatchObject([
       { form_slug: "gyarados", level: 21 },
     ]);
   });

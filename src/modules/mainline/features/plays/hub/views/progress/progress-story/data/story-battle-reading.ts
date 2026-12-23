@@ -37,7 +37,11 @@ import {
   toYourBattler,
 } from "@/modules/mainline/features/plays/hub/data/team-battlers";
 
-import { estimateLimits, type StoryEstimate } from "./story-battle-estimate";
+import {
+  estimateLimits,
+  strongFaintedShare,
+  type StoryEstimate,
+} from "./story-battle-estimate";
 
 /* The three readings a battle, one of your Pokémon or the levels can take. */
 export type MatchupState = "balanced" | "challenging" | "strong";
@@ -578,6 +582,12 @@ type StoryBattleInput = {
   /* The Pokémon of anyone fighting beside you, read as theirs are. */
   allies?: StoryOpponentPokemon[];
   /*
+   * A Plan reads every battle at their levels, where a full team wins nearly
+   * all of them. So a win that costs you most of your team is Balanced, not
+   * Strong, and their strongest being above you goes without saying.
+   */
+  isPlan?: boolean;
+  /*
    * The battle estimate, which plays the battle out where the game's battles
    * can be: each duel and the verdict then come from your win chance. Null
    * reads by levels and types alone.
@@ -621,6 +631,7 @@ type SideReading = Omit<StoryBattleReading, "picked" | "realTime"> & {
  */
 const readSide = ({
   allies = [],
+  isPlan = false,
   estimate = null,
   generationOrder,
   members,
@@ -891,20 +902,35 @@ const readSide = ({
    * The verdict and the share of the battle you lose: what's left of your win
    * chance with the estimate, else what beating theirs costs your HP.
    */
-  const getVerdict = (): { share: number; state: MatchupState } => {
+  const getVerdict = (): {
+    /* A win that costs most of the team, where that counts. */
+    costly: { count: number; fainted: number } | null;
+    share: number;
+    state: MatchupState;
+  } => {
     if (estimate && sides) {
-      const chanceAlone = estimate.estimator.team(sides.yours, sides.their);
-      const chance = allies.length
-        ? Math.max(
-            chanceAlone,
-            estimate.estimator.team(
-              [...sides.yours, ...sides.allies],
-              sides.their,
-            ),
+      const alone = estimate.estimator.team(sides.yours, sides.their);
+      const together = allies.length
+        ? estimate.estimator.team(
+            [...sides.yours, ...sides.allies],
+            sides.their,
           )
-        : chanceAlone;
+        : null;
+      const { chance, count, fainted } =
+        together && together.chance > alone.chance
+          ? { ...together, count: members.length + allies.length }
+          : { ...alone, count: members.length };
+      const state = toChanceState(chance);
 
-      return { share: 1 - chance, state: toChanceState(chance) };
+      return isPlan &&
+        state === "strong" &&
+        fainted > Math.max(1, count * strongFaintedShare)
+        ? {
+            costly: { count, fainted: Math.min(count, Math.round(fainted)) },
+            share: 1 - chance,
+            state: "balanced",
+          }
+        : { costly: null, share: 1 - chance, state };
     }
 
     const theirBattlers = their.map((pokemon) =>
@@ -950,25 +976,31 @@ const readSide = ({
         )
       : shareAlone;
 
-    return { share, state: toBattleState(share) };
+    return { costly: null, share, state: toBattleState(share) };
   };
 
+  const { costly, share, state } = getVerdict();
+
   return {
-    ...getVerdict(),
     levels,
     members: memberReadings,
     missing,
-    summary: getSummary({
-      answeredCount,
-      exposedCount,
-      gap: levels?.gap ?? null,
-      hasRecordedMoves: recordedSlugs.size > 0,
-      movesName,
-      opponentKind,
-      opponentName,
-      teamCount: members.length,
-      theirCount: their.length,
-    }),
+    share,
+    state,
+    summary: costly
+      ? `You'd likely win, but about ${costly.fainted} of ${costly.count === members.length ? "your" : "the"} ${costly.count} would faint.`
+      : getSummary({
+          answeredCount,
+          exposedCount,
+          gap:
+            isPlan && levels && levels.gap < 0 ? null : (levels?.gap ?? null),
+          hasRecordedMoves: recordedSlugs.size > 0,
+          movesName,
+          opponentKind,
+          opponentName,
+          teamCount: members.length,
+          theirCount: their.length,
+        }),
     uncoveredTypes,
     weaknesses,
   };
