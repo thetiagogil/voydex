@@ -639,6 +639,7 @@ test.describe("Team", () => {
   test("has no Compact view on a phone, even when it was chosen wider @phone", async ({
     page,
   }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
     await page.evaluate(() =>
       window.localStorage.setItem("voydex-team-roster-view", "compact"),
     );
