@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { DetailSectionCard } from "@/shared/components/surfaces/detail-section-card";
 import { RangeHeading } from "@/shared/components/rows/range-heading";
 import { SectionHead } from "./section-head";
-import { Toolbar, ToolbarGroup } from "@/shared/components/rows/toolbar";
+import { FilterToolbar } from "@/shared/components/rows/filter-toolbar";
 
 describe("SectionHead", () => {
   it("renders the title, aside and more link", () => {
@@ -69,37 +69,77 @@ describe("RangeHeading", () => {
 
     expect(html).not.toContain("tabular-nums");
   });
-});
 
-describe("Toolbar", () => {
-  it("counts as a card and gives each trailing item its own group", () => {
+  it("puts the count under the title for a phone's long titles", () => {
     const html = renderToStaticMarkup(
-      <Toolbar
-        search={<input aria-label="Search" />}
-        trailing={
-          <>
-            <button type="button">All</button>
-            {null}
-            <ToolbarGroup>
-              <select aria-label="Game" />
-              <select aria-label="Generation" />
-            </ToolbarGroup>
-            <button type="button">Sort</button>
-          </>
-        }
+      <RangeHeading
+        countBelow
+        title="After the west chamber"
+        count="3 of 8 found"
+        actions={<button type="button">More</button>}
       />,
     );
 
-    expect(html).toMatch(/^<div data-slot="card"/);
+    /* The title and its count share one column, so neither meets the button. */
+    expect(html).toMatch(
+      /<div class="grid[^"]*"><h2[^>]*>After the west chamber<\/h2><span[^>]*>3 of 8 found<\/span><\/div>/,
+    );
+    expect(html).not.toContain("flex-wrap");
+  });
+});
+
+describe("FilterToolbar", () => {
+  it("counts as a card and gives each control on the line its own group", () => {
+    const html = renderToStaticMarkup(
+      <FilterToolbar
+        activeCount={0}
+        ariaLabel="Filter Plays"
+        search={<input aria-label="Search" />}
+        filters={() => (
+          <>
+            <button type="button">All</button>
+            {null}
+            <div>
+              <select aria-label="Game" />
+              <select aria-label="Generation" />
+            </div>
+          </>
+        )}
+        controls={() => <button type="button">Sort</button>}
+      />,
+    );
+
+    expect(html).toMatch(/^<div><div[^>]*data-slot="card"/);
+    expect(html).toContain('aria-label="Filter Plays"');
     expect(html.match(/data-slot="toolbar-group"/g)).toHaveLength(3);
   });
 
-  it("renders as a form with no groups without a trailing slot", () => {
+  it("renders as a form with no groups and no Filters button without filters", () => {
     const html = renderToStaticMarkup(
-      <Toolbar render={<form />} search={<input aria-label="Search" />} />,
+      <FilterToolbar
+        activeCount={0}
+        ariaLabel="Filter Plays"
+        render={<form />}
+        search={<input aria-label="Search" />}
+      />,
     );
 
-    expect(html).toMatch(/^<form data-slot="card"/);
+    expect(html).toMatch(/^<div><form[^>]*data-slot="card"/);
     expect(html).not.toContain("toolbar-group");
+    expect(html).not.toContain("Filters");
+  });
+
+  it("draws no card of its own inside a bar", () => {
+    const html = renderToStaticMarkup(
+      <FilterToolbar
+        activeCount={0}
+        ariaLabel="Filter Plays"
+        bare
+        search={<input aria-label="Search" />}
+      />,
+    );
+
+    expect(html).not.toContain("bg-surface");
+    expect(html).not.toContain("shadow-card");
   });
 });

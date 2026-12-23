@@ -21,7 +21,6 @@ export const actions: CatalogueFamily = {
       ],
     },
   ],
-  seeAlso: ["section-more-link"],
   entries: [
     {
       id: "main-button",
@@ -52,7 +51,7 @@ export const actions: CatalogueFamily = {
         "`bar` a white icon on the phone's red title bar (use `PhoneBarButton` or `PhoneBarLink`)",
         "sizes `default` 36px, `lg` 48px, `icon` 36px, `icon-xs` 28px, `icon-lg` 48px (only the + in a Play's phone bottom bar), all pills, their tap reaching 44px on phones",
         "`wrap` lets a long label (a milestone's name) wrap on phones",
-        "`pending` while its action runs: presses ignored at once, then after 200ms pale with a `Spinner` in its icon's place, words unchanged",
+        "`pending` while its action runs: presses ignored at once, then after 200ms a `Spinner` in its icon's place, words unchanged and at full strength (never pale)",
       ],
       phone:
         "Drawn the same. Every size under 48px gets a 44px tap below 768px (`trail` reaches 12px past its words). `wrap` lets the label wrap below 640px only.",
@@ -65,11 +64,16 @@ export const actions: CatalogueFamily = {
     {
       id: "button-link",
       job: "A link styled as a button",
-      names: ["Button"],
-      use: "`Button` with `render={<Link />}`, or `buttonVariants()` on a `Link`",
-      options: ["The same variants and sizes as `Button`"],
+      names: ["ButtonLink"],
+      options: [
+        "The same `variant`, `size` and `wrap` as `Button`",
+        "a place on the same page (`#your-plays`) jumps there without a page change",
+      ],
       phone: "Drawn the same, with a button's 44px tap below 768px.",
-      never: ["Typing the button's classes by hand"],
+      never: [
+        "`Button` rendered as a link (a screen reader hears a button)",
+        "`buttonVariants()` on a link or a raw button (`design:check` fails on it)",
+      ],
     },
     {
       id: "button-group",
@@ -143,41 +147,21 @@ export const actions: CatalogueFamily = {
       never: ["A hand-built Clear filters button"],
     },
     {
-      id: "avatar-button",
-      level: "special",
-      job: "A button that is a picture (your icon on the bar)",
-      names: ["AvatarButton"],
-      options: [
-        "36px sticker in its white band",
-        "the picture dims through `group-hover/avatar`",
-      ],
-      phone: "Same on a phone.",
-      never: ["A raw `<button>` round an avatar"],
-    },
-    {
       id: "plain-button",
       level: "special",
-      job: "Words or marks that open something, where a pill is too loud",
+      job: "Words, marks or a picture that open something, where a pill is too loud",
       names: ["PlainButton"],
       options: [
         "`inline` quiet text in a line (a Play's trainer, playtime), padding pulled back",
         "`marks` a few marks that open a tip, 28px with a 44px reach on phones",
+        "`picture` a round picture (your icon on the bar), a 36px sticker in its white band that dims through `group-hover/avatar`",
+        "`tile` a small grey tile, its words stacked in the middle, that opens a tip (a region in Statistics). An open place beside it is an `empty-slot` box",
       ],
       phone:
-        "`marks` stays 28px and gets a 44px tap below 768px. `inline` stays as it is.",
-      never: ["A raw `<button>` with a tint"],
-    },
-    {
-      id: "tile-button",
-      level: "special",
-      job: "A grey tile you can press (a region in Statistics)",
-      names: ["TileButton"],
-      options: [
-        "Words stacked in the middle",
-        "an open place beside it is an `empty-slot` box",
+        "`marks` stays 28px and gets a 44px tap below 768px. The others stay as they are.",
+      never: [
+        "A raw `<button>` with a tint, round an avatar or drawn as a tile",
       ],
-      phone: "Same on a phone.",
-      never: ["A raw `<button>` drawn as a tile"],
     },
   ],
 };

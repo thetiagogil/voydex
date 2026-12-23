@@ -21,7 +21,7 @@ import {
 import type { AddPokemonPlacement } from "@/modules/mainline/features/plays/shared/components/add-pokemon-details-step";
 import type { ChangeReport } from "./data/team-member-quick-edit";
 import { TeamMemberQuickSheet } from "./sections/quick-sheet/team-member-quick-sheet";
-import { TeamRosterPhoneSection } from "./sections/roster/team-roster-phone-section";
+import { TeamPastMembers } from "./sections/roster/team-past-members";
 import { canEditTeamMember } from "./sections/selected-pokemon/team-member-model";
 import { TeamMemberEditorSheet } from "./sections/editor/team-member-editor-sheet";
 import { TeamRosterHead } from "./sections/roster/team-roster-head";
@@ -272,88 +272,18 @@ export const MainlinePlayTeamRoster = ({
       (form) => form.mechanic === battleFormMechanics.dynamax,
     ) ?? false;
 
-  if (isPhone) {
-    return (
-      <div className="grid min-w-0 gap-6">
-        {/* The bar names the Play and the switch the view: this is for readers. */}
-        <h2 className="sr-only">Team</h2>
-        <TeamRosterPhoneSection
-          brokenRulesById={brokenRulesById}
-          onAdd={() => openAdd()}
-          onAddToReserve={() => openAdd("reserve")}
-          onSelect={selectMember}
-          roster={roster}
-        />
-        {summary.activeCount || summary.reserveCount ? null : (
-          <TeamRosterStart onAdd={() => openAdd()} playId={playId} />
-        )}
-
-        <TeamMemberDetailSheet
-          battle={selectedBattle}
-          mechanics={mechanics}
-          member={selectedMember}
-          onEdit={openEditor}
-          open={mobileDetailOpen && phoneView === "profile"}
-          moments={selectedMoments}
-          onOpenChange={setMobileDetailOpen}
-          versionGroupSlug={versionGroupSlug}
-          warnings={selectedWarnings}
-        />
-
-        {selectedMember?.play_pokemon_id &&
-        canEditTeamMember(selectedMember) ? (
-          <TeamMemberQuickSheet
-            key={`quick-${selectedMember.play_pokemon_id}`}
-            battleForms={
-              selectedBattle?.forms.length
-                ? "Battle forms"
-                : selectedBattle?.zCrystal
-                  ? "Z-Moves"
-                  : null
-            }
-            canGigantamax={canGigantamax}
-            mechanics={mechanics}
-            member={selectedMember}
-            moments={selectedMoments}
-            onMove={moveMember}
-            onOpenChange={setMobileDetailOpen}
-            onReplace={() => openReplace(selectedMember)}
-            onShowBattleForms={() => setPhoneSheet("profile")}
-            open={mobileDetailOpen && phoneView === "edit"}
-            playId={playId}
-            roster={roster}
-            versionGroupSlug={versionGroupSlug}
-            warnings={selectedWarnings}
-          />
-        ) : null}
-
-        <AddPokemonSheet
-          key={sheetKeys.picker}
-          mechanics={mechanics}
-          mode={pickerMode}
-          onAdded={setSelectedMemberId}
-          onOpenChange={changePickerOpen}
-          open={pickerOpen}
-          placement={pickerPlacement}
-          playId={playId}
-          preset={
-            pickerMode.kind === "add" ? (addRequest?.preset ?? null) : null
-          }
-          reserveCount={summary.reserveCount}
-          ruleChecks={data.ruleChecks}
-          teamCount={summary.activeCount}
-        />
-      </div>
-    );
-  }
-
   return (
-    <div className="grid min-w-0 gap-8">
-      <TeamRosterHead
-        canAdd={summary.activeCount < 6 || summary.reserveCount < 6}
-        onAdd={() => openAdd()}
-        summary={formatTeamRosterSummary(summary)}
-      />
+    <div className="grid min-w-0 gap-6 md:gap-8">
+      {isPhone ? (
+        /* The bar names the Play and the switch the view: this is for readers. */
+        <h2 className="sr-only">Team</h2>
+      ) : (
+        <TeamRosterHead
+          canAdd={summary.activeCount < 6 || summary.reserveCount < 6}
+          onAdd={() => openAdd()}
+          summary={formatTeamRosterSummary(summary)}
+        />
+      )}
 
       <ListWithPanel
         head={
@@ -363,15 +293,21 @@ export const MainlinePlayTeamRoster = ({
           <>
             <TeamRosterSection
               brokenRulesById={brokenRulesById}
+              canDrag={!isPhone}
               isMoving={isMoving}
               onAdd={() => openAdd()}
               onAddToReserve={() => openAdd("reserve")}
               onMove={moveMember}
               roster={roster}
-              selectedMemberId={selectedMember?.play_pokemon_id ?? null}
+              selectedMemberId={
+                isPhone ? null : (selectedMember?.play_pokemon_id ?? null)
+              }
               onSelect={selectMember}
             />
-            {selectedMember ? null : (
+            {isPhone ? (
+              <TeamPastMembers onSelect={selectMember} roster={roster} />
+            ) : null}
+            {summary.activeCount || summary.reserveCount ? null : (
               <div className="lg:hidden">
                 <TeamRosterStart onAdd={() => openAdd()} playId={playId} />
               </div>
@@ -380,34 +316,70 @@ export const MainlinePlayTeamRoster = ({
         }
         listWidth="half"
         panel={
-          <TeamMemberDetail
-            battle={selectedBattle}
-            mechanics={mechanics}
-            member={selectedMember}
-            onAdd={() => openAdd()}
-            onEdit={openEditor}
-            playId={playId}
-            moments={selectedMoments}
-            versionGroupSlug={versionGroupSlug}
-            warnings={selectedWarnings}
-          />
+          isPhone ? null : (
+            <TeamMemberDetail
+              battle={selectedBattle}
+              mechanics={mechanics}
+              member={selectedMember}
+              onAdd={() => openAdd()}
+              onEdit={openEditor}
+              playId={playId}
+              moments={selectedMoments}
+              versionGroupSlug={versionGroupSlug}
+              warnings={selectedWarnings}
+            />
+          )
         }
       />
 
-      {/* Only in the sheet layout: widen the window and the panel takes over. */}
+      {/*
+       * Only in the sheet layout: widen the window and the panel takes over.
+       * A phone opens it for battle forms and for one that has left.
+       */}
       <TeamMemberDetailSheet
         battle={selectedBattle}
         mechanics={mechanics}
         member={selectedMember}
         onEdit={openEditor}
-        open={mobileDetailOpen && usesDetailSheet}
+        open={
+          mobileDetailOpen &&
+          (isPhone ? phoneView === "profile" : usesDetailSheet)
+        }
         moments={selectedMoments}
         onOpenChange={setMobileDetailOpen}
         versionGroupSlug={versionGroupSlug}
         warnings={selectedWarnings}
       />
 
-      {selectedMember?.play_pokemon_id ? (
+      {isPhone &&
+      selectedMember?.play_pokemon_id &&
+      canEditTeamMember(selectedMember) ? (
+        <TeamMemberQuickSheet
+          key={`quick-${selectedMember.play_pokemon_id}`}
+          battleForms={
+            selectedBattle?.forms.length
+              ? "Battle forms"
+              : selectedBattle?.zCrystal
+                ? "Z-Moves"
+                : null
+          }
+          canGigantamax={canGigantamax}
+          mechanics={mechanics}
+          member={selectedMember}
+          moments={selectedMoments}
+          onMove={moveMember}
+          onOpenChange={setMobileDetailOpen}
+          onReplace={() => openReplace(selectedMember)}
+          onShowBattleForms={() => setPhoneSheet("profile")}
+          open={mobileDetailOpen && phoneView === "edit"}
+          playId={playId}
+          roster={roster}
+          versionGroupSlug={versionGroupSlug}
+          warnings={selectedWarnings}
+        />
+      ) : null}
+
+      {!isPhone && selectedMember?.play_pokemon_id ? (
         <TeamMemberEditorSheet
           key={sheetKeys.editor}
           canGigantamax={canGigantamax}

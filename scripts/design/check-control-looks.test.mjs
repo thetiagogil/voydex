@@ -60,13 +60,23 @@ describe("control look check", () => {
     expect(result.stderr).toContain("<SelectTrigger> h-12 rounded-sm");
   });
 
-  it("reads buttonVariants as the button's own look", () => {
+  it("fails on a button's look borrowed outside the shared components, kept in a constant too", () => {
     const result = run({
       [screen]:
-        '<Link className={buttonVariants({ variant: "secondary", size: "lg" })} />',
+        '<Link className={cn("mt-2", buttonVariants({ variant: "secondary" }))} />',
+      "src/modules/mainline/features/plays/row.tsx":
+        "const look = buttonVariants();\nexport const Row = () => <button className={look} />;",
+      "src/modules/mainline/features/plays/placed.tsx":
+        '<ButtonLink variant="secondary" className="mt-2 w-full" />',
+      "src/shared/components/actions/button-link.tsx":
+        "<Link className={buttonVariants()} />",
     });
 
-    expect(result.status).toBe(0);
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain("screen.tsx:1  borrowed look: <Link>");
+    expect(result.stderr).toContain("row.tsx:2  borrowed look: <button>");
+    expect(result.stderr).not.toContain("placed.tsx");
+    expect(result.stderr).not.toContain("button-link.tsx");
   });
 
   it("fails on a raw button drawn as a control outside the shared components", () => {

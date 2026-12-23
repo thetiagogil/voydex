@@ -1,17 +1,16 @@
 import { useState } from "react";
 
+import { ButtonLink } from "@/shared/components/actions/button-link";
 import { Link } from "@/shared/components/actions/link";
 import { TextLink } from "@/shared/components/actions/text-link";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
-import { Button, buttonVariants } from "@/shared/components/ui/button";
+import { Button } from "@/shared/components/ui/button";
 import { ButtonGroup } from "@/shared/components/ui/button-group";
 
-import { AvatarButton } from "@/shared/components/actions/avatar-button";
 import { BackLink } from "@/shared/components/actions/back-link";
 import { CornerRemoveButton } from "@/shared/components/actions/corner-remove-button";
 import { PlainButton } from "@/shared/components/actions/plain-button";
 import { ResetListButton } from "@/shared/components/actions/reset-list-button";
-import { TileButton } from "@/shared/components/actions/tile-button";
 import { TagLabel } from "@/shared/components/labels/tag-label";
 import { Avatar, AvatarFallback } from "@/shared/components/ui/avatar";
 import { Card } from "@/shared/components/ui/card";
@@ -56,6 +55,36 @@ const MainButtonSample = () => (
       </Button>
       <Button variant="destructive" pending>
         Delete Play
+      </Button>
+      <Button pending disabled>
+        Record
+      </Button>
+    </Specimen>
+    <Specimen label="pending, the other looks" ground="band">
+      <Button variant="secondary" pending>
+        Save
+      </Button>
+      <Button variant="secondary" aria-pressed pending>
+        Favourite
+      </Button>
+      <Button variant="quiet" pending>
+        Mark all
+      </Button>
+      <Button variant="ghost" pending>
+        Clear
+      </Button>
+      <Button variant="trail" pending>
+        Pikachu
+      </Button>
+    </Specimen>
+    <Specimen label="pending, inverse" ground="action">
+      <Button variant="inverse" pending>
+        Start
+      </Button>
+    </Specimen>
+    <Specimen label="pending, bar" ground="bar">
+      <Button variant="bar" pending>
+        Save
       </Button>
     </Specimen>
   </>
@@ -150,13 +179,11 @@ const ButtonLinkSample = () => (
     label="buttonVariants on a Link"
     note="Goes somewhere, with a button's weight"
   >
-    <Link href="#buttons" className={buttonVariants()}>
-      Browse the Codex
-    </Link>
-    <Link href="#buttons" className={buttonVariants({ variant: "secondary" })}>
+    <ButtonLink href="#buttons">Browse the Codex</ButtonLink>
+    <ButtonLink href="#buttons" variant="secondary">
       <AppIcon icon={appIcons.actions.back} inline="start" />
       Plans
-    </Link>
+    </ButtonLink>
   </Specimen>
 );
 
@@ -208,12 +235,9 @@ const LinkSample = () => (
     note="No look of its own: it dresses as a button, a card or a text link"
   >
     <Link href={toPieceHref("link")}>Plain words</Link>
-    <Link
-      href={toPieceHref("link")}
-      className={buttonVariants({ variant: "secondary" })}
-    >
+    <ButtonLink href={toPieceHref("link")} variant="secondary">
       As a button
-    </Link>
+    </ButtonLink>
   </Specimen>
 );
 
@@ -246,18 +270,6 @@ const ResetListButtonSample = () => (
   </Specimen>
 );
 
-const AvatarButtonSample = () => (
-  <Specimen label="AvatarButton" note="Your icon on the top bar" ground="bar">
-    <AvatarButton aria-label="You">
-      <Avatar className="size-full">
-        <AvatarFallback className="group-hover/avatar:brightness-95">
-          A
-        </AvatarFallback>
-      </Avatar>
-    </AvatarButton>
-  </Specimen>
-);
-
 const PlainButtonSample = () => (
   <>
     <Specimen label="inline" note="Quiet words in a line" ground="band">
@@ -272,22 +284,28 @@ const PlainButtonSample = () => (
         <AppIcon icon={appIcons.product.timeNight} />
       </PlainButton>
     </Specimen>
+    <Specimen label="picture" note="Your icon on the top bar" ground="bar">
+      <PlainButton variant="picture" aria-label="You">
+        <Avatar className="size-full">
+          <AvatarFallback className="group-hover/avatar:brightness-95">
+            A
+          </AvatarFallback>
+        </Avatar>
+      </PlainButton>
+    </Specimen>
+    <Specimen label="tile" note="A region in Statistics, which opens its tip">
+      <div className="grid w-64 grid-cols-2 gap-2">
+        <PlainButton variant="tile">
+          <b className="copy-strong">Galar</b>
+          <TagLabel>3 Plays</TagLabel>
+        </PlainButton>
+        <PlainButton variant="tile">
+          <b className="copy-strong">Johto</b>
+          <TagLabel>1 Play</TagLabel>
+        </PlainButton>
+      </div>
+    </Specimen>
   </>
-);
-
-const TileButtonSample = () => (
-  <Specimen label="TileButton" note="A region in Statistics">
-    <div className="grid w-64 grid-cols-2 gap-2">
-      <TileButton>
-        <b className="copy-strong">Galar</b>
-        <TagLabel>3 Plays</TagLabel>
-      </TileButton>
-      <TileButton>
-        <b className="copy-strong">Johto</b>
-        <TagLabel>1 Play</TagLabel>
-      </TileButton>
-    </div>
-  </Specimen>
 );
 
 export const actionSamples: GallerySamples = {
@@ -297,7 +315,6 @@ export const actionSamples: GallerySamples = {
   "button-group": { Sample: ButtonGroupSample },
   "text-link": { Sample: TextLinkSample },
 
-  "avatar-button": { Sample: AvatarButtonSample },
   "back-link": { Sample: BackLinkSample },
   "corner-remove-button": {
     Cover: CornerRemoveButtonCover,
@@ -306,5 +323,4 @@ export const actionSamples: GallerySamples = {
   link: { Sample: LinkSample },
   "plain-button": { Sample: PlainButtonSample },
   "reset-list-button": { Sample: ResetListButtonSample },
-  "tile-button": { Sample: TileButtonSample },
 };

@@ -82,6 +82,52 @@ export const FoldPanel = ({
   );
 };
 
+/*
+ * A quieter part of a page folded under a button that names it, its arrow
+ * turning as it opens, such as a team's past members or a Pokémon's places
+ * in its generation's other games. It starts folded.
+ */
+export const FoldSection = ({
+  children,
+  className,
+  id,
+  label,
+}: {
+  children: ReactNode;
+  className?: string;
+  /* The panel's id, for the button that opens it. */
+  id: string;
+  label: ReactNode;
+}) => {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div className={cn("grid", className)}>
+      <Button
+        type="button"
+        variant="quiet"
+        className="justify-self-start"
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={() => setOpen((current) => !current)}
+      >
+        {label}
+        <AppIcon
+          icon={appIcons.actions.expand}
+          inline="end"
+          className={cn(
+            "transition-transform motion-reduce:transition-none",
+            open && "rotate-180",
+          )}
+        />
+      </Button>
+      <FoldPanel id={id} open={open}>
+        <div className="pt-4">{children}</div>
+      </FoldPanel>
+    </div>
+  );
+};
+
 const foldLabel = (open: boolean) =>
   open ? "Hide search and filters" : "Show search and filters";
 

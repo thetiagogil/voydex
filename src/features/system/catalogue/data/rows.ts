@@ -74,33 +74,27 @@ export const rows: CatalogueFamily = {
       never: ["A hand-built list of links"],
     },
     {
-      id: "toolbar",
-      level: "inside",
-      job: "A list's search, filters and order",
-      names: ["Toolbar", "ToolbarGroup"],
-      options: ["One white pill", "`nowrap` for a one-line bar"],
-      phone:
-        "No hairlines between groups below 640px, and the search takes the whole first row.",
-      never: ["A hand-built row of controls"],
-    },
-    {
       id: "filter-toolbar",
       job: "A list's toolbar that folds into a sheet on small screens",
       names: ["FilterToolbar", "FilterSheetRow"],
       options: [
+        "One white card on a single line: the search, the filters, then the order, a hairline between each",
+        "`bare` drops the card where it already sits in a bar (a phone)",
         "The Filters button counts what is set",
         "`pinned` keeps a tap-mode switch on the line below 1280px",
       ],
       phone:
         "Below 1280px the line is the search and a Filters button that opens the rest in a sheet from the bottom. Below 768px that button is its icon alone, with the count beside it once filters are set.",
-      never: ["A second filters sheet"],
+      never: ["A second filters sheet", "a hand-built row of controls"],
     },
     {
       id: "filter-bar-controls",
       level: "special",
-      job: "The controls inside a filter bar",
+      job: "A search or a switch over a list, with no toolbar card",
       names: ["FilterBarControls"],
-      options: ["Makes every field, select and segment inside 36px"],
+      options: [
+        "Makes every field, select and segment inside 36px. `FilterToolbar` does it already",
+      ],
       phone: "The same 36px, their taps reaching 44px below 768px.",
       never: ["Heights set per control"],
     },
@@ -108,7 +102,11 @@ export const rows: CatalogueFamily = {
       id: "list-filters",
       job: "A list's search and filters that fold under the head",
       names: ["ListFilters", "ListBand"],
-      options: ["The fold from 768px, a pinned search on phones"],
+      options: [
+        "The fold from 768px, a pinned search on phones",
+        "`ListBand` a list page's whole band, its head included",
+        "`ListFilters` the same for a list further down a page",
+      ],
       phone:
         "Below 768px it is one row pinned under the red title bar, with no fold. The count shows only while a search, a filter or another order is on.",
       never: ["Another fold for filters"],
@@ -136,7 +134,7 @@ export const rows: CatalogueFamily = {
       names: ["RangeHeading"],
       options: ["Count line and quiet actions such as Mark all"],
       phone:
-        '`size="sm"` is one tight line for a phone\'s long list. The rest only wraps.',
+        '`size="sm"` is one tight line for a phone\'s long list, `countBelow` puts the count under a long title. The rest only wraps.',
       never: ["A hand-built list heading"],
     },
   ],

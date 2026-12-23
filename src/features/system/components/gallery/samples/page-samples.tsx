@@ -18,10 +18,7 @@ import {
 import { PageHeadToolProvider } from "@/shared/components/page/page-head-tool";
 import { PageHeader } from "@/shared/components/page/page-header";
 import { PageTrail } from "@/shared/components/page/page-trail";
-import {
-  SectionHead,
-  SectionMoreLink,
-} from "@/shared/components/page/section-head";
+import { SectionHead } from "@/shared/components/page/section-head";
 import { SideNavLink } from "@/shared/components/page/side-nav-link";
 import { StepTrail } from "@/shared/components/page/step-trail";
 import { ExplanatoryTip } from "@/shared/components/tips/explanatory-tip";
@@ -129,19 +126,6 @@ const PageHeadToolSample = () => (
     >
       <PageHeader title="My Plans" action={<Button>New Plan</Button>} />
     </PageHeadToolProvider>
-  </Specimen>
-);
-
-const SectionMoreLinkSample = () => (
-  <Specimen
-    label="SectionMoreLink"
-    note="Beside a section's title"
-    ground="ground"
-  >
-    <SectionMoreLink
-      href={toPieceHref("section-more-link")}
-      label="Open team"
-    />
   </Specimen>
 );
 
@@ -375,7 +359,6 @@ export const pageSamples: GallerySamples = {
   "page-header": { Sample: PageHeaderSample },
   "page-trail": { phoneHeight: 480, Sample: PageTrailSample },
   "section-head": { Sample: SectionHeadSample },
-  "section-more-link": { Sample: SectionMoreLinkSample },
   "side-nav-link": { Cover: SideNavLinkCover, Sample: SideNavLinkSample },
   "step-trail": { Sample: StepTrailSample },
 };
