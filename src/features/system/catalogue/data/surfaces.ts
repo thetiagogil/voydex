@@ -155,7 +155,8 @@ export const surfaces: CatalogueFamily = {
       options: [
         "Optional Pokémon on grass and up to two actions",
         '`variant="card"` for a section or page with nothing in it',
-        '`variant="bare"` for a search or filter that finds nothing: "No Plays match." with `ResetListButton`',
+        '`variant="no-match"` for a search or filter that finds nothing: a pale Poké Ball over "No Plays match." and `ResetListButton`',
+        '`variant="bare"` for one quiet sentence inside a step or a section',
       ],
       phone: "The same, in a card with 20px of padding below 640px.",
       never: [

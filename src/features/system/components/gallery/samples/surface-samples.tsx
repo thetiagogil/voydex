@@ -213,12 +213,15 @@ const EmptyStateSample = () => (
         action={<Button>Start a Play</Button>}
       />
     </Specimen>
-    <Specimen label="bare" note="A search or filter that finds nothing">
+    <Specimen label="no-match" note="A search or filter that finds nothing">
       <EmptyState
-        variant="bare"
+        variant="no-match"
         title="No Plays match."
         action={<ResetListButton />}
       />
+    </Specimen>
+    <Specimen label="bare" note="One quiet sentence inside a step">
+      <EmptyState variant="bare" title="No changes left to review." />
     </Specimen>
   </>
 );

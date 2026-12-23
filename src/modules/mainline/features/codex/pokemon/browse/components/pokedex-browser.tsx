@@ -374,7 +374,7 @@ export const PokedexBrowser = ({ data }: PokedexBrowserProps) => {
         </div>
       ) : (
         <EmptyState
-          variant="bare"
+          variant="no-match"
           className="mt-7.5 max-md:mt-3"
           title="No Pokémon match."
           action={

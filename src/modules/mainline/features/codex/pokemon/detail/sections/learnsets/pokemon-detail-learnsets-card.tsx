@@ -311,7 +311,7 @@ export const PokemonDetailLearnsetsCard = ({
               </TableBody>
             </Table>
           ) : (
-            <EmptyState variant="bare" title="No moves match." />
+            <EmptyState variant="no-match" title="No moves match." />
           )}
         </>
       ) : (

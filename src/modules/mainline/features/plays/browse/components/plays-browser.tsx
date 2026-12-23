@@ -213,7 +213,7 @@ export const PlaysBrowser = ({
               </ul>
             ) : (
               <EmptyState
-                variant="bare"
+                variant="no-match"
                 title="No Plays match."
                 action={<ResetListButton onClick={resetList} />}
               />
@@ -256,7 +256,7 @@ export const PlaysBrowser = ({
           </ul>
         ) : (
           <EmptyState
-            variant="bare"
+            variant="no-match"
             title="No Plays match."
             action={<ResetListButton onClick={resetList} />}
           />

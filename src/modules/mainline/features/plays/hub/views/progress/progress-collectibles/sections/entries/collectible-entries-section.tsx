@@ -442,7 +442,7 @@ export const CollectibleEntriesSection = ({
           </div>
         ) : (
           <EmptyState
-            variant="bare"
+            variant="no-match"
             title={`No ${group.name} match.`}
             action={
               hasFilters ? <ResetListButton onClick={resetList} /> : undefined

@@ -270,7 +270,7 @@ export const GamePokedexBrowser = ({ data, head }: GamePokedexBrowserProps) => {
             )
           ) : (
             <EmptyState
-              variant="bare"
+              variant="no-match"
               title="No Pokémon match."
               action={<ResetListButton onClick={resetList} />}
             />

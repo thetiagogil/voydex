@@ -199,7 +199,7 @@ export const MainlinePlayHistory = ({
           </PlayTimeline>
         ) : isSearching ? (
           <EmptyState
-            variant="bare"
+            variant="no-match"
             title="No moments match."
             action={<ResetListButton onClick={resetList} />}
           />
