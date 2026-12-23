@@ -1085,7 +1085,7 @@ describe("readStoryBattle with the battle estimate", () => {
     expect(hard.members[0].duels[0].outcome).toBe("loses");
   });
 
-  it("reads a win that costs most of the team as Balanced only where that counts", () => {
+  it("reads a win that costs most of the team as Balanced", () => {
     const input = (fainted: number) => ({
       estimate: createStoryEstimate(
         {
@@ -1104,14 +1104,12 @@ describe("readStoryBattle with the battle estimate", () => {
       types,
     });
 
-    expect(readStoryBattle(input(4)).state).toBe("strong");
-
-    const costly = readStoryBattle({ ...input(4), isPlan: true });
+    const costly = readStoryBattle(input(4));
 
     expect(costly.state).toBe("balanced");
     expect(costly.summary).toBe(
       "You'd likely win, but about 4 of your 5 would faint.",
     );
-    expect(readStoryBattle({ ...input(2), isPlan: true }).state).toBe("strong");
+    expect(readStoryBattle(input(2)).state).toBe("strong");
   });
 });

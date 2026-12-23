@@ -582,9 +582,8 @@ type StoryBattleInput = {
   /* The Pokémon of anyone fighting beside you, read as theirs are. */
   allies?: StoryOpponentPokemon[];
   /*
-   * A Plan reads every battle at their levels, where a full team wins nearly
-   * all of them. So a win that costs you most of your team is Balanced, not
-   * Strong, and their strongest being above you goes without saying.
+   * A Plan reads every battle at their levels, so their strongest being
+   * above you goes without saying.
    */
   isPlan?: boolean;
   /*
@@ -903,7 +902,7 @@ const readSide = ({
    * chance with the estimate, else what beating theirs costs your HP.
    */
   const getVerdict = (): {
-    /* A win that costs most of the team, where that counts. */
+    /* A likely win that costs too much of the team to read as Strong. */
     costly: { count: number; fainted: number } | null;
     share: number;
     state: MatchupState;
@@ -922,8 +921,7 @@ const readSide = ({
           : { ...alone, count: members.length };
       const state = toChanceState(chance);
 
-      return isPlan &&
-        state === "strong" &&
+      return state === "strong" &&
         fainted > Math.max(1, count * strongFaintedShare)
         ? {
             costly: { count, fainted: Math.min(count, Math.round(fainted)) },

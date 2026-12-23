@@ -45,6 +45,8 @@ ALTER TABLE tracking.mainline_milestone_game_texts ENABLE ROW LEVEL SECURITY;
 
 ALTER TABLE tracking.mainline_roadmap_step_game_notes ENABLE ROW LEVEL SECURITY;
 
+ALTER TABLE tracking.mainline_encounter_way_unlocks ENABLE ROW LEVEL SECURITY;
+
 REVOKE ALL ON TABLE tracking.mainline_snapshot_policies FROM anon, authenticated;
 
 REVOKE ALL ON TABLE tracking.mainline_categories FROM anon, authenticated;
@@ -88,6 +90,8 @@ REVOKE ALL ON TABLE tracking.mainline_roadmap_steps FROM anon, authenticated;
 REVOKE ALL ON TABLE tracking.mainline_milestone_game_texts FROM anon, authenticated;
 
 REVOKE ALL ON TABLE tracking.mainline_roadmap_step_game_notes FROM anon, authenticated;
+
+REVOKE ALL ON TABLE tracking.mainline_encounter_way_unlocks FROM anon, authenticated;
 
 GRANT SELECT ON TABLE tracking.mainline_snapshot_policies TO authenticated;
 
@@ -133,6 +137,8 @@ GRANT SELECT ON TABLE tracking.mainline_milestone_game_texts TO authenticated;
 
 GRANT SELECT ON TABLE tracking.mainline_roadmap_step_game_notes TO authenticated;
 
+GRANT SELECT ON TABLE tracking.mainline_encounter_way_unlocks TO authenticated;
+
 GRANT ALL ON TABLE tracking.mainline_snapshot_policies TO service_role;
 
 GRANT ALL ON TABLE tracking.mainline_categories TO service_role;
@@ -176,6 +182,8 @@ GRANT ALL ON TABLE tracking.mainline_roadmap_steps TO service_role;
 GRANT ALL ON TABLE tracking.mainline_milestone_game_texts TO service_role;
 
 GRANT ALL ON TABLE tracking.mainline_roadmap_step_game_notes TO service_role;
+
+GRANT ALL ON TABLE tracking.mainline_encounter_way_unlocks TO service_role;
 
 CREATE POLICY mainline_snapshot_policies_read_all ON tracking.mainline_snapshot_policies
     FOR SELECT TO authenticated
@@ -262,5 +270,9 @@ CREATE POLICY mainline_milestone_game_texts_read_all ON tracking.mainline_milest
     USING (TRUE);
 
 CREATE POLICY mainline_roadmap_step_game_notes_read_all ON tracking.mainline_roadmap_step_game_notes
+    FOR SELECT TO authenticated
+    USING (TRUE);
+
+CREATE POLICY mainline_encounter_way_unlocks_read_all ON tracking.mainline_encounter_way_unlocks
     FOR SELECT TO authenticated
     USING (TRUE);

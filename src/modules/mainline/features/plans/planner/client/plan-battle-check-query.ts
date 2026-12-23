@@ -194,7 +194,7 @@ export const readPlanBattleData = async ({
           .range(from, to),
       loadError,
     ),
-    reference.from("encounter_ways").select("id, name, slug"),
+    reference.from("encounter_ways").select("id, slug"),
     reference.from("learn_methods").select("id, slug"),
     reference.from("types").select("*"),
     reference
@@ -362,7 +362,6 @@ export const readPlanBattleData = async ({
             locationId: row.location_id,
             locationName: location.name,
             speciesId: row.species_id,
-            wayName: way.name,
             waySlug: way.slug,
           },
         ]
@@ -507,6 +506,8 @@ export const readPlanBattleData = async ({
 };
 
 export type PlanBattleCheck = PlanBattleSummary & {
+  /* The game has no set order, so when a Pokémon joins follows Voydex's. */
+  isOpenWorld: boolean;
   movesOnDevice: boolean;
   /* Where each battle is fought, by the battle's id. */
   places: ReadonlyMap<string, string>;
@@ -555,6 +556,7 @@ export const buildPlanBattleCheck = async (
         };
       }),
     }),
+    isOpenWorld: data.story.isOpenWorld,
     movesOnDevice: data.movesOnDevice,
     places: new Map(
       battles.flatMap((battle) => {

@@ -9,7 +9,7 @@ const step = (overrides: Partial<GameStoryStep>): GameStoryStep => ({
   isStory: false,
   locationId: null,
   milestoneId: null,
-  text: "",
+  unlockedWaySlugs: [],
   versionGroupId: 1,
   ...overrides,
 });
@@ -19,7 +19,7 @@ describe("createPlanBattleRoute", () => {
     [
       step({ locationId: 10 }),
       step({ battleId: 100, locationId: 11 }),
-      step({ locationId: 10, text: "Get HM03 Surf from the warden." }),
+      step({ locationId: 10, unlockedWaySlugs: ["surfing", "old-rod"] }),
       step({ isStory: true, locationId: 12, milestoneId: 7 }),
       step({
         isStory: true,
@@ -45,10 +45,10 @@ describe("createPlanBattleRoute", () => {
     expect(route.firstVisit(99)).toBeNull();
   });
 
-  it("reads when the game hands over what a way needs", () => {
-    expect(route.gear("surfing")).toBe(2);
-    expect(route.gear("old-rod")).toBeNull();
-    expect(route.gear("tall-grass")).toBeNull();
+  it("lets you use a way once the stop that allows it is done", () => {
+    expect(route.unlock("surfing")).toBe(2.5);
+    expect(route.unlock("old-rod")).toBe(2.5);
+    expect(route.unlock("tall-grass")).toBeNull();
   });
 
   it("ends the story at the game's own last milestone, not an expansion's", () => {

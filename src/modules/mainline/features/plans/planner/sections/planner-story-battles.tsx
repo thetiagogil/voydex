@@ -215,6 +215,12 @@ const CheckResult = ({
       </SheetSection>
 
       <SheetSection title="Who does best where">
+        {check.isOpenWorld ? (
+          <p className="text-ink-2 copy-note">
+            This game has no set order, so this follows Voydex&apos;s. You can
+            try to catch any of them earlier.
+          </p>
+        ) : null}
         <ul className="divide-line grid divide-y">
           {ordered.map(({ best, member }) => {
             const pokemon = pokemonBySlot.get(member.slot);

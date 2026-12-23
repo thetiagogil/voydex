@@ -82,6 +82,12 @@ columns, foreign keys, constraints, grants, and policies are authoritative in
   step of the other game (Ho-Oh at the Bell Tower in HeartGold). Signed-in
   read only, like the other Story tables. Battles and opponent teams are
   readable signed out too, for the Codex game page's leaders.
+- `tracking.mainline_encounter_way_unlocks` holds the roadmap step after which
+  a version group first lets you use a way of meeting Pokémon (Surf with its
+  badge, a rod, swarms, the Poké Radar), so the Team Planner knows when a
+  planned Pokémon can join. A way with no row needs nothing but being there,
+  and an expansion counts from its base game's rows.
+  `998_encounter_way_unlocks.sql` holds every game to it.
 - A Play is one game, so its Story never names the other game of its pair
   (#542). A milestone or place step both games share keeps one row and one
   ID, and where its words differ between the two games each game gets its

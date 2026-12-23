@@ -7,7 +7,6 @@ export type PlanEncounter = {
   locationId: number;
   locationName: string;
   speciesId: number;
-  wayName: string;
   waySlug: string;
 };
 
@@ -44,8 +43,6 @@ export type PlanJoin = {
    * join later than this.
    */
   isSure: boolean;
-  /* What it takes beyond walking there: "Surfing", "After you beat Arceus". */
-  needs: string | null;
 };
 
 type EncounterTiming = "after-story" | "extra" | "never" | "ordinary";
@@ -56,23 +53,6 @@ const afterStoryConditions =
   /(^|, )(after|once)\b[^.]*(National Pokédex|Champion|Hall of Fame|the story\b)|^After The Way Home|^At the end of the story|\bafter the credits\b/i;
 /* "Night" and "Only in fog" only ask you to wait; these ask for something else. */
 const extraConditions = /(^|, )(after|for|if|once|with)\b/i;
-
-/* Ways that need more than being there: gear, luck or another machine. */
-const extraWays = new Set([
-  "diving",
-  "fishing-rod",
-  "good-rod",
-  "headbutt",
-  "honey-tree",
-  "old-rod",
-  "poke-radar",
-  "radio",
-  "raid",
-  "rock-smash",
-  "super-rod",
-  "surfing",
-  "swarm",
-]);
 
 /* Handed over once, by the story or someone in it. */
 const oneOffWays = new Set(["fossil", "gift", "special", "starter"]);
@@ -85,15 +65,15 @@ export const getEncounterTiming = ({
     ? "never"
     : afterStoryConditions.test(condition ?? "")
       ? "after-story"
-      : extraWays.has(waySlug) || extraConditions.test(condition ?? "")
+      : extraConditions.test(condition ?? "")
         ? "extra"
         : "ordinary";
 
 /*
  * When and where each form of the team's lines first joins. Ways that need
  * something more than walking there (Surf, a rod, a swarm) count from when
- * the roadmap hands that over; where it doesn't say, they count only for a
- * Pokémon with no simpler way.
+ * the game first lets you use them, luck and waiting aside. One that asks for
+ * something Voydex can't place counts only for a Pokémon with no simpler way.
  */
 export const createPlanJoins = ({
   encounters,
@@ -136,25 +116,12 @@ export const createPlanJoins = ({
 
     if (timing === "never" || visit === null) return null;
 
-    const gear = extraWays.has(encounter.waySlug)
-      ? route.gear(encounter.waySlug)
-      : null;
-    const needsMore = extraConditions.test(encounter.condition ?? "");
+    const start = Math.max(visit, route.unlock(encounter.waySlug) ?? 0);
 
     return {
-      at:
-        timing === "after-story"
-          ? Math.max(visit, route.storyEnd)
-          : Math.max(visit, gear ?? 0),
+      at: timing === "after-story" ? Math.max(start, route.storyEnd) : start,
       formId: encounter.formId,
-      isSure: timing !== "extra" || (gear !== null && !needsMore),
-      needs:
-        timing === "ordinary"
-          ? null
-          : timing === "extra" && !needsMore
-            ? encounter.wayName
-            : /* Without the level it has later on: ". Lv. 70 after …". */
-              (encounter.condition?.replace(/\. Lv\. .*$/, "") ?? null),
+      isSure: timing !== "extra",
       visit,
     };
   };
@@ -173,7 +140,6 @@ export const createPlanJoins = ({
           at: pick.at,
           formId: pick.formId,
           isSure: pick.isSure,
-          needs: pick.needs,
         }
       : null;
   };
@@ -217,6 +183,7 @@ export const findUnplacedPlace = (
     (encounter) =>
       formIds.includes(encounter.formId) &&
       getEncounterTiming(encounter) === "ordinary" &&
+      route.unlock(encounter.waySlug) === null &&
       route.firstVisit(encounter.locationId) === null,
   )?.locationName ?? null;
 

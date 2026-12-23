@@ -24,8 +24,8 @@ export type GameStoryStep = {
   /* The stop's place, a milestone's own included; null where it has none. */
   locationId: number | null;
   milestoneId: number | null;
-  /* What the roadmap says happens there. */
-  text: string;
+  /* The ways of meeting Pokémon you can use once it is done: "surfing". */
+  unlockedWaySlugs: string[];
   versionGroupId: number;
 };
 
@@ -39,6 +39,8 @@ export type GameStoryPokemon = {
 };
 
 export type GameStoryBattles = {
+  /* The story can be played in any order, so its steps are only Voydex's. */
+  isOpenWorld: boolean;
   pokemon: GameStoryPokemon[];
   rows: StoryMatchupsRows;
   steps: GameStoryStep[];
@@ -95,6 +97,8 @@ export const readGameStoryBattles = async (
     battlesResult,
     badgesResult,
     stepsResult,
+    unlocksResult,
+    versionGroupResult,
     moveStylesBySlug,
     moveTimingsBySlug,
     bossMovesBySlug,
@@ -140,6 +144,16 @@ export const readGameStoryBattles = async (
       )
       .in("version_group_id", versionGroupIds)
       .order("sort_order", { ascending: true }),
+    tracking
+      .from("mainline_encounter_way_unlocks")
+      .select("encounter_way_id, sort_order, version_group_id")
+      .in("version_group_id", versionGroupIds),
+    supabase
+      .schema("reference")
+      .from("version_groups")
+      .select("is_open_world")
+      .eq("id", versionGroupId)
+      .single(),
     readMoveStyles(supabase, versionGroupId),
     readMoveTimings(supabase, versionGroupId),
     readBossMoves(supabase, versionGroupId),
@@ -152,7 +166,9 @@ export const readGameStoryBattles = async (
     textsResult.error ||
     battlesResult.error ||
     badgesResult.error ||
-    stepsResult.error
+    stepsResult.error ||
+    unlocksResult.error ||
+    versionGroupResult.error
   ) {
     throw new Error(loadError);
   }
@@ -191,7 +207,7 @@ export const readGameStoryBattles = async (
       storyMilestoneIds.has(battle.milestone_id),
   );
   const milestoneIds = milestones.map((milestone) => milestone.id);
-  const [opponentsResult, teams, optionsResult, handoversResult] =
+  const [opponentsResult, teams, optionsResult, handoversResult, waysResult] =
     await Promise.all([
       tracking
         .from("mainline_opponents")
@@ -213,9 +229,24 @@ export const readGameStoryBattles = async (
         .from("mainline_milestone_pokemon_refs")
         .select("milestone_id, species_id, form_id")
         .in("milestone_id", milestoneIds),
+      supabase
+        .schema("reference")
+        .from("encounter_ways")
+        .select("id, slug")
+        .in(
+          "id",
+          uniqueNumberIds(
+            (unlocksResult.data ?? []).map((unlock) => unlock.encounter_way_id),
+          ),
+        ),
     ]);
 
-  if (opponentsResult.error || optionsResult.error || handoversResult.error) {
+  if (
+    opponentsResult.error ||
+    optionsResult.error ||
+    handoversResult.error ||
+    waysResult.error
+  ) {
     throw new Error(loadError);
   }
 
@@ -273,9 +304,13 @@ export const readGameStoryBattles = async (
       ];
     },
   );
+  const waySlugById = new Map(
+    (waysResult.data ?? []).map((way) => [way.id, way.slug]),
+  );
   const orderOf = (id: number) => scopeOrder.get(id) ?? Number.MAX_SAFE_INTEGER;
 
   return {
+    isOpenWorld: versionGroupResult.data.is_open_world,
     pokemon: [
       ...(optionsResult.data ?? []).flatMap((option): GameStoryPokemon[] =>
         option.pokemon_species_id === null
@@ -339,7 +374,15 @@ export const readGameStoryBattles = async (
           isStory: milestone ? storyMilestoneIds.has(milestone.id) : false,
           locationId: step.location_id ?? milestone?.location_id ?? null,
           milestoneId: step.milestone_id,
-          text: [step.note, milestone?.description].filter(Boolean).join(" "),
+          unlockedWaySlugs: (unlocksResult.data ?? [])
+            .filter(
+              (unlock) =>
+                unlock.version_group_id === step.version_group_id &&
+                unlock.sort_order === step.sort_order,
+            )
+            .flatMap(
+              (unlock) => waySlugById.get(unlock.encounter_way_id) ?? [],
+            ),
           versionGroupId: step.version_group_id,
         };
       }),

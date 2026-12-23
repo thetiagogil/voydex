@@ -17,10 +17,11 @@ const route: PlanBattleRoute = {
   battle: ({ battleId }) => battleId,
   firstVisit: (locationId, from = 0) =>
     locationId >= 90 || locationId < from ? null : locationId,
-  gear: (waySlug) => (waySlug === "surfing" ? 12 : null),
   milestone: (milestoneId) => milestoneId,
   place: ({ battleId }) => battleId,
   storyEnd: 50.5,
+  unlock: (waySlug) =>
+    ({ "super-rod": 60.5, surfing: 12.5, swarm: 20.5 })[waySlug] ?? null,
 };
 
 const encounter = (
@@ -33,7 +34,6 @@ const encounter = (
   locationId,
   locationName: `Place ${locationId}`,
   speciesId: formId,
-  wayName: "Tall grass",
   waySlug: "tall-grass",
   ...overrides,
 });
@@ -49,7 +49,7 @@ const form = (
   ...overrides,
 });
 
-const surf = { wayName: "Surfing", waySlug: "surfing" };
+const surf = { waySlug: "surfing" };
 
 const getJoin = (
   encounters: PlanEncounter[],
@@ -63,7 +63,8 @@ describe("getEncounterTiming", () => {
   it.each([
     [null, "tall-grass", "ordinary"],
     ["Only at night", "tall-grass", "ordinary"],
-    [null, "old-rod", "extra"],
+    [null, "old-rod", "ordinary"],
+    [null, "raid", "ordinary"],
     ["After you beat him, pick one", "gift", "extra"],
     ["After you get the National Pokédex", "tall-grass", "after-story"],
     ["In your room after the credits", "gift", "after-story"],
@@ -80,30 +81,40 @@ describe("createPlanJoins", () => {
     expect(getJoin([encounter(1, 20), encounter(1, 5)])(1)).toEqual({
       at: 5,
       formId: 1,
-      needs: null,
       isSure: true,
     });
   });
 
-  it("waits for Surf where the game hands it over", () => {
+  it("waits until the game lets you Surf, wherever the place comes", () => {
     expect(getJoin([encounter(1, 5, surf)])(1)).toMatchObject({
-      at: 12,
-      needs: "Surfing",
+      at: 12.5,
+      isSure: true,
+    });
+    expect(getJoin([encounter(1, 15, surf)])(1)).toMatchObject({ at: 15 });
+  });
+
+  it("counts a swarm from when one can first appear, luck aside", () => {
+    expect(getJoin([encounter(1, 5, { waySlug: "swarm" })])(1)).toMatchObject({
+      at: 20.5,
+      isSure: true,
     });
   });
 
-  it("takes a sure way over an earlier one that needs something Voydex can't place", () => {
-    const rod = { wayName: "Old Rod", waySlug: "old-rod" };
+  it("only joins after the story by a rod you get after it", () => {
+    const join = getJoin([encounter(1, 5, { waySlug: "super-rod" })])(1);
 
-    expect(getJoin([encounter(1, 2, rod), encounter(1, 20)])(1)).toMatchObject({
-      at: 20,
-      needs: null,
-    });
-    /* Nothing says when you have the rod, so its place is only a guess. */
-    expect(getJoin([encounter(1, 2, rod)])(1)).toMatchObject({
+    expect(join?.at).toBeGreaterThan(route.storyEnd);
+  });
+
+  it("takes a sure way over an earlier one it can't place", () => {
+    const favour = { condition: "after you help the ranger" };
+
+    expect(getJoin([encounter(1, 2, favour), encounter(1, 20)])(1)).toMatchObject(
+      { at: 20, isSure: true },
+    );
+    expect(getJoin([encounter(1, 2, favour)])(1)).toMatchObject({
       at: 2,
       isSure: false,
-      needs: "Old Rod",
     });
   });
 
@@ -112,11 +123,11 @@ describe("createPlanJoins", () => {
       encounter(1, 3, { condition: "At the end of the story. Lv. 70 later" }),
     ])(1);
 
-    expect(join).toMatchObject({ at: 50.5, needs: "At the end of the story" });
+    expect(join).toMatchObject({ at: 50.5, isSure: true });
   });
 
   it("gets a gift at the milestone that gives it, not on the first visit", () => {
-    const gift = { wayName: "Gift", waySlug: "gift" };
+    const gift = { waySlug: "gift" };
 
     expect(
       getJoin([encounter(1, 30, gift)], {

@@ -4303,6 +4303,26 @@ COMMENT ON TABLE tracking.mainline_roadmap_step_game_notes IS 'A shared place st
 COMMENT ON COLUMN tracking.mainline_roadmap_step_game_notes.sort_order IS 'The step it is for, by its place on the version group''s roadmap.';
 
 -- ============================================================================
+-- Source: database/schema/03_tracking/01_tables/023_mainline_encounter_way_unlocks.sql
+-- ============================================================================
+-- ============================================================================
+-- Table: tracking.mainline_encounter_way_unlocks
+-- When a game's story lets you use a way of meeting Pokémon.
+-- ============================================================================
+CREATE TABLE tracking.mainline_encounter_way_unlocks (
+    version_group_id integer NOT NULL,
+    encounter_way_id integer NOT NULL REFERENCES reference.encounter_ways (id) ON UPDATE CASCADE ON DELETE RESTRICT,
+    sort_order integer NOT NULL,
+    created_at timestamptz NOT NULL DEFAULT NOW(),
+    CONSTRAINT mainline_encounter_way_unlocks_pkey PRIMARY KEY (version_group_id, encounter_way_id),
+    CONSTRAINT mainline_encounter_way_unlocks_step_fkey FOREIGN KEY (version_group_id, sort_order) REFERENCES tracking.mainline_roadmap_steps (version_group_id, sort_order) ON UPDATE CASCADE ON DELETE RESTRICT
+);
+
+COMMENT ON TABLE tracking.mainline_encounter_way_unlocks IS 'The roadmap step after which a way of meeting Pokémon can first be used in a version group: Surf once you have the move and the badge it needs, a rod once someone hands it over, a swarm once one can appear. A way with no row needs nothing but being there. An expansion''s ways count from its base game''s rows.';
+
+COMMENT ON COLUMN tracking.mainline_encounter_way_unlocks.sort_order IS 'The step, by its place on the version group''s roadmap; the way can be used once the step is done.';
+
+-- ============================================================================
 -- Source: database/schema/03_tracking/02_policies/001_read_policies.sql
 -- ============================================================================
 -- ============================================================================
@@ -4352,6 +4372,8 @@ ALTER TABLE tracking.mainline_milestone_game_texts ENABLE ROW LEVEL SECURITY;
 
 ALTER TABLE tracking.mainline_roadmap_step_game_notes ENABLE ROW LEVEL SECURITY;
 
+ALTER TABLE tracking.mainline_encounter_way_unlocks ENABLE ROW LEVEL SECURITY;
+
 REVOKE ALL ON TABLE tracking.mainline_snapshot_policies FROM anon, authenticated;
 
 REVOKE ALL ON TABLE tracking.mainline_categories FROM anon, authenticated;
@@ -4395,6 +4417,8 @@ REVOKE ALL ON TABLE tracking.mainline_roadmap_steps FROM anon, authenticated;
 REVOKE ALL ON TABLE tracking.mainline_milestone_game_texts FROM anon, authenticated;
 
 REVOKE ALL ON TABLE tracking.mainline_roadmap_step_game_notes FROM anon, authenticated;
+
+REVOKE ALL ON TABLE tracking.mainline_encounter_way_unlocks FROM anon, authenticated;
 
 GRANT SELECT ON TABLE tracking.mainline_snapshot_policies TO authenticated;
 
@@ -4440,6 +4464,8 @@ GRANT SELECT ON TABLE tracking.mainline_milestone_game_texts TO authenticated;
 
 GRANT SELECT ON TABLE tracking.mainline_roadmap_step_game_notes TO authenticated;
 
+GRANT SELECT ON TABLE tracking.mainline_encounter_way_unlocks TO authenticated;
+
 GRANT ALL ON TABLE tracking.mainline_snapshot_policies TO service_role;
 
 GRANT ALL ON TABLE tracking.mainline_categories TO service_role;
@@ -4483,6 +4509,8 @@ GRANT ALL ON TABLE tracking.mainline_roadmap_steps TO service_role;
 GRANT ALL ON TABLE tracking.mainline_milestone_game_texts TO service_role;
 
 GRANT ALL ON TABLE tracking.mainline_roadmap_step_game_notes TO service_role;
+
+GRANT ALL ON TABLE tracking.mainline_encounter_way_unlocks TO service_role;
 
 CREATE POLICY mainline_snapshot_policies_read_all ON tracking.mainline_snapshot_policies
     FOR SELECT TO authenticated
@@ -4569,6 +4597,10 @@ CREATE POLICY mainline_milestone_game_texts_read_all ON tracking.mainline_milest
     USING (TRUE);
 
 CREATE POLICY mainline_roadmap_step_game_notes_read_all ON tracking.mainline_roadmap_step_game_notes
+    FOR SELECT TO authenticated
+    USING (TRUE);
+
+CREATE POLICY mainline_encounter_way_unlocks_read_all ON tracking.mainline_encounter_way_unlocks
     FOR SELECT TO authenticated
     USING (TRUE);
 

@@ -642,6 +642,11 @@ sources remain authoritative for game-specific mechanics and availability.
   Town three times). Every milestone of the version group is one step, side
   content and post-game included, where the walkthrough reaches it.
   `570_story_roadmap_steps.sql` pins Red / Blue's.
+- When a way of meeting Pokémon opens (`17_mainline_encounter_way_unlocks`):
+  one row per way and version group, on the step that gives the tool, or on
+  the badge where the move needs one. Swarms, the radio and the like count
+  from when they can first happen. Raid dens count from the
+  first raid: which stars open later is not stored.
 - The Story pattern, for every game as its review reaches it (Red / Blue
   first, then Yellow; `610_story_pattern.sql` holds every game with a roadmap
   to it):

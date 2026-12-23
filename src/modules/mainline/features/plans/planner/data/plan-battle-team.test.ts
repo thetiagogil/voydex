@@ -72,7 +72,7 @@ const line: PlanLine = {
             { formId: 1, fromLevel: 1 },
             { formId: 2, fromLevel: 20 },
           ],
-  join: { at: 5, formId: 1, isSure: true, needs: null },
+  join: { at: 5, formId: 1, isSure: true },
 };
 
 const battle = (battleId: number, level: number, formSlug = "onix") =>

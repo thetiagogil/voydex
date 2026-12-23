@@ -41,8 +41,8 @@ export type StoryEstimate = ReturnType<typeof createStoryEstimate>;
 export const estimateLimits = { challenging: 0.35, strong: 0.65 } as const;
 
 /*
- * Where a win's cost counts (a Plan), the share of your team that may faint
- * in a battle that still reads as Strong; one fainting never counts.
+ * The share of your team that may faint in a battle that still reads as
+ * Strong: a likely win that costs more is Balanced. One fainting never counts.
  */
 export const strongFaintedShare = 0.4;
 

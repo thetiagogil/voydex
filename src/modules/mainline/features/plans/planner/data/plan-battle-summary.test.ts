@@ -31,7 +31,7 @@ const battle = (
     ...overrides,
   }) as unknown as StoryMatchupBattle;
 
-const join = { at: 1, formId: 1, isSure: true, needs: null };
+const join = { at: 1, formId: 1, isSure: true };
 const joins = [1, 2].map((slot) => ({
   join,
   slot,
