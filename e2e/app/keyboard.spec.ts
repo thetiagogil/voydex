@@ -59,6 +59,13 @@ test.describe("The keyboard alone", () => {
       for (const path of toPaths(playId)) {
         await test.step(path, async () => {
           await page.goto(path, { waitUntil: "networkidle" });
+          /* Past the start screen, which has no title, and its lists drawn. */
+          await expect(
+            page
+              .getByRole("heading", { level: 1 })
+              .filter({ visible: true })
+              .first(),
+          ).toBeVisible();
           await expect(page.locator("main [aria-busy=true]")).toHaveCount(0);
           expect
             .soft(await findKeyboardProblems(page, stopsPerPage), path)
