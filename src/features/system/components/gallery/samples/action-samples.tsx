@@ -57,6 +57,36 @@ const MainButtonSample = () => (
       <Button variant="destructive" pending>
         Delete Play
       </Button>
+      <Button pending disabled>
+        Record
+      </Button>
+    </Specimen>
+    <Specimen label="pending, the other looks" ground="band">
+      <Button variant="secondary" pending>
+        Save
+      </Button>
+      <Button variant="secondary" aria-pressed pending>
+        Favourite
+      </Button>
+      <Button variant="quiet" pending>
+        Mark all
+      </Button>
+      <Button variant="ghost" pending>
+        Clear
+      </Button>
+      <Button variant="trail" pending>
+        Pikachu
+      </Button>
+    </Specimen>
+    <Specimen label="pending, inverse" ground="action">
+      <Button variant="inverse" pending>
+        Start
+      </Button>
+    </Specimen>
+    <Specimen label="pending, bar" ground="bar">
+      <Button variant="bar" pending>
+        Save
+      </Button>
     </Specimen>
   </>
 );
