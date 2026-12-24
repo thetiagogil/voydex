@@ -1,6 +1,7 @@
 import { expect, test, type Locator, type Page } from "../support/test";
 
 import { expectAccessible } from "../support/accessibility";
+import { findOffCentreIcons } from "../support/icon-centres";
 import { openAllChapters } from "../support/story";
 import { forTheAnswer, waitForAction } from "../support/actions";
 import { startPlay, uniquePlayName } from "../support/plays";
@@ -97,6 +98,8 @@ test.describe("Battle forms", () => {
     await expect(profile.getByRole("status")).toContainText(
       "Needs to hold Charizardite X to Mega Evolve.",
     );
+    /* The warning's icon sits on the middle of its words. */
+    expect(await findOffCentreIcons(profile.getByRole("status"))).toEqual([]);
 
     await pickForm(page, menu, "Base");
     await expect(profile).not.toContainText("Dragon");
@@ -135,6 +138,11 @@ test.describe("Battle forms", () => {
     await pickForm(page, menu, "Mega X");
     await expect(sheet).toContainText("In battle as Mega Charizard X");
     await expect(sheet).toContainText("Tough Claws");
+    expect(
+      await findOffCentreIcons(
+        sheet.getByRole("status").filter({ hasText: "Needs to hold" }),
+      ),
+    ).toEqual([]);
     await expect(sheet).toContainText("Dragon");
     await expect(level).toBeVisible();
     await expect(sheet.getByRole("combobox", { name: "Nature" })).toBeVisible(
