@@ -4165,4 +4165,19 @@ VALUES
   -- Embedded Tower in hgss
   (382, 38200, 876, 10, 15, 25, 50, 50, NULL),
   (383, 38300, 876, 10, 16, 25, 50, 50, NULL),
-  (384, 38400, 876, 10, NULL, 25, 50, 50, NULL);
+  (384, 38400, 876, 10, NULL, 25, 50, 50, NULL),
+  -- Sinnoh in dp
+  (481, 48100, 1042, 8, NULL, 36, 50, 50, 'Once you meet it in Verity Cavern'),
+  (488, 48800, 1042, 8, NULL, 36, 50, 50, 'Once you meet it on Fullmoon Island'),
+  -- Sinnoh in platinum
+  (144, 14400, 1042, 9, NULL, 36, 60, 60, 'Once you talk to Professor Oak in Eterna City, with the National Pokédex'),
+  (145, 14500, 1042, 9, NULL, 36, 60, 60, 'Once you talk to Professor Oak in Eterna City, with the National Pokédex'),
+  (146, 14600, 1042, 9, NULL, 36, 60, 60, 'Once you talk to Professor Oak in Eterna City, with the National Pokédex'),
+  (481, 48100, 1042, 9, NULL, 36, 50, 50, 'Once you meet it in Verity Cavern'),
+  (488, 48800, 1042, 9, NULL, 36, 50, 50, 'Once you meet it on Fullmoon Island'),
+  -- Johto in hgss
+  (243, 24300, 1040, 10, NULL, 36, 40, 40, 'Once you wake it in the Burned Tower'),
+  (244, 24400, 1040, 10, NULL, 36, 40, 40, 'Once you wake it in the Burned Tower'),
+  -- Kanto in hgss
+  (380, 38000, 1039, 10, 15, 36, 35, 35, 'Once Steven stops you in Vermilion City'),
+  (381, 38100, 1039, 10, 16, 36, 35, 35, 'Once Steven stops you in Vermilion City');

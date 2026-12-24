@@ -239,16 +239,48 @@ describe("getPokemonDetailWhereToFindRows ways", () => {
     });
   });
 
-  it("keeps no note for a way met in the wild or in dens, whose places say it", () => {
+  it("keeps no note for a way met in the wild, in dens or roaming, whose places say it", () => {
     for (const method of [
       { name: "Native Encounter", slug: "native_encounter" },
       { name: "Raid or Special Encounter", slug: "raid_or_special" },
+      { name: "Roaming Encounter", slug: "roaming_encounter" },
     ]) {
       const way = getWay(found(method, "Wild in the Isle of Armor."));
 
       expect(way?.noteBesidePlaces).toBeNull();
       expect(way?.saidByPlaces).toBe(true);
     }
+  });
+
+  it("lets a roaming Pokémon's region say its level and what sets it free, and keeps the note without one", () => {
+    const roaming = found(
+      { name: "Roaming Encounter", slug: "roaming_encounter" },
+      "Roams after the Burned Tower.",
+    );
+    const [row] = getPokemonDetailWhereToFindRows({
+      availability: [roaming],
+      encounters: [
+        met(
+          1,
+          place(1040, "Johto"),
+          way(36, "roaming", "Roaming"),
+          113,
+          [40, 40],
+          { condition: "Once you wake it in the Burned Tower" },
+        ),
+      ],
+      versionGroup: scope,
+    });
+
+    expect(row?.places).toEqual([
+      {
+        key: "place-1040",
+        label: "Johto",
+        ways: ["Roaming, Lv 40 (once you wake it in the Burned Tower)"],
+      },
+    ]);
+    expect(row?.ways[0]?.detail).toBeNull();
+    expect(getWay(roaming)?.detail).toBe("Roams after the Burned Tower.");
   });
 });
 

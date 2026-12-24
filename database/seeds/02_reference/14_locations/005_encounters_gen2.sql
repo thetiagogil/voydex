@@ -2342,4 +2342,11 @@ VALUES
   (19, 1900, 81, 4, NULL, 4, 20, 24, NULL),
   (92, 9200, 81, 4, NULL, 4, 20, 22, 'Night'),
   (245, 24500, 81, 4, NULL, 25, 40, 40, NULL),
-  (250, 25000, 81, 4, NULL, 25, 60, 60, NULL);
+  (250, 25000, 81, 4, NULL, 25, 60, 60, NULL),
+  -- Johto in gs
+  (243, 24300, 1040, 3, NULL, 36, 40, 40, 'Once you wake it in the Burned Tower'),
+  (244, 24400, 1040, 3, NULL, 36, 40, 40, 'Once you wake it in the Burned Tower'),
+  (245, 24500, 1040, 3, NULL, 36, 40, 40, 'Once you wake it in the Burned Tower'),
+  -- Johto in crystal
+  (243, 24300, 1040, 4, NULL, 36, 40, 40, 'Once you wake it in the Burned Tower'),
+  (244, 24400, 1040, 4, NULL, 36, 40, 40, 'Once you wake it in the Burned Tower');

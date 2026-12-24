@@ -17,15 +17,15 @@ export type PokemonDetailWhereToFindWay = {
   /*
    * What a phone keeps of the detail beside a row's places: this game's own
    * note on a way the places don't cover (a gift, a trade, an evolution).
-   * Null for a way met in the wild or in dens, whose places say it, and for
-   * a way with its general description alone.
+   * Null for a way met in the wild, in dens or roaming, whose places say it,
+   * and for a way with its general description alone.
    */
   noteBesidePlaces: string | null;
   key: string;
   label: string;
   /*
-   * A way met in the wild or in dens: once its places are listed they say
-   * it, how and at what level, so a phone leaves the way's name out.
+   * A way met in the wild, in dens or roaming: once its places are listed
+   * they say it, how and at what level, so a phone leaves the way's name out.
    */
   saidByPlaces: boolean;
 };
@@ -64,14 +64,23 @@ export type PokemonDetailWhereToFindRow = {
 };
 
 /* Ways whose places are the whole story: where it is met, how and at what level. */
-const METHODS_PLACES_COVER = new Set(["native_encounter", "raid_or_special"]);
+const METHODS_PLACES_COVER = new Set([
+  "native_encounter",
+  "raid_or_special",
+  "roaming_encounter",
+]);
 
 const getWay = (
   availability: PokemonAvailabilitySummary,
+  hasPlaces: boolean,
 ): PokemonDetailWhereToFindWay => {
   const label = availability.method?.name ?? "Available";
   const note = availability.availability.notes;
-  const detail = note ?? availability.method?.description ?? null;
+  /* A roaming Pokémon's place says its region, level and what sets it free. */
+  const detail =
+    hasPlaces && availability.method?.slug === "roaming_encounter"
+      ? null
+      : (note ?? availability.method?.description ?? null);
   const saidByPlaces =
     availability.method !== null &&
     availability.method !== undefined &&
@@ -149,11 +158,14 @@ const getPlaces = (
 };
 
 /* The same way twice (one row per game, say) reads once. */
-const getDistinctWays = (rows: PokemonAvailabilitySummary[]) => {
+const getDistinctWays = (
+  rows: PokemonAvailabilitySummary[],
+  hasPlaces: boolean,
+) => {
   const ways = new Map<string, PokemonDetailWhereToFindWay>();
 
   for (const row of rows) {
-    const way = getWay(row);
+    const way = getWay(row, hasPlaces);
 
     if (!ways.has(way.key)) {
       ways.set(way.key, way);
@@ -206,21 +218,8 @@ export const getPokemonDetailWhereToFindRows = ({
     : baseRows.length
       ? "Not in this version"
       : "Not in the base game";
-  const gameRows = versionGroup.games.map((game) => ({
-    cover: {
-      coverImageUrl: getGameCoverImageUrl(game),
-      gameName: game.name,
-      gameSlug: game.slug,
-    },
-    href: appRoutes.codexVersionGroup(
-      versionGroup.versionGroup.slug,
-      game.slug,
-    ),
-    key: `game-${game.id}`,
-    /* "Sword", not "Pokémon Sword": the card names games, never anything else. */
-    label: getGameShortName(game.name),
-    missingLabel,
-    places: getPlaces(
+  const gameRows = versionGroup.games.map((game) => {
+    const places = getPlaces(
       encounters.filter((row) => {
         return (
           row.versionGroup.id === versionGroup.versionGroup.id &&
@@ -228,17 +227,36 @@ export const getPokemonDetailWhereToFindRows = ({
         );
       }),
       { game },
-    ),
-    ways: getDistinctWays(
-      baseRows.filter((row) => doesPokemonAvailabilityMatchGame(row, game)),
-    ),
-  }));
-  const expansionRows = versionGroup.expansions.flatMap((expansion) => {
-    const ways = getDistinctWays(
-      availability.filter((row) => getExpansionId(row) === expansion.id),
     );
+
+    return {
+      cover: {
+        coverImageUrl: getGameCoverImageUrl(game),
+        gameName: game.name,
+        gameSlug: game.slug,
+      },
+      href: appRoutes.codexVersionGroup(
+        versionGroup.versionGroup.slug,
+        game.slug,
+      ),
+      key: `game-${game.id}`,
+      /* "Sword", not "Pokémon Sword": the card names games, never anything else. */
+      label: getGameShortName(game.name),
+      missingLabel,
+      places,
+      ways: getDistinctWays(
+        baseRows.filter((row) => doesPokemonAvailabilityMatchGame(row, game)),
+        places.length > 0,
+      ),
+    };
+  });
+  const expansionRows = versionGroup.expansions.flatMap((expansion) => {
     const places = getPlaces(
       encounters.filter((row) => row.versionGroup.id === expansion.id),
+    );
+    const ways = getDistinctWays(
+      availability.filter((row) => getExpansionId(row) === expansion.id),
+      places.length > 0,
     );
 
     return ways.length || places.length
