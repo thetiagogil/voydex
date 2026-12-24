@@ -953,7 +953,6 @@ export type Database = {
           archived_at: string | null;
           completed_on: string | null;
           created_at: string;
-          custom_platform_name: string | null;
           game_id: number;
           id: string;
           last_opened_at: string | null;
@@ -961,7 +960,6 @@ export type Database = {
           notes: string | null;
           platform_id: number | null;
           playtime_minutes: number | null;
-          save_notes: string | null;
           started_on: string | null;
           status_id: number;
           trainer_name: string | null;
@@ -974,7 +972,6 @@ export type Database = {
           archived_at?: string | null;
           completed_on?: string | null;
           created_at?: string;
-          custom_platform_name?: string | null;
           game_id: number;
           id?: string;
           last_opened_at?: string | null;
@@ -982,7 +979,6 @@ export type Database = {
           notes?: string | null;
           platform_id?: number | null;
           playtime_minutes?: number | null;
-          save_notes?: string | null;
           started_on?: string | null;
           status_id?: number;
           trainer_name?: string | null;
@@ -994,7 +990,6 @@ export type Database = {
           archived_at?: string | null;
           completed_on?: string | null;
           created_at?: string;
-          custom_platform_name?: string | null;
           game_id?: number;
           id?: string;
           last_opened_at?: string | null;
@@ -1002,7 +997,6 @@ export type Database = {
           notes?: string | null;
           platform_id?: number | null;
           playtime_minutes?: number | null;
-          save_notes?: string | null;
           started_on?: string | null;
           status_id?: number;
           trainer_name?: string | null;
@@ -1333,38 +1327,6 @@ export type Database = {
         };
         Returns: string;
       };
-      set_mainline_play_collectible_entry_progress: {
-        Args: {
-          p_collected_at?: string;
-          p_collectible_entry_id: number;
-          p_is_collected?: boolean;
-          p_play_id: string;
-        };
-        Returns: {
-          result_collected_at: string;
-          result_collectible_entry_id: number;
-          result_is_collected: boolean;
-          result_play_id: string;
-        }[];
-      };
-      set_mainline_play_pokedex_species_progress: {
-        Args: {
-          p_caught_at?: string;
-          p_is_caught?: boolean;
-          p_is_seen?: boolean;
-          p_play_id: string;
-          p_seen_at?: string;
-          p_species_id: number;
-        };
-        Returns: {
-          result_caught_at: string;
-          result_is_caught: boolean;
-          result_is_seen: boolean;
-          result_play_id: string;
-          result_seen_at: string;
-          result_species_id: number;
-        }[];
-      };
       undo_mainline_play_partner: {
         Args: { p_partner_play_pokemon_id?: string; p_play_id: string };
         Returns: {
@@ -1656,14 +1618,6 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
-      clone_mainline_team_plan_for_play: {
-        Args: { p_name?: string; p_play_id: string };
-        Returns: {
-          result_play_plan_link_id: string;
-          result_source_team_plan_id: string;
-          result_team_plan_id: string;
-        }[];
-      };
       link_mainline_team_plan_to_play: {
         Args: {
           p_created_from_plan?: boolean;
@@ -1707,7 +1661,6 @@ export type Database = {
           icon_form_id: number | null;
           id: string;
           updated_at: string;
-          welcome_completed_at: string | null;
         };
         ComputedFields: never;
         Insert: {
@@ -1717,7 +1670,6 @@ export type Database = {
           icon_form_id?: number | null;
           id: string;
           updated_at?: string;
-          welcome_completed_at?: string | null;
         };
         Update: {
           created_at?: string;
@@ -1726,13 +1678,11 @@ export type Database = {
           icon_form_id?: number | null;
           id?: string;
           updated_at?: string;
-          welcome_completed_at?: string | null;
         };
         Relationships: [];
       };
       tags: {
         Row: {
-          color_token: string | null;
           created_at: string;
           id: string;
           name: string;
@@ -1742,7 +1692,6 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
-          color_token?: string | null;
           created_at?: string;
           id?: string;
           name: string;
@@ -1751,7 +1700,6 @@ export type Database = {
           user_id: string;
         };
         Update: {
-          color_token?: string | null;
           created_at?: string;
           id?: string;
           name?: string;
@@ -2687,7 +2635,6 @@ export type Database = {
           accuracy: number | null;
           created_at: string;
           damage_class: string;
-          effect_detail: string | null;
           effect_summary: string | null;
           generation_start_id: number;
           move_id: number;
@@ -2701,7 +2648,6 @@ export type Database = {
           accuracy?: number | null;
           created_at?: string;
           damage_class: string;
-          effect_detail?: string | null;
           effect_summary?: string | null;
           generation_start_id: number;
           move_id: number;
@@ -2714,7 +2660,6 @@ export type Database = {
           accuracy?: number | null;
           created_at?: string;
           damage_class?: string;
-          effect_detail?: string | null;
           effect_summary?: string | null;
           generation_start_id?: number;
           move_id?: number;
@@ -5103,65 +5048,6 @@ export type Database = {
           },
         ];
       };
-      mainline_milestone_collectible_refs: {
-        Row: {
-          collectible_entry_id: number | null;
-          collectible_id: number;
-          created_at: string;
-          id: number;
-          milestone_id: number;
-          notes: string | null;
-          relation_kind: string;
-          sort_order: number;
-          version_group_id: number;
-        };
-        ComputedFields: never;
-        Insert: {
-          collectible_entry_id?: number | null;
-          collectible_id: number;
-          created_at?: string;
-          id?: never;
-          milestone_id: number;
-          notes?: string | null;
-          relation_kind: string;
-          sort_order: number;
-          version_group_id: number;
-        };
-        Update: {
-          collectible_entry_id?: number | null;
-          collectible_id?: number;
-          created_at?: string;
-          id?: never;
-          milestone_id?: number;
-          notes?: string | null;
-          relation_kind?: string;
-          sort_order?: number;
-          version_group_id?: number;
-        };
-        Relationships: [
-          {
-            foreignKeyName: "mainline_milestone_collectible_refs_collectible_version_group_f";
-            columns: ["collectible_id", "version_group_id"];
-            isOneToOne: false;
-            referencedRelation: "mainline_collectibles";
-            referencedColumns: ["id", "version_group_id"];
-          },
-          {
-            foreignKeyName: "mainline_milestone_collectible_refs_entry_fkey";
-            columns: ["collectible_entry_id", "collectible_id"];
-            isOneToOne: false;
-            referencedRelation: "mainline_collectible_entries";
-            referencedColumns: ["id", "collectible_id"];
-          },
-          {
-            foreignKeyName: "mainline_milestone_collectible_refs_milestone_version_group_fke";
-            columns: ["milestone_id", "version_group_id"];
-            isOneToOne: false;
-            referencedRelation: "mainline_milestones";
-            referencedColumns: ["id", "version_group_id"];
-          },
-        ];
-      };
       mainline_milestone_decision_options: {
         Row: {
           created_at: string;
@@ -5412,7 +5298,6 @@ export type Database = {
           location_id: number | null;
           milestone_type_id: number;
           name: string;
-          parent_milestone_id: number | null;
           slug: string;
           snapshot_policy_id: number;
           sort_order: number;
@@ -5430,7 +5315,6 @@ export type Database = {
           location_id?: number | null;
           milestone_type_id: number;
           name: string;
-          parent_milestone_id?: number | null;
           slug: string;
           snapshot_policy_id: number;
           sort_order: number;
@@ -5447,7 +5331,6 @@ export type Database = {
           location_id?: number | null;
           milestone_type_id?: number;
           name?: string;
-          parent_milestone_id?: number | null;
           slug?: string;
           snapshot_policy_id?: number;
           sort_order?: number;
@@ -5467,13 +5350,6 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: "mainline_milestone_types";
             referencedColumns: ["id"];
-          },
-          {
-            foreignKeyName: "mainline_milestones_parent_version_group_fkey";
-            columns: ["parent_milestone_id", "version_group_id"];
-            isOneToOne: false;
-            referencedRelation: "mainline_milestones";
-            referencedColumns: ["id", "version_group_id"];
           },
           {
             foreignKeyName: "mainline_milestones_snapshot_policy_id_fkey";
@@ -5859,43 +5735,6 @@ export type Database = {
         ComputedFields: never;
         Relationships: [];
       };
-      mainline_dashboard_summary: {
-        Row: {
-          active_library_play_count: number | null;
-          completed_play_count: number | null;
-          display_name: string | null;
-          last_play_updated_at: string | null;
-          team_plan_count: number | null;
-          total_play_count: number | null;
-          used_form_count: number | null;
-          used_species_count: number | null;
-          user_id: string;
-        };
-        ComputedFields: never;
-        Insert: {
-          active_library_play_count?: never;
-          completed_play_count?: never;
-          display_name?: string | null;
-          last_play_updated_at?: never;
-          team_plan_count?: never;
-          total_play_count?: never;
-          used_form_count?: never;
-          used_species_count?: never;
-          user_id?: string | null;
-        };
-        Update: {
-          active_library_play_count?: never;
-          completed_play_count?: never;
-          display_name?: string | null;
-          last_play_updated_at?: never;
-          team_plan_count?: never;
-          total_play_count?: never;
-          used_form_count?: never;
-          used_species_count?: never;
-          user_id?: string | null;
-        };
-        Relationships: [];
-      };
       mainline_play_collectible_detail: {
         Row: {
           collected_at: string | null;
@@ -5927,13 +5766,6 @@ export type Database = {
             foreignKeyName: "mainline_plays_user_id_fkey";
             columns: ["user_id"];
             isOneToOne: false;
-            referencedRelation: "mainline_dashboard_summary";
-            referencedColumns: ["user_id"];
-          },
-          {
-            foreignKeyName: "mainline_plays_user_id_fkey";
-            columns: ["user_id"];
-            isOneToOne: false;
             referencedRelation: "mainline_stats_summary";
             referencedColumns: ["user_id"];
           },
@@ -5959,13 +5791,6 @@ export type Database = {
         };
         ComputedFields: never;
         Relationships: [
-          {
-            foreignKeyName: "mainline_plays_user_id_fkey";
-            columns: ["user_id"];
-            isOneToOne: false;
-            referencedRelation: "mainline_dashboard_summary";
-            referencedColumns: ["user_id"];
-          },
           {
             foreignKeyName: "mainline_plays_user_id_fkey";
             columns: ["user_id"];
@@ -6015,7 +5840,6 @@ export type Database = {
           category_name: string;
           category_slug: string;
           category_sort_order: number;
-          collectible_refs: NonNullable<Json>;
           completed_at: string | null;
           completion_event_happened_at: string | null;
           completion_event_id: string | null;
@@ -6039,7 +5863,6 @@ export type Database = {
           milestone_type_name: string;
           milestone_type_slug: string;
           opponent_refs: NonNullable<Json>;
-          parent_milestone_id: number | null;
           play_id: string;
           pokemon_refs: NonNullable<Json>;
           prerequisites: NonNullable<Json>;
@@ -6058,20 +5881,6 @@ export type Database = {
         };
         ComputedFields: never;
         Relationships: [
-          {
-            foreignKeyName: "mainline_milestones_parent_version_group_fkey";
-            columns: ["parent_milestone_id", "version_group_id"];
-            isOneToOne: false;
-            referencedRelation: "mainline_play_milestone_detail";
-            referencedColumns: ["milestone_id", "version_group_id"];
-          },
-          {
-            foreignKeyName: "mainline_plays_user_id_fkey";
-            columns: ["user_id"];
-            isOneToOne: false;
-            referencedRelation: "mainline_dashboard_summary";
-            referencedColumns: ["user_id"];
-          },
           {
             foreignKeyName: "mainline_plays_user_id_fkey";
             columns: ["user_id"];
@@ -6143,13 +5952,6 @@ export type Database = {
             foreignKeyName: "mainline_plays_user_id_fkey";
             columns: ["user_id"];
             isOneToOne: false;
-            referencedRelation: "mainline_dashboard_summary";
-            referencedColumns: ["user_id"];
-          },
-          {
-            foreignKeyName: "mainline_plays_user_id_fkey";
-            columns: ["user_id"];
-            isOneToOne: false;
             referencedRelation: "mainline_stats_summary";
             referencedColumns: ["user_id"];
           },
@@ -6183,13 +5985,6 @@ export type Database = {
         };
         ComputedFields: never;
         Relationships: [
-          {
-            foreignKeyName: "mainline_plays_user_id_fkey";
-            columns: ["user_id"];
-            isOneToOne: false;
-            referencedRelation: "mainline_dashboard_summary";
-            referencedColumns: ["user_id"];
-          },
           {
             foreignKeyName: "mainline_plays_user_id_fkey";
             columns: ["user_id"];
@@ -6235,13 +6030,6 @@ export type Database = {
         };
         ComputedFields: never;
         Relationships: [
-          {
-            foreignKeyName: "mainline_plays_user_id_fkey";
-            columns: ["user_id"];
-            isOneToOne: false;
-            referencedRelation: "mainline_dashboard_summary";
-            referencedColumns: ["user_id"];
-          },
           {
             foreignKeyName: "mainline_plays_user_id_fkey";
             columns: ["user_id"];
@@ -6595,13 +6383,6 @@ export type Database = {
             foreignKeyName: "mainline_team_plans_user_id_fkey";
             columns: ["user_id"];
             isOneToOne: false;
-            referencedRelation: "mainline_dashboard_summary";
-            referencedColumns: ["user_id"];
-          },
-          {
-            foreignKeyName: "mainline_team_plans_user_id_fkey";
-            columns: ["user_id"];
-            isOneToOne: false;
             referencedRelation: "mainline_stats_summary";
             referencedColumns: ["user_id"];
           },
@@ -6638,13 +6419,6 @@ export type Database = {
             foreignKeyName: "mainline_team_plans_user_id_fkey";
             columns: ["user_id"];
             isOneToOne: false;
-            referencedRelation: "mainline_dashboard_summary";
-            referencedColumns: ["user_id"];
-          },
-          {
-            foreignKeyName: "mainline_team_plans_user_id_fkey";
-            columns: ["user_id"];
-            isOneToOne: false;
             referencedRelation: "mainline_stats_summary";
             referencedColumns: ["user_id"];
           },
@@ -6670,33 +6444,6 @@ export type Database = {
           id: number;
           item_id: number;
           notes: string | null;
-          source_version_group_id: number;
-          target_version_group_id: number | null;
-        };
-        ComputedFields: never;
-        Relationships: [];
-      };
-      reference_resolved_move_availability: {
-        Row: {
-          created_at: string;
-          game_id: number | null;
-          id: number;
-          move_id: number;
-          source_version_group_id: number;
-          target_version_group_id: number | null;
-        };
-        ComputedFields: never;
-        Relationships: [];
-      };
-      reference_resolved_move_machines: {
-        Row: {
-          created_at: string;
-          game_id: number | null;
-          id: number;
-          learn_method_id: number;
-          machine_label: string;
-          move_id: number;
-          sort_order: number;
           source_version_group_id: number;
           target_version_group_id: number | null;
         };
@@ -6737,15 +6484,7 @@ export type Database = {
           target_version_group_id: number | null;
         };
         ComputedFields: never;
-        Relationships: [
-          {
-            foreignKeyName: "pokemon_learnsets_move_machine_id_fkey";
-            columns: ["move_machine_id"];
-            isOneToOne: false;
-            referencedRelation: "reference_resolved_move_machines";
-            referencedColumns: ["id"];
-          },
-        ];
+        Relationships: [];
       };
     };
     Functions: {
