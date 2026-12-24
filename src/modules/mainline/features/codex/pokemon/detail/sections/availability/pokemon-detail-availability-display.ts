@@ -35,7 +35,7 @@ export type PokemonDetailWhereToFindPlace = {
   /*
    * Each way met there: "Tall grass, Lv 3–5", a condition in brackets
    * ("Tall grass, Lv 3–5 (night)"); an expansion's version exclusive adds
-   * "Sword only". Its slug names its picture.
+   * "Sword only". Its slug names its icon.
    */
   ways: { label: string; slug: string }[];
   key: string;

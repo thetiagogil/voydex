@@ -177,17 +177,6 @@ export const pokemonAndGames: CatalogueFamily = {
       never: ["A type colour typed by hand"],
     },
     {
-      id: "encounter-way-tile",
-      job: "A way of catching a Pokémon (tall grass, a rod, a gift)",
-      names: ["EncounterWayTile"],
-      options: ["A 20px picture by the way's slug, always beside its name"],
-      phone: "Same on a phone.",
-      never: [
-        "A way's name beside a stock icon",
-        "The picture alone, or in a tip that names the way",
-      ],
-    },
-    {
       id: "pokemon-type-list",
       job: "A Pokémon's types",
       names: ["PokemonTypeList"],

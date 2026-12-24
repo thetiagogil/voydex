@@ -71,9 +71,9 @@ const beforeFold = (markup: string) =>
   markup.slice(0, markup.indexOf('id="where-to-find-other-games"'));
 
 describe("PokemonDetailAvailabilityCard", () => {
-  it("puts each way's picture beside its words, silent for a screen reader", () => {
+  it("puts each way's icon beside its words, silent for a screen reader", () => {
     expect(render()).toMatch(
-      /<svg aria-hidden="true"[^>]*data-encounter-way="tall-grass"[^>]*>.*?<\/svg>Tall grass, Lv 2/,
+      /<svg[^>]*data-drawn-icon="TallGrassWayIcon"[^>]*aria-hidden="true"[^>]*>.*?<\/svg><\/span>Tall grass, Lv 2/,
     );
   });
 

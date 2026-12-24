@@ -957,13 +957,12 @@ Generic icons (arrows, check, plus, close, search) stay the library's.
   tried and dropped: the plate and the number read as two things.
 - Milestone places keep their library stand-ins for now. Drawn places wait
   for the milestone pictures work, so places get one look.
-- Ways of catching (#652): each way has its own small picture, a square
-  20px tile with a coloured shape in a pale scene (`EncounterWayTile`,
-  shapes in `encounter-way-pictures.tsx`). Square and pale, so it never
-  reads as a type, which is round and strong. It always sits beside the
-  way's name, in the Codex's Where to find and in Story's place details.
-  Tips keep the words alone. A test fails for a way without a picture and
-  for two ways that share one.
+- Ways of catching (#652): each has its own shape in
+  `src/shared/domain/icons/way-icons.tsx` (`appIcons.ways`, `getWayIcon` by
+  slug), in one colour like the rest. Coloured tiles were tried and dropped:
+  too much colour beside the Pokémon and their types. The icon always sits
+  beside the way's name, in the Codex's Where to find and in Story's place
+  details. Tips keep the words alone.
 - No icon beside a field that already has a label (Nature, Ability, Held
   item), and never an icon, a label, a picture and a name stacked together.
 - `game-icons.test.tsx` fails when a stock icon comes back for one of these

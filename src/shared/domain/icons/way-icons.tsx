@@ -1,45 +1,31 @@
 import type { ReactNode } from "react";
 
-import { giftShape } from "@/shared/domain/icons/game-icons";
+import { drawnIcon } from "@/shared/domain/icons/drawn-icon";
+import { GiftIcon } from "@/shared/domain/icons/game-icons";
 
-/*
- * One small picture for each way of catching a Pokémon (#652), by the way's
- * slug: a shape on the 24px grid, its details, and the scene it stands in.
- */
-export type EncounterWayPicture = {
-  body: ReactNode;
-  details: ReactNode;
-  detailInk: string;
-  ink: string;
-  scene: { ground: string; sky: string };
+/* A shape on the 24px grid, moved up or down (`shift`) so its middle is the grid's. */
+const wayIcon = (
+  name: string,
+  { body, cuts, shift }: { body: ReactNode; cuts?: ReactNode; shift?: number },
+) => {
+  const centred = (part: ReactNode) =>
+    shift ? <g transform={`translate(0 ${shift})`}>{part}</g> : part;
+
+  return drawnIcon(
+    name,
+    "0 0 24 24",
+    centred(body),
+    cuts ? centred(cuts) : null,
+  );
 };
 
 /*
- * Where the shapes stand: a pale sky over a strip of ground. A few scenes
- * shared by the ways that belong together, so a list of ways stays calm.
+ * How you meet a Pokémon at a place (#652), by its way's slug: in the tall
+ * grass, by fishing, as a gift. Each way has a shape of its own, and each rod
+ * shows what it carries: a hook, a float, a fish.
  */
-const scenes = {
-  meadow: { ground: "#a9d98d", sky: "#dff1fb" },
-  water: { ground: "#8cc4f0", sky: "#dff1fb" },
-  rock: { ground: "#cdb799", sky: "#efe6da" },
-  camp: { ground: "#f6d3a8", sky: "#fdeede" },
-  sand: { ground: "#e8cf93", sky: "#fbf0d6" },
-  indoors: { ground: "#c7cfe2", sky: "#e9ecf5" },
-  underwater: { ground: "#4f93d6", sky: "#8cc4f0" },
-  sky: { ground: "#a9d8f7", sky: "#a9d8f7" },
-  honey: { ground: "#f3d680", sky: "#fff3cf" },
-  mint: { ground: "#bfe0c6", sky: "#e3f3e6" },
-  rose: { ground: "#f6c0b4", sky: "#fde6e1" },
-  den: { ground: "#dcb3cf", sky: "#f6e0ee" },
-  violet: { ground: "#c6b6ee", sky: "#e9e2fa" },
-  road: { ground: "#a9d98d", sky: "#fbf0d6" },
-} as const;
-
-export const encounterWayPictures: Record<string, EncounterWayPicture> = {
-  "tall-grass": {
-    scene: scenes.meadow,
-    ink: "#3f8f4a",
-    detailInk: "#dff1fb",
+export const wayIcons = {
+  "tall-grass": wayIcon("TallGrassWayIcon", {
     body: (
       <>
         <path d="M12 20.5C10.3 15 10.5 8 12 3 13.5 8 13.7 15 12 20.5Z" />
@@ -49,18 +35,15 @@ export const encounterWayPictures: Record<string, EncounterWayPicture> = {
         <path d="M18.6 20.5C19.4 17.6 20.6 15.2 22.4 13.2 22.6 16.4 22 19 20.8 20.5Z" />
       </>
     ),
-    details: null,
-  },
-  ground: {
-    scene: scenes.sand,
-    ink: "#b98a3c",
-    detailInk: "#fbf0d6",
+  }),
+  ground: wayIcon("GroundWayIcon", {
+    shift: -3.3,
     body: (
       <>
         <path d="M2 20.5C4.5 13.5 7.5 10.5 10.5 13 12.8 8 17.5 8.5 22 20.5Z" />
       </>
     ),
-    details: (
+    cuts: (
       <>
         <path
           fill="none"
@@ -72,42 +55,33 @@ export const encounterWayPictures: Record<string, EncounterWayPicture> = {
         <circle cx="17.6" cy="18.2" r="0.5" />
       </>
     ),
-  },
-  cave: {
-    scene: scenes.rock,
-    ink: "#7b6247",
-    detailInk: "#3b3029",
+  }),
+  cave: wayIcon("CaveWayIcon", {
     body: (
       <>
         <path d="M2.5 20.5 4.8 12 8.3 9 10.3 4 15 4.6 17.3 9.6 20 12 21.5 20.5Z" />
       </>
     ),
-    details: (
+    cuts: (
       <>
         <path d="M8.9 23V16.8a3.1 3.6 0 0 1 6.2 0V23Z" />
       </>
     ),
-  },
-  indoors: {
-    scene: scenes.indoors,
-    ink: "#5b6a94",
-    detailInk: "#ffe08a",
+  }),
+  indoors: wayIcon("IndoorsWayIcon", {
     body: (
       <>
         <path d="M2.8 11 12 3.6 21.2 11H19.2V20.5H4.8V11Z" />
       </>
     ),
-    details: (
+    cuts: (
       <>
         <path d="M9.4 23V15.4h3.4V23Z" />
         <rect x="15.6" y="13.2" width="1" height="1.6" />
       </>
     ),
-  },
-  overworld: {
-    scene: scenes.meadow,
-    ink: "#8a5a34",
-    detailInk: "#fff",
+  }),
+  overworld: wayIcon("OverworldWayIcon", {
     body: (
       <>
         <g stroke="none">
@@ -143,18 +117,14 @@ export const encounterWayPictures: Record<string, EncounterWayPicture> = {
         </g>
       </>
     ),
-    details: null,
-  },
-  surfing: {
-    scene: scenes.water,
-    ink: "#2f6fb8",
-    detailInk: "#ffffff",
+  }),
+  surfing: wayIcon("SurfingWayIcon", {
     body: (
       <>
         <path d="M2.5 20.3C2 10.8 7.2 4.5 13.8 4.5 18 4.5 21 7 21.3 10.6 19.4 8.7 16.5 9 15.2 11 13.6 13.7 16 17.4 21.5 17.6V20.3Z" />
       </>
     ),
-    details: (
+    cuts: (
       <>
         <path
           fill="none"
@@ -163,11 +133,8 @@ export const encounterWayPictures: Record<string, EncounterWayPicture> = {
         />
       </>
     ),
-  },
-  "old-rod": {
-    scene: scenes.water,
-    ink: "#7b5a3a",
-    detailInk: "#fff",
+  }),
+  "old-rod": wayIcon("OldRodWayIcon", {
     body: (
       <>
         <path fill="none" strokeWidth="2.9" d="M2.6 21.2 10.4 3.4" />
@@ -183,12 +150,8 @@ export const encounterWayPictures: Record<string, EncounterWayPicture> = {
         />
       </>
     ),
-    details: null,
-  },
-  "good-rod": {
-    scene: scenes.water,
-    ink: "#d0392e",
-    detailInk: "#fff",
+  }),
+  "good-rod": wayIcon("GoodRodWayIcon", {
     body: (
       <>
         <path fill="none" strokeWidth="2.9" d="M2.6 21.2 10.4 3.4" />
@@ -200,17 +163,14 @@ export const encounterWayPictures: Record<string, EncounterWayPicture> = {
         <circle cx="16.6" cy="15.3" r="5.4" stroke="none" />
       </>
     ),
-    details: (
+    cuts: (
       <>
         <path fill="none" strokeWidth="1.6" d="M10 15.3H23.2" />
         <circle cx="16.6" cy="15.3" r="1.2" />
       </>
     ),
-  },
-  "super-rod": {
-    scene: scenes.water,
-    ink: "#6a45b5",
-    detailInk: "#fff",
+  }),
+  "super-rod": wayIcon("SuperRodWayIcon", {
     body: (
       <>
         <path fill="none" strokeWidth="2.9" d="M2.6 21.2 10.4 3.4" />
@@ -222,16 +182,13 @@ export const encounterWayPictures: Record<string, EncounterWayPicture> = {
         <path d="M16.6 7.6C20.8 10.2 20.8 14.8 18.2 17.4L21.2 21.3H12L15 17.4C12.4 14.8 12.4 10.2 16.6 7.6Z" />
       </>
     ),
-    details: (
+    cuts: (
       <>
         <circle cx="16.6" cy="11.6" r="0.8" />
       </>
     ),
-  },
-  "fishing-rod": {
-    scene: scenes.water,
-    ink: "#1f2c49",
-    detailInk: "#fff",
+  }),
+  "fishing-rod": wayIcon("FishingRodWayIcon", {
     body: (
       <>
         <path fill="none" strokeWidth="2.9" d="M2.6 21.2 10.4 3.4" />
@@ -243,12 +200,8 @@ export const encounterWayPictures: Record<string, EncounterWayPicture> = {
         <path fill="none" strokeWidth="2.2" d="M10.4 19.6q2-2.6 4 0t4 0 4 0" />
       </>
     ),
-    details: null,
-  },
-  diving: {
-    scene: scenes.underwater,
-    ink: "#123a6b",
-    detailInk: "#bfe3ff",
+  }),
+  diving: wayIcon("DivingWayIcon", {
     body: (
       <>
         <rect x="2.2" y="6.5" width="15" height="10" rx="4" />
@@ -259,28 +212,21 @@ export const encounterWayPictures: Record<string, EncounterWayPicture> = {
         />
       </>
     ),
-    details: (
+    cuts: (
       <>
         <path d="M6.2 9.5h7a1.3 1.3 0 0 1 1.3 1.3v1.2a1.5 1.5 0 0 1-1.5 1.5h-1.2L9.7 12l-2.1 1.5H6.4a1.5 1.5 0 0 1-1.5-1.5v-1.2A1.3 1.3 0 0 1 6.2 9.5Z" />
       </>
     ),
-  },
-  sky: {
-    scene: scenes.sky,
-    ink: "#ffffff",
-    detailInk: "#a9d8f7",
+  }),
+  sky: wayIcon("SkyWayIcon", {
     body: (
       <>
         <path d="M6.5 20.5a4 4 0 0 1-.4-8A5.6 5.6 0 0 1 16.6 12a4.3 4.3 0 0 1 .9 8.5Z" />
         <path fill="none" strokeWidth="2" d="M13.4 5.8q2-3 4 0 2-3 4 0" />
       </>
     ),
-    details: null,
-  },
-  shaking: {
-    scene: scenes.meadow,
-    ink: "#3f8f4a",
-    detailInk: "#dff1fb",
+  }),
+  shaking: wayIcon("ShakingWayIcon", {
     body: (
       <>
         <path d="M12 20C10.7 15.5 10.9 10.5 12 6.5 13.1 10.5 13.3 15.5 12 20Z" />
@@ -293,12 +239,8 @@ export const encounterWayPictures: Record<string, EncounterWayPicture> = {
         />
       </>
     ),
-    details: null,
-  },
-  headbutt: {
-    scene: scenes.meadow,
-    ink: "#3f8f4a",
-    detailInk: "#dff1fb",
+  }),
+  headbutt: wayIcon("HeadbuttWayIcon", {
     body: (
       <>
         <circle cx="14" cy="8.6" r="6" />
@@ -309,16 +251,13 @@ export const encounterWayPictures: Record<string, EncounterWayPicture> = {
         />
       </>
     ),
-    details: (
+    cuts: (
       <>
         <path fill="none" strokeWidth="1.4" d="M14 16.5V11.5M14 13.2l2.3-2" />
       </>
     ),
-  },
-  "rock-smash": {
-    scene: scenes.rock,
-    ink: "#7b6247",
-    detailInk: "#efe6da",
+  }),
+  "rock-smash": wayIcon("RockSmashWayIcon", {
     body: (
       <>
         <path d="M4 20.5 2.6 15.5 6.4 10.2 12.6 8.6 18.8 10.6 21.4 16 20 20.5Z" />
@@ -327,7 +266,7 @@ export const encounterWayPictures: Record<string, EncounterWayPicture> = {
         <path d="M18.2 5.2 20.4 6.8 18 7.6Z" />
       </>
     ),
-    details: (
+    cuts: (
       <>
         <path
           fill="none"
@@ -336,26 +275,20 @@ export const encounterWayPictures: Record<string, EncounterWayPicture> = {
         />
       </>
     ),
-  },
-  "honey-tree": {
-    scene: scenes.honey,
-    ink: "#d48a12",
-    detailInk: "#fff3cf",
+  }),
+  "honey-tree": wayIcon("HoneyTreeWayIcon", {
     body: (
       <>
         <path d="M12 2.6 20.3 7.3V16.7L12 21.4 3.7 16.7V7.3Z" />
       </>
     ),
-    details: (
+    cuts: (
       <>
         <path d="M12 7.5C14 10.3 15.4 12 15.4 13.8a3.4 3.4 0 0 1-6.8 0C8.6 12 10 10.3 12 7.5Z" />
       </>
     ),
-  },
-  "poke-radar": {
-    scene: scenes.mint,
-    ink: "#21704a",
-    detailInk: "#fff",
+  }),
+  "poke-radar": wayIcon("PokeRadarWayIcon", {
     body: (
       <>
         <path fill="none" strokeWidth="2.4" d="M12 2.9a9.1 9.1 0 1 0 9.1 9.1" />
@@ -364,12 +297,8 @@ export const encounterWayPictures: Record<string, EncounterWayPicture> = {
         <circle cx="12" cy="12" r="1.2" />
       </>
     ),
-    details: null,
-  },
-  swarm: {
-    scene: scenes.rose,
-    ink: "#c93b2b",
-    detailInk: "#fff",
+  }),
+  swarm: wayIcon("SwarmWayIcon", {
     body: (
       <>
         <path d="M2.8 9.8H7L16 4.4V19.2L7 14.4H2.8Z" />
@@ -377,16 +306,13 @@ export const encounterWayPictures: Record<string, EncounterWayPicture> = {
         <path fill="none" strokeWidth="2.2" d="M19 8.6q2.6 3.2 0 6.4" />
       </>
     ),
-    details: (
+    cuts: (
       <>
         <path fill="none" strokeWidth="1.3" d="M7.2 8.5V15.5" />
       </>
     ),
-  },
-  horde: {
-    scene: scenes.meadow,
-    ink: "#6a45b5",
-    detailInk: "#fff",
+  }),
+  horde: wayIcon("HordeWayIcon", {
     body: (
       <>
         <path
@@ -403,7 +329,7 @@ export const encounterWayPictures: Record<string, EncounterWayPicture> = {
         />
       </>
     ),
-    details: (
+    cuts: (
       <>
         <circle cx="10.5" cy="7.6000000000000005" r="0.4" />
         <circle cx="13.5" cy="7.6000000000000005" r="0.4" />
@@ -413,59 +339,48 @@ export const encounterWayPictures: Record<string, EncounterWayPicture> = {
         <circle cx="19.5" cy="17.4" r="0.4" />
       </>
     ),
-  },
-  "hidden-grotto": {
-    scene: scenes.meadow,
-    ink: "#2f7a43",
-    detailInk: "#173a24",
+  }),
+  "hidden-grotto": wayIcon("HiddenGrottoWayIcon", {
     body: (
       <>
         <path d="M3.6 20.8A4.2 4.2 0 0 1 3.2 13 4.2 4.2 0 0 1 6 7 5.4 5.4 0 0 1 12 3.4 5.4 5.4 0 0 1 18 7 4.2 4.2 0 0 1 20.8 13 4.2 4.2 0 0 1 20.4 20.8Z" />
       </>
     ),
-    details: (
+    cuts: (
       <>
         <path d="M12 10.5C9.6 13.5 9.2 17.5 9.6 23H14.4C14.8 17.5 14.4 13.5 12 10.5Z" />
       </>
     ),
-  },
-  "dual-slot": {
-    scene: scenes.indoors,
-    ink: "#4a5577",
-    detailInk: "#dbe6ff",
+  }),
+  "dual-slot": wayIcon("DualSlotWayIcon", {
     body: (
       <>
         <path d="M4.5 4.5A1.5 1.5 0 0 1 6 3H18A1.5 1.5 0 0 1 19.5 4.5V18L17 21H7L4.5 18Z" />
       </>
     ),
-    details: (
+    cuts: (
       <>
         <rect x="8.2" y="6.8" width="7.6" height="5.6" rx=".6" />
         <path fill="none" strokeWidth="1.2" d="M9 17v5M12 17v5M15 17v5" />
       </>
     ),
-  },
-  radio: {
-    scene: scenes.rose,
-    ink: "#a8443a",
-    detailInk: "#ffe9c9",
+  }),
+  radio: wayIcon("RadioWayIcon", {
     body: (
       <>
         <rect x="2.5" y="9.2" width="19" height="11.3" rx="2.6" />
         <path fill="none" strokeWidth="2" d="M6.5 9 17.5 3.4" />
       </>
     ),
-    details: (
+    cuts: (
       <>
         <circle cx="8.2" cy="14.8" r="2.3" />
         <path fill="none" strokeWidth="1.6" d="M14.6 13.2h3.6M14.6 16.6h3.6" />
       </>
     ),
-  },
-  "trophy-garden": {
-    scene: scenes.meadow,
-    ink: "#d6558a",
-    detailInk: "#ffe08a",
+  }),
+  "trophy-garden": wayIcon("TrophyGardenWayIcon", {
+    shift: 0.8,
     body: (
       <>
         <circle cx="12" cy="4.1" r="2.7" stroke="none" />
@@ -479,16 +394,13 @@ export const encounterWayPictures: Record<string, EncounterWayPicture> = {
         <path d="M12 20.8C15.5 20.8 18 19 18.8 15.8 15.2 15.8 12.6 17.4 12 20.8Z" />
       </>
     ),
-    details: (
+    cuts: (
       <>
         <circle cx="12" cy="8" r="1.2" />
       </>
     ),
-  },
-  "berry-tree": {
-    scene: scenes.meadow,
-    ink: "#3a63c4",
-    detailInk: "#dfe8ff",
+  }),
+  "berry-tree": wayIcon("BerryTreeWayIcon", {
     body: (
       <>
         <circle cx="12" cy="14.6" r="6.4" />
@@ -496,7 +408,7 @@ export const encounterWayPictures: Record<string, EncounterWayPicture> = {
         <path d="M12 7.4C13.2 4.4 15.8 3.2 18.8 3.6 17.8 6.6 15.2 8 12 7.4Z" />
       </>
     ),
-    details: (
+    cuts: (
       <>
         <path fill="none" strokeWidth="1.2" d="M7 10.2Q12 7.6 17 10.2" />
         <circle cx="9.4" cy="14" r="0.45" />
@@ -504,11 +416,8 @@ export const encounterWayPictures: Record<string, EncounterWayPicture> = {
         <circle cx="12" cy="17.4" r="0.45" />
       </>
     ),
-  },
-  curry: {
-    scene: scenes.camp,
-    ink: "#c2571f",
-    detailInk: "#fff4e6",
+  }),
+  curry: wayIcon("CurryWayIcon", {
     body: (
       <>
         <path d="M2.6 12.2H21.4C21.4 17.2 18.2 20.5 14.5 20.5H9.5C5.8 20.5 2.6 17.2 2.6 12.2Z" />
@@ -519,12 +428,8 @@ export const encounterWayPictures: Record<string, EncounterWayPicture> = {
         />
       </>
     ),
-    details: null,
-  },
-  raid: {
-    scene: scenes.den,
-    ink: "#b02a72",
-    detailInk: "#ffd9ee",
+  }),
+  raid: wayIcon("RaidWayIcon", {
     body: (
       <>
         <path d="M2.2 20.8 4.2 15.8 8 13.8H16L19.8 15.8 21.8 20.8Z" />
@@ -535,16 +440,13 @@ export const encounterWayPictures: Record<string, EncounterWayPicture> = {
         />
       </>
     ),
-    details: (
+    cuts: (
       <>
         <ellipse cx="12" cy="16.8" rx="4.2" ry="1" />
       </>
     ),
-  },
-  distortion: {
-    scene: scenes.violet,
-    ink: "#6443bd",
-    detailInk: "#fff38a",
+  }),
+  distortion: wayIcon("DistortionWayIcon", {
     body: (
       <>
         <circle cx="12" cy="12" r="6.3" />
@@ -555,7 +457,7 @@ export const encounterWayPictures: Record<string, EncounterWayPicture> = {
         />
       </>
     ),
-    details: (
+    cuts: (
       <>
         <path
           strokeWidth=".7"
@@ -563,11 +465,8 @@ export const encounterWayPictures: Record<string, EncounterWayPicture> = {
         />
       </>
     ),
-  },
-  roaming: {
-    scene: scenes.road,
-    ink: "#b5521c",
-    detailInk: "#fff",
+  }),
+  roaming: wayIcon("RoamingWayIcon", {
     body: (
       <>
         <circle cx="4.6" cy="18.8" r="2.4" stroke="none" />
@@ -579,28 +478,21 @@ export const encounterWayPictures: Record<string, EncounterWayPicture> = {
         <path d="M15.5 1.9 20.8 5.2 15.5 8.5Z" />
       </>
     ),
-    details: null,
-  },
-  special: {
-    scene: scenes.honey,
-    ink: "#1f2c49",
-    detailInk: "#ffd54a",
+  }),
+  special: wayIcon("SpecialWayIcon", {
     body: (
       <>
         <path d="M5.5 2.8H18.5A2.5 2.5 0 0 1 21 5.3V14.7A2.5 2.5 0 0 1 18.5 17.2H14.6L12 21.2 9.4 17.2H5.5A2.5 2.5 0 0 1 3 14.7V5.3A2.5 2.5 0 0 1 5.5 2.8Z" />
       </>
     ),
-    details: (
+    cuts: (
       <>
         <path fill="none" strokeWidth="2.4" d="M12 5.8V10.6" />
         <circle cx="12" cy="14" r="0.75" />
       </>
     ),
-  },
-  starter: {
-    scene: scenes.rose,
-    ink: "#d0392e",
-    detailInk: "#fff",
+  }),
+  starter: wayIcon("StarterWayIcon", {
     body: (
       <>
         <circle cx="12" cy="6.9" r="4.3" stroke="none" />
@@ -608,7 +500,7 @@ export const encounterWayPictures: Record<string, EncounterWayPicture> = {
         <circle cx="17.7" cy="16.8" r="4.3" stroke="none" />
       </>
     ),
-    details: (
+    cuts: (
       <>
         <path fill="none" strokeWidth="1.3" d="M6.7 6.9H17.3" />
         <circle cx="12" cy="6.9" r="0.946" />
@@ -618,35 +510,23 @@ export const encounterWayPictures: Record<string, EncounterWayPicture> = {
         <circle cx="17.7" cy="16.8" r="0.946" />
       </>
     ),
-  },
-  gift: {
-    scene: scenes.rose,
-    ink: "#d0392e",
-    detailInk: "#ffd54a",
-    ...giftShape,
-  },
-  trade: {
-    scene: scenes.mint,
-    ink: "#1f7f6d",
-    detailInk: "#fff",
+  }),
+  gift: GiftIcon,
+  trade: wayIcon("TradeWayIcon", {
     body: (
       <>
         <path d="M3 6.2H14V3.4L20.8 7.6 14 11.8V9H3Z" />
         <path d="M21 15H10V12.2L3.2 16.4 10 20.6V17.8H21Z" />
       </>
     ),
-    details: null,
-  },
-  fossil: {
-    scene: scenes.rock,
-    ink: "#7b6247",
-    detailInk: "#efe6da",
+  }),
+  fossil: wayIcon("FossilWayIcon", {
     body: (
       <>
         <circle cx="12" cy="12" r="9.2" />
       </>
     ),
-    details: (
+    cuts: (
       <>
         <path
           fill="none"
@@ -655,35 +535,29 @@ export const encounterWayPictures: Record<string, EncounterWayPicture> = {
         />
       </>
     ),
-  },
-  egg: {
-    scene: scenes.honey,
-    ink: "#5a9e4c",
-    detailInk: "#fdf7e3",
+  }),
+  egg: wayIcon("EggWayIcon", {
     body: (
       <>
         <path d="M12 2.8C16.3 2.8 19.8 9.6 19.8 14.2A7.8 7.2 0 0 1 4.2 14.2C4.2 9.6 7.7 2.8 12 2.8Z" />
       </>
     ),
-    details: (
+    cuts: (
       <>
         <circle cx="9.2" cy="10" r="1.1" />
         <circle cx="15" cy="12.2" r="1.5" />
         <circle cx="9.6" cy="16.6" r="1.3" />
       </>
     ),
-  },
-  prize: {
-    scene: scenes.violet,
-    ink: "#c98a10",
-    detailInk: "#fff3cf",
+  }),
+  prize: wayIcon("PrizeWayIcon", {
     body: (
       <>
         <path fill="none" strokeWidth="2.4" d="M15.5 3.6A9 9 0 0 1 15.5 20.4" />
         <circle cx="9.9" cy="12" r="7.7" />
       </>
     ),
-    details: (
+    cuts: (
       <>
         <polygon
           strokeWidth=".8"
@@ -691,17 +565,14 @@ export const encounterWayPictures: Record<string, EncounterWayPicture> = {
         />
       </>
     ),
-  },
-  bought: {
-    scene: scenes.mint,
-    ink: "#1d7a55",
-    detailInk: "#fff",
+  }),
+  bought: wayIcon("BoughtWayIcon", {
     body: (
       <>
         <path d="M3 4.2A1.2 1.2 0 0 1 4.2 3H11.6L20.8 12.2A1.7 1.7 0 0 1 20.8 14.6L14.6 20.8A1.7 1.7 0 0 1 12.2 20.8L3 11.6Z" />
       </>
     ),
-    details: (
+    cuts: (
       <>
         <circle cx="7.2" cy="7.2" r="1" />
         <path
@@ -711,5 +582,5 @@ export const encounterWayPictures: Record<string, EncounterWayPicture> = {
         />
       </>
     ),
-  },
-};
+  }),
+} as const;

@@ -149,6 +149,7 @@ import {
   StatusMoveIcon,
 } from "@/shared/domain/icons/game-icons";
 import { PokeballIcon } from "@/shared/domain/icons/pokeball-icon";
+import { wayIcons } from "@/shared/domain/icons/way-icons";
 
 export type AppIconComponent = LucideIcon;
 
@@ -361,6 +362,11 @@ export const appIcons = {
     light: Sun,
     system: Monitor,
   },
+  /*
+   * How you meet a Pokémon at a place, by its way's slug: in the tall
+   * grass, by fishing, as a gift (#538).
+   */
+  ways: wayIcons,
   views: {
     codex: {
       games: Gamepad2,
@@ -391,3 +397,8 @@ export const appIcons = {
     },
   },
 } as const;
+
+/* A way's icon by its slug, the place's pin for a way without one. */
+export const getWayIcon = (waySlug: string): AppIconComponent =>
+  (appIcons.ways as Record<string, AppIconComponent>)[waySlug] ??
+  appIcons.product.location;

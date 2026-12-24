@@ -19,13 +19,13 @@ import {
   type PokemonDetailWhereToFindRow,
   type PokemonDetailWhereToFindWay,
 } from "@/modules/mainline/features/codex/pokemon/detail/sections/availability/pokemon-detail-availability-display";
-import { EncounterWayTile } from "@/modules/reference/features/pokemon/components/encounter-way-tile";
 import { GameCover } from "@/modules/reference/features/games/components/game-cover";
 import {
   DetailSectionCard,
   type DetailSectionLayout,
 } from "@/shared/components/surfaces/detail-section-card";
 import { FoldSection } from "@/shared/components/surfaces/fold";
+import { AppIcon, getWayIcon } from "@/shared/components/labels/app-icon";
 import { TextLink } from "@/shared/components/actions/text-link";
 import { cn } from "@/shared/utils/cn";
 import { FactRow } from "@/shared/components/surfaces/fact-row";
@@ -124,11 +124,10 @@ const WhereToFindWays = ({
                   divide="line"
                   className="text-ink-2"
                   facts={place.ways.map((way) => (
-                    <span
-                      key={way.label}
-                      className="flex items-start gap-1.5 py-px leading-5"
-                    >
-                      <EncounterWayTile waySlug={way.slug} />
+                    <span key={way.label} className="flex items-start gap-1.5">
+                      <span className="flex h-lh shrink-0 items-center">
+                        <AppIcon icon={getWayIcon(way.slug)} size="sm" />
+                      </span>
                       {way.label}
                     </span>
                   ))}

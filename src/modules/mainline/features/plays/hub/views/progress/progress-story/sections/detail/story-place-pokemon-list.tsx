@@ -1,5 +1,4 @@
 import { getPokemonFormImageUrl } from "@/modules/reference/features/pokemon/data/pokemon-images";
-import { EncounterWayTile } from "@/modules/reference/features/pokemon/components/encounter-way-tile";
 import { PokemonAvatar } from "@/modules/reference/features/pokemon/components/pokemon-avatar";
 import { PokemonTypeBadge } from "@/modules/reference/features/pokemon/components/pokemon-type-icon";
 import { isPokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
@@ -10,6 +9,7 @@ import type {
   StoryPlacePokemonGroup,
   StoryPlacePokemonWays,
 } from "../../data/story-place-pokemon";
+import { AppIcon, getWayIcon } from "@/shared/components/labels/app-icon";
 import { FactRow } from "@/shared/components/surfaces/fact-row";
 
 const imageOf = (pokemon: { name: string; slug: string }) =>
@@ -120,7 +120,7 @@ const StoryPokemonLine = ({ pokemon }: { pokemon: StoryPlacePokemon }) => (
 
 /*
  * A place's Pokémon in full (#538), a part per way in the ways' order: its
- * picture and name, then its Pokémon two across, one look for all. A Pokémon
+ * icon and name, then its Pokémon two across, one look for all. A Pokémon
  * met several ways is in each. A gift or a trade sits under one line
  * saying who and when, said once for the ones that share it.
  */
@@ -133,7 +133,11 @@ export const StoryPokemonByWay = ({
     {groups.map((group) => (
       <section key={group.way} aria-label={group.way} className="grid gap-3">
         <h4 className="text-ink copy-label flex items-center gap-2">
-          <EncounterWayTile waySlug={group.waySlug} />
+          <AppIcon
+            className="text-ink-2"
+            icon={getWayIcon(group.waySlug)}
+            size="sm"
+          />
           {group.way}
         </h4>
         {getStoryPokemonSets(group).map((set) => (

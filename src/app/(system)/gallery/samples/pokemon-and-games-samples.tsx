@@ -46,8 +46,6 @@ import {
 } from "@/modules/reference/features/pokemon/components/pokemon-picture";
 import { PokemonPortrait } from "@/modules/reference/features/pokemon/components/pokemon-portrait";
 import { PokemonShownName } from "@/modules/reference/features/pokemon/components/pokemon-shown-name";
-import { EncounterWayTile } from "@/modules/reference/features/pokemon/components/encounter-way-tile";
-import { encounterWayPictures } from "@/modules/reference/features/pokemon/data/encounter-way-pictures";
 import { PokemonTile } from "@/modules/reference/features/pokemon/components/pokemon-tile";
 import { PokemonTipCard } from "@/modules/reference/features/pokemon/components/pokemon-tip";
 import { PokemonTypeFilter } from "@/modules/reference/features/pokemon/components/pokemon-type-filter";
@@ -917,21 +915,8 @@ const GameShelfPickerSample = () => {
   );
 };
 
-/* Every way there is, by its slug, so a new one shows up here by itself. */
-const EncounterWayTileSample = () => (
-  <Specimen label="EncounterWayTile" note="Every way, beside its name">
-    {Object.keys(encounterWayPictures).map((slug) => (
-      <span key={slug} className="flex items-center gap-1.5">
-        <EncounterWayTile waySlug={slug} />
-        {slug.replaceAll("-", " ")}
-      </span>
-    ))}
-  </Specimen>
-);
-
 export const pokemonAndGamesSamples: GallerySamples = {
   "collector-card-root": { Sample: CollectorCardRootSample },
-  "encounter-way-tile": { Sample: EncounterWayTileSample },
   "game-cover": { Sample: GameCoverSample },
   "game-option-cover": { phoneHeight: 480, Sample: GameOptionCoverSample },
   "game-shelf-card": { Sample: GameShelfCardSample },
