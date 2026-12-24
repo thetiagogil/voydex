@@ -3,7 +3,12 @@ import path from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { getDrawnMapPlace } from "./region-map-drawing";
+import { johtoCrystalMap, johtoHgssMap, johtoMap } from "./johto-map";
+import {
+  getDrawnMapPlace,
+  getMapPages,
+  getMapPlace,
+} from "./region-map-drawing";
 import { hoennEmeraldMap, hoennMap } from "./hoenn-map";
 import { kantoMap } from "./kanto-map";
 import {
@@ -328,9 +333,51 @@ describe("findVersionGroupRegionMap", () => {
       const map = findVersionGroupRegionMap(slug);
 
       expect(places.length).toBeGreaterThan(0);
-      expect(places.filter((place) => !map?.places[place])).toEqual([]);
+      expect(
+        places.filter((place) => !map || !getMapPlace(map, place)),
+      ).toEqual([]);
     },
   );
+
+  it.each(regionMaps.map((map) => [map.slug, map] as const))(
+    "has on the %s map only places its games have, each on one page",
+    (_slug, map) => {
+      const seeded = new Set(map.versionGroupSlugs.flatMap(getSeededPlaces));
+      const drawn = getMapPages(map).flatMap((page) =>
+        Object.keys(page.places),
+      );
+
+      expect(drawn.filter((slug) => !seeded.has(slug))).toEqual([]);
+      expect(
+        drawn.filter((slug, index) => drawn.indexOf(slug) !== index),
+      ).toEqual([]);
+    },
+  );
+
+  it("walks the Johto games on Johto's map, each with its own places, and Kanto as the second page", () => {
+    expect(findVersionGroupRegionMap("gs")).toBe(johtoMap);
+    expect(findVersionGroupRegionMap("crystal")).toBe(johtoCrystalMap);
+    expect(findVersionGroupRegionMap("hgss")).toBe(johtoHgssMap);
+
+    for (const map of [johtoMap, johtoCrystalMap, johtoHgssMap]) {
+      expect(getMapPages(map).map((page) => page.name)).toEqual([
+        "Johto",
+        "Kanto",
+      ]);
+      expect(getMapPlace(map, "kanto-pallet-town")?.page.name).toBe("Kanto");
+      expect(getMapPlace(map, "johto-new-bark-town")?.page.name).toBe("Johto");
+    }
+
+    /* Red waits on Mt. Silver at the end of Kanto's Route 28. */
+    expect(getDrawnMapPlace(johtoMap, "johto-mt-silver-cave")).toMatchObject({
+      page: { name: "Kanto" },
+      slug: "johto-mt-silver",
+    });
+    expect(getMapPlace(johtoMap, "johto-safari-zone")).toBeNull();
+    expect(getMapPlace(johtoHgssMap, "johto-safari-zone")?.page.name).toBe(
+      "Johto",
+    );
+  });
 
   it("gives no map to a game Kanto's map lacks places of", () => {
     expect(findVersionGroupRegionMap("frlg")).toBeNull();
@@ -363,7 +410,7 @@ describe("findVersionGroupRegionMap", () => {
 });
 
 describe("regionMaps", () => {
-  it.each(regionMaps.map((map) => [map.name, map] as const))(
+  it.each(regionMaps.map((map) => [map.slug, map] as const))(
     "%s names every drawn place as its location is named",
     (_name, map) => {
       const names = getRegionMapPlaceNames(map);
@@ -376,7 +423,13 @@ describe("regionMaps", () => {
     },
   );
 
-  it.each(regionMaps.map((map) => [map.name, map] as const))(
+  const pages = regionMaps.flatMap((map) =>
+    getMapPages(map).map(
+      (page) => [`${map.slug}, ${page.name}`, page] as const,
+    ),
+  );
+
+  it.each(pages)(
     "%s puts every place inside another in a drawn one",
     (_name, map) => {
       for (const [slug, place] of Object.entries(map.places)) {
@@ -387,7 +440,7 @@ describe("regionMaps", () => {
     },
   );
 
-  it.each(regionMaps.map((map) => [map.name, map] as const))(
+  it.each(pages)(
     "%s keeps every place and road inside its frame",
     (_name, map) => {
       const [left, top, right, bottom] = map.frame;

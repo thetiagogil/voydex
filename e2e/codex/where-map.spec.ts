@@ -180,6 +180,54 @@ test.describe("Where to find on the map", () => {
     await expect(ruby.getByText("Battle Frontier")).toHaveCount(0);
   });
 
+  test("opens Johto's map for Gold with Kanto as a second page", async ({
+    page,
+  }) => {
+    await page.goto("/app/codex/pokemon/pidgey?game=gs", {
+      waitUntil: "networkidle",
+    });
+
+    await page
+      .locator("#where-to-find")
+      .getByRole("button", { name: /See on the map where it is found in Gold/ })
+      .first()
+      .click();
+
+    const sheet = page.getByRole("dialog", { name: "Pidgey in Gold" });
+    const drawn = sheet.locator('[data-slot="region-map"]');
+    const regions = sheet.getByRole("group", { name: /its regions$/ });
+
+    /* It opens on Johto, and the switch counts what is lit on each page. */
+    await expect(
+      sheet.getByRole("group", { name: /Johto map, Johto$/ }),
+    ).toBeVisible();
+    await expect(regions.getByRole("button")).toHaveText([
+      /^Johto\s*\d+$/,
+      /^Kanto\s*\d+$/,
+    ]);
+    await expect(
+      drawn.locator('[data-lit="johto-route-29"]').first(),
+    ).toBeAttached();
+    await expect(drawn.locator('[data-lit="kanto-route-1"]')).toHaveCount(0);
+
+    /* A Kanto place picked in the list brings Kanto's page. */
+    await sheet
+      .getByRole("button", { name: /^Route 1 Lv/ })
+      .first()
+      .click();
+    await expect(
+      sheet.getByRole("group", { name: /Johto map, Kanto$/ }),
+    ).toBeVisible();
+    await expect(drawn.locator('[data-picked="kanto-route-1"]')).toHaveCount(1);
+
+    /* And the switch goes back. */
+    await regions.getByRole("button", { name: /Johto/ }).click();
+    await expect(
+      drawn.locator('[data-lit="johto-route-29"]').first(),
+    ).toBeAttached();
+    await expectAccessible(page);
+  });
+
   test("offers no map for a game that has none yet", async ({ page }) => {
     await page.goto("/app/codex/pokemon/magikarp?game=swsh", {
       waitUntil: "networkidle",

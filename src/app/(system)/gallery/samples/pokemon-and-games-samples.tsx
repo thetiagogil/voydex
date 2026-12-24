@@ -13,6 +13,7 @@ import {
   RegionMap,
   type RegionMapPlaceView,
 } from "@/modules/reference/features/maps/components/region-map";
+import { johtoMap } from "@/modules/reference/features/maps/data/johto-map";
 import { kantoMap } from "@/modules/reference/features/maps/data/kanto-map";
 import { getRegionMapPlaceNames } from "@/modules/reference/features/maps/data/region-maps";
 import { MoveCategoryIcon } from "@/modules/reference/features/moves/components/move-category-icon";
@@ -945,6 +946,21 @@ const litMapPlaces = mapPlaces.map((place) => ({
   walked: false,
 }));
 
+/* A map of two pages: Johto, then the Kanto its games reach after it. */
+const twoPageLitSlugs = new Set([
+  "johto-route-29",
+  "johto-national-park",
+  "kanto-route-1",
+]);
+const twoPagePlaces: RegionMapPlaceView[] = getRegionMapPlaceNames(
+  johtoMap,
+).map(({ name, slug }) => ({
+  name,
+  plain: !twoPageLitSlugs.has(slug),
+  slug,
+  walked: false,
+}));
+
 const RegionMapSample = () => {
   const [selectedSlug, setSelectedSlug] = useState<string | null>(
     "kanto-route-5",
@@ -991,6 +1007,21 @@ const RegionMapSample = () => {
             map={kantoMap}
             onPlaceSelect={() => {}}
             places={litMapPlaces}
+            selectedSlug={null}
+          />
+        </div>
+      </Specimen>
+      <Specimen
+        label="two regions"
+        note="A game that walks two regions has a page for each, with a switch on the map's corner that counts each page's lit places."
+      >
+        <div className="w-full min-w-0">
+          <RegionMap
+            label="Johto map"
+            litSlugs={twoPageLitSlugs}
+            map={johtoMap}
+            onPlaceSelect={() => {}}
+            places={twoPagePlaces}
             selectedSlug={null}
           />
         </div>

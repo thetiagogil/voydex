@@ -3,6 +3,7 @@ import type {
   MapRoad,
   RegionMap,
   RegionMapDrawnPlace,
+  RegionMapPage,
 } from "../types";
 
 /*
@@ -17,7 +18,7 @@ export const mapSheet = { height: 640, width: 792 } as const;
  * more squares across (Hoenn), so a square never gets too narrow for the
  * names on it. In less room the map is dragged.
  */
-export const getMapReadingWidth = (map: RegionMap) => {
+export const getMapReadingWidth = (map: RegionMapPage) => {
   const [left, , right] = map.frame;
 
   return Math.max(640, Math.round((right - left) * 22));
@@ -32,7 +33,7 @@ const round = (value: number) => Math.round(value * 10) / 10;
 const fmt = ([x, y]: Xy) => `${round(x)} ${round(y)}`;
 
 /* A map square's point on the sheet. */
-export const toSheet = (map: RegionMap, [x, y]: MapPoint): Xy => {
+export const toSheet = (map: RegionMapPage, [x, y]: MapPoint): Xy => {
   const [left, top, right, bottom] = map.frame;
 
   return [
@@ -42,7 +43,7 @@ export const toSheet = (map: RegionMap, [x, y]: MapPoint): Xy => {
 };
 
 /* The same point as a share of the sheet, for what is laid over the drawing. */
-export const toSheetShare = (map: RegionMap, point: MapPoint) => {
+export const toSheetShare = (map: RegionMapPage, point: MapPoint) => {
   const [x, y] = toSheet(map, point);
 
   return {
@@ -52,7 +53,7 @@ export const toSheetShare = (map: RegionMap, point: MapPoint) => {
 };
 
 /* A coast through its points, closed and smooth. */
-export const getCoastPath = (map: RegionMap, coast: MapRoad) => {
+export const getCoastPath = (map: RegionMapPage, coast: MapRoad) => {
   const points = coast.map((point) => toSheet(map, point));
   const count = points.length;
   const at = (index: number) => points[(index + count) % count];
@@ -145,7 +146,7 @@ export const getRoadPath = (
 const pointKey = ([x, y]: MapPoint) => `${x}/${y}`;
 
 const isDrawn = (
-  place: RegionMap["places"][string],
+  place: RegionMapPage["places"][string],
 ): place is RegionMapDrawnPlace => place.kind !== "inside";
 
 /* Two steps from one corner that carry straight on, not a bend. */
@@ -167,7 +168,7 @@ export type MapRoadDrawing = {
  * same corner at a bend, with no town or dot standing there, share its
  * round turn half each.
  */
-export const getMapRoads = (map: RegionMap): MapRoadDrawing[] => {
+export const getMapRoads = (map: RegionMapPage): MapRoadDrawing[] => {
   const ends = new Map<string, { next: MapPoint; road: MapRoad }[]>();
   const stands = new Set<string>();
   const roads: { road: MapRoad; slug: string; tunnel: boolean }[] = [];
@@ -254,15 +255,31 @@ export const getMapPlaceAnchor = (
   };
 };
 
+/* A map's pages in order: its own drawing, then the ones after it. */
+export const getMapPages = (
+  map: RegionMapPage & Pick<RegionMap, "more">,
+): readonly RegionMapPage[] => [map, ...(map.more ?? [])];
+
+/* A location on a map, whichever page has it. Null when none does. */
+export const getMapPlace = (
+  map: RegionMapPage & Pick<RegionMap, "more">,
+  slug: string,
+) => {
+  const page = getMapPages(map).find((candidate) => slug in candidate.places);
+
+  return page ? { page, place: page.places[slug] } : null;
+};
+
 /*
- * The place a location is drawn as: itself, or the town it is inside (a gym
- * is its city's pill). Null when the map doesn't have it.
+ * The place a location is drawn as on one page: itself, or the town it is
+ * inside (a gym is its city's pill). Null when that page doesn't have it,
+ * though another of the map's may.
  */
-export const getDrawnMapPlace = (
-  map: RegionMap,
+export const getDrawnPagePlace = (
+  page: RegionMapPage,
   slug: string,
 ): { place: RegionMapDrawnPlace; slug: string } | null => {
-  const place = map.places[slug];
+  const place = page.places[slug];
 
   if (!place) {
     return null;
@@ -272,9 +289,23 @@ export const getDrawnMapPlace = (
     return { place, slug };
   }
 
-  const holder = map.places[place.inside];
+  const holder = page.places[place.inside];
 
   return holder && isDrawn(holder)
     ? { place: holder, slug: place.inside }
     : null;
+};
+
+/*
+ * The place a location is drawn as on a map, with the page it is on. Null
+ * when the map doesn't have it.
+ */
+export const getDrawnMapPlace = (
+  map: RegionMapPage & Pick<RegionMap, "more">,
+  slug: string,
+): { page: RegionMapPage; place: RegionMapDrawnPlace; slug: string } | null => {
+  const found = getMapPlace(map, slug);
+  const drawn = found ? getDrawnPagePlace(found.page, slug) : null;
+
+  return found && drawn ? { ...drawn, page: found.page } : null;
 };

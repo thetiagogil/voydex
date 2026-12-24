@@ -1,12 +1,17 @@
 import type { RegionMap } from "../types";
 import { hoennEmeraldMap, hoennMap } from "./hoenn-map";
+import { johtoCrystalMap, johtoHgssMap, johtoMap } from "./johto-map";
 import { kantoMap } from "./kanto-map";
+import { getMapPages, getMapPlace } from "./region-map-drawing";
 
-/* Every region with a map, in the order the games came out. */
+/* Every map, in the order its games came out. */
 export const regionMaps: readonly RegionMap[] = [
   kantoMap,
+  johtoMap,
+  johtoCrystalMap,
   hoennMap,
   hoennEmeraldMap,
+  johtoHgssMap,
 ];
 
 /*
@@ -15,14 +20,15 @@ export const regionMaps: readonly RegionMap[] = [
  * gets no map, so it never shows a journey with holes in it. A region's
  * games can each have their own map on the one drawing (Hoenn for Ruby and
  * Sapphire, and for Emerald with its Battle Frontier): the one with fewer
- * places comes first.
+ * places comes first. A game that walks two regions (Gold in Johto, then
+ * Kanto) has both on its map, a page each.
  */
 export const findRegionMap = (
   placeSlugs: readonly string[],
   maps: readonly RegionMap[] = regionMaps,
 ): RegionMap | null =>
   placeSlugs.length
-    ? (maps.find((map) => placeSlugs.every((slug) => slug in map.places)) ??
+    ? (maps.find((map) => placeSlugs.every((slug) => getMapPlace(map, slug))) ??
       null)
     : null;
 
@@ -37,8 +43,10 @@ export const findVersionGroupRegionMap = (
 ): RegionMap | null =>
   maps.find((map) => map.versionGroupSlugs.includes(versionGroupSlug)) ?? null;
 
-/* Every place a map draws, with its name, in the map's own order. */
+/* Every place a map draws, with its name, page by page in the map's own order. */
 export const getRegionMapPlaceNames = (map: RegionMap) =>
-  Object.entries(map.places).flatMap(([slug, place]) =>
-    place.kind === "inside" ? [] : [{ name: place.name, slug }],
+  getMapPages(map).flatMap((page) =>
+    Object.entries(page.places).flatMap(([slug, place]) =>
+      place.kind === "inside" ? [] : [{ name: place.name, slug }],
+    ),
   );

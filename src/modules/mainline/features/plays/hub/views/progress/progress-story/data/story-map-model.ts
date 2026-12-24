@@ -2,7 +2,10 @@ import {
   findRegionMap,
   regionMaps,
 } from "@/modules/reference/features/maps/data/region-maps";
-import { getDrawnMapPlace } from "@/modules/reference/features/maps/data/region-map-drawing";
+import {
+  getDrawnMapPlace,
+  getMapPlace,
+} from "@/modules/reference/features/maps/data/region-map-drawing";
 import type { RegionMap } from "@/modules/reference/features/maps/types";
 
 import type { StoryMilestone, StoryPlace, StoryScope } from "../types";
@@ -114,7 +117,9 @@ export const buildStoryMap = (
   /* Drawn places first, so a place inside one always finds its holder. */
   const ordered = [...places.values()].sort((a, b) => {
     const [aInside, bInside] = [a, b].map(
-      (place) => map.places[placeSlugs.get(place.id) ?? ""]?.kind === "inside",
+      (place) =>
+        getMapPlace(map, placeSlugs.get(place.id) ?? "")?.place.kind ===
+        "inside",
     );
 
     return Number(aInside) - Number(bInside);
