@@ -204,8 +204,9 @@ its notes. A pick saves when it is picked, a typed field when it is left,
 a run of level taps once they stop, and the sheet's footer says what
 changed with Undo. Evolve is a button in the sheet (it stays open on what it evolved
 into), Move shows the twelve slots and moves or swaps at once with Undo,
-Change form shows where it has forms, and More holds Replace, Retire, its
-battle forms or Z-Moves (its profile), Open in Codex and Delete record.
+Change form shows where it has forms, and More holds Replace, Retire, Open in
+Codex and Delete record. Its battle forms are a menu in the sheet's head, and
+the Z-Moves its crystal gives show under its moves.
 Add Pokémon opens on its search with the keyboard up, and once a Pokémon
 is picked on its level. The computer keeps the editor.
 

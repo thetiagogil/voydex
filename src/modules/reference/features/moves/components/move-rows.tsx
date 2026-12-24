@@ -14,7 +14,7 @@ export type MoveRowMove = {
   pp?: number | null;
   /* Physical, Special or Status, at the end of the row. */
   category: string | null;
-  /* Takes the category's place, such as "From Flamethrower" for a Z-Move. */
+  /* Under the name, in place of the category: "From Flamethrower" for a Z-Move. */
   detail?: string;
   /* What the move does, in its tip. */
   effect: string | null;
@@ -55,10 +55,16 @@ const MoveRow = ({ move, size }: { move: MoveRowMove; size: MoveRowsSize }) => {
           className="empty-slot size-5.5 shrink-0 rounded-full"
         />
       )}
-      <span className="copy-strong min-w-0 flex-1 truncate">{move.name}</span>
-      {move.detail ? (
-        <span className="text-ink-tint copy-mark shrink-0">{move.detail}</span>
-      ) : (
+      <span className="grid min-w-0 flex-1">
+        <span className="copy-strong truncate">{move.name}</span>
+        {/* Under the name, so neither cuts the other short in a narrow sheet. */}
+        {move.detail ? (
+          <span className="text-ink-tint copy-mark truncate">
+            {move.detail}
+          </span>
+        ) : null}
+      </span>
+      {move.detail ? null : (
         <MoveCategoryIcon damageClass={move.category} tip={!hasTip} />
       )}
     </>
@@ -115,8 +121,8 @@ const MoveRow = ({ move, size }: { move: MoveRowMove; size: MoveRowsSize }) => {
 
 /*
  * Moves, each on its type's tint in one line like the editor's: type icon,
- * name, and its category's icon (or what it came from) at the end, the whole
- * card opening what the move does. Two across from a small tablet. Yours on
+ * name, and its category's icon at the end (or what it came from under the
+ * name), the whole card opening what the move does. Two across from a small tablet. Yours on
  * Team, and a Pokémon's you battle in Story. `sm` is 36px tall, for a team's
  * cards that show every move at once.
  */

@@ -18,17 +18,19 @@ export type PlanMemberOptionsState =
   | { options: PlanMemberOptions; status: "ready" };
 
 /*
- * A planned Pokémon's held items and moves in the Plan's version group,
- * loaded while its build is open (`enabled`), and again once the game's
- * moves come in if they weren't on the device.
+ * A planned Pokémon's held items, moves and battle forms in the Plan's
+ * version group, loaded while its sheet is open (`enabled`), and again once
+ * the game's moves come in if they weren't on the device.
  */
 export const usePlanMemberOptions = ({
   enabled,
   formId,
+  speciesId,
   versionGroupSlug,
 }: {
   enabled: boolean;
   formId: number;
+  speciesId: number;
   versionGroupSlug: string;
 }): PlanMemberOptionsState => {
   const key = `${formId}:${versionGroupSlug}`;
@@ -42,16 +44,18 @@ export const usePlanMemberOptions = ({
 
     let isCurrent = true;
 
-    void loadPlanMemberOptionsAction({ formId, versionGroupSlug }).then(
-      (result) => {
-        if (isCurrent) setState({ ...result, key });
-      },
-    );
+    void loadPlanMemberOptionsAction({
+      formId,
+      speciesId,
+      versionGroupSlug,
+    }).then((result) => {
+      if (isCurrent) setState({ ...result, key });
+    });
 
     return () => {
       isCurrent = false;
     };
-  }, [enabled, formId, key, movesRevision, versionGroupSlug]);
+  }, [enabled, formId, key, movesRevision, speciesId, versionGroupSlug]);
 
   if (!state || state.key !== key) return { status: "loading" };
 

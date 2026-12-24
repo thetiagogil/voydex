@@ -7,10 +7,12 @@ import { cn } from "@/shared/utils/cn";
  * `.pnote`), the soft amber tint for a warning that blocks nothing (a Play's
  * rule broken), the soft green tint for good news (a Strong matchup), or
  * the soft danger tint with deep red text for an error (v3 `.au-err`). Never
- * a filled banner.
+ * a filled banner. Its icon sits on the first line of its words, and spans a
+ * second row only when there is a title over a description: spanning one that
+ * isn't there would leave a gap under a single line.
  */
 const alertVariants = cva(
-  "group/alert copy-note relative grid w-full gap-0.5 rounded-sm px-4 py-3 text-left leading-normal has-data-[slot=alert-action]:relative has-data-[slot=alert-action]:pr-18 has-[>svg]:grid-cols-[auto_1fr] has-[>svg]:gap-x-2 *:[svg]:row-span-2 *:[svg]:translate-y-0.5 *:[svg:not([class*='size-'])]:size-4",
+  "group/alert copy-note relative grid w-full gap-0.5 rounded-sm px-4 py-3 text-left leading-normal has-data-[slot=alert-action]:relative has-data-[slot=alert-action]:pr-18 has-[>svg]:grid-cols-[auto_1fr] has-[>svg]:gap-x-2 has-[>[data-slot=alert-title]+[data-slot=alert-description]]:*:[svg]:row-span-2 *:[svg]:icon-first-line *:[svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {

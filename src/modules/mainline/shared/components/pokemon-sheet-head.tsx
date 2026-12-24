@@ -11,6 +11,8 @@ type PokemonSheetHeadProps = {
   actions?: ReactNode;
   /* The title block beside the art; it renders the sheet's own title. */
   children: ReactNode;
+  /* Its battle forms to look at (`useBattleFormPick`), over its actions. */
+  formMenu?: ReactNode;
   imageUrl: string | null;
   /*
    * `flush` fills a side sheet's or dialog's top edge to edge; `inset` is a
@@ -70,13 +72,14 @@ export const PokemonSheetArt = ({
 
 /*
  * v3 `.sh-head`: the head of every sheet about one Pokémon (its Collection
- * sheet, adding or editing it, a Plan's slot). Its art in one plain square
- * beside the title, all on the type's tint, so the sheet carries the
- * Pokémon's colour.
+ * sheet, looking at yours, adding or editing it, a Plan's slot), and of the
+ * panel beside the roster (`inset`). Its art in one plain square beside the
+ * title, all on the type's tint, so the sheet carries the Pokémon's colour.
  */
-const PokemonSheetHead = ({
+export const PokemonSheetHead = ({
   actions,
   children,
+  formMenu,
   imageUrl,
   layout,
   name,
@@ -96,7 +99,12 @@ const PokemonSheetHead = ({
         <PokemonSheetArt imageUrl={imageUrl} name={name} size={layout} />
         {children}
       </div>
-      {actions ? <div className="mt-4">{actions}</div> : null}
+      {formMenu || actions ? (
+        <div className="mt-4 grid justify-items-start gap-3">
+          {formMenu}
+          {actions ? <div className="w-full">{actions}</div> : null}
+        </div>
+      ) : null}
     </div>
   );
 };
@@ -106,7 +114,10 @@ const PokemonSheetHead = ({
  * title block beside the art, on the head's side or inset layout.
  */
 export const pokemonSheetHead = (
-  head: Pick<PokemonSheetHeadProps, "actions" | "imageUrl" | "name" | "type">,
+  head: Pick<
+    PokemonSheetHeadProps,
+    "actions" | "formMenu" | "imageUrl" | "name" | "type"
+  >,
 ): OverlayHead => {
   const renderHead: OverlayHead = (title, layout) => (
     <PokemonSheetHead {...head} layout={layout}>
