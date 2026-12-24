@@ -33,11 +33,12 @@ const map: RegionMap = {
   land: [],
   name: "Test",
   places: {
-    "far-cave": { at: [8, 8], kind: "spot" },
-    "first-town": { at: [1, 1], kind: "town" },
+    "far-cave": { at: [8, 8], kind: "spot", name: "Far Cave" },
+    "first-town": { at: [1, 1], kind: "town", name: "First Town" },
     "old-tower": { inside: "second-city", kind: "inside" },
     "route-1": {
       kind: "route",
+      name: "Route 1",
       roads: [
         [
           [1, 1],
@@ -45,11 +46,12 @@ const map: RegionMap = {
         ],
       ],
     },
-    "second-city": { at: [5, 1], kind: "town" },
+    "second-city": { at: [5, 1], kind: "town", name: "Second City" },
     "second-gym": { inside: "second-city", kind: "inside" },
   },
   slug: "test",
   trees: [],
+  versionGroupSlugs: [],
   waves: [],
 };
 

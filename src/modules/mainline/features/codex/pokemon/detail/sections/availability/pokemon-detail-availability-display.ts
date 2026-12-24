@@ -6,6 +6,8 @@ import {
 } from "@/modules/mainline/features/codex/pokemon/detail/utils/pokemon-detail-availability";
 import { getGameCoverImageUrl } from "@/modules/reference/features/games/data/game-images";
 import { getGameShortName } from "@/modules/reference/features/games/utils/game-display";
+import { findVersionGroupRegionMap } from "@/modules/reference/features/maps/data/region-maps";
+import type { RegionMap } from "@/modules/reference/features/maps/types";
 import type {
   Game,
   PokemonAvailabilitySummary,
@@ -30,16 +32,38 @@ export type PokemonDetailWhereToFindWay = {
   saidByPlaces: boolean;
 };
 
+/* One way a Pokémon is met at a place, as its parts. */
+export type PokemonDetailWhereToFindPlaceWay = {
+  /*
+   * What goes with the way, each on its own: its price ("230 coins"), which
+   * belongs to the way, then its levels ("Lv 3–5"), its condition ("Night")
+   * and, on an expansion's row, "Sword only".
+   */
+  facts: string[];
+  key: string;
+  /* Where the way stands among the ways: walking, water, special, given. */
+  order: number;
+  /* "Tall grass", "Game Corner prize". */
+  name: string;
+  /* The way's slug, which names its icon. */
+  slug: string;
+};
+
 /* One place the Pokémon is met in a game, in story order, with how and at what level. */
 export type PokemonDetailWhereToFindPlace = {
+  /* Each way met there as its parts, in the order of `ways`. */
+  finds: PokemonDetailWhereToFindPlaceWay[];
   /*
-   * Each way met there: "Tall grass, Lv 3–5", a condition in brackets
-   * ("Tall grass, Lv 3–5 (night)"); an expansion's version exclusive adds
-   * "Sword only".
+   * Each way met there in a line: "Tall grass, Lv 3–5", a condition in
+   * brackets ("Tall grass, Lv 3–5 (night)"), a price with the way it pays
+   * for ("Game Corner prize for 230 coins, Lv 15"); an expansion's version
+   * exclusive adds "Sword only".
    */
   ways: string[];
   key: string;
   label: string;
+  /* Its location's slug, which is its key on a region's map. */
+  slug: string;
 };
 
 /* One game of the group, or one of its expansions, and the ways to find the Pokémon there. */
@@ -53,6 +77,11 @@ export type PokemonDetailWhereToFindRow = {
   href: string | null;
   key: string;
   label: string;
+  /*
+   * The map the game is walked on, when there is one and a place of the
+   * row's is on it. Null for an expansion and for a game with no map yet.
+   */
+  map: RegionMap | null;
   /*
    * Said when `ways` is empty: "Not in this version" when the other game has
    * it (a version exclusive), "Not in the base game" when only an expansion does.
@@ -105,35 +134,60 @@ const getPlaces = (
 ): PokemonDetailWhereToFindPlace[] => {
   const places = new Map<
     number,
-    { label: string; storyOrder: number; ways: Map<string, string> }
+    {
+      finds: Map<
+        string,
+        { find: PokemonDetailWhereToFindPlaceWay; line: string }
+      >;
+      label: string;
+      slug: string;
+      storyOrder: number;
+    }
   >();
 
   for (const row of rows) {
     const place = places.get(row.location.id) ?? {
+      finds: new Map(),
       label: row.location.name,
+      slug: row.location.slug,
       storyOrder: row.storyOrder,
-      ways: new Map<string, string>(),
     };
-    const levels = formatLevels(
-      row.encounter.level_min,
-      row.encounter.level_max,
-    );
-    const condition = row.encounter.condition
-      ? ` (${row.encounter.condition.charAt(0).toLowerCase()}${row.encounter.condition.slice(1)})`
-      : "";
-    const wayLabel = [
-      `${levels ? `${row.way.name}, ${levels}` : row.way.name}${condition}`,
-      /* An expansion's row serves both versions: a version exclusive says so. */
-      row.game && !options.game
-        ? `${getGameShortName(row.game.name)} only`
-        : null,
-    ]
-      .filter(Boolean)
-      .join(", ");
     const wayKey = `${row.way.slug}:${row.game?.id ?? "all"}`;
 
-    if (!place.ways.has(wayKey)) {
-      place.ways.set(wayKey, wayLabel);
+    if (!place.finds.has(wayKey)) {
+      const { condition, price } = row.encounter;
+      const levels = formatLevels(
+        row.encounter.level_min,
+        row.encounter.level_max,
+      );
+      /* An expansion's row serves both versions: a version exclusive says so. */
+      const onlyGame =
+        row.game && !options.game
+          ? `${getGameShortName(row.game.name)} only`
+          : null;
+      const isSaid = (fact: string | null): fact is string => Boolean(fact);
+
+      place.finds.set(wayKey, {
+        find: {
+          facts: [price, levels, condition, onlyGame].filter(isSaid),
+          key: wayKey,
+          name: row.way.name,
+          order: row.way.sort_order,
+          slug: row.way.slug,
+        },
+        line: [
+          `${[price ? `${row.way.name} for ${price}` : row.way.name, levels]
+            .filter(isSaid)
+            .join(", ")}${
+            condition
+              ? ` (${condition.charAt(0).toLowerCase()}${condition.slice(1)})`
+              : ""
+          }`,
+          onlyGame,
+        ]
+          .filter(isSaid)
+          .join(", "),
+      });
     }
 
     places.set(row.location.id, place);
@@ -141,11 +195,17 @@ const getPlaces = (
 
   return [...places.entries()]
     .sort(([, first], [, second]) => first.storyOrder - second.storyOrder)
-    .map(([id, place]) => ({
-      ways: [...place.ways.values()],
-      key: `place-${id}`,
-      label: place.label,
-    }));
+    .map(([id, place]) => {
+      const finds = [...place.finds.values()];
+
+      return {
+        finds: finds.map((entry) => entry.find),
+        key: `place-${id}`,
+        label: place.label,
+        slug: place.slug,
+        ways: finds.map((entry) => entry.line),
+      };
+    });
 };
 
 /* The same way twice (one row per game, say) reads once. */
@@ -206,21 +266,9 @@ export const getPokemonDetailWhereToFindRows = ({
     : baseRows.length
       ? "Not in this version"
       : "Not in the base game";
-  const gameRows = versionGroup.games.map((game) => ({
-    cover: {
-      coverImageUrl: getGameCoverImageUrl(game),
-      gameName: game.name,
-      gameSlug: game.slug,
-    },
-    href: appRoutes.codexVersionGroup(
-      versionGroup.versionGroup.slug,
-      game.slug,
-    ),
-    key: `game-${game.id}`,
-    /* "Sword", not "Pokémon Sword": the card names games, never anything else. */
-    label: getGameShortName(game.name),
-    missingLabel,
-    places: getPlaces(
+  const regionMap = findVersionGroupRegionMap(versionGroup.versionGroup.slug);
+  const gameRows = versionGroup.games.map((game) => {
+    const places = getPlaces(
       encounters.filter((row) => {
         return (
           row.versionGroup.id === versionGroup.versionGroup.id &&
@@ -228,11 +276,32 @@ export const getPokemonDetailWhereToFindRows = ({
         );
       }),
       { game },
-    ),
-    ways: getDistinctWays(
-      baseRows.filter((row) => doesPokemonAvailabilityMatchGame(row, game)),
-    ),
-  }));
+    );
+
+    return {
+      cover: {
+        coverImageUrl: getGameCoverImageUrl(game),
+        gameName: game.name,
+        gameSlug: game.slug,
+      },
+      href: appRoutes.codexVersionGroup(
+        versionGroup.versionGroup.slug,
+        game.slug,
+      ),
+      key: `game-${game.id}`,
+      /* "Sword", not "Pokémon Sword": the card names games, never anything else. */
+      label: getGameShortName(game.name),
+      map:
+        regionMap && places.some((place) => place.slug in regionMap.places)
+          ? regionMap
+          : null,
+      missingLabel,
+      places,
+      ways: getDistinctWays(
+        baseRows.filter((row) => doesPokemonAvailabilityMatchGame(row, game)),
+      ),
+    };
+  });
   const expansionRows = versionGroup.expansions.flatMap((expansion) => {
     const ways = getDistinctWays(
       availability.filter((row) => getExpansionId(row) === expansion.id),
@@ -248,6 +317,7 @@ export const getPokemonDetailWhereToFindRows = ({
             href: null,
             key: `expansion-${expansion.id}`,
             label: expansion.name,
+            map: null,
             missingLabel,
             places,
             ways,
@@ -265,7 +335,7 @@ export const getPokemonDetailWhereToFindRows = ({
  */
 export type PokemonDetailWhereToFindCompactRow = Pick<
   PokemonDetailWhereToFindRow,
-  "key" | "missingLabel" | "places" | "ways"
+  "key" | "map" | "missingLabel" | "places" | "ways"
 > & {
   /* Who the row speaks for, in order: each game with its box and its page. */
   names: Pick<PokemonDetailWhereToFindRow, "cover" | "href" | "label">[];

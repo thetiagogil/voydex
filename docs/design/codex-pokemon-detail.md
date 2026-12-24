@@ -138,9 +138,15 @@ colour only.
 - Learnset: searchable, filterable moves with method, type, category, power,
   accuracy and PP for the group picked in its game switch.
 - Where to find: one row per game of each of the generation's groups, then
-  that group's expansions; a game without the Pokémon says "Not in this game"
-  (once the generation records it somewhere, so a data gap never reads as
-  the game lacking it).
+  that group's expansions, a thin line between every row; a game without the
+  Pokémon says "Not in this game" (once the generation records it somewhere,
+  so a data gap never reads as the game lacking it). A game whose map is
+  drawn ends in See on the map: a sheet with the map, the Pokémon's places
+  lit, and under it the places by how it is met: each way once, in the
+  ways' own order (walking, water with its rods together, special ways, then
+  what is given or bought), with its icon and how many places, then its places as choice chips with the level
+  and the price. Picking a chip shows its place in red and moves the map to
+  it, and picking a lit place marks its chips.
 
 On narrow screens, wide data rows become labelled stacked rows inside the same
 section. They must not widen the document or require page-level horizontal

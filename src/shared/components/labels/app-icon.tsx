@@ -5,6 +5,7 @@ import type { AppIconComponent } from "@/shared/domain/icons/app-icons";
 
 export {
   appIcons,
+  getWayIcon,
   type AppIconComponent,
 } from "@/shared/domain/icons/app-icons";
 

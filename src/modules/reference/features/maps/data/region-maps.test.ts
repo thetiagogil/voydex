@@ -1,8 +1,56 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+
 import { describe, expect, it } from "vitest";
 
 import { getDrawnMapPlace } from "./region-map-drawing";
 import { kantoMap } from "./kanto-map";
-import { findRegionMap, regionMaps } from "./region-maps";
+import {
+  findRegionMap,
+  findVersionGroupRegionMap,
+  getRegionMapPlaceNames,
+  regionMaps,
+} from "./region-maps";
+
+const seedsDir = path.join(
+  process.cwd(),
+  "database/seeds/02_reference/14_locations",
+);
+
+const readSeed = (file: string) =>
+  readFileSync(path.join(seedsDir, file), "utf8");
+
+/* Every location's name by its slug, as the seeds have them. */
+const seededNames = new Map(
+  [
+    ...readSeed("002_locations.sql").matchAll(
+      /\((\d+), \d+, '([^']+)', '((?:[^']|'')+)'\)/g,
+    ),
+  ].map((row) => [
+    row[2]!,
+    { id: row[1]!, name: row[3]!.replaceAll("''", "'") },
+  ]),
+);
+const seededSlugs = new Map(
+  [...seededNames].map(([slug, location]) => [location.id, slug]),
+);
+
+/*
+ * The slugs of every place a game has, wild ones too, as the seeds list
+ * them under the game's own comment ("-- rb").
+ */
+const getSeededPlaces = (versionGroupSlug: string) => {
+  const [, rows = ""] =
+    readSeed("003_location_version_groups.sql").match(
+      new RegExp(
+        `\\n  -- ${versionGroupSlug}\\n([\\s\\S]*?)(?:\\n  -- [a-z]|$)`,
+      ),
+    ) ?? [];
+
+  return [...rows.matchAll(/\((\d+), \d+, \d+\)/g)].map(
+    (row) => seededSlugs.get(row[1]!) ?? row[1]!,
+  );
+};
 
 /*
  * Every place each Kanto game's Story names (its roadmap's places and its
@@ -226,7 +274,41 @@ describe("findRegionMap", () => {
   });
 });
 
+describe("findVersionGroupRegionMap", () => {
+  it.each(["rb", "yellow", "lgpe"])("walks %s on Kanto's map", (slug) => {
+    expect(findVersionGroupRegionMap(slug)).toBe(kantoMap);
+  });
+
+  it.each(regionMaps.flatMap((map) => map.versionGroupSlugs))(
+    "has every place of %s, wild ones too",
+    (slug) => {
+      const places = getSeededPlaces(slug);
+      const map = findVersionGroupRegionMap(slug);
+
+      expect(places.length).toBeGreaterThan(0);
+      expect(places.filter((place) => !map?.places[place])).toEqual([]);
+    },
+  );
+
+  it("gives no map to a game Kanto's map lacks places of", () => {
+    expect(findVersionGroupRegionMap("frlg")).toBeNull();
+  });
+});
+
 describe("regionMaps", () => {
+  it.each(regionMaps.map((map) => [map.name, map] as const))(
+    "%s names every drawn place as its location is named",
+    (_name, map) => {
+      const names = getRegionMapPlaceNames(map);
+
+      expect(names.length).toBeGreaterThan(0);
+
+      for (const { name, slug } of names) {
+        expect(name, slug).toBe(seededNames.get(slug)?.name);
+      }
+    },
+  );
+
   it.each(regionMaps.map((map) => [map.name, map] as const))(
     "%s puts every place inside another in a drawn one",
     (_name, map) => {

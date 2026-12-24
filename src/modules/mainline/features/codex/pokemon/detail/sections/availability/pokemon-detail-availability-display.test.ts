@@ -7,6 +7,7 @@ import {
   type PokemonDetailWhereToFindRow,
 } from "@/modules/mainline/features/codex/pokemon/detail/sections/availability/pokemon-detail-availability-display";
 import type { PokemonDetailVersionGroupScope } from "@/modules/mainline/features/codex/pokemon/detail/types";
+import { kantoMap } from "@/modules/reference/features/maps/data/kanto-map";
 import type {
   EncounterWay,
   Game,
@@ -70,6 +71,7 @@ const met = (
     condition?: string;
     game?: Game | null;
     group?: VersionGroup;
+    price?: string;
   } = {},
 ): PokemonEncounterSummary => ({
   encounter: {
@@ -81,6 +83,7 @@ const met = (
     level_max: levels[1],
     level_min: levels[0],
     location_id: location.id,
+    price: options.price ?? null,
     species_id: 25,
     version_group_id: (options.group ?? swsh).id,
   } as PokemonEncounter,
@@ -111,10 +114,41 @@ describe("getPokemonDetailWhereToFindRows places", () => {
     });
 
     expect(rows[0]?.places).toEqual([
-      { key: "place-1", label: "Route 1", ways: ["Walking, Lv 2–5 (night)"] },
       {
+        finds: [
+          {
+            facts: ["Lv 2–5", "Night"],
+            key: "walking:all",
+            name: "Walking",
+            order: 1,
+            slug: "walking",
+          },
+        ],
+        key: "place-1",
+        label: "Route 1",
+        slug: "galar-1",
+        ways: ["Walking, Lv 2–5 (night)"],
+      },
+      {
+        finds: [
+          {
+            facts: ["Lv 10–14"],
+            key: "walking:all",
+            name: "Walking",
+            order: 1,
+            slug: "walking",
+          },
+          {
+            facts: ["Lv 20"],
+            key: "fishing-rod:all",
+            name: "Fishing Rod",
+            order: 3,
+            slug: "fishing-rod",
+          },
+        ],
         key: "place-4",
         label: "Route 4",
+        slug: "galar-4",
         ways: ["Walking, Lv 10–14", "Fishing Rod, Lv 20"],
       },
     ]);
@@ -170,14 +204,29 @@ describe("getPokemonDetailWhereToFindRows places", () => {
       "Shield",
       "The Isle of Armor",
     ]);
-    expect(rows[2]?.places).toEqual([
-      {
-        key: "place-40",
-        label: "Fields of Honor",
-        ways: ["In-game trade", "Raid dens, Lv 15–20, Sword only"],
-      },
+    expect(rows[2]?.places.map((row) => [row.label, row.ways])).toEqual([
+      ["Fields of Honor", ["In-game trade", "Raid dens, Lv 15–20, Sword only"]],
+    ]);
+    expect(rows[2]?.places[0]?.finds.map((find) => find.facts)).toEqual([
+      [],
+      ["Lv 15–20", "Sword only"],
     ]);
     expect(rows[2]?.ways).toEqual([]);
+  });
+
+  it("says what a prize or a bought Pokémon costs after its level", () => {
+    const prize = way(34, "prize", "Game Corner prize");
+    const rows = getPokemonDetailWhereToFindRows({
+      availability: [],
+      encounters: [met(10, route4, prize, 5, [15, 15], { price: "230 coins" })],
+      listWhenAbsent: true,
+      versionGroup: scope,
+    });
+
+    expect(rows[0]?.places[0]?.ways).toEqual([
+      "Game Corner prize for 230 coins, Lv 15",
+    ]);
+    expect(rows[0]?.places[0]?.finds[0]?.facts).toEqual(["230 coins", "Lv 15"]);
   });
 
   it("keeps a game with no place and no way as missing", () => {
@@ -191,6 +240,57 @@ describe("getPokemonDetailWhereToFindRows places", () => {
       [0, 0],
       [0, 0],
     ]);
+  });
+});
+
+describe("getPokemonDetailWhereToFindRows map", () => {
+  const yellow = versionGroup(2, "yellow", "Yellow");
+  const yellowScope: PokemonDetailVersionGroupScope = {
+    expansions: [],
+    games: [game(3, "yellow", "Pokémon Yellow")],
+    versionGroup: yellow,
+  };
+  const route5 = {
+    id: 60,
+    name: "Route 5",
+    region_id: 1,
+    slug: "kanto-route-5",
+  } as Location;
+
+  it("gives a game its map when a place of its is on it", () => {
+    const [row] = getPokemonDetailWhereToFindRows({
+      availability: [],
+      encounters: [met(1, route5, walking, 5, [7, 7], { group: yellow })],
+      listWhenAbsent: true,
+      versionGroup: yellowScope,
+    });
+
+    expect(row?.map).toBe(kantoMap);
+    expect(row?.places[0]?.slug).toBe("kanto-route-5");
+  });
+
+  it("gives no map to a game with no place to show on it", () => {
+    const [row] = getPokemonDetailWhereToFindRows({
+      availability: [],
+      listWhenAbsent: true,
+      versionGroup: yellowScope,
+    });
+
+    expect(row?.map).toBeNull();
+  });
+
+  it("gives no map to a game that has none yet, nor to an expansion", () => {
+    const rows = getPokemonDetailWhereToFindRows({
+      availability: [],
+      encounters: [
+        met(1, route4, walking, 5, [10, 14]),
+        met(5, fieldsOfHonor, raid, 1, [15, 20], { group: isleOfArmor }),
+      ],
+      listWhenAbsent: true,
+      versionGroup: scope,
+    });
+
+    expect(rows.map((row) => row.map)).toEqual([null, null, null]);
   });
 });
 
@@ -265,6 +365,7 @@ describe("getPokemonDetailCompactWhereToFindRows", () => {
     href: `/games/${label.toLowerCase()}`,
     key: `game-${label}`,
     label,
+    map: null,
     missingLabel: "Not in this version",
     places: [],
     ways: [],
@@ -278,8 +379,18 @@ describe("getPokemonDetailCompactWhereToFindRows", () => {
     saidByPlaces: true,
   };
   const route1 = {
+    finds: [
+      {
+        facts: ["Lv 2–5"],
+        key: "tall-grass:all",
+        name: "Tall grass",
+        order: 1,
+        slug: "tall-grass",
+      },
+    ],
     key: "place-1",
     label: "Route 1",
+    slug: "galar-route-1",
     ways: ["Tall grass, Lv 2–5"],
   };
   const names = (rows: PokemonDetailWhereToFindRow[]) =>

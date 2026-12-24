@@ -19,6 +19,7 @@ import {
   type PokemonDetailWhereToFindRow,
   type PokemonDetailWhereToFindWay,
 } from "@/modules/mainline/features/codex/pokemon/detail/sections/availability/pokemon-detail-availability-display";
+import { PokemonDetailWhereMapSheet } from "@/modules/mainline/features/codex/pokemon/detail/sections/availability/pokemon-detail-where-map-sheet";
 import { GameCover } from "@/modules/reference/features/games/components/game-cover";
 import {
   DetailSectionCard,
@@ -50,6 +51,8 @@ type PokemonDetailAvailabilityCardProps = {
   }[];
   /* `row` on a phone, where the entry lists its sections as rows that open. */
   layout?: DetailSectionLayout;
+  /* Whose places a game's map shows: "Abra". */
+  pokemonName: string;
   /* What it is read in, as in "Generation VIII". */
   scopeName: string;
 };
@@ -76,7 +79,7 @@ const WhereToFindWays = ({
   /* The first place Show all adds, which takes the focus Show all leaves. */
   placeToFocus?: { index: number; ref: RefObject<HTMLLIElement | null> };
   places: PokemonDetailWhereToFindPlace[];
-  /* Under the places: a phone's Show all. */
+  /* Under the places: a phone's Show all, then the game's See on the map. */
   placesEnd?: ReactNode;
   ways: PokemonDetailWhereToFindWay[];
 }) => (
@@ -134,10 +137,35 @@ const WhereToFindWays = ({
   </>
 );
 
-const WhereToFindRow = ({ row }: { row: PokemonDetailWhereToFindRow }) => (
+/* A game's See on the map, when its map is drawn and a place of its is on it. */
+const WhereToFindMap = ({
+  gameName,
+  pokemonName,
+  row,
+}: {
+  gameName: string;
+  pokemonName: string;
+  row: Pick<PokemonDetailWhereToFindRow, "map" | "places">;
+}) =>
+  row.map ? (
+    <PokemonDetailWhereMapSheet
+      gameName={gameName}
+      map={row.map}
+      places={row.places}
+      pokemonName={pokemonName}
+    />
+  ) : null;
+
+const WhereToFindRow = ({
+  pokemonName,
+  row,
+}: {
+  pokemonName: string;
+  row: PokemonDetailWhereToFindRow;
+}) => (
   <div
     className={cn(
-      "grid grid-cols-[3rem_minmax(0,1fr)] gap-x-3 gap-y-1.5 pt-4 first:pt-0 sm:grid-cols-[3rem_220px_minmax(0,1fr)] sm:gap-x-4",
+      "grid grid-cols-[3rem_minmax(0,1fr)] gap-x-3 gap-y-1.5 py-4 first:pt-0 last:pb-0 sm:grid-cols-[3rem_220px_minmax(0,1fr)] sm:gap-x-4",
       /* A game it isn't in steps back, as the other version's exclusives do. */
       !row.ways.length && !row.places.length && "step-back",
     )}
@@ -166,6 +194,13 @@ const WhereToFindRow = ({ row }: { row: PokemonDetailWhereToFindRow }) => (
       <WhereToFindWays
         missingLabel={row.missingLabel}
         places={row.places}
+        placesEnd={
+          <WhereToFindMap
+            gameName={row.label}
+            pokemonName={pokemonName}
+            row={row}
+          />
+        }
         ways={row.ways}
       />
     </dd>
@@ -177,8 +212,10 @@ const WhereToFindRow = ({ row }: { row: PokemonDetailWhereToFindRow }) => (
  * and the places across the card, so a place keeps to one line.
  */
 const CompactWhereToFindRow = ({
+  pokemonName,
   row,
 }: {
+  pokemonName: string;
   row: PokemonDetailWhereToFindCompactRow;
 }) => {
   const [showAllPlaces, setShowAllPlaces] = useState(false);
@@ -197,7 +234,7 @@ const CompactWhereToFindRow = ({
   return (
     <div
       className={cn(
-        "pt-4 first:pt-0",
+        "py-4 first:pt-0 last:pb-0",
         !row.ways.length && !row.places.length && "step-back",
       )}
     >
@@ -242,17 +279,24 @@ const CompactWhereToFindRow = ({
           }
           places={isCut ? row.places.slice(0, COMPACT_PLACE_COUNT) : row.places}
           placesEnd={
-            isCut ? (
-              <TextLink
-                standalone
-                /* A line among the places: its 44px tap reaches past it. */
-                className="-my-3 self-start"
-                onClick={() => setShowAllPlaces(true)}
-              >
-                Show all {row.places.length} places
-                <span className="sr-only"> in {label}</span>
-              </TextLink>
-            ) : null
+            <>
+              {isCut ? (
+                <TextLink
+                  standalone
+                  /* A line among the places: its 44px tap reaches past it. */
+                  className="-my-3 self-start"
+                  onClick={() => setShowAllPlaces(true)}
+                >
+                  Show all {row.places.length} places
+                  <span className="sr-only"> in {label}</span>
+                </TextLink>
+              ) : null}
+              <WhereToFindMap
+                gameName={label}
+                pokemonName={pokemonName}
+                row={row}
+              />
+            </>
           }
           ways={row.ways}
         />
@@ -270,11 +314,11 @@ export const PokemonDetailAvailabilityCard = ({
   compact = false,
   groups,
   layout,
+  pokemonName,
   scopeName,
 }: PokemonDetailAvailabilityCardProps) => {
   if (!compact) {
     const rows = groups.flatMap((group) => group.rows);
-    const gameGroups = groups.filter((group) => group.rows.length);
 
     return (
       <DetailSectionCard
@@ -283,14 +327,15 @@ export const PokemonDetailAvailabilityCard = ({
         aside={scopeName}
       >
         {rows.length ? (
-          <GameGroups
-            groups={gameGroups.map((group) => ({
-              key: group.rows[0]!.key,
-              rows: group.rows.map((row) => (
-                <WhereToFindRow key={row.key} row={row} />
-              )),
-            }))}
-          />
+          <GameRows>
+            {rows.map((row) => (
+              <WhereToFindRow
+                key={row.key}
+                pokemonName={pokemonName}
+                row={row}
+              />
+            ))}
+          </GameRows>
         ) : (
           <WhereToFindMissing scopeName={scopeName} />
         )}
@@ -312,13 +357,19 @@ export const PokemonDetailAvailabilityCard = ({
     ? compactGroups.filter((group) => !group.isOpen)
     : [];
   const rows = shownGroups.flatMap((group) => group.rows);
-  const toGameGroups = (list: typeof compactGroups) =>
-    list.map((group) => ({
-      key: group.rows[0]!.key,
-      rows: group.rows.map((row) => (
-        <CompactWhereToFindRow key={row.key} row={row} />
-      )),
-    }));
+  const toGameRows = (list: typeof compactGroups) => (
+    <GameRows>
+      {list.flatMap((group) =>
+        group.rows.map((row) => (
+          <CompactWhereToFindRow
+            key={row.key}
+            pokemonName={pokemonName}
+            row={row}
+          />
+        )),
+      )}
+    </GameRows>
+  );
 
   return (
     <DetailSectionCard
@@ -336,7 +387,7 @@ export const PokemonDetailAvailabilityCard = ({
       }
     >
       {rows.length ? (
-        <GameGroups groups={toGameGroups(shownGroups)} />
+        toGameRows(shownGroups)
       ) : (
         <WhereToFindMissing scopeName={scopeName} />
       )}
@@ -346,7 +397,7 @@ export const PokemonDetailAvailabilityCard = ({
           label={`Other ${scopeName} games`}
           className="mt-3"
         >
-          <GameGroups groups={toGameGroups(otherGroups)} />
+          {toGameRows(otherGroups)}
         </FoldSection>
       ) : null}
     </DetailSectionCard>
@@ -354,22 +405,11 @@ export const PokemonDetailAvailabilityCard = ({
 };
 
 /*
- * One block for each group of games (Sword and Shield with The Isle of
- * Armor and The Crown Tundra): an expansion is part of its games, never a
- * game of its own, so the thin line falls between groups only.
+ * Every game and expansion is its own row with a thin line before the next,
+ * so where one game's places end and the next one's begin is never a guess.
  */
-const GameGroups = ({
-  groups,
-}: {
-  groups: { key: string; rows: ReactNode[] }[];
-}) => (
-  <div className="divide-line divide-y">
-    {groups.map((group) => (
-      <dl key={group.key} className="py-4 first:pt-0 last:pb-0">
-        {group.rows}
-      </dl>
-    ))}
-  </div>
+const GameRows = ({ children }: { children: ReactNode }) => (
+  <dl className="divide-line divide-y">{children}</dl>
 );
 
 const WhereToFindMissing = ({ scopeName }: { scopeName: string }) => (

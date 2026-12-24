@@ -453,3 +453,11 @@ export const appIcons = {
     },
   },
 } as const;
+
+/*
+ * How a Pokémon is met (tall grass, a rod, a gift), by the way's slug: its
+ * own icon, or a place's pin for a way without one.
+ */
+export const getWayIcon = (waySlug: string): AppIconComponent =>
+  (appIcons.ways as Record<string, AppIconComponent>)[waySlug] ??
+  appIcons.product.location;

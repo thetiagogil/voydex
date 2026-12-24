@@ -47,6 +47,8 @@ export type RegionMapPlaceView = {
   id?: string;
   marks?: RegionMapMark[];
   name: string;
+  /* Only drawn, with its name: it opens nothing, so it is no button. */
+  plain?: boolean;
   /* Its location's slug, which is its key on the map. */
   slug: string;
   tags?: RegionMapTag[];
@@ -109,8 +111,11 @@ const share = (value: number, of: number) =>
  * own under the pointer or when it is opened.
  *
  * The drawing never gets smaller than it reads at (640px): in less room
- * (a phone) it opens centred on `here`, you drag it to move, and a round
- * button brings you back.
+ * (a phone) it opens centred on `here`, or with no `here` on the lit
+ * places, you drag it to move, and a round button brings you back.
+ * `shownSlug` moves it to a place picked outside it (in a list under the
+ * map). A `plain` place is only drawn, for a map that shows where things
+ * are and opens nothing else.
  */
 export const RegionMap = ({
   here = null,
@@ -122,6 +127,7 @@ export const RegionMap = ({
   opensSheet = false,
   places,
   selectedSlug,
+  shownSlug = null,
 }: {
   /* Where you are: its picture stands over that place, and a phone opens on it. */
   here?: { label: string; node: ReactNode; slug: string } | null;
@@ -137,6 +143,8 @@ export const RegionMap = ({
   /* The places you can open, in the order the keyboard walks them. */
   places: RegionMapPlaceView[];
   selectedSlug: string | null;
+  /* A place to bring into view when it changes: one picked in a list. */
+  shownSlug?: string | null;
 }) => {
   const viewport = useRef<HTMLDivElement>(null);
   const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
@@ -153,19 +161,43 @@ export const RegionMap = ({
   );
   const hereAt = here ? getDrawnMapPlace(map, here.slug) : null;
   const herePoint = hereAt ? getMapPlaceAnchor(hereAt.place).at : null;
-  const [hereX, hereY] = herePoint ?? [null, null];
   const lit = litSlugs?.size ? litSlugs : null;
   /* Lit roads wear their names while they are few enough to read apart. */
   const namesLit = (lit?.size ?? 0) <= maxNamedLit;
 
-  const centre = (behavior: ScrollBehavior) => {
+  /* The middle of the lit places, where the map opens with no `here`. */
+  const litMiddle = useMemo(() => {
+    const points = [...(lit ?? [])].flatMap((slug) => {
+      const drawn = getDrawnMapPlace(map, slug);
+
+      return drawn ? [getMapPlaceAnchor(drawn.place).at] : [];
+    });
+
+    if (!points.length) {
+      return null;
+    }
+
+    const xs = points.map(([x]) => x);
+    const ys = points.map(([, y]) => y);
+
+    return [
+      (Math.min(...xs) + Math.max(...xs)) / 2,
+      (Math.min(...ys) + Math.max(...ys)) / 2,
+    ] as const;
+  }, [lit, map]);
+  const [homeX, homeY] = herePoint ?? litMiddle ?? [null, null];
+
+  const centreOn = (
+    [pointX, pointY]: readonly [number, number],
+    behavior: ScrollBehavior,
+  ) => {
     const frame = viewport.current;
 
-    if (!frame || hereX === null || hereY === null) {
+    if (!frame) {
       return;
     }
 
-    const [x, y] = toSheet(map, [hereX, hereY]);
+    const [x, y] = toSheet(map, [pointX, pointY]);
 
     frame.scrollTo({
       behavior,
@@ -173,16 +205,32 @@ export const RegionMap = ({
       top: (y / mapSheet.height) * frame.scrollHeight - frame.clientHeight / 2,
     });
   };
+  const centre = (behavior: ScrollBehavior) => {
+    if (homeX !== null && homeY !== null) {
+      centreOn([homeX, homeY], behavior);
+    }
+  };
   const centreRef = useRef(centre);
+  const centreOnRef = useRef(centreOn);
 
   useEffect(() => {
     centreRef.current = centre;
+    centreOnRef.current = centreOn;
   });
 
-  /* Opens on where you are. */
+  /* Opens on where you are, or on the lit places. */
   useLayoutEffect(() => {
     centreRef.current("instant");
   }, [map]);
+
+  /* A place picked in a list comes into view. */
+  useEffect(() => {
+    const drawn = shownSlug ? getDrawnMapPlace(map, shownSlug) : null;
+
+    if (drawn) {
+      centreOnRef.current(getMapPlaceAnchor(drawn.place).at, "smooth");
+    }
+  }, [map, shownSlug]);
 
   useEffect(() => {
     const frame = viewport.current;
@@ -473,11 +521,27 @@ export const RegionMap = ({
                 )}
               </span>
             );
+            /* A town's or a cave's dot: filled once you've been there. */
+            const dot = (
+              <span
+                className={cn(
+                  "relative rounded-full transition-[scale,opacity] duration-150 group-hover/place:scale-125",
+                  paleClassName,
+                  place.kind === "town" ? "size-4.5" : "size-3.5",
+                  view.walked
+                    ? "bg-progress inset-ring-surface inset-ring-2"
+                    : "bg-surface inset-ring-dash inset-ring-[3px]",
+                  selected && "outline-action outline-[3px] outline-offset-2",
+                )}
+              >
+                {glow}
+              </span>
+            );
 
             return (
               <div key={view.slug} data-map-place={view.slug}>
                 {/* A road is a button along its whole length. */}
-                {box ? (
+                {box && !view.plain ? (
                   <button
                     id={view.id}
                     type="button"
@@ -520,14 +584,16 @@ export const RegionMap = ({
                     data-map-tag={view.slug}
                     className={cn(
                       "copy-mark pointer-events-none absolute z-10 grid min-h-6 place-items-center rounded-full px-2 whitespace-nowrap",
-                      anchor.along === "down"
-                        ? "translate-x-3 -translate-y-1/2"
-                        : "-translate-x-1/2 -translate-y-[calc(100%+0.625rem)]",
+                      anchor.along !== "down"
+                        ? "-translate-x-1/2 -translate-y-[calc(100%+0.625rem)]"
+                        : place.tagSide === "left"
+                          ? "-translate-x-[calc(100%+0.75rem)] -translate-y-1/2"
+                          : "translate-x-3 -translate-y-1/2",
                       selected
                         ? "bg-action text-white"
                         : "bg-surface text-link inset-ring-action/25 inset-ring",
                     )}
-                    style={toSheetShare(map, anchor.at)}
+                    style={toSheetShare(map, place.tagAt ?? anchor.at)}
                   >
                     {view.name}
                   </span>
@@ -574,6 +640,11 @@ export const RegionMap = ({
                     ) : null}
                     {isRoad ? (
                       <span className={cn("absolute", nameSide)}>{name}</span>
+                    ) : view.plain ? (
+                      <span className="relative grid place-items-center">
+                        {dot}
+                        <span className={cn("absolute", nameSide)}>{name}</span>
+                      </span>
                     ) : (
                       <button
                         id={view.id}
@@ -593,22 +664,7 @@ export const RegionMap = ({
                             : "relative grid place-items-center after:absolute after:-inset-2 pointer-coarse:after:-inset-3.5",
                         )}
                       >
-                        {marks.length ? null : (
-                          <span
-                            className={cn(
-                              "relative rounded-full transition-[scale,opacity] duration-150 group-hover/place:scale-125",
-                              paleClassName,
-                              place.kind === "town" ? "size-4.5" : "size-3.5",
-                              view.walked
-                                ? "bg-progress inset-ring-surface inset-ring-2"
-                                : "bg-surface inset-ring-dash inset-ring-[3px]",
-                              selected &&
-                                "outline-action outline-[3px] outline-offset-2",
-                            )}
-                          >
-                            {glow}
-                          </span>
-                        )}
+                        {marks.length ? null : dot}
                         {marks.length ? (
                           name
                         ) : (
