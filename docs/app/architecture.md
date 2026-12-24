@@ -469,7 +469,7 @@ the device:
   in IndexedDB. Every read and save goes through `src/platform/local-db`.
   `architecture:check` forbids `src/modules/mainline` and
   `src/features/settings` from importing `src/platform/supabase` at runtime;
-  Settings' account actions (email, password) are the one exception.
+  Settings' account actions (email, password, deletion) are the one exception.
 - **Game data** (`reference` and `tracking`) arrives as one versioned file per
   game, built from the seeds, plus a shared base file. The base installs when
   the device database first opens; a game downloads the first time something

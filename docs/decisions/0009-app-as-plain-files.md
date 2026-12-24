@@ -44,7 +44,8 @@ for good, never paying for other people's use.
   `/app/codex/pokemon/<game>/<species>` links stop working.
   Nobody else uses the app yet, so nothing redirects them.
 - Server Actions, Route Handlers, `cookies()`, `headers()` and the proxy are
-  not available. Anything that truly needs a server (account deletion,
-  scheduled jobs) goes to a Supabase Edge Function.
+  not available. Anything that truly needs a server (scheduled jobs) goes to a Supabase Edge
+  Function. Account deletion needed none: it is one database function
+  ([Security](../database/security.md)).
 - Supabase's Redirect URLs keep `/auth/callback`, which is now a page.
 - Vercel stays a fallback host: it serves the same `out/` folder.

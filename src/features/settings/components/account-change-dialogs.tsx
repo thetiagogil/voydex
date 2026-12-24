@@ -4,6 +4,7 @@ import { AccountFormDialog } from "@/features/settings/components/account-form-d
 import {
   changeEmailAction,
   changePasswordAction,
+  deleteAccountAction,
 } from "@/features/settings/client/account-changes";
 import { PasswordInput } from "@/shared/components/fields/password-input";
 import {
@@ -69,6 +70,49 @@ export const ChangePasswordDialog = () => (
             At least 6 characters
           </FieldDescription>
         )}
+      </Field>
+    )}
+  />
+);
+
+/*
+ * Delete account: says that everything goes, and asks for your password.
+ * Then you are logged out and `onDeleted` leads out
+ * of the app.
+ */
+export const DeleteAccountDialog = ({
+  onDeleted,
+}: {
+  onDeleted: () => Promise<void>;
+}) => (
+  <AccountFormDialog
+    tone="danger"
+    action={async (previousState, formData) => {
+      const result = await deleteAccountAction(previousState, formData);
+
+      if (result.status === "success") await onDeleted();
+
+      return result;
+    }}
+    title="Delete your account?"
+    description="Your account and everything you've saved in it are deleted for good, on all your devices. This can't be undone."
+    triggerLabel="Delete account"
+    cancelLabel="Keep it"
+    submitLabel="Delete account"
+    field={(error) => (
+      <Field data-invalid={error ? true : undefined}>
+        <FieldLabel htmlFor="delete-account-password">Your password</FieldLabel>
+        <PasswordInput
+          id="delete-account-password"
+          name="password"
+          autoComplete="current-password"
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? "delete-account-password-error" : undefined}
+          required
+        />
+        {error ? (
+          <FieldError id="delete-account-password-error">{error}</FieldError>
+        ) : null}
       </Field>
     )}
   />
