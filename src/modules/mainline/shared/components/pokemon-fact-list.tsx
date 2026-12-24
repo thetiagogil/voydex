@@ -46,7 +46,7 @@ export const PokemonFactValue = ({
   return (
     <>
       {icon}
-      <span className={cn("min-w-0", oneLine && "truncate leading-6")}>
+      <span className={cn("min-w-0", oneLine && "truncate py-0.5")}>
         {explains ? (
           <ExplanatoryTip
             content={
