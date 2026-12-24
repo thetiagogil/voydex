@@ -9,6 +9,9 @@
 -- the same location pages, cross-checked rod by rod against PokeAPI.
 -- Checked row by row against the games' own data on 2026-12-21: the pret
 -- pokeruby, pokefirered and pokeemerald wild tables and map scripts (#575).
+-- Roaming Pokémon (#580): the level and the game come from the games' own
+-- roamer set-up and set encounter lists. What sets each one free comes from
+-- the map scripts.
 -- ============================================================================
 -- File Scope
 -- ============================================================================

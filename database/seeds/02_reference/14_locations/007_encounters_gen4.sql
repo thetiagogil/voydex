@@ -11,6 +11,9 @@
 -- pokediamond, pokeplatinum and pokeheartgold encounter files (honey trees,
 -- GBA-slot, radio, Headbutt, Safari Zone and Bug-Catching Contest tables)
 -- and PKHeX's set encounter lists (#575).
+-- Roaming Pokémon (#580): the level and the game come from the games' own
+-- roamer set-up and set encounter lists. What sets each one free comes from
+-- the map scripts, and for Diamond / Pearl from a second source alone.
 -- ============================================================================
 -- File Scope
 -- ============================================================================

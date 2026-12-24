@@ -10,6 +10,9 @@
 -- read through PKHeX and PokeAPI, which agree on every place, Pokémon and
 -- level, and PKHeX's set encounter lists (#575). Rippling water counts
 -- under the way it takes: Surfing or the Super Rod.
+-- Roaming Pokémon (#580): the level and the game come from the games' own
+-- roamer set-up and set encounter lists. What sets each one free comes from
+-- a second source alone, not from the games' files.
 -- ============================================================================
 -- File Scope
 -- ============================================================================

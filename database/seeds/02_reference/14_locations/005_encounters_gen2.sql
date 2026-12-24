@@ -11,6 +11,9 @@
 -- pokegold and pokecrystal wild tables, each map's fishing group, the tree
 -- tables, the map scripts and the map tiles (#575). Route 45's Good and
 -- Super Rod give Lv 10, as its map's fishing group says.
+-- Roaming Pokémon (#580): the level and the game come from the games' own
+-- roamer set-up and set encounter lists. What sets each one free comes from
+-- the map scripts.
 -- ============================================================================
 -- File Scope
 -- ============================================================================

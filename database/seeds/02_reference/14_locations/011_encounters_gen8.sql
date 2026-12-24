@@ -20,6 +20,9 @@
 -- 2026-12-21: the sub-area tables and the set encounter list, read through
 -- PKHeX (#575), with Serebii's Hisui pages. A Pokémon sits at the sub-area
 -- the game names when you catch it.
+-- Roaming Pokémon (#580): the level and the game come from the games' own
+-- roamer set-up and set encounter lists. What sets each one free comes from
+-- a second source alone, not from the games' files.
 -- ============================================================================
 -- File Scope
 -- ============================================================================
