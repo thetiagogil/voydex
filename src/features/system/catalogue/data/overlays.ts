@@ -74,7 +74,7 @@ export const overlays: CatalogueFamily = {
       also: ["confirmation", "are you sure"],
       names: ["ConfirmDialog"],
       options: [
-        "`tone` `danger` (the soft red delete button) or `default` (the main button)",
+        "`tone` `danger` (a white button, wine words) or `default` (the main button)",
         '`cancelLabel`, "Keep it" unless told otherwise',
         "`icon` before the action's words",
         "a list of what it touches as `children`",
