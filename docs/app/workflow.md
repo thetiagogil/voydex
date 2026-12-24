@@ -150,7 +150,7 @@ Voydex until all six are done.
 | Supabase hosted           | The production database                      | Previews also point at it while the owner is the only user              | Approves migration releases |
 | Supabase Advisors         | Automatic security and speed checks          | Run in CI                                                               | Nothing                     |
 | Supabase Auth emails      | Password reset and email change emails       | Custom SMTP (a free sender) on our own domain; Soft Clay styling        | Approves the wording        |
-| Supabase Edge Functions   | Small server jobs                            | Export, account deletion, nightly backup                                | Nothing                     |
+| Supabase Edge Functions   | Small server jobs                            | Export, nightly backup                                                  | Nothing                     |
 | Sentry                    | Error tracking                               | Emails grouped errors with the failing line                             | Reads the email; agents fix |
 | Next.js `loading`/`error` | Skeleton and failure screens per route group | One per route group, in Soft Clay                                       | Nothing                     |
 | Next.js caching           | Remembering results between visits           | Reference data only, never user data                                    | Nothing                     |

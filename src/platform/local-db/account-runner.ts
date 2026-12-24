@@ -3,7 +3,14 @@
 import { useSyncExternalStore } from "react";
 
 import { createAccountBackups } from "@/platform/local-db/account-backups";
-import { ownDataStore } from "@/platform/local-db/device-copy";
+import {
+  deleteAccountOnline,
+  wasAccountDeleted,
+} from "@/platform/local-db/account-deletion";
+import {
+  forgetDeviceCopy,
+  ownDataStore,
+} from "@/platform/local-db/device-copy";
 import {
   type AccountBackupEntry,
   type AccountProgress,
@@ -365,6 +372,9 @@ const announce = () => {
   ownSave = false;
 };
 
+const isAccountDeleted = (userId: string) =>
+  wasAccountDeleted(getBrowserSupabaseClient(), { userId }).catch(() => false);
+
 const accountBackups = (userId: string) =>
   createAccountBackups(getBrowserSupabaseClient(), { userId });
 
@@ -428,13 +438,18 @@ const run = async ({
      * Just logged in: the device's own data goes aside (a copy, beside the
      * database), and the account's newest backup takes its place. Another
      * account's data left here (its session ended without Log out) gives
-     * way only when it has nothing that isn't in that account's backups.
+     * way only when it has nothing that isn't in that account's backups, or
+     * that account was deleted.
      */
     if (state.accountId !== userId) {
       opening = true;
       setOpenProblem(null);
 
-      if (state.accountId && (await hasUnsavedChanges(db))) {
+      if (
+        state.accountId &&
+        (await hasUnsavedChanges(db)) &&
+        !(await isAccountDeleted(state.accountId))
+      ) {
         throw new LocalDbError(
           "This device has changes from another account that aren't backed up yet. Log out, log in to that account so they back up, then log in here again.",
         );
@@ -668,6 +683,25 @@ export const bringOwnDataBackIfLeft = async () => {
   if (back) notifyLocalSave({ background: true });
 };
 
+const leavingListeners = new Set<() => void>();
+
+/*
+ * Runs `listener` once this device's data is cleared on the way out of the
+ * app (Log out, a deleted account, your data deleted), before any screen
+ * reads again; returns the way to stop.
+ */
+export const subscribeLeaving = (listener: () => void) => {
+  leavingListeners.add(listener);
+
+  return () => {
+    leavingListeners.delete(listener);
+  };
+};
+
+const announceLeaving = () => {
+  for (const listener of leavingListeners) listener();
+};
+
 /* A few tries for Log out's last backup: a race or a late save runs it again. */
 const logOutTries = 3;
 
@@ -692,6 +726,7 @@ const leave = async (userId: string, signOut: () => Promise<void>) => {
     await clearAccountData(db);
   }
 
+  announceLeaving();
   accountId = null;
   await signOut();
   /* If it can't come back now, it does the next time the app opens. */
@@ -751,6 +786,87 @@ export const logOutClean = (
  */
 export const logOutAnyway = (userId: string, signOut: () => Promise<void>) =>
   asAccount(userId, () => leave(userId, signOut));
+
+/*
+ * Deletes the account: its login and backups online, then, as Log out does,
+ * its data leaves this device and the device's own comes back. Throws with
+ * nothing changed on this device when the account couldn't be deleted. It
+ * ends once the device has saved it, so a reload can't bring the data back.
+ */
+export const deleteAccountAndLeave = (
+  userId: string,
+  signOut: () => Promise<void>,
+) =>
+  asAccount(userId, async () => {
+    await deleteAccountOnline(getBrowserSupabaseClient(), { userId });
+
+    try {
+      await leave(userId, signOut);
+    } catch (error) {
+      throw new LocalDbError(
+        "Your account is deleted, but its Plays are still on this device. Try again to remove them.",
+        { cause: error },
+      );
+    }
+
+    await forgetDeviceCopy().catch(() => undefined);
+    await waitForWrites().catch(() => undefined);
+  });
+
+/*
+ * Deletes everything you saved on this device, for a device used without an
+ * account: its own data, whatever still waits aside, and the copy from
+ * before the last update. It is a new device again, with the games it
+ * downloaded. An account keeps what it has online.
+ */
+export const deleteDeviceData = () =>
+  whilePaused(async () => {
+    const { db } = await openLocalDb();
+
+    await clearAccountData(db);
+    await ownDataStore.forget();
+    await forgetDeviceCopy();
+    announceLeaving();
+    announce();
+    await waitForWrites().catch(() => undefined);
+  });
+
+const leaveIfDeleted = async () => {
+  const { db } = await openLocalDb();
+  const { accountId: held } = await readDeviceAccount(db);
+
+  if (!held || !(await isAccountDeleted(held))) return false;
+
+  /* Logged in to another account meanwhile: opening that one replaces it. */
+  if (accountId !== null && accountId !== held) return false;
+
+  await asAccount(held, () =>
+    leave(held, async () => {
+      /* Its login is gone already, so only this browser signs out. */
+      await getBrowserSupabaseClient().auth.signOut({ scope: "local" });
+    }),
+  );
+  await forgetDeviceCopy().catch(() => undefined);
+  await waitForWrites().catch(() => undefined);
+
+  return true;
+};
+
+let lastLeave: Promise<unknown> = Promise.resolve();
+
+/*
+ * The account whose data is on this device may have been deleted from
+ * another one. If it was, its data leaves here too, as after Log out, and
+ * the answer is true. A login that only ran out keeps everything. One look
+ * at a time, so only the one that cleared the device answers true.
+ */
+export const leaveDeletedAccount = () => {
+  const look = lastLeave.then(leaveIfDeleted);
+
+  lastLeave = look.catch(() => undefined);
+
+  return look;
+};
 
 /*
  * Starts backing up for the signed-in account (opening it first, if this
