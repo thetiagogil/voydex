@@ -524,20 +524,23 @@ test.describe("Account backups: your Plays on every device, never merged", () =>
       await dialog.getByRole("button", { name: "Delete account" }).click();
       await page.waitForURL((url) => url.pathname === "/");
 
+      /* Watched from the start: the note is gone again after a few seconds. */
+      const told = Promise.all(
+        [second, third].map((device) =>
+          expect(device.getByText("This account was deleted")).toBeVisible({
+            timeout: 45_000,
+          }),
+        ),
+      );
+
       /* Still logged in: the next backup fails, and it finds out why. */
       await rename(second, "Too late");
       /* Its login ran out: it finds out as it opens. */
       await third.reload();
+      await told;
 
-      /* Side by side: the note is gone again after a few seconds. */
-      await Promise.all(
-        [second, third].map(async (device) => {
-          await expect(
-            device.getByText("This account was deleted"),
-          ).toBeVisible({ timeout: 30_000 });
-          await device.waitForURL((url) => url.pathname === "/");
-        }),
-      );
+      for (const device of [second, third])
+        await device.waitForURL((url) => url.pathname === "/");
 
       await second.goto("/app/plays", { waitUntil: "networkidle" });
       await expect(second.getByText(own)).toBeVisible(forTheAnswer);

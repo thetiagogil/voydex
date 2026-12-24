@@ -789,12 +789,7 @@ export const deleteAccountAndLeave = (
     await waitForWrites().catch(() => undefined);
   });
 
-/*
- * The account whose data is on this device may have been deleted from
- * another one. If it was, its data leaves here too, as after Log out, and
- * the answer is true. A login that only ran out keeps everything.
- */
-export const leaveDeletedAccount = async () => {
+const leaveIfDeleted = async () => {
   const { db } = await openLocalDb();
   const { accountId: held } = await readDeviceAccount(db);
 
@@ -812,6 +807,22 @@ export const leaveDeletedAccount = async () => {
   await waitForWrites().catch(() => undefined);
 
   return true;
+};
+
+let lastLeave: Promise<unknown> = Promise.resolve();
+
+/*
+ * The account whose data is on this device may have been deleted from
+ * another one. If it was, its data leaves here too, as after Log out, and
+ * the answer is true. A login that only ran out keeps everything. One look
+ * at a time, so only the one that cleared the device answers true.
+ */
+export const leaveDeletedAccount = () => {
+  const look = lastLeave.then(leaveIfDeleted);
+
+  lastLeave = look.catch(() => undefined);
+
+  return look;
 };
 
 /*
