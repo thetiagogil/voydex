@@ -12,6 +12,8 @@ const describeStep = (step: PrepareStep | null) => {
   switch (step?.step) {
     case "updating":
       return "Updating the data on this device. A copy is kept until it's done.";
+    case "carrying":
+      return "Bringing your data to the new version. This happens once.";
     case "base":
       return "Setting up Voydex on this device. This happens once.";
     case "game-data":
