@@ -250,7 +250,6 @@ export const readPlanBattleData = async ({
         learn_method_id: number;
         level_learned_at: number | null;
         move_id: number;
-        scope_operation: string;
         sort_order: number;
       }>(
         formIds,
@@ -258,7 +257,7 @@ export const readPlanBattleData = async ({
           reference
             .from("pokemon_learnsets")
             .select(
-              "form_id, game_id, learn_method_id, level_learned_at, move_id, scope_operation, sort_order",
+              "form_id, game_id, learn_method_id, level_learned_at, move_id, sort_order",
             )
             .in("form_id", ids)
             .eq("version_group_id", versionGroupId)
@@ -388,18 +387,8 @@ export const readPlanBattleData = async ({
       toFormId: edge.to_form_id,
     }));
   const methodById = byId(methodsResult.data ?? []);
-  const removed = new Set(
-    learnsets
-      .filter(
-        (row) =>
-          row.scope_operation === "remove" &&
-          (row.game_id === null || row.game_id === gameId),
-      )
-      .map((row) => `${row.form_id}:${row.move_id}`),
-  );
   const ownLearnset = learnsets.flatMap((row): PlanLearnsetRow[] =>
-    (row.game_id === null || row.game_id === gameId) &&
-    !removed.has(`${row.form_id}:${row.move_id}`)
+    row.game_id === null || row.game_id === gameId
       ? [
           {
             formId: row.form_id,
