@@ -150,6 +150,24 @@ export const getCollectibleGroupCounts = ({
   };
 };
 
+/* The game's collectibles as a select's options, each with how much is found. */
+export const getCollectibleGroupOptions = ({
+  groups,
+  stateByEntryId,
+}: {
+  groups: MainlinePlayCollectibleGroup[];
+  stateByEntryId: ReadonlyMap<number, boolean>;
+}) =>
+  groups.map((group) => {
+    const counts = getCollectibleGroupCounts({ group, stateByEntryId });
+
+    return {
+      description: `${counts.collectedCount} of ${counts.totalCount} found`,
+      label: group.name,
+      value: String(group.id),
+    };
+  });
+
 export const filterCollectibleEntries = ({
   entries,
   progressFilter,
