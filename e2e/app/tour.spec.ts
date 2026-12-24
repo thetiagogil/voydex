@@ -105,7 +105,12 @@ const walkTheTour = async (page: Page) => {
     [play("/progress/collectibles"), ["Collectibles", "Tick what you find"]],
     [
       play("/team"),
-      ["Add your Pokémon", "Open a Pokémon", "More about your team"],
+      [
+        "Add your Pokémon",
+        "Open a Pokémon",
+        "More about your team",
+        "Share it",
+      ],
     ],
     [play("/team/plan"), ["Follow a Plan"]],
     [

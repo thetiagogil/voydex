@@ -17,6 +17,14 @@ CREATE TABLE gameplay.mainline_plays (
     notes text,
     archived_at timestamptz,
     last_opened_at timestamptz,
+    story_tracking_enabled boolean NOT NULL DEFAULT TRUE,
+    pokedex_tracking_enabled boolean NOT NULL DEFAULT TRUE,
+    pokedex_mode text NOT NULL DEFAULT 'caught_and_seen',
+    collectibles_tracking_enabled boolean NOT NULL DEFAULT TRUE,
+    include_pokedex_in_completion boolean NOT NULL DEFAULT TRUE,
+    include_collectibles_in_completion boolean NOT NULL DEFAULT TRUE,
+    include_optional_pokedexes_in_completion boolean NOT NULL DEFAULT FALSE,
+    include_optional_pokedex_entries_in_completion boolean NOT NULL DEFAULT TRUE,
     created_at timestamptz NOT NULL DEFAULT NOW(),
     updated_at timestamptz NOT NULL DEFAULT NOW(),
     CONSTRAINT plays_game_version_group_fkey FOREIGN KEY (game_id, version_group_id) REFERENCES reference.games (id, version_group_id) ON UPDATE CASCADE ON DELETE RESTRICT,
@@ -27,7 +35,12 @@ CREATE TABLE gameplay.mainline_plays (
     CONSTRAINT plays_trainer_name_length_check CHECK (trainer_name IS NULL OR CHAR_LENGTH(BTRIM(trainer_name)) BETWEEN 1 AND 120),
     CONSTRAINT plays_completed_not_before_started_check CHECK (completed_on IS NULL OR started_on IS NULL OR completed_on >= started_on),
     CONSTRAINT plays_playtime_nonnegative_check CHECK (playtime_minutes IS NULL OR playtime_minutes >= 0),
-    CONSTRAINT plays_notes_length_check CHECK (notes IS NULL OR CHAR_LENGTH(BTRIM(notes)) BETWEEN 1 AND 10000)
+    CONSTRAINT plays_notes_length_check CHECK (notes IS NULL OR CHAR_LENGTH(BTRIM(notes)) BETWEEN 1 AND 10000),
+    CONSTRAINT plays_pokedex_mode_check CHECK (pokedex_mode IN ('caught_only', 'caught_and_seen')),
+    CONSTRAINT plays_collectibles_tracking_completion_check CHECK (collectibles_tracking_enabled OR NOT include_collectibles_in_completion),
+    CONSTRAINT plays_tracking_completion_check CHECK (pokedex_tracking_enabled OR NOT include_pokedex_in_completion),
+    CONSTRAINT plays_opt_dex_entries_requires_dex_completion_check CHECK (include_pokedex_in_completion OR NOT include_optional_pokedex_entries_in_completion),
+    CONSTRAINT plays_opt_dexes_requires_dex_completion_check CHECK (include_pokedex_in_completion OR NOT include_optional_pokedexes_in_completion)
 );
 
 -- Opening a Play only moves last_opened_at: it isn't a change to the Play.
@@ -64,3 +77,13 @@ COMMENT ON COLUMN gameplay.mainline_plays.version_group_id IS 'Stored with game_
 COMMENT ON COLUMN gameplay.mainline_plays.archived_at IS 'Archive marker separate from lifecycle status.';
 
 COMMENT ON COLUMN gameplay.mainline_plays.last_opened_at IS 'When the owner last opened the Play, for Home''s shelf order; setting it alone leaves updated_at and History untouched.';
+
+COMMENT ON COLUMN gameplay.mainline_plays.story_tracking_enabled IS 'When false, Story milestones are left out of the Play''s completion counts. Recorded progress is kept and returns when switched back on.';
+
+COMMENT ON COLUMN gameplay.mainline_plays.pokedex_mode IS 'caught_only tracks caught Pokémon; caught_and_seen tracks both. Recorded seen state is kept either way.';
+
+COMMENT ON COLUMN gameplay.mainline_plays.collectibles_tracking_enabled IS 'When false, collectible entries are left out of the Play''s completion counts and collectible tracking is off. Recorded progress is kept.';
+
+COMMENT ON COLUMN gameplay.mainline_plays.include_optional_pokedexes_in_completion IS 'When true, optional Pokedex scopes such as National or special post-game Pokedexes count toward completion. DLC Pokedexes are controlled by selected optional content scopes.';
+
+COMMENT ON COLUMN gameplay.mainline_plays.include_optional_pokedex_entries_in_completion IS 'When true, source-visible optional Pokedex entries count toward completion. Only meaningful when Pokedex completion is included.';

@@ -13,7 +13,6 @@ WITH ranked_rows AS (
         pokemon_availability.form_id,
         pokemon_availability.game_id,
         pokemon_availability.availability_method_id,
-        pokemon_availability.scope_operation,
         pokemon_availability.notes,
         pokemon_availability.created_at,
         ROW_NUMBER() OVER (PARTITION BY content_scope_closure.target_version_group_id,
@@ -39,5 +38,4 @@ SELECT
 FROM
     ranked_rows
 WHERE
-    ranked_rows.resolution_rank = 1
-    AND ranked_rows.scope_operation <> 'remove';
+    ranked_rows.resolution_rank = 1;

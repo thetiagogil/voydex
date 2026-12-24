@@ -31,6 +31,8 @@ const pageNotes: Record<string, readonly string[]> = {
   "/app/library": ["library"],
   "/app/planner": ["planner"],
   "/app/plans": ["plans"],
+  /* Saves a shared team and opens the Plan it became. */
+  "/app/plans/import": [],
   "/app/plans/plan": ["planner"],
   "/app/plays": ["app", "download"],
   "/app/plays/play": ["play", "play-overview"],

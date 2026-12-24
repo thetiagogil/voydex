@@ -10,15 +10,14 @@ WITH play_settings AS (
         mainline_plays.user_id,
         mainline_plays.game_id,
         mainline_plays.version_group_id,
-        COALESCE(mainline_play_settings.story_tracking_enabled, TRUE) AS story_tracking_enabled,
-        COALESCE(mainline_play_settings.collectibles_tracking_enabled, TRUE) AS collectibles_tracking_enabled,
-        COALESCE(mainline_play_settings.include_pokedex_in_completion, TRUE) AS include_pokedex_in_completion,
-        COALESCE(mainline_play_settings.include_collectibles_in_completion, TRUE) AS include_collectibles_in_completion,
-        COALESCE(mainline_play_settings.include_optional_pokedexes_in_completion, FALSE) AS include_optional_pokedexes_in_completion,
-        COALESCE(mainline_play_settings.include_optional_pokedex_entries_in_completion, TRUE) AS include_optional_pokedex_entries_in_completion
+        mainline_plays.story_tracking_enabled,
+        mainline_plays.collectibles_tracking_enabled,
+        mainline_plays.include_pokedex_in_completion,
+        mainline_plays.include_collectibles_in_completion,
+        mainline_plays.include_optional_pokedexes_in_completion,
+        mainline_plays.include_optional_pokedex_entries_in_completion
     FROM
         gameplay.mainline_plays
-        LEFT JOIN gameplay.mainline_play_settings ON mainline_play_settings.play_id = mainline_plays.id
 ),
 play_scopes AS (
     SELECT
@@ -27,13 +26,13 @@ play_scopes AS (
         play_settings.version_group_id
     FROM
         play_settings
-UNION ALL
-SELECT
-    mainline_play_optional_content_scopes.play_id,
-    mainline_play_optional_content_scopes.game_id,
-    mainline_play_optional_content_scopes.version_group_id
-FROM
-    gameplay.mainline_play_optional_content_scopes
+    UNION ALL
+    SELECT
+        mainline_play_optional_content_scopes.play_id,
+        mainline_play_optional_content_scopes.game_id,
+        mainline_play_optional_content_scopes.version_group_id
+    FROM
+        gameplay.mainline_play_optional_content_scopes
 ),
 eligible_milestones AS (
     SELECT DISTINCT
@@ -110,7 +109,7 @@ pokedex_counts AS (
     SELECT
         eligible_pokedex_species.play_id,
         COUNT(*) AS required_pokedex_species_count,
-        COUNT(mainline_play_pokedex_species_progress.species_id) FILTER (WHERE mainline_play_pokedex_species_progress.is_seen) AS seen_required_pokedex_species_count,
+        COUNT(mainline_play_pokedex_species_progress.species_id) AS seen_required_pokedex_species_count,
         COUNT(mainline_play_pokedex_species_progress.species_id) FILTER (WHERE mainline_play_pokedex_species_progress.is_caught) AS caught_required_pokedex_species_count
     FROM
         eligible_pokedex_species

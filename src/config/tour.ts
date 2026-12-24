@@ -73,6 +73,7 @@ export type TourTarget =
   | "team-add"
   | "team-card"
   | "team-plan-card"
+  | "team-share"
   | "team-plan-follow"
   | "team-views";
 

@@ -8,9 +8,9 @@ CREATE TABLE planning.mainline_team_plans (
     game_id integer NOT NULL,
     version_group_id integer NOT NULL,
     is_either_version boolean NOT NULL DEFAULT TRUE,
-    status_id integer NOT NULL REFERENCES planning.mainline_team_plan_statuses (id) ON UPDATE CASCADE ON DELETE RESTRICT DEFAULT 1,
     name text NOT NULL,
     notes text,
+    archived_at timestamptz,
     created_at timestamptz NOT NULL DEFAULT NOW(),
     updated_at timestamptz NOT NULL DEFAULT NOW(),
     CONSTRAINT team_plans_game_version_group_fkey FOREIGN KEY (game_id, version_group_id) REFERENCES reference.games (id, version_group_id) ON UPDATE CASCADE ON DELETE RESTRICT,
@@ -28,10 +28,6 @@ CREATE TRIGGER set_team_plans_updated_at
 
 CREATE INDEX team_plans_user_updated_at_idx ON planning.mainline_team_plans (user_id, updated_at DESC);
 
-CREATE INDEX team_plans_user_status_idx ON planning.mainline_team_plans (user_id, status_id);
-
-CREATE INDEX team_plans_status_idx ON planning.mainline_team_plans (status_id);
-
 CREATE INDEX team_plans_user_game_idx ON planning.mainline_team_plans (user_id, game_id);
 
 CREATE INDEX team_plans_game_version_group_idx ON planning.mainline_team_plans (game_id, version_group_id);
@@ -45,5 +41,7 @@ COMMENT ON TABLE planning.mainline_team_plans IS 'Reusable user-owned Pokémon t
 COMMENT ON COLUMN planning.mainline_team_plans.game_id IS 'The version the Plan is for, or the version group''s first game (kept for its cover) when it is for either. A Play of any game in the version group can follow it and checks against its own game.';
 
 COMMENT ON COLUMN planning.mainline_team_plans.is_either_version IS 'True when the Plan is for either game of its version group (the default); false when it is for game_id alone, whose version exclusives the Planner then reads.';
+
+COMMENT ON COLUMN planning.mainline_team_plans.archived_at IS 'When the Plan was archived, as a Play''s is. An archived Plan is read-only until it is restored.';
 
 COMMENT ON COLUMN planning.mainline_team_plans.version_group_id IS 'Stored with game_id so optional content and availability joins can use composite integrity.';

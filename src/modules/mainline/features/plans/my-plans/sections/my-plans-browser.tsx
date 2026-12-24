@@ -18,14 +18,8 @@ import {
 } from "@/modules/mainline/features/plans/my-plans/data/my-plans-model";
 import { CardMenuSlot } from "@/modules/mainline/shared/components/card-menu-slot";
 import { PlanActionsMenu } from "@/modules/mainline/features/plans/components/plan-actions-menu";
-import {
-  copyPlanLink,
-  sendPlanLink,
-} from "@/modules/mainline/features/plans/planner/client/send-plan-link";
-import {
-  getPlanSharePath,
-  toSavedPlanShare,
-} from "@/modules/mainline/features/plans/planner/utils/plan-share-code";
+import { toTeamShare } from "@/modules/mainline/features/plans/utils/plan-team-share";
+import { shareTeam } from "@/modules/mainline/shared/client/send-team-link";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
 import { TeamStrip } from "@/modules/mainline/shared/components/team-strip";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
@@ -134,30 +128,17 @@ const MyPlanCard = ({ plan }: { plan: MyPlan }) => {
           <PlanActionsMenu
             placement="card"
             plan={plan}
-            onShare={() => sharePlan(plan, isPhone)}
+            onShare={
+              plan.members.length
+                ? () =>
+                    shareTeam(toTeamShare(plan.gameId, plan.members), isPhone)
+                : undefined
+            }
           />
         </CardMenuSlot>
       </Card>
     </li>
   );
-};
-
-/*
- * Shares a Plan's link straight from its card: the phone's share sheet, or
- * the clipboard on a computer. The link carries its version and six Pokémon.
- */
-const sharePlan = (plan: MyPlan, isPhone: boolean) => {
-  const link = `${window.location.origin}${getPlanSharePath(
-    toSavedPlanShare(
-      plan.members.filter((member) => member.formSlug),
-      {
-        versionGameSlug: plan.gameSlug,
-        versionGroupSlug: plan.versionGroupSlug,
-      },
-    ),
-  )}`;
-
-  return isPhone ? sendPlanLink(link) : copyPlanLink(link);
 };
 
 /*

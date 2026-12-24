@@ -141,6 +141,11 @@ export const tourParts: readonly TourPart[] = [
         title: "More about your team",
         text: "Plan is the team you're aiming for. Analysis shows how this one holds up.",
       },
+      {
+        target: "team-share",
+        title: "Share it",
+        text: "Send your team as a link. Anyone can open it, without an account.",
+      },
     ],
   },
   {
