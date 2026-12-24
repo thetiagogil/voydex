@@ -63,12 +63,6 @@ INSERT INTO tracking.mainline_encounter_unlocks (
   (18, 2, NULL, NULL, 36, 53),
   -- Ground from level 41, step 55: caught with five badges
   (18, 2, NULL, NULL, 41, 55),
-  -- Ground from level 46, step 64: caught with six badges
-  (18, 2, NULL, NULL, 46, 64),
-  -- Ground from level 51, step 69: caught with seven badges
-  (18, 2, NULL, NULL, 51, 69),
-  -- Ground from level 56, step 71: caught with all eight badges
-  (18, 2, NULL, NULL, 56, 71),
   -- Cave from level 21, step 27: caught with one badge
   (18, 3, NULL, NULL, 21, 27),
   -- Cave from level 26, step 31: caught with two badges
@@ -147,8 +141,6 @@ INSERT INTO tracking.mainline_encounter_unlocks (
   (18, 9, NULL, NULL, 46, 64),
   -- In the sky from level 51, step 69: caught with seven badges
   (18, 9, NULL, NULL, 51, 69),
-  -- In the sky from level 56, step 71: caught with all eight badges
-  (18, 9, NULL, NULL, 56, 71),
   -- Berry trees from level 21, step 27: caught with one badge
   (18, 21, NULL, NULL, 21, 27),
   -- Berry trees from level 26, step 31: caught with two badges

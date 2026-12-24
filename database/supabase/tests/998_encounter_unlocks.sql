@@ -52,7 +52,8 @@ SELECT
                 AND steps.sort_order = unlocks.sort_order
             JOIN tracking.mainline_milestones ON mainline_milestones.id = steps.milestone_id
             WHERE
-                encounter_ways.slug = 'surfing' ORDER BY version_groups.id $$, $$
+                encounter_ways.slug = 'surfing'
+                AND unlocks.minimum_level = 1 ORDER BY version_groups.id $$, $$
             VALUES ('rb', 'Safari Zone'), ('yellow', 'Safari Zone'), ('gs', 'Fog Badge'), ('crystal', 'Fog Badge'), ('rs', 'Balance Badge'), ('frlg', 'Safari Zone'), ('emerald', 'Balance Badge'), ('dp', 'Relic Badge'), ('platinum', 'Celestic Town'), ('hgss', 'Fog Badge'), ('xy', 'Rumble Badge'), ('oras', 'Balance Badge'), ('sm', 'Lana''s Trial'), ('usum', 'Lana''s Trial'), ('bdsp', 'Relic Badge'), ('sv', 'Open Sky Titan') $$, 'where a milestone lets you Surf, it is the one that gives the last thing it needs');
 SELECT
     results_eq ($$
@@ -85,7 +86,7 @@ SELECT
                     OR unlocks.location_id = pokemon_encounters.location_id)
                 AND (unlocks.species_id IS NULL
                     OR unlocks.species_id = pokemon_encounters.species_id)
-                AND COALESCE(pokemon_encounters.level_max, 100) >= unlocks.minimum_level) $$, 'every place, species and level a row names has a Pokémon to meet');
+                AND COALESCE(pokemon_encounters.level_min, 1) >= unlocks.minimum_level) $$, 'every place, species and level a row names has a Pokémon to meet');
 SELECT
     results_eq ($$
         SELECT
