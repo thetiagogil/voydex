@@ -1,10 +1,8 @@
-import { useState } from "react";
+"use client";
 
-import type { MainlinePlayTeamMember } from "@/modules/mainline/features/plays/shared/types";
-import {
-  getPlayTeamMemberImageUrl,
-  getPlayTeamMemberName,
-} from "@/modules/mainline/features/plays/shared/utils/play-team-member-display";
+import { useState, type ReactNode } from "react";
+
+import type { BattleFormPokemon } from "@/modules/mainline/shared/types";
 import {
   PokemonFormMenu,
   toPokemonFormOption,
@@ -23,44 +21,37 @@ const isMissingGigantamaxFactor = (form: MemberBattleForm) =>
   form.mechanic === battleFormMechanics.dynamax && form.warning !== null;
 
 /*
- * Which battle form a member's profile shows, and the form menu that picks
- * it: "Base", then each battle form by its own name, with its mechanic as
- * the quieter line. The pick belongs to one member: selecting another
- * shows its stored form. The caller places the menu: on the art in the wide
- * panel, in the sheet's top bar on phones. Null menu when it has no battle
+ * Which battle form a Pokémon's sheet or panel shows, and the form menu that
+ * picks it, the same on your team and on a Plan: "Base", then each battle
+ * form by its own name, with its mechanic as the quieter line. It only
+ * looks: the Pokémon itself stays as it is. Null menu when it has no battle
  * form here.
  */
 export const useBattleFormPick = (
-  member: MainlinePlayTeamMember | null,
+  pokemon: BattleFormPokemon | null,
   battle: MemberBattle | null,
-): {
-  battleForm: MemberBattleForm | null;
-  renderFormMenu: (className?: string) => React.ReactNode;
-} => {
+): { battleForm: MemberBattleForm | null; formMenu: ReactNode } => {
   const [picked, setPicked] = useState<{
     formSlug: string;
-    memberId: string | null;
+    key: string;
   } | null>(null);
   const battleForm =
-    member && picked?.memberId === member.play_pokemon_id
+    pokemon && picked?.key === pokemon.key
       ? (battle?.forms.find((form) => form.slug === picked.formSlug) ?? null)
       : null;
 
-  const renderFormMenu = (className?: string) =>
-    member && battle?.forms.length ? (
+  const formMenu =
+    pokemon && battle?.forms.length ? (
       <PokemonFormMenu
         ariaLabel="Battle form"
-        className={className}
         value={battleForm?.slug ?? baseFormValue}
-        onValueChange={(formSlug) =>
-          setPicked({ formSlug, memberId: member.play_pokemon_id })
-        }
+        onValueChange={(formSlug) => setPicked({ formSlug, key: pokemon.key })}
         options={[
           toPokemonFormOption({
-            imageUrl: getPlayTeamMemberImageUrl(member, "sm"),
+            imageUrl: pokemon.imageUrl,
             label: "Base",
-            name: getPlayTeamMemberName(member),
-            typeSlugs: [member.primaryType?.slug, member.secondaryType?.slug],
+            name: pokemon.name,
+            typeSlugs: pokemon.typeSlugs,
             value: baseFormValue,
           }),
           ...battle.forms.map((form) => {
@@ -71,10 +62,7 @@ export const useBattleFormPick = (
                 description: noFactor
                   ? "Needs the Gigantamax Factor"
                   : getBattleFormMechanicNote(form),
-                imageUrl: getPlayTeamMemberImageUrl(
-                  { ...member, form_name: form.name, form_slug: form.slug },
-                  "sm",
-                ),
+                imageUrl: pokemon.getFormImageUrl(form),
                 label: form.label,
                 name: form.name,
                 typeSlugs: [form.primaryType?.slug, form.secondaryType?.slug],
@@ -87,5 +75,5 @@ export const useBattleFormPick = (
       />
     ) : null;
 
-  return { battleForm, renderFormMenu };
+  return { battleForm, formMenu };
 };

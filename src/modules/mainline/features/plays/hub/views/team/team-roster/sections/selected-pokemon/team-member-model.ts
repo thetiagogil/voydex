@@ -8,11 +8,7 @@ import {
   supportsGameMechanic,
   type GameMechanicsProfile,
 } from "@/modules/reference/features/games/domain/game-mechanics";
-import type {
-  BattleStatKey,
-  MemberBattleForm,
-  MemberBattleMove,
-} from "@/modules/reference/features/pokemon/data/battle-mechanics";
+import type { MemberBattleForm } from "@/modules/reference/features/pokemon/data/battle-mechanics";
 
 import type { PokemonFact } from "@/modules/mainline/shared/components/pokemon-fact-list";
 import type { MoveRowMove } from "@/modules/reference/features/moves/components/move-rows";
@@ -21,10 +17,7 @@ import { getTeamMemberIdentity } from "../../utils/team-member-display";
 
 export type TeamMove = MoveRowMove;
 
-export type TeamMemberFact = PokemonFact & {
-  /* Where and at what level you met it: a row of its own, as in the editor. */
-  section?: "met";
-};
+export type TeamMemberFact = PokemonFact;
 
 const notRecorded = (
   label: string,
@@ -45,14 +38,32 @@ export const canEditTeamMember = (member: MainlinePlayTeamMember) =>
   member.roster_state_slug === "active" ||
   member.roster_state_slug === "reserve";
 
+/* In a battle form it reads as that form, say "Mega Venusaur" at "Lv. 50". */
+export const getShownTeamMember = (
+  member: MainlinePlayTeamMember,
+  battleForm: MemberBattleForm | null,
+): MainlinePlayTeamMember =>
+  battleForm
+    ? {
+        ...member,
+        form_name: battleForm.name,
+        form_slug: battleForm.slug,
+        is_default_form: false,
+      }
+    : member;
+
 /*
  * Under the name: who it is and its level. Its gender follows as a symbol
  * (`getTeamMemberGender`), and where it sits as a badge
  * (`getTeamMemberPosition`); its slot shows on the roster itself.
  */
-export const getTeamMemberMeta = (member: MainlinePlayTeamMember): string[] =>
+export const getTeamMemberMeta = (
+  member: MainlinePlayTeamMember,
+  battleForm: MemberBattleForm | null = null,
+): string[] =>
   [
-    getTeamMemberIdentity(member),
+    /* A battle form's name says its species too. */
+    battleForm?.name ?? getTeamMemberIdentity(member),
     member.level ? `Lv. ${member.level}` : null,
   ].filter((fact) => fact !== null);
 
@@ -80,54 +91,32 @@ export const getTeamMemberGender = (
     ? member.gender
     : null;
 
-const battleStatLabels: Record<BattleStatKey, string> = {
-  attack: "Atk",
-  defense: "Def",
-  hp: "HP",
-  specialAttack: "Sp. Atk",
-  specialDefense: "Sp. Def",
-  speed: "Speed",
-};
-
-/* "Atk +46, Def +33, Sp. Atk +21": what a battle form changes. */
-export const formatBattleStatChanges = (
-  changes: MemberBattleForm["statChanges"],
-): string | null =>
-  changes.length
-    ? changes
-        .map(
-          ({ change, key }) =>
-            `${battleStatLabels[key]} ${change > 0 ? "+" : "−"}${Math.abs(change)}`,
-        )
-        .join(", ")
-    : null;
-
-/* Moves a battle mechanic turns into others, each saying where it came from. */
-export const getBattleMoves = (moves: MemberBattleMove[]): TeamMove[] =>
-  moves.map((move, index) => ({
-    category: null,
-    detail: `From ${move.fromMoveName}`,
-    effect: null,
-    name: move.move.name,
-    position: index + 1,
-    type: move.move.type,
-  }));
-
 /*
- * Only what the game has, in the edit sheet's order: nature, ability, held
- * item, Poké Ball and Tera Type, then where you met it and at what level
- * ("Slumbering Weald at Lv. 5", `section: "met"`, a row of its own). Whether
- * it can Gigantamax shows on the form menu, not here. In a battle form the ability is the form's
- * own and its stat changes join the facts.
+ * Only what the game has, in the order of the fields that change them
+ * (`PokemonFields`): ability, nature, held item, Tera Type, Poké Ball, then
+ * where you met it and at what level ("Slumbering Weald at Lv. 5"). Its
+ * gender and shine are in the head, and what a battle form changes is its
+ * own note (`BattleFormNote`): these stay the Pokémon's own.
  */
 export const getTeamMemberFacts = (
   member: MainlinePlayTeamMember,
   mechanics: GameMechanicsProfile,
-  battleForm: MemberBattleForm | null = null,
 ): TeamMemberFact[] => {
   const facts: TeamMemberFact[] = [];
 
   // Every fact the game supports keeps its place, recorded or not.
+  if (supportsGameMechanic(mechanics, gameMechanics.abilities)) {
+    facts.push(
+      member.ability_name
+        ? {
+            detail: member.abilityEffectSummary,
+            label: "Ability",
+            value: member.ability_name,
+          }
+        : notRecorded("Ability"),
+    );
+  }
+
   if (supportsGameMechanic(mechanics, gameMechanics.natures)) {
     facts.push(
       member.nature_name
@@ -141,26 +130,6 @@ export const getTeamMemberFacts = (
             value: member.nature_name,
           }
         : notRecorded("Nature"),
-    );
-  }
-
-  const hasAbilities = supportsGameMechanic(mechanics, gameMechanics.abilities);
-
-  if (hasAbilities && battleForm?.abilityName) {
-    facts.push({
-      detail: null,
-      label: "Ability",
-      value: battleForm.abilityName,
-    });
-  } else if (hasAbilities) {
-    facts.push(
-      member.ability_name
-        ? {
-            detail: member.abilityEffectSummary,
-            label: "Ability",
-            value: member.ability_name,
-          }
-        : notRecorded("Ability"),
     );
   }
 
@@ -181,17 +150,6 @@ export const getTeamMemberFacts = (
     );
   }
 
-  facts.push(
-    member.ball_item_name
-      ? {
-          detail: null,
-          item: { kind: "ball", slug: member.ballItemSlug },
-          label: "Poké Ball",
-          value: member.ball_item_name,
-        }
-      : { ...notRecorded("Poké Ball"), item: { kind: "ball", slug: null } },
-  );
-
   if (supportsGameMechanic(mechanics, gameMechanics.terastal)) {
     facts.push(
       member.tera_type_name || member.fixed_tera_type_name
@@ -204,13 +162,16 @@ export const getTeamMemberFacts = (
     );
   }
 
-  const statChanges = battleForm
-    ? formatBattleStatChanges(battleForm.statChanges)
-    : null;
-
-  if (statChanges) {
-    facts.push({ detail: null, label: "Stat changes", value: statChanges });
-  }
+  facts.push(
+    member.ball_item_name
+      ? {
+          detail: null,
+          item: { kind: "ball", slug: member.ballItemSlug },
+          label: "Poké Ball",
+          value: member.ball_item_name,
+        }
+      : { ...notRecorded("Poké Ball"), item: { kind: "ball", slug: null } },
+  );
 
   const metLevel = member.met_level ? `Lv. ${member.met_level}` : null;
 
@@ -219,14 +180,13 @@ export const getTeamMemberFacts = (
       ? {
           detail: null,
           label: "Met location",
-          section: "met",
           value: member.met_location_label
             ? [member.met_location_label, metLevel ? `at ${metLevel}` : null]
                 .filter(Boolean)
                 .join(" ")
             : `At ${metLevel}`,
         }
-      : { ...notRecorded("Met location"), section: "met" },
+      : notRecorded("Met location"),
   );
 
   return facts;
@@ -246,8 +206,8 @@ export const getCompactTeamMemberFacts = (
   return {
     ...getCompactPokemonFacts(facts),
     met:
-      facts.find((fact) => fact.section === "met" && !fact.empty)?.value ??
-      null,
+      facts.find((fact) => fact.label === "Met location" && !fact.empty)
+        ?.value ?? null,
   };
 };
 

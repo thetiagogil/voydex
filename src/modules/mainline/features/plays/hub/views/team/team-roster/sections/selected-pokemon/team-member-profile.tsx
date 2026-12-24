@@ -1,208 +1,86 @@
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 
-import { StatusBadge } from "@/shared/components/labels/status-badge";
-import { Badge } from "@/shared/components/ui/badge";
 import type { MainlinePlayTeamMember } from "@/modules/mainline/features/plays/shared/types";
 import {
-  getPlayTeamMemberImageUrl,
-  getPlayTeamMemberName,
-} from "@/modules/mainline/features/plays/shared/utils/play-team-member-display";
+  BattleFormNote,
+  BattleMovesSection,
+} from "@/modules/mainline/shared/components/battle-form-note";
 import { PokemonFactList } from "@/modules/mainline/shared/components/pokemon-fact-list";
-import type { GameMechanicsProfile } from "@/modules/reference/features/games/domain/game-mechanics";
+import {
+  gameMechanics,
+  supportsGameMechanic,
+  type GameMechanicsProfile,
+} from "@/modules/reference/features/games/domain/game-mechanics";
+import { MoveRows } from "@/modules/reference/features/moves/components/move-rows";
 import type {
   MemberBattle,
   MemberBattleForm,
 } from "@/modules/reference/features/pokemon/data/battle-mechanics";
-import { GenderIcon } from "@/modules/reference/features/pokemon/components/gender-icon";
-import { PokemonTypeList } from "@/modules/reference/features/pokemon/components/pokemon-type-list";
-import { getPokemonTypeCssVariables } from "@/modules/reference/features/pokemon/components/pokemon-type-styles";
-import { isPokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
-import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
-import { FallbackImage } from "@/shared/components/labels/fallback-image";
-import { Alert, AlertDescription } from "@/shared/components/ui/alert";
-import { cn } from "@/shared/utils/cn";
+import { SheetSection } from "@/shared/components/overlays/sheet-section";
 
+import { getTeamMemberFacts, getTeamMoves } from "./team-member-model";
 import {
-  getBattleMoves,
-  getTeamMemberFacts,
-  getTeamMemberGender,
-  getTeamMemberMeta,
-  getTeamMemberPosition,
-  getTeamMoves,
-} from "./team-member-model";
-import { TeamMemberMoves } from "./team-member-moves";
-import { FactRow } from "@/shared/components/surfaces/fact-row";
-
-/* The name is the panel's heading: an h3 on the page, drawn but hidden from readers in a sheet, which names itself. */
-export const teamMemberNameClassName = "title-page wrap-break-word";
+  TeamMemberMoments,
+  type TeamMemberMomentsData,
+} from "./team-member-moments";
 
 /*
- * The selected Pokémon: its art on the type's tint (lively), with the shiny
- * tag top left and its actions top right, then a quiet record of who it is,
- * what it knows and where you met it. Where the game has battle forms, a
- * form menu on its art shows one (Mega, Primal, Gigantamax): the art, types,
- * ability and moves become the form's, with a note when what it holds or
- * knows can't reach it. The member itself stays its stored form.
+ * What a Pokémon of yours has recorded, to read: the same parts in the same
+ * order as the fields that change them (`PokemonFields`), under the same
+ * head. Beside the roster, and in its sheet's view.
  */
 export const TeamMemberProfile = ({
-  actions,
-  battle = null,
-  battleForm = null,
-  formMenu,
+  battle,
+  battleForm,
   mechanics,
   member,
+  moments,
   notice,
-  title,
-  toolbar,
 }: {
-  /* Icon buttons in the art's top right corner (Edit, Open in Codex). */
-  actions?: ReactNode;
   /* Its battle forms and Z-Moves in this game; null when it has none. */
-  battle?: MemberBattle | null;
+  battle: MemberBattle | null;
   /* The battle form it shows (`useBattleFormPick`); null for its own. */
-  battleForm?: MemberBattleForm | null;
-  /* The form menu, in the art's bottom right corner. */
-  formMenu?: ReactNode;
-  /*
-   * Under the art in place of `actions` and `formMenu`, such as in a phone's
-   * sheet, where the close button sits over the art's corner.
-   */
-  toolbar?: ReactNode;
+  battleForm: MemberBattleForm | null;
   mechanics: GameMechanicsProfile;
   member: MainlinePlayTeamMember;
-  /* A note under its types, such as the rules it breaks. */
+  /* Its latest moments; null for a member the Roster read none for. */
+  moments: TeamMemberMomentsData | null;
+  /* A note over its details, such as the rules it breaks. */
   notice?: ReactNode;
-  title: ReactNode;
 }) => {
-  // In a battle form it reads as that form, say "Mega Venusaur" at "Lv. 50".
-  const shown: MainlinePlayTeamMember = battleForm
-    ? {
-        ...member,
-        form_name: battleForm.name,
-        form_slug: battleForm.slug,
-        is_default_form: false,
-      }
-    : member;
-  const types = battleForm ?? member;
-  const imageUrl = getPlayTeamMemberImageUrl(shown, "art");
-  const primaryType =
-    types.primaryType && isPokemonTypeSlug(types.primaryType.slug)
-      ? types.primaryType.slug
-      : null;
-  const facts = getTeamMemberFacts(member, mechanics, battleForm);
-  const gender = getTeamMemberGender(member, mechanics);
-  const moves = battleForm?.maxMoves
-    ? getBattleMoves(battleForm.maxMoves)
-    : getTeamMoves(member.moves);
-  const zMoves = battle?.zCrystal && !battleForm ? battle.zMoves : null;
+  const movesId = useId();
+  const facts = getTeamMemberFacts(member, mechanics);
+  const moves = getTeamMoves(member.moves);
 
   return (
-    <div style={getPokemonTypeCssVariables(primaryType)} className="min-w-0">
-      <div
-        className={cn(
-          "type-tint relative -mx-2 -mt-1.5 grid h-62.5 place-items-center overflow-hidden rounded-lg",
-          toolbar ? "mb-3" : "mb-4.5",
-        )}
-      >
-        <span
-          aria-hidden
-          className="absolute size-52.5 rounded-full bg-white/55"
-        />
-        {member.is_shiny ? (
-          <Badge
-            variant="paper"
-            size="md"
-            className="type-ink absolute top-3.5 left-3.5 z-10"
-          >
-            <AppIcon icon={appIcons.product.shiny} />
-            Shiny
-          </Badge>
-        ) : null}
-        {actions ? (
-          <div className="absolute top-3 right-3 z-10">{actions}</div>
-        ) : null}
-        {formMenu ? (
-          <div className="absolute right-3 bottom-3 z-10">{formMenu}</div>
-        ) : null}
-        <FallbackImage
-          /* The panel is about it: its words say all a tip would. */
-          data-no-pokemon-tip="subject"
-          src={imageUrl}
-          name={getPlayTeamMemberName(member)}
-          fallback="badge"
-          className="relative size-42.5 sm:size-55"
-        />
-      </div>
-      {toolbar ? (
-        <div className="mb-4.5 flex flex-wrap items-center justify-between gap-2">
-          {toolbar}
-        </div>
-      ) : null}
-
-      {title}
-      <FactRow
-        as="p"
-        className="text-ink-2 mt-1 mb-3 font-semibold"
-        facts={[
-          ...getTeamMemberMeta(shown),
-          gender ? <GenderIcon gender={gender} labelled /> : null,
-          getTeamMemberPosition(shown) ? (
-            <StatusBadge dot={false}>
-              {getTeamMemberPosition(shown)}
-            </StatusBadge>
-          ) : null,
-        ]}
-      />
-      <PokemonTypeList
-        primaryType={types.primaryType}
-        secondaryType={types.secondaryType}
-        badgeDisplay="icon-label"
-        badgeSize="lg"
-        className="flex-wrap gap-2"
-      />
-      {battleForm?.warning ? (
-        <Alert role="status" variant="warning" className="mt-4.5">
-          <AppIcon icon={appIcons.status.warning} />
-          <AlertDescription className="text-pretty">
-            {battleForm.warning}
-          </AlertDescription>
-        </Alert>
-      ) : null}
+    <div className="grid min-w-0 gap-6">
       {notice}
-
-      {[
-        facts.filter((fact) => fact.section !== "met"),
-        facts.filter((fact) => fact.section === "met"),
-      ].map((group, index) =>
-        group.length ? (
-          <PokemonFactList
-            key={index === 0 ? "details" : "met"}
-            className={index === 0 ? "mt-5 pt-4.5" : "mt-3.5"}
-            facts={group}
-          />
-        ) : null,
-      )}
-
+      {battleForm ? (
+        <BattleFormNote
+          battleForm={battleForm}
+          showsAbility={supportsGameMechanic(
+            mechanics,
+            gameMechanics.abilities,
+          )}
+        />
+      ) : null}
       {moves.length ? (
-        <TeamMemberMoves
-          moves={moves}
-          title={battleForm?.maxMoves ? "Max Moves" : "Moves"}
-        />
+        <SheetSection title={<span id={movesId}>Moves</span>}>
+          <MoveRows labelledBy={movesId} moves={moves} />
+        </SheetSection>
       ) : null}
-
-      {zMoves && battle?.zCrystal ? (
-        <TeamMemberMoves
-          empty={`None of its moves can use ${battle.zCrystal.name}.`}
-          moves={getBattleMoves(zMoves)}
-          title={`Z-Moves with ${battle.zCrystal.name}`}
-        />
-      ) : null}
-
+      <BattleMovesSection battle={battle} battleForm={battleForm} />
+      <SheetSection title="Details">
+        <PokemonFactList facts={facts} />
+      </SheetSection>
       {member.personal_notes ? (
-        <p className="tile text-ink-2 copy-body mt-4.5 leading-relaxed">
-          “{member.personal_notes}”
-        </p>
+        <SheetSection title="Notes">
+          <p className="tile text-ink-2 copy-body leading-relaxed">
+            “{member.personal_notes}”
+          </p>
+        </SheetSection>
       ) : null}
+      {moments ? <TeamMemberMoments {...moments} member={member} /> : null}
     </div>
   );
 };

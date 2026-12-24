@@ -1,6 +1,6 @@
 import type { PokemonFact } from "@/modules/mainline/shared/components/pokemon-fact-list";
 
-/* What a compact card lists: what most games have, so it keeps one shape. */
+/* What a compact card lists, in its order: what most games have, so it keeps one shape. */
 const compactFactLabels = ["Nature", "Ability", "Held item"];
 
 /*
@@ -12,5 +12,7 @@ export const getCompactPokemonFacts = <TFact extends PokemonFact>(
   facts: readonly TFact[],
 ): { ball: TFact | null; rows: TFact[] } => ({
   ball: facts.find((fact) => fact.item?.kind === "ball" && !fact.empty) ?? null,
-  rows: facts.filter((fact) => compactFactLabels.includes(fact.label)),
+  rows: compactFactLabels.flatMap((label) =>
+    facts.filter((fact) => fact.label === label),
+  ),
 });

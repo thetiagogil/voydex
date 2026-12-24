@@ -50,11 +50,3 @@ export const GenderIcon = ({
     </>
   );
 };
-
-/* The words a gender reads as, such as in a list's label. */
-export const genderLabels: Record<PokemonGender, string> = {
-  female: genders.female.label,
-  genderless: genders.genderless.label,
-  male: genders.male.label,
-  unknown: genders.unknown.label,
-};
