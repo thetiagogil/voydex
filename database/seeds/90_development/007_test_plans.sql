@@ -23,16 +23,16 @@
 -- with its Play when the app reads it, so only the Plan itself is stored.
 -- ============================================================================
 
-WITH test_plans (plan_key, account_key, game_slug, status_id, name, notes) AS (
+WITH test_plans (plan_key, account_key, game_slug, is_archived, name, notes) AS (
   VALUES
-    ('plans:sword-main', 'plans', 'sword', 2, 'Sword main team', 'The team for the Champion Cup.'),
-    ('plans:sword-rain', 'plans', 'sword', 1, 'Rain team idea', NULL),
-    ('plans:platinum-league', 'plans', 'platinum', 3, 'Platinum League team', 'Kept for the record after the League.'),
-    ('plans:platinum-backup', 'plans', 'platinum', 2, 'Backup team', NULL),
-    ('plans:red-idea', 'plans', 'red', 1, 'Kanto idea', NULL),
-    ('plans:red-classic', 'plans', 'red', 3, 'Old Kanto team', NULL),
-    ('journey:scarlet-final', 'journey', 'scarlet', 2, 'Scarlet final team', 'Everyone fully evolved before the Elite Four.'),
-    ('long:longest-plan', 'long', 'sun', 2, 'The team for the island challenge, with one Pokémon for every trial, a backup for the Totems that call for help, and a plan for the Elite Four that the notes keep changing, so this name is really long', 'Kept short on purpose.')
+    ('plans:sword-main', 'plans', 'sword', FALSE, 'Sword main team', 'The team for the Champion Cup.'),
+    ('plans:sword-rain', 'plans', 'sword', FALSE, 'Rain team idea', NULL),
+    ('plans:platinum-league', 'plans', 'platinum', TRUE, 'Platinum League team', 'Kept for the record after the League.'),
+    ('plans:platinum-backup', 'plans', 'platinum', FALSE, 'Backup team', NULL),
+    ('plans:red-idea', 'plans', 'red', FALSE, 'Kanto idea', NULL),
+    ('plans:red-classic', 'plans', 'red', TRUE, 'Old Kanto team', NULL),
+    ('journey:scarlet-final', 'journey', 'scarlet', FALSE, 'Scarlet final team', 'Everyone fully evolved before the Elite Four.'),
+    ('long:longest-plan', 'long', 'sun', FALSE, 'The team for the island challenge, with one Pokémon for every trial, a backup for the Totems that call for help, and a plan for the Elite Four that the notes keep changing, so this name is really long', 'Kept short on purpose.')
 )
 INSERT INTO planning.mainline_team_plans (
   id,
@@ -40,9 +40,9 @@ INSERT INTO planning.mainline_team_plans (
   game_id,
   version_group_id,
   is_either_version,
-  status_id,
   name,
   notes,
+  archived_at,
   created_at,
   updated_at
 )
@@ -52,9 +52,9 @@ SELECT
   games.id,
   games.version_group_id,
   FALSE,
-  test_plans.status_id,
   test_plans.name,
   test_plans.notes,
+  CASE WHEN test_plans.is_archived THEN '2026-08-02 10:00:00+00'::timestamptz ELSE NULL END,
   '2026-08-01 10:00:00+00',
   '2026-08-02 10:00:00+00'
 FROM

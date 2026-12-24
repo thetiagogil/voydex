@@ -6,8 +6,8 @@ INSERT INTO auth.users (instance_id, id, aud, role, email, encrypted_password, e
     VALUES ('00000000-0000-0000-0000-000000000000', '00000000-0000-0000-0000-0000000000d1', 'authenticated', 'authenticated', 'delete-me@example.test', '', NOW(), '{"provider":"email","providers":["email"]}', '{}', NOW(), NOW());
 INSERT INTO gameplay.mainline_plays (id, user_id, game_id, version_group_id, status_id, name)
     VALUES ('20000000-0000-0000-0000-0000000000d1', '00000000-0000-0000-0000-0000000000d1', 25, 15, 2, 'Doomed Play');
-INSERT INTO planning.mainline_team_plans (id, user_id, game_id, version_group_id, status_id, name)
-    VALUES ('30000000-0000-0000-0000-0000000000d1', '00000000-0000-0000-0000-0000000000d1', 25, 15, 1, 'Doomed Plan');
+INSERT INTO planning.mainline_team_plans (id, user_id, game_id, version_group_id, name)
+    VALUES ('30000000-0000-0000-0000-0000000000d1', '00000000-0000-0000-0000-0000000000d1', 25, 15, 'Doomed Plan');
 INSERT INTO gameplay.mainline_challenge_rules (id, user_id, rule_type_id, slug, name)
 SELECT
     '40000000-0000-0000-0000-0000000000d1',

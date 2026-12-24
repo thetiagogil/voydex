@@ -405,7 +405,6 @@ describe("userTables", () => {
       "gameplay.mainline_play_event_types",
       "gameplay.mainline_play_pokemon_roster_states",
       "gameplay.mainline_play_statuses",
-      "planning.mainline_team_plan_statuses",
     ];
 
     expect(rows.map((row) => row.name)).toEqual(

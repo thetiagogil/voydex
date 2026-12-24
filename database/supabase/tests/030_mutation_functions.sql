@@ -10,8 +10,8 @@ VALUES
     ('40000000-0000-0000-0000-0000000000a2', '00000000-0000-0000-0000-0000000000a1', 36, 23, 2, 'RPC Prerequisite Play'),
     ('40000000-0000-0000-0000-0000000000a3', '00000000-0000-0000-0000-0000000000a1', 9, 6, 2, 'RPC FireRed Play'),
     ('40000000-0000-0000-0000-0000000000a4', '00000000-0000-0000-0000-0000000000a1', 29, 17, 2, 'RPC Lets Go Play');
-INSERT INTO planning.mainline_team_plans (id, user_id, game_id, version_group_id, status_id, name)
-    VALUES ('50000000-0000-0000-0000-0000000000a1', '00000000-0000-0000-0000-0000000000a1', 25, 15, 1, 'RPC Plan');
+INSERT INTO planning.mainline_team_plans (id, user_id, game_id, version_group_id, name)
+    VALUES ('50000000-0000-0000-0000-0000000000a1', '00000000-0000-0000-0000-0000000000a1', 25, 15, 'RPC Plan');
 INSERT INTO planning.mainline_team_plan_members (id, team_plan_id, slot, target_species_id, target_form_id, gender, notes)
     VALUES ('51000000-0000-0000-0000-0000000000a1', '50000000-0000-0000-0000-0000000000a1', 1, 722, 72200, 'male', 'Copied member note');
 SELECT

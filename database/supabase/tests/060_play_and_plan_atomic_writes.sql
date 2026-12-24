@@ -284,9 +284,9 @@ FROM
 SELECT
     results_eq ($$
         SELECT
-            result_created, game_id, version_group_id, status_id, name FROM created_plan
+            result_created, game_id, version_group_id, archived_at IS NULL, name FROM created_plan
             JOIN planning.mainline_team_plans ON mainline_team_plans.id = created_plan.result_team_plan_id $$, $$
-        VALUES (TRUE, 25, 15, 2, 'Alola Plan'::text) $$, 'a new Plan is active and stores its version group first game');
+        VALUES (TRUE, 25, 15, TRUE, 'Alola Plan'::text) $$, 'a new Plan is not archived and stores its version group first game');
 SELECT
     results_eq ($$
         SELECT

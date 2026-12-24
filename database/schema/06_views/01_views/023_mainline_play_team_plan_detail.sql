@@ -20,9 +20,7 @@ SELECT
     generations.name AS generation_name,
     mainline_play_plan_links.created_at AS linked_plan_at,
     mainline_team_plans.name AS team_plan_name,
-    mainline_team_plans.status_id AS team_plan_status_id,
-    team_plan_statuses.slug AS team_plan_status_slug,
-    team_plan_statuses.name AS team_plan_status_name,
+    mainline_team_plans.archived_at AS team_plan_archived_at,
     mainline_team_plans.notes AS team_plan_notes,
     mainline_team_plans.updated_at AS team_plan_updated_at,
     linked_plays.linked_play_count,
@@ -50,7 +48,6 @@ SELECT
 FROM
     planning.mainline_play_plan_links
     JOIN planning.mainline_team_plans ON mainline_team_plans.id = mainline_play_plan_links.team_plan_id
-    JOIN planning.mainline_team_plan_statuses AS team_plan_statuses ON team_plan_statuses.id = mainline_team_plans.status_id
     JOIN reference.games ON games.id = mainline_play_plan_links.game_id
     JOIN reference.version_groups ON version_groups.id = mainline_play_plan_links.version_group_id
     JOIN reference.generations ON generations.id = games.generation_id

@@ -21,7 +21,7 @@ export const getMyPlansPageData = async (): Promise<MyPlan[]> => {
     .schema("views")
     .from("mainline_team_plan_summary")
     .select(
-      "game_slug, generation_id, linked_play_count, member_count, status_slug, team_plan_id, team_plan_name, updated_at, version_group_id, version_group_name, version_group_slug",
+      "archived_at, game_slug, generation_id, linked_play_count, member_count, team_plan_id, team_plan_name, updated_at, version_group_id, version_group_name, version_group_slug",
     )
     .eq("user_id", userId)
     .order("updated_at", { ascending: false });
@@ -109,7 +109,7 @@ export const getMyPlansPageData = async (): Promise<MyPlan[]> => {
         gameShortName: getGameShortName(gameName),
         gameSlug: plan.game_slug,
         id: plan.team_plan_id,
-        isArchived: plan.status_slug === "archived",
+        isArchived: plan.archived_at !== null,
         linkedPlayCount: plan.linked_play_count ?? 0,
         memberCount: plan.member_count ?? planMembers.length,
         members: planMembers,

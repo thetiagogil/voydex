@@ -12,8 +12,8 @@ INSERT INTO gameplay.mainline_plays (id, user_id, game_id, version_group_id, sta
 VALUES
     ('40000000-0000-0000-0000-0000000000e1', '00000000-0000-0000-0000-0000000000e3', 32, 18, 2, 'Shield Play'),
     ('40000000-0000-0000-0000-0000000000e2', '00000000-0000-0000-0000-0000000000e3', 25, 15, 2, 'Sun Play');
-INSERT INTO planning.mainline_team_plans (id, user_id, game_id, version_group_id, status_id, name)
-    VALUES ('50000000-0000-0000-0000-0000000000e1', '00000000-0000-0000-0000-0000000000e3', 31, 18, 1, 'Sword or Shield Plan');
+INSERT INTO planning.mainline_team_plans (id, user_id, game_id, version_group_id, name)
+    VALUES ('50000000-0000-0000-0000-0000000000e1', '00000000-0000-0000-0000-0000000000e3', 31, 18, 'Sword or Shield Plan');
 SELECT
     plan (4);
 SELECT

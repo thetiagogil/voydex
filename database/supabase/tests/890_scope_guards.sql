@@ -18,8 +18,8 @@ INSERT INTO gameplay.mainline_plays (id, user_id, game_id, version_group_id, sta
 VALUES
     ('89000000-0000-0000-0000-0000000000e1', '00000000-0000-0000-0000-0000000000f1', 31, 18, 2, 'Sword run'),
     ('89000000-0000-0000-0000-0000000000e2', '00000000-0000-0000-0000-0000000000f1', 1, 1, 2, 'Red run');
-INSERT INTO planning.mainline_team_plans (id, user_id, game_id, version_group_id, status_id, name)
-    VALUES ('89000000-0000-0000-0000-0000000000a1', '00000000-0000-0000-0000-0000000000f1', 31, 18, 1, 'Sword plan');
+INSERT INTO planning.mainline_team_plans (id, user_id, game_id, version_group_id, name)
+    VALUES ('89000000-0000-0000-0000-0000000000a1', '00000000-0000-0000-0000-0000000000f1', 31, 18, 'Sword plan');
 INSERT INTO gameplay.mainline_challenge_rules (id, user_id, rule_type_id, slug, name)
 VALUES
     ('89000000-0000-0000-0000-0000000000c1', '00000000-0000-0000-0000-0000000000f1', 5, 'mine', 'Mine'),

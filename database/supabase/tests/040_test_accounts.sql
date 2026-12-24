@@ -418,19 +418,13 @@ SELECT
 SELECT
     IS ((
             SELECT
-                string_agg(status_id::text || ':' || count::text, ',' ORDER BY status_id)
-            FROM (
-                SELECT
-                    status_id,
-                    COUNT(*)
-                FROM
-                    planning.mainline_team_plans
-                WHERE
-                    user_id = md5('voydex-test:account:plans')::uuid
-                GROUP BY
-                    status_id) AS statuses),
-            '1:2,2:2,3:2',
-            'Plans has two Draft, two Active and two Archived Plans');
+                COUNT(*) FILTER (WHERE archived_at IS NULL)::text || ':' || COUNT(*) FILTER (WHERE archived_at IS NOT NULL)::text
+            FROM
+                planning.mainline_team_plans
+            WHERE
+                user_id = md5('voydex-test:account:plans')::uuid),
+            '4:2',
+            'Plans has four Plans in use and two archived');
 SELECT
     IS ((
             SELECT

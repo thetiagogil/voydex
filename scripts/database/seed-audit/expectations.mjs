@@ -331,7 +331,6 @@ export const expectedSlugs = {
     "battles",
     "custom",
   ],
-  "planning.mainline_team_plan_statuses": ["draft", "active", "archived"],
 };
 
 export const snakeSlugTables = new Set([
