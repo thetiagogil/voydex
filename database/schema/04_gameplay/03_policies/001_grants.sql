@@ -9,8 +9,6 @@ REVOKE ALL ON TABLE gameplay.mainline_play_statuses FROM anon, authenticated;
 
 REVOKE ALL ON TABLE gameplay.mainline_plays FROM anon, authenticated;
 
-REVOKE ALL ON TABLE gameplay.mainline_play_settings FROM anon, authenticated;
-
 REVOKE ALL ON TABLE gameplay.mainline_play_optional_content_scopes FROM anon, authenticated;
 
 REVOKE ALL ON TABLE gameplay.mainline_play_pokemon_roster_states FROM anon, authenticated;
@@ -56,8 +54,6 @@ REVOKE ALL ON TABLE gameplay.user_favourite_pokemon FROM anon, authenticated;
 GRANT ALL ON TABLE gameplay.mainline_play_statuses TO service_role;
 
 GRANT ALL ON TABLE gameplay.mainline_plays TO service_role;
-
-GRANT ALL ON TABLE gameplay.mainline_play_settings TO service_role;
 
 GRANT ALL ON TABLE gameplay.mainline_play_optional_content_scopes TO service_role;
 

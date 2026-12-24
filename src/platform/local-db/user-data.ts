@@ -35,7 +35,6 @@ export const userTables: readonly UserTable[] = [
   },
   { name: "gameplay.user_favourite_pokemon" },
   { name: "gameplay.mainline_plays" },
-  { name: "gameplay.mainline_play_settings" },
   { name: "gameplay.mainline_play_optional_content_scopes" },
   { name: "gameplay.mainline_play_pokemon" },
   { name: "gameplay.mainline_play_pokemon_moves" },

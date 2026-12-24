@@ -124,7 +124,7 @@ owner last opened the Play (Home's order); an update that sets only it
 leaves `updated_at` alone, so opening is never a change or a History moment. Completion is derived from settings,
 selected scopes, and sparse progress.
 
-`gameplay.mainline_play_settings` carries the Play's tracking switches:
+`gameplay.mainline_plays` carries the Play's own tracking switches:
 `story_tracking_enabled`, `pokedex_mode` (`caught_only` or `caught_and_seen`)
 and `collectibles_tracking_enabled`, beside the completion choices. Story off
 leaves milestones out of the completion counts and totals; collectibles off
@@ -159,7 +159,8 @@ row directly; no function is needed.
 
 - Milestone, collectible, and Pokedex progress is sparse; absence means the
   default incomplete state.
-- Pokedex progress is species-level and caught implies seen.
+- Pokedex progress is species-level: a row is a Pokémon seen, and `is_caught`
+  marks the ones caught too.
 - Timeline events are user-facing history, not a technical audit log.
 - Exact timestamps may be absent for imported historical plays; play-local
   ordering remains explicit.

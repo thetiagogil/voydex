@@ -5,7 +5,7 @@ SET LOCAL search_path = extensions, public;
 INSERT INTO auth.users (instance_id, id, aud, role, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data, created_at, updated_at)
     VALUES ('00000000-0000-0000-0000-000000000000', '00000000-0000-0000-0000-0000000000c1', 'authenticated', 'authenticated', 'atomic-a@example.test', '', NOW(), '{"provider":"email","providers":["email"]}', '{}', NOW(), NOW()), ('00000000-0000-0000-0000-000000000000', '00000000-0000-0000-0000-0000000000d2', 'authenticated', 'authenticated', 'atomic-b@example.test', '', NOW(), '{"provider":"email","providers":["email"]}', '{}', NOW(), NOW());
 SELECT
-    plan (50);
+    plan (49);
 -- Starting a Play
 SELECT
     set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000c1', TRUE);
@@ -34,20 +34,6 @@ SELECT
                     AND version_group_id = 15),
                 1::bigint,
                 'starting a Play writes one playing Play owned by the caller');
-SELECT
-    IS ((
-            SELECT
-                COUNT(*)
-            FROM
-                gameplay.mainline_play_settings
-            WHERE
-                play_id = (
-                    SELECT
-                        result_play_id
-                    FROM
-                        started_sun)),
-                1::bigint,
-                'starting a Play writes its settings');
 SELECT
     IS ((
             SELECT

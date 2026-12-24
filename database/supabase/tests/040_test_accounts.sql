@@ -315,13 +315,6 @@ SELECT
             WHERE
                 id = md5('voydex-test:play:every:blank:' || version_group_id)::uuid
                 AND (EXISTS (
-                        SELECT
-                            1
-                        FROM
-                            gameplay.mainline_play_settings
-                        WHERE
-                            play_id = mainline_plays.id)
-                        OR EXISTS (
                             SELECT
                                 1
                             FROM

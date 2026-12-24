@@ -10,15 +10,14 @@ WITH play_settings AS (
         mainline_plays.user_id,
         mainline_plays.game_id,
         mainline_plays.version_group_id,
-        COALESCE(mainline_play_settings.story_tracking_enabled, TRUE) AS story_tracking_enabled,
-        COALESCE(mainline_play_settings.collectibles_tracking_enabled, TRUE) AS collectibles_tracking_enabled,
-        COALESCE(mainline_play_settings.include_pokedex_in_completion, TRUE) AS include_pokedex_in_completion,
-        COALESCE(mainline_play_settings.include_collectibles_in_completion, TRUE) AS include_collectibles_in_completion,
-        COALESCE(mainline_play_settings.include_optional_pokedexes_in_completion, FALSE) AS include_optional_pokedexes_in_completion,
-        COALESCE(mainline_play_settings.include_optional_pokedex_entries_in_completion, TRUE) AS include_optional_pokedex_entries_in_completion
+        mainline_plays.story_tracking_enabled,
+        mainline_plays.collectibles_tracking_enabled,
+        mainline_plays.include_pokedex_in_completion,
+        mainline_plays.include_collectibles_in_completion,
+        mainline_plays.include_optional_pokedexes_in_completion,
+        mainline_plays.include_optional_pokedex_entries_in_completion
     FROM
         gameplay.mainline_plays
-        LEFT JOIN gameplay.mainline_play_settings ON mainline_play_settings.play_id = mainline_plays.id
 ),
 play_scopes AS (
     SELECT

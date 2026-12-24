@@ -34,7 +34,6 @@ const addUserData = async (db: PGlite) => {
     UPDATE public.profiles SET display_name = 'Red' WHERE id = auth.uid();
     INSERT INTO gameplay.mainline_plays (id, user_id, game_id, version_group_id, name, notes)
       VALUES ('${playId}', auth.uid(), 1, 1, 'First run', 'Picked Bulbasaur.');
-    INSERT INTO gameplay.mainline_play_settings (play_id) VALUES ('${playId}');
     INSERT INTO public.tags (id, user_id, name, slug)
       VALUES ('30000000-0000-4000-8000-000000000001', auth.uid(), 'Shiny', 'shiny');
     INSERT INTO gameplay.mainline_play_tags (play_id, tag_id, user_id)

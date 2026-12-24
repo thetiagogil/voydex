@@ -44,9 +44,7 @@ SELECT
     mainline_milestones.location_id,
     milestone_locations.name AS location_name,
     (
-        COALESCE(
-            mainline_play_settings.story_tracking_enabled, TRUE
-)
+        mainline_plays.story_tracking_enabled
         AND mainline_milestones.is_required_for_completion
 ) AS is_included_in_completion,
     (
@@ -68,7 +66,6 @@ COALESCE(opponent_refs.opponent_refs, '[]'::jsonb) AS opponent_refs,
 COALESCE(badge_refs.badge_refs, '[]'::jsonb) AS badge_refs
 FROM
     gameplay.mainline_plays
-    LEFT JOIN gameplay.mainline_play_settings ON mainline_play_settings.play_id = mainline_plays.id
     JOIN tracking.mainline_milestones ON (mainline_milestones.version_group_id = mainline_plays.version_group_id
             OR EXISTS (
                 SELECT
