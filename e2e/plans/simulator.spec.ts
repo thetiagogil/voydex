@@ -58,15 +58,8 @@ test.describe("Simulator", () => {
     await expect(theirs.getByRole("button", { name: /^Onix/ })).toBeVisible();
     await expect(verdict).toContainText(/Your team wins/);
 
-    /* Your best answer to each of Brock's two, then the whole table behind a fold. */
-    await expect(
-      page
-        .getByRole("region", { name: "How it plays out" })
-        .getByRole("listitem"),
-    ).toHaveCount(2);
-    await page
-      .getByRole("button", { name: "All matchups and what it assumes" })
-      .click();
+    /* Every matchup and what the battle assumed wait behind one button. */
+    await page.getByRole("button", { name: "More details" }).click();
     await expect(
       page.getByRole("region", { name: "One on one" }).getByRole("row"),
     ).toHaveCount(2);

@@ -104,19 +104,8 @@ export const describeAnswer = (chance: number) => {
       : "It could go either way";
 };
 
-/* One on one in a word, by the same lines: "Lokix beats Banette". */
-export const describeDuel = (chance: number) => {
-  const tone = getChanceTone(chance);
-
-  return tone === "ok"
-    ? "beats"
-    : tone === "danger"
-      ? "can't beat"
-      : "is even with";
-};
-
 /* Your best answer to one of theirs: who, and how often it wins. */
-export type BestAnswer = {
+type BestAnswer = {
   chance: number;
   /* Their place on their side, and the place of yours that does best. */
   their: number;

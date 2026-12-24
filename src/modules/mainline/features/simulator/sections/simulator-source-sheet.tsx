@@ -2,7 +2,11 @@
 
 import { useState } from "react";
 
-import { matchesTeamQuery } from "@/modules/mainline/features/simulator/data/simulator-opponents";
+import {
+  groupTeams,
+  matchesTeamQuery,
+  splitChoiceLabels,
+} from "@/modules/mainline/features/simulator/data/simulator-opponents";
 import { newSimulatorPokemon } from "@/modules/mainline/features/simulator/data/simulator-setup";
 import {
   simulatorSideSize,
@@ -22,6 +26,7 @@ import { isPokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/t
 import { SegmentedControl } from "@/shared/components/choices/segmented-control";
 import { SlotPicker } from "@/shared/components/choices/slot-picker";
 import { SearchControl } from "@/shared/components/fields/search-control";
+import { SelectControl } from "@/shared/components/fields/select-control";
 import { OverlaySheet } from "@/shared/components/overlays/overlay-sheet";
 import { LoadMoreTrigger } from "@/shared/components/rows/load-more-trigger";
 import { EmptyState } from "@/shared/components/surfaces/empty-state";
@@ -64,47 +69,106 @@ const getFirstTab = (
         ? "plans"
         : "pokemon";
 
+/* The longest a choice's words can be to sit side by side in a row. */
+const shortChoice = 12;
+
 /*
- * A team to pick from: who, where from, and its Pokémon. The button takes
- * the whole team; tapping one Pokémon adds it alone.
+ * Which of a battle's teams the row shows, where it depends on something
+ * you did: your starter side by side, a longer condition in a select.
+ */
+const TeamChoice = ({
+  onPick,
+  picked,
+  teams,
+}: {
+  onPick: (label: string) => void;
+  picked: SimulatorSourceTeam;
+  teams: SimulatorSourceTeam[];
+}) => {
+  const labels = teams.map((team) => team.choice?.label ?? "");
+  const { lead, rest } = splitChoiceLabels(labels);
+  const value = picked.choice?.label ?? "";
+  const ariaLabel = `Which team of ${picked.name}'s`;
+
+  return rest.every((words) => words.length <= shortChoice) ? (
+    <div className="flex flex-wrap items-center gap-2">
+      <span aria-hidden className="text-ink-2 copy-note">
+        {lead}
+      </span>
+      <SegmentedControl
+        ariaLabel={ariaLabel}
+        size="sm"
+        variant="segment"
+        value={value}
+        onValueChange={onPick}
+        options={labels.map((label, index) => ({
+          label: rest[index],
+          value: label,
+        }))}
+      />
+    </div>
+  ) : (
+    <SelectControl
+      ariaLabel={ariaLabel}
+      size="sm"
+      placeholder="Which team"
+      value={value}
+      onValueChange={onPick}
+      options={labels.map((label) => ({ label, value: label }))}
+    />
+  );
+};
+
+/*
+ * A battle or a team of yours to pick from: who, where from, and its
+ * Pokémon with their levels. The button takes the whole team; tapping one
+ * Pokémon adds it alone. A battle whose team depends on something you did
+ * is one row, with the choice over its Pokémon.
  */
 const TeamRow = ({
   isFull,
   onAdd,
+  onPick,
   onUse,
-  team,
+  picked,
+  teams,
 }: {
   isFull: boolean;
-  onAdd: (index: number) => void;
-  onUse: () => void;
-  team: SimulatorSourceTeam;
+  onAdd: (team: SimulatorSourceTeam, index: number) => void;
+  onPick: (label: string) => void;
+  onUse: (team: SimulatorSourceTeam) => void;
+  picked: SimulatorSourceTeam;
+  teams: SimulatorSourceTeam[];
 }) => (
   <li className="border-line grid gap-3 border-b py-4 first:pt-0 last:border-b-0">
     <div className="flex items-center gap-3">
       <div className="min-w-0 flex-1">
-        <h3 className="copy-strong text-ink wrap-anywhere">{team.name}</h3>
-        <p className="text-ink-2 copy-note">{team.detail}</p>
+        <h3 className="copy-strong text-ink wrap-anywhere">{picked.name}</h3>
+        <p className="text-ink-2 copy-note">{picked.detail}</p>
       </div>
       <Button
         type="button"
         variant="secondary"
-        aria-label={`Use team: ${team.name}, ${team.detail}`}
-        onClick={onUse}
+        aria-label={`Use team: ${[picked.name, picked.detail, picked.choice?.label].filter(Boolean).join(", ")}`}
+        onClick={() => onUse(picked)}
       >
         Use team
       </Button>
     </div>
+    {teams.length > 1 ? (
+      <TeamChoice teams={teams} picked={picked} onPick={onPick} />
+    ) : null}
     <SlotPicker
-      ariaLabel={`Add one of ${team.name}'s Pokémon`}
+      ariaLabel={`Add one of ${picked.name}'s Pokémon`}
       selected={null}
-      onPick={onAdd}
+      onPick={(index) => onAdd(picked, index)}
       groups={[
         {
-          slots: team.members.map(({ imageUrl, name, pokemon }, index) => ({
+          slots: picked.members.map(({ imageUrl, name, pokemon }, index) => ({
             disabledReason: isFull ? "This team is full" : undefined,
             image: { name, url: imageUrl },
             label: `Add ${name}${pokemon.level ? `, level ${pokemon.level}` : ""}`,
-            mark: pokemon.level ? String(pokemon.level) : "–",
+            mark: pokemon.level ? `Lv. ${pokemon.level}` : "–",
             value: index,
           })),
         },
@@ -135,6 +199,8 @@ export const SimulatorSourceSheet = ({
   const [query, setQuery] = useState("");
   const [type, setType] = useState("");
   const [visible, setVisible] = useState(teamsAtOnce);
+  /* What you said you did, kept for every battle that asks the same. */
+  const [choices, setChoices] = useState<string[]>([]);
 
   const startOver = (next: SourceTab) => {
     setTab(next);
@@ -158,8 +224,10 @@ export const SimulatorSourceSheet = ({
   const teams =
     tab === "pokemon"
       ? []
-      : sources[tab].filter(
-          (team) => !search || matchesTeamQuery(team, search),
+      : groupTeams(
+          sources[tab].filter(
+            (team) => !search || matchesTeamQuery(team, search),
+          ),
         );
   const pokemon =
     tab === "pokemon"
@@ -277,13 +345,26 @@ export const SimulatorSourceSheet = ({
         </div>
       ) : (
         <ul>
-          {teams.slice(0, visible).map((team) => (
+          {teams.slice(0, visible).map((row) => (
             <TeamRow
-              key={team.key}
-              team={team}
+              key={row[0].key}
+              teams={row}
+              picked={
+                row.find((team) =>
+                  choices.includes(team.choice?.label ?? ""),
+                ) ?? row[0]
+              }
               isFull={isFull}
-              onUse={() => onUseTeam(team)}
-              onAdd={(index) =>
+              onPick={(label) =>
+                setChoices((current) => [
+                  ...current.filter((one) =>
+                    row.every((team) => team.choice?.label !== one),
+                  ),
+                  label,
+                ])
+              }
+              onUse={onUseTeam}
+              onAdd={(team, index) =>
                 onAdd(team.members[index].pokemon, team.members[index].name)
               }
             />

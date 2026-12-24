@@ -110,40 +110,89 @@ export const toOpponentTeams = ({
     teamsByBattle.set(member.battleId, teams);
   }
 
-  return battles.filter(isHere).flatMap((battle) =>
-    [...(teamsByBattle.get(battle.battleId) ?? [])].flatMap(
-      ([teamKey, team]): SimulatorSourceTeam[] => {
-        if (isUnmeasuredBoss(team, battle, isRealTime)) {
-          return [];
-        }
+  return battles.filter(isHere).flatMap((battle) => {
+    const teams = [...(teamsByBattle.get(battle.battleId) ?? [])];
 
-        const isLoneLegendary = team.length === 1 && team[0].isLegendary;
-        const kind = isLoneLegendary
-          ? "Legendary Pokémon"
-          : battleKinds[battle.role];
+    return teams.flatMap(([teamKey, team]): SimulatorSourceTeam[] => {
+      if (isUnmeasuredBoss(team, battle, isRealTime)) {
+        return [];
+      }
 
-        return [
-          {
-            detail: [
-              kind,
-              battle.milestoneName,
-              team[0].variantLabel ??
-                (team[0].choiceLabel && `you chose ${team[0].choiceLabel}`),
-            ]
-              .filter(Boolean)
-              .join(", "),
-            key: `${battle.battleId}:${teamKey}`,
-            members: team.map((member) => ({
-              imageUrl: member.imageUrl,
-              name: member.formName,
-              pokemon: toSourcePokemon(member, battle, isLoneLegendary),
-            })),
-            name: battle.opponentName,
-          },
-        ];
-      },
-    ),
-  );
+      const isLoneLegendary = team.length === 1 && team[0].isLegendary;
+      const kind = isLoneLegendary
+        ? "Legendary Pokémon"
+        : battleKinds[battle.role];
+      const { choiceLabel, variantLabel } = team[0];
+      const label =
+        variantLabel ?? (choiceLabel ? `You chose ${choiceLabel}` : null);
+      const sharesRow = teams.length > 1 && label !== null;
+
+      return [
+        {
+          ...(sharesRow
+            ? { choice: { battle: String(battle.battleId), label } }
+            : {}),
+          detail: [
+            kind,
+            battle.milestoneName,
+            /* Alone in its battle, it still says what it depends on. */
+            sharesRow
+              ? null
+              : (variantLabel ?? (choiceLabel && `you chose ${choiceLabel}`)),
+          ]
+            .filter(Boolean)
+            .join(", "),
+          key: `${battle.battleId}:${teamKey}`,
+          members: team.map((member) => ({
+            imageUrl: member.imageUrl,
+            name: member.formName,
+            pokemon: toSourcePokemon(member, battle, isLoneLegendary),
+          })),
+          name: battle.opponentName,
+        },
+      ];
+    });
+  });
+};
+
+/* Teams that share a row: a battle's own, one for each choice, else one alone. */
+export const groupTeams = (
+  teams: readonly SimulatorSourceTeam[],
+): SimulatorSourceTeam[][] => {
+  const rows: SimulatorSourceTeam[][] = [];
+
+  for (const team of teams) {
+    const last = rows.at(-1);
+
+    if (team.choice && last?.[0].choice?.battle === team.choice.battle) {
+      last.push(team);
+    } else {
+      rows.push([team]);
+    }
+  }
+
+  return rows;
+};
+
+/*
+ * How a row's choice reads: the words its labels start with ("You chose")
+ * and what is left of each ("Charmander"). Short ones fit side by side.
+ */
+export const splitChoiceLabels = (labels: readonly string[]) => {
+  const words = labels.map((label) => label.split(" "));
+  let shared = 0;
+
+  while (
+    shared < words[0].length - 1 &&
+    words.every((label) => label[shared] === words[0][shared])
+  ) {
+    shared += 1;
+  }
+
+  return {
+    lead: words[0].slice(0, shared).join(" "),
+    rest: words.map((label) => label.slice(shared).join(" ")),
+  };
 };
 
 /* Every word typed is in the team's name, detail or one of its Pokémon. */
@@ -151,6 +200,7 @@ export const matchesTeamQuery = (team: SimulatorSourceTeam, query: string) => {
   const text = [
     team.name,
     team.detail,
+    team.choice?.label ?? "",
     ...team.members.map((member) => member.name),
   ]
     .join(" ")

@@ -14,9 +14,10 @@ estimate Story uses.
   The colour is the team's, not the Pokémon's type: its title, its cards, its
   small pictures and its end of the answer's bar, with VS between the two. A
   team takes a whole team or single Pokémon from your Plays and Plans in that
-  game, its opponents (each battle's team, and each starter's where it depends
-  on your choice), or any Pokémon the game has, all from one button (Choose,
-  then Change). The page opens on the setup you left, or with your last
+  game, its opponents, or any Pokémon the game has, all from one button
+  (Choose, then Change). Each battle is one row with its Pokémon and their
+  levels. Where its team depends on something you did (your starter), the row
+  asks which, and your answer carries to every battle that asks the same. The page opens on the setup you left, or with your last
   Play's team as yours. Taking something away offers Undo.
 - **Build details.** Level, ability, nature, held item, four moves, IVs and
   EVs, and the order they come out in, as far as the game has them. Generations
@@ -25,12 +26,9 @@ estimate Story uses.
   one bar, who should win in words, and why in a sentence or two (who on your
   team does the most, and which of theirs nobody of yours beats one on one).
   Chances are to the nearest 5% and never a sure thing.
-- **How it plays out.** For each of theirs, the one of yours that does best
-  against it one on one, the two facing each other with the chance and a word
-  (beats, is even with, can't beat). One against one has only the answer.
-- **All matchups and what it assumes** stay folded at the foot of the page:
-  every pair one on one from full HP, and each thing a team leaves open with
-  the value the battle takes for it and whose it is. What isn't set is
+- **More details** stay folded under one button in the middle, below the two
+  teams: every pair one on one from full HP, and each thing a team leaves open
+  with the value the battle takes for it and whose it is. What isn't set is
   assumed: the level of the strongest Pokémon across (else beside it, else
   50), one usual hit of each of its types, half the fights with each ability,
   a neutral nature, IVs of 15 and no EVs.

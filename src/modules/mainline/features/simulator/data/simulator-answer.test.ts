@@ -4,7 +4,6 @@ import { runSteps } from "@/shared/utils/steps";
 
 import {
   describeChance,
-  describeDuel,
   describeReason,
   formatChance,
   getBestAnswers,
@@ -139,14 +138,6 @@ describe("getBestAnswers", () => {
 
   it("has nothing to say with nobody on your team", () => {
     expect(getBestAnswers([])).toEqual([]);
-  });
-});
-
-describe("describeDuel", () => {
-  it("says who wins one on one by the answer's own lines", () => {
-    expect(describeDuel(0.9)).toBe("beats");
-    expect(describeDuel(0.5)).toBe("is even with");
-    expect(describeDuel(0.05)).toBe("can't beat");
   });
 });
 

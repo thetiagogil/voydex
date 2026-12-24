@@ -29,7 +29,6 @@ import {
 import { sideTitles } from "@/modules/mainline/features/simulator/data/simulator-sides";
 import {
   SimulatorMatchupsSection,
-  SimulatorPlaysSection,
   SimulatorVerdictSection,
 } from "@/modules/mainline/features/simulator/sections/simulator-answer-section";
 import { SimulatorAssumedSection } from "@/modules/mainline/features/simulator/sections/simulator-assumed-section";
@@ -213,9 +212,6 @@ export const MainlineSimulatorPage = ({
     );
   };
   const buildSide = building ? sides[building.key] : null;
-  /* One against one has no table of matchups to fold away. */
-  const hasMatchups =
-    sides.yours.pokemon.length > 1 || sides.theirs.pokemon.length > 1;
 
   return (
     <div className="flex flex-col gap-4 sm:gap-6">
@@ -240,15 +236,8 @@ export const MainlineSimulatorPage = ({
         <SimulatorVersusMark />
       </div>
 
-      <SimulatorPlaysSection state={answer} />
-
       {answer.status === "empty" ? null : (
-        <FoldSection
-          id="simulator-details"
-          label={
-            hasMatchups ? "All matchups and what it assumes" : "What it assumes"
-          }
-        >
+        <FoldSection id="simulator-details" align="center" label="More details">
           <div className="flex flex-col gap-4 sm:gap-6">
             <SimulatorMatchupsSection state={answer} />
             <SimulatorAssumedSection

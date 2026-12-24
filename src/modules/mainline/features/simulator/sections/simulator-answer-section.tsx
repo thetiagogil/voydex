@@ -4,10 +4,8 @@ import type { SimulatorAnswerState } from "@/modules/mainline/features/simulator
 import {
   describeAnswer,
   describeChance,
-  describeDuel,
   describeReason,
   formatChance,
-  getBestAnswers,
   getChanceTone,
 } from "@/modules/mainline/features/simulator/data/simulator-answer";
 import type { SimulatorFighter } from "@/modules/mainline/features/simulator/data/simulator-battle";
@@ -40,25 +38,19 @@ const sideInkClassNames: Record<SimulatorSideKey, string> = {
 
 /* A Pokémon of the battle, small, on its side's colour. */
 const FighterPicture = ({
-  className = "size-9",
   fighter,
-  noTip,
   side,
 }: {
-  className?: string;
   fighter: SimulatorFighter;
-  /* Its name and level stand beside it. */
-  noTip?: "shown";
   side: SimulatorSideKey;
 }) => (
   <PokemonAvatar
-    className={className}
+    className="size-9"
     colour={sideColours[side]}
     imageUrl={fighter.form.imageUrl}
     name={fighter.name}
     detail={`Lv. ${fighter.side.pokemon.level}`}
     typeSlugs={fighter.form.types.map((type) => type.slug)}
-    noTip={noTip}
   />
 );
 
@@ -183,85 +175,8 @@ const isOneAgainstOne = (answer: NonNullable<SimulatorAnswerState["answer"]>) =>
   answer.fighters.yours.length === 1 && answer.fighters.theirs.length === 1;
 
 /*
- * How it plays out: for each of theirs, the one of yours that does best
- * against it one on one, the two facing each other in their teams' colours.
- * One against one has nothing to add to the answer itself, so it isn't here.
- */
-export const SimulatorPlaysSection = ({
-  state: { answer, status },
-}: {
-  state: SimulatorAnswerState;
-}) => {
-  if (!answer || status === "failed" || isOneAgainstOne(answer)) return null;
-
-  return (
-    <DetailSectionCard
-      title="How it plays out"
-      description="Your best answer to each of theirs, one on one"
-    >
-      <ul
-        aria-busy={status === "working"}
-        className={cn(
-          "grid gap-3 transition-opacity motion-reduce:transition-none sm:grid-cols-2 lg:grid-cols-3",
-          status === "working" && "opacity-60",
-        )}
-      >
-        {getBestAnswers(answer.duels).map(({ chance, their, your }) => {
-          const yours = answer.fighters.yours[your];
-          const theirs = answer.fighters.theirs[their];
-
-          return (
-            <li key={their}>
-              <Card variant="inset" size="sm" className="h-full">
-                <CardContent className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-start gap-2 text-center">
-                  <span className="flex min-w-0 flex-col items-center gap-1">
-                    <FighterPicture
-                      fighter={yours}
-                      side="yours"
-                      className="size-14"
-                      noTip="shown"
-                    />
-                    <span className="text-ink copy-label wrap-anywhere">
-                      {yours.name}
-                    </span>
-                  </span>
-                  <span className="flex flex-col items-center gap-1 pt-3">
-                    <Badge variant={getChanceTone(chance)}>
-                      <span aria-hidden className="tabular-nums">
-                        {formatChance(chance)}
-                      </span>
-                      <span className="sr-only">
-                        wins {describeChance(chance)},
-                      </span>
-                    </Badge>
-                    <span className="text-ink-2 copy-note">
-                      {describeDuel(chance)}
-                    </span>
-                  </span>
-                  <span className="flex min-w-0 flex-col items-center gap-1">
-                    <FighterPicture
-                      fighter={theirs}
-                      side="theirs"
-                      className="size-14"
-                      noTip="shown"
-                    />
-                    <span className="text-ink copy-label wrap-anywhere">
-                      {theirs.name}
-                    </span>
-                  </span>
-                </CardContent>
-              </Card>
-            </li>
-          );
-        })}
-      </ul>
-    </DetailSectionCard>
-  );
-};
-
-/*
- * Every matchup one on one, yours down the side and theirs across the top:
- * the long version of How it plays out, for checking a result.
+ * Every matchup one on one, yours down the side and theirs across the top,
+ * for checking a result.
  */
 export const SimulatorMatchupsSection = ({
   state: { answer, status },

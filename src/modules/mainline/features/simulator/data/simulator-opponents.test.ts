@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  groupTeams,
   matchesTeamQuery,
+  splitChoiceLabels,
   toOpponentTeams,
   type OpponentBattleRow,
   type OpponentMemberRow,
@@ -70,10 +72,22 @@ describe("toOpponentTeams", () => {
       ],
     );
 
-    expect(teams.map((team) => team.detail.split(", ").at(-1))).toEqual([
-      "you chose Charmander",
-      "you chose Squirtle",
+    expect(teams.map((team) => team.choice)).toEqual([
+      { battle: "1", label: "You chose Charmander" },
+      { battle: "1", label: "You chose Squirtle" },
     ]);
+    /* The row says the battle once, so its teams don't repeat the choice. */
+    expect(teams[0].detail).not.toContain("Charmander");
+  });
+
+  it("says what a battle's only team depends on in its detail", () => {
+    const [team] = toTeams(
+      [battle(1)],
+      [member(1, 1, { variantLabel: "After the Elite Four" })],
+    );
+
+    expect(team.choice).toBeUndefined();
+    expect(team.detail).toContain("After the Elite Four");
   });
 
   it("leaves out what only the other version has", () => {
@@ -107,5 +121,37 @@ describe("matchesTeamQuery", () => {
     expect(matchesTeamQuery(brock, "brock boulder")).toBe(true);
     expect(matchesTeamQuery(brock, "ONIX")).toBe(true);
     expect(matchesTeamQuery(brock, "misty")).toBe(false);
+  });
+});
+
+describe("groupTeams", () => {
+  it("puts a battle's teams in one row and leaves the rest alone", () => {
+    const teams = toTeams(
+      [battle(1, { opponentName: "Blue", role: "rival" }), battle(2)],
+      [
+        member(1, 1, { choiceLabel: "Charmander", teamKey: ":a:" }),
+        member(1, 1, { choiceLabel: "Squirtle", teamKey: ":b:" }),
+        member(2, 1),
+      ],
+    );
+
+    expect(groupTeams(teams).map((row) => row.map((team) => team.key))).toEqual(
+      [["1::a:", "1::b:"], ["2:::"]],
+    );
+  });
+});
+
+describe("splitChoiceLabels", () => {
+  it("takes the words every label starts with out of each", () => {
+    expect(
+      splitChoiceLabels(["You chose Charmander", "You chose Squirtle"]),
+    ).toEqual({ lead: "You chose", rest: ["Charmander", "Squirtle"] });
+  });
+
+  it("always leaves each label a word of its own", () => {
+    expect(splitChoiceLabels(["Hard mode", "Hard mode"])).toEqual({
+      lead: "Hard",
+      rest: ["mode", "mode"],
+    });
   });
 });

@@ -85,14 +85,17 @@ export const FoldPanel = ({
 /*
  * A quieter part of a page folded under a button that names it, its arrow
  * turning as it opens, such as a team's past members or a Pokémon's places
- * in its generation's other games. It starts folded.
+ * in its generation's other games. It starts folded. `align="center"` puts
+ * the button in the middle, for extra detail under a page's whole answer.
  */
 export const FoldSection = ({
+  align = "start",
   children,
   className,
   id,
   label,
 }: {
+  align?: "center" | "start";
   children: ReactNode;
   className?: string;
   /* The panel's id, for the button that opens it. */
@@ -106,7 +109,9 @@ export const FoldSection = ({
       <Button
         type="button"
         variant="quiet"
-        className="justify-self-start"
+        className={
+          align === "center" ? "justify-self-center" : "justify-self-start"
+        }
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen((current) => !current)}

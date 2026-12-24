@@ -126,6 +126,11 @@ export type SimulatorSourcePokemon = {
 
 /* A team you can put on a side: a Play's, a Plan's or an opponent's. */
 export type SimulatorSourceTeam = {
+  /*
+   * Where a battle has more than one team (one for each starter): the battle
+   * they share a row by, and what sets this one apart, "You chose Charmander".
+   */
+  choice?: { battle: string; label: string };
   /* "Gym Leader, Boulder Badge", or how many Pokémon it has. */
   detail: string;
   key: string;
