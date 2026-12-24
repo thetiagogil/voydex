@@ -70,7 +70,8 @@ verdicts (Strong to challenging). There is no separate list of battles
 anywhere.
 
 Where a journey's region has a map (Kanto for Red / Blue, Yellow and Let's
-Go; a region joins when its map is drawn), List and Map switch Story between
+Go, Hoenn for Ruby / Sapphire and Emerald; a region joins when its map is
+drawn), List and Map switch Story between
 the route and the same journey on the map (`RegionMap`), the choice kept on
 the device. The map is Voydex's own drawing, kept in code
 (`src/modules/reference/features/maps`) and keyed by each location's slug,

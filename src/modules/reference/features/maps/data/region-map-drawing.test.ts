@@ -1,9 +1,12 @@
 import { describe, expect, it } from "vitest";
 
 import type { RegionMap } from "../types";
+import { hoennMap } from "./hoenn-map";
+import { kantoMap } from "./kanto-map";
 import {
   getDrawnMapPlace,
   getMapPlaceAnchor,
+  getMapReadingWidth,
   getMapRoads,
   getRoadPath,
   mapSheet,
@@ -22,6 +25,13 @@ const map = (places: RegionMap["places"]): RegionMap => ({
   trees: [],
   versionGroupSlugs: [],
   waves: [],
+});
+
+describe("getMapReadingWidth", () => {
+  it("draws a map 640px wide at least, and wider for more squares across", () => {
+    expect(getMapReadingWidth(kantoMap)).toBe(640);
+    expect(getMapReadingWidth(hoennMap)).toBe(766);
+  });
 });
 
 describe("toSheet", () => {

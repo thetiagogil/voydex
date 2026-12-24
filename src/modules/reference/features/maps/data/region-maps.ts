@@ -1,13 +1,21 @@
 import type { RegionMap } from "../types";
+import { hoennEmeraldMap, hoennMap } from "./hoenn-map";
 import { kantoMap } from "./kanto-map";
 
 /* Every region with a map, in the order the games came out. */
-export const regionMaps: readonly RegionMap[] = [kantoMap];
+export const regionMaps: readonly RegionMap[] = [
+  kantoMap,
+  hoennMap,
+  hoennEmeraldMap,
+];
 
 /*
  * The map a story is drawn on: the first that has every one of its places.
  * One place missing (FireRed's Sevii Islands on Kanto's map) and the story
- * gets no map, so it never shows a journey with holes in it.
+ * gets no map, so it never shows a journey with holes in it. A region's
+ * games can each have their own map on the one drawing (Hoenn for Ruby and
+ * Sapphire, and for Emerald with its Battle Frontier): the one with fewer
+ * places comes first.
  */
 export const findRegionMap = (
   placeSlugs: readonly string[],
