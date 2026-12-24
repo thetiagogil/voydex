@@ -239,11 +239,10 @@ describe("getPokemonDetailWhereToFindRows ways", () => {
     });
   });
 
-  it("keeps no note for a way met in the wild, in dens or roaming, whose places say it", () => {
+  it("keeps no note for a way met in the wild or in dens, whose places say it", () => {
     for (const method of [
       { name: "Native Encounter", slug: "native_encounter" },
       { name: "Raid or Special Encounter", slug: "raid_or_special" },
-      { name: "Roaming Encounter", slug: "roaming_encounter" },
     ]) {
       const way = getWay(found(method, "Wild in the Isle of Armor."));
 
@@ -252,13 +251,14 @@ describe("getPokemonDetailWhereToFindRows ways", () => {
     }
   });
 
-  it("lets a roaming Pokémon's region say its level and what sets it free, and keeps the note without one", () => {
-    const roaming = found(
-      { name: "Roaming Encounter", slug: "roaming_encounter" },
-      "Roams after the Burned Tower.",
-    );
+  it("lets the region a Pokémon roams say its level and what sets it free", () => {
     const [row] = getPokemonDetailWhereToFindRows({
-      availability: [roaming],
+      availability: [
+        found(
+          { name: "Roaming Encounter", slug: "roaming_encounter" },
+          "Roams after the Burned Tower.",
+        ),
+      ],
       encounters: [
         met(
           1,
@@ -279,8 +279,45 @@ describe("getPokemonDetailWhereToFindRows ways", () => {
         ways: ["Roaming, Lv 40 (once you wake it in the Burned Tower)"],
       },
     ]);
-    expect(row?.ways[0]?.detail).toBeNull();
-    expect(getWay(roaming)?.detail).toBe("Roams after the Burned Tower.");
+    expect(row?.ways).toEqual([
+      {
+        detail: null,
+        key: "Roaming Encounter:",
+        label: "Roaming Encounter",
+        noteBesidePlaces: null,
+        saidByPlaces: true,
+      },
+    ]);
+  });
+
+  it("keeps the note of a Pokémon that roams and is only caught where it settles", () => {
+    const note = "Roams Kalos, then settles at Sea Spirit's Den.";
+    const [row] = getPokemonDetailWhereToFindRows({
+      availability: [
+        found({ name: "Roaming Encounter", slug: "roaming_encounter" }, note),
+      ],
+      encounters: [
+        met(
+          1,
+          place(700, "Sea Spirit's Den"),
+          way(29, "special", "Special encounter"),
+          90,
+          [70, 70],
+        ),
+      ],
+      versionGroup: scope,
+    });
+
+    expect(row?.places).toHaveLength(1);
+    expect(row?.ways).toEqual([
+      {
+        detail: note,
+        key: `Roaming Encounter:${note}`,
+        label: "Roaming Encounter",
+        noteBesidePlaces: note,
+        saidByPlaces: false,
+      },
+    ]);
   });
 });
 
