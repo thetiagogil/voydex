@@ -29,7 +29,7 @@ VALUES
   -- Roaming Encounter
   (9, 'roaming_encounter', 'Roaming Encounter', 'Roams the map and moves from place to place once it is set loose.', 9),
   -- Raid or Special Encounter
-  (10, 'raid_or_special', 'Raid or Special Encounter', 'Found in raids, outbreaks, dens and other special encounters.', 10),
+  (10, 'raid_or_special', 'Raid or Special Encounter', 'Found in raids, outbreaks, dens and similar special encounters.', 10),
   -- Event
   (11, 'event', 'Event', 'Only from an official event or giveaway.', 11),
   -- External Trade
