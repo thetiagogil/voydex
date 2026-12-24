@@ -19,7 +19,10 @@ As built (v3):
   default, the variant leads, as Hisuian Typhlosion in Legends: Arceus; what
   the group hands out beyond the Pokédexes listed comes last, one "Also in"
   range per group that does, as The Indigo Disk's treat legendaries or
-  Perrserker in Scarlet / Violet, led by the form the game gives (the
+  Perrserker in Scarlet / Violet, led by the form the game gives, with a
+  note of what they sit outside of ("outside the Pokédex", "outside the
+  Sinnoh Pokédex" where the National one has them, "only in the National
+  Pokédex" where several Pokédexes are listed, as in X / Y) (the
   National Pokédex is never listed, so a game that has one puts there what
   it gives outside its regional Pokédex, as the birds that roam Sinnoh in
   Platinum or Latias in HeartGold); what only evolves or hatches from a Pokémon the game never gives

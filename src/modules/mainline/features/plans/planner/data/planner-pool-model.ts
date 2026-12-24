@@ -40,6 +40,30 @@ export const getPokedexDisplayName = (name: string) => {
 
   return /Pokédex$/.test(spelled) ? spelled : `${spelled} Pokédex`;
 };
+
+/*
+ * Beside an "Also in" range: what its Pokémon sit outside of. With no
+ * National Pokédex, no Pokédex of the game has them. With one, which the
+ * Planner never lists, the note names the one Pokédex listed, or the
+ * National one when several are.
+ */
+export const getPlannerExtrasNote = ({
+  hasNationalPokedex,
+  listedPokedexNames,
+}: {
+  hasNationalPokedex: boolean;
+  listedPokedexNames: readonly string[];
+}) => {
+  const [only, ...others] = listedPokedexNames;
+
+  if (!hasNationalPokedex) {
+    return "outside the Pokédex";
+  }
+
+  return only && !others.length
+    ? `outside the ${getPokedexDisplayName(only)}`
+    : "only in the National Pokédex";
+};
 const tradeEvolutionSlug = "trade";
 
 /* A form's attributes in the version group's generation: the latest that had started. */
@@ -147,6 +171,12 @@ export const buildPlannerContext = ({
   const versionGroupSlugById = new Map(
     catalogue.versionGroups.map((group) => [group.id, group.slug]),
   );
+  const extrasNote = getPlannerExtrasNote({
+    hasNationalPokedex: pool.pokedexes.some(
+      (pokedex) => pokedex.pokedex_kind === "national",
+    ),
+    listedPokedexNames: pokedexes.map((pokedex) => pokedex.name),
+  });
   const extraSections: PlannerPokedexSection[] = familyOrder.flatMap(
     (versionGroupId) => {
       const formIds = (
@@ -163,7 +193,7 @@ export const buildPlannerContext = ({
               formIds,
               key: `also-${versionGroupSlugById.get(versionGroupId) ?? versionGroupId}`,
               name: `Also in ${name}`,
-              note: "outside the Pokédex",
+              note: extrasNote,
             },
           ]
         : [];
