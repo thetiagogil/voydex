@@ -67,8 +67,8 @@ Pokémon's card carries a warning mark and its profile a note naming the
 rules; in Add Pokémon the Pokémon that would break a rule are faded (you can
 still pick them) and the details step lists what the pick breaks.
 
-- **Shiny only:** a Pokémon recorded as not shiny (Add Pokémon can't know
-  yet, so only the Team page says it).
+- **Shiny only:** a Pokémon recorded as not shiny. Add Pokémon says it until
+  Shiny is ticked.
 - **Nickname everything:** a Pokémon with no nickname.
 - **Monotype:** a Pokémon without the type, by its types in the Play's game.
 - **No legendaries:** a Legendary or Mythical species.

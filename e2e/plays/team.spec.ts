@@ -44,7 +44,9 @@ test.describe("Team", () => {
 
     const details = page.getByRole("dialog", { name: "Pikachu" });
     await details.getByRole("textbox", { name: "Nickname" }).fill("Sparky");
-    await details.getByRole("spinbutton", { name: "Level" }).fill("12");
+    await details
+      .getByRole("spinbutton", { exact: true, name: "Level" })
+      .fill("12");
     await expectAccessible(page);
     await details.getByRole("button", { name: "Add Pikachu" }).click();
     await expect(details).toBeHidden();
@@ -153,23 +155,7 @@ test.describe("Team", () => {
     const nickname = details.getByRole("textbox", { name: "Nickname" });
     await nickname.fill("Gale");
 
-    /* The build opens under what is typed; nothing else in the sheet moves. */
-    await details.getByRole("button", { name: /^Add build details/ }).click();
-    await expect(
-      details.getByRole("heading", { name: "Build", exact: true }),
-    ).toBeVisible();
-    /* The pressed row is gone, so focus moves into the build. */
-    await expect(details.locator(":focus")).toContainText("Build");
-    await expect(nickname).toHaveValue("Gale");
-    await expect(
-      details.getByRole("group", { name: "Where it goes" }),
-    ).toBeVisible();
-    await expect(
-      details.getByRole("button", { name: /^Add build details/ }),
-    ).toHaveCount(0);
-    await expect(details.getByRole("button", { name: "Back" })).toHaveCount(0);
-
-    /* Red has no natures, abilities or held items: only the moves. */
+    /* Red has no natures, abilities or held items, but it has balls and moves. */
     await expect(
       details.getByRole("combobox", { name: /^Move 1/ }),
     ).toBeVisible(forTheAnswer);
@@ -177,9 +163,7 @@ test.describe("Team", () => {
       0,
     );
     await expect(
-      details.getByText(
-        "Abilities, natures and held items don't exist in Pokémon Red",
-      ),
+      details.getByRole("combobox", { name: "Poké Ball" }),
     ).toBeVisible();
 
     await details.getByRole("combobox", { name: /^Move 1/ }).click();
@@ -190,20 +174,12 @@ test.describe("Team", () => {
     ).toBeVisible();
     await expectAccessible(page);
 
-    /* Remove build folds it again, focus back on the row that opens it. */
-    await details.getByRole("button", { name: "Remove build" }).click();
-    const openBuild = details.getByRole("button", {
-      name: /^Add build details/,
-    });
-    await expect(openBuild).toBeFocused();
+    /* What Edit records can be recorded as you add it. */
+    await details
+      .getByRole("textbox", { name: "Met location" })
+      .fill("Route 1");
+    await details.getByRole("textbox", { name: "Notes" }).fill("First catch");
     await expect(nickname).toHaveValue("Gale");
-    await openBuild.click();
-    await details.getByRole("combobox", { name: /^Move 1/ }).click();
-    await page.getByRole("combobox", { name: "Search moves" }).fill("gust");
-    await page.getByRole("option", { name: /Gust/ }).click();
-    await expect(
-      details.getByRole("combobox", { name: "Move 1: Gust" }),
-    ).toBeVisible();
 
     await details.getByRole("button", { name: "Add Pidgey" }).click();
     await expect(details).toBeHidden();
@@ -215,6 +191,12 @@ test.describe("Team", () => {
     await expect(
       page.getByRole("combobox", { name: "Move 1: Gust" }),
     ).toBeVisible();
+    await expect(
+      page.getByRole("textbox", { name: "Met location" }),
+    ).toHaveValue("Route 1");
+    await expect(page.getByRole("textbox", { name: "Notes" })).toHaveValue(
+      "First catch",
+    );
   });
 
   test("draws every control of Add Pokémon round, and every select as a white field @phone", async ({
@@ -226,7 +208,6 @@ test.describe("Team", () => {
       .getByRole("button", { name: "Pidgey, #016" })
       .click();
     const details = page.getByRole("dialog", { name: "Pidgey" });
-    await details.getByRole("button", { name: /^Add build details/ }).click();
     await expect(
       details.getByRole("combobox", { name: /^Move 4/ }),
     ).toBeAttached(forTheAnswer);
@@ -254,7 +235,7 @@ test.describe("Team", () => {
     const boxes = await Promise.all(
       [
         details.getByRole("textbox", { name: "Nickname" }),
-        details.getByRole("spinbutton", { name: "Level" }),
+        details.getByRole("spinbutton", { exact: true, name: "Level" }),
         details.getByRole("group", { name: "Where it goes" }),
         details.getByRole("combobox", { name: /^Move 1/ }),
         details.getByRole("combobox", { name: /^Move 2/ }),
@@ -403,6 +384,54 @@ test.describe("Team", () => {
     await expectAccessible(page);
   });
 
+  test("swaps from view to edit in one sheet where there is no panel", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 820, height: 1180 });
+    await page
+      .getByRole("button", { name: /\bSquirtle\b.*, Active slot 1$/ })
+      .click();
+    const sheet = page.getByRole("dialog", { name: "Squirtle" });
+
+    /* Its view first: what is recorded, and nothing to fill in. */
+    await expect(sheet).toBeVisible();
+    await expect(sheet).toContainText("Team slot 1");
+    await expect(sheet.getByRole("textbox")).toHaveCount(0);
+    const moments = sheet.getByText("Nothing recorded for Squirtle yet.");
+
+    await expect(moments).toBeVisible();
+    await expectAccessible(page);
+
+    /* Edit swaps it in place: still one sheet, read from its title again. */
+    const element = await sheet.elementHandle();
+    await sheet.getByRole("button", { name: "Edit Squirtle" }).click();
+    const nickname = sheet.getByRole("textbox", { name: "Nickname" });
+
+    await expect(nickname).toBeVisible();
+    await expect(page.getByRole("dialog")).toHaveCount(1);
+    expect(await element!.evaluate((node) => node.isConnected)).toBe(true);
+    await expect(
+      sheet.getByRole("heading", { name: "Squirtle" }).first(),
+    ).toBeFocused();
+    await expect(moments).toHaveCount(0);
+
+    /* A form left with Cancel saves nothing, and its card opens the view again. */
+    await nickname.fill("Squirty");
+    await sheet.getByRole("button", { name: "Cancel" }).click();
+    await expect(sheet).toBeHidden();
+    await page
+      .getByRole("button", { name: /\bSquirtle\b.*, Active slot 1$/ })
+      .click();
+    await sheet.getByRole("button", { name: "Edit Squirtle" }).click();
+    await expect(nickname).toHaveValue("");
+    await nickname.fill("Squirty");
+    const saved = waitForAction(page);
+    await sheet.getByRole("button", { name: "Save", exact: true }).click();
+    await saved;
+    await expect(page.getByText("Squirty saved")).toBeVisible(forTheAnswer);
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+  });
+
   test("saves from a Save button that never takes the nickname", async ({
     page,
   }) => {
@@ -432,6 +461,10 @@ test.describe("Team", () => {
     await save.click();
     await saved;
     await expect(page.getByText("Squirty saved")).toBeVisible(forTheAnswer);
+    /* Closed, the sheet hands focus back to the button that opened it. */
+    await expect(
+      page.getByRole("button", { name: "Edit Squirty" }),
+    ).toBeFocused();
   });
 
   test("shows the reserve as its Pokémon and one add card, which a drag can land on", async ({

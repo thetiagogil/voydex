@@ -8,7 +8,6 @@ import { useIsMobile } from "@/shared/hooks/use-mobile";
 
 import { appRoutes } from "@/config/routes";
 import type { PlannerSlots } from "@/modules/mainline/features/plans/planner/client/use-planner-team";
-import { emptyPlanMoveSlots } from "@/modules/mainline/features/plans/types";
 import type {
   PlanMember,
   PlannerBuildFields,
@@ -17,14 +16,18 @@ import type {
 } from "@/modules/mainline/features/plans/types";
 import { usePlanMemberOptions } from "@/modules/mainline/features/plans/planner/client/use-plan-member-options";
 import {
-  fromBuildValues,
-  toBuildChoices,
-  toBuildValues,
+  fromPlanFieldValues,
+  getPlanMemberBattle,
+  toPlanFieldChoices,
+  toPlanFieldValues,
 } from "@/modules/mainline/features/plans/planner/utils/plan-build-values";
 import {
-  hasPokemonBuild,
-  PokemonBuildSection,
-} from "@/modules/mainline/shared/components/pokemon-build-section";
+  BattleFormNote,
+  BattleMovesSection,
+} from "@/modules/mainline/shared/components/battle-form-note";
+import { PokemonFields } from "@/modules/mainline/shared/components/pokemon-fields";
+import { useBattleFormPick } from "@/modules/mainline/shared/components/use-battle-form-pick";
+import { getPokemonFormImageUrl } from "@/modules/reference/features/pokemon/data/pokemon-images";
 import {
   getShownPlanSlot,
   type ShownPlanSlot,
@@ -37,7 +40,6 @@ import { isPokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/t
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { SlotPicker } from "@/shared/components/choices/slot-picker";
 import { Button } from "@/shared/components/ui/button";
-import { Textarea } from "@/shared/components/ui/textarea";
 import { ConfirmDialog } from "@/shared/components/overlays/confirm-dialog";
 
 type PlannerSlotSheetProps = {
@@ -66,10 +68,10 @@ type PlannerSlotSheetProps = {
 };
 
 /*
- * v3's slot sheet (`targetSheet`): one planned Pokémon. Move it to another
- * slot (swapping), give it a note (its role, or why it's here), and, if you like, a build: the
- * ability, nature, gender and held item the version group lets you choose
- * (offered only when its capability profile supports them) and four moves.
+ * v3's slot sheet (`targetSheet`): one planned Pokémon, in the fields every
+ * Pokémon sheet shares. A Plan keeps its slot, the ability, nature, gender
+ * and held item the version group lets you choose, four moves and a note
+ * (its role, or why it's here). Its battle forms show from its head.
  * Changes wait in the sheet until Save; closing with some unsaved asks
  * first. On a locked Plan it reads, with Unlock to edit in Save's place.
  */
@@ -92,7 +94,6 @@ export const PlannerSlotSheet = ({
   const isOpen = index !== null && Boolean(slots[index]);
   /* Stays mounted so it slides in and out with the slot it showed. */
   const [shown, setShown] = useState<ShownPlanSlot | null>(null);
-  const [buildOpenFor, setBuildOpenFor] = useState<number | null>(null);
   /* The sheet's own edits and the slot it moves to, until Save. */
   const [draft, setDraft] = useState<Partial<PlanMember>>({});
   const [draftSlot, setDraftSlot] = useState<number | null>(null);
@@ -105,7 +106,7 @@ export const PlannerSlotSheet = ({
   const movedTo = useRef<number | null>(null);
   /*
    * On a phone the slot picker waits behind Move, so the Pokémon and its
-   * note come first.
+   * details come first.
    */
   const isPhone = useIsMobile();
   const [moveOpenFor, setMoveOpenFor] = useState<number | null>(null);
@@ -127,18 +128,25 @@ export const PlannerSlotSheet = ({
   const savedMember = shown?.member ?? null;
   const member = savedMember ? { ...savedMember, ...draft } : null;
   const pokemon = member ? byId.get(member.formId) : undefined;
-  /* A build with anything in it stays open; an empty one opens on request. */
-  const isBuildOpen = Boolean(
-    shown &&
-    member &&
-    (buildOpenFor === shown.index || hasPokemonBuild(toBuildValues(member))),
-  );
-  /* Its held items and moves load once the build opens. */
   const memberOptions = usePlanMemberOptions({
-    enabled: isBuildOpen,
+    enabled: isOpen && pokemon !== undefined,
     formId: member?.formId ?? 0,
+    speciesId: member?.speciesId ?? 0,
     versionGroupSlug: versionGroup.slug,
   });
+  const battle = member ? getPlanMemberBattle(member, memberOptions) : null;
+  const { battleForm, formMenu } = useBattleFormPick(
+    pokemon
+      ? {
+          getFormImageUrl: (form) => getPokemonFormImageUrl(form, "sm"),
+          imageUrl: pokemon.imageUrl,
+          key: `${openedFor}:${pokemon.formId}`,
+          name: pokemon.name,
+          typeSlugs: pokemon.types.map((type) => type.slug),
+        }
+      : null,
+    battle,
+  );
 
   if (!shown || !member || !pokemon) {
     return null;
@@ -169,7 +177,13 @@ export const PlannerSlotSheet = ({
 
   const isSlotShown =
     !isPhone || moveOpenFor === slotIndex || targetSlot !== slotIndex;
-  const primaryType = pokemon.types[0]?.slug;
+  /* The head pictures the battle form it shows; the fields stay its own. */
+  const shownTypes = battleForm
+    ? [battleForm.primaryType, battleForm.secondaryType].filter(
+        (type) => type !== null,
+      )
+    : pokemon.types;
+  const primaryType = shownTypes[0]?.slug;
 
   return (
     <OverlaySheet
@@ -192,7 +206,7 @@ export const PlannerSlotSheet = ({
       title={pokemon.name}
       meta={
         <PokemonTypeList
-          types={pokemon.types}
+          types={shownTypes}
           badgeDisplay="icon-label"
           badgeSize="sm"
           className="flex flex-wrap gap-1.5"
@@ -200,7 +214,10 @@ export const PlannerSlotSheet = ({
       }
       headBleed
       head={pokemonSheetHead({
-        imageUrl: pokemon.imageUrl,
+        formMenu,
+        imageUrl: battleForm
+          ? getPokemonFormImageUrl(battleForm)
+          : pokemon.imageUrl,
         name: pokemon.name,
         type:
           primaryType && isPokemonTypeSlug(primaryType) ? primaryType : null,
@@ -268,106 +285,92 @@ export const PlannerSlotSheet = ({
       {/* Locked, every field reads and none changes. */}
       <fieldset disabled={readOnly} className="m-0 min-w-0 border-0 p-0">
         <div className="grid gap-6">
-          {isSlotShown ? (
-            <SheetSection title="Slot" aside="Where it sits in the team">
-              <SlotPicker
-                ariaLabel="Move to slot"
-                selected={targetSlot}
-                onPick={setDraftSlot}
-                groups={[
-                  {
-                    slots: slots.map((other, otherIndex) => {
-                      const isHere = otherIndex === targetSlot;
-                      /* Every slot shows who sits in it, this one included. */
-                      const slotPokemon = other
-                        ? byId.get(other.formId)
-                        : undefined;
-                      const otherPokemon = isHere ? undefined : slotPokemon;
-
-                      return {
-                        image: slotPokemon
-                          ? {
-                              name: slotPokemon.name,
-                              url: slotPokemon.imageUrl,
-                            }
-                          : null,
-                        label: isHere
-                          ? `Slot ${otherIndex + 1}`
-                          : otherPokemon
-                            ? `Move to slot ${otherIndex + 1}, swapping with ${otherPokemon.name}`
-                            : `Move to slot ${otherIndex + 1}`,
-                        mark: String(otherIndex + 1),
-                        value: otherIndex,
-                      };
-                    }),
-                  },
-                ]}
-              />
-            </SheetSection>
-          ) : null}
-
-          <SheetSection
-            title="Note"
-            aside="Its role, or why this one"
-            className="max-md:order-first"
-          >
-            <Textarea
-              id="plan-slot-note"
-              aria-label="Note"
-              rows={2}
-              maxLength={5000}
-              value={member.notes ?? ""}
-              placeholder="For example, a special sweeper that answers the Water gym"
-              onChange={(event) =>
-                change({ notes: event.currentTarget.value || null })
-              }
+          {battleForm ? (
+            <BattleFormNote
+              battleForm={battleForm}
+              showsAbility={buildFields.ability}
             />
-          </SheetSection>
-
-          <PokemonBuildSection
-            id="plan-slot"
-            gameName={versionGroup.name}
+          ) : null}
+          <PokemonFields
+            afterMoves={
+              <BattleMovesSection battle={battle} battleForm={battleForm} />
+            }
+            change={(field, value) =>
+              change(fromPlanFieldValues({ [field]: value }))
+            }
             emptyLabel="Any"
             emptyMoveLabel="Any move"
+            id="plan-slot"
+            notesPlaceholder="Its role, or why this one"
             offers={{
-              ability: buildFields.ability,
+              abilityId: buildFields.ability,
               gender: buildFields.gender,
-              heldItem: buildFields.heldItem,
-              nature: buildFields.nature,
+              heldItemId: buildFields.heldItem,
+              moveIds: true,
+              natureId: buildFields.nature,
+              notes: true,
             }}
-            open={isBuildOpen}
-            onOpen={() => setBuildOpenFor(slotIndex)}
-            readOnly={readOnly}
-            values={toBuildValues(member)}
-            known={{
-              abilities: pokemon.abilities.map((ability) => ({
-                info: abilityEffects[ability.id],
-                label: ability.hidden
-                  ? `${ability.name} (hidden)`
-                  : ability.name,
-                value: String(ability.id),
-              })),
-              natures: toNatureOptions(
-                natures.map((nature) => ({
-                  decreased: nature.decreased_stat,
-                  id: nature.id,
-                  increased: nature.increased_stat,
-                  name: nature.name,
+            place={
+              isSlotShown ? (
+                <SheetSection title="Slot" aside="Where it sits in the team">
+                  <SlotPicker
+                    ariaLabel="Move to slot"
+                    selected={targetSlot}
+                    onPick={setDraftSlot}
+                    groups={[
+                      {
+                        slots: slots.map((other, otherIndex) => {
+                          const isHere = otherIndex === targetSlot;
+                          /* Every slot shows who sits in it, this one included. */
+                          const slotPokemon = other
+                            ? byId.get(other.formId)
+                            : undefined;
+                          const otherPokemon = isHere ? undefined : slotPokemon;
+
+                          return {
+                            image: slotPokemon
+                              ? {
+                                  name: slotPokemon.name,
+                                  url: slotPokemon.imageUrl,
+                                }
+                              : null,
+                            label: isHere
+                              ? `Slot ${otherIndex + 1}`
+                              : otherPokemon
+                                ? `Move to slot ${otherIndex + 1}, swapping with ${otherPokemon.name}`
+                                : `Move to slot ${otherIndex + 1}`,
+                            mark: String(otherIndex + 1),
+                            value: otherIndex,
+                          };
+                        }),
+                      },
+                    ]}
+                  />
+                </SheetSection>
+              ) : null
+            }
+            state={toPlanFieldChoices(
+              memberOptions,
+              {
+                abilities: pokemon.abilities.map((ability) => ({
+                  info: abilityEffects[ability.id],
+                  label: ability.hidden
+                    ? `${ability.name} (hidden)`
+                    : ability.name,
+                  value: String(ability.id),
                 })),
-              ),
-            }}
-            choices={toBuildChoices(memberOptions, member.moveIds)}
-            onChange={(changes) => change(fromBuildValues(changes))}
-            onRemove={() => {
-              setBuildOpenFor(null);
-              change({
-                abilityId: null,
-                gender: null,
-                heldItemId: null,
-                moveIds: emptyPlanMoveSlots(),
-                natureId: null,
-              });
-            }}
+                natures: toNatureOptions(
+                  natures.map((nature) => ({
+                    decreased: nature.decreased_stat,
+                    id: nature.id,
+                    increased: nature.increased_stat,
+                    name: nature.name,
+                  })),
+                ),
+              },
+              member.moveIds,
+            )}
+            values={toPlanFieldValues(member)}
           />
         </div>
       </fieldset>
