@@ -73,7 +73,7 @@ const render = (
   renderToStaticMarkup(
     <PokemonDetailAvailabilityCard
       groups={[swsh, bdsp]}
-      pokemonName="Abra"
+      pokemon={{ imageUrl: null, name: "Abra", typeSlug: "psychic" }}
       scopeName="Generation VIII"
       {...props}
     />,
@@ -182,7 +182,7 @@ describe("PokemonDetailAvailabilityCard on a phone", () => {
           compact
           layout="row"
           groups={[swsh, bdsp]}
-          pokemonName="Abra"
+          pokemon={{ imageUrl: null, name: "Abra", typeSlug: "psychic" }}
           scopeName="Generation VIII"
         />
       </Accordion>,

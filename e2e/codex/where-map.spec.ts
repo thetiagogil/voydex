@@ -80,7 +80,12 @@ test.describe("Where to find on the map", () => {
       has: page.getByRole("heading", { name: "Game Corner prize" }),
     });
 
-    await expect(grass).toContainText("4 places");
+    /* The chips are the count: no "4 places" beside the way. */
+    await expect(grass).not.toContainText("places");
+    /* Whose places these are: its small picture beside the title. */
+    await expect(
+      sheet.locator('[data-no-pokemon-tip="subject"]'),
+    ).toBeVisible();
     await expect(grass.getByRole("button")).toHaveText([
       "Route 5Lv 7",
       "Route 6Lv 7",

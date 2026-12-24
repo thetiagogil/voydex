@@ -143,11 +143,12 @@ colour only.
   game without the
   Pokémon says "Not in this game" (once the generation records it somewhere,
   so a data gap never reads as the game lacking it). A game whose map is
-  drawn ends in See on the map: a sheet with the map, the Pokémon's places
-  lit, and under it the places by how it is met: each way once, in the
-  ways' own order (walking, water with its rods together, special ways, then
-  what is given or bought), with its icon and how many places, then its places as choice chips with the level
-  and the price. Picking a chip shows its place in red and moves the map to
+  drawn ends in See on the map: a sheet headed by the Pokémon's small picture
+  and "Abra in Yellow", with the map, the Pokémon's places lit, and under it
+  the places by how it is met: each way once, in the ways' own order
+  (walking, water with its rods together, special ways, then what is given
+  or bought), with its icon, then its places as choice chips with the level
+  and the price (no count, the chips are the count). Picking a chip shows its place in red and moves the map to
   it, and picking a lit place marks its chips.
 
 On narrow screens, wide data rows become labelled stacked rows inside the same

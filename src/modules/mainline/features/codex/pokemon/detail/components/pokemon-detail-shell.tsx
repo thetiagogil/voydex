@@ -306,7 +306,11 @@ export const PokemonDetailShell = ({
       key="where-to-find"
       layout={layout}
       compact={isPhone}
-      pokemonName={pokemonName}
+      pokemon={{
+        imageUrl: getPokemonDetailFormImageUrl(form, "sm"),
+        name: pokemonName,
+        typeSlug,
+      }}
       /* Each group's rows; a phone opens on the group the entry is read in. */
       groups={scope.generationAvailability.map(
         ({ availability, encounters, versionGroup }) => ({

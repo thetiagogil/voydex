@@ -10,6 +10,8 @@ import {
   RegionMap,
   type RegionMapPlaceView,
 } from "@/modules/reference/features/maps/components/region-map";
+import { PokemonAvatar } from "@/modules/reference/features/pokemon/components/pokemon-avatar";
+import type { PokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
 import { getDrawnMapPlace } from "@/modules/reference/features/maps/data/region-map-drawing";
 import { getRegionMapPlaceNames } from "@/modules/reference/features/maps/data/region-maps";
 import type { RegionMap as RegionMapData } from "@/modules/reference/features/maps/types";
@@ -25,13 +27,20 @@ import { FactRow } from "@/shared/components/surfaces/fact-row";
 import { Badge } from "@/shared/components/ui/badge";
 import { Button } from "@/shared/components/ui/button";
 
+/* Whose places the map shows: its name and its small picture head the sheet. */
+export type PokemonDetailWhereMapPokemon = {
+  imageUrl: string | null;
+  name: string;
+  typeSlug: PokemonTypeSlug | null;
+};
+
 type PokemonDetailWhereMapSheetProps = {
   /* The game, or the games that read the same: "Yellow", "Red and Blue". */
   gameName: string;
   map: RegionMapData;
   /* Where it is met in the game, in story order. */
   places: PokemonDetailWhereToFindPlace[];
-  pokemonName: string;
+  pokemon: PokemonDetailWhereMapPokemon;
 };
 
 /* A place of the list with the place it is drawn as (a tower is its town). */
@@ -56,7 +65,7 @@ const getChipId = (
 /*
  * The map and, under it, the places by how the Pokémon is met there: each
  * way once, in the ways' order, with its icon and its places as chips that
- * say the level (and a price). Picking a chip shows its place on the map in the action red and
+ * say the level (and a price). The chips are the count, so no number is said. Picking a chip shows its place on the map in the action red and
  * moves the map to it, and picking a lit place on the map marks its chips.
  */
 const WhereMap = ({
@@ -166,9 +175,6 @@ const WhereMap = ({
               {way.name}
             </span>
           }
-          aside={
-            way.places.length === 1 ? "1 place" : `${way.places.length} places`
-          }
         >
           <ul className="flex flex-wrap gap-2">
             {way.places.map(({ drawnSlug, find, place }) => (
@@ -211,19 +217,35 @@ const WhereMap = ({
 /*
  * A game's "See on the map" in the Codex's Where to find (#109): a button
  * that opens the game's map in a sheet, with every place the Pokémon is
- * found lit and listed under it by how it is met. The map is drawn only once
- * the sheet opens.
+ * found lit and listed under it by how it is met. The Pokémon's small
+ * picture stands beside the title, so the sheet says whose places these are
+ * at a glance. The map is drawn only once the sheet opens.
  */
 export const PokemonDetailWhereMapSheet = ({
   gameName,
   map,
   places,
-  pokemonName,
+  pokemon,
 }: PokemonDetailWhereMapSheetProps) => (
   <OverlaySheet
     size="xl"
-    title={`${pokemonName} in ${gameName}`}
+    title={`${pokemon.name} in ${gameName}`}
     description="The lit places are where it is found. Pick one below to see it on the map."
+    head={(title) => (
+      <div className="flex items-center gap-3">
+        <PokemonAvatar
+          decorative
+          noTip="subject"
+          className="size-12 shrink-0"
+          imageUrl={pokemon.imageUrl}
+          name={pokemon.name}
+          typeSlugs={[pokemon.typeSlug]}
+        />
+        {title}
+      </div>
+    )}
+    /* A picture and a title: short, so it stays beside the close. */
+    headPinned
     trigger={
       <Button variant="secondary" className="mt-1.5 self-start">
         <AppIcon icon={appIcons.views.display.map} />
@@ -233,7 +255,7 @@ export const PokemonDetailWhereMapSheet = ({
     }
   >
     <WhereMap
-      label={`${pokemonName} in ${gameName}, ${map.name} map`}
+      label={`${pokemon.name} in ${gameName}, ${map.name} map`}
       map={map}
       places={places}
     />
