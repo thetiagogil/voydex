@@ -46,13 +46,16 @@ export const getStoryHandoverSource = (
   return `From ${afterVerb(giver)}`;
 };
 
-/* Its levels, nickname, held item and price, in one quiet line. */
+/*
+ * Its price, levels, nickname and held item, in one quiet line. The price
+ * comes first: it belongs to the way named over it ("Game Corner prize").
+ */
 const getStoryPokemonFacts = (pokemon: StoryPlacePokemon) =>
   [
+    pokemon.handover?.price,
     pokemon.levels,
     pokemon.handover?.nickname ? `“${pokemon.handover.nickname}”` : null,
     pokemon.handover?.heldItem ? `Holds ${pokemon.handover.heldItem}` : null,
-    pokemon.handover?.price,
   ].filter((fact) => Boolean(fact));
 
 /* Pokémon of one way that share who hands them over and when. */

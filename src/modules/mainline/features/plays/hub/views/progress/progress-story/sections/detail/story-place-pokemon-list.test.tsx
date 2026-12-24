@@ -153,4 +153,33 @@ describe("StoryPokemonByWay", () => {
       expect(html).toContain(`>${text}<`);
     }
   });
+
+  it("says a prize's cost before its level, as it belongs to the way", () => {
+    const html = renderToStaticMarkup(
+      <StoryPokemonByWay
+        groups={[
+          {
+            pokemon: [
+              {
+                formId: 6300,
+                handover: handover({
+                  giver: "The Game Corner prize counter",
+                  price: "230 coins",
+                }),
+                levels: "Lv. 15",
+                name: "Abra",
+                slug: "abra",
+                typeSlugs: ["psychic"],
+              },
+            ],
+            way: "Game Corner prize",
+            waySlug: "prize",
+          },
+        ]}
+      />,
+    );
+
+    expect(html.indexOf(">230 coins<")).toBeGreaterThan(-1);
+    expect(html.indexOf(">230 coins<")).toBeLessThan(html.indexOf(">Lv. 15<"));
+  });
 });
