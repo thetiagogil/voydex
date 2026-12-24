@@ -20,7 +20,6 @@ const addUserData = async (db: PGlite) => {
   await db.exec(`
     INSERT INTO gameplay.mainline_plays (id, user_id, game_id, version_group_id, name)
       VALUES ('${playId}', auth.uid(), 1, 1, 'First run');
-    INSERT INTO gameplay.mainline_play_settings (play_id) VALUES ('${playId}');
     INSERT INTO public.tags (id, user_id, name, slug)
       VALUES ('30000000-0000-4000-8000-000000000001', auth.uid(), 'Shiny', 'shiny');
     INSERT INTO gameplay.mainline_play_tags (play_id, tag_id, user_id)

@@ -19,7 +19,7 @@ SELECT
 SELECT
     throws_ok (FORMAT($$
             SELECT
-                gameplay.choose_mainline_play_partner (%L, 1) $$, (
+                gameplay.choose_mainline_play_partner (%L, 1000101) $$, (
                     SELECT
                         play_id
                     FROM alola)), '23503', NULL, 'an option of another milestone is not a partner choice');
@@ -30,7 +30,7 @@ FROM
     gameplay.choose_mainline_play_partner ((
         SELECT
             play_id
-        FROM alola), 71);
+        FROM alola), 15000101);
 SELECT
     IS ((
             SELECT
@@ -80,7 +80,7 @@ SELECT
                     FROM
                         alola)
                     AND milestone_id = 150001),
-                71,
+                15000101,
                 'the partner milestone records the decision');
 SELECT
     IS ((
@@ -103,7 +103,7 @@ SELECT
 SELECT
     throws_ok (FORMAT($$
             SELECT
-                gameplay.choose_mainline_play_partner (%L, 72) $$, (
+                gameplay.choose_mainline_play_partner (%L, 15000102) $$, (
                     SELECT
                         play_id
                     FROM alola)), '23505', NULL, 'a recorded partner cannot be chosen again');
@@ -216,7 +216,7 @@ SELECT
                             play_id = alola.play_id))
                 FROM
                     alola,
-                    gameplay.choose_mainline_play_partner (alola.play_id, 73)),
+                    gameplay.choose_mainline_play_partner (alola.play_id, 15000103)),
                 ROW (NULL::uuid,
                     1::bigint),
                 'a team that is not empty gets no partner Pokémon');
@@ -623,7 +623,7 @@ FROM
 SELECT
     throws_ok (FORMAT($$
             SELECT
-                gameplay.choose_mainline_play_partner (%L, 8) $$, (
+                gameplay.choose_mainline_play_partner (%L, 2000401) $$, (
                     SELECT
                         play_id
                     FROM kanto)), '23503', NULL, 'a fossil is not a partner choice in Yellow');

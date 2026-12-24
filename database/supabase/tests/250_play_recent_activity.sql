@@ -8,8 +8,6 @@ INSERT INTO auth.users (instance_id, id, aud, role, email, encrypted_password, e
     VALUES ('00000000-0000-0000-0000-000000000000', '00000000-0000-0000-0000-0000000000e1', 'authenticated', 'authenticated', 'activity@example.test', '', NOW(), '{"provider":"email","providers":["email"]}', '{}', NOW(), NOW());
 INSERT INTO gameplay.mainline_plays (id, user_id, game_id, version_group_id, status_id, name)
     VALUES ('60000000-0000-0000-0000-0000000000e1', '00000000-0000-0000-0000-0000000000e1', 9, 6, 2, 'Activity Play');
-DELETE FROM gameplay.mainline_play_settings
-WHERE play_id = '60000000-0000-0000-0000-0000000000e1';
 SELECT
     plan (3);
 ALTER TABLE gameplay.mainline_plays DISABLE TRIGGER set_plays_updated_at;
@@ -20,8 +18,8 @@ SET
 WHERE
     id = '60000000-0000-0000-0000-0000000000e1';
 ALTER TABLE gameplay.mainline_plays ENABLE TRIGGER set_plays_updated_at;
-INSERT INTO gameplay.mainline_play_settings (play_id)
-    VALUES ('60000000-0000-0000-0000-0000000000e1');
+INSERT INTO gameplay.mainline_play_pokedex_species_progress (play_id, species_id)
+    VALUES ('60000000-0000-0000-0000-0000000000e1', 1);
 SELECT
     IS ((
             SELECT
@@ -39,11 +37,9 @@ WHERE
     id = '60000000-0000-0000-0000-0000000000e1';
 ALTER TABLE gameplay.mainline_plays ENABLE TRIGGER set_plays_updated_at;
 UPDATE
-    gameplay.mainline_play_settings
+    gameplay.mainline_play_pokedex_species_progress
 SET
-    include_pokedex_in_completion = FALSE,
-    include_optional_pokedexes_in_completion = FALSE,
-    include_optional_pokedex_entries_in_completion = FALSE
+    is_caught = TRUE
 WHERE
     play_id = '60000000-0000-0000-0000-0000000000e1';
 SELECT
@@ -62,7 +58,7 @@ SET
 WHERE
     id = '60000000-0000-0000-0000-0000000000e1';
 ALTER TABLE gameplay.mainline_plays ENABLE TRIGGER set_plays_updated_at;
-DELETE FROM gameplay.mainline_play_settings
+DELETE FROM gameplay.mainline_play_pokedex_species_progress
 WHERE play_id = '60000000-0000-0000-0000-0000000000e1';
 SELECT
     IS ((

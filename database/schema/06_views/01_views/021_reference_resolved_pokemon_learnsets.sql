@@ -19,7 +19,6 @@ WITH ranked_rows AS (
         pokemon_learnsets.move_machine_id,
         move_machines.machine_label,
         pokemon_learnsets.condition_summary,
-        pokemon_learnsets.scope_operation,
         pokemon_learnsets.sort_order,
         pokemon_learnsets.created_at,
         ROW_NUMBER() OVER (PARTITION BY content_scope_closure.target_version_group_id,
@@ -58,5 +57,4 @@ SELECT
 FROM
     ranked_rows
 WHERE
-    ranked_rows.resolution_rank = 1
-    AND ranked_rows.scope_operation <> 'remove';
+    ranked_rows.resolution_rank = 1;
