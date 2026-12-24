@@ -275,19 +275,25 @@ answer, as it is seeded by who is in it, and Story works it out a battle at a
 time so the page keeps answering. **Watch the battle**, under the verdict of a
 battle ahead that has an estimate, shows one of the fights behind the win
 chance, step by step: in a dialog beside Story's route, and on phones and
-tablets in the report's own sheet, with a button back to the report. Each side
-shows who is out with their level, status, HP bar and how many their side has
-left, and under them the turn so far, everything on the side it happened to:
-the move with its type, the HP it took, its multiplier, a critical hit or a
-miss, then HP drained, a berry eaten, a status, a lost turn, a faint. What
-came earlier in the turn is quieter than what just happened. The fight shown is a typical one: it ends as
+tablets in the report's own sheet, with a button back to the report. It waits
+until you start it, and again each time you pick who fights. Both sides stay
+put on top: who is out with their level, types, status and HP bar, and small
+pictures of everyone they brought, those that fainted faded. A Pokémon's
+picture opens its moves, under the pointer or on a press. Under them only the
+battle scrolls, turn by turn with the newest last: each move beside the
+Pokémon that used it, with its type, multiplier, a critical hit or why it did
+nothing, and what came of it across, beside the one it happened to (HP lost or
+won back, a status, a berry, a faint). The turn at the foot ("Turn 11 of 15")
+opens the full history so far, with the room to itself, and a press on
+anything there goes back to it. The fight shown is a typical one: it ends as
 most of them do, and is the one of middling length among those. The win chance
-stands under the title, to the nearest 5% ("You win about 70% of the time"),
-or as "almost every time" and "almost never" at 95% and 5%. "One on one" plays
-any one of yours against any one of theirs from full HP instead. It plays by
-itself, with pause, a step back and forward, skip and watch again. Where the
-page keeps still (Motion None, or the device's reduced motion) it doesn't, and
-you step through it. Stat changes aren't told. Legends: Z-A has no turns, so its
+stands under the title, or in the sheet before the battle starts, to the
+nearest 5% ("You win about 70% of the time"), or as "almost every time" and
+"almost never" at 95% and 5%. "One on one" plays any one of yours against any
+one of theirs from full HP instead. Once started it plays by itself, with
+pause, a step back and forward, skip and watch again. Where the page keeps
+still (Motion None, or the device's reduced motion) it doesn't, and you step
+through it. Stat changes aren't told. Legends: Z-A has no turns, so its
 steps are counted as moves. Without the estimate, each
 of yours meets each of theirs by the games' damage formula (`reference`
 battle math: a hit's expected damage from power, stats, the same-type bonus,

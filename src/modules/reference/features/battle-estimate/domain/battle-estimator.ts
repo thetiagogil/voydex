@@ -94,6 +94,12 @@ const pickTypicalFight = (fights: PlayedFight[], chance: number) => {
   ];
 };
 
+/*
+ * A fight one on one, over all its fights: your win chance, and the share of
+ * their HP yours takes off, which tells two that would both lose apart.
+ */
+type Duel = { chance: number; damage: number };
+
 export type BattleEstimator = ReturnType<typeof createBattleEstimator>;
 
 export const createBattleEstimator = (
@@ -119,7 +125,7 @@ export const createBattleEstimator = (
         : [createMainlineRules(game)];
   const getRules = (runIndex: number) =>
     rulesByRun[runIndex % rulesByRun.length];
-  const duelChanceByKey = new Map<string, number>();
+  const duelByKey = new Map<string, Duel>();
 
   const toFighter = (
     side: BattleSide,
@@ -151,7 +157,7 @@ export const createBattleEstimator = (
     enterBattle(fighter, foe, context);
   };
 
-  /* One fight, one on one, from full HP: its score for your side. */
+  /* One fight, one on one, from full HP: its score for your side and the damage it did. */
   const playDuel = (
     your: BattleSide,
     their: BattleSide,
@@ -177,13 +183,17 @@ export const createBattleEstimator = (
     sendIn(yourFighter, 0, theirFighter, context);
     playUntilFaint(yourFighter, theirFighter, context);
 
-    return getScore(yourFighter, theirFighter);
+    return {
+      damage: 1 - getHpShare(theirFighter),
+      score: getScore(yourFighter, theirFighter),
+    };
   };
 
   /*
    * One team battle: their Pokémon come out in their order, yours starts
    * with your lead, and when one of yours faints you send the one with the
-   * best chance against theirs. HP and status carry over.
+   * best chance against theirs, or among equals the one that takes the most
+   * off it, so one that can't touch it waits. HP and status carry over.
    */
   const playTeam = (
     yours: BattleSide[],
@@ -237,9 +247,15 @@ export const createBattleEstimator = (
       if (yourFainted) {
         const facing = theirs[theirIndex];
 
-        yourIndex = waiting.reduce((best, index) =>
-          duel(yours[index], facing) > duel(yours[best], facing) ? index : best,
-        );
+        yourIndex = waiting.reduce((best, index) => {
+          const next = getDuel(yours[index], facing);
+          const kept = getDuel(yours[best], facing);
+
+          return next.chance > kept.chance ||
+            (next.chance === kept.chance && next.damage > kept.damage)
+            ? index
+            : best;
+        });
         waiting.splice(waiting.indexOf(yourIndex), 1);
         your = toFighter(yours[yourIndex], runIndex, "your");
       }
@@ -283,23 +299,34 @@ export const createBattleEstimator = (
   const getTeamKey = (yours: BattleSide[], theirs: BattleSide[]) =>
     `${yours.map(getSideKey).join(";")}|${theirs.map(getSideKey).join(";")}`;
 
-  /* Your win chance one on one, from full HP: 0 to 1. */
-  const duel = (your: BattleSide, their: BattleSide): number => {
+  const getDuel = (your: BattleSide, their: BattleSide): Duel => {
     const key = getDuelKey(your, their);
-    const kept = duelChanceByKey.get(key);
+    const kept = duelByKey.get(key);
 
-    if (kept !== undefined) {
+    if (kept) {
       return kept;
     }
 
-    const chance = estimate(key, duelRuns, (run, random) =>
-      playDuel(your, their, run, random),
-    );
+    let damage = 0;
+    let runs = 0;
+    const chance = estimate(key, duelRuns, (run, random) => {
+      const fight = playDuel(your, their, run, random);
 
-    duelChanceByKey.set(key, chance);
+      damage += fight.damage;
+      runs += 1;
 
-    return chance;
+      return fight.score;
+    });
+    const duel = { chance, damage: damage / runs };
+
+    duelByKey.set(key, duel);
+
+    return duel;
   };
+
+  /* Your win chance one on one, from full HP: 0 to 1. */
+  const duel = (your: BattleSide, their: BattleSide) =>
+    getDuel(your, their).chance;
 
   /* Your win chance in a team battle: 0 to 1. */
   const team = (yours: BattleSide[], theirs: BattleSide[]) =>
@@ -328,8 +355,10 @@ export const createBattleEstimator = (
 
   /* A typical fight one on one, turn by turn. */
   const replayDuel = (your: BattleSide, their: BattleSide) =>
-    replay(getDuelKey(your, their), duelRuns, (run, random, log) =>
-      playDuel(your, their, run, random, log),
+    replay(
+      getDuelKey(your, their),
+      duelRuns,
+      (run, random, log) => playDuel(your, their, run, random, log).score,
     );
 
   /* A typical team battle, turn by turn; both sides need a Pokémon. */

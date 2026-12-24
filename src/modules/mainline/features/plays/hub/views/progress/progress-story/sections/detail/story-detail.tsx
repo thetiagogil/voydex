@@ -18,7 +18,7 @@ import type { StoryFight } from "../../data/story-battle-reading";
 import {
   BattleReplayActions,
   BattleReplayBody,
-  getReplayMeta,
+  BattleReplayHead,
 } from "../battles/story-battle-replay";
 import {
   getWatchButtonId,
@@ -200,20 +200,19 @@ export const StoryDetail = ({
         />
       </section>
       {watching ? (
-        <section aria-labelledby={replayTitleId} className="grid gap-4">
-          <div>
-            <h2
-              id={replayTitleId}
-              tabIndex={-1}
-              className="title-card text-ink outline-none"
-            >
-              Against {watching.name}
-            </h2>
-            <p className="text-ink-2 copy-label min-h-5">
-              {getReplayMeta(replay, watching.name)}
-            </p>
-          </div>
-          <BattleReplayBody battle={replay} opponentName={watching.name} />
+        <section aria-labelledby={replayTitleId}>
+          <h2
+            id={replayTitleId}
+            tabIndex={-1}
+            className="sr-only outline-none"
+          >
+            Against {watching.name}
+          </h2>
+          <BattleReplayBody
+            battle={replay}
+            opponentName={watching.name}
+            showsChance
+          />
         </section>
       ) : null}
     </>
@@ -364,6 +363,12 @@ export const StoryDetail = ({
             {title}
           </div>
         )
+      }
+      /* Both sides stay put over the battle's flow. */
+      toolbar={
+        watching && replay.pane === "battle" ? (
+          <BattleReplayHead battle={replay} />
+        ) : undefined
       }
       /* As tall while a battle plays, whoever is out. */
       tall={Boolean(watching)}

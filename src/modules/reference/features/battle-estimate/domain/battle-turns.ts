@@ -31,7 +31,7 @@ import {
   type Weather,
 } from "./battle-fighter";
 import { pickOne, roll, type Random } from "./battle-random";
-import { pickMove } from "./move-choice";
+import { isPastFirstTurn, pickMove } from "./move-choice";
 import type { BattleStat, StatBoosts, StatusSlug } from "./move-effects";
 import { getMoveUse, getUseWaits, type MoveUse } from "./move-styles";
 
@@ -71,8 +71,12 @@ export type BattleEvent =
       charging: boolean;
       crit: boolean;
       damage: number;
+      /* It fails: the time to use it has passed (Fake Out after the first turn). */
+      failed: boolean;
       /* A status move, which deals no damage. */
       isStatus: boolean;
+      /* None of its user's moves does anything to this target. */
+      isStuck: boolean;
       missed: boolean;
       move: string;
       /* Its type effectiveness on the target; null where that doesn't apply. */
@@ -122,6 +126,8 @@ export type BattleEvent =
 /* The move a side picks: which of its moves, as a Z-Move or not, and in which style. */
 export type MoveChoice = {
   index: number;
+  /* No move of its would do anything, so it uses one for nothing. */
+  isStuck: boolean;
   style: MoveStyleSlug | null;
   useZ: boolean;
 };
@@ -543,7 +549,9 @@ const playMove = (
     charging: false,
     crit: false,
     damage: 0,
+    failed: false,
     isStatus: move.category === "status",
+    isStuck: choice.isStuck,
     kind: "move",
     missed: false,
     move: choice.useZ && move.zMoveName ? move.zMoveName : move.name,
@@ -669,6 +677,16 @@ const strike = (
         status: "slp",
       });
     }
+
+    return;
+  }
+
+  if (
+    attacker.dynamaxTurns === 0 &&
+    !choice.useZ &&
+    isPastFirstTurn(move, attacker.actions - 1)
+  ) {
+    event.failed = true;
 
     return;
   }
@@ -1142,7 +1160,7 @@ const chooseMove = (
   isReady?: (index: number) => boolean,
 ): MoveChoice =>
   attacker.charging !== null
-    ? { index: attacker.charging, style: null, useZ: false }
+    ? { index: attacker.charging, isStuck: false, style: null, useZ: false }
     : pickMove({
         attacker,
         defender,
@@ -1392,6 +1410,8 @@ export const playUntilFaint = (
       if (attacker.hp <= 0 || defender.hp <= 0) {
         continue;
       }
+
+      attacker.actions += 1;
 
       if (canAct(attacker, context) && attacker.hp > 0) {
         playMove(

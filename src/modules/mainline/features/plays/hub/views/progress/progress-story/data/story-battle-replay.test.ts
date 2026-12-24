@@ -29,7 +29,9 @@ const move = (
   charging: false,
   crit: false,
   damage: 20,
+  failed: false,
   isStatus: false,
+  isStuck: false,
   kind: "move",
   missed: false,
   move: "Giga Drain",
@@ -95,6 +97,10 @@ describe("getReplaySteps", () => {
     });
     expect(steps.map((step) => step.their.hp)).toEqual([1, 0.4, 0.65]);
     expect(steps[1].your.hp).toBe(0.9);
+    /* What a berry wins back, to show beside its words. */
+    expect(steps[2].events[0]).toMatchObject({
+      hpChange: expect.closeTo(0.25),
+    });
   });
 
   it("counts turns through the whole battle, though each matchup counts its own", () => {
@@ -120,8 +126,8 @@ describe("getReplaySteps", () => {
       [2, ["Comet: Giga Drain"]],
     ]);
     /* The one that fainted stays on its own step at 0, then the next is out. */
-    expect(steps[1].their).toMatchObject({ hp: 0, index: 0, left: 1 });
-    expect(steps[2].their).toMatchObject({ hp: 1, index: 1, left: 1 });
+    expect(steps[1].their).toMatchObject({ fainted: [0], hp: 0, index: 0 });
+    expect(steps[2].their).toMatchObject({ fainted: [0], hp: 1, index: 1 });
   });
 
   it("says why a move does nothing", () => {
@@ -130,6 +136,8 @@ describe("getReplaySteps", () => {
         turn(1),
         move({ damage: 0, missed: true, targetHp: 1 }),
         move({ damage: 0, multiplier: 0, targetHp: 1 }),
+        move({ damage: 0, isStuck: true, multiplier: 0, targetHp: 1 }),
+        move({ damage: 0, failed: true, move: "Fake Out", targetHp: 1 }),
         move({ charging: true, damage: 0, move: "Solar Beam", targetHp: 1 }),
         move({ damage: 0, isStatus: true, move: "Growl", targetHp: 1 }),
         { hp: 1, kind: "skip", reason: "loafing", side: "their" },
@@ -145,6 +153,8 @@ describe("getReplaySteps", () => {
     ).toEqual([
       "missed",
       "no-effect",
+      "stuck",
+      "failed",
       "charging",
       null,
       "Slaking loafs around and does nothing.",
@@ -219,9 +229,9 @@ describe("getChanceWords", () => {
 describe("getReplayEnding", () => {
   const last = {
     events: [],
-    their: { hp: 0.4, index: 0, left: 1, status: null },
+    their: { fainted: [], hp: 0.4, index: 0, status: null },
     turn: 9,
-    your: { hp: 0.9, index: 0, left: 3, status: null },
+    your: { fainted: [1, 2, 4], hp: 0.9, index: 0, status: null },
   };
   const names = {
     theirCount: 1,

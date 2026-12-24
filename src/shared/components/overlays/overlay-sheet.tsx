@@ -101,7 +101,7 @@ export const OverlaySheet = ({
           isBottom
             ? [
                 "max-h-[88dvh] data-[side=bottom]:rounded-t-lg",
-                tall && "h-[88dvh]",
+                tall && "data-[side=bottom]:h-[88dvh]",
               ]
             : sideSizeClassNames[size],
           className,

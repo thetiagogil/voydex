@@ -303,4 +303,116 @@ describe("createBattleEstimator", () => {
       expect(faints.map((event) => event.side)).toEqual(["their", "their"]);
     });
   });
+
+  describe("a Pokémon whose moves do nothing", () => {
+    const stats = {
+      attack: 75,
+      defense: 60,
+      hp: 60,
+      specialAttack: 50,
+      specialDefense: 60,
+      speed: 85,
+    };
+    const fakeOut = move("Fake Out", {
+      category: "physical",
+      power: 40,
+      priority: 3,
+      typeSlug: "normal",
+    });
+    const pawmo = pokemon({
+      baseStats: stats,
+      formSlug: "pawmo",
+      level: 33,
+      moves: [
+        fakeOut,
+        move("Scratch", {
+          category: "physical",
+          power: 40,
+          typeSlug: "normal",
+        }),
+      ],
+      types: ["electric", "fighting"],
+    });
+    const houndstone = pokemon({
+      baseStats: { ...stats, attack: 101, defense: 100, hp: 172 },
+      formSlug: "houndstone",
+      level: 60,
+      moves: [
+        move("Crunch", { category: "physical", power: 80, typeSlug: "dark" }),
+      ],
+      types: ["ghost"],
+    });
+    const estimator = createBattleEstimator(gameOf(9));
+
+    it("says so as it uses one for nothing", () => {
+      const { log } = estimator.replayDuel(player(pawmo), boss(houndstone));
+
+      expect(
+        log.find((event) => event.kind === "move" && event.side === "your"),
+      ).toMatchObject({ damage: 0, isStuck: true });
+      expect(
+        log.find((event) => event.kind === "move" && event.side === "their"),
+      ).toMatchObject({ isStuck: false });
+    });
+
+    it("waits while another of yours can hurt the one that is out", () => {
+      const weak = (formSlug: string, moves: BattleMove[]) =>
+        pokemon({
+          /* Quick enough to hit once before it faints. */
+          baseStats: { ...stats, speed: 250 },
+          formSlug,
+          level: 40,
+          moves,
+          types: ["fire"],
+        });
+      const ember = move("Ember", {
+        category: "special",
+        power: 40,
+        typeSlug: "fire",
+      });
+      const { log } = estimator.replayTeam(
+        [
+          player(weak("lead", [ember])),
+          player(pawmo),
+          player(weak("third", [ember])),
+        ],
+        [boss(houndstone)],
+      );
+
+      expect(
+        log.flatMap((event) =>
+          event.kind === "enter" && event.side === "your" ? [event.index] : [],
+        ),
+      ).toEqual([0, 2, 1]);
+    });
+
+    it("uses Fake Out on its first turn out and never again", () => {
+      const wall = pokemon({
+        baseStats: { ...stats, defense: 200, hp: 200 },
+        formSlug: "wall",
+        level: 60,
+        moves: [
+          move("Tackle", {
+            category: "physical",
+            power: 10,
+            typeSlug: "normal",
+          }),
+        ],
+        types: ["normal"],
+      });
+      const { log } = estimator.replayDuel(
+        player({ ...pawmo, moves: [fakeOut] }),
+        boss(wall),
+      );
+      const uses = log.flatMap((event) =>
+        event.kind === "move" && event.side === "your" ? [event] : [],
+      );
+
+      expect(uses.length).toBeGreaterThan(1);
+      expect(uses[0].damage).toBeGreaterThan(0);
+      expect(
+        uses.slice(1).every(({ damage, failed }) => failed && damage === 0),
+      ).toBe(true);
+    });
+  });
 });

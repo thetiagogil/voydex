@@ -331,8 +331,12 @@ test.describe("Story battles", () => {
       .getByRole("dialog")
       .filter({ has: page.getByRole("heading", { name: "Against Brock" }) });
 
-    /* It opens on both sides coming out, with the win chance, and plays by itself. */
+    /* It opens with the win chance and waits for you to start it. */
     await expect(replay).toContainText("You win almost every time");
+    const start = replay.getByRole("button", { name: "Start the battle" });
+    await expect(start).toBeVisible();
+    await expect(replay).not.toContainText("Turn 1");
+    await start.click();
     await expect(replay.getByRole("button", { name: "Pause" })).toBeVisible();
     await expect(replay).toContainText("Turn 1");
 
@@ -344,7 +348,7 @@ test.describe("Story battles", () => {
     /* The end: Brock's two are out, and yours is still standing. */
     await replay.getByRole("button", { name: "Skip to the end" }).click();
     await expect(replay).toContainText(
-      /Squirtle uses Water move\s*Takes \d+% HP\s*4×/,
+      /Squirtle uses Water move\s*4×\s*Onix\s*−\d+% HP/,
     );
     await expect(replay).toContainText("Onix faints.");
     await expect(replay).toContainText(/You win with \d+% of its HP left\./);
@@ -355,12 +359,40 @@ test.describe("Story battles", () => {
       replay.getByRole("button", { name: "Skip to the end" }),
     ).toBeDisabled();
 
-    /* One on one: any of yours against any of theirs. */
+    /* Both sides and the controls stay put: only what happened scrolls. */
+    await expect(
+      replay.getByRole("region", { name: "Their side" }),
+    ).toBeInViewport({ ratio: 1 });
+
+    /* The turn opens all that happened, and a press there goes back to it. */
+    await replay
+      .getByRole("button", { name: /^Turn \d+ of \d+, see the full history$/ })
+      .click();
+    await expect(
+      replay.getByRole("region", { name: "Their side" }),
+    ).toBeHidden();
+    await expectAccessible(page);
+    await replay.getByRole("button", { name: /Geodude faints/ }).click();
+    await expect(
+      replay.getByRole("meter", { name: "Geodude's HP" }),
+    ).toHaveAttribute("aria-valuetext", "0%");
+
+    /* A Pokémon opens its moves; Squirtle has none recorded, so its types'. */
+    await replay.getByRole("button", { name: "Squirtle's moves" }).click();
+    await expect(
+      page.getByText("Voydex doesn't know its moves, so it uses its types."),
+    ).toBeVisible();
+    await page.keyboard.press("Escape");
+
+    /* One on one: any of yours against any of theirs, waiting each time. */
     await replay.getByRole("button", { name: "One on one" }).click();
-    await expect(replay).toContainText("Geodude comes out.");
+    await expect(start).toBeVisible();
     await replay.getByRole("combobox", { name: "Their Pokémon" }).click();
     await page.getByRole("option", { name: /Onix/ }).click();
-    await expect(replay).toContainText("Onix comes out.");
+    await expect(start).toBeVisible();
+    await expect(
+      replay.getByRole("meter", { name: "Onix's HP" }),
+    ).toHaveAttribute("aria-valuetext", "100%");
     await expect(replay).toContainText("Squirtle wins almost every time");
     await expectAccessible(page);
 
@@ -398,11 +430,14 @@ test.describe("Story battles", () => {
     await report.getByRole("button", { name: "Watch the battle" }).click();
     const replay = page.getByRole("dialog", { name: "Against Brock" });
 
-    await expect(replay).toContainText("Geodude comes out.");
+    await replay.getByRole("button", { name: "Start the battle" }).click();
+    await expect(replay).toContainText("Turn 1");
     await expect(replay.getByRole("button", { name: "Pause" })).toHaveCount(0);
     await expect(replay.getByRole("button", { name: "Play" })).toHaveCount(0);
     await replay.getByRole("button", { name: "Next step" }).click();
-    await expect(replay).toContainText("Turn 1");
+    await expect(
+      replay.getByRole("button", { name: "Previous step" }),
+    ).toBeEnabled();
   });
 
   test("switches between the teams a rival could bring while your starter isn't recorded", async ({

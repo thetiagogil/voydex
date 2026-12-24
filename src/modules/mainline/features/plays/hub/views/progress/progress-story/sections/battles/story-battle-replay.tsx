@@ -19,7 +19,7 @@ import {
   getChanceWords,
   getReplayEnding,
 } from "../../data/story-battle-replay";
-import { StoryBattleStage } from "./story-battle-stage";
+import { StoryBattleField, StoryBattleFlow } from "./story-battle-stage";
 
 /* Everyone, or one of yours against one of theirs. */
 const ReplayChoice = ({
@@ -45,6 +45,10 @@ const ReplayChoice = ({
   />
 );
 
+/* Legends: Z-A battles in real time, so its steps count moves, not turns. */
+const getTurnWord = ({ game }: StoryFight) =>
+  game.ruleSet === "legends-za" ? "Move" : "Turn";
+
 const getNames = (
   { fight, pick }: BattleReplayControls,
   opponentName: string,
@@ -62,90 +66,178 @@ export const getReplayMeta = (
     ? getChanceWords(battle.replay.chance, getNames(battle, opponentName).your)
     : null;
 
-/* The battle on show, in the dialog or the sheet that holds it. */
-export const BattleReplayBody = ({
+/*
+ * What stays put over the battle's flow: which battle it is, and both sides
+ * as they stand. The full history has the room to itself.
+ */
+export const BattleReplayHead = ({
   battle,
-  opponentName,
 }: {
   battle: BattleReplayControls;
-  opponentName: string;
 }) => {
-  const {
-    changePick,
-    fight,
-    hasFailed,
-    index,
-    isAtEnd,
-    isPlaying,
-    lastIndex,
-    pick,
-    replay,
-  } = battle;
-  const names = getNames(battle, opponentName);
+  const { changePick, fight, pick, replay } = battle;
 
   if (!fight) {
     return null;
   }
 
   return (
-    <div className="grid gap-4">
+    <div className="grid gap-3">
       {fight.yours.length > 1 || fight.theirs.length > 1 ? (
         <ReplayChoice pick={pick} onPick={changePick} />
       ) : null}
       {replay ? (
-        <>
-          <StoryBattleStage
-            ending={
-              isAtEnd
-                ? getReplayEnding(replay.score, replay.steps[lastIndex], {
-                    theirCount: replay.fighters.theirs.length,
-                    theirName: names.their,
-                    yourCount: replay.fighters.yours.length,
-                    yourName: names.your,
-                  })
-                : null
-            }
-            fight={fight}
-            index={index}
-            isPlaying={isPlaying}
-            onPick={changePick}
-            pick={pick}
-            replay={replay}
-            turnWord={fight.game.ruleSet === "legends-za" ? "Move" : "Turn"}
-          />
-          <p className="text-ink-3 copy-meta text-center">
-            One typical battle. Yours can go differently.
-          </p>
-        </>
-      ) : hasFailed ? (
-        <p role="alert" className="text-ink-2 copy-note">
-          The battle didn&apos;t load. Close this and try again.
-        </p>
-      ) : (
-        <div className="grid min-h-64 place-items-center">
-          <Spinner className="size-6" />
-        </div>
-      )}
+        <StoryBattleField battle={battle} fight={fight} replay={replay} />
+      ) : null}
     </div>
   );
 };
 
-/* Back, play or pause, next and skip, for the foot of what holds the battle. */
-export const BattleReplayActions = ({
-  battle: { goTo, index, isAtEnd, isPlaying, lastIndex, pause, play, replay },
+/* The battle's flow, all that scrolls in the dialog or the sheet that holds it. */
+export const BattleReplayBody = ({
+  battle,
+  opponentName,
+  showsChance = false,
 }: {
   battle: BattleReplayControls;
-}) =>
-  replay ? (
-    <div className="flex w-full items-center gap-2">
-      <p className="text-ink-3 copy-label mr-auto tabular-nums">
-        {index + 1} of {lastIndex + 1}
+  opponentName: string;
+  /* Before it starts, says the win chance too, where no title does. */
+  showsChance?: boolean;
+}) => {
+  const { fight, hasFailed, index, isAtEnd, lastIndex, pane, replay } = battle;
+  const names = getNames(battle, opponentName);
+
+  if (!fight) {
+    return null;
+  }
+
+  if (hasFailed) {
+    return (
+      <p role="alert" className="text-ink-2 copy-note">
+        The battle didn&apos;t load. Close this and try again.
       </p>
+    );
+  }
+
+  if (!replay) {
+    return (
+      <div className="grid min-h-64 place-items-center">
+        <Spinner className="size-6" />
+      </div>
+    );
+  }
+
+  if (index === 0 && pane === "battle") {
+    return (
+      <div className="mx-auto grid max-w-72 gap-1 text-center text-balance">
+        {showsChance ? (
+          <p className="text-ink copy-strong">
+            {getReplayMeta(battle, opponentName)}
+          </p>
+        ) : null}
+        <p className="text-ink-2 copy-body">
+          One typical battle of the many behind your win chance. Yours can go
+          differently.
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <StoryBattleFlow
+      /* The history opens at the step you were on. */
+      key={pane}
+      battle={battle}
+      ending={
+        isAtEnd
+          ? getReplayEnding(replay.score, replay.steps[lastIndex], {
+              theirCount: replay.fighters.theirs.length,
+              theirName: names.their,
+              yourCount: replay.fighters.yours.length,
+              yourName: names.your,
+            })
+          : null
+      }
+      replay={replay}
+      turnWord={getTurnWord(fight)}
+    />
+  );
+};
+
+/*
+ * For the foot of what holds the battle: the button that starts it, then
+ * back, play or pause, next and skip. The turn it is on opens the full
+ * history, whose foot is only the way back.
+ */
+export const BattleReplayActions = ({
+  battle: {
+    fight,
+    goTo,
+    index,
+    isAtEnd,
+    isPlaying,
+    lastIndex,
+    pane,
+    pause,
+    play,
+    replay,
+    showBattle,
+    showHistory,
+  },
+}: {
+  battle: BattleReplayControls;
+}) => {
+  if (!replay || !fight) {
+    return null;
+  }
+
+  if (index === 0) {
+    const isStill = isMotionReduced();
+
+    return (
+      <div className="flex w-full items-center gap-2">
+        <Button
+          className="flex-1"
+          /* Where the page keeps still, you step through it. */
+          onClick={isStill ? () => goTo(1) : play}
+        >
+          <AppIcon icon={appIcons.actions.play} data-icon="inline-start" />
+          Start the battle
+        </Button>
+        <Button variant="secondary" onClick={() => goTo(lastIndex)}>
+          <AppIcon icon={appIcons.actions.skipToEnd} data-icon="inline-start" />
+          Skip to the end
+        </Button>
+      </div>
+    );
+  }
+
+  if (pane === "history") {
+    return (
+      <Button variant="secondary" className="mr-auto" onClick={showBattle}>
+        <AppIcon icon={appIcons.actions.back} data-icon="inline-start" />
+        Back to the battle
+      </Button>
+    );
+  }
+
+  const turn = `${getTurnWord(fight)} ${replay.steps[index].turn} of ${replay.steps[lastIndex].turn}`;
+
+  return (
+    <div className="flex w-full items-center gap-2">
+      <Button
+        variant="secondary"
+        className="mr-auto tabular-nums"
+        aria-label={`${turn}, see the full history`}
+        onClick={showHistory}
+      >
+        <AppIcon icon={appIcons.product.details} data-icon="inline-start" />
+        {turn}
+      </Button>
       <Button
         variant="secondary"
         size="icon"
         aria-label="Previous step"
-        disabled={index === 0}
         onClick={() => goTo(index - 1)}
       >
         <AppIcon icon={appIcons.actions.previous} />
@@ -155,13 +247,12 @@ export const BattleReplayActions = ({
           variant="secondary"
           size="icon"
           aria-label="Watch again"
-          onClick={play}
+          onClick={() => goTo(0)}
         >
           <AppIcon icon={appIcons.actions.retry} />
         </Button>
       ) : !isMotionReduced() ? (
         <Button
-          variant="secondary"
           size="icon"
           aria-label={isPlaying ? "Pause" : "Play"}
           onClick={isPlaying ? pause : play}
@@ -182,15 +273,16 @@ export const BattleReplayActions = ({
       </Button>
       <Button
         variant="secondary"
+        size="icon"
         aria-label="Skip to the end"
         disabled={isAtEnd}
         onClick={() => goTo(lastIndex)}
       >
-        <AppIcon icon={appIcons.actions.skipToEnd} data-icon="inline-start" />
-        Skip
+        <AppIcon icon={appIcons.actions.skipToEnd} />
       </Button>
     </div>
-  ) : null;
+  );
+};
 
 /* The button that opens it. */
 export const WatchBattleButton = (props: ComponentProps<typeof Button>) => (
@@ -222,9 +314,12 @@ export const StoryBattleReplay = ({
       open={battle.isOpen}
       onOpenChange={battle.changeOpen}
       size="lg"
+      /* As tall whatever is on show, so it doesn't jump as the battle goes. */
+      className="h-[min(85dvh,46rem)]"
       trigger={<WatchBattleButton className={className} />}
       title={`Against ${opponentName}`}
       meta={getReplayMeta(battle, opponentName)}
+      toolbar={battle.pane === "battle" ? <BattleReplayHead battle={battle} /> : null}
       footer={battle.replay ? <BattleReplayActions battle={battle} /> : null}
     >
       <BattleReplayBody battle={battle} opponentName={opponentName} />

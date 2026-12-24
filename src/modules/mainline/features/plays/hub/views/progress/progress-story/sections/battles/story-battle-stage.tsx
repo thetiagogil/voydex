@@ -1,22 +1,37 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, type ReactNode } from "react";
 
 import type { StatusSlug } from "@/modules/reference/features/battle-estimate/domain/move-effects";
+import type { BattlePokemon } from "@/modules/reference/features/battle-estimate/types";
+import { PokemonAvatar } from "@/modules/reference/features/pokemon/components/pokemon-avatar";
 import { PokemonPortrait } from "@/modules/reference/features/pokemon/components/pokemon-portrait";
 import { PokemonTypeBadge } from "@/modules/reference/features/pokemon/components/pokemon-type-icon";
-import { PokemonTypeList } from "@/modules/reference/features/pokemon/components/pokemon-type-list";
-import { getPokemonTypeCssVariables } from "@/modules/reference/features/pokemon/components/pokemon-type-styles";
+import {
+  getPokemonTypeColour,
+  getPokemonTypeCssVariables,
+} from "@/modules/reference/features/pokemon/components/pokemon-type-styles";
 import { SelectControl } from "@/shared/components/fields/select-control";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { IconDisc } from "@/shared/components/labels/icon-disc";
 import {
   StatusBadge,
   type StatusBadgeTone,
 } from "@/shared/components/labels/status-badge";
+import { ExplanatoryTip } from "@/shared/components/tips/explanatory-tip";
+import {
+  TipBody,
+  TipCard,
+  TipHead,
+  TipNote,
+  TipRow,
+  TipRows,
+} from "@/shared/components/tips/tip-parts";
 import { Meter } from "@/shared/components/ui/meter";
 import { cn } from "@/shared/utils/cn";
 import { isMotionReduced } from "@/shared/utils/motion";
 
 import type {
+  BattleReplayControls,
   BattleReplayView,
-  ReplayPick,
 } from "../../client/use-battle-replay";
 import type { StoryFight, StoryFighter } from "../../data/story-battle-reading";
 import type {
@@ -42,29 +57,98 @@ const statusBadges: Record<
 const getHpFill = (hp: number) =>
   hp > 0.5 ? "var(--ok)" : hp > 0.2 ? "var(--warn)" : "var(--danger)";
 
-/*
- * One side of the battle: who is out, what it has left and who is still to
- * come. On a short screen the picture is smaller and the types go, so the
- * turn under it is on screen without scrolling.
- */
+/* Everyone a side brought: the one that is out ringed, those that fainted faded. */
+const ReplayTeam = ({
+  fighters,
+  state,
+}: {
+  fighters: StoryFighter[];
+  state: ReplayFighter;
+}) => (
+  <div>
+    <p className="sr-only">
+      {fighters.length - state.fainted.length} of {fighters.length} left
+    </p>
+    <div aria-hidden className="flex justify-center gap-0.5 sm:gap-1">
+      {fighters.map(({ imageUrl, side: { pokemon } }, index) => (
+        <PokemonAvatar
+          key={index}
+          decorative
+          noTip="covered"
+          imageUrl={imageUrl}
+          name={pokemon.label}
+          typeSlugs={pokemon.types}
+          className={cn(
+            "w-6 min-w-0 transition-opacity sm:w-7",
+            state.fainted.includes(index) && "opacity-30 grayscale",
+            index === state.index &&
+              !state.fainted.includes(index) &&
+              "outline-primary outline-2",
+          )}
+        />
+      ))}
+    </div>
+  </div>
+);
+
+/* What it can use: each move with its type, power and category. */
+const FighterMovesTip = ({ pokemon }: { pokemon: BattlePokemon }) => {
+  /* Its moves aren't known, so ones of its types stand in for them. */
+  const isByType = pokemon.moves.every(({ slug }) => slug === null);
+
+  return (
+    <TipCard tint={getPokemonTypeColour(pokemon.types[0])} width="sm">
+      <TipHead name={`${pokemon.label}'s moves`} />
+      <TipBody>
+        <TipRows>
+          {pokemon.moves.map((move, index) => (
+            <TipRow
+              key={index}
+              leading={
+                <PokemonTypeBadge
+                  type={move.typeSlug}
+                  display="icon"
+                  size="md"
+                />
+              }
+              name={isByType ? `${move.name} move` : move.name}
+              detail={
+                move.category === "status"
+                  ? "Status"
+                  : move.power
+                    ? `Power ${move.power}`
+                    : "Power varies"
+              }
+            />
+          ))}
+        </TipRows>
+        {isByType ? (
+          <TipNote>
+            Voydex doesn&apos;t know its moves, so it uses its types.
+          </TipNote>
+        ) : null}
+      </TipBody>
+    </TipCard>
+  );
+};
+
+/* One side of the battle: who is out, what it has left and who else it brought. */
 const ReplayCorner = ({
-  count,
   faces,
-  fighter,
+  fighters,
   label,
   name,
   state,
 }: {
-  /* How many Pokémon its side brought. */
-  count: number;
   /* Which way its picture looks: at the other side. */
   faces: "left" | "right";
-  fighter: StoryFighter;
+  fighters: StoryFighter[];
   label: string;
   /* Takes its name's place: the pick of who fights, one on one. */
   name?: ReactNode;
   state: ReplayFighter;
 }) => {
+  const fighter = fighters[state.index];
   const { pokemon } = fighter.side;
   /* A Pokémon still standing never shows 0%. */
   const percent = state.hp > 0 ? Math.max(1, Math.round(state.hp * 100)) : 0;
@@ -72,70 +156,70 @@ const ReplayCorner = ({
   return (
     <section
       aria-label={label}
-      className="grid min-w-0 content-start justify-items-center gap-2 text-center"
+      className="grid min-w-0 content-start justify-items-center gap-1.5 text-center"
     >
-      <PokemonPortrait
-        alt=""
-        name={pokemon.label}
-        imageUrl={fighter.imageUrl}
-        type={pokemon.types[0]}
-        loading="eager"
-        className={cn(
-          "w-16 transition-opacity sm:w-24 [@media(min-height:760px)]:w-24 sm:[@media(min-height:900px)]:w-36",
-          percent === 0 && "opacity-40",
-        )}
-        imageClassName={
-          faces === "right" && fighter.imageUrl ? "-scale-x-100" : undefined
+      <ExplanatoryTip
+        side="bottom"
+        trigger={
+          <button
+            type="button"
+            aria-label={`${pokemon.label}'s moves`}
+            className="focus-ring relative cursor-help rounded-full"
+          />
         }
-      />
-      <div className="w-full min-w-0">
-        {name ? (
-          <div className="flex justify-center">{name}</div>
-        ) : (
-          <p className="text-ink copy-strong truncate">{pokemon.label}</p>
-        )}
-        {/* As tall with a status as without one, so nothing below moves. */}
-        <div className="flex h-6 items-center justify-center gap-2">
-          <p className="text-ink-3 copy-label tabular-nums">
-            Lv. {pokemon.level}
-          </p>
-          {state.status ? (
-            <StatusBadge tone={statusBadges[state.status].tone}>
-              {statusBadges[state.status].label}
-            </StatusBadge>
-          ) : null}
-        </div>
-      </div>
-      <div className="grid w-full gap-1">
-        <Meter
-          aria-label={`${pokemon.label}'s HP`}
-          fill={getHpFill(state.hp)}
-          glides
-          value={percent}
-          valueText={`${percent}%`}
-        />
-        <div
+        content={<FighterMovesTip pokemon={pokemon} />}
+      >
+        <PokemonPortrait
+          alt=""
+          name={pokemon.label}
+          imageUrl={fighter.imageUrl}
+          type={pokemon.types[0]}
+          loading="eager"
           className={cn(
-            "text-ink-2 copy-label flex tabular-nums",
-            count > 1 ? "justify-between" : "justify-center",
+            "w-20 transition-opacity lg:w-24 max-lg:[@media(max-height:760px)]:w-14",
+            percent === 0 && "opacity-40",
           )}
-        >
-          <p>{percent}% HP</p>
-          {count > 1 ? (
-            <p>
-              {state.left} of {count} left
-            </p>
-          ) : null}
-        </div>
+          imageClassName={
+            faces === "right" && fighter.imageUrl ? "-scale-x-100" : undefined
+          }
+        />
+        {/* Says there is more to see, before any hover and on a phone. */}
+        <IconDisc size="xs" className="absolute right-0 bottom-0">
+          <AppIcon icon={appIcons.product.details} size="sm" />
+        </IconDisc>
+      </ExplanatoryTip>
+      {name ?? (
+        <p className="text-ink copy-strong max-w-full truncate">
+          {pokemon.label}
+        </p>
+      )}
+      {/* As tall with a status as without one, so nothing below moves. */}
+      <div className="flex h-6 items-center justify-center gap-1.5">
+        <p className="text-ink-3 copy-label mr-0.5 tabular-nums">
+          Lv. {pokemon.level}
+        </p>
+        {pokemon.types.map((type) => (
+          <PokemonTypeBadge key={type} type={type} display="icon" size="sm" />
+        ))}
+        {state.status ? (
+          <StatusBadge tone={statusBadges[state.status].tone}>
+            {statusBadges[state.status].label}
+          </StatusBadge>
+        ) : null}
       </div>
-      <PokemonTypeList
-        types={pokemon.types.map((slug) => ({
-          name: slug[0].toUpperCase() + slug.slice(1),
-          slug,
-        }))}
-        badgeSize="sm"
-        className="hidden flex-wrap justify-center [@media(min-height:760px)]:flex"
+      <Meter
+        aria-label={`${pokemon.label}'s HP`}
+        fill={getHpFill(state.hp)}
+        glides
+        value={percent}
+        valueText={`${percent}%`}
       />
+      <p aria-hidden className="text-ink copy-label leading-none tabular-nums">
+        {percent}%
+      </p>
+      {fighters.length > 1 ? (
+        <ReplayTeam fighters={fighters} state={state} />
+      ) : null}
     </section>
   );
 };
@@ -147,220 +231,346 @@ const toOptions = (fighters: StoryFighter[]) =>
     value: String(index),
   }));
 
-const outcomeLabels: Record<NonNullable<ReplayMove["outcome"]>, string> = {
-  charging: "Getting ready",
-  missed: "Missed",
-  "no-effect": "No effect",
+const toPercent = (share: number) =>
+  `${Math.max(1, Math.round(Math.abs(share) * 100))}%`;
+
+/* What kept a move from doing anything, in words; null when nothing did. */
+const getOutcomeWords = ({ outcome, target, user }: ReplayMove) => {
+  switch (outcome) {
+    case "charging":
+      return "Gets ready to strike next turn";
+    case "failed":
+      return "Fails, it only works on the first turn out";
+    case "missed":
+      return "Misses";
+    case "no-effect":
+      return `Has no effect on ${target}`;
+    case "stuck":
+      return `None of ${user}'s moves can hurt ${target}`;
+    case null:
+      return null;
+  }
+};
+
+const MoveBadges = ({ move }: { move: ReplayMove }) => (
+  <>
+    {move.multiplier !== null ? (
+      <StatusBadge dot={false} tone={move.multiplier > 1 ? "danger" : "calm"}>
+        {move.multiplier}×
+      </StatusBadge>
+    ) : null}
+    {move.crit ? (
+      <StatusBadge dot={false} tone="gold">
+        Critical hit
+      </StatusBadge>
+    ) : null}
+  </>
+);
+
+const HpChange = ({ change }: { change: number }) =>
+  change ? (
+    <span
+      className={cn(
+        "copy-label ml-1.5 whitespace-nowrap tabular-nums",
+        change > 0 ? "text-ok-deep" : "text-danger-deep",
+      )}
+    >
+      {change > 0 ? "+" : "−"}
+      {toPercent(change)} HP
+    </span>
+  ) : null;
+
+type Fighters = BattleReplayView["fighters"];
+
+/*
+ * What happened to one side, under that side: the HP a hit took off it, a
+ * status, a faint. The weather is on neither, so in the middle.
+ */
+const Effect = ({
+  change,
+  isNow,
+  side,
+  text,
+}: {
+  change: number;
+  isNow: boolean;
+  side: ReplaySide | null;
+  text: string;
+}) => (
+  <span
+    className={cn(
+      "copy-body block text-balance",
+      isNow ? "text-ink" : "text-ink-2",
+      side === "your"
+        ? "pr-10 pl-15"
+        : side
+          ? "pr-15 pl-10 text-right"
+          : "text-center",
+    )}
+  >
+    {text}
+    <HpChange change={change} />
+  </span>
+);
+
+/* A move, on the side of the Pokémon that used it, on its type's tint. */
+const MoveBubble = ({
+  fighter,
+  isNow,
+  move,
+  side,
+}: {
+  fighter: StoryFighter;
+  isNow: boolean;
+  move: ReplayMove;
+  side: ReplaySide;
+}) => {
+  const { pokemon } = fighter.side;
+  const words = getOutcomeWords(move);
+
+  return (
+    <span
+      className={cn(
+        "flex min-w-0 items-end gap-2",
+        side === "their" && "flex-row-reverse",
+      )}
+    >
+      <PokemonAvatar
+        decorative
+        noTip="covered"
+        className="size-10 shrink-0"
+        imageUrl={fighter.imageUrl}
+        name={pokemon.label}
+        typeSlugs={pokemon.types}
+      />
+      <span
+        style={getPokemonTypeCssVariables(move.type)}
+        className={cn(
+          "grid max-w-4/5 min-w-0 gap-1 rounded-lg px-3 py-2 transition-colors",
+          side === "your" ? "rounded-bl-xs" : "rounded-br-xs",
+          isNow
+            ? "bg-[color-mix(in_oklab,var(--t)_18%,var(--surface))]"
+            : "bg-surface-2",
+        )}
+      >
+        <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+          <PokemonTypeBadge type={move.type} display="icon" size="md" />
+          <span className="text-ink copy-strong min-w-0 leading-tight wrap-break-word">
+            <span className="sr-only">{move.user} uses </span>
+            {move.label}
+          </span>
+          <MoveBadges move={move} />
+        </span>
+        {words ? <span className="text-ink copy-body">{words}</span> : null}
+      </span>
+    </span>
+  );
 };
 
 /*
- * A move under the Pokémon that used it: its type and name, what it took and
- * how it hit. The one on show is on its type's tint, one from earlier in the
- * turn on white.
+ * One step: each move beside the Pokémon that used it, and each thing that
+ * came of it across, beside the one it happened to.
  */
-const TurnMove = ({ isNow, move }: { isNow: boolean; move: ReplayMove }) => (
-  <div
-    style={getPokemonTypeCssVariables(move.type)}
-    className={cn(
-      "grid min-w-0 gap-1.5 rounded-sm p-2.5 text-left transition-colors sm:p-3",
-      isNow ? "type-tint" : "bg-surface-2",
-    )}
-  >
-    <div className="flex min-w-0 items-center gap-2">
-      <PokemonTypeBadge type={move.type} display="icon" size="md" />
-      <p className="text-ink copy-strong min-w-0 flex-1 leading-tight wrap-break-word">
-        {/* Its place says who to the eye. */}
-        <span className="sr-only">{move.user} uses </span>
-        {move.label}
-      </p>
-    </div>
-    {move.damage > 0 ? (
-      <p className="text-ink copy-label tabular-nums">
-        Takes {Math.max(1, Math.round(move.damage * 100))}% HP
-      </p>
-    ) : null}
-    {move.outcome || move.multiplier !== null || move.crit ? (
-      <div className="flex flex-wrap gap-1.5">
-        {move.outcome ? (
-          <StatusBadge dot={false}>{outcomeLabels[move.outcome]}</StatusBadge>
-        ) : null}
-        {move.multiplier !== null ? (
-          <StatusBadge
-            dot={false}
-            tone={move.multiplier > 1 ? "danger" : "calm"}
-          >
-            {move.multiplier}×
-          </StatusBadge>
-        ) : null}
-        {move.crit ? (
-          <StatusBadge dot={false} tone="gold">
-            Critical hit
-          </StatusBadge>
-        ) : null}
-      </div>
-    ) : null}
-  </div>
+const StepLines = ({
+  fighters,
+  isNow,
+  step,
+}: {
+  fighters: Fighters;
+  isNow: boolean;
+  step: ReplayStep;
+}) => (
+  <span className="grid min-w-0 gap-1">
+    {step.events.map((event, index) => {
+      if (event.kind === "note") {
+        return (
+          <Effect
+            key={index}
+            change={event.hpChange}
+            isNow={isNow}
+            side={event.side}
+            text={event.text}
+          />
+        );
+      }
+
+      const { move, side } = event;
+
+      return (
+        <Fragment key={index}>
+          <MoveBubble
+            fighter={
+              side === "your"
+                ? fighters.yours[step.your.index]
+                : fighters.theirs[step.their.index]
+            }
+            isNow={isNow}
+            move={move}
+            side={side}
+          />
+          {move.damage > 0 ? (
+            <Effect
+              change={-move.damage}
+              isNow={isNow}
+              side={side === "your" ? "their" : "your"}
+              text={move.target}
+            />
+          ) : null}
+        </Fragment>
+      );
+    })}
+  </span>
+);
+
+const TurnLabel = ({ children }: { children: ReactNode }) => (
+  <p className="text-ink-3 copy-label before:bg-line after:bg-line flex items-center gap-3 tabular-nums before:h-px before:flex-1 before:content-[''] after:h-px after:flex-1 after:content-['']">
+    {children}
+  </p>
 );
 
 /*
- * The turn so far, everything under the side it happened to, so you see where
- * each move comes from. What isn't on either side (the weather, the end)
- * goes across.
+ * The battle so far, turn by turn, the newest last and kept in view, unless
+ * you scrolled up to read while it plays. In the full history each step
+ * takes you back to it.
  */
-const ReplayTurn = ({
+export const StoryBattleFlow = ({
+  battle: { goTo, index, isPlaying, pane },
   ending,
-  index,
-  isPlaying,
-  steps,
+  replay: { fighters, steps },
   turnWord,
 }: {
+  battle: BattleReplayControls;
   /* How it ended, at the last step. */
   ending: string | null;
-  index: number;
-  isPlaying: boolean;
-  steps: ReplayStep[];
+  replay: BattleReplayView;
   turnWord: string;
 }) => {
-  const ref = useRef<HTMLDivElement>(null);
-  const { turn } = steps[index];
-  const first = steps.findIndex((step) => step.turn === turn);
-  const events = steps.slice(first, index + 1).flatMap((step, offset) =>
-    step.events.map((event, order) => ({
-      event,
-      isNow: first + offset === index,
-      key: `${first + offset}-${order}`,
-    })),
-  );
+  const end = useRef<HTMLDivElement>(null);
+  const isEndInView = useRef(true);
+  const isHistory = pane === "history";
 
-  /* A long turn on a short screen: the newest stays in view. */
   useEffect(() => {
-    ref.current?.scrollIntoView({
-      behavior: isMotionReduced() ? "auto" : "smooth",
-      block: "nearest",
-    });
-  }, [index]);
+    if (!end.current || typeof IntersectionObserver === "undefined") {
+      return;
+    }
 
-  const renderSide = (side: ReplaySide | null) =>
-    events
-      .filter(({ event }) => event.side === side)
-      .map(({ event, isNow, key }) => (
-        <div key={key} className="animate-fade-up min-w-0">
-          {event.kind === "move" ? (
-            <TurnMove isNow={isNow} move={event.move} />
-          ) : (
-            <p
-              className={cn(
-                "copy-body text-center text-balance",
-                isNow ? "text-ink" : "text-ink-3",
-              )}
-            >
-              {event.text}
-            </p>
-          )}
-        </div>
-      ));
+    const observer = new IntersectionObserver(([entry]) => {
+      isEndInView.current = entry.isIntersecting;
+    });
+
+    observer.observe(end.current);
+
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (isPlaying && !isEndInView.current) {
+      return;
+    }
+
+    end.current?.scrollIntoView?.({
+      behavior: isHistory || isMotionReduced() ? "auto" : "smooth",
+      block: "end",
+    });
+    /* Only a new step moves it, not a pause. */
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [index, isHistory]);
 
   return (
     /* Read out as you step; while it plays by itself it would never stop talking. */
     <div
-      ref={ref}
       aria-live={isPlaying ? "off" : "polite"}
-      className="grid min-h-28 content-start gap-2 [@media(min-height:840px)]:min-h-44"
+      className="grid content-start gap-4"
     >
-      <p className="text-ink-3 copy-label text-center tabular-nums">
-        {turn ? `${turnWord} ${turn}` : "The start"}
-      </p>
-      <div className="grid grid-cols-2 gap-4 sm:gap-8">
-        <div className="grid min-w-0 content-start gap-2">
-          {renderSide("your")}
-        </div>
-        <div className="grid min-w-0 content-start gap-2">
-          {renderSide("their")}
-        </div>
-      </div>
-      {renderSide(null)}
+      {steps.slice(0, index + 1).map((step, at) => {
+        const lines = (
+          <StepLines fighters={fighters} isNow={at === index} step={step} />
+        );
+
+        return (
+          <Fragment key={at}>
+            {at === 0 || steps[at - 1].turn !== step.turn ? (
+              <TurnLabel>
+                {step.turn ? `${turnWord} ${step.turn}` : "The start"}
+              </TurnLabel>
+            ) : null}
+            {isHistory ? (
+              <button
+                type="button"
+                aria-current={at === index ? "step" : undefined}
+                onClick={() => goTo(at)}
+                className="focus-ring hover:bg-hover -mx-2 min-w-0 rounded-sm px-2 py-1 text-left"
+              >
+                {lines}
+              </button>
+            ) : (
+              <div className="animate-fade-up min-w-0">{lines}</div>
+            )}
+          </Fragment>
+        );
+      })}
       {ending ? (
         <p className="text-ink copy-strong text-center">{ending}</p>
       ) : null}
+      <div ref={end} className="h-px scroll-mb-5" />
     </div>
   );
 };
 
-/* The step on show: both sides, then the turn so far under them. */
-export const StoryBattleStage = ({
-  ending,
+/* Both sides as they stand, over the flow: who is out, one on one your pick. */
+export const StoryBattleField = ({
+  battle: { changePick, index, pick },
   fight,
-  index,
-  isPlaying,
-  onPick,
-  pick,
   replay: { fighters, steps },
-  turnWord,
 }: {
-  ending: string | null;
+  battle: BattleReplayControls;
   fight: StoryFight;
-  index: number;
-  isPlaying: boolean;
-  onPick: (pick: ReplayPick) => void;
-  pick: ReplayPick;
   replay: BattleReplayView;
-  turnWord: string;
 }) => {
   const step = steps[index];
 
   return (
-    <>
-      <div className="grid grid-cols-2 gap-4 sm:gap-8">
-        <ReplayCorner
-          count={fighters.yours.length}
-          faces="right"
-          fighter={fighters.yours[step.your.index]}
-          label="Your side"
-          name={
-            pick ? (
-              <SelectControl
-                ariaLabel="Your Pokémon"
-                placeholder="Yours"
-                size="sm"
-                options={toOptions(fight.yours)}
-                value={String(pick.your)}
-                onValueChange={(value) =>
-                  onPick({ ...pick, your: Number(value) })
-                }
-              />
-            ) : undefined
-          }
-          state={step.your}
-        />
-        <ReplayCorner
-          count={fighters.theirs.length}
-          faces="left"
-          fighter={fighters.theirs[step.their.index]}
-          label="Their side"
-          name={
-            pick ? (
-              <SelectControl
-                ariaLabel="Their Pokémon"
-                placeholder="Theirs"
-                size="sm"
-                options={toOptions(fight.theirs)}
-                value={String(pick.their)}
-                onValueChange={(value) =>
-                  onPick({ ...pick, their: Number(value) })
-                }
-              />
-            ) : undefined
-          }
-          state={step.their}
-        />
-      </div>
-      <ReplayTurn
-        ending={ending}
-        index={index}
-        isPlaying={isPlaying}
-        steps={steps}
-        turnWord={turnWord}
+    <div className="grid grid-cols-2 gap-6 sm:gap-8">
+      <ReplayCorner
+        faces="right"
+        fighters={fighters.yours}
+        label="Your side"
+        name={
+          pick ? (
+            <SelectControl
+              ariaLabel="Your Pokémon"
+              placeholder="Yours"
+              size="sm"
+              options={toOptions(fight.yours)}
+              value={String(pick.your)}
+              onValueChange={(value) =>
+                changePick({ ...pick, your: Number(value) })
+              }
+            />
+          ) : undefined
+        }
+        state={step.your}
       />
-    </>
+      <ReplayCorner
+        faces="left"
+        fighters={fighters.theirs}
+        label="Their side"
+        name={
+          pick ? (
+            <SelectControl
+              ariaLabel="Their Pokémon"
+              placeholder="Theirs"
+              size="sm"
+              options={toOptions(fight.theirs)}
+              value={String(pick.their)}
+              onValueChange={(value) =>
+                changePick({ ...pick, their: Number(value) })
+              }
+            />
+          ) : undefined
+        }
+        state={step.their}
+      />
+    </div>
   );
 };

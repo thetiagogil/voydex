@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useState } from "react";
 
 import type { createBattleEstimator } from "@/modules/reference/features/battle-estimate/domain/battle-estimator";
-import { isMotionReduced } from "@/shared/utils/motion";
 
 import type { StoryFight, StoryFighter } from "../data/story-battle-reading";
 import { getReplaySteps, type ReplayStep } from "../data/story-battle-replay";
@@ -17,7 +16,10 @@ export type ReplayPick = { their: number; your: number } | null;
 
 type Playback = { index: number; isPlaying: boolean };
 
-const getStart = (): Playback => ({ index: 0, isPlaying: !isMotionReduced() });
+const start: Playback = { index: 0, isPlaying: false };
+
+/* The battle as it plays, or all that has happened so far on its own. */
+export type ReplayPane = "battle" | "history";
 
 export type BattleReplayView = {
   chance: number;
@@ -29,16 +31,14 @@ export type BattleReplayView = {
 
 /*
  * A Story battle played by the estimate and shown one step at a time. It
- * plays by itself, unless the page keeps still (Motion None): then each step
- * waits for you.
+ * waits on both sides coming out until you start it, and again each time you
+ * pick someone else.
  */
 export const useBattleReplay = (fight: StoryFight | null) => {
   const [isOpen, setIsOpen] = useState(false);
   const [pick, setPick] = useState<ReplayPick>(null);
-  const [playback, setPlayback] = useState<Playback>({
-    index: 0,
-    isPlaying: false,
-  });
+  const [playback, setPlayback] = useState(start);
+  const [pane, setPane] = useState<ReplayPane>("battle");
   const [engine, setEngine] = useState<{
     create: typeof createBattleEstimator;
   } | null>(null);
@@ -106,16 +106,21 @@ export const useBattleReplay = (fight: StoryFight | null) => {
 
       if (open) {
         setPick(null);
-        setPlayback(getStart());
+        setPlayback(start);
+        setPane("battle");
 
         if (!engine) void load();
       }
     },
     changePick: (next: ReplayPick) => {
       setPick(next);
-      setPlayback(getStart());
+      setPlayback(start);
+      setPane("battle");
     },
-    goTo: (next: number) => setPlayback({ index: next, isPlaying: false }),
+    goTo: (next: number) => {
+      setPlayback({ index: next, isPlaying: false });
+      setPane("battle");
+    },
     hasFailed,
     index,
     isAtEnd,
@@ -123,9 +128,20 @@ export const useBattleReplay = (fight: StoryFight | null) => {
     isPlaying,
     lastIndex,
     pick,
-    play: () => setPlayback(isAtEnd ? getStart() : { index, isPlaying: true }),
+    pane,
+    /* On to the next step at once, so the press shows; from the end, over again. */
+    play: () => {
+      setPlayback({ index: isAtEnd ? 0 : index + 1, isPlaying: true });
+      setPane("battle");
+    },
     pause: () => setPlayback({ index, isPlaying: false }),
     replay,
+    showBattle: () => setPane("battle"),
+    /* It holds still while you read. */
+    showHistory: () => {
+      setPlayback({ index, isPlaying: false });
+      setPane("history");
+    },
   };
 };
 

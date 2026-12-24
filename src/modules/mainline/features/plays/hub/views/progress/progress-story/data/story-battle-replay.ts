@@ -23,8 +23,10 @@ export type ReplayMove = {
   label: string;
   /* Null for a plain hit, and where the types don't count. */
   multiplier: number | null;
-  /* What kept it from doing anything this turn. */
-  outcome: "charging" | "missed" | "no-effect" | null;
+  /* What kept it from doing anything this turn; `stuck` when no move of its user's would. */
+  outcome: "charging" | "failed" | "missed" | "no-effect" | "stuck" | null;
+  /* Who it was used on. */
+  target: string;
   type: PokemonTypeSlug;
   user: string;
 };
@@ -32,15 +34,21 @@ export type ReplayMove = {
 /* One thing that happened, under the side it happened to; the weather is on neither. */
 export type ReplayEvent =
   | { kind: "move"; move: ReplayMove; side: ReplaySide }
-  | { kind: "note"; side: ReplaySide | null; text: string };
+  | {
+      kind: "note";
+      /* The HP it won back or lost, as a share of its full HP. */
+      hpChange: number;
+      side: ReplaySide | null;
+      text: string;
+    };
 
 export type ReplayFighter = {
+  /* Those of its side that have fainted, by their place on it. */
+  fainted: number[];
   /* What it has left, from 0 to 1. */
   hp: number;
   /* Which of its side's Pokémon it is, counting from 0. */
   index: number;
-  /* How many of its side can still battle, this one included. */
-  left: number;
   status: StatusSlug | null;
 };
 
@@ -84,6 +92,7 @@ const weatherLines = {
 const getMove = (
   event: Extract<BattleEvent, { kind: "move" }>,
   user: string,
+  target: string,
   damage: number,
 ): ReplayMove => ({
   crit: event.crit,
@@ -99,9 +108,14 @@ const getMove = (
     ? "charging"
     : event.missed
       ? "missed"
-      : !event.isStatus && event.damage <= 0
-        ? "no-effect"
-        : null,
+      : event.failed
+        ? "failed"
+        : event.isStatus || event.damage > 0
+          ? null
+          : event.isStuck
+            ? "stuck"
+            : "no-effect",
+  target,
   type: event.type,
   user,
 });
@@ -132,8 +146,8 @@ export const getReplaySteps = (
   const names = getNames(yours, theirs);
   const steps: ReplayStep[] = [];
   const now: Record<ReplaySide, ReplayFighter> = {
-    their: { hp: 1, index: 0, left: theirs.length, status: null },
-    your: { hp: 1, index: 0, left: yours.length, status: null },
+    their: { fainted: [], hp: 1, index: 0, status: null },
+    your: { fainted: [], hp: 1, index: 0, status: null },
   };
   /* The sides whose HP this step has already moved. */
   let moved = new Set<ReplaySide>();
@@ -163,12 +177,25 @@ export const getReplaySteps = (
     step.their = { ...now.their };
     step.your = { ...now.your };
   };
-  /* "Comet faints.", under its side. */
+  /* "Comet faints.", with the HP it has after it where that changes. */
   const note = (
     side: ReplaySide,
     words: string,
-    options?: { hp?: ReplaySide; starts?: boolean },
-  ) => add({ kind: "note", side, text: `${nameOf(side)} ${words}.` }, options);
+    { hp, starts }: { hp?: number; starts?: boolean } = {},
+  ) => {
+    const hpChange = hp === undefined ? 0 : hp - now[side].hp;
+
+    now[side].hp = hp ?? now[side].hp;
+    add(
+      {
+        hpChange,
+        kind: "note",
+        side,
+        text: `${nameOf(side)} ${words}.`,
+      },
+      { hp: hpChange ? side : undefined, starts },
+    );
+  };
 
   for (const event of log) {
     switch (event.kind) {
@@ -198,7 +225,7 @@ export const getReplaySteps = (
         add(
           {
             kind: "move",
-            move: getMove(event, nameOf(event.side), damage),
+            move: getMove(event, nameOf(event.side), nameOf(target), damage),
             side: event.side,
           },
           {
@@ -210,9 +237,8 @@ export const getReplaySteps = (
         break;
       }
       case "skip":
-        now[event.side].hp = event.hp;
         note(event.side, skipLines[event.reason], {
-          hp: event.reason === "confused" ? event.side : undefined,
+          hp: event.hp,
           starts: true,
         });
         break;
@@ -225,16 +251,10 @@ export const getReplaySteps = (
         );
         break;
       case "hurt":
-        now[event.side].hp = event.hp;
-        note(event.side, `is hurt by ${event.by}`, {
-          hp: event.side,
-        });
+        note(event.side, `is hurt by ${event.by}`, { hp: event.hp });
         break;
       case "heal":
-        now[event.side].hp = event.hp;
-        note(event.side, `wins back HP with ${event.by}`, {
-          hp: event.side,
-        });
+        note(event.side, `wins back HP with ${event.by}`, { hp: event.hp });
         break;
       case "status":
         if (event.status !== "confusion" && event.status !== "drowsy") {
@@ -244,16 +264,11 @@ export const getReplaySteps = (
         note(event.side, statusLines[event.status]);
         break;
       case "berry": {
-        const heals = event.hp !== now[event.side].hp;
-
-        if (!heals) {
+        if (event.hp === now[event.side].hp) {
           now[event.side].status = null;
         }
 
-        now[event.side].hp = event.hp;
-        note(event.side, `eats its ${event.item}`, {
-          hp: heals ? event.side : undefined,
-        });
+        note(event.side, `eats its ${event.item}`, { hp: event.hp });
         break;
       }
       case "endure":
@@ -261,6 +276,7 @@ export const getReplaySteps = (
         break;
       case "weather":
         add({
+          hpChange: 0,
           kind: "note",
           side: null,
           text: weatherLines[event.weather],
@@ -268,7 +284,10 @@ export const getReplaySteps = (
         break;
       case "faint":
         now[event.side].hp = 0;
-        now[event.side].left -= 1;
+        now[event.side].fainted = [
+          ...now[event.side].fainted,
+          now[event.side].index,
+        ];
         now[event.side].status = null;
         note(event.side, "faints");
         break;
@@ -318,10 +337,10 @@ export const getReplayEnding = (
   const won = score === 1;
   const name = won ? yourName : theirName;
   const count = won ? yourCount : theirCount;
-  const { hp, left } = won ? last.your : last.their;
+  const { fainted, hp } = won ? last.your : last.their;
   const verb = name === "You" ? "win" : "wins";
 
   return count > 1
-    ? `${name} ${verb} with ${left} of ${count} Pokémon left.`
+    ? `${name} ${verb} with ${count - fainted.length} of ${count} Pokémon left.`
     : `${name} ${verb} with ${Math.max(1, Math.round(hp * 100))}% of its HP left.`;
 };

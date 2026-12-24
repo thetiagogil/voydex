@@ -85,6 +85,8 @@ export type RuleBook = {
 
 export type Fighter = {
   ability: string | null;
+  /* Turns it has had to act since it came out, a lost one too. */
+  actions: number;
   /* Agile moves it has used in a row, each counting for less than the one before. */
   agileStreak: number;
   boosts: Record<BattleStat, number>;
@@ -155,6 +157,7 @@ export const createFighter = ({
 
   return {
     ability,
+    actions: 0,
     agileStreak: 0,
     boosts: noBoosts(),
     boostTurns: {},
