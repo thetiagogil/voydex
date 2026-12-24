@@ -76,8 +76,8 @@ export const ChangePasswordDialog = () => (
 );
 
 /*
- * Delete account: says what goes and how to keep a copy, and asks for
- * your password. Then you are logged out and `onDeleted` leads out
+ * Delete account: says that everything goes, and asks for your password.
+ * Then you are logged out and `onDeleted` leads out
  * of the app.
  */
 export const DeleteAccountDialog = ({
@@ -95,7 +95,7 @@ export const DeleteAccountDialog = ({
       return result;
     }}
     title="Delete your account?"
-    description="Your login, backups, Plays and Plans are deleted for good, on all your devices."
+    description="Your account and everything you've saved in it are deleted for good, on all your devices. This can't be undone."
     triggerLabel="Delete account"
     cancelLabel="Keep it"
     submitLabel="Delete account"
@@ -115,9 +115,5 @@ export const DeleteAccountDialog = ({
         ) : null}
       </Field>
     )}
-  >
-    <p className="text-ink-2 copy-body">
-      Want to keep your Plays? Export them first.
-    </p>
-  </AccountFormDialog>
+  />
 );

@@ -17,8 +17,6 @@ type AccountFormDialogProps = {
   ) => Promise<AccountFormState>;
   /* What "no" says; "Cancel" unless told otherwise. */
   cancelLabel?: string;
-  /* Above the field, such as how to keep a copy. */
-  children?: ReactNode;
   /* Under the title, or first in the body where it says what is lost. */
   description: ReactNode;
   /* The one field, given the error to show under it and whether it is invalid. */
@@ -47,7 +45,6 @@ const initialState: AccountFormState = { message: null, status: "idle" };
 export const AccountFormDialog = ({
   action,
   cancelLabel = "Cancel",
-  children,
   description,
   field,
   submitLabel,
@@ -137,7 +134,6 @@ export const AccountFormDialog = ({
           {isDanger ? (
             <DialogDescription>{description}</DialogDescription>
           ) : null}
-          {children}
           {field(error)}
         </div>
       </OverlayDialog>
