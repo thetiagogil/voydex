@@ -178,6 +178,7 @@ export const readPlanBattleData = async ({
       encounter_way_id: number;
       form_id: number;
       game_id: number | null;
+      level_min: number | null;
       location_id: number;
       species_id: number;
     }>(
@@ -186,7 +187,7 @@ export const readPlanBattleData = async ({
         reference
           .from("pokemon_encounters")
           .select(
-            "condition, encounter_way_id, form_id, game_id, location_id, species_id",
+            "condition, encounter_way_id, form_id, game_id, level_min, location_id, species_id",
           )
           .in("species_id", ids)
           .in("version_group_id", versionGroupIds)
@@ -361,6 +362,7 @@ export const readPlanBattleData = async ({
             formId: row.form_id,
             locationId: row.location_id,
             locationName: location.name,
+            minimumLevel: row.level_min ?? 1,
             speciesId: row.species_id,
             waySlug: way.slug,
           },

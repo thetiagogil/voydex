@@ -15,7 +15,7 @@ INSERT INTO planning.mainline_team_plans (id, user_id, game_id, version_group_id
 INSERT INTO planning.mainline_team_plan_members (id, team_plan_id, slot, target_species_id, target_form_id, gender, notes)
     VALUES ('51000000-0000-0000-0000-0000000000a1', '50000000-0000-0000-0000-0000000000a1', 1, 722, 72200, 'male', 'Copied member note');
 SELECT
-    plan (48);
+    plan (40);
 SELECT
     set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000a1', TRUE);
 SELECT
@@ -356,36 +356,6 @@ SELECT
 SELECT
     lives_ok ($$
         SELECT
-            gameplay.set_mainline_play_collectible_entry_progress ('40000000-0000-0000-0000-0000000000a1', 15001001, TRUE) $$, 'the owner can record collectible progress');
-SELECT
-    IS ((
-            SELECT
-                COUNT(*)
-            FROM
-                gameplay.mainline_play_collectible_entry_progress
-            WHERE
-                play_id = '40000000-0000-0000-0000-0000000000a1'
-                AND collectible_entry_id = 15001001),
-            1::bigint,
-            'collectible mutation creates sparse progress');
-SELECT
-    lives_ok ($$
-        SELECT
-            gameplay.set_mainline_play_pokedex_species_progress ('40000000-0000-0000-0000-0000000000a1', 722, FALSE, TRUE) $$, 'the owner can record Pokedex progress');
-SELECT
-    ok ((
-            SELECT
-                is_seen
-                AND is_caught
-            FROM
-                gameplay.mainline_play_pokedex_species_progress
-            WHERE
-                play_id = '40000000-0000-0000-0000-0000000000a1'
-                AND species_id = 722),
-            'caught Pokedex progress implies seen');
-SELECT
-    lives_ok ($$
-        SELECT
             planning.link_mainline_team_plan_to_play ('40000000-0000-0000-0000-0000000000a1', '50000000-0000-0000-0000-0000000000a1', FALSE) $$, 'the owner can link a matching plan and play');
 SELECT
     IS ((
@@ -395,47 +365,6 @@ SELECT
                 planning.mainline_play_plan_links
             WHERE
                 play_id = '40000000-0000-0000-0000-0000000000a1'), 1::bigint, 'plan linking creates one relationship');
-SELECT
-    lives_ok ($$
-        SELECT
-            planning.clone_mainline_team_plan_for_play ('40000000-0000-0000-0000-0000000000a1', 'RPC Plan copy') $$, 'the owner can clone the linked Plan for this Play');
-SELECT
-    IS ((
-            SELECT
-                COUNT(*)
-            FROM
-                planning.mainline_team_plans
-            WHERE
-                user_id = auth.uid ()),
-            2::bigint,
-            'Play-scoped Plan cloning preserves the source and creates one copy');
-SELECT
-    IS ((
-            SELECT
-                mainline_team_plans.name
-            FROM
-                planning.mainline_play_plan_links
-                JOIN planning.mainline_team_plans ON mainline_team_plans.id = mainline_play_plan_links.team_plan_id
-            WHERE
-                mainline_play_plan_links.play_id = '40000000-0000-0000-0000-0000000000a1'), 'RPC Plan copy', 'Plan cloning atomically relinks only the Play to the copy');
-SELECT
-    IS ((
-            SELECT
-                COUNT(*)
-            FROM
-                planning.mainline_team_plan_members
-            WHERE
-                team_plan_id = (
-                    SELECT
-                        team_plan_id
-                    FROM
-                        planning.mainline_play_plan_links
-                    WHERE
-                        play_id = '40000000-0000-0000-0000-0000000000a1')
-                    AND gender = 'male'
-                    AND notes = 'Copied member note'),
-                1::bigint,
-                'Plan cloning copies ordered member preferences');
 SELECT
     throws_ok ($$
         SELECT

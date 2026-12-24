@@ -22,6 +22,7 @@ import { InternetNote } from "@/shared/components/page/needs-internet";
 import { EmptyState } from "@/shared/components/surfaces/empty-state";
 import { Button } from "@/shared/components/ui/button";
 import { Spinner } from "@/shared/components/ui/spinner";
+import { cn } from "@/shared/utils/cn";
 
 /* How far your levels can be from the average of the team you face. */
 const levelGaps = [
@@ -35,8 +36,8 @@ type BattleFilter = MatchupState | "all";
 const plural = (count: number, word: string) =>
   `${count} ${word}${count === 1 ? "" : "s"}`;
 
-/* As many of those you face as fit beside a name on a phone. */
-const facesShown = 5;
+/* As many of those you face as fit in one line on a phone; wider shows all. */
+const phoneFaces = 5;
 
 /*
  * What to know about when you get it, where Voydex can tell: too late for
@@ -79,7 +80,7 @@ const MemberRow = ({
   pokemon: PlannerPokemon;
 }) => {
   const late = getLateWords(member, battleCount);
-  const more = best.length - facesShown;
+  const more = best.length - phoneFaces;
 
   return (
     <li className="flex items-center gap-3 py-3">
@@ -100,11 +101,14 @@ const MemberRow = ({
         </div>
         {best.length ? (
           <div className="flex flex-wrap items-center gap-1">
-            {best.slice(0, facesShown).map((battle) => (
+            <span className="sr-only">
+              Best against {best.map((battle) => battle.name).join(", ")}
+            </span>
+            {best.map((battle, index) => (
               <OpponentAvatar
                 key={battle.id}
                 ace={null}
-                className="size-7"
+                className={cn("size-7", index >= phoneFaces && "max-sm:hidden")}
                 isTrainer={battle.isTrainer}
                 name={battle.name}
                 portraitUrl={battle.portraitUrl}
@@ -116,7 +120,9 @@ const MemberRow = ({
               />
             ))}
             {more > 0 ? (
-              <span className="text-ink-2 copy-meta">{more} more</span>
+              <span aria-hidden className="text-ink-2 copy-meta sm:hidden">
+                {more} more
+              </span>
             ) : null}
           </div>
         ) : member.fights ? (
@@ -124,14 +130,6 @@ const MemberRow = ({
         ) : null}
         {late ? <p className="text-ink-3 copy-meta">{late.note}</p> : null}
       </div>
-      {member.fights ? (
-        <span className="shrink-0 text-right">
-          <b className="text-ink copy-strong tabular-nums">{best.length}</b>
-          <span className="sr-only">
-            {best.length === 1 ? " battle" : " battles"}
-          </span>
-        </span>
-      ) : null}
     </li>
   );
 };

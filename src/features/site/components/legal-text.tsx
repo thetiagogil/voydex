@@ -15,7 +15,7 @@ export type LegalText = {
 };
 
 /* When either text last changed; both pages show it. */
-export const legalUpdatedOn = "18 November 2026";
+export const legalUpdatedOn = "24 December 2026";
 
 const settings = <TextLink href={appRoutes.settings}>Settings</TextLink>;
 
@@ -55,7 +55,7 @@ export const legalTexts: Record<LegalPageKind, LegalText> = {
             </p>
             <p>
               None of it leaves your device unless you save a backup file or log
-              in. Clearing Voydex&apos;s site data in your browser deletes it.
+              in. You can delete it from {settings}.
             </p>
           </>
         ),
@@ -103,7 +103,9 @@ export const legalTexts: Record<LegalPageKind, LegalText> = {
             <p>
               Voydex keeps your account and backups because you asked for them:
               they are what the account is for. They stay until you delete your
-              account, and then they go too.
+              account, and then they go too. Only the account&apos;s random
+              number is kept, with the date, so your other devices can tell it
+              was deleted.
             </p>
             <p>
               Sign-in and web host records are kept by those services to run
@@ -150,12 +152,14 @@ export const legalTexts: Record<LegalPageKind, LegalText> = {
             </li>
             <li>Change your email or password in {settings}.</li>
             <li>
-              Delete what&apos;s on a device by clearing Voydex&apos;s site data
-              in that browser.
+              Without an account, delete everything you&apos;ve saved on a
+              device from {settings}.
             </li>
             <li>
-              Deleting your account and its backups from {settings} is coming.
-              Until then, they stay with your account.
+              Delete your account from {settings}. Your login, your backups and
+              your account&apos;s data on that device go at once, for good.
+              Another device you&apos;re logged in on clears its copy the next
+              time Voydex is open there with internet.
             </li>
             <li>
               If you think Voydex mishandles your data, you can complain to

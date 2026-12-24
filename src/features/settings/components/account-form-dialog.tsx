@@ -8,25 +8,34 @@ import { SETTINGS_ACTION_CLASS_NAME } from "@/features/settings/components/setti
 import { NeedsInternet } from "@/shared/components/page/needs-internet";
 import { Button } from "@/shared/components/ui/button";
 import { OverlayDialog } from "@/shared/components/overlays/overlay-dialog";
-import { DialogClose } from "@/shared/components/ui/dialog";
+import { DialogClose, DialogDescription } from "@/shared/components/ui/dialog";
 
 type AccountFormDialogProps = {
   action: (
     previousState: AccountFormState,
     formData: FormData,
   ) => Promise<AccountFormState>;
+  /* What "no" says; "Cancel" unless told otherwise. */
+  cancelLabel?: string;
+  /* Under the title, or first in the body where it says what is lost. */
   description: ReactNode;
   /* The one field, given the error to show under it and whether it is invalid. */
   field: (error: string | null) => ReactNode;
   submitLabel: string;
   title: string;
+  /*
+   * `danger` where something is lost for good: both buttons are the delete
+   * button, and the dialog can't be closed while it is being done.
+   */
+  tone?: "danger" | "default";
   triggerLabel: string;
 };
 
 const initialState: AccountFormState = { message: null, status: "idle" };
 
 /*
- * An account change that needs one field (Change email, Change password): a
+ * An account change that needs one field (Change email, Change password,
+ * Delete account): a
  * flat button opens a dialog with the field. The error stays under the
  * field; once it works the dialog closes and a toast says what happens next.
  * Both talk to the account, so offline the button is switched off and says
@@ -35,10 +44,12 @@ const initialState: AccountFormState = { message: null, status: "idle" };
  */
 export const AccountFormDialog = ({
   action,
+  cancelLabel = "Cancel",
   description,
   field,
   submitLabel,
   title,
+  tone = "default",
   triggerLabel,
 }: AccountFormDialogProps) => {
   const [open, setOpen] = useState(false);
@@ -61,13 +72,15 @@ export const AccountFormDialog = ({
     initialState,
   );
 
+  const isDanger = tone === "danger";
+
   return (
     <>
       <NeedsInternet>
         {(offline) => (
           <Button
             ref={triggerRef}
-            variant="secondary"
+            variant={isDanger ? "destructive" : "secondary"}
             className={SETTINGS_ACTION_CLASS_NAME}
             disabled={offline}
             aria-haspopup="dialog"
@@ -79,7 +92,10 @@ export const AccountFormDialog = ({
       </NeedsInternet>
       <OverlayDialog
         open={open}
+        role={isDanger ? "alertdialog" : undefined}
         onOpenChange={(nextOpen) => {
+          if (isDanger && isPending) return;
+
           setOpen(nextOpen);
           if (!nextOpen) {
             setError(null);
@@ -87,17 +103,26 @@ export const AccountFormDialog = ({
         }}
         finalFocus={triggerRef}
         title={title}
-        description={description}
+        description={isDanger ? undefined : description}
         initialFocus
         form={{ action: formAction }}
         footer={
           <>
-            <DialogClose render={<Button variant="secondary" />}>
-              Cancel
+            <DialogClose
+              render={
+                <Button variant="secondary" disabled={isDanger && isPending} />
+              }
+            >
+              {cancelLabel}
             </DialogClose>
             <NeedsInternet>
               {(offline) => (
-                <Button type="submit" disabled={offline} pending={isPending}>
+                <Button
+                  type="submit"
+                  variant={isDanger ? "destructive" : "default"}
+                  disabled={offline}
+                  pending={isPending}
+                >
                   {submitLabel}
                 </Button>
               )}
@@ -105,7 +130,12 @@ export const AccountFormDialog = ({
           </>
         }
       >
-        <div className="flex flex-col gap-4">{field(error)}</div>
+        <div className="flex flex-col gap-4">
+          {isDanger ? (
+            <DialogDescription>{description}</DialogDescription>
+          ) : null}
+          {field(error)}
+        </div>
       </OverlayDialog>
     </>
   );

@@ -50,8 +50,8 @@ three places:
   below), served by the app itself on Cloudflare, so the files always fit
   the schema of the app that serves them.
 - `database/schema/07_backups` is hosted only: the account backups table,
-  the private `backups` storage bucket, their size caps and the keep-awake
-  ping function. The device schema leaves it out
+  the private `backups` storage bucket, their size caps, the
+  account deletion functions, the ids of deleted accounts and the keep-awake ping function. The device schema leaves it out
   (`stripHostedOnly` in `scripts/database/device-schema.mjs`).
 - Your tables (`public` profiles, preferences and tags, `gameplay`,
   `planning` and the `mainline_` views) carry no row security, and the API
@@ -95,11 +95,29 @@ three places:
   the device opens when one was never looked at, or was empty then and has
   rows now. Everyday saves don't need it.
 - The database runs in a worker (`local-db-worker.ts`) stored in IndexedDB as
-  `/pglite/voydex`; one tab leads and the others send their queries to it.
+  `/pglite/voydex-pg19`; one tab leads and the others send their queries to
+  it. A database that can't start says so on screen
+  (`worker-start.ts`), never a start screen that stays.
 - PGlite's file system bundle (`pglite.data`, 6 MB, which the host sends
   uncompressed) is read from a gzipped copy the build writes to
   `/local-db/engine/` (`scripts/database/pglite-bundle.mjs`, about 2 MB),
   named by its content so browsers keep it.
+- **A PGlite with a newer Postgres can't open the files an older one left**,
+  so the app brings the older one along (`pglite-postgres-18`, PGlite 0.5)
+  and moves the data once, on the first visit after the update
+  (`carry-device.ts`). The older library brings its database (`/pglite/voydex`)
+  up to the app's schema and reads every table out as text, then the newer one
+  takes it all in, in one transaction (`carry-data.ts`): your data, the game
+  data and the device's own notes, with nothing downloaded again. The older
+  database is kept until a later visit finds the new one complete. When the
+  move fails, the older one stays as it was and the screen offers Try again
+  and a backup file, then a fresh start once you have the file.
+- **Updating PGlite:** Dependabot leaves it alone. `local-db-engine.test.ts`
+  fails when the installed one no longer opens the files its database name
+  stands for. Then the PGlite people have becomes the older one, the new one
+  gets a database name of its own, and `e2e/app/older-device.spec.ts` checks the
+  move in a browser. Remove an older PGlite only when nobody can still have its
+  data.
 - Saves answer before they reach IndexedDB (relaxed durability), so they feel
   instant; the worker writes them right after, through one queue
   (`durable-writes.ts`). `notifyLocalSave` redraws the screen at once, then

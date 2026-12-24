@@ -9,8 +9,7 @@ columns, foreign keys, constraints, grants, and policies are authoritative in
 - `public.profiles` is one-to-one with `auth.users`; the signup trigger also
   creates `public.user_preferences`. It holds the display name, the Pokémon
   icon (`icon_form_id`, a foreign key to `reference.pokemon_forms` added in the
-  reference tables, which load after it), the default trainer name and
-  `welcome_completed_at`.
+  reference tables, which load after it) and the default trainer name.
 - `public.tags` are user-owned, reusable, and attached through typed gameplay
   and planning join tables.
 - `public.user_preferences` holds global defaults that are not play-specific:
@@ -82,12 +81,14 @@ columns, foreign keys, constraints, grants, and policies are authoritative in
   step of the other game (Ho-Oh at the Bell Tower in HeartGold). Signed-in
   read only, like the other Story tables. Battles and opponent teams are
   readable signed out too, for the Codex game page's leaders.
-- `tracking.mainline_encounter_way_unlocks` holds the roadmap step after which
-  a version group first lets you use a way of meeting Pokémon (Surf with its
-  badge, a rod, swarms, the Poké Radar), so the Team Planner knows when a
-  planned Pokémon can join. A way with no row needs nothing but being there,
-  and an expansion counts from its base game's rows.
-  `998_encounter_way_unlocks.sql` holds every game to it.
+- `tracking.mainline_encounter_unlocks` holds the roadmap step after which a
+  version group lets you meet or catch some of its wild Pokémon (Surf with its
+  badge, a rod, swarms, a raid den's stars, a place across water), so the Team
+  Planner knows when a planned Pokémon can join. A row covers every encounter
+  that fits its way, place, species and lowest level (null names no limit),
+  and an encounter waits for the last of the rows that cover it. One with none
+  needs nothing but being there, and an expansion follows its base game's rows
+  too. `998_encounter_unlocks.sql` holds every game to it.
 - A Play is one game, so its Story never names the other game of its pair
   (#542). A milestone or place step both games share keeps one row and one
   ID, and where its words differ between the two games each game gets its
@@ -182,8 +183,6 @@ row directly; no function is needed.
   ability, nature, held item, gender, and moves are optional.
 - Plan comparison is computed at read time. No per-member status or manual
   Plan-member-to-Play-member relationship is persisted.
-- `planning.clone_mainline_team_plan_for_play` copies a linked Plan and relinks
-  only the selected Play for future Play-scoped editing.
 
 ## App-Facing Mutations
 
@@ -258,8 +257,6 @@ Use reviewed security-invoker functions for atomic workflows:
   progress, notes, decisions, milestone-linked History events, snapshots, and
   snapshot moves. Suggested and unrelated branches are not part of the
   correction.
-- `gameplay.set_mainline_play_collectible_entry_progress`.
-- `gameplay.set_mainline_play_pokedex_species_progress`.
 - `planning.link_mainline_team_plan_to_play` links a Play to a Plan of the
   same owner and version group (a Plan is for either game; the link keeps the
   Play's game), moving an existing link when asked; plus plan-member

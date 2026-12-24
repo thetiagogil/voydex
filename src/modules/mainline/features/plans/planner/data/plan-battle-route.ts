@@ -1,9 +1,16 @@
 import type { GameStoryStep } from "@/modules/mainline/public-story-battles";
 
+import type { PlanEncounter } from "./plan-battle-joins";
+
+type PlanUnlockedEncounter = Pick<
+  PlanEncounter,
+  "locationId" | "minimumLevel" | "speciesId" | "waySlug"
+>;
+
 /*
  * Where things fall on a game's roadmap, as places in its list of stops:
  * when a battle is fought, when a place is first reached, when the story is
- * over and when each way to catch Pokémon can first be used.
+ * over and when each wild Pokémon can first be met or caught.
  */
 export type PlanBattleRoute = {
   battle: (battle: { battleId: number; milestoneId: number }) => number;
@@ -15,10 +22,11 @@ export type PlanBattleRoute = {
   /* After the last stop of the game's own main story. */
   storyEnd: number;
   /*
-   * When a way of meeting Pokémon can first be used (Surf, a rod, a swarm):
-   * after the stop that allows it. Null for one that needs nothing.
+   * When the game lets you have an encounter (you can Surf, a den shows that
+   * many stars, a badge lets you catch that level): after the last of the
+   * stops it waits for. Null for one that needs nothing but being there.
    */
-  unlock: (waySlug: string) => number | null;
+  unlock: (encounter: PlanUnlockedEncounter) => number | null;
 };
 
 export const createPlanBattleRoute = (
@@ -29,7 +37,9 @@ export const createPlanBattleRoute = (
   const visits = new Map<number, number[]>();
   const milestones = new Map<number, number>();
   const battles = new Map<number, number>();
-  const unlocks = new Map<string, number>();
+  const unlocks = steps.flatMap((step, index) =>
+    step.unlocks.map((unlock) => ({ ...unlock, at: index + 0.5 })),
+  );
   let lastStoryStep = -1;
 
   for (const [index, step] of steps.entries()) {
@@ -46,10 +56,6 @@ export const createPlanBattleRoute = (
 
     if (step.battleId !== null && !battles.has(step.battleId)) {
       battles.set(step.battleId, index);
-    }
-
-    for (const waySlug of step.unlockedWaySlugs) {
-      if (!unlocks.has(waySlug)) unlocks.set(waySlug, index + 0.5);
     }
 
     if (step.isStory && step.versionGroupId === versionGroupId) {
@@ -70,6 +76,18 @@ export const createPlanBattleRoute = (
     milestone: (milestoneId) => milestones.get(milestoneId) ?? null,
     place: (battle) => steps[getBattleStop(battle)]?.locationId ?? null,
     storyEnd: lastStoryStep + 0.5,
-    unlock: (waySlug) => unlocks.get(waySlug) ?? null,
+    unlock: ({ locationId, minimumLevel, speciesId, waySlug }) =>
+      unlocks
+        .filter(
+          (unlock) =>
+            (unlock.waySlug === null || unlock.waySlug === waySlug) &&
+            (unlock.locationId === null || unlock.locationId === locationId) &&
+            (unlock.speciesId === null || unlock.speciesId === speciesId) &&
+            unlock.minimumLevel <= minimumLevel,
+        )
+        .reduce<number | null>(
+          (last, { at }) => (last === null ? at : Math.max(last, at)),
+          null,
+        ),
   };
 };

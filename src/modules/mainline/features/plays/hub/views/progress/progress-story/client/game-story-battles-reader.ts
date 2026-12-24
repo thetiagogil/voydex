@@ -15,6 +15,17 @@ import {
 import { getStoryStepsForGame } from "../data/story-route-model";
 import { readOpponentTeams } from "./story-matchups-reader";
 
+/* What a stop opens: the encounters that fit all it names, from its level up. */
+export type GameStoryUnlock = {
+  /* Null for every place. */
+  locationId: number | null;
+  minimumLevel: number;
+  /* Null for every species. */
+  speciesId: number | null;
+  /* The way of meeting them, "surfing"; null for every way. */
+  waySlug: string | null;
+};
+
 /* A stop on the game's roadmap, in the order you reach it. */
 export type GameStoryStep = {
   /* The battle fought at the stop; null where there is none of its own. */
@@ -24,8 +35,8 @@ export type GameStoryStep = {
   /* The stop's place, a milestone's own included; null where it has none. */
   locationId: number | null;
   milestoneId: number | null;
-  /* The ways of meeting Pokémon you can use once it is done: "surfing". */
-  unlockedWaySlugs: string[];
+  /* The wild Pokémon you can meet or catch once it is done. */
+  unlocks: GameStoryUnlock[];
   versionGroupId: number;
 };
 
@@ -145,8 +156,10 @@ export const readGameStoryBattles = async (
       .in("version_group_id", versionGroupIds)
       .order("sort_order", { ascending: true }),
     tracking
-      .from("mainline_encounter_way_unlocks")
-      .select("encounter_way_id, sort_order, version_group_id")
+      .from("mainline_encounter_unlocks")
+      .select(
+        "encounter_way_id, location_id, minimum_level, sort_order, species_id, version_group_id",
+      )
       .in("version_group_id", versionGroupIds),
     supabase
       .schema("reference")
@@ -374,15 +387,21 @@ export const readGameStoryBattles = async (
           isStory: milestone ? storyMilestoneIds.has(milestone.id) : false,
           locationId: step.location_id ?? milestone?.location_id ?? null,
           milestoneId: step.milestone_id,
-          unlockedWaySlugs: (unlocksResult.data ?? [])
+          unlocks: (unlocksResult.data ?? [])
             .filter(
               (unlock) =>
                 unlock.version_group_id === step.version_group_id &&
                 unlock.sort_order === step.sort_order,
             )
-            .flatMap(
-              (unlock) => waySlugById.get(unlock.encounter_way_id) ?? [],
-            ),
+            .map((unlock) => ({
+              locationId: unlock.location_id,
+              minimumLevel: unlock.minimum_level,
+              speciesId: unlock.species_id,
+              waySlug:
+                unlock.encounter_way_id === null
+                  ? null
+                  : (waySlugById.get(unlock.encounter_way_id) ?? null),
+            })),
           versionGroupId: step.version_group_id,
         };
       }),

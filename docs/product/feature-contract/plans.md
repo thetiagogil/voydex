@@ -25,16 +25,19 @@ As built (v3):
   stays out), drag to swap, Random
   and Clear, and open a slot to set its note (its role, or why it's there; Plans keep no separate roles) and build (the sheet keeps its edits until Save, and closing with unsaved ones asks "Discard your changes?"; on a locked Plan it only reads, with Unlock to edit) (ability, nature,
   gender and held item where the version group has them, four moves it
-  learns). Team check says whether the team can be built in one save and
+  learns), in the same sheet and fields as your team's, with its battle forms
+  in a menu in the head. Team check says whether the team can be built in one save and
   reads its defensive matchups from its types. Its **Story battles** view
   runs the Plan through every battle of the game's main story (and of the
   expansions it includes) with no Play: each Pokémon joins at the first place
-  the roadmap reaches where you can get it, once the game lets you use the way
-  it takes (Surf, a rod, a swarm, luck and waiting aside), evolves and learns as the level
+  the roadmap reaches where you can get it, once the game lets you (Surf, a
+  rod, a swarm, a raid den's stars, the badge to catch that level, luck and
+  waiting aside), evolves and learns as the level
   allows, uses the Plan's moves once it can know them, and fights at their
   team's average level, or 2 or 5 above. It lists the battles as
-  Strong, Balanced or Challenging, as Story does. It opens each one's report, and "Who does best where" lists who each
-  Pokémon does best against, which ones you only get after the Story ("Only
+  Strong, Balanced or Challenging, as Story does. It opens each one's report, and "Who does best where" shows who each
+  Pokémon does best against (all of them from 640px, the first five and how
+  many more on a phone), which ones you only get after the Story ("Only
   after the Story") or for its last half ("Late", only where Voydex is sure
   when you get it), and the five
   attacks nobody has that would help most.

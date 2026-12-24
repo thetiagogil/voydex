@@ -20,7 +20,7 @@ const route: PlanBattleRoute = {
   milestone: (milestoneId) => milestoneId,
   place: ({ battleId }) => battleId,
   storyEnd: 50.5,
-  unlock: (waySlug) =>
+  unlock: ({ waySlug }) =>
     ({ "super-rod": 60.5, surfing: 12.5, swarm: 20.5 })[waySlug] ?? null,
 };
 
@@ -33,6 +33,7 @@ const encounter = (
   formId,
   locationId,
   locationName: `Place ${locationId}`,
+  minimumLevel: 5,
   speciesId: formId,
   waySlug: "tall-grass",
   ...overrides,

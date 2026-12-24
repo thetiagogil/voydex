@@ -77,8 +77,6 @@ export function assertTrackingCoreRows(context, tableRows) {
   const roadmapSteps = tableRows.get("tracking.mainline_roadmap_steps") ?? [];
   const badgeRefs =
     tableRows.get("tracking.mainline_milestone_badge_refs") ?? [];
-  const collectibleRefs =
-    tableRows.get("tracking.mainline_milestone_collectible_refs") ?? [];
   const decisionOptions =
     tableRows.get("tracking.mainline_milestone_decision_options") ?? [];
   const prerequisites =
@@ -89,9 +87,6 @@ export function assertTrackingCoreRows(context, tableRows) {
   const opponentsById = mapParsedRowsByColumn(opponents, "id");
   const badgesById = mapParsedRowsByColumn(badges, "id");
   const collectiblesById = mapParsedRowsByColumn(collectibles, "id");
-  const collectibleEntryKeys = new Set(
-    collectibleEntries.map(({ row }) => `${row.collectible_id}/${row.id}`),
-  );
   const milestonesById = mapParsedRowsByColumn(milestones, "id");
   const scopeKey = (row) =>
     `${row.version_group_id}/${row.game_id ?? "version-group"}`;
@@ -335,18 +330,6 @@ export function assertTrackingCoreRows(context, tableRows) {
       context.errors.push(
         `${relative(filePath)}: tracking.mainline_milestones row ${row.id} references unseeded snapshot_policy_id ${row.snapshot_policy_id}.`,
       );
-    }
-    if (row.parent_milestone_id !== null) {
-      const parent = milestonesById.get(row.parent_milestone_id)?.row;
-      if (!parent) {
-        context.errors.push(
-          `${relative(filePath)}: tracking.mainline_milestones row ${row.id} references unseeded parent_milestone_id ${row.parent_milestone_id}.`,
-        );
-      } else if (parent.version_group_id !== row.version_group_id) {
-        context.errors.push(
-          `${relative(filePath)}: tracking.mainline_milestones row ${row.id} references parent_milestone_id ${row.parent_milestone_id} from a different version group.`,
-        );
-      }
     }
   }
   /*
@@ -680,60 +663,6 @@ export function assertTrackingCoreRows(context, tableRows) {
     } else if (badge.version_group_id !== row.version_group_id) {
       context.errors.push(
         `${relative(filePath)}: tracking.mainline_milestone_badge_refs row ${row.milestone_id}/${row.badge_id} has version_group_id ${row.version_group_id}, but badge ${row.badge_id} belongs to ${badge.version_group_id}.`,
-      );
-    }
-  }
-  addCompositeDuplicateErrors(
-    context,
-    "tracking.mainline_milestone_collectible_refs",
-    collectibleRefs,
-    "milestone_id/collectible_id/collectible_entry_id/relation_kind",
-    (row) =>
-      `${row.milestone_id}/${row.collectible_id}/${row.collectible_entry_id ?? "group"}/${row.relation_kind}`,
-  );
-  addCompositeDuplicateErrors(
-    context,
-    "tracking.mainline_milestone_collectible_refs",
-    collectibleRefs,
-    "milestone_id/sort_order",
-    (row) => `${row.milestone_id}/${row.sort_order}`,
-  );
-  assertScopedContiguousSortOrder(
-    context,
-    "tracking.mainline_milestone_collectible_refs",
-    collectibleRefs,
-    "milestone_id",
-    (row) => row.milestone_id,
-  );
-  for (const { row, filePath } of collectibleRefs) {
-    const milestone = milestonesById.get(row.milestone_id)?.row;
-    const collectible = collectiblesById.get(row.collectible_id)?.row;
-    if (!milestone) {
-      context.errors.push(
-        `${relative(filePath)}: tracking.mainline_milestone_collectible_refs row ${row.milestone_id}/${row.collectible_id}/${row.collectible_entry_id ?? "group"} references unseeded milestone_id ${row.milestone_id}.`,
-      );
-    } else if (milestone.version_group_id !== row.version_group_id) {
-      context.errors.push(
-        `${relative(filePath)}: tracking.mainline_milestone_collectible_refs row ${row.milestone_id}/${row.collectible_id}/${row.collectible_entry_id ?? "group"} has version_group_id ${row.version_group_id}, but milestone ${row.milestone_id} belongs to ${milestone.version_group_id}.`,
-      );
-    }
-    if (!collectible) {
-      context.errors.push(
-        `${relative(filePath)}: tracking.mainline_milestone_collectible_refs row ${row.milestone_id}/${row.collectible_id}/${row.collectible_entry_id ?? "group"} references unseeded collectible_id ${row.collectible_id}.`,
-      );
-    } else if (collectible.version_group_id !== row.version_group_id) {
-      context.errors.push(
-        `${relative(filePath)}: tracking.mainline_milestone_collectible_refs row ${row.milestone_id}/${row.collectible_id}/${row.collectible_entry_id ?? "group"} has version_group_id ${row.version_group_id}, but collectible ${row.collectible_id} belongs to ${collectible.version_group_id}.`,
-      );
-    }
-    if (
-      row.collectible_entry_id !== null &&
-      !collectibleEntryKeys.has(
-        `${row.collectible_id}/${row.collectible_entry_id}`,
-      )
-    ) {
-      context.errors.push(
-        `${relative(filePath)}: tracking.mainline_milestone_collectible_refs row ${row.milestone_id}/${row.collectible_id}/${row.collectible_entry_id} references an unseeded or mismatched collectible_id/collectible_entry_id pair.`,
       );
     }
   }

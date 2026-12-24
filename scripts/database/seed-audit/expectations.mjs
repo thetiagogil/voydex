@@ -357,7 +357,7 @@ export const scopedSortTables = new Set([
   // sort_order names the roadmap step a game's note belongs to (#542).
   "tracking.mainline_roadmap_step_game_notes",
   // Here it names the step after which a way can be used (#514).
-  "tracking.mainline_encounter_way_unlocks",
+  "tracking.mainline_encounter_unlocks",
   "reference.version_groups",
   "reference.games",
   "reference.game_content_scopes",
@@ -371,7 +371,6 @@ export const scopedSortTables = new Set([
   "tracking.mainline_collectible_entries",
   "tracking.mainline_collectibles",
   "tracking.mainline_milestone_badge_refs",
-  "tracking.mainline_milestone_collectible_refs",
   "tracking.mainline_milestone_decision_options",
   "tracking.mainline_battles",
   "tracking.mainline_milestone_pokemon_refs",
@@ -401,7 +400,6 @@ export const generatedIdTables = new Set([
   "reference.pokemon_evolution_edges",
   "reference.pokemon_learnsets",
   "tracking.mainline_milestone_badge_refs",
-  "tracking.mainline_milestone_collectible_refs",
   "tracking.mainline_milestone_decision_options",
   "tracking.mainline_opponent_team_members",
   "tracking.mainline_milestone_pokemon_refs",
@@ -456,7 +454,6 @@ export const customAuditTables = new Set([
   "tracking.mainline_badges",
   "tracking.mainline_categories",
   "tracking.mainline_milestone_badge_refs",
-  "tracking.mainline_milestone_collectible_refs",
   "tracking.mainline_milestone_decision_options",
   "tracking.mainline_battles",
   "tracking.mainline_milestone_pokemon_refs",

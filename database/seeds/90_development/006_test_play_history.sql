@@ -36,6 +36,12 @@ WITH custom_definition (play_key, event_key, event_type_id, title, body, day_off
       'So this is the third try, and the notes for next time are: train everyone four more levels, teach Copperkettle a second ground move, leave Moonwhistler at the Pokémon Center because it does nothing against this Totem, and do not forget that the ally comes in on the first turn every time.' || chr(10) || chr(10) ||
       'Tomorrow: the four levels, then a fourth try. If that fails too, the no-items rule bends for this one trial and the notes will say so.', 40)
 ),
+-- Where the player saved, as a pinned note.
+save_note_definition (play_key, body) AS (
+  VALUES
+    ('journey:scarlet', 'Saved at the Pokémon Center in Levincia.'),
+    ('long:longest', 'Saved in the Pokémon Center at the foot of the volcano after the third try at the trial. The team needs about four levels before the next try, and the Rotom Dex still says to head to the next island, which can wait.')
+),
 play_rows AS (
   SELECT mainline_plays.*
   FROM gameplay.mainline_plays
@@ -69,12 +75,13 @@ save_note_events AS (
     8 AS event_type_id,
     1 AS event_origin_id,
     NULL::text AS title,
-    play_rows.save_notes AS body,
+    save_note_definition.body,
     play_rows.started_on + TIME '21:00' + INTERVAL '60 days' AS happened_at,
     NULL::integer AS milestone_id,
     TRUE AS is_pinned
-  FROM play_rows
-  WHERE play_rows.save_notes IS NOT NULL
+  FROM
+    save_note_definition
+    JOIN play_rows ON play_rows.id = md5('voydex-test:play:' || save_note_definition.play_key)::uuid
 ),
 status_events AS (
   SELECT

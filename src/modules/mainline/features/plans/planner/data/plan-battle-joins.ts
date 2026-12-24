@@ -6,6 +6,8 @@ export type PlanEncounter = {
   formId: number;
   locationId: number;
   locationName: string;
+  /* The lowest level it is met at there. */
+  minimumLevel: number;
   speciesId: number;
   waySlug: string;
 };
@@ -71,9 +73,10 @@ export const getEncounterTiming = ({
 
 /*
  * When and where each form of the team's lines first joins. Ways that need
- * something more than walking there (Surf, a rod, a swarm) count from when
- * the game first lets you use them, luck and waiting aside. One that asks for
- * something Voydex can't place counts only for a Pokémon with no simpler way.
+ * something more than walking there (Surf, a rod, a swarm, the badge to catch
+ * that level) count from when the game first lets you, luck and waiting aside.
+ * One that asks for something Voydex can't place counts only for a Pokémon
+ * with no simpler way.
  */
 export const createPlanJoins = ({
   encounters,
@@ -116,7 +119,7 @@ export const createPlanJoins = ({
 
     if (timing === "never" || visit === null) return null;
 
-    const start = Math.max(visit, route.unlock(encounter.waySlug) ?? 0);
+    const start = Math.max(visit, route.unlock(encounter) ?? 0);
 
     return {
       at: timing === "after-story" ? Math.max(start, route.storyEnd) : start,
@@ -183,7 +186,7 @@ export const findUnplacedPlace = (
     (encounter) =>
       formIds.includes(encounter.formId) &&
       getEncounterTiming(encounter) === "ordinary" &&
-      route.unlock(encounter.waySlug) === null &&
+      route.unlock(encounter) === null &&
       route.firstVisit(encounter.locationId) === null,
   )?.locationName ?? null;
 

@@ -7,6 +7,7 @@ export { readGameStoryBattles } from "@/modules/mainline/features/plays/hub/view
 export type {
   GameStoryBattles,
   GameStoryStep,
+  GameStoryUnlock,
 } from "@/modules/mainline/features/plays/hub/views/progress/progress-story/client/game-story-battles-reader";
 export {
   resolveLatestAttributesByForm,
