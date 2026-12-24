@@ -72,7 +72,7 @@ SELECT
     cmp_ok ((
         SELECT
             own_rows
-        FROM before_deletion), '>', 20::bigint, 'the account owns rows to delete');
+        FROM before_deletion), '>', 10::bigint, 'the account owns rows to delete');
 -- Signed-out visitors can't run it, and it takes no account to delete.
 SET LOCAL ROLE anon;
 SELECT

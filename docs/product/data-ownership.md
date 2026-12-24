@@ -8,25 +8,24 @@ The app should store user intent and meaningful user state. It should derive sum
 
 ## Source Of Truth
 
-| Feature                          | Source of truth                                                 |
-| -------------------------------- | --------------------------------------------------------------- |
-| User profile                     | `public.profiles`                                               |
-| Static Pokémon/game data         | `reference` schema                                              |
-| Story/collectible definitions    | `tracking` schema                                               |
-| Plays                            | `gameplay.mainline_plays`                                       |
-| Play metadata/settings           | `gameplay.mainline_play_settings` and play-owned columns/tables |
-| Current play roster              | User-owned play Pokémon rows with active/reserve state          |
-| Retired/replaced Pokémon history | Play Pokémon lifecycle state plus play events                   |
-| Play Pokedex progress            | Gameplay species progress joined to reference Pokedex entries   |
-| Play collectibles                | Gameplay collectible progress joined to tracking definitions    |
-| Story progress                   | Gameplay tracking progress joined to tracking definitions       |
-| Timeline/journal                 | `gameplay.mainline_play_events` and snapshot tables             |
-| Team snapshots                   | `gameplay.mainline_play_event_team_snapshots`                   |
-| Team plan                        | `planning.mainline_team_plans`                                  |
-| Play plan link                   | `planning.mainline_play_plan_links`                             |
-| Tags                             | User-owned tag tables and join tables                           |
-| Backlog/wishlist                 | User-owned game intent tables                                   |
-| Preferences                      | User-owned preference tables                                    |
+| Feature                          | Source of truth                                               |
+| -------------------------------- | ------------------------------------------------------------- |
+| User profile                     | `public.profiles`                                             |
+| Static Pokémon/game data         | `reference` schema                                            |
+| Story/collectible definitions    | `tracking` schema                                             |
+| Plays                            | `gameplay.mainline_plays`                                     |
+| Play metadata/settings           | `gameplay.mainline_plays` columns and play-owned tables       |
+| Current play roster              | User-owned play Pokémon rows with active/reserve state        |
+| Retired/replaced Pokémon history | Play Pokémon lifecycle state plus play events                 |
+| Play Pokedex progress            | Gameplay species progress joined to reference Pokedex entries |
+| Play collectibles                | Gameplay collectible progress joined to tracking definitions  |
+| Story progress                   | Gameplay tracking progress joined to tracking definitions     |
+| Timeline/journal                 | `gameplay.mainline_play_events` and snapshot tables           |
+| Team snapshots                   | `gameplay.mainline_play_event_team_snapshots`                 |
+| Team plan                        | `planning.mainline_team_plans`                                |
+| Play plan link                   | `planning.mainline_play_plan_links`                           |
+| Tags                             | User-owned tag tables and join tables                         |
+| Preferences                      | User-owned preference tables                                  |
 
 ## Where Data Lives
 
@@ -34,7 +33,7 @@ The app should store user intent and meaningful user state. It should derive sum
 above as the source of truth but moves where they live:
 
 - **User-owned tables** (profile, preferences, Plays and everything under them,
-  Plans, tags, rules, backlog and favourites) live on the user's device. The
+  Plans, tags, rules and favourites) live on the user's device. The
   device is the one source of truth for them; nothing else holds a live copy.
 - **`reference` and `tracking`** are the same for everyone. They ship as
   versioned game data files built from the seeds, one per game, and the
@@ -140,7 +139,7 @@ next page can say where the link went; it never goes in a URL.
 
 An email change is Auth-owned: Supabase sends a confirmation link and the
 change takes effect once it is opened. Export and Import are for everyone;
-a Plan's share link imports one Plan.
+a team link imports one team, as a new Plan.
 
 Validated authentication destination and action context are temporary
 application state. They are not a second user-owned workflow record and never
@@ -375,7 +374,7 @@ restored if the scope is enabled again. Derived completion recalculates from
 the new active definition; the settings write never rewrites progress to match
 a percentage.
 
-A Play keeps three tracking switches in `gameplay.mainline_play_settings`:
+A Play keeps three tracking switches on its own row (`gameplay.mainline_plays`):
 `story_tracking_enabled`, `pokedex_mode` (`caught_only` or `caught_and_seen`)
 and `collectibles_tracking_enabled`. A new Play copies them from the owner's
 New Play defaults unless New Play's Tracking step changes them. With Story or collectibles
@@ -443,8 +442,8 @@ with their planned moves in one transaction
 Plan is for one version, stored under that game (`is_either_version` false;
 a Plan saved for either version before #381 opens on its group's first
 game), and a Play of either game can follow it. An unsaved new
-Plan lives only in the browser's local storage, and a shared Plan lives only
-in a link's hash; neither is user-owned truth until saved. Following a Plan
+Plan lives only in the browser's local storage, and a shared team lives only
+in a link's hash, which browsers never send to a server; neither is user-owned truth until saved. Following a Plan
 from a Play links it through `link_mainline_team_plan_to_play`, or re-points
 the existing link in one update; the database checks the Plan is yours and
 for the same version group, and the link keeps the Play's own game.

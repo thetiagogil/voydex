@@ -24,7 +24,7 @@ SELECT
 SELECT
     col_not_null ('public', 'user_preferences', 'default_pokedex_mode', 'the default Pokédex mode is never empty');
 SELECT
-    col_not_null ('gameplay', 'mainline_play_settings', 'pokedex_mode', 'a Play always has a Pokédex mode');
+    col_not_null ('gameplay', 'mainline_plays', 'pokedex_mode', 'a Play always has a Pokédex mode');
 -- Owner access and enum checks
 SELECT
     set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000f1', TRUE);
@@ -93,9 +93,9 @@ FROM
 SELECT
     results_eq ($$
         SELECT
-            story_tracking_enabled, pokedex_mode, collectibles_tracking_enabled, include_collectibles_in_completion FROM gameplay.mainline_play_settings
+            story_tracking_enabled, pokedex_mode, collectibles_tracking_enabled, include_collectibles_in_completion FROM gameplay.mainline_plays
             WHERE
-                play_id = (
+                id = (
                     SELECT
                         result_play_id
                     FROM started_explicit) $$, $$
@@ -108,9 +108,9 @@ FROM
 SELECT
     results_eq ($$
         SELECT
-            story_tracking_enabled, pokedex_mode, collectibles_tracking_enabled, include_collectibles_in_completion FROM gameplay.mainline_play_settings
+            story_tracking_enabled, pokedex_mode, collectibles_tracking_enabled, include_collectibles_in_completion FROM gameplay.mainline_plays
             WHERE
-                play_id = (
+                id = (
                     SELECT
                         result_play_id
                     FROM started_off) $$, $$
@@ -124,9 +124,9 @@ FROM
 SELECT
     results_eq ($$
         SELECT
-            story_tracking_enabled, pokedex_mode, collectibles_tracking_enabled, include_collectibles_in_completion FROM gameplay.mainline_play_settings
+            story_tracking_enabled, pokedex_mode, collectibles_tracking_enabled, include_collectibles_in_completion FROM gameplay.mainline_plays
             WHERE
-                play_id = (
+                id = (
                     SELECT
                         result_play_id
                     FROM started_saved) $$, $$
@@ -139,9 +139,9 @@ FROM
 SELECT
     results_eq ($$
         SELECT
-            story_tracking_enabled, pokedex_mode, collectibles_tracking_enabled FROM gameplay.mainline_play_settings
+            story_tracking_enabled, pokedex_mode, collectibles_tracking_enabled FROM gameplay.mainline_plays
             WHERE
-                play_id = (
+                id = (
                     SELECT
                         result_play_id
                     FROM started_mixed) $$, $$
@@ -163,9 +163,9 @@ FROM
 SELECT
     results_eq ($$
         SELECT
-            story_tracking_enabled, pokedex_mode, collectibles_tracking_enabled, include_collectibles_in_completion FROM gameplay.mainline_play_settings
+            story_tracking_enabled, pokedex_mode, collectibles_tracking_enabled, include_collectibles_in_completion FROM gameplay.mainline_plays
             WHERE
-                play_id = (
+                id = (
                     SELECT
                         result_play_id
                     FROM started_bare) $$, $$
@@ -183,21 +183,21 @@ SELECT
 -- Play settings constraints
 SELECT
     throws_ok ($$ UPDATE
-            gameplay.mainline_play_settings
+            gameplay.mainline_plays
         SET
             pokedex_mode = 'everything'
             WHERE
-                play_id = (
+                id = (
                     SELECT
                         result_play_id
                     FROM started_bare) $$, '23514', NULL, 'a Play''s Pokédex mode must be caught_only or caught_and_seen');
 SELECT
     throws_ok ($$ UPDATE
-            gameplay.mainline_play_settings
+            gameplay.mainline_plays
         SET
             collectibles_tracking_enabled = FALSE
             WHERE
-                play_id = (
+                id = (
                     SELECT
                         result_play_id
                     FROM started_bare) $$, '23514', NULL, 'collectibles cannot count toward completion while their tracking is off');
@@ -262,11 +262,11 @@ SELECT
                 completion_on),
             'the unit totals add up Story, collectibles and the Pokédex');
 UPDATE
-    gameplay.mainline_play_settings
+    gameplay.mainline_plays
 SET
     story_tracking_enabled = FALSE
 WHERE
-    play_id = (
+    id = (
         SELECT
             result_play_id
         FROM
@@ -333,12 +333,12 @@ SELECT
                 3::bigint,
                 'recorded milestones are kept while Story is off');
 UPDATE
-    gameplay.mainline_play_settings
+    gameplay.mainline_plays
 SET
     collectibles_tracking_enabled = FALSE,
     include_collectibles_in_completion = FALSE
 WHERE
-    play_id = (
+    id = (
         SELECT
             result_play_id
         FROM
@@ -376,13 +376,13 @@ SELECT
                     FROM started_bare) $$, $$
         VALUES (FALSE, 'caught_and_seen', FALSE) $$, 'the Play overview exposes the three settings');
 UPDATE
-    gameplay.mainline_play_settings
+    gameplay.mainline_plays
 SET
     story_tracking_enabled = TRUE,
     collectibles_tracking_enabled = TRUE,
     include_collectibles_in_completion = TRUE
 WHERE
-    play_id = (
+    id = (
         SELECT
             result_play_id
         FROM

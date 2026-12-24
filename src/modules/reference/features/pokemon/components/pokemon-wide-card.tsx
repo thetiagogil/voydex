@@ -90,7 +90,12 @@ export const PokemonWideCard = ({
                 <span className="title-bar descender-room truncate">
                   {name}
                 </span>
-                {shiny ? <ShinyMark /> : null}
+                {shiny ? (
+                  /* Up onto the middle of the name's capitals. */
+                  <span className="relative -top-px flex shrink-0">
+                    <ShinyMark />
+                  </span>
+                ) : null}
                 {ball ? (
                   <span className="relative z-20 flex shrink-0">{ball}</span>
                 ) : null}

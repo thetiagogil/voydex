@@ -34,7 +34,6 @@ const addUserData = async (db: PGlite) => {
     UPDATE public.profiles SET display_name = 'Red' WHERE id = auth.uid();
     INSERT INTO gameplay.mainline_plays (id, user_id, game_id, version_group_id, name, notes)
       VALUES ('${playId}', auth.uid(), 1, 1, 'First run', 'Picked Bulbasaur.');
-    INSERT INTO gameplay.mainline_play_settings (play_id) VALUES ('${playId}');
     INSERT INTO public.tags (id, user_id, name, slug)
       VALUES ('30000000-0000-4000-8000-000000000001', auth.uid(), 'Shiny', 'shiny');
     INSERT INTO gameplay.mainline_play_tags (play_id, tag_id, user_id)
@@ -377,9 +376,15 @@ describe("userTables", () => {
       "database/device-updates/0002-account-sync.sql",
       "utf8",
     );
-    const listed = [...sql.matchAll(/\('([a-z_]+\.[a-z_]+)', '/g)].map(
-      (match) => match[1],
-    );
+    /* Device update 0018 removed these three after 0002 listed them. */
+    const removedSince = [
+      "gameplay.user_game_library_entries",
+      "gameplay.mainline_play_settings",
+      "gameplay.mainline_play_pokemon_tags",
+    ];
+    const listed = [...sql.matchAll(/\('([a-z_]+\.[a-z_]+)', '/g)]
+      .map((match) => match[1])
+      .filter((name) => !removedSince.includes(name));
 
     expect(listed).toEqual(userTables.map((table) => table.name));
   });
@@ -405,8 +410,6 @@ describe("userTables", () => {
       "gameplay.mainline_play_event_types",
       "gameplay.mainline_play_pokemon_roster_states",
       "gameplay.mainline_play_statuses",
-      "gameplay.user_game_library_statuses",
-      "planning.mainline_team_plan_statuses",
     ];
 
     expect(rows.map((row) => row.name)).toEqual(
