@@ -25,11 +25,13 @@ import {
 import { toItemOptions } from "@/modules/mainline/shared/components/item-options";
 import { toMoveSlotOptions } from "@/modules/mainline/shared/components/move-slot-select";
 import {
-  PokemonBuildSection,
-  type PokemonBuildChoicesState,
-  type PokemonBuildValues,
-} from "@/modules/mainline/shared/components/pokemon-build-section";
+  PokemonFields,
+  type PokemonFieldChoices,
+  type PokemonFieldChoicesState,
+} from "@/modules/mainline/shared/components/pokemon-fields";
 import { pokemonSheetHead } from "@/modules/mainline/shared/components/pokemon-sheet-head";
+import type { PokemonFieldValues } from "@/modules/mainline/shared/types";
+import { emptyPokemonFieldValues } from "@/modules/mainline/shared/utils/pokemon-field-values";
 import {
   battleStats,
   type BattleTraining,
@@ -71,7 +73,7 @@ type SimulatorBuildSheetProps = {
 
 /* The sheet's fields: what someone typed or picked, until Save. */
 type BuildDraft = {
-  build: PokemonBuildValues;
+  build: PokemonFieldValues;
   evs: SpreadFields;
   ivs: SpreadFields;
   level: string;
@@ -83,10 +85,10 @@ const toId = (value: string) => (value ? Number(value) : null);
 
 const toDraft = (pokemon: SimulatorPokemon, place: number): BuildDraft => ({
   build: {
+    ...emptyPokemonFieldValues,
     abilityId: toIdText(pokemon.abilityId),
-    gender: "any",
     heldItemId: toIdText(pokemon.heldItemId),
-    moveIds: pokemon.moveIds.map(toIdText),
+    moveIds: pokemon.moveIds.map(toIdText) as PokemonFieldValues["moveIds"],
     natureId: toIdText(pokemon.natureId),
   },
   evs: toSpreadFields(pokemon.evs),
@@ -96,15 +98,18 @@ const toDraft = (pokemon: SimulatorPokemon, place: number): BuildDraft => ({
 });
 
 /*
- * What the build offers. A move or an item an opponent has that this
- * Pokémon couldn't get in the game stays in the list by its own name.
+ * What the build offers: the abilities and natures come with the page
+ * (`known`), held items and moves load with the sheet. A move or an item an
+ * opponent has that this Pokémon couldn't get in the game stays in the list
+ * by its own name.
  */
 const toChoices = (
   state: PlanMemberOptionsState,
+  known: Pick<PokemonFieldChoices, "abilities" | "natures">,
   pokemon: SimulatorPokemon,
   facts: SimulatorFacts,
-): PokemonBuildChoicesState => {
-  if (state.status !== "ready") return state;
+): PokemonFieldChoicesState => {
+  if (state.status !== "ready") return { ...state, choices: known };
 
   const { heldItems, moves, movesOnDevice } = state.options;
   const ownMoves = pokemon.moveIds.flatMap((id) =>
@@ -125,6 +130,7 @@ const toChoices = (
 
   return {
     choices: {
+      ...known,
       heldItems: [...toItemOptions(heldItems, "held"), ...ownItem],
       moves: [...toMoveSlotOptions(moves), ...ownMoves],
       movesOnDevice,
@@ -214,6 +220,7 @@ export const SimulatorBuildSheet = ({
   const options = usePlanMemberOptions({
     enabled: true,
     formId: pokemon.formId,
+    speciesId: pokemon.speciesId,
     versionGroupSlug: versionGroup.slug,
   });
   const form = facts.formById.get(pokemon.formId);
@@ -329,46 +336,36 @@ export const SimulatorBuildSheet = ({
           {levelError ? <FieldError>{levelError}</FieldError> : null}
         </SheetSection>
 
-        <PokemonBuildSection
-          id="simulator-build"
-          gameName={versionGroup.name}
+        <PokemonFields
+          change={(field, value) =>
+            change({ build: { ...draft.build, [field]: value } })
+          }
           emptyLabel="Not set"
           emptyMoveLabel="No move"
+          id="simulator-build"
           offers={{
-            ability: buildFields.ability,
-            gender: false,
-            heldItem: buildFields.heldItem,
-            nature: buildFields.nature,
+            abilityId: buildFields.ability,
+            heldItemId: buildFields.heldItem,
+            moveIds: true,
+            natureId: buildFields.nature,
           }}
-          open
-          onOpen={() => undefined}
+          state={toChoices(
+            options,
+            {
+              abilities,
+              natures: toNatureOptions(
+                natures.map((nature) => ({
+                  decreased: nature.decreased_stat,
+                  id: nature.id,
+                  increased: nature.increased_stat,
+                  name: nature.name,
+                })),
+              ),
+            },
+            pokemon,
+            facts,
+          )}
           values={draft.build}
-          known={{
-            abilities,
-            natures: toNatureOptions(
-              natures.map((nature) => ({
-                decreased: nature.decreased_stat,
-                id: nature.id,
-                increased: nature.increased_stat,
-                name: nature.name,
-              })),
-            ),
-          }}
-          choices={toChoices(options, pokemon, facts)}
-          onChange={(changes) =>
-            change({ build: { ...draft.build, ...changes } })
-          }
-          onRemove={() =>
-            change({
-              build: {
-                abilityId: "",
-                gender: "any",
-                heldItemId: "",
-                moveIds: ["", "", "", ""],
-                natureId: "",
-              },
-            })
-          }
         />
 
         {training.ivMax ? (

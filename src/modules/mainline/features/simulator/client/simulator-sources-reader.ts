@@ -141,7 +141,7 @@ const readPlanTeams = async (
   const views = supabase.schema("views");
   const plans = await views
     .from("mainline_team_plan_summary")
-    .select("status_slug, team_plan_id, team_plan_name")
+    .select("archived_at, team_plan_id, team_plan_name")
     .eq("user_id", userId)
     .eq("version_group_id", versionGroupId)
     .order("updated_at", { ascending: false });
@@ -150,9 +150,7 @@ const readPlanTeams = async (
     throw new Error("Unable to load your Plans.");
   }
 
-  const rows = (plans.data ?? []).filter(
-    (plan) => plan.status_slug !== "archived",
-  );
+  const rows = (plans.data ?? []).filter((plan) => plan.archived_at === null);
   const planIds = rows.flatMap((plan) => plan.team_plan_id ?? []);
 
   if (!planIds.length) {
