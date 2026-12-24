@@ -1,4 +1,5 @@
 import { PGlite } from "@electric-sql/pglite";
+import { PGlite as OlderPGlite } from "pglite-postgres-18";
 
 import { ensureDeviceSchema } from "@/platform/local-db/device-schema";
 import { followIdChanges } from "@/platform/local-db/game-data-swap";
@@ -10,9 +11,18 @@ import {
 /* An in-memory device database, as a fresh device has it. */
 export const createTestDb = () => PGlite.create();
 
+/*
+ * The same, made by the PGlite before this one (`older-local-db.ts`). Its
+ * classes are the same shape, so a test treats both alike.
+ */
+export const createOlderTestDb = async () =>
+  (await OlderPGlite.create()) as unknown as Awaited<
+    ReturnType<typeof createTestDb>
+  >;
+
 /* A set-up device: the app's schema and the local user, no game data. */
-export const createTestDevice = async () => {
-  const db = await createTestDb();
+export const createTestDevice = async (newDb = createTestDb) => {
+  const db = await newDb();
   const schemaSql = readDeviceSchemaSql();
 
   await ensureDeviceSchema(db, {

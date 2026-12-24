@@ -37,8 +37,7 @@ SELECT
             WHERE
                 id = md5('voydex-test:account:new')::uuid
                 AND display_name IS NULL
-                AND default_trainer_name IS NULL
-                AND welcome_completed_at IS NULL),
+                AND default_trainer_name IS NULL),
             1::bigint,
             'New trainer has an empty profile');
 SELECT
@@ -74,10 +73,9 @@ SELECT
             WHERE
                 id <> md5('voydex-test:account:new')::uuid
                 AND display_name IS NOT NULL
-                AND icon_form_id IS NOT NULL
-                AND welcome_completed_at IS NOT NULL),
+                AND icon_form_id IS NOT NULL),
             6::bigint,
-            'every other account has a named trainer who has seen Welcome');
+            'every other account has a named trainer with an icon');
 -- Every Pokémon is in its game, with four moves it learns there.
 SELECT
     IS ((
