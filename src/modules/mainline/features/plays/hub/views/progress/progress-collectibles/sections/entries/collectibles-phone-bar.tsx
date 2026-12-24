@@ -8,6 +8,7 @@ import { Button } from "@/shared/components/ui/button";
 import type { MainlinePlayCollectibleGroup } from "../../types";
 import {
   getCollectibleGroupCounts,
+  getCollectibleGroupOptions,
   type CollectibleAreaSummary,
 } from "../../utils/collectibles-progress-model";
 import { CollectibleAreaMenu } from "./collectible-area-menu";
@@ -99,18 +100,7 @@ export const CollectiblesPhoneBar = ({
             ariaLabel="Collectible"
             className="w-auto max-w-full min-w-0 shrink"
             onValueChange={(value) => onGroupChange(Number(value))}
-            options={groups.map((candidate) => {
-              const candidateCounts = getCollectibleGroupCounts({
-                group: candidate,
-                stateByEntryId,
-              });
-
-              return {
-                description: `${candidateCounts.collectedCount} of ${candidateCounts.totalCount} found`,
-                label: candidate.name,
-                value: String(candidate.id),
-              };
-            })}
+            options={getCollectibleGroupOptions({ groups, stateByEntryId })}
             placeholder={group.name}
             value={String(group.id)}
             variant="ghost"
