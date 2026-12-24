@@ -3,34 +3,38 @@
 -- ============================================================================
 -- Primary: Bulbapedia Badge page.
 -- Cross-check: Pokémon FireRed / LeafGreen source pages.
--- Scope: Pokémon FireRed / LeafGreen milestone-to-badge references.
+-- Scope: Pokémon FireRed / LeafGreen Kanto badge data.
 -- ============================================================================
 -- File Scope
 -- ============================================================================
--- Links FireRed / LeafGreen Gym milestones to their badge rewards.
+-- Version-group-wide badge definitions for FireRed / LeafGreen.
+-- Each names the milestone that hands it out (milestone_id).
 -- ============================================================================
 
-INSERT INTO tracking.mainline_milestone_badge_refs (
-  milestone_id,
-  badge_id,
+INSERT INTO tracking.mainline_badges (
+  id,
   version_group_id,
-  relation_kind,
-  sort_order,
-  notes
+  milestone_id,
+  game_id,
+  slug,
+  name,
+  type_id,
+  sprite_slug,
+  sort_order
 ) VALUES
-  -- Boulder Badge milestone -> Boulder Badge
-  (60003, 6001, 6, 'reward', 1, NULL),
-  -- Cascade Badge milestone -> Cascade Badge
-  (60005, 6002, 6, 'reward', 1, NULL),
-  -- Thunder Badge milestone -> Thunder Badge
-  (60006, 6003, 6, 'reward', 1, NULL),
-  -- Rainbow Badge milestone -> Rainbow Badge
-  (60007, 6004, 6, 'reward', 1, NULL),
-  -- Soul Badge milestone -> Soul Badge
-  (60008, 6005, 6, 'reward', 1, NULL),
-  -- Marsh Badge milestone -> Marsh Badge
-  (60009, 6006, 6, 'reward', 1, NULL),
-  -- Volcano Badge milestone -> Volcano Badge
-  (60011, 6007, 6, 'reward', 1, NULL),
-  -- Earth Badge milestone -> Earth Badge
-  (60012, 6008, 6, 'reward', 1, NULL);
+  -- Boulder Badge
+  (6001, 6, 60003, NULL, 'boulder-badge', 'Boulder Badge', 13, 'boulder-badge', 1),
+  -- Cascade Badge
+  (6002, 6, 60005, NULL, 'cascade-badge', 'Cascade Badge', 3, 'cascade-badge', 2),
+  -- Thunder Badge
+  (6003, 6, 60006, NULL, 'thunder-badge', 'Thunder Badge', 4, 'thunder-badge', 3),
+  -- Rainbow Badge
+  (6004, 6, 60007, NULL, 'rainbow-badge', 'Rainbow Badge', 5, 'rainbow-badge', 4),
+  -- Soul Badge
+  (6005, 6, 60008, NULL, 'soul-badge', 'Soul Badge', 8, 'soul-badge', 5),
+  -- Marsh Badge
+  (6006, 6, 60009, NULL, 'marsh-badge', 'Marsh Badge', 11, 'marsh-badge', 6),
+  -- Volcano Badge
+  (6007, 6, 60011, NULL, 'volcano-badge', 'Volcano Badge', 2, 'volcano-badge', 7),
+  -- Earth Badge
+  (6008, 6, 60012, NULL, 'earth-badge', 'Earth Badge', 9, 'earth-badge', 8);

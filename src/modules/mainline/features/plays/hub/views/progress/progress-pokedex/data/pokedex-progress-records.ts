@@ -8,7 +8,6 @@
 export type PokedexProgressRecord = {
   caught_at: string | null;
   is_caught: boolean;
-  is_seen: boolean;
   seen_at: string | null;
   species_id: number;
 };
@@ -17,7 +16,7 @@ export type PokedexProgressRecord = {
 export const getKeptSeenAt = (
   record: PokedexProgressRecord | undefined,
   recordedAt: string,
-) => (record?.is_seen && record.seen_at ? record.seen_at : recordedAt);
+) => record?.seen_at ?? recordedAt;
 
 /* When the Pokémon was caught: the first catch, else now. */
 export const getKeptCaughtAt = (

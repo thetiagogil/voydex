@@ -62,7 +62,6 @@ export const buildPlanRow = (
     team_plan_id: "plan-id",
     team_plan_member_id: `plan-member-${slot}`,
     team_plan_name: "Balanced team",
-    team_plan_status_name: "Active",
     ...overrides,
   }) as MainlinePlayTeamPlanRow;
 

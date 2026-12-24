@@ -10,6 +10,7 @@
 -- ============================================================================
 
 INSERT INTO tracking.mainline_milestone_decision_options (
+  id,
   milestone_id,
   slug,
   label,
@@ -20,8 +21,8 @@ INSERT INTO tracking.mainline_milestone_decision_options (
   sort_order
 ) VALUES
   -- Choose Starter -> Rowlet
-  (160001, 'rowlet', 'Rowlet', 'Choose Rowlet as the first partner Pokémon.', 722, 72200, NULL, 1),
+  (16000101, 160001, 'rowlet', 'Rowlet', 'Choose Rowlet as the first partner Pokémon.', 722, 72200, NULL, 1),
   -- Choose Starter -> Litten
-  (160001, 'litten', 'Litten', 'Choose Litten as the first partner Pokémon.', 725, 72500, NULL, 2),
+  (16000102, 160001, 'litten', 'Litten', 'Choose Litten as the first partner Pokémon.', 725, 72500, NULL, 2),
   -- Choose Starter -> Popplio
-  (160001, 'popplio', 'Popplio', 'Choose Popplio as the first partner Pokémon.', 728, 72800, NULL, 3);
+  (16000103, 160001, 'popplio', 'Popplio', 'Choose Popplio as the first partner Pokémon.', 728, 72800, NULL, 3);

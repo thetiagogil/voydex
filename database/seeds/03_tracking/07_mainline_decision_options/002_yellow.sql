@@ -12,6 +12,7 @@
 -- ============================================================================
 
 INSERT INTO tracking.mainline_milestone_decision_options (
+  id,
   milestone_id,
   slug,
   label,
@@ -22,10 +23,10 @@ INSERT INTO tracking.mainline_milestone_decision_options (
   sort_order
 ) VALUES
   -- Fossil Choice -> Helix Fossil
-  (20004, 'helix-fossil', 'Helix Fossil (Omanyte)', 'Choose the Helix Fossil, which restores into Omanyte.', 138, 13800, 153, 1),
+  (2000401, 20004, 'helix-fossil', 'Helix Fossil (Omanyte)', 'Choose the Helix Fossil, which restores into Omanyte.', 138, 13800, 153, 1),
   -- Fossil Choice -> Dome Fossil
-  (20004, 'dome-fossil', 'Dome Fossil (Kabuto)', 'Choose the Dome Fossil, which restores into Kabuto.', 140, 14000, 154, 2),
+  (2000402, 20004, 'dome-fossil', 'Dome Fossil (Kabuto)', 'Choose the Dome Fossil, which restores into Kabuto.', 140, 14000, 154, 2),
   -- Fighting Dojo Choice -> Hitmonlee
-  (20010, 'hitmonlee', 'Hitmonlee', 'Choose Hitmonlee as the Fighting Dojo prize Pokémon.', 106, 10600, NULL, 1),
+  (2001001, 20010, 'hitmonlee', 'Hitmonlee', 'Choose Hitmonlee as the Fighting Dojo prize Pokémon.', 106, 10600, NULL, 1),
   -- Fighting Dojo Choice -> Hitmonchan
-  (20010, 'hitmonchan', 'Hitmonchan', 'Choose Hitmonchan as the Fighting Dojo prize Pokémon.', 107, 10700, NULL, 2);
+  (2001002, 20010, 'hitmonchan', 'Hitmonchan', 'Choose Hitmonchan as the Fighting Dojo prize Pokémon.', 107, 10700, NULL, 2);

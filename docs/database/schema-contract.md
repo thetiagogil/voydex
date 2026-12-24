@@ -54,7 +54,8 @@ columns, foreign keys, constraints, grants, and policies are authoritative in
   and pins it on the Story roadmap. `views.mainline_play_milestone_detail`
   exposes `location_id` and `location_name`, and each `badge_refs` entry its
   `badge_sort_order` (its place in the badge case, which can differ from
-  Story order).
+  Story order). A badge names the milestone that hands it out
+  (`tracking.mainline_badges.milestone_id`), one badge per milestone at most.
 - `tracking.mainline_battles` holds every Story battle once, with its own
   fixed id (`version_group_id` × 1000 + n). A battle that is a milestone (a
   Gym Leader, the League's Elite Four) names `milestone_id` and its
@@ -124,7 +125,7 @@ owner last opened the Play (Home's order); an update that sets only it
 leaves `updated_at` alone, so opening is never a change or a History moment. Completion is derived from settings,
 selected scopes, and sparse progress.
 
-`gameplay.mainline_play_settings` carries the Play's tracking switches:
+`gameplay.mainline_plays` carries the Play's own tracking switches:
 `story_tracking_enabled`, `pokedex_mode` (`caught_only` or `caught_and_seen`)
 and `collectibles_tracking_enabled`, beside the completion choices. Story off
 leaves milestones out of the completion counts and totals; collectibles off
@@ -159,7 +160,8 @@ row directly; no function is needed.
 
 - Milestone, collectible, and Pokedex progress is sparse; absence means the
   default incomplete state.
-- Pokedex progress is species-level and caught implies seen.
+- Pokedex progress is species-level: a row is a Pokémon seen, and `is_caught`
+  marks the ones caught too.
 - Timeline events are user-facing history, not a technical audit log.
 - Exact timestamps may be absent for imported historical plays; play-local
   ordering remains explicit.

@@ -21,7 +21,7 @@ const createFakeClient = (
   }) as unknown as ServerSupabaseClient;
 
 describe("readPlayTracking", () => {
-  it("tracks everything for a Play with no settings row", async () => {
+  it("tracks everything when the Play isn't found", async () => {
     await expect(
       readPlayTracking(createFakeClient(null), "play"),
     ).resolves.toEqual({

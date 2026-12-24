@@ -9,8 +9,6 @@ REVOKE ALL ON TABLE gameplay.mainline_play_statuses FROM anon, authenticated;
 
 REVOKE ALL ON TABLE gameplay.mainline_plays FROM anon, authenticated;
 
-REVOKE ALL ON TABLE gameplay.mainline_play_settings FROM anon, authenticated;
-
 REVOKE ALL ON TABLE gameplay.mainline_play_optional_content_scopes FROM anon, authenticated;
 
 REVOKE ALL ON TABLE gameplay.mainline_play_pokemon_roster_states FROM anon, authenticated;
@@ -41,8 +39,6 @@ REVOKE ALL ON TABLE gameplay.mainline_play_event_team_snapshot_moves FROM anon, 
 
 REVOKE ALL ON TABLE gameplay.mainline_play_tags FROM anon, authenticated;
 
-REVOKE ALL ON TABLE gameplay.mainline_play_pokemon_tags FROM anon, authenticated;
-
 REVOKE ALL ON TABLE gameplay.mainline_challenge_rule_types FROM anon, authenticated;
 
 REVOKE ALL ON TABLE gameplay.mainline_challenge_rules FROM anon, authenticated;
@@ -53,17 +49,11 @@ REVOKE ALL ON TABLE gameplay.mainline_challenge_rule_sets FROM anon, authenticat
 
 REVOKE ALL ON TABLE gameplay.mainline_challenge_rule_set_rules FROM anon, authenticated;
 
-REVOKE ALL ON TABLE gameplay.user_game_library_statuses FROM anon, authenticated;
-
-REVOKE ALL ON TABLE gameplay.user_game_library_entries FROM anon, authenticated;
-
 REVOKE ALL ON TABLE gameplay.user_favourite_pokemon FROM anon, authenticated;
 
 GRANT ALL ON TABLE gameplay.mainline_play_statuses TO service_role;
 
 GRANT ALL ON TABLE gameplay.mainline_plays TO service_role;
-
-GRANT ALL ON TABLE gameplay.mainline_play_settings TO service_role;
 
 GRANT ALL ON TABLE gameplay.mainline_play_optional_content_scopes TO service_role;
 
@@ -95,8 +85,6 @@ GRANT ALL ON TABLE gameplay.mainline_play_event_team_snapshot_moves TO service_r
 
 GRANT ALL ON TABLE gameplay.mainline_play_tags TO service_role;
 
-GRANT ALL ON TABLE gameplay.mainline_play_pokemon_tags TO service_role;
-
 GRANT ALL ON TABLE gameplay.mainline_challenge_rule_types TO service_role;
 
 GRANT ALL ON TABLE gameplay.mainline_challenge_rules TO service_role;
@@ -106,9 +94,5 @@ GRANT ALL ON TABLE gameplay.mainline_play_challenge_rules TO service_role;
 GRANT ALL ON TABLE gameplay.mainline_challenge_rule_sets TO service_role;
 
 GRANT ALL ON TABLE gameplay.mainline_challenge_rule_set_rules TO service_role;
-
-GRANT ALL ON TABLE gameplay.user_game_library_statuses TO service_role;
-
-GRANT ALL ON TABLE gameplay.user_game_library_entries TO service_role;
 
 GRANT ALL ON TABLE gameplay.user_favourite_pokemon TO service_role;

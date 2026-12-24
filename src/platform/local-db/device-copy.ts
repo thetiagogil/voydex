@@ -56,6 +56,11 @@ export const saveDeviceCopy = async (copy: Blob) => {
   await inStore("readwrite", (store) => store.put(copy, copyKey));
 };
 
+/* The copy goes too when you delete your data: it holds all of it. */
+export const forgetDeviceCopy = async () => {
+  await inStore("readwrite", (store) => store.delete(copyKey));
+};
+
 /* Where the device's own data waits while an account is logged in. */
 export type OwnDataStore = {
   /* Lets the copy go, once it is back in place. */

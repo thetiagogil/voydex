@@ -11,8 +11,8 @@ INSERT INTO auth.users (instance_id, id, aud, role, email, encrypted_password, e
     VALUES ('00000000-0000-0000-0000-000000000000', '00000000-0000-0000-0000-0000000000f5', 'authenticated', 'authenticated', 'plan-version@example.test', '', NOW(), '{"provider":"email","providers":["email"]}', '{}', NOW(), NOW());
 INSERT INTO gameplay.mainline_plays (id, user_id, game_id, version_group_id, status_id, name)
     VALUES ('40000000-0000-0000-0000-0000000000f1', '00000000-0000-0000-0000-0000000000f5', 31, 18, 2, 'Sword Play');
-INSERT INTO planning.mainline_team_plans (id, user_id, game_id, version_group_id, status_id, name)
-    VALUES ('50000000-0000-0000-0000-0000000000f0', '00000000-0000-0000-0000-0000000000f5', 31, 18, 1, 'Older Plan');
+INSERT INTO planning.mainline_team_plans (id, user_id, game_id, version_group_id, name)
+    VALUES ('50000000-0000-0000-0000-0000000000f0', '00000000-0000-0000-0000-0000000000f5', 31, 18, 'Older Plan');
 SELECT
     plan (17);
 SELECT
@@ -121,7 +121,7 @@ SELECT
             planning.link_mainline_team_plan_to_play ('40000000-0000-0000-0000-0000000000f1', (
                     SELECT
                         result_team_plan_id
-                    FROM either_plan), FALSE) $$, 'a Sword Play follows the Either Plan');
+                    FROM either_plan)) $$, 'a Sword Play follows the Either Plan');
 SELECT
     lives_ok ($$
         SELECT
