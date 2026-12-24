@@ -7,7 +7,9 @@ import {
 
 import type {
   BuildItemOption,
-  MoveLearnMethod,
+  BuildMoveOption,
+  PokemonField,
+  PokemonFieldValues,
 } from "@/modules/mainline/shared/types";
 
 import { formatRosterSlot } from "@/modules/mainline/features/plays/shared/utils/roster-moves";
@@ -17,17 +19,6 @@ import type {
 } from "@/modules/mainline/features/plays/shared/utils/team-member-validation";
 
 export type EditorOption = { id: number; name: string };
-
-export type EditorMoveOption = EditorOption & {
-  accuracy: number | null;
-  power: number | null;
-  pp: number | null;
-  damageClass: string | null;
-  effect: string | null;
-  learn: MoveLearnMethod | null;
-  typeName: string | null;
-  typeSlug: string | null;
-};
 
 export type EditorFormOption = {
   formId: number;
@@ -54,9 +45,11 @@ export type TeamMemberEditorOptions = {
   abilities: (EditorOption & { effect: string | null })[];
   balls: BuildItemOption[];
   evolutions: EditorFormOption[];
+  /* The one Tera Type its form always has (an Ogerpon mask); usually null. */
+  fixedTeraTypeId: number | null;
   forms: EditorFormOption[];
   heldItems: BuildItemOption[];
-  moves: EditorMoveOption[];
+  moves: BuildMoveOption[];
   /*
    * False while the game's moves aren't on the device yet: `moves` is
    * empty and the picker says why.
@@ -71,24 +64,9 @@ export type TeamMemberEditorOptions = {
 };
 
 /* The editor's fields as typed, before they are parsed to save. */
-export type TeamMemberEditorValues = {
-  abilityId: string;
-  ballItemId: string;
-  gender: MainlineTeamGender;
-  hasGigantamaxFactor: boolean;
-  heldItemId: string;
-  isShiny: boolean;
-  level: string;
-  metLevel: string;
-  metLocation: string;
-  /* Always four slots; an empty slot is "". */
-  moveIds: [string, string, string, string];
-  natureId: string;
-  nickname: string;
-  notes: string;
+export type TeamMemberEditorValues = PokemonFieldValues & {
   /* The stored roster slot, 1 to 12; moving it waits for Save. */
   slot: string;
-  teraTypeId: string;
 };
 
 export type TeamMemberEditorField = keyof TeamMemberEditorValues;
@@ -275,6 +253,26 @@ export const getTeamMemberEditorSupport = (
   terastal: supportsGameMechanic(mechanics, gameMechanics.terastal),
 });
 
+/* The sheet's fields a Play keeps, out of those its game records. */
+export const toPokemonFieldOffers = (
+  supports: TeamMemberEditorSupport,
+): Record<PokemonField, boolean> => ({
+  abilityId: supports.abilities,
+  ballItemId: true,
+  gender: supports.gender,
+  hasGigantamaxFactor: supports.gigantamax,
+  heldItemId: supports.heldItems,
+  isShiny: true,
+  level: true,
+  metLevel: true,
+  metLocation: true,
+  moveIds: true,
+  natureId: supports.natures,
+  nickname: true,
+  notes: true,
+  teraTypeId: supports.terastal,
+});
+
 /*
  * An id's name, for the words a change reads as: from the loaded choices,
  * else (for what is saved now) from the Pokémon itself, else the id.
@@ -326,7 +324,7 @@ export const getTeamMemberEditorOptionName = (
  * a Legends: Arceus Pokémon, say) clears on save instead of blocking it.
  */
 export const toUpdateTeamMemberInput = (
-  values: TeamMemberEditorValues,
+  values: PokemonFieldValues,
   supports: TeamMemberEditorSupport,
 ): UpdateMainlinePlayPokemonInput => ({
   abilityId: supports.abilities

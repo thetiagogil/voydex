@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  useEffect,
   useRef,
   type ComponentProps,
   type ReactElement,
@@ -49,6 +50,12 @@ export type OverlaySheetProps = Omit<
   /* The side sheet's width. A bottom sheet is always the full width. */
   size?: OverlaySheetSize;
   /*
+   * What the sheet shows now, for one that swaps its contents in place (a
+   * Pokémon's view and its edit): a new step starts at the top, with focus
+   * on the title, as a sheet that just opened would.
+   */
+  step?: string;
+  /*
    * A bottom sheet that stands at its full 88% even while its body is
    * short, for a sheet you work in (a Pokémon's sheet on a phone), so it
    * never jumps as its parts load and a picker opened in it has room.
@@ -77,12 +84,26 @@ export const OverlaySheet = ({
   onOpenChangeComplete,
   open,
   size = "md",
+  step,
   tall = false,
   trigger,
   ...frame
 }: OverlaySheetProps) => {
   const titleRef = useRef<HTMLHeadingElement>(null);
   const isBottom = useBottomSheetLayout();
+  const shown = useRef({ isOpen: open !== false, step });
+
+  useEffect(() => {
+    const before = shown.current;
+    const isOpen = open !== false;
+
+    shown.current = { isOpen, step };
+
+    /* Opening and closing move focus themselves: this is a swap in between. */
+    if (before.isOpen && isOpen && before.step !== step) {
+      titleRef.current?.focus({ preventScroll: true });
+    }
+  }, [open, step]);
 
   return (
     <Sheet
@@ -115,6 +136,7 @@ export const OverlaySheet = ({
           />
         ) : null}
         <OverlayFrame
+          key={step}
           {...frame}
           placement={isBottom ? "bottom" : "side"}
           titleRef={titleRef}

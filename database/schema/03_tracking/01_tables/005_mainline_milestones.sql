@@ -9,7 +9,6 @@ CREATE TABLE tracking.mainline_milestones (
     category_id integer NOT NULL,
     milestone_type_id integer NOT NULL REFERENCES tracking.mainline_milestone_types (id) ON UPDATE CASCADE ON DELETE RESTRICT,
     snapshot_policy_id integer NOT NULL REFERENCES tracking.mainline_snapshot_policies (id) ON UPDATE CASCADE ON DELETE RESTRICT,
-    parent_milestone_id integer,
     slug text NOT NULL,
     name text NOT NULL,
     description text,
@@ -22,8 +21,6 @@ CREATE TABLE tracking.mainline_milestones (
     CONSTRAINT mainline_milestones_game_scope_fkey FOREIGN KEY (game_id, version_group_id) REFERENCES reference.game_content_scopes (game_id, version_group_id) ON UPDATE CASCADE ON DELETE RESTRICT,
     CONSTRAINT mainline_milestones_category_version_group_fkey FOREIGN KEY (category_id, version_group_id) REFERENCES tracking.mainline_categories (id, version_group_id) ON UPDATE CASCADE ON DELETE RESTRICT,
     CONSTRAINT mainline_milestones_location_version_group_fkey FOREIGN KEY (location_id, version_group_id) REFERENCES reference.location_version_groups (location_id, version_group_id) ON UPDATE CASCADE ON DELETE RESTRICT,
-    CONSTRAINT mainline_milestones_parent_version_group_fkey FOREIGN KEY (parent_milestone_id, version_group_id) REFERENCES tracking.mainline_milestones (id, version_group_id) ON UPDATE CASCADE ON DELETE RESTRICT,
-    CONSTRAINT mainline_milestones_parent_not_self_check CHECK (parent_milestone_id IS NULL OR parent_milestone_id <> id),
     CONSTRAINT mainline_milestones_slug_format_check CHECK (slug = LOWER(slug) AND slug ~ '^[a-z0-9]+(?:-[a-z0-9]+)*$' AND CHAR_LENGTH(slug) <= 160),
     CONSTRAINT mainline_milestones_name_length_check CHECK (CHAR_LENGTH(BTRIM(name)) BETWEEN 1 AND 200),
     CONSTRAINT mainline_milestones_description_length_check CHECK (description IS NULL OR CHAR_LENGTH(BTRIM(description)) BETWEEN 1 AND 2000),
@@ -55,10 +52,6 @@ CREATE INDEX mainline_milestones_category_sort_idx ON tracking.mainline_mileston
 CREATE INDEX mainline_milestones_milestone_type_idx ON tracking.mainline_milestones (milestone_type_id);
 
 CREATE INDEX mainline_milestones_snapshot_policy_idx ON tracking.mainline_milestones (snapshot_policy_id);
-
-CREATE INDEX mainline_milestones_parent_idx ON tracking.mainline_milestones (parent_milestone_id)
-WHERE
-    parent_milestone_id IS NOT NULL;
 
 CREATE INDEX mainline_milestones_location_idx ON tracking.mainline_milestones (location_id, version_group_id)
 WHERE

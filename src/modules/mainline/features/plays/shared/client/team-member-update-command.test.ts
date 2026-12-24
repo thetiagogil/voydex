@@ -3,20 +3,23 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { ServerSupabaseClient } from "@/platform/supabase/server-client";
 
 import type { UpdateMainlinePlayPokemonInput } from "@/modules/mainline/features/plays/shared/utils/team-member-validation";
-import { updatePlayPokemon } from "./team-member-update-command";
+import { updatePlayPokemon } from "@/modules/mainline/features/plays/shared/client/team-member-update-command";
 
-vi.mock("./team-member-editor-options-reader", () => ({
-  readTeamMemberEditorOptions: vi.fn().mockResolvedValue({
-    abilities: [],
-    balls: [],
-    evolutions: [],
-    forms: [],
-    heldItems: [],
-    moves: [{ id: 3 }, { id: 4 }],
-    natures: [],
-    teraTypes: [],
+vi.mock(
+  "@/modules/mainline/features/plays/shared/client/team-member-editor-options-reader",
+  () => ({
+    readTeamMemberEditorOptions: vi.fn().mockResolvedValue({
+      abilities: [],
+      balls: [],
+      evolutions: [],
+      forms: [],
+      heldItems: [],
+      moves: [{ id: 3 }, { id: 4 }],
+      natures: [],
+      teraTypes: [],
+    }),
   }),
-}));
+);
 
 const reachesGigantamax = vi.hoisted(() => vi.fn().mockResolvedValue(false));
 
