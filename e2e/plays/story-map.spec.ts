@@ -84,13 +84,64 @@ test.describe("Story map", () => {
     ).toBeVisible(forTheAnswer);
   });
 
-  test("keeps the list for a game whose places no map has yet", async ({
+  test("draws a Johto journey with Kanto as its second page @phone", async ({
+    isMobile,
     page,
   }) => {
     const playId = await startPlay(page, {
       game: "Pokémon Gold, 1999",
-      name: uniquePlayName("No map run"),
+      name: uniquePlayName("Two region run"),
       partner: "Totodile",
+    });
+
+    await page.goto(`/app/plays/play/progress/story?id=${playId}`, {
+      waitUntil: "networkidle",
+    });
+    await page
+      .getByRole("group", { name: "Story view" })
+      .getByRole("button", { name: "Map" })
+      .click();
+
+    const drawn = page.locator('[data-slot="region-map"]');
+
+    /* It opens on the page you are on: Johto, where the journey starts. */
+    await expect(
+      page.getByRole("group", { name: "Johto map, Johto" }),
+    ).toBeVisible(forTheAnswer);
+    await expect(drawn.locator("[data-map-here]")).toHaveCount(1);
+
+    if (isMobile) {
+      await expect(drawn.locator("[data-map-here]")).toBeInViewport();
+    }
+
+    await expect(
+      drawn.locator('[data-map-place="kanto-pallet-town"]'),
+    ).toHaveCount(0);
+
+    await page
+      .getByRole("group", { name: "Johto map, its regions" })
+      .getByRole("button", { name: "Kanto" })
+      .click();
+
+    const kanto = page.getByRole("group", { name: "Johto map, Kanto" });
+
+    /* Kanto as Gold walks it: in from Tohjo Falls, and you are not on it. */
+    await expect(kanto).toBeVisible();
+    await expect(kanto.getByText("Tohjo Falls")).toBeVisible();
+    await expect(drawn.locator("[data-map-here]")).toHaveCount(0);
+    await expect(
+      drawn.locator('[data-map-place="johto-new-bark-town"]'),
+    ).toHaveCount(0);
+    await expectAccessible(page);
+  });
+
+  test("keeps the list for a game whose places no map has yet", async ({
+    page,
+  }) => {
+    const playId = await startPlay(page, {
+      game: "Pokémon FireRed, 2004",
+      name: uniquePlayName("No map run"),
+      partner: "Bulbasaur",
     });
 
     await page.goto(`/app/plays/play/progress/story?id=${playId}`, {

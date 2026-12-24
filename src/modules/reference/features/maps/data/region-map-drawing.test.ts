@@ -5,6 +5,9 @@ import { hoennMap } from "./hoenn-map";
 import { kantoMap } from "./kanto-map";
 import {
   getDrawnMapPlace,
+  getDrawnPagePlace,
+  getMapPages,
+  getMapPlace,
   getMapPlaceAnchor,
   getMapReadingWidth,
   getMapRoads,
@@ -25,6 +28,42 @@ const map = (places: RegionMap["places"]): RegionMap => ({
   trees: [],
   versionGroupSlugs: [],
   waves: [],
+});
+
+describe("a map of two pages", () => {
+  const next = map({ harbour: { at: [3, 3], kind: "town", name: "Harbour" } });
+  const first = {
+    ...map({
+      gym: { inside: "town", kind: "inside" },
+      town: { at: [1, 1], kind: "town", name: "Town" },
+    }),
+    more: [next],
+  };
+
+  it("lists its own drawing first, then the ones after it", () => {
+    expect(getMapPages(first)).toEqual([first, next]);
+    expect(getMapPages(next)).toEqual([next]);
+  });
+
+  it("finds a place on whichever page has it", () => {
+    expect(getMapPlace(first, "harbour")?.page).toBe(next);
+    expect(getMapPlace(first, "gym")?.page).toBe(first);
+    expect(getMapPlace(first, "nowhere")).toBeNull();
+    expect(getDrawnMapPlace(first, "harbour")).toMatchObject({
+      page: next,
+      slug: "harbour",
+    });
+    expect(getDrawnMapPlace(first, "gym")).toMatchObject({
+      page: first,
+      slug: "town",
+    });
+  });
+
+  it("draws on a page only what that page has", () => {
+    expect(getDrawnPagePlace(first, "gym")?.slug).toBe("town");
+    expect(getDrawnPagePlace(first, "harbour")).toBeNull();
+    expect(getDrawnPagePlace(next, "town")).toBeNull();
+  });
 });
 
 describe("getMapReadingWidth", () => {

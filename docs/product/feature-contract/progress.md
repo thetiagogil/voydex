@@ -70,13 +70,18 @@ verdicts (Strong to challenging). There is no separate list of battles
 anywhere.
 
 Where a journey's region has a map (Kanto for Red / Blue, Yellow and Let's
-Go, Hoenn for Ruby / Sapphire and Emerald; a region joins when its map is
-drawn), List and Map switch Story between
+Go, Johto for Gold / Silver, Crystal and HeartGold / SoulSilver, Hoenn for
+Ruby / Sapphire and Emerald; a region joins when its map is drawn), List and
+Map switch Story between
 the route and the same journey on the map (`RegionMap`), the choice kept on
 the device. The map is Voydex's own drawing, kept in code
 (`src/modules/reference/features/maps`) and keyed by each location's slug,
 and a journey gets it only when the map has every one of its places
-(FireRed / LeafGreen wait for the Sevii Islands). It shows the big moments
+(FireRed / LeafGreen wait for the Sevii Islands). One region's games share
+its drawing and each shows only its own places. A game that walks two
+regions (the Johto games reach Kanto) has a page for each, with a switch on
+the map's corner: the map opens on the page you are on, and a milestone
+opened from the badge row brings its page. It shows the big moments
 only: a badge or the League as a large mark, a story beat as a small one, in
 a white pill on its town; a choice or a legendary you may skip stays in the
 list. Roads and places you've passed are blue, a tunnel is dotted, and your

@@ -310,6 +310,8 @@ export const pokemonAndGames: CatalogueFamily = {
         "`litSlugs` lights places in a soft red that fades out and back",
         "`here` stands a picture over where you are",
         "`shownSlug` moves the map to a place picked in a list beside it",
+        "A map of two regions (Johto, then Kanto) is a page each, with a switch on its corner: it opens on your page, a place opened or shown brings its page, and the switch counts each page's lit places",
+        "`pointedSlug` draws a place pointed at in a list as the open one, without turning the page",
         "A `plain` place is drawn with its name and is no button (a map that only shows where things are)",
       ],
       phone:

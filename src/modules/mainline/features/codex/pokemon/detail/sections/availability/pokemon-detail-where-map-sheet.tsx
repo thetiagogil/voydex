@@ -162,7 +162,8 @@ const WhereMap = ({
         map={map}
         onPlaceSelect={pickOnMap}
         places={mapPlaces}
-        selectedSlug={pointedSlug ?? pickedSlug}
+        pointedSlug={pointedSlug}
+        selectedSlug={pickedSlug}
         shownSlug={shownSlug}
       />
       {ways.map((way) => (

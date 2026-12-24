@@ -9,6 +9,7 @@ import {
   type ReactNode,
 } from "react";
 
+import { SegmentedControl } from "@/shared/components/choices/segmented-control";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { Button } from "@/shared/components/ui/button";
 import { cn } from "@/shared/utils/cn";
@@ -16,14 +17,19 @@ import { cn } from "@/shared/utils/cn";
 import {
   getCoastPath,
   getMapReadingWidth,
-  getDrawnMapPlace,
+  getDrawnPagePlace,
+  getMapPages,
   getMapPlaceAnchor,
   getMapRoads,
   mapSheet,
   toSheet,
   toSheetShare,
 } from "../data/region-map-drawing";
-import type { MapRoad, RegionMap as RegionMapData } from "../types";
+import type {
+  MapRoad,
+  RegionMap as RegionMapData,
+  RegionMapPage,
+} from "../types";
 
 /* Something that stands on a place: a milestone's mark, already drawn. */
 export type RegionMapMark = {
@@ -73,7 +79,7 @@ const tagClassName =
   "bg-surface text-link copy-mark inset-ring-action/25 grid min-h-6 place-items-center rounded-full px-2 whitespace-nowrap inset-ring";
 
 /* A road's straight stretches as boxes round it, on the sheet. */
-const getRoadBoxes = (map: RegionMapData, roads: readonly MapRoad[]) => {
+const getRoadBoxes = (map: RegionMapPage, roads: readonly MapRoad[]) => {
   const stretches = roads.flatMap((road) =>
     road.slice(1).map((point, index) => {
       const [from, to] = [toSheet(map, road[index]), toSheet(map, point)];
@@ -118,17 +124,24 @@ const share = (value: number, of: number) =>
  * `shownSlug` moves it to a place picked outside it (in a list under the
  * map). A `plain` place is only drawn, for a map that shows where things
  * are and opens nothing else.
+ *
+ * A map of two regions (the Johto games walk Johto, then Kanto) shows one
+ * at a time, with a switch on its corner. It opens on the open place's
+ * page, else yours, else the first with a lit place. A place opened or
+ * shown from outside the map brings its page, and the switch counts the
+ * lit places of each so none is missed on the page not shown.
  */
 export const RegionMap = ({
   here = null,
   label,
   litSlugs = null,
-  map,
+  map: wholeMap,
   notice,
   onPlaceSelect,
   opensSheet = false,
   places,
-  selectedSlug,
+  pointedSlug = null,
+  selectedSlug: chosenSlug,
   shownSlug = null,
 }: {
   /* Where you are: its picture stands over that place, and a phone opens on it. */
@@ -144,6 +157,12 @@ export const RegionMap = ({
   opensSheet?: boolean;
   /* The places you can open, in the order the keyboard walks them. */
   places: RegionMapPlaceView[];
+  /*
+   * A place pointed at in a list beside the map: drawn as the open one
+   * while its page is the one shown, and never turns the page.
+   */
+  pointedSlug?: string | null;
+  /* The open place. Its page is brought when it changes. */
   selectedSlug: string | null;
   /* A place to bring into view when it changes: one picked in a list. */
   shownSlug?: string | null;
@@ -152,6 +171,50 @@ export const RegionMap = ({
   const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
   /* The drawing is bigger than its window, so it can be dragged about. */
   const [canMove, setCanMove] = useState(false);
+  const lit = litSlugs?.size ? litSlugs : null;
+  const pages = useMemo(() => getMapPages(wholeMap), [wholeMap]);
+  const getPageIndex = (slug: string | null | undefined) => {
+    const index = slug ? pages.findIndex((page) => slug in page.places) : -1;
+
+    return index < 0 ? null : index;
+  };
+  /* A map opens on the open place's page, else yours, else the first with a lit place. */
+  const homeIndex =
+    getPageIndex(chosenSlug) ??
+    getPageIndex(here?.slug) ??
+    getPageIndex(
+      [...(lit ?? [])].find((slug) => getPageIndex(slug) !== null),
+    ) ??
+    0;
+  const [turned, setTurned] = useState({
+    chosenSlug,
+    index: homeIndex,
+    shownSlug,
+    wholeMap,
+  });
+  let pageIndex = turned.index;
+
+  /* A place opened or shown from outside the map brings its page with it. */
+  if (
+    turned.wholeMap !== wholeMap ||
+    turned.chosenSlug !== chosenSlug ||
+    turned.shownSlug !== shownSlug
+  ) {
+    pageIndex =
+      turned.wholeMap === wholeMap
+        ? (getPageIndex(turned.shownSlug === shownSlug ? null : shownSlug) ??
+          getPageIndex(turned.chosenSlug === chosenSlug ? null : chosenSlug) ??
+          turned.index)
+        : homeIndex;
+    setTurned({ chosenSlug, index: pageIndex, shownSlug, wholeMap });
+  }
+
+  /* The page shown: all that is drawn below is this one drawing. */
+  const map = pages[pageIndex] ?? wholeMap;
+  const selectedSlug =
+    pointedSlug && getDrawnPagePlace(map, pointedSlug)
+      ? pointedSlug
+      : chosenSlug;
   const roads = useMemo(() => getMapRoads(map), [map]);
   const coasts = useMemo(
     () => map.land.map((coast) => getCoastPath(map, coast)),
@@ -161,16 +224,15 @@ export const RegionMap = ({
     () => new Map(places.map((place) => [place.slug, place])),
     [places],
   );
-  const hereAt = here ? getDrawnMapPlace(map, here.slug) : null;
+  const hereAt = here ? getDrawnPagePlace(map, here.slug) : null;
   const herePoint = hereAt ? getMapPlaceAnchor(hereAt.place).at : null;
-  const lit = litSlugs?.size ? litSlugs : null;
   /* Lit roads wear their names while they are few enough to read apart. */
   const namesLit = (lit?.size ?? 0) <= maxNamedLit;
 
   /* The middle of the lit places, where the map opens with no `here`. */
   const litMiddle = useMemo(() => {
     const points = [...(lit ?? [])].flatMap((slug) => {
-      const drawn = getDrawnMapPlace(map, slug);
+      const drawn = getDrawnPagePlace(map, slug);
 
       return drawn ? [getMapPlaceAnchor(drawn.place).at] : [];
     });
@@ -227,7 +289,7 @@ export const RegionMap = ({
 
   /* A place picked in a list comes into view. */
   useEffect(() => {
-    const drawn = shownSlug ? getDrawnMapPlace(map, shownSlug) : null;
+    const drawn = shownSlug ? getDrawnPagePlace(map, shownSlug) : null;
 
     if (drawn) {
       centreOnRef.current(getMapPlaceAnchor(drawn.place).at, "smooth");
@@ -265,7 +327,7 @@ export const RegionMap = ({
       <div
         ref={viewport}
         role="group"
-        aria-label={label}
+        aria-label={pages.length > 1 ? `${label}, ${map.name}` : label}
         className="bg-band no-scrollbar overflow-auto overscroll-x-contain rounded-2xl max-md:max-h-[min(30rem,62svh)]"
       >
         <div
@@ -736,8 +798,32 @@ export const RegionMap = ({
         </div>
       </div>
 
-      {notice ? (
-        <div className="absolute top-3 left-3 z-10 max-w-[calc(100%-1.5rem)]">
+      {pages.length > 1 || notice ? (
+        <div className="absolute top-3 left-3 z-10 flex max-w-[calc(100%-1.5rem)] flex-col items-start gap-2">
+          {pages.length > 1 ? (
+            <SegmentedControl
+              ariaLabel={`${label}, its regions`}
+              size="sm"
+              selectedTone="strong"
+              options={pages.map((page, index) => ({
+                /* How many lit places it has, so none is missed on the page not shown. */
+                count: lit
+                  ? [...lit].filter((slug) => slug in page.places).length
+                  : undefined,
+                label: page.name,
+                value: String(index),
+              }))}
+              value={String(pageIndex)}
+              onValueChange={(value) =>
+                setTurned({
+                  chosenSlug,
+                  index: Number(value),
+                  shownSlug,
+                  wholeMap,
+                })
+              }
+            />
+          ) : null}
           {notice}
         </div>
       ) : null}

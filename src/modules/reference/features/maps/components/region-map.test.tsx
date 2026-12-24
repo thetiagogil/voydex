@@ -180,6 +180,82 @@ describe("RegionMap", () => {
     expect(markup).toContain(", you are here");
   });
 
+  describe("with a second page", () => {
+    const twoPages: RegionMapData = {
+      ...map,
+      more: [
+        {
+          ...map,
+          name: "Next",
+          places: { harbour: { at: [3, 3], kind: "town", name: "Harbour" } },
+        },
+      ],
+    };
+    const both: RegionMapPlaceView[] = [
+      ...places,
+      { name: "Harbour", slug: "harbour", walked: false },
+    ];
+
+    it("opens on the first page, with a switch between the two", () => {
+      const markup = render({ map: twoPages }, both);
+
+      expect(markup).toContain('aria-label="Test map, Test"');
+      expect(markup).toContain('aria-label="Test map, its regions"');
+      expect(markup).toContain('data-map-place="town"');
+      expect(markup).not.toContain('data-map-place="harbour"');
+    });
+
+    it("gives a map of one page no switch", () => {
+      expect(render()).not.toContain("its regions");
+    });
+
+    it("opens on the page you are on, and stands you on that page only", () => {
+      const here = { label: "you are here", node: <i>you</i>, slug: "harbour" };
+      const markup = render({ here, map: twoPages }, both);
+
+      expect(markup).toContain('aria-label="Test map, Next"');
+      expect(markup).toContain('data-map-here="harbour"');
+      expect(markup).not.toContain('data-map-place="town"');
+      expect(
+        render({ here: { ...here, slug: "cave" }, map: twoPages }, both),
+      ).not.toContain('data-map-place="harbour"');
+    });
+
+    it("opens on the open place's page before yours", () => {
+      expect(
+        render(
+          {
+            here: { label: "you are here", node: <i>you</i>, slug: "cave" },
+            map: twoPages,
+            selectedSlug: "harbour",
+          },
+          both,
+        ),
+      ).toContain('aria-label="Test map, Next"');
+    });
+
+    it("opens on the first page with a lit place and counts them on the switch", () => {
+      const markup = render(
+        { litSlugs: new Set(["harbour"]), map: twoPages },
+        both,
+      );
+
+      expect(markup).toContain('aria-label="Test map, Next"');
+      expect(markup).toMatch(/Test<[^>]*>0</);
+      expect(markup).toMatch(/Next<[^>]*>1</);
+    });
+
+    it("never turns the page for a place only pointed at", () => {
+      const markup = render({ map: twoPages, pointedSlug: "harbour" }, both);
+
+      expect(markup).toContain('aria-label="Test map, Test"');
+      expect(markup).not.toContain("data-picked");
+      expect(render({ map: twoPages, pointedSlug: "route-1" }, both)).toContain(
+        'data-picked="route-1"',
+      );
+    });
+  });
+
   it("opens what is inside a town from its tags", () => {
     expect(
       render({}, [
