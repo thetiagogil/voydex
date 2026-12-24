@@ -129,7 +129,7 @@ export const BattleReplayBody = ({
 
   if (index === 0 && pane === "battle") {
     return (
-      <div className="mx-auto grid max-w-72 gap-1 text-center text-balance">
+      <div className="grid gap-1 text-center text-balance">
         {showsChance ? (
           <p className="text-ink copy-strong">
             {getReplayMeta(battle, opponentName)}

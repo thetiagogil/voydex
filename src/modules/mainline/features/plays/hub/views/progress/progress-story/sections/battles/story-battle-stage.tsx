@@ -57,76 +57,61 @@ const statusBadges: Record<
 const getHpFill = (hp: number) =>
   hp > 0.5 ? "var(--ok)" : hp > 0.2 ? "var(--warn)" : "var(--danger)";
 
-/* Everyone a side brought: the one that is out ringed, those that fainted faded. */
+/*
+ * Everyone a side brought, in one row (three across on a phone, so each is
+ * easy to press): the one that is out ringed, those that fainted faded. One on
+ * one it is the same row, and pressing one sends it to fight.
+ */
 const ReplayTeam = ({
-  fighters,
-  state,
-}: {
-  fighters: StoryFighter[];
-  state: ReplayFighter;
-}) => (
-  <div>
-    <p className="sr-only">
-      {fighters.length - state.fainted.length} of {fighters.length} left
-    </p>
-    <div aria-hidden className="flex justify-center gap-0.5 sm:gap-1">
-      {fighters.map(({ imageUrl, side: { pokemon } }, index) => (
-        <PokemonAvatar
-          key={index}
-          decorative
-          noTip="covered"
-          imageUrl={imageUrl}
-          name={pokemon.label}
-          typeSlugs={pokemon.types}
-          className={cn(
-            "w-6 min-w-0 transition-opacity sm:w-7",
-            state.fainted.includes(index) && "opacity-30 grayscale",
-            index === state.index &&
-              !state.fainted.includes(index) &&
-              "outline-calm outline-2",
-          )}
-        />
-      ))}
-    </div>
-  </div>
-);
-
-/* One on one, everyone it could be, to press the one that fights. */
-const FighterPicker = ({
+  fainted = [],
   fighters,
   label,
   onPick,
-  picked,
+  out,
 }: {
+  fainted?: number[];
   fighters: StoryFighter[];
   label: string;
-  onPick: (index: number) => void;
-  picked: number;
+  onPick?: (index: number) => void;
+  /* Which one is out. */
+  out: number;
 }) => (
-  /* Three across on a phone, so each is easy to press. */
   <div
     role="group"
     aria-label={label}
     className="flex flex-wrap justify-center gap-1 max-md:max-w-32 max-md:gap-3"
   >
-    {fighters.map(({ imageUrl, side: { pokemon } }, index) => (
-      <PictureChoice
-        key={index}
-        size="sm"
-        label={`${pokemon.label}, Lv. ${pokemon.level}`}
-        picked={index === picked}
-        onClick={() => onPick(index)}
-      >
-        <PokemonAvatar
-          decorative
-          className="size-7"
-          detail={`Lv. ${pokemon.level}`}
-          imageUrl={imageUrl}
-          name={pokemon.label}
-          typeSlugs={pokemon.types}
-        />
-      </PictureChoice>
-    ))}
+    {onPick ? null : (
+      <p className="sr-only">
+        {fighters.length - fainted.length} of {fighters.length} left
+      </p>
+    )}
+    {fighters.map(({ imageUrl, side: { pokemon } }, index) => {
+      const hasFainted = fainted.includes(index);
+
+      return (
+        <PictureChoice
+          key={index}
+          size="sm"
+          label={`${pokemon.label}, Lv. ${pokemon.level}`}
+          picked={index === out && !hasFainted}
+          onClick={onPick && (() => onPick(index))}
+          still={!onPick}
+        >
+          <PokemonAvatar
+            decorative
+            className={cn(
+              "size-7 transition-opacity",
+              hasFainted && "opacity-30 grayscale",
+            )}
+            detail={`Lv. ${pokemon.level}`}
+            imageUrl={imageUrl}
+            name={pokemon.label}
+            typeSlugs={pokemon.types}
+          />
+        </PictureChoice>
+      );
+    })}
   </div>
 );
 
@@ -176,16 +161,16 @@ const ReplayCorner = ({
   faces,
   fighters,
   label,
-  picker,
   state,
+  team,
 }: {
   /* Which way its picture looks: at the other side. */
   faces: "left" | "right";
   fighters: StoryFighter[];
   label: string;
-  /* Takes its team's place: the pick of who fights, one on one. */
-  picker?: ReactNode;
   state: ReplayFighter;
+  /* Everyone it brought (`ReplayTeam`). */
+  team: ReactNode;
 }) => {
   const fighter = fighters[state.index];
   const { pokemon } = fighter.side;
@@ -254,10 +239,7 @@ const ReplayCorner = ({
       <p aria-hidden className="text-ink copy-label leading-none tabular-nums">
         {percent}%
       </p>
-      {picker ??
-        (fighters.length > 1 ? (
-          <ReplayTeam fighters={fighters} state={state} />
-        ) : null)}
+      {team}
     </section>
   );
 };
@@ -559,6 +541,21 @@ export const StoryBattleField = ({
   replay: BattleReplayView;
 }) => {
   const step = steps[index];
+  /* Everyone it brought, or one on one everyone it could be. */
+  const getTeam = (side: ReplaySide, team: keyof Fighters) => {
+    const brought = pick ? fight[team] : fighters[team];
+    const owner = side === "your" ? "Your" : "Their";
+
+    return brought.length > 1 ? (
+      <ReplayTeam
+        fainted={pick ? undefined : step[side].fainted}
+        fighters={brought}
+        label={`${owner} ${pick ? "Pokémon" : "team"}`}
+        onPick={pick ? (to) => changePick({ ...pick, [side]: to }) : undefined}
+        out={pick ? pick[side] : step[side].index}
+      />
+    ) : null;
+  };
 
   return (
     <div className="grid grid-cols-2 gap-6 sm:gap-8">
@@ -566,33 +563,15 @@ export const StoryBattleField = ({
         faces="right"
         fighters={fighters.yours}
         label="Your side"
-        picker={
-          pick && fight.yours.length > 1 ? (
-            <FighterPicker
-              fighters={fight.yours}
-              label="Your Pokémon"
-              picked={pick.your}
-              onPick={(your) => changePick({ ...pick, your })}
-            />
-          ) : undefined
-        }
         state={step.your}
+        team={getTeam("your", "yours")}
       />
       <ReplayCorner
         faces="left"
         fighters={fighters.theirs}
         label="Their side"
-        picker={
-          pick && fight.theirs.length > 1 ? (
-            <FighterPicker
-              fighters={fight.theirs}
-              label="Their Pokémon"
-              picked={pick.their}
-              onPick={(their) => changePick({ ...pick, their })}
-            />
-          ) : undefined
-        }
         state={step.their}
+        team={getTeam("their", "theirs")}
       />
     </div>
   );

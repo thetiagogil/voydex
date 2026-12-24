@@ -128,6 +128,7 @@ export const choices: CatalogueFamily = {
       options: [
         "48px disc, `tint` on a type's wash, the pick ringed in the blue",
         "`sm` 32px, for a row beside other things (who fights, one on one)",
+        "`still` the same disc with nothing to pick (who is out, in a whole battle)",
       ],
       phone: "`sm` gets a 44px tap below 768px.",
       never: ["A raw `<button>` with a ring"],
