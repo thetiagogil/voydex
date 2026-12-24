@@ -144,8 +144,8 @@ export const readGameStoryBattles = async (
       .in("version_group_id", versionGroupIds)
       .order("sort_order", { ascending: true }),
     tracking
-      .from("mainline_milestone_badge_refs")
-      .select("milestone_id, sort_order, mainline_badges(type_id)")
+      .from("mainline_badges")
+      .select("milestone_id, sort_order, type_id")
       .in("version_group_id", versionGroupIds)
       .order("sort_order", { ascending: true }),
     tracking
@@ -281,7 +281,7 @@ export const readGameStoryBattles = async (
       return [
         {
           badge_refs: (badgesByMilestone.get(milestone.id) ?? []).map(
-            (badge) => ({ type_id: badge.mainline_badges?.type_id ?? null }),
+            (badge) => ({ type_id: badge.type_id }),
           ),
           category_id: milestone.category_id,
           category_name: category.name,
