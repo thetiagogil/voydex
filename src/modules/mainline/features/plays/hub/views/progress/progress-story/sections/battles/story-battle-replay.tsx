@@ -136,8 +136,8 @@ export const BattleReplayBody = ({
           </p>
         ) : null}
         <p className="text-ink-2 copy-body">
-          One typical battle of the many behind your win chance. Yours can go
-          differently.
+          Each battle has its own luck, like in the game. Watch it again and it
+          can go differently.
         </p>
       </div>
     );
@@ -183,6 +183,7 @@ export const BattleReplayActions = ({
     replay,
     showBattle,
     showHistory,
+    watchAgain,
   },
 }: {
   battle: BattleReplayControls;
@@ -247,7 +248,7 @@ export const BattleReplayActions = ({
           variant="secondary"
           size="icon"
           aria-label="Watch again"
-          onClick={() => goTo(0)}
+          onClick={watchAgain}
         >
           <AppIcon icon={appIcons.actions.retry} />
         </Button>
@@ -293,8 +294,8 @@ export const WatchBattleButton = (props: ComponentProps<typeof Button>) => (
 );
 
 /*
- * Watch the battle: one typical fight of the many behind the win chance, a
- * step at a time, with your whole team or one on one. Beside Story's route
+ * Watch the battle: the estimate plays it with new luck each time, a step
+ * at a time, with your whole team or one on one. Beside Story's route
  * its button opens it in a dialog over the battle's report; in a sheet the
  * same battle takes the sheet itself (`StoryDetail`).
  */

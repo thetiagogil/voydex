@@ -248,20 +248,37 @@ describe("createBattleEstimator", () => {
   describe("replays", () => {
     const estimator = createBattleEstimator(gameOf(3));
 
-    it("shows a fight from the very ones behind the win chance", () => {
+    it("plays a new battle for each seed, and the same one for the same seed", () => {
       const yours = player(grovyle(32));
       const theirs = boss(slaking);
-      const { chance, score } = estimator.replayDuel(yours, theirs);
+      const watch = (seed: number) => estimator.replayDuel(yours, theirs, seed);
+      const battles = Array.from({ length: 20 }, (_, seed) =>
+        JSON.stringify(watch(seed).log),
+      );
 
-      expect(chance).toBe(estimator.duel(yours, theirs));
-      /* It ends as most of them do. */
-      expect(score).toBe(chance >= 0.5 ? 1 : 0);
+      expect(watch(3)).toEqual(watch(3));
+      expect(new Set(battles).size).toBeGreaterThan(5);
+    });
+
+    it("wins as often as the win chance says", () => {
+      const yours = player(grovyle(32));
+      const theirs = boss(slaking);
+      const count = 400;
+      const wins = Array.from(
+        { length: count },
+        (_, seed) => estimator.replayDuel(yours, theirs, seed).score,
+      ).reduce((total, score) => total + score, 0);
+
+      expect(
+        Math.abs(wins / count - estimator.duel(yours, theirs)),
+      ).toBeLessThan(0.15);
     });
 
     it("tells what changes the fight: a loafing turn, HP drained and a berry", () => {
       const { log } = estimator.replayDuel(
         player(grovyle(40)),
         boss({ ...slaking, moves: slaking.moves.slice(2, 3) }),
+        1,
       );
 
       expect(log).toContainEqual(
@@ -290,11 +307,10 @@ describe("createBattleEstimator", () => {
     it("sends their next Pokémon in against yours with the HP it has left", () => {
       const theirs = [boss(slaking), boss({ ...slaking, level: 5 })];
       const yours = [player(grovyle(60))];
-      const { chance, log } = estimator.replayTeam(yours, theirs);
+      const { log } = estimator.replayTeam(yours, theirs, 1);
       const entries = log.filter((event) => event.kind === "enter");
       const faints = log.filter((event) => event.kind === "faint");
 
-      expect(chance).toBe(estimator.team(yours, theirs));
       expect(entries.map((event) => [event.side, event.index])).toEqual([
         ["their", 0],
         ["your", 0],
@@ -345,7 +361,7 @@ describe("createBattleEstimator", () => {
     const estimator = createBattleEstimator(gameOf(9));
 
     it("says so as it uses one for nothing", () => {
-      const { log } = estimator.replayDuel(player(pawmo), boss(houndstone));
+      const { log } = estimator.replayDuel(player(pawmo), boss(houndstone), 1);
 
       expect(
         log.find((event) => event.kind === "move" && event.side === "your"),
@@ -377,6 +393,7 @@ describe("createBattleEstimator", () => {
           player(weak("third", [ember])),
         ],
         [boss(houndstone)],
+        1,
       );
 
       expect(
@@ -403,6 +420,7 @@ describe("createBattleEstimator", () => {
       const { log } = estimator.replayDuel(
         player({ ...pawmo, moves: [fakeOut] }),
         boss(wall),
+        1,
       );
       const uses = log.flatMap((event) =>
         event.kind === "move" && event.side === "your" ? [event] : [],
@@ -414,48 +432,5 @@ describe("createBattleEstimator", () => {
         uses.slice(1).every(({ damage, failed }) => failed && damage === 0),
       ).toBe(true);
     });
-  });
-
-  it("shows a fight that doesn't turn on a lucky critical hit", () => {
-    const stats = {
-      attack: 80,
-      defense: 80,
-      hp: 80,
-      specialAttack: 80,
-      specialDefense: 80,
-      speed: 80,
-    };
-    const estimator = createBattleEstimator(gameOf(9));
-    const tackle = move("Tackle", {
-      category: "physical",
-      power: 60,
-      typeSlug: "normal",
-    });
-    const hasCrit = (level: number) =>
-      estimator
-        .replayDuel(
-          player(
-            pokemon({
-              baseStats: stats,
-              formSlug: `mine-${level}`,
-              level,
-              moves: [tackle],
-              types: ["water"],
-            }),
-          ),
-          boss(
-            pokemon({
-              baseStats: stats,
-              formSlug: "theirs",
-              level: 50,
-              moves: [tackle],
-              types: ["water"],
-            }),
-          ),
-        )
-        .log.some((event) => event.kind === "move" && event.crit);
-    const levels = Array.from({ length: 25 }, (_, index) => 56 + index);
-
-    expect(levels.filter(hasCrit)).toEqual([]);
   });
 });

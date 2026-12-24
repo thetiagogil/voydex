@@ -287,8 +287,8 @@ is close in one at most, At risk loses half or more). The words stay
 levels and types: the report shows no percentage. The same fight always gives the same
 answer, as it is seeded by who is in it, and Story works it out a battle at a
 time so the page keeps answering. **Watch the battle**, under the verdict of a
-battle ahead that has an estimate, shows one of the fights behind the win
-chance, step by step: in a dialog beside Story's route, and on phones and
+battle ahead that has an estimate, plays a battle by the estimate's rules,
+step by step: in a dialog beside Story's route, and on phones and
 tablets in the report's own sheet, with a button back to the report. It waits
 until you start it, and again each time you pick who fights. Both sides stay
 put on top: who is out with their level, types, status and HP bar, and small
@@ -299,8 +299,10 @@ Pokémon that used it, with its type, multiplier, a critical hit or why it did
 nothing, and what came of it across, beside the one it happened to (HP lost or
 won back, a status, a berry, a faint). The turn at the foot ("Turn 11 of 15")
 opens the full history so far, with the room to itself, and a press on
-anything there goes back to it. The fight shown is a typical one: it ends as
-most of them do, and is of middling length among those, with the fewest critical hits. The win chance
+anything there goes back to it. Each battle has luck of its own (damage
+rolls, critical hits, misses, whether paralysis holds), drawn when it opens, when you pick
+who fights and on "Watch again", so no two play out the same and an unlikely one
+can go against the win chance. The win chance stays the same: it comes from many battles, and
 stands under the title, or in the sheet before the battle starts, to the
 nearest 5% ("You win about 70% of the time"), or as "almost every time" and
 "almost never" at 95% and 5%. "One on one" plays any one of yours against any one of theirs from full HP instead, each picked by its picture in the row under its side. Once started it plays by itself, with

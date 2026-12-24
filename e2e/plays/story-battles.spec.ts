@@ -324,6 +324,10 @@ test.describe("Story battles", () => {
       "Brock",
     );
     const watch = report.getByRole("button", { name: "Watch the battle" });
+    /* Each battle draws its own luck: hold it still, so this one is always won. */
+    await page.evaluate(() => {
+      Math.random = () => 0.5;
+    });
     await watch.click();
     /* Beside the route it opens in a dialog of its own; on a phone it takes the sheet. */
     const back = page.getByRole("button", { name: "Back to Brock" });
@@ -376,6 +380,14 @@ test.describe("Story battles", () => {
     await expect(
       replay.getByRole("meter", { name: "Geodude's HP" }),
     ).toHaveAttribute("aria-valuetext", "0%");
+
+    /* Watching again is another battle, which waits for you too. */
+    await replay.getByRole("button", { name: "Skip to the end" }).click();
+    await replay.getByRole("button", { name: "Watch again" }).click();
+    await expect(start).toBeVisible();
+    await expect(
+      replay.getByRole("meter", { name: "Geodude's HP" }),
+    ).toHaveAttribute("aria-valuetext", "100%");
 
     /* A Pokémon opens its moves; Squirtle has none recorded, so its types'. */
     await replay.getByRole("button", { name: "Squirtle's moves" }).click();

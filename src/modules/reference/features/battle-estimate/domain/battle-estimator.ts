@@ -22,7 +22,8 @@ import { createMainlineRules } from "./mainline-rules";
  * critical hits, misses and added effects, and the share of fights your side
  * wins. A fight one on one is a duel; a team battle sends each side's next
  * Pokémon in as one faints, carrying the HP left. The same fight always
- * gives the same answer, as each is seeded by who is in it.
+ * gives the same win chance, as it is seeded by who is in it. A battle to
+ * watch is one more fight, with luck of its own.
  */
 
 /* Fights per estimate at most: enough for a steady answer, few enough for a phone. */
@@ -70,38 +71,8 @@ const getScore = (your: Fighter | null, their: Fighter | null) =>
         ? 0
         : 0.5;
 
-/* One fight as it was played: what happened, in order, and who won it. */
-type PlayedFight = { log: BattleEvent[]; score: number };
-
-/* A battle to show turn by turn, with your win chance across all its fights. */
-export type BattleReplay = PlayedFight & { chance: number };
-
-const countTurns = ({ log }: PlayedFight) =>
-  log.filter((event) => event.kind === "turn").length;
-
-const countCrits = ({ log }: PlayedFight) =>
-  log.filter((event) => event.kind === "move" && event.crit).length;
-
-/*
- * The fight that stands for the rest: one that ends as most of them do, and
- * of those one of middling length, so it is neither a lucky rush nor a
- * drawn-out one. Among those as long, it is the one with the fewest critical
- * hits: they happen, but a short fight shouldn't seem to turn on one.
- */
-const pickTypicalFight = (fights: PlayedFight[], chance: number) => {
-  const expected = chance >= 0.5 ? 1 : 0;
-  const alike = fights.filter((fight) => fight.score === expected);
-  const pool = alike.length ? alike : fights;
-
-  const turns = pool.map(countTurns).sort((left, right) => left - right);
-  const middle = turns[Math.floor((turns.length - 1) / 2)];
-
-  return pool
-    .filter((fight) => countTurns(fight) === middle)
-    .reduce((best, fight) =>
-      countCrits(fight) < countCrits(best) ? fight : best,
-    );
-};
+/* One battle to show turn by turn: what happened, in order, and who won it. */
+export type BattleReplay = { log: BattleEvent[]; score: number };
 
 /*
  * A fight one on one, over all its fights: your win chance, and the share of
@@ -276,27 +247,19 @@ export const createBattleEstimator = (
 
   /*
    * Plays a fight over and over from its seed until its win chance is
-   * settled or it has been played enough. With `fights` it keeps each one.
+   * settled or it has been played enough.
    */
   const estimate = (
     key: string,
     maxRuns: number,
-    play: (run: number, random: Random, log: BattleEvent[] | null) => number,
-    fights: PlayedFight[] | null = null,
+    play: (run: number, random: Random) => number,
   ) => {
     const random = createRandom(hashSeed(key));
     let total = 0;
     let runs = 0;
 
     while (runs < maxRuns && !(runs > 0 && isSettled(total, runs))) {
-      const log: BattleEvent[] | null = fights ? [] : null;
-      const score = play(runs, random, log);
-
-      if (fights && log) {
-        fights.push({ log, score });
-      }
-
-      total += score;
+      total += play(runs, random);
       runs += 1;
     }
 
@@ -348,31 +311,36 @@ export const createBattleEstimator = (
         );
 
   /*
-   * The same estimate, keeping the fight that stands for the rest: it plays
-   * the very fights the win chance comes from, so the two always agree.
+   * One battle played by the same rules as the win chance, with the luck its
+   * seed gives: another seed is another battle, the same one plays it again.
    */
   const replay = (
-    key: string,
+    seed: number,
     maxRuns: number,
-    play: Parameters<typeof estimate>[2],
+    play: (run: number, random: Random, log: BattleEvent[]) => number,
   ): BattleReplay => {
-    const fights: PlayedFight[] = [];
-    const chance = estimate(key, maxRuns, play, fights);
+    const random = createRandom(seed);
+    const log: BattleEvent[] = [];
+    /* Which of the estimate's runs it stands for: the abilities they bring. */
+    const run = Math.floor(random() * maxRuns);
 
-    return { chance, ...pickTypicalFight(fights, chance) };
+    return { log, score: play(run, random, log) };
   };
 
-  /* A typical fight one on one, turn by turn. */
-  const replayDuel = (your: BattleSide, their: BattleSide) =>
+  const replayDuel = (your: BattleSide, their: BattleSide, seed: number) =>
     replay(
-      getDuelKey(your, their),
+      seed,
       duelRuns,
       (run, random, log) => playDuel(your, their, run, random, log).score,
     );
 
-  /* A typical team battle, turn by turn; both sides need a Pokémon. */
-  const replayTeam = (yours: BattleSide[], theirs: BattleSide[]) =>
-    replay(getTeamKey(yours, theirs), teamRuns, (run, random, log) =>
+  /* Both sides need a Pokémon. */
+  const replayTeam = (
+    yours: BattleSide[],
+    theirs: BattleSide[],
+    seed: number,
+  ) =>
+    replay(seed, teamRuns, (run, random, log) =>
       playTeam(yours, theirs, run, random, log),
     );
 

@@ -18,6 +18,9 @@ type Playback = { index: number; isPlaying: boolean };
 
 const start: Playback = { index: 0, isPlaying: false };
 
+/* The luck of a battle: a new one each time, so no two play out the same. */
+const drawSeed = () => Math.floor(Math.random() * 2 ** 32);
+
 /* The battle as it plays, or all that has happened so far on its own. */
 export type ReplayPane = "battle" | "history";
 
@@ -32,11 +35,13 @@ export type BattleReplayView = {
 /*
  * A Story battle played by the estimate and shown one step at a time. It
  * waits on both sides coming out until you start it, and again each time you
- * pick someone else.
+ * pick someone else or watch again. Each of those is a new battle with its own
+ * luck, while the win chance stays the estimate's.
  */
 export const useBattleReplay = (fight: StoryFight | null) => {
   const [isOpen, setIsOpen] = useState(false);
   const [pick, setPick] = useState<ReplayPick>(null);
+  const [seed, setSeed] = useState(0);
   const [playback, setPlayback] = useState(start);
   const [pane, setPane] = useState<ReplayPane>("battle");
   const [engine, setEngine] = useState<{
@@ -44,7 +49,7 @@ export const useBattleReplay = (fight: StoryFight | null) => {
   } | null>(null);
   const [hasFailed, setHasFailed] = useState(false);
 
-  const replay = useMemo((): BattleReplayView | null => {
+  const matchup = useMemo(() => {
     if (!isOpen || !engine || !fight) {
       return null;
     }
@@ -54,17 +59,30 @@ export const useBattleReplay = (fight: StoryFight | null) => {
     const yourSides = yours.map(({ side }) => side);
     const theirSides = theirs.map(({ side }) => side);
     const estimator = engine.create(fight.game);
-    const { chance, log, score } = pick
-      ? estimator.replayDuel(yourSides[0], theirSides[0])
-      : estimator.replayTeam(yourSides, theirSides);
 
     return {
-      chance,
+      chance: pick
+        ? estimator.duel(yourSides[0], theirSides[0])
+        : estimator.team(yourSides, theirSides),
       fighters: { theirs, yours },
-      score,
-      steps: getReplaySteps(log, yourSides, theirSides),
+      play: (luck: number) => {
+        const { log, score } = pick
+          ? estimator.replayDuel(yourSides[0], theirSides[0], luck)
+          : estimator.replayTeam(yourSides, theirSides, luck);
+
+        return { score, steps: getReplaySteps(log, yourSides, theirSides) };
+      },
     };
   }, [engine, fight, isOpen, pick]);
+  const replay = useMemo(
+    (): BattleReplayView | null =>
+      matchup && {
+        chance: matchup.chance,
+        fighters: matchup.fighters,
+        ...matchup.play(seed),
+      },
+    [matchup, seed],
+  );
 
   const lastIndex = replay ? replay.steps.length - 1 : 0;
   const index = Math.min(playback.index, lastIndex);
@@ -84,6 +102,13 @@ export const useBattleReplay = (fight: StoryFight | null) => {
 
     return () => clearTimeout(timer);
   }, [index, isPlaying, eventCount]);
+
+  /* Another battle, waiting to be started. */
+  const startOver = () => {
+    setSeed(drawSeed());
+    setPlayback(start);
+    setPane("battle");
+  };
 
   const load = async () => {
     setHasFailed(false);
@@ -106,16 +131,14 @@ export const useBattleReplay = (fight: StoryFight | null) => {
 
       if (open) {
         setPick(null);
-        setPlayback(start);
-        setPane("battle");
+        startOver();
 
         if (!engine) void load();
       }
     },
     changePick: (next: ReplayPick) => {
       setPick(next);
-      setPlayback(start);
-      setPane("battle");
+      startOver();
     },
     goTo: (next: number) => {
       setPlayback({ index: next, isPlaying: false });
@@ -129,9 +152,9 @@ export const useBattleReplay = (fight: StoryFight | null) => {
     lastIndex,
     pick,
     pane,
-    /* On to the next step at once, so the press shows; from the end, over again. */
+    /* On to the next step at once, so the press shows. */
     play: () => {
-      setPlayback({ index: isAtEnd ? 0 : index + 1, isPlaying: true });
+      setPlayback({ index: index + 1, isPlaying: true });
       setPane("battle");
     },
     pause: () => setPlayback({ index, isPlaying: false }),
@@ -142,6 +165,7 @@ export const useBattleReplay = (fight: StoryFight | null) => {
       setPlayback({ index, isPlaying: false });
       setPane("history");
     },
+    watchAgain: startOver,
   };
 };
 
