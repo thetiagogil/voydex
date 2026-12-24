@@ -1095,8 +1095,6 @@ describe.skipIf(!hasBuiltFiles)("updateGameData with the built files", () => {
       INSERT INTO gameplay.mainline_plays (id, user_id, game_id, version_group_id, name)
         SELECT '10000000-0000-4000-8000-000000000001', auth.uid(), id, version_group_id, 'Run'
         FROM reference.games WHERE slug = 'sword';
-      INSERT INTO gameplay.mainline_play_settings (play_id)
-        VALUES ('10000000-0000-4000-8000-000000000001');
       UPDATE public.profiles
         SET icon_form_id = (SELECT min(id) FROM reference.pokemon_forms);
       INSERT INTO gameplay.mainline_challenge_rules (user_id, rule_type_id, slug, name)

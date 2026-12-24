@@ -177,7 +177,8 @@ INSERT INTO gameplay.mainline_plays (
   archived_at,
   last_opened_at,
   created_at,
-  updated_at
+  updated_at,
+  include_optional_pokedexes_in_completion
 )
 SELECT
   md5('voydex-test:play:' || all_plays.play_key)::uuid,
@@ -201,31 +202,13 @@ SELECT
   all_plays.archived_at,
   all_plays.last_opened_at,
   COALESCE(all_plays.started_on, DATE '2026-07-01')::timestamptz + INTERVAL '10 hours',
-  COALESCE(all_plays.completed_on, all_plays.started_on, DATE '2026-07-01')::timestamptz + INTERVAL '20 hours'
+  COALESCE(all_plays.completed_on, all_plays.started_on, DATE '2026-07-01')::timestamptz + INTERVAL '20 hours',
+  -- Every game's filled-in Plays of these games count the optional Pokédexes too.
+  games.version_group_id IN (10, 18, 22, 23, 26)
+    AND all_plays.play_key = 'every:' || games.version_group_id
 FROM
   all_plays
   JOIN reference.games ON games.slug = all_plays.game_slug;
-
--- Settings: every Play but Every game's blank ones, which keep none so a
--- Play with nothing saved yet stays covered.
-INSERT INTO gameplay.mainline_play_settings (
-  play_id,
-  pokedex_tracking_enabled,
-  include_pokedex_in_completion,
-  include_collectibles_in_completion,
-  include_optional_pokedexes_in_completion,
-  include_optional_pokedex_entries_in_completion
-)
-SELECT
-  mainline_plays.id,
-  TRUE,
-  TRUE,
-  TRUE,
-  mainline_plays.version_group_id IN (10, 18, 22, 23, 26)
-    AND mainline_plays.user_id = md5('voydex-test:account:every')::uuid,
-  TRUE
-FROM gameplay.mainline_plays
-WHERE mainline_plays.id <> md5('voydex-test:play:every:blank:' || mainline_plays.version_group_id)::uuid;
 
 -- Add-on content: Every game's filled-in Plays take every add-on their game
 -- has (Isle of Armor, Crown Tundra, Teal Mask, Indigo Disk, Mega Dimension).
