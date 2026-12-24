@@ -5,6 +5,7 @@ import { toast } from "sonner";
 
 import {
   addBackupFile,
+  deleteYourData,
   openBackupFile,
   restoreBackupFile,
   saveBackupFile,
@@ -36,6 +37,7 @@ import {
 } from "@/platform/local-db/backups";
 import { useLocalDb, useLocalRead } from "@/platform/local-db/local-db-context";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { ConfirmDialog } from "@/shared/components/overlays/confirm-dialog";
 import { DetailSectionCard } from "@/shared/components/surfaces/detail-section-card";
 import { NeedsInternet } from "@/shared/components/page/needs-internet";
 import { SettingsRow } from "@/shared/components/rows/settings-row";
@@ -129,18 +131,59 @@ const AccountRestoreRow = () => {
   );
 };
 
+/* Without an account: deletes everything you saved on this device. */
+const DeleteDataRow = ({ onDeleted }: { onDeleted: () => Promise<void> }) => {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <SettingsRow
+      title="Delete your data"
+      description="Removes everything you've saved on this device, for good"
+    >
+      <Button
+        type="button"
+        variant="destructive"
+        className={SETTINGS_ACTION_CLASS_NAME}
+        aria-haspopup="dialog"
+        onClick={() => setOpen(true)}
+      >
+        Delete data
+      </Button>
+      <ConfirmDialog
+        open={open}
+        onOpenChange={setOpen}
+        title="Delete your data?"
+        description="Everything you've saved in Voydex is deleted from this device for good. This can't be undone."
+        confirmLabel="Delete data"
+        onConfirm={async () => {
+          const result = await deleteYourData();
+
+          if (result.status === "error") return result.message;
+
+          toast.success("Your data is deleted");
+          await onDeleted();
+
+          return null;
+        }}
+      />
+    </SettingsRow>
+  );
+};
+
 /*
  * Your data: the one place data moves. Signed in, the account's backups
  * (Back up now, Restore from account). Always, Export (every Play, Plan
  * and setting as one file) and Import (a file in place of everything here,
  * or its Plays and Plans added as copies), keeping the browser from
- * clearing it. Signed in, it ends with deleting the account.
+ * clearing it. It ends with deleting everything: the account when signed
+ * in, this device's data without one.
  */
 export const SettingsDataSection = ({
-  onAccountDeleted,
+  onDeleted,
   signedIn,
 }: {
-  onAccountDeleted: () => Promise<void>;
+  /* Where the app goes once your account, or this device's data, is deleted. */
+  onDeleted: () => Promise<void>;
   signedIn: boolean;
 }) => {
   const { db } = useLocalDb();
@@ -267,9 +310,11 @@ export const SettingsDataSection = ({
           title="Delete your account"
           description="Removes your account and everything in it, for good"
         >
-          <DeleteAccountDialog onDeleted={onAccountDeleted} />
+          <DeleteAccountDialog onDeleted={onDeleted} />
         </SettingsRow>
-      ) : null}
+      ) : (
+        <DeleteDataRow onDeleted={onDeleted} />
+      )}
       <SettingsImportDialog
         backup={opened}
         onClose={() => setOpened(null)}

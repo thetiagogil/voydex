@@ -7,7 +7,10 @@ import {
   deleteAccountOnline,
   wasAccountDeleted,
 } from "@/platform/local-db/account-deletion";
-import { ownDataStore } from "@/platform/local-db/device-copy";
+import {
+  forgetDeviceCopy,
+  ownDataStore,
+} from "@/platform/local-db/device-copy";
 import {
   type AccountBackupEntry,
   type AccountProgress,
@@ -786,6 +789,24 @@ export const deleteAccountAndLeave = (
       );
     }
 
+    await forgetDeviceCopy().catch(() => undefined);
+    await waitForWrites().catch(() => undefined);
+  });
+
+/*
+ * Deletes everything you saved on this device, for a device used without an
+ * account: its own data, whatever still waits aside, and the copy from
+ * before the last update. It is a new device again, with the games it
+ * downloaded. An account keeps what it has online.
+ */
+export const deleteDeviceData = () =>
+  whilePaused(async () => {
+    const { db } = await openLocalDb();
+
+    await clearAccountData(db);
+    await ownDataStore.forget();
+    await forgetDeviceCopy();
+    announce();
     await waitForWrites().catch(() => undefined);
   });
 
@@ -804,6 +825,7 @@ const leaveIfDeleted = async () => {
       await getBrowserSupabaseClient().auth.signOut({ scope: "local" });
     }),
   );
+  await forgetDeviceCopy().catch(() => undefined);
   await waitForWrites().catch(() => undefined);
 
   return true;

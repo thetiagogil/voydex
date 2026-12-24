@@ -95,7 +95,7 @@ export const useEndOnLogIn = () => {
 };
 
 /*
- * Where deleting your account ends: the front page, which speaks as to a
+ * Where deleting your account or your data ends: the front page, which speaks as to a
  * device that is logged out and holds only what is its own.
  */
 export const useEndOnFrontPage = () => {

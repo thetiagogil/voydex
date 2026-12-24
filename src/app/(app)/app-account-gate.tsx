@@ -4,13 +4,13 @@ import type { ReactNode } from "react";
 
 import {
   logOutWithoutBackup,
-  useEndOnFrontPage,
   useEndOnLogIn,
 } from "@/features/app-shell/client/sign-out";
 import { AccountGate } from "@/features/settings/components/account-gate";
 import { useAuthSession } from "@/platform/local-db/account-session";
 
 import { prepareMainlineTabs } from "./prepare-mainline-tabs";
+import { useEndAfterDelete } from "./use-end-after-delete";
 
 /*
  * The app's account step (the wait after logging in), with what only the
@@ -20,13 +20,13 @@ import { prepareMainlineTabs } from "./prepare-mainline-tabs";
  */
 export const AppAccountGate = ({ children }: { children: ReactNode }) => {
   const endOnLogIn = useEndOnLogIn();
-  const endOnFrontPage = useEndOnFrontPage();
+  const endAfterDelete = useEndAfterDelete();
   const userId = useAuthSession()?.userId ?? null;
 
   return (
     <AccountGate
       prepare={prepareMainlineTabs}
-      onAccountDeleted={endOnFrontPage}
+      onAccountDeleted={endAfterDelete}
       onLogOut={async () => {
         if (userId) await logOutWithoutBackup(userId);
 

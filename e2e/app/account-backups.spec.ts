@@ -65,6 +65,102 @@ const askToDelete = async (page: Page) => {
   return page.getByRole("alertdialog", { name: "Delete your account?" });
 };
 
+test("without an account, you can delete everything on this device @phone", async ({
+  page,
+}) => {
+  test.setTimeout(120_000);
+
+  const name = uniquePlayName("Only here");
+  /* What the browser keeps beside the device database. */
+  const readLeft = () =>
+    page.evaluate(
+      () =>
+        new Promise<string[]>((resolve, reject) => {
+          const opening = indexedDB.open("voydex-copies", 1);
+
+          opening.onerror = () => reject(opening.error);
+          opening.onsuccess = () => {
+            const keys = opening.result
+              .transaction("copies")
+              .objectStore("copies")
+              .getAllKeys();
+
+            keys.onsuccess = () => {
+              opening.result.close();
+              resolve([
+                ...keys.result.map(String),
+                ...Object.keys(localStorage).filter((key) =>
+                  key.startsWith("voydex.team-planner.draft"),
+                ),
+              ]);
+            };
+          };
+        }),
+    );
+
+  await startPlay(page, { game: "Pokémon Red, 1996", name, partner: null });
+  await page.goto(settings.data, { waitUntil: "networkidle" });
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve, reject) => {
+        const opening = indexedDB.open("voydex-copies", 1);
+
+        opening.onupgradeneeded = () =>
+          opening.result.createObjectStore("copies");
+        opening.onerror = () => reject(opening.error);
+        opening.onsuccess = () => {
+          const saving = opening.result.transaction("copies", "readwrite");
+
+          saving.objectStore("copies").put(new Blob(["x"]), "before-update");
+          saving.oncomplete = () => {
+            opening.result.close();
+            localStorage.setItem(
+              "voydex.team-planner.draft:00000000-0000-4000-8000-000000000001",
+              "{}",
+            );
+            resolve();
+          };
+        };
+      }),
+  );
+  expect(await readLeft()).toHaveLength(2);
+
+  /* No account, so nothing about one. */
+  await expect(
+    yourData(page).getByRole("button", { name: "Delete account" }),
+  ).toBeHidden();
+
+  const open = yourData(page).getByRole("button", { name: "Delete data" });
+  const dialog = page.getByRole("alertdialog", { name: "Delete your data?" });
+
+  /* No means no. */
+  await open.click();
+  await expect(dialog).toHaveAccessibleDescription(/deleted from this device/);
+  await expectAccessible(page);
+  await dialog.getByRole("button", { name: "Keep it" }).click();
+  await expect(dialog).toBeHidden();
+  await expect(open).toBeFocused();
+
+  await open.click();
+  await dialog.getByRole("button", { name: "Delete data" }).click();
+  await page.waitForURL((url) => url.pathname === "/");
+  await expect(page.getByText("Your data is deleted")).toBeVisible();
+  expect(await readLeft()).toEqual([]);
+
+  /* A new device again: it asks who you are, and the Play is gone. */
+  const again = await page.context().newPage();
+
+  await again.goto("/app/plays", { waitUntil: "networkidle" });
+  await expect(again.getByRole("form", { name: "Your trainer" })).toBeVisible(
+    forTheAnswer,
+  );
+  await passTrainerStep(again);
+  await expect(
+    again.getByRole("heading", { level: 1, name: "Plays" }),
+  ).toBeVisible(forTheAnswer);
+  await expect(again.getByText(name)).toBeHidden();
+});
+
 test.describe("Account backups: your Plays on every device, never merged", () => {
   test("a Play made on one device reaches another @phone", async ({
     browser,

@@ -99,11 +99,14 @@ default, in one go; or Add its Plays and Plans, as copies beside yours; an
 older file is upgraded first, a broken or newer one is refused and nothing
 changes), whether this browser keeps the data (Install
 where the browser offers it, Share then Add to Home Screen on an iPhone, and
-a warning in an app's own browser), and, signed in, Delete your account. On Home a quiet
+a warning in an app's own browser), and, last, a way to delete everything:
+Delete your account signed in, Delete your data without an account. On Home a quiet
 line under the moments says when the data needs a hand: an app's own
 browser, Safari on a phone without Voydex on the Home Screen, or 30 days
-without a backup. Delete your account opens a dialog that says in one line what goes, says
-to Export first to keep a copy, and asks for your password; Keep it, the corner
+without a backup. Delete your data asks once, then the device is as
+a new one (its downloaded games stay) and the front page opens with "Your data
+is deleted". Delete your account opens a dialog that says that everything goes
+and asks for your password; Keep it, the corner
 button, Escape and a tap outside all mean no. One database function
 (`public.delete_account()`) removes the login and everything it owns, the
 backup files just before it; if it can't, the dialog says so and the device and

@@ -15,7 +15,7 @@ export type LegalText = {
 };
 
 /* When either text last changed; both pages show it. */
-export const legalUpdatedOn = "23 December 2026";
+export const legalUpdatedOn = "24 December 2026";
 
 const settings = <TextLink href={appRoutes.settings}>Settings</TextLink>;
 
@@ -55,7 +55,7 @@ export const legalTexts: Record<LegalPageKind, LegalText> = {
             </p>
             <p>
               None of it leaves your device unless you save a backup file or log
-              in. Clearing Voydex&apos;s site data in your browser deletes it.
+              in. You can delete it from {settings}.
             </p>
           </>
         ),
@@ -152,8 +152,8 @@ export const legalTexts: Record<LegalPageKind, LegalText> = {
             </li>
             <li>Change your email or password in {settings}.</li>
             <li>
-              Delete what&apos;s on a device by clearing Voydex&apos;s site data
-              in that browser.
+              Without an account, delete everything you&apos;ve saved on a
+              device from {settings}.
             </li>
             <li>
               Delete your account from {settings}. Your login, your backups and
