@@ -398,7 +398,6 @@ export const generatedIdTables = new Set([
   "reference.pokemon_evolution_edges",
   "reference.pokemon_learnsets",
   "tracking.mainline_milestone_badge_refs",
-  "tracking.mainline_milestone_decision_options",
   "tracking.mainline_opponent_team_members",
   "tracking.mainline_milestone_pokemon_refs",
   "tracking.mainline_milestone_prerequisites",

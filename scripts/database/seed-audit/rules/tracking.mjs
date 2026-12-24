@@ -687,7 +687,20 @@ export function assertTrackingCoreRows(context, tableRows) {
     "milestone_id",
     (row) => row.milestone_id,
   );
+  addCompositeDuplicateErrors(
+    context,
+    "tracking.mainline_milestone_decision_options",
+    decisionOptions,
+    "id",
+    (row) => `${row.id}`,
+  );
   for (const { row, filePath } of decisionOptions) {
+    /* A saved choice points at the ID, so it is the milestone's own. */
+    if (Math.floor(row.id / 100) !== row.milestone_id || row.id % 100 === 0) {
+      context.errors.push(
+        `${relative(filePath)}: tracking.mainline_milestone_decision_options row ${row.milestone_id}/${row.slug} needs an ID of its milestone ID followed by two digits from 01; got ${row.id}.`,
+      );
+    }
     if (!milestonesById.has(row.milestone_id)) {
       context.errors.push(
         `${relative(filePath)}: tracking.mainline_milestone_decision_options row ${row.milestone_id}/${row.slug} references unseeded milestone_id ${row.milestone_id}.`,

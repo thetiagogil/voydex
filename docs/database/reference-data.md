@@ -602,9 +602,9 @@ sources remain authoritative for game-specific mechanics and availability.
   shows only what its own beat hands over: its `handover` Pokémon refs
   (`06_mainline_milestone_refs/048_handover_refs.sql`), each a gift or trade
   at its own place. A place lists every gift and trade found there. A
-  decision option's ID comes from insert order and a Play's saved choice
-  points at it, so a new option goes in
-  `07_mainline_decision_options/090_added_options.sql`, which loads last. An Egg
+  decision option's ID is written in its seed row (the milestone ID followed
+  by two digits) and a Play's saved choice points at it, so a new option
+  takes the milestone's next free number and an ID is never reused. An Egg
   says what hatches from it and whether that is at random. pgTAP 880 holds
   these.
 - Story places: each Red / Blue milestone names the place it happens at
