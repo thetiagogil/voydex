@@ -104,6 +104,9 @@ export const useGameDownload = () =>
     () => null,
   );
 
+/* Each game's learnsets as they come in; settled either way, never thrown. */
+const learnsetsOnTheWay = new Map<string, Promise<unknown>>();
+
 /*
  * Only the move pickers need learnsets, so they follow the game without
  * holding up the screen; a failure retries later. The background counts
@@ -115,12 +118,15 @@ const installLearnsetsLater = (
   versions: GameDataVersions,
 ) => {
   waitedFor += 1;
-  void installGameLearnsets(db, slug, { versions })
-    .catch(() => undefined)
-    .finally(() => {
-      waitedFor -= 1;
-      notify();
-    });
+  learnsetsOnTheWay.set(
+    slug,
+    installGameLearnsets(db, slug, { versions })
+      .catch(() => undefined)
+      .finally(() => {
+        waitedFor -= 1;
+        notify();
+      }),
+  );
 };
 
 /*
@@ -138,6 +144,25 @@ export const ensureVersionGroupData = async (versionGroupId: number) => {
   } finally {
     waitedFor -= 1;
     notify();
+  }
+};
+
+/*
+ * The same, and waits for its learnsets too: for checking a team's moves
+ * against the game, which would find none learnable before they are in.
+ */
+export const ensureVersionGroupMoves = async (versionGroupId: number) => {
+  await ensureVersionGroupData(versionGroupId);
+
+  if (await readGameMovesOnDevice(versionGroupId)) return;
+
+  const { db } = await openLocalDb();
+  const root = await readRootGame(db, versionGroupId);
+
+  await learnsetsOnTheWay.get(root.slug);
+
+  if (!(await readGameMovesOnDevice(versionGroupId))) {
+    throw new LocalDbError("This game's moves didn't download. Try again.");
   }
 };
 

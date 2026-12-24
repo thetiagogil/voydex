@@ -14,7 +14,10 @@ import {
 import { resolveVersionGroupMechanics } from "@/modules/reference/features/games/domain/game-mechanics";
 import type { PlanMember } from "@/modules/mainline/features/plans/types";
 import { readLocalClaims } from "@/platform/local-db/local-claims";
-import { ensureVersionGroupData } from "@/platform/local-db/game-downloads";
+import {
+  ensureVersionGroupData,
+  ensureVersionGroupMoves,
+} from "@/platform/local-db/game-downloads";
 import { getLocalQueryClient } from "@/platform/local-db/open-local-db";
 import { type ServerSupabaseClient } from "@/platform/supabase/server-client";
 import { uniqueNumberIds } from "@/shared/utils/collections";
@@ -106,8 +109,18 @@ export const checkPlannerGameSwitchAction = async (input: {
 
     const game = await readPlanGame(supabase, versionGroupSlug);
 
-    /* The new game's Pokémon come from its game data, downloaded if new. */
-    await ensureVersionGroupData(game.versionGroupId);
+    /*
+     * The new game's Pokémon come from its game data, downloaded if new. A
+     * team with moves waits for the game's learnsets too, or every move
+     * would read as one it can't learn there.
+     */
+    const hasMoves = members.some((member) =>
+      member.moveIds.some((moveId) => moveId !== null),
+    );
+
+    await (hasMoves ? ensureVersionGroupMoves : ensureVersionGroupData)(
+      game.versionGroupId,
+    );
     const rows = await readPlanMemberCheckRows(supabase, {
       familyVersionGroupIds: [game.versionGroupId, ...game.expansionIds],
       gameIds: game.gameIds,

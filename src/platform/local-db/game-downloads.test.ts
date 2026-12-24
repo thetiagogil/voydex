@@ -26,6 +26,7 @@ vi.mock("@/platform/local-db/game-data", async (importOriginal) => ({
     games: [],
     schemaHash: "fresh",
   })),
+  installGameLearnsets: vi.fn(),
   updateGameData: vi.fn(async () => ({ status: "already-installed" })),
 }));
 vi.mock("@/platform/local-db/durable-writes", () => ({
@@ -671,5 +672,76 @@ describe("downloadEverythingNow", () => {
     expect(run.mock.calls.at(-1)?.[1]).toMatchObject({
       everyGame: true,
     });
+  });
+});
+
+describe("ensureVersionGroupMoves", () => {
+  /* Sword and Shield, whose learnsets are in once `moves` says so. */
+  const openDevice = async () => {
+    const downloads = await load();
+    const gameData = await import("@/platform/local-db/game-data");
+    const localDb = await import("@/platform/local-db/local-db");
+    const device = { moves: false };
+    const versions = {
+      base: { hash: "a", name: "base" },
+      games: [
+        {
+          data: { hash: "b", name: "swsh" },
+          learnsets: { hash: "c", name: "swsh-learnsets" },
+          slug: "swsh",
+          versionGroupIds: [20],
+        },
+      ],
+      schemaHash: "known",
+    };
+
+    state.versions = versions;
+    vi.mocked(localDb.runQuery).mockImplementation((async (
+      _db: unknown,
+      sql: string,
+    ) =>
+      sql.includes("EXISTS")
+        ? [{ found: device.moves }]
+        : sql.includes("game_data_files")
+          ? [
+              { hash: "a", name: "base" },
+              { hash: "b", name: "swsh" },
+            ]
+          : [
+              { id: 20, name: "Sword / Shield", slug: "swsh" },
+            ]) as unknown as typeof localDb.runQuery);
+
+    return {
+      ...downloads,
+      device,
+      installLearnsets: vi.mocked(gameData.installGameLearnsets),
+    };
+  };
+
+  it("waits until the learnsets behind the game are in", async () => {
+    const { device, ensureVersionGroupMoves, installLearnsets } =
+      await openDevice();
+    const learnsets = Promise.withResolvers<{ status: "already-installed" }>();
+    installLearnsets.mockReturnValue(learnsets.promise as never);
+    const ready = vi.fn();
+    const waiting = ensureVersionGroupMoves(20).then(ready);
+
+    await settle();
+    expect(installLearnsets).toHaveBeenCalledTimes(1);
+    expect(ready).not.toHaveBeenCalled();
+
+    device.moves = true;
+    learnsets.resolve({ status: "already-installed" });
+    await waiting;
+    expect(ready).toHaveBeenCalledTimes(1);
+  });
+
+  it("fails when they don't come, rather than find no moves", async () => {
+    const { ensureVersionGroupMoves, installLearnsets } = await openDevice();
+    installLearnsets.mockRejectedValue(new Error("offline"));
+
+    await expect(ensureVersionGroupMoves(20)).rejects.toThrow(
+      "This game's moves didn't download. Try again.",
+    );
   });
 });

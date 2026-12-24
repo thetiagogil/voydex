@@ -120,6 +120,12 @@ export const appRoutes = {
     versionGroupSlug
       ? `/app/planner?vg=${encodeURIComponent(versionGroupSlug)}${versionGameSlug ? `&version=${encodeURIComponent(versionGameSlug)}` : ""}`
       : "/app/planner",
+  /*
+   * Saves a shared team as a new Plan and opens it. The team's code stays
+   * after the "#", as it does on the page it was shared to.
+   */
+  mainlinePlanImport: (code?: string) =>
+    code ? `/app/plans/import#${code}` : "/app/plans/import",
   mainlinePlans: "/app/plans",
   mainlinePlansArchived: "/app/plans?view=archived",
   /*
@@ -177,6 +183,11 @@ export const appRoutes = {
    */
   settingsSection: (key: SettingsSectionKey) =>
     `/app/settings?section=${key}#${findSettingsSection(key)!.anchor}`,
+  /*
+   * A team someone shared, open to anyone with the link. The team is in the
+   * code after the "#", which never reaches a server.
+   */
+  sharedTeam: (code?: string) => (code ? `/team#${code}` : "/team"),
   terms: "/terms",
   /* The You page on phones: trainer card, Statistics, Collection, Settings. */
   you: "/app/you",

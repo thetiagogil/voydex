@@ -139,7 +139,7 @@ next page can say where the link went; it never goes in a URL.
 
 An email change is Auth-owned: Supabase sends a confirmation link and the
 change takes effect once it is opened. Export and Import are for everyone;
-a Plan's share link imports one Plan.
+a team link imports one team, as a new Plan.
 
 Validated authentication destination and action context are temporary
 application state. They are not a second user-owned workflow record and never
@@ -442,8 +442,8 @@ with their planned moves in one transaction
 Plan is for one version, stored under that game (`is_either_version` false;
 a Plan saved for either version before #381 opens on its group's first
 game), and a Play of either game can follow it. An unsaved new
-Plan lives only in the browser's local storage, and a shared Plan lives only
-in a link's hash; neither is user-owned truth until saved. Following a Plan
+Plan lives only in the browser's local storage, and a shared team lives only
+in a link's hash, which browsers never send to a server; neither is user-owned truth until saved. Following a Plan
 from a Play links it through `link_mainline_team_plan_to_play`, or re-points
 the existing link in one update; the database checks the Plan is yours and
 for the same version group, and the link keeps the Play's own game.
