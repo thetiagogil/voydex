@@ -8,7 +8,7 @@ import { SETTINGS_ACTION_CLASS_NAME } from "@/features/settings/components/setti
 import { NeedsInternet } from "@/shared/components/page/needs-internet";
 import { Button } from "@/shared/components/ui/button";
 import { OverlayDialog } from "@/shared/components/overlays/overlay-dialog";
-import { DialogClose } from "@/shared/components/ui/dialog";
+import { DialogClose, DialogDescription } from "@/shared/components/ui/dialog";
 
 type AccountFormDialogProps = {
   action: (
@@ -17,8 +17,9 @@ type AccountFormDialogProps = {
   ) => Promise<AccountFormState>;
   /* What "no" says; "Cancel" unless told otherwise. */
   cancelLabel?: string;
-  /* Above the field, such as what will be lost. */
+  /* Above the field, such as how to keep a copy. */
   children?: ReactNode;
+  /* Under the title, or first in the body where it says what is lost. */
   description: ReactNode;
   /* The one field, given the error to show under it and whether it is invalid. */
   field: (error: string | null) => ReactNode;
@@ -105,7 +106,7 @@ export const AccountFormDialog = ({
         }}
         finalFocus={triggerRef}
         title={title}
-        description={description}
+        description={isDanger ? undefined : description}
         initialFocus
         form={{ action: formAction }}
         footer={
@@ -133,6 +134,9 @@ export const AccountFormDialog = ({
         }
       >
         <div className="flex flex-col gap-4">
+          {isDanger ? (
+            <DialogDescription>{description}</DialogDescription>
+          ) : null}
           {children}
           {field(error)}
         </div>

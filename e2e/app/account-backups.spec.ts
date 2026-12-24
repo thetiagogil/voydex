@@ -376,7 +376,11 @@ test.describe("Account backups: your Plays on every device, never merged", () =>
 
     const dialog = await askToDelete(page);
 
-    await expect(dialog).toContainText("deleted for good");
+    /* What goes is said in the body, and read out as the dialog opens. */
+    await expect(dialog.locator('[data-slot="overlay-body"]')).toContainText(
+      "deleted for good",
+    );
+    await expect(dialog).toHaveAccessibleDescription(/deleted for good/);
     await expectAccessible(page);
 
     /* Escape, a tap outside and the corner button all mean no. */
