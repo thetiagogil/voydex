@@ -310,24 +310,6 @@ describe("applyIdChanges", () => {
     });
   });
 
-  it("drops a game from your library when the game it merged into is there", () => {
-    const library = "gameplay.user_game_library_entries";
-    const entry = (gameId: number) => ({
-      game_id: gameId,
-      library_status_id: 1,
-      user_id: userId,
-    });
-    const snapshot: UserSnapshot = {
-      changes: [added(library, entry(1)), added(library, entry(2))],
-      tables: { [library]: [entry(1), entry(2)] },
-    };
-
-    expect(apply(snapshot, [merge("reference.games", "1", "2")])).toEqual({
-      changes: [added(library, entry(2))],
-      tables: { [library]: [entry(2)] },
-    });
-  });
-
   it("refuses an ID with the wrong number of parts", () => {
     expect(() =>
       apply({ changes: [], tables: {} }, [

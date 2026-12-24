@@ -436,7 +436,7 @@ SELECT
                 FROM started_sun), (
             SELECT
                 result_team_plan_id
-            FROM created_plan), FALSE) $$, 'the owner links the Plan to a Play');
+            FROM created_plan)) $$, 'the owner links the Plan to a Play');
 SELECT
     throws_ok ($$
         SELECT

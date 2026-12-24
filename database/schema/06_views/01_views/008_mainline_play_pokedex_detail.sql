@@ -47,9 +47,7 @@ SELECT
     pokedex_entries.display_form_id,
     display_forms.slug AS display_form_slug,
     display_forms.name AS display_form_name,
-    COALESCE(
-        mainline_play_pokedex_species_progress.is_seen, FALSE
-) AS is_seen,
+    mainline_play_pokedex_species_progress.species_id IS NOT NULL AS is_seen,
     COALESCE(
         mainline_play_pokedex_species_progress.is_caught, FALSE
 ) AS is_caught,

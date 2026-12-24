@@ -225,12 +225,12 @@ SELECT
   changed_moves.move_id
 FROM changed_moves;
 
-WITH plan_links (play_key, plan_key, account_key, created_from_plan) AS (
+WITH plan_links (play_key, plan_key, account_key) AS (
   VALUES
-    ('plans:sword', 'plans:sword-main', 'plans', FALSE),
-    ('plans:platinum', 'plans:platinum-league', 'plans', TRUE),
-    ('journey:scarlet', 'journey:scarlet-final', 'journey', FALSE),
-    ('long:longest', 'long:longest-plan', 'long', TRUE)
+    ('plans:sword', 'plans:sword-main', 'plans'),
+    ('plans:platinum', 'plans:platinum-league', 'plans'),
+    ('journey:scarlet', 'journey:scarlet-final', 'journey'),
+    ('long:longest', 'long:longest-plan', 'long')
 )
 INSERT INTO planning.mainline_play_plan_links (
   id,
@@ -239,7 +239,6 @@ INSERT INTO planning.mainline_play_plan_links (
   user_id,
   game_id,
   version_group_id,
-  created_from_plan,
   created_at
 )
 SELECT
@@ -249,7 +248,6 @@ SELECT
   mainline_plays.user_id,
   mainline_plays.game_id,
   mainline_plays.version_group_id,
-  plan_links.created_from_plan,
   '2026-08-03 10:00:00+00'
 FROM
   plan_links

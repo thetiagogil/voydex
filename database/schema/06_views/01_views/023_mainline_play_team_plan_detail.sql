@@ -18,7 +18,6 @@ SELECT
     games.generation_id,
     generations.slug AS generation_slug,
     generations.name AS generation_name,
-    mainline_play_plan_links.created_from_plan,
     mainline_play_plan_links.created_at AS linked_plan_at,
     mainline_team_plans.name AS team_plan_name,
     mainline_team_plans.status_id AS team_plan_status_id,

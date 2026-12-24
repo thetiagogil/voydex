@@ -110,7 +110,7 @@ pokedex_counts AS (
     SELECT
         eligible_pokedex_species.play_id,
         COUNT(*) AS required_pokedex_species_count,
-        COUNT(mainline_play_pokedex_species_progress.species_id) FILTER (WHERE mainline_play_pokedex_species_progress.is_seen) AS seen_required_pokedex_species_count,
+        COUNT(mainline_play_pokedex_species_progress.species_id) AS seen_required_pokedex_species_count,
         COUNT(mainline_play_pokedex_species_progress.species_id) FILTER (WHERE mainline_play_pokedex_species_progress.is_caught) AS caught_required_pokedex_species_count
     FROM
         eligible_pokedex_species

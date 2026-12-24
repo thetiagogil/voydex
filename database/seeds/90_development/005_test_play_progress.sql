@@ -269,7 +269,6 @@ ranked_species AS (
 INSERT INTO gameplay.mainline_play_pokedex_species_progress (
   play_id,
   species_id,
-  is_seen,
   is_caught,
   seen_at,
   caught_at
@@ -277,7 +276,6 @@ INSERT INTO gameplay.mainline_play_pokedex_species_progress (
 SELECT
   play_id,
   species_id,
-  TRUE,
   species_rank <= CEIL(species_count * caught_ratio),
   '2025-02-01 12:00:00+00'::timestamptz + (species_rank || ' hours')::interval,
   CASE WHEN species_rank <= CEIL(species_count * caught_ratio) THEN '2025-02-02 12:00:00+00'::timestamptz + (species_rank || ' hours')::interval ELSE NULL END

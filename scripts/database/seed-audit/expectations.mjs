@@ -331,13 +331,6 @@ export const expectedSlugs = {
     "battles",
     "custom",
   ],
-  "gameplay.user_game_library_statuses": [
-    "want_to_play",
-    "planned",
-    "playing",
-    "completed",
-    "skipped",
-  ],
   "planning.mainline_team_plan_statuses": ["draft", "active", "archived"],
 };
 
@@ -349,7 +342,6 @@ export const snakeSlugTables = new Set([
   "gameplay.mainline_play_event_origins",
   "gameplay.mainline_play_event_types",
   "gameplay.mainline_challenge_rule_types",
-  "gameplay.user_game_library_statuses",
 ]);
 
 export const scopedSortTables = new Set([

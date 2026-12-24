@@ -356,7 +356,7 @@ SELECT
 SELECT
     lives_ok ($$
         SELECT
-            planning.link_mainline_team_plan_to_play ('40000000-0000-0000-0000-0000000000a1', '50000000-0000-0000-0000-0000000000a1', FALSE) $$, 'the owner can link a matching plan and play');
+            planning.link_mainline_team_plan_to_play ('40000000-0000-0000-0000-0000000000a1', '50000000-0000-0000-0000-0000000000a1') $$, 'the owner can link a matching plan and play');
 SELECT
     IS ((
             SELECT

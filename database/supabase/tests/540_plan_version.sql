@@ -121,7 +121,7 @@ SELECT
             planning.link_mainline_team_plan_to_play ('40000000-0000-0000-0000-0000000000f1', (
                     SELECT
                         result_team_plan_id
-                    FROM either_plan), FALSE) $$, 'a Sword Play follows the Either Plan');
+                    FROM either_plan)) $$, 'a Sword Play follows the Either Plan');
 SELECT
     lives_ok ($$
         SELECT

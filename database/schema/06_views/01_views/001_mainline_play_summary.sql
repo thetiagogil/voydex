@@ -127,7 +127,6 @@ SELECT
                     gameplay.mainline_play_pokedex_species_progress
                 WHERE
                     mainline_play_pokedex_species_progress.play_id = mainline_plays.id
-                    AND mainline_play_pokedex_species_progress.is_seen
                     AND COALESCE(
                         mainline_play_settings.include_pokedex_in_completion, TRUE
 )

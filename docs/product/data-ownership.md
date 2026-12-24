@@ -25,7 +25,6 @@ The app should store user intent and meaningful user state. It should derive sum
 | Team plan                        | `planning.mainline_team_plans`                                  |
 | Play plan link                   | `planning.mainline_play_plan_links`                             |
 | Tags                             | User-owned tag tables and join tables                           |
-| Backlog/wishlist                 | User-owned game intent tables                                   |
 | Preferences                      | User-owned preference tables                                    |
 
 ## Where Data Lives
@@ -34,7 +33,7 @@ The app should store user intent and meaningful user state. It should derive sum
 above as the source of truth but moves where they live:
 
 - **User-owned tables** (profile, preferences, Plays and everything under them,
-  Plans, tags, rules, backlog and favourites) live on the user's device. The
+  Plans, tags, rules and favourites) live on the user's device. The
   device is the one source of truth for them; nothing else holds a live copy.
 - **`reference` and `tracking`** are the same for everyone. They ship as
   versioned game data files built from the seeds, one per game, and the

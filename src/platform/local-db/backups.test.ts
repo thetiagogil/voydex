@@ -405,7 +405,6 @@ describe("userTables", () => {
       "gameplay.mainline_play_event_types",
       "gameplay.mainline_play_pokemon_roster_states",
       "gameplay.mainline_play_statuses",
-      "gameplay.user_game_library_statuses",
       "planning.mainline_team_plan_statuses",
     ];
 
