@@ -53,19 +53,24 @@ As built (v3):
   Pokémon with its form, types and moves, and all its sender recorded: a Play's
   team has nicknames, levels, shiny, Poké Balls and Tera Types on top of the
   ability, nature, held item and gender a Plan has too. What wasn't recorded
-  isn't mentioned. Import as a Plan opens the app and saves the team there as a
-  new Plan ("Shared Shield team") for its version, never over another and never
-  linked to whoever sent it. A Plan keeps what its game's Planner can have: its
-  moves, abilities, natures, held items and genders. The import says how many
-  Pokémon, moves or details it left out, a form a Pokémon can change to comes
-  in as its own species' form (Heat Rotom as Rotom), and nicknames, levels and
-  the rest stay on the page, since a Plan has none. A link cut short, changed
-  or made by a newer Voydex says so. The whole team is in the link, after the
-  "#", so no server ever sees it: each Share is a copy of the moment, and a
-  later change needs a new link. The format (`team-share-code.ts`) starts with
-  its version, holds ids that never change meaning, and takes about 24 letters
-  for six Pokémon, 80 with their moves and 150 with full builds. A new version
-  of it must keep reading the old ones.
+  isn't mentioned. The team is laid out as the Roster's is (see
+  [Team](./team.md)): Compact, with every build and move written out, or
+  Comfortable, a card each, six across from 1024px. It opens on Compact, since
+  a link is for reading the whole team, and keeps the choice on the device. A
+  phone has the cards alone. Pressing a Pokémon opens its sheet: who it is, its
+  moves, then its details. Import as a Plan opens the app and saves the team
+  there as a new Plan ("Shared Shield team") for its version, never over
+  another and never linked to whoever sent it. A Plan keeps what its game's
+  Planner can have: its moves, abilities, natures, held items and genders. The
+  import says how many Pokémon, moves or details it left out, a form a Pokémon
+  can change to comes in as its own species' form (Heat Rotom as Rotom), and
+  nicknames, levels and the rest stay on the page, since a Plan has none. A
+  link cut short, changed or made by a newer Voydex says so. The whole team is
+  in the link, after the "#", so no server ever sees it: each Share is a copy
+  of the moment, and a later change needs a new link. The format
+  (`team-share-code.ts`) starts with its version, holds ids that never change
+  meaning, and takes about 24 letters for six Pokémon, 80 with their moves and
+  150 with full builds. A new version of it must keep reading the old ones.
 - **The Planner** (`/app/plans`, titled "Planner" as its tab is, #479):
   every Plan as a card to pick from, team first so it never reads as a
   Play: its six Pokémon three by two in square slots, straight on the card

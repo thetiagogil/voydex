@@ -2,6 +2,7 @@
 
 import type { MainlinePlayTeamMember } from "@/modules/mainline/features/plays/shared/types";
 import { playTeamSize } from "@/modules/mainline/features/plays/shared/utils/play-team-slots";
+import type { TeamView } from "@/modules/mainline/shared/components/team-view-switch";
 import type { GameMechanicsProfile } from "@/modules/reference/features/games/domain/game-mechanics";
 import { PokemonEmptySlot } from "@/modules/reference/features/pokemon/components/pokemon-empty-slot";
 import {
@@ -15,11 +16,7 @@ import { getRosterMove } from "@/modules/mainline/features/plays/shared/utils/ro
 
 import { TeamRosterCard, TeamRosterGrid } from "./team-roster-card";
 import { TeamRosterCompactCard } from "./team-roster-compact-card";
-import {
-  getTeamRosterLayout,
-  type TeamRosterGroup,
-  type TeamRosterView,
-} from "./team-roster-model";
+import { getTeamRosterLayout, type TeamRosterGroup } from "./team-roster-model";
 
 /*
  * The active team's name and count come from the page's
@@ -45,7 +42,7 @@ type TeamRosterSectionProps = {
   roster: MainlinePlayTeamMember[];
   /* The Pokémon the panel beside the roster shows; null where none stands. */
   selectedMemberId: string | null;
-  view: TeamRosterView;
+  view: TeamView;
 };
 
 const groupTitles: Record<TeamRosterGroup, string> = {
@@ -136,7 +133,7 @@ const RosterGroup = ({
   group: TeamRosterGroup;
   /* False when the page draws the head elsewhere (the active team's). */
   showsHead: boolean;
-  view: TeamRosterView;
+  view: TeamView;
 }) => {
   const { countId, headingId } = getGroupIds(group);
 

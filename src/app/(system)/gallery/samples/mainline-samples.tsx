@@ -1,7 +1,10 @@
 "use client";
 
+import { useState } from "react";
+
 import { CardMenuSlot } from "@/modules/mainline/shared/components/card-menu-slot";
 import { CodexEntryLink } from "@/modules/mainline/shared/components/codex-entry-link";
+import { CompactPokemonCard } from "@/modules/mainline/shared/components/compact-pokemon-card";
 import { DataNote } from "@/modules/mainline/shared/components/data-note";
 import { DefensiveMatchupsList } from "@/modules/mainline/shared/components/defensive-matchups-list";
 import { DefensiveMatchupsTable } from "@/modules/mainline/shared/components/defensive-matchups-table";
@@ -17,6 +20,11 @@ import {
   pokemonSheetHead,
 } from "@/modules/mainline/shared/components/pokemon-sheet-head";
 import { TeamStrip } from "@/modules/mainline/shared/components/team-strip";
+import {
+  TeamViewSwitch,
+  type TeamView,
+} from "@/modules/mainline/shared/components/team-view-switch";
+import { getCompactPokemonFacts } from "@/modules/mainline/shared/utils/compact-pokemon-facts";
 import { TypeCoverageChip } from "@/modules/mainline/shared/components/type-coverage-chip";
 import {
   TypeMatchupCell,
@@ -512,23 +520,51 @@ const pokemonFacts: PokemonFact[] = [
 ];
 
 const PokemonFactListSample = () => (
-  <>
-    <Specimen
-      label="wide"
-      note="On a Pokémon's own panel: one column on a phone"
-      className="w-full max-w-md"
-    >
-      <PokemonFactList facts={pokemonFacts} />
-    </Specimen>
-    <Specimen
-      label="two"
-      note="In a list of cards: two columns at every width"
-      className="w-full max-w-sm"
-    >
-      <PokemonFactList columns="two" facts={pokemonFacts} />
-    </Specimen>
-  </>
+  <Specimen
+    label="PokemonFactList"
+    note="One column on a phone"
+    className="w-full max-w-md"
+  >
+    <PokemonFactList facts={pokemonFacts} />
+  </Specimen>
 );
+
+const CompactPokemonCardSample = () => (
+  <Specimen
+    label="CompactPokemonCard"
+    note="The whole card opens its sheet"
+    className="w-full max-w-2xl"
+  >
+    <CompactPokemonCard
+      {...getCompactPokemonFacts(pokemonFacts)}
+      detail="Slot 1"
+      gender="male"
+      identity={corviknight.name}
+      imageUrl={corviknight.imageUrl}
+      level={62}
+      moves={[]}
+      name={corviknight.name}
+      nickname={null}
+      onOpen={() => undefined}
+      shiny={false}
+      types={corviknight.types}
+    />
+  </Specimen>
+);
+
+const TeamViewSwitchSample = () => {
+  const [view, setView] = useState<TeamView>("comfortable");
+
+  return (
+    <Specimen label="TeamViewSwitch">
+      <TeamViewSwitch
+        ariaLabel="Team view"
+        view={view}
+        onViewChange={setView}
+      />
+    </Specimen>
+  );
+};
 
 export const mainlineSamples: GallerySamples = {
   ...mainlineFormSamples,
@@ -545,6 +581,8 @@ export const mainlineSamples: GallerySamples = {
   "play-row": { Sample: PlayRowSample },
   "play-row-more": { Sample: PlayRowMoreSample },
   "play-team-list": { Sample: PlayTeamListSample },
+  "compact-pokemon-card": { Sample: CompactPokemonCardSample },
+  "team-view-switch": { Sample: TeamViewSwitchSample },
   "pokemon-fact-list": { Sample: PokemonFactListSample },
   "pokemon-sheet-art": { Sample: PokemonSheetHeadSample },
   "team-strip": { Sample: TeamStripSample },

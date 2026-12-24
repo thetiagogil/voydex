@@ -85,24 +85,57 @@ test.describe("A team as a link", () => {
     const team = page.getByRole("list", { name: "The team" });
 
     await expect(page.getByText("6 Pokémon in Shield")).toBeVisible();
+    const isPhone = (page.viewportSize()?.width ?? 0) < 768;
+    const corviknight = team.getByRole("button", { name: /^Sir Talon\b/ });
+    const comfortable = page.getByRole("button", { name: "Comfortable" });
+
+    await expect(corviknight).toBeVisible();
+    if (isPhone) {
+      await expect(comfortable).toHaveCount(0);
+      await expect(team.getByText("Mirror Armor")).toHaveCount(0);
+    } else {
+      /* Compact first: every build and move at once. */
+      await expect(team.getByText("Mirror Armor")).toBeVisible();
+      await expect(
+        team
+          .getByRole("list", { name: "Moves of Sir Talon" })
+          .getByRole("button", { name: /Brave Bird/ }),
+      ).toBeVisible();
+      await expectAccessible(page);
+      await comfortable.click();
+      await expect(team.getByText("Mirror Armor")).toHaveCount(0);
+      /* Kept for the next link. */
+      await page.reload();
+      await expect(corviknight).toBeVisible();
+      await expect(team.getByText("Mirror Armor")).toHaveCount(0);
+    }
+
+    /* A card opens its sheet, with all its trainer recorded. */
+    await corviknight.click();
+    const sheet = page.getByRole("dialog", { name: "Sir Talon" });
+
+    for (const part of [
+      "Corviknight",
+      "Lv. 64",
+      "Mirror Armor",
+      "Dusk Ball",
+      "Can Gigantamax",
+      "Brave Bird",
+    ]) {
+      await expect(sheet.getByText(part)).toBeVisible();
+    }
+    await expectAccessible(page);
+    await page.keyboard.press("Escape");
+    await expect(sheet).toBeHidden();
+    await expect(corviknight).toBeFocused();
+    await team.getByRole("button", { name: /^Toxtricity\b/ }).click();
     await expect(
-      team.getByRole("heading", { name: "Sir Talon" }),
+      page.getByRole("dialog", { name: "Toxtricity" }).getByText("Shiny"),
     ).toBeVisible();
-    await expect(team.getByText("Corviknight")).toBeVisible();
-    await expect(team.getByText("Rotom (Heat)")).toBeVisible();
-    await expect(team.getByText("Lv. 64")).toBeVisible();
-    await expect(team.getByText("Mirror Armor")).toBeVisible();
-    await expect(team.getByText("Dusk Ball")).toBeVisible();
-    await expect(team.getByText("Can Gigantamax")).toBeVisible();
-    await expect(team.getByText("Shiny")).toBeVisible();
-    await expect(
-      team
-        .getByRole("list", { name: "Sir Talon" })
-        .getByRole("button", { name: /Brave Bird/ }),
-    ).toBeVisible();
+    await page.keyboard.press("Escape");
 
     await expectAccessible(page);
-    if ((page.viewportSize()?.width ?? 0) < 768) {
+    if (isPhone) {
       expect(await findSmallTaps(page)).toEqual([]);
     }
     expect(asked.filter((url) => url.includes(fullTeam.slice(0, 12)))).toEqual(

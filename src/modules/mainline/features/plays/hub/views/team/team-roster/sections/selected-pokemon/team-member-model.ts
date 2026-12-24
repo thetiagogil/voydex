@@ -1,3 +1,4 @@
+import { getCompactPokemonFacts } from "@/modules/mainline/shared/utils/compact-pokemon-facts";
 import type {
   MainlinePlayTeamMember,
   MainlinePlayTeamMove,
@@ -231,14 +232,7 @@ export const getTeamMemberFacts = (
   return facts;
 };
 
-/* What a compact card lists: what most games have, so it keeps one shape. */
-const compactFactLabels = ["Nature", "Ability", "Held item"];
-
-/*
- * The same facts for the compact roster. The ball is a picture after the
- * name (`null` when none is recorded), and what few games have, such as a
- * Tera Type, is only in the sheet.
- */
+/* The same facts for the compact roster, and where you met it. */
 export const getCompactTeamMemberFacts = (
   member: MainlinePlayTeamMember,
   mechanics: GameMechanicsProfile,
@@ -250,12 +244,10 @@ export const getCompactTeamMemberFacts = (
   const facts = getTeamMemberFacts(member, mechanics);
 
   return {
-    ball:
-      facts.find((fact) => fact.item?.kind === "ball" && !fact.empty) ?? null,
+    ...getCompactPokemonFacts(facts),
     met:
       facts.find((fact) => fact.section === "met" && !fact.empty)?.value ??
       null,
-    rows: facts.filter((fact) => compactFactLabels.includes(fact.label)),
   };
 };
 

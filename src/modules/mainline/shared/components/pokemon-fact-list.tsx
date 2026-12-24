@@ -73,22 +73,13 @@ export const PokemonFactValue = ({
  */
 export const PokemonFactList = ({
   className,
-  columns = "wide",
   facts,
 }: {
   /* Margins only. */
   className?: string;
-  /* `wide` is one column below 640px; `two` stays at two, for short facts. */
-  columns?: "two" | "wide";
   facts: readonly PokemonFact[];
 }) => (
-  <dl
-    className={cn(
-      "grid gap-4",
-      columns === "two" ? "grid-cols-2" : "sm:grid-cols-2",
-      className,
-    )}
-  >
+  <dl className={cn("grid gap-4 sm:grid-cols-2", className)}>
     {facts.map((fact) => (
       <div key={fact.label} className="min-w-0">
         <dt className="text-ink-2 copy-label flex h-5 items-center gap-1.5">

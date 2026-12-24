@@ -11,6 +11,7 @@ import { useBottomSheetLayout } from "@/shared/hooks/use-bottom-sheet-layout";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
 import { useStoredChoice } from "@/shared/hooks/use-stored-choice";
 import { getPlayTeamMemberName } from "@/modules/mainline/features/plays/shared/utils/play-team-member-display";
+import type { TeamView } from "@/modules/mainline/shared/components/team-view-switch";
 import { ListWithPanel } from "@/shared/components/surfaces/list-with-panel";
 import { toPlayMomentContext } from "@/modules/mainline/features/plays/shared/data/play-moment-record";
 
@@ -33,7 +34,6 @@ import {
   getMemberRuleWarnings,
   getTeamRosterSummary,
   teamRosterViews,
-  type TeamRosterView,
 } from "./sections/roster/team-roster-model";
 import {
   TeamRosterGroupHead,
@@ -177,7 +177,7 @@ export const MainlinePlayTeamRoster = ({
   };
 
   /* A sheet left open behind the panel never pops up with the new view. */
-  const changeView = (view: TeamRosterView) => {
+  const changeView = (view: TeamView) => {
     setMobileDetailOpen(false);
     storeView(view);
   };

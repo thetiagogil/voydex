@@ -1,25 +1,13 @@
 import type { ReactNode } from "react";
 
+import {
+  TeamViewSwitch,
+  type TeamView,
+} from "@/modules/mainline/shared/components/team-view-switch";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
-import { SegmentedControl } from "@/shared/components/choices/segmented-control";
 import { PageHeader } from "@/shared/components/page/page-header";
 import { Button } from "@/shared/components/ui/button";
 import { FactRow } from "@/shared/components/surfaces/fact-row";
-
-import type { TeamRosterView } from "./team-roster-model";
-
-const viewOptions = [
-  {
-    icon: <AppIcon icon={appIcons.views.display.grid} />,
-    label: "Comfortable",
-    value: "comfortable",
-  },
-  {
-    icon: <AppIcon icon={appIcons.views.display.list} />,
-    label: "Compact",
-    value: "compact",
-  },
-] satisfies { icon: ReactNode; label: string; value: TeamRosterView }[];
 
 /*
  * The page head: Team, one line of counts, how the roster is laid out, Share
@@ -36,13 +24,13 @@ export const TeamRosterHead = ({
   /* False once the team and the reserve are both full. */
   canAdd: boolean;
   onAdd: () => void;
-  onViewChange: (view: TeamRosterView) => void;
+  onViewChange: (view: TeamView) => void;
   /* The team's Share, just before the main button. */
   share: ReactNode;
   /* Its counts, as facts set apart by space. */
   summary: string[];
   /* Null while there is no Pokémon to lay out: the switch waits for one. */
-  view: TeamRosterView | null;
+  view: TeamView | null;
 }) => {
   return (
     <PageHeader
@@ -53,14 +41,10 @@ export const TeamRosterHead = ({
       action={
         <>
           {view ? (
-            <SegmentedControl
+            <TeamViewSwitch
               ariaLabel="Roster view"
-              variant="segment"
-              size="sm"
-              iconOnly
-              options={viewOptions}
-              value={view}
-              onValueChange={onViewChange}
+              view={view}
+              onViewChange={onViewChange}
             />
           ) : null}
           {share}
