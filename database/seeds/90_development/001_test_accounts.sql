@@ -106,7 +106,7 @@ SELECT
 FROM test_accounts;
 
 -- What each trainer is called. New trainer keeps an empty profile, so Log in
--- asks for a trainer and Welcome shows. Icons come from the app's own list
+-- asks for a trainer. Icons come from the app's own list
 -- (src/config/profile-icons.ts).
 WITH test_profiles (account_key, display_name, default_trainer_name, icon_slug) AS (
   VALUES
@@ -122,8 +122,7 @@ UPDATE public.profiles AS profile
 SET
   display_name = test_profiles.display_name,
   default_trainer_name = test_profiles.default_trainer_name,
-  icon_form_id = form.id,
-  welcome_completed_at = '2026-07-01 09:05:00+00'
+  icon_form_id = form.id
 FROM test_profiles
 JOIN reference.pokemon_forms AS form ON form.slug = test_profiles.icon_slug
 WHERE profile.id = md5('voydex-test:account:' || test_profiles.account_key)::uuid;
