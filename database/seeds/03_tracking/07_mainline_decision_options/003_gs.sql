@@ -11,6 +11,7 @@
 -- ============================================================================
 
 INSERT INTO tracking.mainline_milestone_decision_options (
+  id,
   milestone_id,
   slug,
   label,
@@ -21,8 +22,8 @@ INSERT INTO tracking.mainline_milestone_decision_options (
   sort_order
 ) VALUES
   -- Choose Starter -> Chikorita
-  (30001, 'chikorita', 'Chikorita', 'Choose Chikorita as the first partner Pokémon.', 152, 15200, NULL, 1),
+  (3000101, 30001, 'chikorita', 'Chikorita', 'Choose Chikorita as the first partner Pokémon.', 152, 15200, NULL, 1),
   -- Choose Starter -> Cyndaquil
-  (30001, 'cyndaquil', 'Cyndaquil', 'Choose Cyndaquil as the first partner Pokémon.', 155, 15500, NULL, 2),
+  (3000102, 30001, 'cyndaquil', 'Cyndaquil', 'Choose Cyndaquil as the first partner Pokémon.', 155, 15500, NULL, 2),
   -- Choose Starter -> Totodile
-  (30001, 'totodile', 'Totodile', 'Choose Totodile as the first partner Pokémon.', 158, 15800, NULL, 3);
+  (3000103, 30001, 'totodile', 'Totodile', 'Choose Totodile as the first partner Pokémon.', 158, 15800, NULL, 3);

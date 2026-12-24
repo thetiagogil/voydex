@@ -12,8 +12,8 @@ INSERT INTO gameplay.mainline_plays (id, user_id, game_id, version_group_id, sta
 VALUES
     ('40000000-0000-0000-0000-0000000000e1', '00000000-0000-0000-0000-0000000000e3', 32, 18, 2, 'Shield Play'),
     ('40000000-0000-0000-0000-0000000000e2', '00000000-0000-0000-0000-0000000000e3', 25, 15, 2, 'Sun Play');
-INSERT INTO planning.mainline_team_plans (id, user_id, game_id, version_group_id, status_id, name)
-    VALUES ('50000000-0000-0000-0000-0000000000e1', '00000000-0000-0000-0000-0000000000e3', 31, 18, 1, 'Sword or Shield Plan');
+INSERT INTO planning.mainline_team_plans (id, user_id, game_id, version_group_id, name)
+    VALUES ('50000000-0000-0000-0000-0000000000e1', '00000000-0000-0000-0000-0000000000e3', 31, 18, 'Sword or Shield Plan');
 SELECT
     plan (4);
 SELECT
@@ -21,7 +21,7 @@ SELECT
 SELECT
     lives_ok ($$
         SELECT
-            planning.link_mainline_team_plan_to_play ('40000000-0000-0000-0000-0000000000e1', '50000000-0000-0000-0000-0000000000e1', FALSE) $$, 'a Shield Play can follow a Sword / Shield Plan saved under Sword');
+            planning.link_mainline_team_plan_to_play ('40000000-0000-0000-0000-0000000000e1', '50000000-0000-0000-0000-0000000000e1') $$, 'a Shield Play can follow a Sword / Shield Plan saved under Sword');
 SELECT
     results_eq ($$
         SELECT
@@ -32,7 +32,7 @@ SELECT
 SELECT
     throws_ok ($$
         SELECT
-            planning.link_mainline_team_plan_to_play ('40000000-0000-0000-0000-0000000000e2', '50000000-0000-0000-0000-0000000000e1', FALSE) $$, '23514', 'Play and team plan must have the same owner and version group', 'a Play of another version group can''t follow it');
+            planning.link_mainline_team_plan_to_play ('40000000-0000-0000-0000-0000000000e2', '50000000-0000-0000-0000-0000000000e1') $$, '23514', 'Play and team plan must have the same owner and version group', 'a Play of another version group can''t follow it');
 SELECT
     lives_ok ($$
         SELECT

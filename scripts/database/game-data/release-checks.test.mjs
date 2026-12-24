@@ -122,7 +122,7 @@ describe("findIdChangeProblems", () => {
       "reference.game_content_scopes",
       ["game_id", "version_group_id"],
     ),
-    link("gameplay.user_game_library_entries", "reference.games", ["id"], {
+    link("gameplay.mainline_plays", "reference.games", ["id"], {
       unique: true,
     }),
     link("gameplay.user_favourite_pokemon", "reference.pokemon_forms", ["id"], {
@@ -209,7 +209,7 @@ describe("findIdChangeProblems", () => {
   it("fails a merge where a row already on the new ID would be in the way and can't go", () => {
     expect(check([change("reference.games", "3", "2")])).toEqual([
       expect.stringContaining(
-        "a row of gameplay.user_game_library_entries already on 2 would be in the way",
+        "a row of gameplay.mainline_plays already on 2 would be in the way",
       ),
     ]);
     /* The same clash in a table whose rows can go is fine. */

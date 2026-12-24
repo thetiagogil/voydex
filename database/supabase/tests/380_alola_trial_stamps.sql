@@ -37,8 +37,7 @@ SELECT
         SELECT
             milestones.slug, badges.slug, types.slug FROM tracking.mainline_milestones AS milestones
             JOIN tracking.mainline_milestone_types AS milestone_types ON milestone_types.id = milestones.milestone_type_id
-            LEFT JOIN tracking.mainline_milestone_badge_refs AS refs ON refs.milestone_id = milestones.id
-            LEFT JOIN tracking.mainline_badges AS badges ON badges.id = refs.badge_id
+            LEFT JOIN tracking.mainline_badges AS badges ON badges.milestone_id = milestones.id
             LEFT JOIN reference.types AS types ON types.id = badges.type_id
             JOIN tracking.mainline_categories AS categories ON categories.id = milestones.category_id
             WHERE
@@ -57,9 +56,9 @@ SELECT
                 AND NOT EXISTS (
                     SELECT
                         1
-                    FROM tracking.mainline_milestone_badge_refs AS refs
+                    FROM tracking.mainline_badges AS badges
                     WHERE
-                        refs.milestone_id = milestones.id) $$, 'every Sun / Moon trial and Grand Trial earns a Z-Crystal');
+                        badges.milestone_id = milestones.id) $$, 'every Sun / Moon trial and Grand Trial earns a Z-Crystal');
 SELECT
     *
 FROM

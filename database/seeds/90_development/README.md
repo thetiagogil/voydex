@@ -30,9 +30,7 @@ The accounts record different amounts, like different players do:
   recorded with less (FireRed, Black, Ultra Sun).
 
 Favourite Pokémon: every account but New trainer has some, from one (Pokémon
-Trainer) to 151 (Long and full), forms that are not the default included. The
-Games library: a few games for One journey, Plans and Water Specialist, every
-game for Every game and Long and full, none for Pokémon Trainer.
+Trainer) to 151 (Long and full), forms that are not the default included.
 
 The Plans account's Plans:
 

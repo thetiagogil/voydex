@@ -18,6 +18,7 @@ export const jobPieces = {
   Card: [
     "Card",
     "CheckboxCard",
+    "CompactPokemonCard",
     "DetailSectionCard",
     "FavouritePokemonCard",
     "GameShelfCard",

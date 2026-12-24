@@ -55,11 +55,9 @@ import { PlannerSlotSheet } from "@/modules/mainline/features/plans/planner/sect
 import { PlannerTeamCheckSheet } from "@/modules/mainline/features/plans/planner/sections/planner-team-check-sheet";
 import { PlannerTopSection } from "@/modules/mainline/features/plans/planner/sections/planner-top-section";
 import { PlannerUnlockDialog } from "@/modules/mainline/features/plans/planner/sections/planner-unlock-dialog";
-import {
-  getPlanSharePath,
-  toPlannerSlugIndex,
-  toPlanShare,
-} from "@/modules/mainline/features/plans/planner/utils/plan-share-code";
+import { toPlannerSlugIndex } from "@/modules/mainline/features/plans/planner/utils/plan-share-code";
+import { toTeamShare } from "@/modules/mainline/features/plans/utils/plan-team-share";
+import { getTeamSharePath } from "@/modules/mainline/shared/utils/team-share-code";
 import {
   clearUnsupportedBuildFields,
   hasPlanMemberDetails,
@@ -218,35 +216,41 @@ export const PlannerWorkspace = ({
     versionGroupName: context.versionGroup.name,
     versionGroupSlug: context.versionGroup.slug,
   };
-  const { applyShare, continueDraft, dismissOffer, offered, origin } =
-    usePlannerImports({
-      bySlug,
-      draft,
-      embedding,
-      fitToVersionGroup,
-      hasSavedPlan: Boolean(plan),
-      onDraftContinued: (continued) => {
-        setName(continued.name);
-        setExpansions(continued.expansionVersionGroupIds);
-        setVersionGameSlug(continued.versionGameSlug);
-      },
-      onShareImported: (share) => {
-        setIsShareOpen(false);
-        /* A link for the game's other version opens on that version. */
-        if (
-          share.versionGameSlug &&
-          context.versionGroup.games.some(
-            (game) => game.slug === share.versionGameSlug,
-          )
-        ) {
-          setVersionGameSlug(share.versionGameSlug);
-        }
-      },
-      setSlots: team.setSlots,
-      trainerId: data.trainerId,
-      versionGroup: context.versionGroup,
-      versionGroups: data.versionGroups,
-    });
+  const {
+    applyShare,
+    applySharedPlan,
+    continueDraft,
+    dismissOffer,
+    offered,
+    origin,
+  } = usePlannerImports({
+    bySlug,
+    draft,
+    embedding,
+    fitToVersionGroup,
+    hasSavedPlan: Boolean(plan),
+    onDraftContinued: (continued) => {
+      setName(continued.name);
+      setExpansions(continued.expansionVersionGroupIds);
+      setVersionGameSlug(continued.versionGameSlug);
+    },
+    onShareImported: (share) => {
+      setIsShareOpen(false);
+      /* A link for the game's other version opens on that version. */
+      if (
+        share.versionGameSlug &&
+        context.versionGroup.games.some(
+          (game) => game.slug === share.versionGameSlug,
+        )
+      ) {
+        setVersionGameSlug(share.versionGameSlug);
+      }
+    },
+    setSlots: team.setSlots,
+    trainerId: data.trainerId,
+    versionGroup: context.versionGroup,
+    versionGroups: data.versionGroups,
+  });
   /* A save downloads a game not on the device yet: online only. */
   const gameOnDevice = useLocalRead(
     `version-group-on-device:${context.versionGroup.id}`,
@@ -443,12 +447,10 @@ export const PlannerWorkspace = ({
     });
   };
 
-  const shareLink = `${origin}${getPlanSharePath(
-    toPlanShare(team.slots, byId, {
-      versionGameSlug: versionGame.slug,
-      versionGroupSlug: context.versionGroup.slug,
-    }),
-  )}`;
+  /* An empty team has nothing to share yet. */
+  const shareLink = members.length
+    ? `${origin}${getTeamSharePath(toTeamShare(versionGame.id, members))}`
+    : "";
 
   const band = (
     <PageBand className="flex flex-col gap-6">
@@ -704,6 +706,7 @@ export const PlannerWorkspace = ({
       <PlannerShareDialog
         link={shareLink}
         onImport={whenUnlocked(applyShare)}
+        onImportTeam={whenUnlocked(applySharedPlan)}
         onOpenChange={setIsShareOpen}
         open={isShareOpen}
       />

@@ -46,11 +46,7 @@ play_rows AS (
   SELECT mainline_plays.*
   FROM gameplay.mainline_plays
   -- Plays with nothing saved yet have no moments.
-  WHERE EXISTS (
-    SELECT 1
-    FROM gameplay.mainline_play_settings
-    WHERE mainline_play_settings.play_id = mainline_plays.id
-  )
+  WHERE mainline_plays.id <> md5('voydex-test:play:every:blank:' || mainline_plays.version_group_id)::uuid
 ),
 milestone_events AS (
   SELECT
