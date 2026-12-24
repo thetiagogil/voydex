@@ -107,16 +107,14 @@ export const buildPlannerContext = ({
     ]),
   );
   const pokedexes = listPlannerPokedexes(pool.pokedexes, familyOrder);
-  const { displayFormIdBySpecies, speciesIdsByPokedexId } = placePlannerSpecies(
-    pokedexes,
-    pool.entries,
-  );
+  const { displayFormIdBySpecies, placedSpeciesIds, speciesIdsByPokedexId } =
+    placePlannerSpecies(pokedexes, pool.entries);
   const inGameMethodIds = new Set(
     pool.availabilityMethods
       .filter(isInGameAvailabilityMethod)
       .map((method) => method.id),
   );
-  /* What the group hands out beyond every Pokédex of the family, under the group that does. */
+  /* What the group hands out beyond the listed Pokédexes, under the group that does. */
   const extras = placePlannerExtras({
     availability: pool.availability,
     cosmeticFormIds: pool.cosmeticFormIds,
@@ -129,7 +127,7 @@ export const buildPlannerContext = ({
     formClassById: pool.formClassById,
     forms: pool.forms,
     inGameMethodIds,
-    placedSpeciesIds: new Set(pool.entries.map((entry) => entry.species_id)),
+    placedSpeciesIds,
     species: pool.species,
   });
   const offeredFormIdsBySpecies = getOfferedFormIdsBySpecies({

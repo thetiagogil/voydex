@@ -125,8 +125,8 @@ export const readPlanMemberCheckRows = async (
         "display_form_id" | "pokedex_id" | "pokedex_number" | "species_id"
       >
     >(
-      /* Every Pokédex of the family: a species in any of them is placed. */
-      pokedexesResult.data.map((pokedex) => pokedex.id),
+      /* The listed Pokédexes: only they place a species. */
+      pokedexes.map((pokedex) => pokedex.id),
       (ids, from, to) =>
         reference
           .from("pokedex_entries")
@@ -197,11 +197,9 @@ export const readPlanMemberCheckRows = async (
     (form) => !battleFormIds.has(form.id),
   );
   /* Each listed species in its first Pokédex, with the form it shows there. */
-  const { displayFormIdBySpecies, speciesIdsByPokedexId } = placePlannerSpecies(
-    pokedexes,
-    entries,
-  );
-  /* And what the family hands out beyond every Pokédex of it, as the Planner lists it. */
+  const { displayFormIdBySpecies, placedSpeciesIds, speciesIdsByPokedexId } =
+    placePlannerSpecies(pokedexes, entries);
+  /* And what the family hands out beyond those Pokédexes, as the Planner lists it. */
   const extras = placePlannerExtras({
     availability: availableForms,
     cosmeticFormIds,
@@ -218,7 +216,7 @@ export const readPlanMemberCheckRows = async (
         .filter(isInGameAvailabilityMethod)
         .map((method) => method.id),
     ),
-    placedSpeciesIds: new Set(entries.map((entry) => entry.species_id)),
+    placedSpeciesIds,
     species: speciesResult.data,
   });
   const listedSpeciesIds = [

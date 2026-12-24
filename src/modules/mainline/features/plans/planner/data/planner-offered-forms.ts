@@ -45,8 +45,10 @@ const isOwnPokemon = (
   !cosmeticFormIds.has(form.id);
 
 /*
- * The species the family hands out that no Pokédex of it has (the Indigo
- * Disk's treat legendaries, Perrserker from a gift Galarian Meowth): each
+ * The species the family hands out that no Pokédex the Planner lists has
+ * (the Indigo Disk's treat legendaries, Perrserker from a gift Galarian
+ * Meowth, the birds that roam Sinnoh in Platinum, which only its National
+ * Pokédex has): each
  * under the first group of the family, base first, where a row brings it
  * into the game, by National number. A row that only evolves or breeds
  * counts when some species of the evolution family is met, given or traded
@@ -74,7 +76,7 @@ export const placePlannerExtras = ({
   formClassById: ReadonlyMap<number, FormClass>;
   forms: readonly OfferedFormCandidate[];
   inGameMethodIds: ReadonlySet<number>;
-  /* The species a Pokédex of the family already has. */
+  /* The species a listed Pokédex already places (`placePlannerSpecies`). */
   placedSpeciesIds: ReadonlySet<number>;
   species: readonly PlannerExtraSpecies[];
 }): {
@@ -178,13 +180,15 @@ export const listPlannerPokedexes = <Pokedex extends PlannerPokedexCandidate>(
 /*
  * Each species once, in the first listed Pokédex that has it and by its
  * number there, with the form that Pokédex shows for it, where it names
- * one. Both the pool and the save check place species this way.
+ * one. Both the pool and the save check place species this way. Entries of
+ * a Pokédex that isn't listed (the National one) place nothing.
  */
 export const placePlannerSpecies = (
   pokedexes: readonly PlannerPokedexCandidate[],
   entries: readonly PlannerEntryCandidate[],
 ): {
   displayFormIdBySpecies: Map<number, number>;
+  placedSpeciesIds: Set<number>;
   speciesIdsByPokedexId: Map<number, number[]>;
 } => {
   const placed = new Set<number>();
@@ -210,7 +214,11 @@ export const placePlannerSpecies = (
     speciesIdsByPokedexId.set(pokedex.id, speciesIds);
   }
 
-  return { displayFormIdBySpecies, speciesIdsByPokedexId };
+  return {
+    displayFormIdBySpecies,
+    placedSpeciesIds: placed,
+    speciesIdsByPokedexId,
+  };
 };
 
 /*
