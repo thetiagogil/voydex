@@ -1,7 +1,10 @@
 "use client";
 
 import { addBackup, type AddedCounts } from "@/platform/local-db/add-backup";
-import { withBackupsPaused } from "@/platform/local-db/account-runner";
+import {
+  deleteDeviceData,
+  withBackupsPaused,
+} from "@/platform/local-db/account-runner";
 import {
   BackupFileError,
   readBackupFile,
@@ -18,8 +21,9 @@ import { notifyLocalSave } from "@/platform/local-db/local-db-context";
 import { offerFile } from "@/platform/local-db/offer-file";
 
 /*
- * Settings' Export and Import: save every row of yours as a file, and
- * bring one in, in place of this device's data or added to it.
+ * Settings' Export, Import and Delete your data: save every row of yours as
+ * a file, bring one in (in place of this device's data or added to it), and
+ * delete them all.
  */
 
 export type BackupResult =
@@ -113,6 +117,20 @@ export const addBackupFile = async (
         error,
         "The file's Plays weren't added, so nothing changed. Try again.",
       ),
+      status: "error",
+    };
+  }
+};
+
+/* Deletes everything you saved on this device; without an account only. */
+export const deleteYourData = async (): Promise<BackupResult> => {
+  try {
+    await deleteDeviceData();
+
+    return { status: "success" };
+  } catch (error) {
+    return {
+      message: toMessage(error, "Your data wasn't all deleted. Try again."),
       status: "error",
     };
   }

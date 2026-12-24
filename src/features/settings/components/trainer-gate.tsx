@@ -9,6 +9,7 @@ import {
   type TrainerSetup as TrainerSetupData,
 } from "@/features/settings/client/trainer-setup-query";
 import { getNewDeviceIconChoices } from "@/features/settings/client/profile-icon-choices-query";
+import { subscribeLeaving } from "@/platform/local-db/account-runner";
 import { useAuthSession } from "@/platform/local-db/account-session";
 import { subscribeLocalSaves } from "@/platform/local-db/local-db-context";
 import {
@@ -101,7 +102,8 @@ export const NewDeviceTrainer = ({
  * device's data, so a backup or a file that brings an incomplete profile
  * shows the step too. A profile found complete before opens the app at
  * once and is checked behind it. A profile that can't be read never holds the app:
- * the app's own pages say what went wrong.
+ * the app's own pages say what went wrong. On the way out of the app the
+ * device is empty for a moment, and the step stays away.
  */
 export const TrainerGate = ({
   children,
@@ -118,6 +120,7 @@ export const TrainerGate = ({
   /* Saved and getting the pages ready: the step stays until they are. */
   const finishing = useRef(false);
   const [setup, setSetup] = useState<TrainerSetupData | null>(null);
+  const [leaving, setLeaving] = useState(false);
   const [checked, setChecked] = useState<{
     complete: boolean;
     owner: string;
@@ -154,6 +157,9 @@ export const TrainerGate = ({
     };
   }, [owner]);
 
+  useEffect(() => subscribeLeaving(() => setLeaving(true)), []);
+
+  if (leaving) return children;
   if (checked?.owner === owner && checked.complete) return children;
 
   if (checked?.owner === owner && setup) {

@@ -2,11 +2,12 @@ import { describe, expect, it } from "vitest";
 
 import type { PlanMember } from "@/modules/mainline/features/plans/types";
 import type { BuildMoveOption } from "@/modules/mainline/shared/types";
+import { emptyPokemonFieldValues } from "@/modules/mainline/shared/utils/pokemon-field-values";
 
 import {
-  fromBuildValues,
-  toBuildChoices,
-  toBuildValues,
+  fromPlanFieldValues,
+  toPlanFieldChoices,
+  toPlanFieldValues,
 } from "./plan-build-values";
 
 const member = (overrides: Partial<PlanMember> = {}): PlanMember => ({
@@ -31,24 +32,20 @@ const ember: BuildMoveOption = {
   name: "Ember",
   power: 40,
   pp: 25,
+  slug: "ember",
+  typeId: 10,
   typeName: "Fire",
   typeSlug: "fire",
 };
 
-describe("toBuildValues", () => {
+describe("toPlanFieldValues", () => {
   it("reads an empty Plan slot as an empty build", () => {
-    expect(toBuildValues(member())).toEqual({
-      abilityId: "",
-      gender: "any",
-      heldItemId: "",
-      moveIds: ["", "", "", ""],
-      natureId: "",
-    });
+    expect(toPlanFieldValues(member())).toEqual(emptyPokemonFieldValues);
   });
 
   it("reads ids as text, keeping a move's place", () => {
     expect(
-      toBuildValues(
+      toPlanFieldValues(
         member({
           abilityId: 66,
           gender: "female",
@@ -58,6 +55,7 @@ describe("toBuildValues", () => {
         }),
       ),
     ).toEqual({
+      ...emptyPokemonFieldValues,
       abilityId: "66",
       gender: "female",
       heldItemId: "249",
@@ -67,23 +65,32 @@ describe("toBuildValues", () => {
   });
 });
 
-describe("fromBuildValues", () => {
+describe("fromPlanFieldValues", () => {
   it("saves only what changed, an emptied field as null", () => {
-    expect(fromBuildValues({ natureId: "" })).toEqual({ natureId: null });
-    expect(fromBuildValues({ abilityId: "66" })).toEqual({ abilityId: 66 });
-    expect(fromBuildValues({ heldItemId: "" })).toEqual({ heldItemId: null });
+    expect(fromPlanFieldValues({ natureId: "" })).toEqual({ natureId: null });
+    expect(fromPlanFieldValues({ abilityId: "66" })).toEqual({ abilityId: 66 });
+    expect(fromPlanFieldValues({ heldItemId: "" })).toEqual({
+      heldItemId: null,
+    });
   });
 
   it("saves Any as no gender, and keeps genderless", () => {
-    expect(fromBuildValues({ gender: "any" })).toEqual({ gender: null });
-    expect(fromBuildValues({ gender: "male" })).toEqual({ gender: "male" });
-    expect(fromBuildValues({ gender: "genderless" })).toEqual({
+    expect(fromPlanFieldValues({ gender: "unknown" })).toEqual({
+      gender: null,
+    });
+    expect(fromPlanFieldValues({ gender: "male" })).toEqual({ gender: "male" });
+    expect(fromPlanFieldValues({ gender: "genderless" })).toEqual({
       gender: "genderless",
     });
   });
 
+  it("saves an emptied note as none", () => {
+    expect(fromPlanFieldValues({ notes: "" })).toEqual({ notes: null });
+    expect(fromPlanFieldValues({ notes: "Lead" })).toEqual({ notes: "Lead" });
+  });
+
   it("saves an empty move slot as null, in its place", () => {
-    expect(fromBuildValues({ moveIds: ["52", "", "", "7"] })).toEqual({
+    expect(fromPlanFieldValues({ moveIds: ["52", "", "", "7"] })).toEqual({
       moveIds: [52, null, null, 7],
     });
   });
@@ -98,7 +105,7 @@ describe("fromBuildValues", () => {
     });
     const { abilityId, gender, heldItemId, moveIds, natureId } = {
       ...saved,
-      ...fromBuildValues(toBuildValues(saved)),
+      ...fromPlanFieldValues(toPlanFieldValues(saved)),
     };
 
     expect({ abilityId, gender, heldItemId, moveIds, natureId }).toEqual({
@@ -111,33 +118,42 @@ describe("fromBuildValues", () => {
   });
 });
 
-describe("toBuildChoices", () => {
-  it("passes on loading and a load error", () => {
-    expect(toBuildChoices({ status: "loading" }, member().moveIds)).toEqual({
-      status: "loading",
-    });
+describe("toPlanFieldChoices", () => {
+  const known = { abilities: [{ label: "Blaze", value: "66" }], natures: [] };
+
+  it("keeps what the Planner knows while the rest loads or fails", () => {
     expect(
-      toBuildChoices(
+      toPlanFieldChoices({ status: "loading" }, known, member().moveIds),
+    ).toEqual({ choices: known, status: "loading" });
+    expect(
+      toPlanFieldChoices(
         { message: "That game isn't here yet.", status: "error" },
+        known,
         member().moveIds,
       ),
-    ).toEqual({ message: "That game isn't here yet.", status: "error" });
+    ).toEqual({
+      choices: known,
+      message: "That game isn't here yet.",
+      status: "error",
+    });
   });
 
   it("keeps a saved move its learnset here no longer lists", () => {
-    const state = toBuildChoices(
+    const { choices } = toPlanFieldChoices(
       {
-        options: { heldItems: [], moves: [ember], movesOnDevice: true },
+        options: {
+          battle: null,
+          heldItems: [],
+          moves: [ember],
+          movesOnDevice: true,
+        },
         status: "ready",
       },
+      known,
       [52, 999, null, null],
     );
 
-    expect(state.status).toBe("ready");
-
-    const moves = state.status === "ready" ? state.choices.moves : [];
-
-    expect(moves.map((move) => [move.value, move.label])).toEqual([
+    expect(choices.moves?.map((move) => [move.value, move.label])).toEqual([
       ["52", "Ember"],
       ["999", "A move not in its learnset here"],
     ]);

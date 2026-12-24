@@ -6,7 +6,7 @@ import {
   passTrainerStep,
 } from "../support/test";
 
-import { newTestEmail, newDevice } from "../support/accounts";
+import { newTestEmail, newDevice, testPassword } from "../support/accounts";
 import { forTheAnswer, waitForAction } from "../support/actions";
 import { expectAccessible } from "../support/accessibility";
 import {
@@ -63,6 +63,117 @@ const waitForBackup = async (page: Page) => {
     forTheAnswer,
   );
 };
+
+const askToDelete = async (page: Page) => {
+  await page.goto(settings.data, { waitUntil: "networkidle" });
+  await yourData(page).getByRole("button", { name: "Delete account" }).click();
+
+  return page.getByRole("alertdialog", { name: "Delete your account?" });
+};
+
+test("without an account, you can delete everything on this device @phone", async ({
+  page,
+}) => {
+  test.setTimeout(120_000);
+
+  const name = uniquePlayName("Only here");
+  /* What the browser keeps beside the device database. */
+  const readLeft = () =>
+    page.evaluate(
+      () =>
+        new Promise<string[]>((resolve, reject) => {
+          const opening = indexedDB.open("voydex-copies", 1);
+
+          opening.onerror = () => reject(opening.error);
+          opening.onsuccess = () => {
+            const keys = opening.result
+              .transaction("copies")
+              .objectStore("copies")
+              .getAllKeys();
+
+            keys.onsuccess = () => {
+              opening.result.close();
+              resolve([
+                ...keys.result.map(String),
+                ...Object.keys(localStorage).filter((key) =>
+                  key.startsWith("voydex.team-planner.draft"),
+                ),
+              ]);
+            };
+          };
+        }),
+    );
+
+  await startPlay(page, { game: "Pokémon Red, 1996", name, partner: null });
+  await page.goto(settings.data, { waitUntil: "networkidle" });
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve, reject) => {
+        const opening = indexedDB.open("voydex-copies", 1);
+
+        opening.onupgradeneeded = () =>
+          opening.result.createObjectStore("copies");
+        opening.onerror = () => reject(opening.error);
+        opening.onsuccess = () => {
+          const saving = opening.result.transaction("copies", "readwrite");
+
+          saving.objectStore("copies").put(new Blob(["x"]), "before-update");
+          saving.oncomplete = () => {
+            opening.result.close();
+            localStorage.setItem(
+              "voydex.team-planner.draft:00000000-0000-4000-8000-000000000001",
+              "{}",
+            );
+            resolve();
+          };
+        };
+      }),
+  );
+  expect(await readLeft()).toHaveLength(2);
+
+  /* No account, so nothing about one. */
+  await expect(
+    yourData(page).getByRole("button", { name: "Delete account" }),
+  ).toBeHidden();
+
+  const open = yourData(page).getByRole("button", { name: "Delete data" });
+  const dialog = page.getByRole("alertdialog", { name: "Delete your data?" });
+
+  /* No means no. */
+  await open.click();
+  await expect(dialog).toHaveAccessibleDescription(/deleted from this device/);
+  await expectAccessible(page);
+  await dialog.getByRole("button", { name: "Keep it" }).click();
+  await expect(dialog).toBeHidden();
+  await expect(open).toBeFocused();
+
+  /* The emptied app never asks who you are on the way out. */
+  await page.evaluate(() => {
+    new MutationObserver(() => {
+      if (document.querySelector('form[aria-label="Your trainer"]'))
+        document.documentElement.dataset.sawTrainer = "true";
+    }).observe(document.body, { childList: true, subtree: true });
+  });
+  await open.click();
+  await dialog.getByRole("button", { name: "Delete data" }).click();
+  await page.waitForURL((url) => url.pathname === "/");
+  await expect(page.getByText("Your data is deleted")).toBeVisible();
+  await expect(page.locator("html")).not.toHaveAttribute("data-saw-trainer");
+  expect(await readLeft()).toEqual([]);
+
+  /* A new device again: it asks who you are, and the Play is gone. */
+  const again = await page.context().newPage();
+
+  await again.goto("/app/plays", { waitUntil: "networkidle" });
+  await expect(again.getByRole("form", { name: "Your trainer" })).toBeVisible(
+    forTheAnswer,
+  );
+  await passTrainerStep(again);
+  await expect(
+    again.getByRole("heading", { level: 1, name: "Plays" }),
+  ).toBeVisible(forTheAnswer);
+  await expect(again.getByText(name)).toBeHidden();
+});
 
 test.describe("Account backups: your Plays on every device, never merged", () => {
   test("a Play made on one device reaches another @phone", async ({
@@ -350,5 +461,205 @@ test.describe("Account backups: your Plays on every device, never merged", () =>
     await expect(
       page.getByRole("textbox", { name: "Display name" }),
     ).toHaveValue("First", forTheAnswer);
+  });
+
+  test("deleting your account takes it and its Plays away for good, and what the device had comes back @phone", async ({
+    page,
+  }) => {
+    test.setTimeout(120_000);
+
+    const theirs = uniquePlayName("Friend");
+    const mine = uniquePlayName("Mine");
+    const email = newTestEmail("delete");
+
+    /* The device has a Play of its own before you log in on it. */
+    await startPlay(page, {
+      game: "Pokémon Red, 1996",
+      name: theirs,
+      partner: null,
+    });
+    await logInToNewAccount(page, email);
+    await startPlay(page, {
+      game: "Pokémon Red, 1996",
+      name: mine,
+      partner: null,
+    });
+    await waitForBackup(page);
+
+    const dialog = await askToDelete(page);
+
+    /* What goes is said in the body, and read out as the dialog opens. */
+    await expect(dialog.locator('[data-slot="overlay-body"]')).toContainText(
+      "deleted for good",
+    );
+    await expect(dialog).toHaveAccessibleDescription(/deleted for good/);
+    await expectAccessible(page);
+
+    /* Escape, a tap outside and the corner button all mean no. */
+    const open = yourData(page).getByRole("button", { name: "Delete account" });
+
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await expect(open).toBeFocused();
+    await open.click();
+    await page.mouse.click(5, 5);
+    await expect(dialog).toBeHidden();
+    await open.click();
+    await dialog.getByRole("button", { name: "Close" }).click();
+    await expect(dialog).toBeHidden();
+
+    /* The wrong password deletes nothing. */
+    await open.click();
+
+    const password = dialog.getByRole("textbox", { name: "Your password" });
+    const confirm = dialog.getByRole("button", { name: "Delete account" });
+
+    await password.fill("not-my-password");
+    await confirm.click();
+    await expect(dialog).toContainText(
+      "That's not your password",
+      forTheAnswer,
+    );
+
+    /* The right one ends on the front page, logged out. */
+    await password.fill(testPassword);
+    await confirm.click();
+    await page.waitForURL((url) => url.pathname === "/");
+    await expect(page.getByText("Your account is deleted")).toBeVisible();
+    await expect(
+      page.getByRole("banner").getByRole("link", { name: "Log in" }),
+    ).toBeVisible();
+
+    /* What the device had of its own is back, and a reload keeps it so. */
+    await page.goto("/app/plays", { waitUntil: "networkidle" });
+    await expect(page.getByText(theirs)).toBeVisible(forTheAnswer);
+    await expect(page.getByText(mine)).toBeHidden();
+
+    /* The login is gone. */
+    await logIn(page, email);
+    await expect(
+      page.getByText("The email or password isn't right"),
+    ).toBeVisible(forTheAnswer);
+  });
+
+  test("when the account can't be deleted, it says so and nothing is lost", async ({
+    page,
+  }) => {
+    test.setTimeout(120_000);
+
+    const name = uniquePlayName("Still here");
+
+    await logInToNewAccount(page, newTestEmail("delete-fails"));
+    await startPlay(page, { game: "Pokémon Red, 1996", name, partner: null });
+    await waitForBackup(page);
+    await page.route("**/rest/v1/rpc/delete_account", (route) => route.abort());
+
+    const dialog = await askToDelete(page);
+
+    await dialog
+      .getByRole("textbox", { name: "Your password" })
+      .fill(testPassword);
+    await dialog.getByRole("button", { name: "Delete account" }).click();
+    await expect(dialog).toContainText(
+      "Your account wasn't deleted",
+      forTheAnswer,
+    );
+    await dialog.getByRole("button", { name: "Keep it" }).click();
+    await page.goto("/app/plays", { waitUntil: "networkidle" });
+    await expect(page.getByText(name)).toBeVisible(forTheAnswer);
+
+    /* Its backups are still in the account. */
+    await page.goto(settings.data, { waitUntil: "networkidle" });
+    await yourData(page).getByRole("button", { name: "Restore" }).click();
+    await expect(
+      page
+        .getByRole("dialog", { name: "Restore from your account" })
+        .getByRole("radio")
+        .first(),
+    ).toBeVisible(forTheAnswer);
+  });
+
+  test("your other devices clear themselves once the account is deleted @phone", async ({
+    browser,
+    page,
+  }) => {
+    test.setTimeout(180_000);
+
+    const email = newTestEmail("delete-everywhere");
+    const name = uniquePlayName("Everywhere");
+    const own = uniquePlayName("Was here first");
+
+    await logInToNewAccount(page, email);
+    await startPlay(page, { game: "Pokémon Red, 1996", name, partner: null });
+    await waitForBackup(page);
+
+    /* Two more devices hold the account; one had a Play of its own before. */
+    const running = await browser.newContext({ storageState: newDevice });
+    const expired = await browser.newContext({ storageState: newDevice });
+    const second = await running.newPage();
+    const third = await expired.newPage();
+
+    try {
+      await passTrainerStep(second);
+      await startPlay(second, {
+        game: "Pokémon Red, 1996",
+        name: own,
+        partner: null,
+      });
+      await passTrainerStep(third);
+
+      for (const device of [second, third]) {
+        await logIn(device, email);
+        await device.waitForURL("**/app**");
+        await device.goto("/app/plays", { waitUntil: "networkidle" });
+        await expect(device.getByText(name)).toBeVisible(forTheAnswer);
+      }
+
+      /* A login that only ran out keeps the Plays: the account still exists. */
+      const forgetLogin = () =>
+        third.evaluate(() => {
+          for (const key of Object.keys(localStorage))
+            if (key.startsWith("sb-")) localStorage.removeItem(key);
+        });
+      const asked = third.waitForResponse("**/rpc/was_account_deleted");
+
+      await forgetLogin();
+      await third.reload({ waitUntil: "networkidle" });
+      expect(await (await asked).json()).toBe(false);
+      await expect(third.getByText(name)).toBeVisible(forTheAnswer);
+
+      const dialog = await askToDelete(page);
+
+      await dialog
+        .getByRole("textbox", { name: "Your password" })
+        .fill(testPassword);
+      await dialog.getByRole("button", { name: "Delete account" }).click();
+      await page.waitForURL((url) => url.pathname === "/");
+
+      /* Watched from the start: the note is gone again after a few seconds. */
+      const told = Promise.all(
+        [second, third].map((device) =>
+          expect(device.getByText("This account was deleted")).toBeVisible({
+            timeout: 45_000,
+          }),
+        ),
+      );
+
+      /* Still logged in: the next backup fails, and it finds out why. */
+      await rename(second, "Too late");
+      /* Its login ran out: it finds out as it opens. */
+      await third.reload();
+      await told;
+
+      for (const device of [second, third])
+        await device.waitForURL((url) => url.pathname === "/");
+
+      await second.goto("/app/plays", { waitUntil: "networkidle" });
+      await expect(second.getByText(own)).toBeVisible(forTheAnswer);
+      await expect(second.getByText(name)).toBeHidden();
+    } finally {
+      await running.close();
+      await expired.close();
+    }
   });
 });

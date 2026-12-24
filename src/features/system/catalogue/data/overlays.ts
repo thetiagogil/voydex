@@ -38,6 +38,7 @@ export const overlays: CatalogueFamily = {
       options: [
         "`size` `sm` 480, `md` 560, `lg` 640, `xl` 860px from 1024px",
         "a full-width bottom sheet below",
+        "`step` for one that swaps its contents in place: the new ones start at the top",
       ],
       phone:
         "Below 1024px it opens from the bottom, full width, with a grab handle, at most 88% of the screen tall (`tall` keeps it at 88%). Below 640px its footer's buttons share the row.",

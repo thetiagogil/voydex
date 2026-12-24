@@ -35,6 +35,8 @@ type SettingsPageProps = {
   lookAndFeel: LookAndFeel;
   /* What a new Play starts tracking. */
   newPlayDefaults: PlayTracking;
+  /* Where the app goes once your account, or this device's data, is deleted. */
+  onDeleted: () => Promise<void>;
   /* The section a phone opens as its own page; null lists them all. */
   section: SettingsSectionKey | null;
   /* The route's log out action, shared with the app shell's account menu. */
@@ -105,6 +107,7 @@ export const SettingsPage = ({
   iconFormId,
   lookAndFeel,
   newPlayDefaults,
+  onDeleted,
   section,
   signOutAction,
   trainerSince,
@@ -181,7 +184,10 @@ export const SettingsPage = ({
           <SettingsAccountSection email={email} signOutAction={signOutAction} />
         </div>
         <div className={cn(onPhone("data"), "max-md:order-first")}>
-          <SettingsDataSection signedIn={email !== null} />
+          <SettingsDataSection
+            onDeleted={onDeleted}
+            signedIn={email !== null}
+          />
         </div>
         <div id="about" className={onPhone("about")}>
           <SettingsAboutSection />

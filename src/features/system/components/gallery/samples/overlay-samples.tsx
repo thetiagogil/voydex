@@ -46,24 +46,51 @@ import {
 /* Long enough to see the action wait. */
 const sampleWaitMs = 1500;
 
+const OverlaySheetStepSample = () => {
+  const [step, setStep] = useState<"edit" | "view">("view");
+  const isEditing = step === "edit";
+
+  return (
+    <Specimen label="step" note="Swaps its contents in place, from the top">
+      <OverlaySheet
+        step={step}
+        title="Corviknight"
+        trigger={<Button variant="secondary">Open a view</Button>}
+        footer={
+          <Button onClick={() => setStep(isEditing ? "view" : "edit")}>
+            {isEditing ? "Back to the view" : "Edit"}
+          </Button>
+        }
+      >
+        <p className="text-ink-2 font-semibold">
+          {isEditing ? "Here it changes." : "Here it is read."}
+        </p>
+      </OverlaySheet>
+    </Specimen>
+  );
+};
+
 const OverlaySheetSample = () => (
-  <Specimen
-    label="OverlaySheet"
-    note="From the side on desktop, from the bottom on phones"
-  >
-    <OverlaySheet
-      title="Corviknight"
-      meta={<FactRow facts={["Level 48", "Flying / Steel"]} />}
-      description="This Pokémon's details."
-      trigger={<Button variant="secondary">Open a sheet</Button>}
-      footer={<Button>Save</Button>}
+  <>
+    <Specimen
+      label="OverlaySheet"
+      note="From the side on desktop, from the bottom on phones"
     >
-      <p className="text-ink-2 font-semibold">
-        A sheet holds work that is more than a quick answer but doesn&apos;t
-        need its own page.
-      </p>
-    </OverlaySheet>
-  </Specimen>
+      <OverlaySheet
+        title="Corviknight"
+        meta={<FactRow facts={["Level 48", "Flying / Steel"]} />}
+        description="This Pokémon's details."
+        trigger={<Button variant="secondary">Open a sheet</Button>}
+        footer={<Button>Save</Button>}
+      >
+        <p className="text-ink-2 font-semibold">
+          A sheet holds work that is more than a quick answer but doesn&apos;t
+          need its own page.
+        </p>
+      </OverlaySheet>
+    </Specimen>
+    <OverlaySheetStepSample />
+  </>
 );
 
 const OverlayDialogSample = () => (
