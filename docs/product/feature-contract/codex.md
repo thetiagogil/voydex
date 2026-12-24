@@ -131,7 +131,8 @@ open stay open on the next Pokémon. The generation is the path's last
 step (Pokémon / Pikachu / Generation VIII), a menu with each generation's
 games. Where to find leads with the game the entry is read in (its
 versions as one row when they read the same, each row's first two places
-with Show all), a thin line between every game and expansion, and folds
+with Show all), a thin line between every game (an expansion stays with
+its games), and folds
 the generation's other games. A game with a map ends in See on the map,
 which opens the map in a sheet from the bottom. Evolution
 reads across for two stages and down for three, past three branches the

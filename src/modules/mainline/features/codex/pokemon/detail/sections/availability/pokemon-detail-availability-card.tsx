@@ -165,7 +165,7 @@ const WhereToFindRow = ({
 }) => (
   <div
     className={cn(
-      "grid grid-cols-[3rem_minmax(0,1fr)] gap-x-3 gap-y-1.5 py-4 first:pt-0 last:pb-0 sm:grid-cols-[3rem_220px_minmax(0,1fr)] sm:gap-x-4",
+      "grid grid-cols-[3rem_minmax(0,1fr)] gap-x-3 gap-y-1.5 pt-4 first:pt-0 sm:grid-cols-[3rem_220px_minmax(0,1fr)] sm:gap-x-4",
       /* A game it isn't in steps back, as the other version's exclusives do. */
       !row.ways.length && !row.places.length && "step-back",
     )}
@@ -234,7 +234,7 @@ const CompactWhereToFindRow = ({
   return (
     <div
       className={cn(
-        "py-4 first:pt-0 last:pb-0",
+        "pt-4 first:pt-0",
         !row.ways.length && !row.places.length && "step-back",
       )}
     >
@@ -318,7 +318,10 @@ export const PokemonDetailAvailabilityCard = ({
   scopeName,
 }: PokemonDetailAvailabilityCardProps) => {
   if (!compact) {
-    const rows = groups.flatMap((group) => group.rows);
+    const blocks = getGameBlocks(
+      groups.map((group) => group.rows),
+      (row) => row.cover !== null,
+    );
 
     return (
       <DetailSectionCard
@@ -326,16 +329,19 @@ export const PokemonDetailAvailabilityCard = ({
         title="Where to find"
         aside={scopeName}
       >
-        {rows.length ? (
-          <GameRows>
-            {rows.map((row) => (
-              <WhereToFindRow
-                key={row.key}
-                pokemonName={pokemonName}
-                row={row}
-              />
-            ))}
-          </GameRows>
+        {blocks.length ? (
+          <GameBlocks
+            blocks={blocks.map((rows) => ({
+              key: rows[0]!.key,
+              rows: rows.map((row) => (
+                <WhereToFindRow
+                  key={row.key}
+                  pokemonName={pokemonName}
+                  row={row}
+                />
+              )),
+            }))}
+          />
         ) : (
           <WhereToFindMissing scopeName={scopeName} />
         )}
@@ -357,18 +363,22 @@ export const PokemonDetailAvailabilityCard = ({
     ? compactGroups.filter((group) => !group.isOpen)
     : [];
   const rows = shownGroups.flatMap((group) => group.rows);
-  const toGameRows = (list: typeof compactGroups) => (
-    <GameRows>
-      {list.flatMap((group) =>
-        group.rows.map((row) => (
+  const toGameBlocks = (list: typeof compactGroups) => (
+    <GameBlocks
+      blocks={getGameBlocks(
+        list.map((group) => group.rows),
+        (row) => row.names.some((name) => name.cover),
+      ).map((blockRows) => ({
+        key: blockRows[0]!.key,
+        rows: blockRows.map((row) => (
           <CompactWhereToFindRow
             key={row.key}
             pokemonName={pokemonName}
             row={row}
           />
         )),
-      )}
-    </GameRows>
+      }))}
+    />
   );
 
   return (
@@ -387,7 +397,7 @@ export const PokemonDetailAvailabilityCard = ({
       }
     >
       {rows.length ? (
-        toGameRows(shownGroups)
+        toGameBlocks(shownGroups)
       ) : (
         <WhereToFindMissing scopeName={scopeName} />
       )}
@@ -397,7 +407,7 @@ export const PokemonDetailAvailabilityCard = ({
           label={`Other ${scopeName} games`}
           className="mt-3"
         >
-          {toGameRows(otherGroups)}
+          {toGameBlocks(otherGroups)}
         </FoldSection>
       ) : null}
     </DetailSectionCard>
@@ -405,11 +415,44 @@ export const PokemonDetailAvailabilityCard = ({
 };
 
 /*
- * Every game and expansion is its own row with a thin line before the next,
- * so where one game's places end and the next one's begin is never a guess.
+ * The rows in blocks, a thin line between them: every game is a block, so
+ * where one game's places end and the next one's begin is never a guess
+ * (Red, Blue and Yellow are three). An expansion is part of its games,
+ * never a game of its own: it stays in their block (Sword and Shield with
+ * The Isle of Armor and The Crown Tundra), and when the games stand as rows
+ * of their own, the expansions they share are one block after them.
  */
-const GameRows = ({ children }: { children: ReactNode }) => (
-  <dl className="divide-line divide-y">{children}</dl>
+const getGameBlocks = <Row,>(
+  groups: Row[][],
+  isGame: (row: Row) => boolean,
+): Row[][] =>
+  groups.flatMap((rows) => {
+    const games = rows.filter(isGame);
+
+    if (games.length <= 1) {
+      return rows.length ? [rows] : [];
+    }
+
+    const expansions = rows.filter((row) => !isGame(row));
+
+    return [
+      ...games.map((game) => [game]),
+      ...(expansions.length ? [expansions] : []),
+    ];
+  });
+
+const GameBlocks = ({
+  blocks,
+}: {
+  blocks: { key: string; rows: ReactNode[] }[];
+}) => (
+  <div className="divide-line divide-y">
+    {blocks.map((block) => (
+      <dl key={block.key} className="py-4 first:pt-0 last:pb-0">
+        {block.rows}
+      </dl>
+    ))}
+  </div>
 );
 
 const WhereToFindMissing = ({ scopeName }: { scopeName: string }) => (

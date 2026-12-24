@@ -761,7 +761,7 @@ test.describe("The Codex and lists on a phone", () => {
     await expect(
       whereToFind.locator("#where-to-find-other-games dt").first(),
     ).toBeVisible();
-    /* A thin line sets each block of games apart from the next. */
+    /* A thin line sets each game apart from the next. */
     expect(
       await whereToFind
         .locator("#where-to-find-other-games dl")

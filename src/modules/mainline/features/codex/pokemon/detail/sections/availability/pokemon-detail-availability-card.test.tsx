@@ -104,13 +104,14 @@ describe("PokemonDetailAvailabilityCard", () => {
     expect(markup).not.toContain("inert");
   });
 
-  it("keeps every game and expansion apart with a line, as rows of one list", () => {
+  it("keeps every game apart with a line, the expansions two games share after them", () => {
     const markup = render();
 
-    expect(markup.match(/<dl /g)).toHaveLength(1);
-    expect(markup).toContain('<dl class="divide-line divide-y">');
-    expect(beforeFold(render({ compact: true })).match(/<dl /g)).toHaveLength(
-      1,
+    /* Sword, Shield, their expansion, Brilliant Diamond, Shining Pearl. */
+    expect(markup.match(/<dl /g)).toHaveLength(5);
+    expect(markup).toContain('<div class="divide-line divide-y"><dl');
+    expect(markup).toMatch(
+      /<dl class="py-4[^"]*">(?:(?!<\/dl>).)*>Sword<(?:(?!<\/dl>).)*<\/dl><dl class="py-4[^"]*">(?:(?!<\/dl>).)*>Shield<(?:(?!<\/dl>).)*<\/dl><dl class="py-4[^"]*">(?:(?!<\/dl>).)*>The Isle of Armor</,
     );
   });
 
@@ -159,16 +160,18 @@ describe("PokemonDetailAvailabilityCard on a phone", () => {
     expect(shown).not.toContain("Native Encounter");
   });
 
-  it("lists each place on one line with how it is met, a line before an expansion too", () => {
+  it("lists each place on one line with how it is met, an expansion inside its games' block", () => {
     const shown = beforeFold(render({ compact: true }));
 
     expect(shown.replace(/<[^>]+>/g, "")).toContain(
       "Route 1, Tall grass, Lv 2",
     );
     expect(shown).toContain('<span class="font-bold">Route 1</span>');
-    /* Sword and Shield, then The Isle of Armor: two rows of the one list. */
+    expect(shown).toContain('<div class="divide-line divide-y"><dl');
+    /* No line between Sword and Shield and The Isle of Armor: one block. */
+    expect(shown.match(/<dl /g)).toHaveLength(1);
     expect(shown).toMatch(
-      /<dl class="divide-line divide-y"><div class="py-4[^"]*">(?:(?!<\/dl>).)*>Shield<(?:(?!<\/dl>).)*<\/div><div class="py-4[^"]*">(?:(?!<\/dl>).)*>The Isle of Armor</,
+      /<dl class="py-4[^"]*">(?:(?!<\/dl>).)*>Shield<(?:(?!<\/dl>).)*>The Isle of Armor</,
     );
   });
 

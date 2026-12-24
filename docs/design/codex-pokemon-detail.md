@@ -138,7 +138,9 @@ colour only.
 - Learnset: searchable, filterable moves with method, type, category, power,
   accuracy and PP for the group picked in its game switch.
 - Where to find: one row per game of each of the generation's groups, then
-  that group's expansions, a thin line between every row; a game without the
+  that group's expansions, a thin line between every game (an expansion
+  stays with its games, or after them when they are rows of their own); a
+  game without the
   Pokémon says "Not in this game" (once the generation records it somewhere,
   so a data gap never reads as the game lacking it). A game whose map is
   drawn ends in See on the map: a sheet with the map, the Pokémon's places
