@@ -10,7 +10,6 @@ const absorb: MoveAttribute = {
   accuracy: 100,
   created_at: "2026-01-01T00:00:00Z",
   damage_class: "special",
-  effect_detail: null,
   effect_summary: "Drains half the damage dealt.",
   generation_start_id: 4,
   move_id: 71,

@@ -125,9 +125,7 @@ and authenticated session truth. `public.profiles` owns the Voydex display
 name, the Pokémon icon (`icon_form_id`, a reference form) and the default
 trainer name a new Play starts with. The columns are nullable, but the app
 never leaves them empty: the trainer step fills them before the app opens
-and Settings refuses to clear them. Its `welcome_completed_at` column is
-left from the Welcome step, which the entry flow removed (#265): nothing
-reads or writes it, and it goes with the next device update to `profiles`.
+and Settings refuses to clear them.
 `public.user_preferences` is the home for global defaults that
 are not play-specific: the New Play defaults (`default_track_story`,
 `default_pokedex_mode`, `default_track_collectibles`), the motion
@@ -409,10 +407,7 @@ built (v3), a status change saved from Play Settings' General card also
 appends a status-change moment to History, in the same transaction as the
 save.
 
-`notes` owns durable general Play context. V1 has no next-session reminder. The
-existing `save_notes` column has no accepted V1 consumer and must not be exposed
-accidentally as a second notes field. Its eventual retention, rename, reuse, or
-removal belongs to the later database audit for the deferred bookmark concept.
+`notes` owns durable general Play context. V1 has no next-session reminder.
 
 Rule definitions and rule applications are different facts. Product-owned
 predefined rule definitions are immutable. A user-authored rule definition is

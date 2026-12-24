@@ -4,7 +4,7 @@ CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 -- under the version group's first game) or one game of its version group.
 -- A save with no game is Either; a save with a game is for that version.
 -- The version may change while Plays follow the Plan, since each checks its
--- own game; a copy for a Play keeps it.
+-- own game.
 BEGIN;
 SET LOCAL search_path = extensions, public;
 INSERT INTO auth.users (instance_id, id, aud, role, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data, created_at, updated_at)
@@ -14,7 +14,7 @@ INSERT INTO gameplay.mainline_plays (id, user_id, game_id, version_group_id, sta
 INSERT INTO planning.mainline_team_plans (id, user_id, game_id, version_group_id, status_id, name)
     VALUES ('50000000-0000-0000-0000-0000000000f0', '00000000-0000-0000-0000-0000000000f5', 31, 18, 1, 'Older Plan');
 SELECT
-    plan (18);
+    plan (17);
 SELECT
     has_column ('planning', 'mainline_team_plans', 'is_either_version', 'a Plan has a version preference');
 SELECT
@@ -147,21 +147,6 @@ SELECT
                     SELECT
                         result_team_plan_id
                     FROM either_plan)) $$, '55000', NULL, 'a followed Plan still can''t change game');
-CREATE TEMP TABLE cloned_plan ON COMMIT DROP AS
-SELECT
-    *
-FROM
-    planning.clone_mainline_team_plan_for_play ('40000000-0000-0000-0000-0000000000f1');
-SELECT
-    results_eq ($$
-        SELECT
-            game_id, is_either_version FROM planning.mainline_team_plans
-            WHERE
-                id = (
-                    SELECT
-                        result_team_plan_id
-                    FROM cloned_plan) $$, $$
-        VALUES (32, FALSE) $$, 'a copy for a Play keeps the version');
 SELECT
     *
 FROM

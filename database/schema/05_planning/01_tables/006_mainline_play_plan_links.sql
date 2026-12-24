@@ -17,8 +17,6 @@ CREATE TABLE planning.mainline_play_plan_links (
     CONSTRAINT play_plan_links_id_play_plan_unique UNIQUE (id, play_id, team_plan_id)
 );
 
-CREATE INDEX play_plan_links_team_plan_idx ON planning.mainline_play_plan_links (team_plan_id);
-
 CREATE INDEX play_plan_links_game_version_group_idx ON planning.mainline_play_plan_links (game_id, version_group_id);
 
 CREATE INDEX play_plan_links_user_idx ON planning.mainline_play_plan_links (user_id);
