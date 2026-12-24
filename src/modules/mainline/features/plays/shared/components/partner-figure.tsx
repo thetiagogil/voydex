@@ -99,7 +99,7 @@ export const PartnerFigure = ({
             "ease-hop max-w-none object-contain transition-transform duration-300",
             artSizes[size],
             onClick &&
-              "group-hover/partner:-translate-y-3 motion-reduce:transition-none",
+              "motion-safe:group-hover/partner:-translate-y-3 motion-reduce:transition-none",
             hop && "animate-hop motion-reduce:animate-none",
           )}
         />

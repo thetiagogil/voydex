@@ -261,7 +261,7 @@ const CollectibleAreaEntries = ({
           /* The token and its "i" lift together on hover. */
           <li
             key={entry.id}
-            className="relative min-w-0 transition-transform duration-150 md:hover:-translate-y-0.5"
+            className="relative min-w-0 transition-transform duration-150 motion-safe:md:hover:-translate-y-0.5"
           >
             <CollectibleToken
               className="w-full"

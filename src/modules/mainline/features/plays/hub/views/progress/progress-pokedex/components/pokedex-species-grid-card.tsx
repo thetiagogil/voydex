@@ -51,7 +51,7 @@ export const PokedexSpeciesGridCard = ({
       aria-busy={isPending}
       onAnimationEnd={() => setMotion(null)}
       className={cn(
-        "relative min-w-0 transition-transform duration-150 hover:-translate-y-0.75",
+        "relative min-w-0 transition-transform duration-150 motion-safe:hover:-translate-y-0.75",
         getMarkMotionClassName(motion),
       )}
     >
