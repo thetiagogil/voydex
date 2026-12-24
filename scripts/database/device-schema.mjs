@@ -22,7 +22,7 @@ import { gzipSync } from "node:zlib";
 import { fileURLToPath } from "node:url";
 
 import { rootDir, supabaseDir } from "./context.mjs";
-import { writePgliteBundle } from "./pglite-bundle.mjs";
+import { writePgliteBundles } from "./pglite-bundle.mjs";
 import {
   deviceUpdatesDir,
   readDeviceUpdates,
@@ -168,5 +168,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     path.join(outputDir, "updates.json"),
     JSON.stringify({ updates: readDeviceUpdateFiles() }),
   );
-  writePgliteBundle(path.join(rootDir, "public"));
+  writePgliteBundles(path.join(rootDir, "public"));
 }

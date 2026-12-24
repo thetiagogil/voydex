@@ -523,6 +523,8 @@ src/platform/local-db/
   open-local-db.ts       # opens it once per visit: schema, updates, base file
   prepare-device.ts      # what opening does, and the problems it can report
   device-updates.ts      # the device update runner
+  carry-device.ts        # moves the data to a newer PGlite, once
+  older-local-db.ts      # the older PGlite, only to read what it left
   local-query-client.ts  # the query interface readers take, as SQL on the device
   local-db-context.tsx   # LocalDbProvider, useLocalPageRead, useLocalRead, save
   page-reads.ts          # the reads pages wait on, kept until the data changes
@@ -548,8 +550,9 @@ alone on the page with no bars (on a new device, the trainer step instead),
 while the database opens and Home gets ready (`AppDeviceGate` passes
 Mainline's tab reads; the app shows once Home is read, with a 30-second guard, and the other tabs get ready in the
 background), then the page; or a screen for offline on a new
-device, a full device, a failed update, an app older than the device's data
-(a reload fetches the newest one), or a fresh start. Once a device is
+device, a full device, a failed update, data that didn't move to a newer PGlite
+(with a backup file to save), an app older than the device's data (a reload
+fetches the newest one), or a fresh start. Once a device is
 set up, opening asks the network for nothing. A game data
 update that doesn't go in (a file that doesn't download, a refused release) doesn't
 stop the app: the device keeps the release it has, the reason is logged as a
@@ -577,8 +580,9 @@ in the built app only, never under `next dev`.
 
 - **A release** is one build: every page except the Codex's thousands of
   entries, the data files Next.js reads to move between pages, the build's
-  scripts (PGlite included, its bundle as the gzipped copy in
-  `/local-db/engine/`) and the app's own small files, about 23 MB. The
+  scripts (PGlite included, with the older one that brings a device's data
+  over, their bundles as gzipped copies in `/local-db/engine/`) and the app's own
+  small files, about 33 MB. The
   worker downloads all of it into one cache and takes over only once the
   copy is complete, so pages and scripts always come from one build.
 - **The release's files come from the copy first**, online too, so opening
