@@ -50,8 +50,8 @@ three places:
   below), served by the app itself on Cloudflare, so the files always fit
   the schema of the app that serves them.
 - `database/schema/07_backups` is hosted only: the account backups table,
-  the private `backups` storage bucket, their size caps and the keep-awake
-  ping function. The device schema leaves it out
+  the private `backups` storage bucket, their size caps, the
+  account deletion functions, the ids of deleted accounts and the keep-awake ping function. The device schema leaves it out
   (`stripHostedOnly` in `scripts/database/device-schema.mjs`).
 - Your tables (`public` profiles, preferences and tags, `gameplay`,
   `planning` and the `mainline_` views) carry no row security, and the API
@@ -213,7 +213,7 @@ added: true, reason }`). Every release ships the whole list in
   that only marks progress goes (the tables in
   `src/platform/local-db/id-change-drops.json`: ticked milestones,
   decisions, collectibles, Pokédex marks, move slots, content scopes,
-  chosen rules, favourites, library games, rules in a set). A Play, Pokémon or History moment never goes.
+  chosen rules, favourites, rules in a set). A Play, Pokémon or History moment never goes.
 - **Added** (a new milestone that counts): a Play already past it gets it
   ticked, with no notes and no History moment, so a finished Play stays
   complete. Past it means a later milestone that counts, of the same
@@ -374,7 +374,7 @@ schema change freely; the first `--release` is run at launch.
 | `public`    | Profiles, preferences and tags (device); `user_backups` (hosted)             | Backups: owner only         |
 | `reference` | Games, Pokémon identity/mechanics, availability, learnsets, and Pokedex data | Client read-only            |
 | `tracking`  | Story, milestone, collectible, decision, and snapshot definitions            | Client read-only            |
-| `gameplay`  | Plays, teams, progress, timeline, history, rules, and backlog                | None (device only)          |
+| `gameplay`  | Plays, teams, progress, timeline, history, and rules                         | None (device only)          |
 | `planning`  | Reusable plans and plan-to-play realization                                  | None (device only)          |
 | `views`     | App-facing derived read models                                               | `reference_resolved_` only  |
 | `private`   | Internal triggers and validation helpers                                     | Not exposed to client roles |

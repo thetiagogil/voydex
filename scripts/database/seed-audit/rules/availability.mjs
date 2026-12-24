@@ -50,10 +50,6 @@ export function moveMachineRowLabel(row) {
   return `${row.machine_label}/${row.version_group_id}/${row.game_id ?? "vg"}`;
 }
 
-export function scopeOperation(row) {
-  return row.scope_operation ?? "add";
-}
-
 export function expectedMoveMachineId(row) {
   const machineNumberMatch = String(row.machine_label).match(
     /^(?:TM|HM|TR)([0-9]{2,3})$/,
@@ -80,7 +76,7 @@ export function assertItemAvailabilityRows(context, tableRows) {
       {
         count: 13,
         sha256:
-          "7b1e45a9e03e0da55d9d5b71cd5259473cfe51dc69443b4810550a9db49ede6a",
+          "220f96c5c29779a891beb578bf13238a95ac8756c487c054accc30cb479409b2",
       },
     ],
     [
@@ -88,7 +84,7 @@ export function assertItemAvailabilityRows(context, tableRows) {
       {
         count: 13,
         sha256:
-          "abb3b4474f183cf98e56228ca64dfbd1257fc4ab2c3bb53bbc791c07b356d4e9",
+          "4286e0894c416cc6426818f67a1db0b386463fe5ff6c100dd4f033573b9e136e",
       },
     ],
     [
@@ -96,7 +92,7 @@ export function assertItemAvailabilityRows(context, tableRows) {
       {
         count: 60,
         sha256:
-          "0def475d282c21664116495bfd6d2405e63e1edf0d96561f0a727ad57448a083",
+          "2b954cf58c9ef0c242fdfa2816a797089764af8c28064535718809417aef1de7",
       },
     ],
     [
@@ -104,7 +100,7 @@ export function assertItemAvailabilityRows(context, tableRows) {
       {
         count: 60,
         sha256:
-          "36143b3ebabffe95c253a0bb6c8c107a38017a1b122fe7e4c5820aadb36b0468",
+          "8c076d3be9a2c68a33afd2006f78ddb9d2da5bbea10c72ddc2eb245c82af9dc8",
       },
     ],
     [
@@ -112,7 +108,7 @@ export function assertItemAvailabilityRows(context, tableRows) {
       {
         count: 97,
         sha256:
-          "4fcee9fe1e9520eb48779d79862b1a1558096260840621c3ec6e42adb728dad6",
+          "014349699b5d9cd660c01a4bafdf7fcee0b13699a1208f2b3d67b090b98590af",
       },
     ],
     [
@@ -120,7 +116,7 @@ export function assertItemAvailabilityRows(context, tableRows) {
       {
         count: 76,
         sha256:
-          "9fcd91e8331e242bc1b8616b82d7cdb97cdf4fdfd2ae21c5c4b1d6dec0e75469",
+          "d544fc4b44fdd4047687bac2e2066b22c924f8cc34ac6ec9e356053377de7304",
       },
     ],
     [
@@ -128,7 +124,7 @@ export function assertItemAvailabilityRows(context, tableRows) {
       {
         count: 100,
         sha256:
-          "6e9e433c0fcdae7314727ac13ed353fdd3a3ac7dbe1b9226b7297d77f1daafe5",
+          "9f45ec3a4daf72aea485b1ad26fd94f8ac6275762d10cfbc549f40846a38f89f",
       },
     ],
     [
@@ -136,7 +132,7 @@ export function assertItemAvailabilityRows(context, tableRows) {
       {
         count: 201,
         sha256:
-          "f7d23cc17b5ea8bb5e5e7d73692d19f3e46f805232a06a9957bfbaf8c6dc847b",
+          "953c9c58b2ae55a1f01446a7471e83a17926da8f0580a16975d97eea638b0880",
       },
     ],
     [
@@ -144,7 +140,7 @@ export function assertItemAvailabilityRows(context, tableRows) {
       {
         count: 202,
         sha256:
-          "4f1397b95213666c921222627a99c978da5686aea9fcb535aae365793d7f7835",
+          "704dac73bfd7e2f196f5beda54621e3f43a5d5496fdf9afd8bef4972efb1fe45",
       },
     ],
     [
@@ -152,7 +148,7 @@ export function assertItemAvailabilityRows(context, tableRows) {
       {
         count: 207,
         sha256:
-          "e998142d71a7458cad66d3adc605b0993ece80c3dda6d9144f262a419b7d60b3",
+          "afd32ca642321d529d6d8d441e0fbe492083ca07cb5107b5066456a78aa699ca",
       },
     ],
     [
@@ -160,7 +156,7 @@ export function assertItemAvailabilityRows(context, tableRows) {
       {
         count: 212,
         sha256:
-          "1ac513e8d8105de381c23351d826c91cf85824daad522c0ad8caa2b66edd49d4",
+          "707585843a2e0eae692a2b6e3696e03f92310db0fe840a27d1023725f6ee90ff",
       },
     ],
     [
@@ -168,7 +164,7 @@ export function assertItemAvailabilityRows(context, tableRows) {
       {
         count: 241,
         sha256:
-          "3336adb8f0d88623f28fa8ce6d2458f38acbc7810b8781f0136699adaf5cc8c2",
+          "59a9680c1a518c02060046b938859bd0b109aa7d6fcc7e05f88dfbc5ca86e3a0",
       },
     ],
     [
@@ -176,7 +172,7 @@ export function assertItemAvailabilityRows(context, tableRows) {
       {
         count: 256,
         sha256:
-          "352e932b0f795fb0bdba8c270dae937bf1166cf893e64fd40af360c2660cc51d",
+          "91b1743fa5dd1cedf47f5b56894193fc6d96ff1c710a635e9c4f99e06f906bf1",
       },
     ],
     [
@@ -184,7 +180,7 @@ export function assertItemAvailabilityRows(context, tableRows) {
       {
         count: 292,
         sha256:
-          "4756a3b9f0f6f6d360442a02c5ccb3c4a8f9652e43b23a41d27092b6aa926f05",
+          "b81a5532aff0492b1911afee62e0b262821e8b6e85864f48c9cdd0bd77cc6ee1",
       },
     ],
     [
@@ -192,7 +188,7 @@ export function assertItemAvailabilityRows(context, tableRows) {
       {
         count: 296,
         sha256:
-          "91da7200f1218ce18ab5f3675f3ace9e6c96a377f1bd28ebca6ad927a33babbd",
+          "9fc01adb5589a750d47e3857a7dd812792cc7af14479db8ca5f35f09cbbfe859",
       },
     ],
     [
@@ -200,7 +196,7 @@ export function assertItemAvailabilityRows(context, tableRows) {
       {
         count: 340,
         sha256:
-          "8fa63468a91bdc4008a876eaafda2f38c3b252f60678774284c22dcb65672512",
+          "c0dd766d203b7e4dcedeb04bf7a642f647e15771fa8cc6d1f65296560fde8040",
       },
     ],
     [
@@ -208,7 +204,7 @@ export function assertItemAvailabilityRows(context, tableRows) {
       {
         count: 33,
         sha256:
-          "3fd300c2a989700814696dc0a4575c923abe82dda4a24f2e4bc7f594796cb0a1",
+          "14312263fb75d2ce21d0ff5025e601c2fa2356497ca7d8d63df9e27e31d0b432",
       },
     ],
     [
@@ -216,7 +212,7 @@ export function assertItemAvailabilityRows(context, tableRows) {
       {
         count: 240,
         sha256:
-          "d0b7298359aae383dee222e83d66b2a8288aa36f699aef61c91c9c3f8bc94024",
+          "b9d12164d399cfd92b0271233dee6582016eb9ac4186b40ef839c511d46bd1c0",
       },
     ],
     [
@@ -224,7 +220,7 @@ export function assertItemAvailabilityRows(context, tableRows) {
       {
         count: 133,
         sha256:
-          "720daae32dbb5da3981020d99a6c51be5c0af4ca1b6369039aa901812bdc96ab",
+          "e30cd576e20dec2fbbc8759af1694cb350dd024078015c885da7ce0d671433fc",
       },
     ],
     [
@@ -232,7 +228,7 @@ export function assertItemAvailabilityRows(context, tableRows) {
       {
         count: 117,
         sha256:
-          "cd6c5ac4940188aa6e0d41afcee4fab175be0385e4e987019c10a1b0d528376b",
+          "6c391191d63a3dfeda0dc5f729e23b6952ab14e06d3f3a37da20302f45a64f98",
       },
     ],
     [
@@ -240,7 +236,7 @@ export function assertItemAvailabilityRows(context, tableRows) {
       {
         count: 226,
         sha256:
-          "9e4bfbb3a10ac87848f2e9517150801014fd27d215a6bbaebf9460645725bed1",
+          "2d1af2db90d525cdbccbc1fd1d8a32afda909137dd52f467d5ebaac217ecb922",
       },
     ],
     [
@@ -248,7 +244,7 @@ export function assertItemAvailabilityRows(context, tableRows) {
       {
         count: 70,
         sha256:
-          "cb880b4076b3b374051fa0713526630d8078482cdc55333bc8432cc213380a6a",
+          "a603743d6773543b7bffaa63c7eb99342178cdf92b10ad740c95ef5718454c76",
       },
     ],
     [
@@ -256,7 +252,7 @@ export function assertItemAvailabilityRows(context, tableRows) {
       {
         count: 230,
         sha256:
-          "fcedba53058537376250da5d9b1bac4e508687784c292601e114f5aafdea84a0",
+          "ccfd84c6420e597b5ca31841fcb62f8eec74b2459d687953f3ea69c1014fb698",
       },
     ],
     [
@@ -264,7 +260,7 @@ export function assertItemAvailabilityRows(context, tableRows) {
       {
         count: 66,
         sha256:
-          "a8e377d4880f8b93ce6840679b3a1041783457bf868eb162d4235974266e7c0b",
+          "1f891b1ad3808514d67c6a31d65dafb820b2f43f989b984bc29a6f712a183206",
       },
     ],
     [
@@ -272,7 +268,7 @@ export function assertItemAvailabilityRows(context, tableRows) {
       {
         count: 105,
         sha256:
-          "516a0908b2fa74828408a9a4c4878b8d37df133c6529a02a7745f237927bd5ba",
+          "9dc600f89cb91afd552e75d619d639d1dc90c7f4eb92c5d48de02e1c1df0f6a1",
       },
     ],
     [
@@ -280,7 +276,7 @@ export function assertItemAvailabilityRows(context, tableRows) {
       {
         count: 204,
         sha256:
-          "8e6afbcdd0b0f70221468033aa34382ea6fa0e196af06e5f5899456209af632e",
+          "c5e31e1db92c6c1c9c26b8cf738e8bbc16ebc7d4bc42ff85b3e3dac1ce44d6f4",
       },
     ],
     [
@@ -288,7 +284,7 @@ export function assertItemAvailabilityRows(context, tableRows) {
       {
         count: 57,
         sha256:
-          "3521cb705dcd5f518bfbf399e769eeb4dc8308bda942fde6d76160dcd82e6a07",
+          "0cb4639187b35f9c0b76b2b12d06d684b66a6ab24ec558fdb820c56a43bd68b7",
       },
     ],
   ]);
@@ -303,7 +299,6 @@ export function assertItemAvailabilityRows(context, tableRows) {
               (a.game_id ?? 0) - (b.game_id ?? 0) ||
               (a.availability_method_id ?? 0) -
                 (b.availability_method_id ?? 0) ||
-              scopeOperation(a).localeCompare(scopeOperation(b)) ||
               sourceFingerprintString(a.notes).localeCompare(
                 sourceFingerprintString(b.notes),
               ),
@@ -314,7 +309,6 @@ export function assertItemAvailabilityRows(context, tableRows) {
               row.version_group_id,
               row.game_id ?? "vg",
               row.availability_method_id ?? 0,
-              scopeOperation(row),
               sourceFingerprintString(row.notes),
             ].join("/"),
           )
@@ -328,7 +322,7 @@ export function assertItemAvailabilityRows(context, tableRows) {
         slugs: new Set(expectedNonZCrystalFormChangeItemSlugs),
         count: 302,
         sha256:
-          "508b47e4959727a83d2fe56914e04ce890027ecbe924c110d8d7a3a83f5f2ae1",
+          "a0554197edadba2ce385b8acb28b349815288dff57713369ca8bec32dec748b8",
       },
     ],
     [
@@ -337,7 +331,7 @@ export function assertItemAvailabilityRows(context, tableRows) {
         slugs: new Set(expectedEvolutionItemSlugs),
         count: 466,
         sha256:
-          "19b31ee6d7f519f3a8d91962b62188a2c99d7f2f598540506dca2023346b72bd",
+          "f5ba283962d43841acc4d12f96b421f639fb20255cabc888aa045bf9118b231a",
       },
     ],
     [
@@ -346,7 +340,7 @@ export function assertItemAvailabilityRows(context, tableRows) {
         slugs: new Set(expectedZCrystalItemSlugs),
         count: 60,
         sha256:
-          "2c7cea2167203670673e4d435a8c8956c5b5eeb006cadd117287d2e0c0ae9071",
+          "ba8a2b6b0822072db67c3506ab2a0a8697acd6c16b103c646e7f7127d4612f83",
       },
     ],
     [
@@ -355,7 +349,7 @@ export function assertItemAvailabilityRows(context, tableRows) {
         slugs: new Set(expectedMegaStoneItemSlugs),
         count: 244,
         sha256:
-          "2118b5cfc0f4131c4c3030f650f702952edf3d1756703b24d2a99553093feedb",
+          "8b7364585f1d8756f081a1aa0043a3c881dca74e71817b36b3b2b1d6eb4683a2",
       },
     ],
     [
@@ -364,7 +358,7 @@ export function assertItemAvailabilityRows(context, tableRows) {
         slugs: new Set(expectedGeneralHeldAvailableItemSlugs),
         count: 1525,
         sha256:
-          "0986e42f0a031e8dab113bba7b63018b0baaac2663a87beb0582407fa02f61ba",
+          "d1375d5fc5a4a8f422a65c7345ff71d04dd55f2fc8d43a2534711f79621f1cd9",
       },
     ],
   ]);
@@ -626,11 +620,7 @@ export function assertItemAvailabilityRows(context, tableRows) {
         `reference.item_availability: unexpected Poke Ball availability item ${itemSlug}.`,
       );
     }
-    if (
-      row.game_id !== null ||
-      row.availability_method_id !== null ||
-      scopeOperation(row) !== "add"
-    ) {
+    if (row.game_id !== null || row.availability_method_id !== null) {
       context.errors.push(
         `${relative(row.filePath)}: Poke Ball availability row ${itemAvailabilityRowLabel(row)} must remain a simple version-group add row without game/method overrides until detailed ball acquisition is modeled.`,
       );
@@ -713,7 +703,7 @@ export function assertItemAvailabilityRows(context, tableRows) {
         `reference.item_availability: unexpected fossil availability item ${itemSlug}.`,
       );
     }
-    if (row.availability_method_id !== null || scopeOperation(row) !== "add") {
+    if (row.availability_method_id !== null) {
       context.errors.push(
         `${relative(row.filePath)}: fossil availability row ${itemAvailabilityRowLabel(row)} must remain a source-checked add row without method overrides until detailed fossil acquisition is modeled.`,
       );
@@ -794,11 +784,7 @@ export function assertItemAvailabilityRows(context, tableRows) {
         `reference.item_availability: unexpected berry availability item ${itemSlug}.`,
       );
     }
-    if (
-      row.game_id !== null ||
-      row.availability_method_id !== null ||
-      scopeOperation(row) !== "add"
-    ) {
+    if (row.game_id !== null || row.availability_method_id !== null) {
       context.errors.push(
         `${relative(row.filePath)}: berry availability row ${itemAvailabilityRowLabel(row)} must remain a source-checked version-group add row without game/method overrides until detailed berry acquisition is modeled.`,
       );
@@ -879,11 +865,7 @@ export function assertItemAvailabilityRows(context, tableRows) {
           ".",
       );
     }
-    if (
-      row.game_id !== null ||
-      row.availability_method_id !== null ||
-      scopeOperation(row) !== "add"
-    ) {
+    if (row.game_id !== null || row.availability_method_id !== null) {
       context.errors.push(
         relative(row.filePath) +
           ": Z-Crystal availability row " +
@@ -1899,11 +1881,6 @@ export function assertMoveAvailabilityRows(context, tableRows) {
         `${relative(filePath)}: move availability row ${label} makes move ${move.slug} available before its introduced generation.`,
       );
     }
-    if (scopeOperation(row) !== "add") {
-      context.errors.push(
-        `${relative(filePath)}: move availability row ${label} must remain a positive add row until a source-backed remove/override move scope is explicitly modeled.`,
-      );
-    }
     if (row.game_id !== null) {
       context.errors.push(
         `${relative(filePath)}: move availability row ${label} uses game_id ${row.game_id}, but the current audited move availability scope is version-group-wide only. Add a source decision before seeding game-specific move availability.`,
@@ -2384,7 +2361,6 @@ export function assertMoveMachineRows(context, tableRows) {
     machineRowsByVersionGroup.get(row.version_group_id).push(row);
   }
   for (const { row, filePath } of rows) {
-    if (scopeOperation(row) !== "add") continue;
     const priorScopeIds = [
       ...collectVersionGroupClosureIds(
         versionGroupsById,
@@ -2956,7 +2932,6 @@ export function assertPokemonLearnsetRows(context, tableRows) {
     }
   }
   for (const { row, filePath } of rows) {
-    if (scopeOperation(row) !== "add") continue;
     const priorScopeIds = [
       ...collectVersionGroupClosureIds(
         versionGroupsById,
@@ -3001,7 +2976,7 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
       {
         count: 173,
         sha256:
-          "c4108ca9ffb7c04f9614be69cea28f6c2dce4425e963b16e3f4a4f38e7c6f332",
+          "fc048f5c2d2080ec3ef06ec0838cc347140028ae642baecdc6d697bcfbd0f812",
       },
     ],
     [
@@ -3009,7 +2984,7 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
       {
         count: 151,
         sha256:
-          "37a368d848199d76f49715b9f6c5a9a4180a6b9cf56f3b26f8800d7e7275b754",
+          "ab7bff2d628962863e77f6d2fd29a0ac6305a04cb99d7d27a2406cf5a25474a1",
       },
     ],
     [
@@ -3017,7 +2992,7 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
       {
         count: 300,
         sha256:
-          "0a6260de6ec465aa0c54b3af32746ed3238ff3c61352c9511ec6b6d45501e89d",
+          "87bf3d4d21f459d783f792da1d00afd35a994296f2a9e83e606891c9d0c7aafc",
       },
     ],
     [
@@ -3025,7 +3000,7 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
       {
         count: 276,
         sha256:
-          "137a67f695b26a9b61051a80c0c3607eae4175a0f062821986c83ce118b90519",
+          "d34f211214df9f8f7804fcba6850c2c8be6f52257429055574870229470ef736",
       },
     ],
     [
@@ -3033,7 +3008,7 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
       {
         count: 429,
         sha256:
-          "70508d92888e67f38fb43525acc7a4f1503469f3eb72e599e974adf3696cad11",
+          "66a791203621eedc2251563f74084bc74f4805c2a803ec5fc2c0563d5434080b",
       },
     ],
     [
@@ -3041,7 +3016,7 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
       {
         count: 459,
         sha256:
-          "83a48967b73d315d7d0e3a90d79894185756b60aa779a6cdf263985714e19f7a",
+          "b6c27067eb4d2aa73f34a1173d2c3499d605116236cdd9b0b0b84cfa905f1f57",
       },
     ],
     [
@@ -3049,7 +3024,7 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
       {
         count: 415,
         sha256:
-          "4137aa1b43257cea8ee42a8113e5feb3f48e5ce6b77aab8e817fd36d28c5fc06",
+          "ca9d8fedce65c3992df4012e53c938180ed497861d3b4bb9dd01933537f7a73e",
       },
     ],
     [
@@ -3057,7 +3032,7 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
       {
         count: 592,
         sha256:
-          "af393e4120e51c51f0e9d55a4f99919e8821e22e6ce1cbb44742523ab6071e08",
+          "22f7850785f70c7e31f0f35e091bf5a239ea2a849382ff366b3cdca9ec3762e9",
       },
     ],
     [
@@ -3065,7 +3040,7 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
       {
         count: 552,
         sha256:
-          "8b7c3531a1058e39f7876a63acf8554e5b7cd44958bd5f6c9bda4f9fc7ba0204",
+          "732919094726dbf2272d18b2d245dffa3f2571144b481e7b914775916b6d013a",
       },
     ],
     [
@@ -3073,7 +3048,7 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
       {
         count: 593,
         sha256:
-          "60c754b42a71450af235aac2f0b942c4992208f9b6927ce33d597a93765fca76",
+          "6662f6a8dabf2c6836dd64f952946a5e44c657cb361770c8eedb8323b2ddf46c",
       },
     ],
     [
@@ -3081,7 +3056,7 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
       {
         count: 855,
         sha256:
-          "03e0a0791afba2ba8cf54442602c1397d39cfe0ec8f88606280c60efb9c190df",
+          "488073edc43c424cddaffde87e916511780e26639572bfa1a9c31540e7e4077d",
       },
     ],
     [
@@ -3089,7 +3064,7 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
       {
         count: 781,
         sha256:
-          "efb39d12d30601e52acd5e40979990c9e5ad14dc21fd31f8e9554f66a9890bf4",
+          "5120d47f55a587d37b990f4753c568a4e6f4f57dd03674e1a1ffba9c9fbfa6d0",
       },
     ],
     [
@@ -3097,7 +3072,7 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
       {
         count: 887,
         sha256:
-          "a754cf425eae8debfb6cf1214ad92f221a30d26586c4ddb7ae96810f7a1e461d",
+          "a41d43052410c40e47e37b73cc9039471a35c812b7dc778ab44024dbf8e17652",
       },
     ],
     [
@@ -3105,7 +3080,7 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
       {
         count: 889,
         sha256:
-          "0497ce91020b9d15e6d5e0c15c866c16b826c14a483adc146269f295976cc0cd",
+          "e2b0542df47a07903f9af604b6ce9bc6123905cf6a54ed08fbdfb628a2f6c16a",
       },
     ],
     [
@@ -3113,7 +3088,7 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
       {
         count: 1016,
         sha256:
-          "49e448997d8cc87dbf5a812307df3146d923b82967b63c0cfb11328c60a32385",
+          "7a2642c49ca66a33ae5f14f3780df35340be45253a13a16be7c9c55ce5e76ff8",
       },
     ],
     [
@@ -3121,7 +3096,7 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
       {
         count: 1039,
         sha256:
-          "8942ee47814ad42d3eeef5b3fdecbd857ac3ec9c97eb355ccf4cee867314db26",
+          "46a9140f493a9b0c82a38480652fb20426def2cd442eb1eed9a57455912b6b25",
       },
     ],
     [
@@ -3129,7 +3104,7 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
       {
         count: 212,
         sha256:
-          "2e31b6b352623931c9ce443b0621eb149870d367558e471eeb19d6b09a296f83",
+          "72d1a1e9212b99760630e6d991c1db449525135207200d738f9c47c07e4c4b91",
       },
     ],
     [
@@ -3137,7 +3112,7 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
       {
         count: 654,
         sha256:
-          "052d6ce0b3d86e2bea05cb12a1d850be18362e97188c65239167cbaf83ff1776",
+          "1182c3570c5c645a44d0ed75850c50b630cbd6de7e6946ccd1f1f46e4e0b18be",
       },
     ],
     [
@@ -3145,7 +3120,7 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
       {
         count: 231,
         sha256:
-          "56ee8b6f97be9652fdca37005ee03c4b8e7bf8c1691006f77022be147041ea72",
+          "769be6695dcac18f050cc272058bba2be58690b735b6c5f20b79651b0bef6b5d",
       },
     ],
     [
@@ -3153,7 +3128,7 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
       {
         count: 342,
         sha256:
-          "b33e825dfd9a387b8f68ac30f0fbc3720250b94cbeede3f99e5fbe429c723f0e",
+          "2369e3cc89d3b7394492afca15f13c8608fe11eec0f0e38d1ded736e3a1a8915",
       },
     ],
     [
@@ -3161,7 +3136,7 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
       {
         count: 608,
         sha256:
-          "836c139217dc2d41b2535474a3f3499072b50284852ae1f92157b2e2fd720b00",
+          "63a7299cdb14c80e3d348d502b4104180870ed67ecd1e13eeb4fd6e2345c9c17",
       },
     ],
     [
@@ -3169,7 +3144,7 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
       {
         count: 309,
         sha256:
-          "7d9254a7a76ba6842a18f278caea8d9183378f9a2867c083154c9379b7434cd3",
+          "11d7a98c6d8dd1e5f104d878f2ad5b2e817849cfa8936f2cc06f5e7e7b3fcbd3",
       },
     ],
     [
@@ -3177,7 +3152,7 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
       {
         count: 743,
         sha256:
-          "7689285f985aa5a8210e4de676494f4bb9b9d571d226c31e7ea5aafa8f204ec8",
+          "235f383afd82fd31106f3a14804c558fa4ed04622ea40055d8cc629e5e358606",
       },
     ],
     [
@@ -3185,7 +3160,7 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
       {
         count: 230,
         sha256:
-          "70671e731106d62783b9c634d61b4cc6e3fadfdd907086bbcb9a3c30a5bca0ee",
+          "b75bd46e6494e3374416f4c642d5a571a046adfa1d41eed8792c37e4c13327ac",
       },
     ],
     [
@@ -3193,7 +3168,7 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
       {
         count: 319,
         sha256:
-          "d0ff311172dfe4e348c6d5b4cca50af8b57dae7105acec58a92e094acceaa3de",
+          "3d0fa85c0ad997bf33153692f21e3d7c6657e4ab4f2f6d975a5be9bb7fe4f761",
       },
     ],
     [
@@ -3201,7 +3176,7 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
       {
         count: 294,
         sha256:
-          "51ef0ca13d96f5687658736964b89b67f200071c7af39c9c1629c8fe07774c9b",
+          "c498127d45a3f1d0f1fa9c58ff5aa161f8b9c6c7251882ebd2a2f39e62d5d58f",
       },
     ],
     [
@@ -3209,7 +3184,7 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
       {
         count: 158,
         sha256:
-          "dc1b215e8e1e302734dc8caf5452de82503f12eb7cb51a63051d3d3693b5386e",
+          "f2c84c743a9dbfe0d7f084e08ac6a2869ebc06d8c95167889f2cfd824854bcbe",
       },
     ],
   ]);
@@ -3222,7 +3197,6 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
         "version_group_id",
         "game_id",
         "availability_method_id",
-        "scope_operation",
         "notes",
       ],
       compareRowsByColumns([
@@ -3230,7 +3204,6 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
         "form_id",
         "game_id",
         "availability_method_id",
-        "scope_operation",
         "notes",
       ]),
     );
@@ -3239,11 +3212,7 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
     if (!rowsByVersionGroup.has(row.version_group_id))
       rowsByVersionGroup.set(row.version_group_id, []);
     rowsByVersionGroup.get(row.version_group_id).push({
-      row: {
-        ...row,
-        scope_operation: scopeOperation(row),
-        notes: row.notes ?? null,
-      },
+      row: { ...row, notes: row.notes ?? null },
     });
   }
   for (const [versionGroupId, scopedRows] of rowsByVersionGroup.entries()) {
@@ -3333,11 +3302,9 @@ export function assertPokemonAvailabilityGroupRows(context, tableRows) {
     (tableRows.get("reference.version_groups") ?? []).map(({ row }) => row.id),
   );
   const availableKeys = new Set(
-    (tableRows.get("reference.pokemon_availability") ?? [])
-      .filter(({ row }) => row.scope_operation !== "remove")
-      .map(
-        ({ row }) => `${row.version_group_id}/${row.species_id}/${row.form_id}`,
-      ),
+    (tableRows.get("reference.pokemon_availability") ?? []).map(
+      ({ row }) => `${row.version_group_id}/${row.species_id}/${row.form_id}`,
+    ),
   );
   const groupsById = mapRowsByColumn(groups, "id");
   const memberCountByGroupId = new Map();

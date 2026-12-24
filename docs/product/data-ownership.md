@@ -8,25 +8,24 @@ The app should store user intent and meaningful user state. It should derive sum
 
 ## Source Of Truth
 
-| Feature                          | Source of truth                                                 |
-| -------------------------------- | --------------------------------------------------------------- |
-| User profile                     | `public.profiles`                                               |
-| Static Pokémon/game data         | `reference` schema                                              |
-| Story/collectible definitions    | `tracking` schema                                               |
-| Plays                            | `gameplay.mainline_plays`                                       |
-| Play metadata/settings           | `gameplay.mainline_play_settings` and play-owned columns/tables |
-| Current play roster              | User-owned play Pokémon rows with active/reserve state          |
-| Retired/replaced Pokémon history | Play Pokémon lifecycle state plus play events                   |
-| Play Pokedex progress            | Gameplay species progress joined to reference Pokedex entries   |
-| Play collectibles                | Gameplay collectible progress joined to tracking definitions    |
-| Story progress                   | Gameplay tracking progress joined to tracking definitions       |
-| Timeline/journal                 | `gameplay.mainline_play_events` and snapshot tables             |
-| Team snapshots                   | `gameplay.mainline_play_event_team_snapshots`                   |
-| Team plan                        | `planning.mainline_team_plans`                                  |
-| Play plan link                   | `planning.mainline_play_plan_links`                             |
-| Tags                             | User-owned tag tables and join tables                           |
-| Backlog/wishlist                 | User-owned game intent tables                                   |
-| Preferences                      | User-owned preference tables                                    |
+| Feature                          | Source of truth                                               |
+| -------------------------------- | ------------------------------------------------------------- |
+| User profile                     | `public.profiles`                                             |
+| Static Pokémon/game data         | `reference` schema                                            |
+| Story/collectible definitions    | `tracking` schema                                             |
+| Plays                            | `gameplay.mainline_plays`                                     |
+| Play metadata/settings           | `gameplay.mainline_plays` columns and play-owned tables       |
+| Current play roster              | User-owned play Pokémon rows with active/reserve state        |
+| Retired/replaced Pokémon history | Play Pokémon lifecycle state plus play events                 |
+| Play Pokedex progress            | Gameplay species progress joined to reference Pokedex entries |
+| Play collectibles                | Gameplay collectible progress joined to tracking definitions  |
+| Story progress                   | Gameplay tracking progress joined to tracking definitions     |
+| Timeline/journal                 | `gameplay.mainline_play_events` and snapshot tables           |
+| Team snapshots                   | `gameplay.mainline_play_event_team_snapshots`                 |
+| Team plan                        | `planning.mainline_team_plans`                                |
+| Play plan link                   | `planning.mainline_play_plan_links`                           |
+| Tags                             | User-owned tag tables and join tables                         |
+| Preferences                      | User-owned preference tables                                  |
 
 ## Where Data Lives
 
@@ -34,7 +33,7 @@ The app should store user intent and meaningful user state. It should derive sum
 above as the source of truth but moves where they live:
 
 - **User-owned tables** (profile, preferences, Plays and everything under them,
-  Plans, tags, rules, backlog and favourites) live on the user's device. The
+  Plans, tags, rules and favourites) live on the user's device. The
   device is the one source of truth for them; nothing else holds a live copy.
 - **`reference` and `tracking`** are the same for everyone. They ship as
   versioned game data files built from the seeds, one per game, and the
@@ -155,9 +154,14 @@ without an explicit product and data decision.
 
 Account deletion is an Auth-owned destructive workflow that must remove the
 Auth identity and allow reviewed foreign-key cascades to remove the profile and
-dependent owner-scoped data, including the account's backups (their rows
-cascade; the operation also removes their files). A client must never delete application rows first
-or report success before Auth identity deletion succeeds. Sign out changes only
+dependent owner-scoped data, including the account's backups (their rows cascade; the operation also removes their files, just before). A
+client must never delete application rows first or report success before Auth
+identity deletion succeeds. Then the account's data leaves the device, as after
+Log out, and the device's own comes back. Another device that
+holds the account's data finds out the next time Voydex is open there online
+(its login ended, or a backup failed) and clears itself the same way. Only a
+recorded deletion does that (`private.deleted_accounts`): a login that ran out,
+or an account that is merely missing, never clears a device. Sign out changes only
 the current session and must not delete user data.
 
 ## Shared System States
@@ -370,7 +374,7 @@ restored if the scope is enabled again. Derived completion recalculates from
 the new active definition; the settings write never rewrites progress to match
 a percentage.
 
-A Play keeps three tracking switches in `gameplay.mainline_play_settings`:
+A Play keeps three tracking switches on its own row (`gameplay.mainline_plays`):
 `story_tracking_enabled`, `pokedex_mode` (`caught_only` or `caught_and_seen`)
 and `collectibles_tracking_enabled`. A new Play copies them from the owner's
 New Play defaults unless New Play's Tracking step changes them. With Story or collectibles

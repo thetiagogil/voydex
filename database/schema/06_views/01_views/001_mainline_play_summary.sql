@@ -127,10 +127,7 @@ SELECT
                     gameplay.mainline_play_pokedex_species_progress
                 WHERE
                     mainline_play_pokedex_species_progress.play_id = mainline_plays.id
-                    AND mainline_play_pokedex_species_progress.is_seen
-                    AND COALESCE(
-                        mainline_play_settings.include_pokedex_in_completion, TRUE
-)
+                    AND mainline_plays.include_pokedex_in_completion
                     AND EXISTS (
                         SELECT
                             1
@@ -144,15 +141,11 @@ SELECT
                                 pokedex.pokedex_kind NOT IN (
                                     'national', 'special'
 )
-                                OR COALESCE(
-                                    mainline_play_settings.include_optional_pokedexes_in_completion, FALSE
-)
+                                OR mainline_plays.include_optional_pokedexes_in_completion
 )
                             AND (
                                 pokedex_entries.is_source_required_for_completion
-                                OR COALESCE(
-                                    mainline_play_settings.include_optional_pokedex_entries_in_completion, TRUE
-)
+                                OR mainline_plays.include_optional_pokedex_entries_in_completion
 )
                             AND (
                                 pokedex.version_group_id = mainline_plays.version_group_id
@@ -178,9 +171,7 @@ SELECT
                         WHERE
                             mainline_play_pokedex_species_progress.play_id = mainline_plays.id
                             AND mainline_play_pokedex_species_progress.is_caught
-                            AND COALESCE(
-                                mainline_play_settings.include_pokedex_in_completion, TRUE
-)
+                            AND mainline_plays.include_pokedex_in_completion
                             AND EXISTS (
                                 SELECT
                                     1
@@ -194,15 +185,11 @@ SELECT
                                         pokedex.pokedex_kind NOT IN (
                                             'national', 'special'
 )
-                                        OR COALESCE(
-                                            mainline_play_settings.include_optional_pokedexes_in_completion, FALSE
-)
+                                        OR mainline_plays.include_optional_pokedexes_in_completion
 )
                                     AND (
                                         pokedex_entries.is_source_required_for_completion
-                                        OR COALESCE(
-                                            mainline_play_settings.include_optional_pokedex_entries_in_completion, TRUE
-)
+                                        OR mainline_plays.include_optional_pokedex_entries_in_completion
 )
                                     AND (
                                         pokedex.version_group_id = mainline_plays.version_group_id
@@ -230,10 +217,9 @@ SELECT
 ) AS timeline_event_count
                         FROM
                             gameplay.mainline_plays
-                        LEFT JOIN gameplay.mainline_play_settings ON mainline_play_settings.play_id = mainline_plays.id
-                        JOIN gameplay.mainline_play_statuses ON mainline_play_statuses.id = mainline_plays.status_id
-                        JOIN reference.games ON games.id = mainline_plays.game_id
-                        JOIN reference.version_groups ON version_groups.id = mainline_plays.version_group_id
-                        JOIN reference.generations ON generations.id = games.generation_id;
+                            JOIN gameplay.mainline_play_statuses ON mainline_play_statuses.id = mainline_plays.status_id
+                            JOIN reference.games ON games.id = mainline_plays.game_id
+                            JOIN reference.version_groups ON version_groups.id = mainline_plays.version_group_id
+                            JOIN reference.generations ON generations.id = games.generation_id;
 
 COMMENT ON VIEW views.mainline_play_summary IS 'Compact play summary rows. Uses security_invoker.';

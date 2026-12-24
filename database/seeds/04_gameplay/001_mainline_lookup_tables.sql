@@ -49,10 +49,3 @@ VALUES
   (4, 'battles', 'Battles', 4),
   (5, 'custom', 'Custom', 5);
 
-INSERT INTO gameplay.user_game_library_statuses (id, slug, name, sort_order)
-VALUES
-  (1, 'want_to_play', 'Want to Play', 1),
-  (2, 'planned', 'Planned', 2),
-  (3, 'playing', 'Playing', 3),
-  (4, 'completed', 'Completed', 4),
-  (5, 'skipped', 'Skipped', 5);
