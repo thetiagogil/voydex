@@ -120,6 +120,11 @@ export const getPhoneBarPage = (
         back: backTo(appRoutes.mainlinePlans, "Planner"),
         title: "Team Planner",
       };
+    case appRoutes.mainlinePlanImport():
+      return {
+        back: backTo(appRoutes.mainlinePlans, "Planner"),
+        title: "Import a team",
+      };
     case appRoutes.mainlinePlans:
       return { title: "Planner" };
     case appRoutes.mainlineSimulator:

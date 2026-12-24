@@ -208,6 +208,7 @@ reference/filter context; they are not currently a required top-level view.
 ```txt
 /                       the front page: #how-it-works, #install
 /privacy, /terms
+/team                   #code: a shared team, open to anyone
 
 /login                  ?next= (Log in only; there is no Sign up for now)
 /forgot-password        ?sent=
@@ -231,6 +232,7 @@ reference/filter context; they are not currently a required top-level view.
   /planner              the Team Planner on a blank Plan: ?vg=
   /plans                Plans
     /plan               ?id= names the Plan, ?vg=
+    /import             #code: saves a shared team as a new Plan, then opens it
   /simulator            the battle simulator: ?version= names the game
   /statistics
   /collection           ?species=
@@ -324,6 +326,8 @@ Plans -> a Plan -> Team Planner
 Planner menu (on a phone, Plans' red bar) -> Simulator (/app/simulator)
 A Play's Team -> Plan -> Follow a Plan, or Plan a team (the Planner on the
   Play's version group)
+A team link (/team#code) -> Import as a Plan -> /app/plans/import#code ->
+  /app/plans/plan?id= (Back returns to the shared team)
 ```
 
 Creating a Play from a Plan is not built. A Play follows at most one Plan; its

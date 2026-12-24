@@ -18,8 +18,6 @@ CREATE TABLE reference.z_move_sources (
 
 CREATE INDEX z_move_sources_z_move_idx ON reference.z_move_sources (z_move_id);
 
-CREATE INDEX z_move_sources_item_idx ON reference.z_move_sources (item_id);
-
 CREATE INDEX z_move_sources_species_form_idx ON reference.z_move_sources (species_id, form_id)
 WHERE
     species_id IS NOT NULL;

@@ -3,6 +3,8 @@ import type {
   MyPlan,
   MyPlanMember,
 } from "@/modules/mainline/features/plans/my-plans/data/my-plans-model";
+import { toPlanMoveSlots } from "@/modules/mainline/features/plans/planner/utils/plan-move-slots";
+import { toPlanGender } from "@/modules/mainline/features/plans/utils/plan-gender";
 import { getGameShortName } from "@/modules/reference/features/games/utils/game-display";
 import { getFormTypeSlugs } from "@/modules/reference/features/pokemon/data/form-type-slugs";
 import { getPokemonFormImageUrl } from "@/modules/reference/features/pokemon/data/pokemon-images";
@@ -21,7 +23,7 @@ export const getMyPlansPageData = async (): Promise<MyPlan[]> => {
     .schema("views")
     .from("mainline_team_plan_summary")
     .select(
-      "game_slug, generation_id, linked_play_count, member_count, status_slug, team_plan_id, team_plan_name, updated_at, version_group_id, version_group_name, version_group_slug",
+      "archived_at, game_id, game_slug, generation_id, linked_play_count, member_count, team_plan_id, team_plan_name, updated_at, version_group_id, version_group_name, version_group_slug",
     )
     .eq("user_id", userId)
     .order("updated_at", { ascending: false });
@@ -43,7 +45,7 @@ export const getMyPlansPageData = async (): Promise<MyPlan[]> => {
     .schema("views")
     .from("mainline_team_plan_detail")
     .select(
-      "slot, target_form_id, target_form_name, target_species_name, target_form_slug, team_plan_id",
+      "ability_id, gender, held_item_id, moves, nature_id, slot, target_form_id, target_form_name, target_species_name, target_form_slug, team_plan_id",
     )
     .in("team_plan_id", planIds)
     .order("slot");
@@ -83,12 +85,17 @@ export const getMyPlansPageData = async (): Promise<MyPlan[]> => {
     const planMembers = members
       .filter((member) => member.team_plan_id === plan.team_plan_id)
       .map((member): MyPlanMember => ({
-        formSlug: member.target_form_slug ?? "",
+        abilityId: member.ability_id,
+        formId: member.target_form_id,
+        gender: toPlanGender(member.gender),
+        heldItemId: member.held_item_id,
         imageUrl: getPokemonFormImageUrl({
           name: member.target_form_name ?? member.target_species_name ?? "",
           slug: member.target_form_slug,
         }),
+        moveIds: toPlanMoveSlots(member.moves),
         name: member.target_species_name ?? "Pokémon",
+        natureId: member.nature_id,
         slot: member.slot ?? 0,
         typeSlugs: getFormTypeSlugs(
           types,
@@ -105,11 +112,12 @@ export const getMyPlansPageData = async (): Promise<MyPlan[]> => {
 
     return [
       {
+        gameId: plan.game_id,
         gameName,
         gameShortName: getGameShortName(gameName),
         gameSlug: plan.game_slug,
         id: plan.team_plan_id,
-        isArchived: plan.status_slug === "archived",
+        isArchived: plan.archived_at !== null,
         linkedPlayCount: plan.linked_play_count ?? 0,
         memberCount: plan.member_count ?? planMembers.length,
         members: planMembers,

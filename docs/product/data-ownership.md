@@ -8,25 +8,24 @@ The app should store user intent and meaningful user state. It should derive sum
 
 ## Source Of Truth
 
-| Feature                          | Source of truth                                                 |
-| -------------------------------- | --------------------------------------------------------------- |
-| User profile                     | `public.profiles`                                               |
-| Static Pokémon/game data         | `reference` schema                                              |
-| Story/collectible definitions    | `tracking` schema                                               |
-| Plays                            | `gameplay.mainline_plays`                                       |
-| Play metadata/settings           | `gameplay.mainline_play_settings` and play-owned columns/tables |
-| Current play roster              | User-owned play Pokémon rows with active/reserve state          |
-| Retired/replaced Pokémon history | Play Pokémon lifecycle state plus play events                   |
-| Play Pokedex progress            | Gameplay species progress joined to reference Pokedex entries   |
-| Play collectibles                | Gameplay collectible progress joined to tracking definitions    |
-| Story progress                   | Gameplay tracking progress joined to tracking definitions       |
-| Timeline/journal                 | `gameplay.mainline_play_events` and snapshot tables             |
-| Team snapshots                   | `gameplay.mainline_play_event_team_snapshots`                   |
-| Team plan                        | `planning.mainline_team_plans`                                  |
-| Play plan link                   | `planning.mainline_play_plan_links`                             |
-| Tags                             | User-owned tag tables and join tables                           |
-| Backlog/wishlist                 | User-owned game intent tables                                   |
-| Preferences                      | User-owned preference tables                                    |
+| Feature                          | Source of truth                                               |
+| -------------------------------- | ------------------------------------------------------------- |
+| User profile                     | `public.profiles`                                             |
+| Static Pokémon/game data         | `reference` schema                                            |
+| Story/collectible definitions    | `tracking` schema                                             |
+| Plays                            | `gameplay.mainline_plays`                                     |
+| Play metadata/settings           | `gameplay.mainline_plays` columns and play-owned tables       |
+| Current play roster              | User-owned play Pokémon rows with active/reserve state        |
+| Retired/replaced Pokémon history | Play Pokémon lifecycle state plus play events                 |
+| Play Pokedex progress            | Gameplay species progress joined to reference Pokedex entries |
+| Play collectibles                | Gameplay collectible progress joined to tracking definitions  |
+| Story progress                   | Gameplay tracking progress joined to tracking definitions     |
+| Timeline/journal                 | `gameplay.mainline_play_events` and snapshot tables           |
+| Team snapshots                   | `gameplay.mainline_play_event_team_snapshots`                 |
+| Team plan                        | `planning.mainline_team_plans`                                |
+| Play plan link                   | `planning.mainline_play_plan_links`                           |
+| Tags                             | User-owned tag tables and join tables                         |
+| Preferences                      | User-owned preference tables                                  |
 
 ## Where Data Lives
 
@@ -34,7 +33,7 @@ The app should store user intent and meaningful user state. It should derive sum
 above as the source of truth but moves where they live:
 
 - **User-owned tables** (profile, preferences, Plays and everything under them,
-  Plans, tags, rules, backlog and favourites) live on the user's device. The
+  Plans, tags, rules and favourites) live on the user's device. The
   device is the one source of truth for them; nothing else holds a live copy.
 - **The Simulator's setups** (#519) are the exception: the one you're on and
   the ones you saved stay in this browser's own storage, one set per trainer.
@@ -128,9 +127,7 @@ and authenticated session truth. `public.profiles` owns the Voydex display
 name, the Pokémon icon (`icon_form_id`, a reference form) and the default
 trainer name a new Play starts with. The columns are nullable, but the app
 never leaves them empty: the trainer step fills them before the app opens
-and Settings refuses to clear them. Its `welcome_completed_at` column is
-left from the Welcome step, which the entry flow removed (#265): nothing
-reads or writes it, and it goes with the next device update to `profiles`.
+and Settings refuses to clear them.
 `public.user_preferences` is the home for global defaults that
 are not play-specific: the New Play defaults (`default_track_story`,
 `default_pokedex_mode`, `default_track_collectibles`), the motion
@@ -145,7 +142,7 @@ next page can say where the link went; it never goes in a URL.
 
 An email change is Auth-owned: Supabase sends a confirmation link and the
 change takes effect once it is opened. Export and Import are for everyone;
-a Plan's share link imports one Plan.
+a team link imports one team, as a new Plan.
 
 Validated authentication destination and action context are temporary
 application state. They are not a second user-owned workflow record and never
@@ -160,9 +157,14 @@ without an explicit product and data decision.
 
 Account deletion is an Auth-owned destructive workflow that must remove the
 Auth identity and allow reviewed foreign-key cascades to remove the profile and
-dependent owner-scoped data, including the account's backups (their rows
-cascade; the operation also removes their files). A client must never delete application rows first
-or report success before Auth identity deletion succeeds. Sign out changes only
+dependent owner-scoped data, including the account's backups (their rows cascade; the operation also removes their files, just before). A
+client must never delete application rows first or report success before Auth
+identity deletion succeeds. Then the account's data leaves the device, as after
+Log out, and the device's own comes back. Another device that
+holds the account's data finds out the next time Voydex is open there online
+(its login ended, or a backup failed) and clears itself the same way. Only a
+recorded deletion does that (`private.deleted_accounts`): a login that ran out,
+or an account that is merely missing, never clears a device. Sign out changes only
 the current session and must not delete user data.
 
 ## Shared System States
@@ -375,7 +377,7 @@ restored if the scope is enabled again. Derived completion recalculates from
 the new active definition; the settings write never rewrites progress to match
 a percentage.
 
-A Play keeps three tracking switches in `gameplay.mainline_play_settings`:
+A Play keeps three tracking switches on its own row (`gameplay.mainline_plays`):
 `story_tracking_enabled`, `pokedex_mode` (`caught_only` or `caught_and_seen`)
 and `collectibles_tracking_enabled`. A new Play copies them from the owner's
 New Play defaults unless New Play's Tracking step changes them. With Story or collectibles
@@ -412,10 +414,7 @@ built (v3), a status change saved from Play Settings' General card also
 appends a status-change moment to History, in the same transaction as the
 save.
 
-`notes` owns durable general Play context. V1 has no next-session reminder. The
-existing `save_notes` column has no accepted V1 consumer and must not be exposed
-accidentally as a second notes field. Its eventual retention, rename, reuse, or
-removal belongs to the later database audit for the deferred bookmark concept.
+`notes` owns durable general Play context. V1 has no next-session reminder.
 
 Rule definitions and rule applications are different facts. Product-owned
 predefined rule definitions are immutable. A user-authored rule definition is
@@ -446,8 +445,8 @@ with their planned moves in one transaction
 Plan is for one version, stored under that game (`is_either_version` false;
 a Plan saved for either version before #381 opens on its group's first
 game), and a Play of either game can follow it. An unsaved new
-Plan lives only in the browser's local storage, and a shared Plan lives only
-in a link's hash; neither is user-owned truth until saved. Following a Plan
+Plan lives only in the browser's local storage, and a shared team lives only
+in a link's hash, which browsers never send to a server; neither is user-owned truth until saved. Following a Plan
 from a Play links it through `link_mainline_team_plan_to_play`, or re-points
 the existing link in one update; the database checks the Plan is yours and
 for the same version group, and the link keeps the Play's own game.

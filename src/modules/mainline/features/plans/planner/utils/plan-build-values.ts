@@ -6,26 +6,34 @@ import type {
 import { toItemOptions } from "@/modules/mainline/shared/components/item-options";
 import { toMoveSlotOptions } from "@/modules/mainline/shared/components/move-slot-select";
 import type {
-  PokemonBuildChoicesState,
-  PokemonBuildValues,
-} from "@/modules/mainline/shared/components/pokemon-build-section";
+  PokemonFieldChoices,
+  PokemonFieldChoicesState,
+} from "@/modules/mainline/shared/components/pokemon-fields";
+import type { PokemonFieldValues } from "@/modules/mainline/shared/types";
+import { emptyPokemonFieldValues } from "@/modules/mainline/shared/utils/pokemon-field-values";
+import {
+  resolveMemberBattle,
+  type MemberBattle,
+} from "@/modules/reference/features/pokemon/data/battle-mechanics";
 
-/* A planned Pokémon's build as the shared build fields hold it. */
-export const toBuildValues = (member: PlanMember): PokemonBuildValues => ({
+/* A planned Pokémon as the shared Pokémon fields hold it. */
+export const toPlanFieldValues = (member: PlanMember): PokemonFieldValues => ({
+  ...emptyPokemonFieldValues,
   abilityId: member.abilityId ? String(member.abilityId) : "",
-  gender: member.gender ?? "any",
+  gender: member.gender ?? "unknown",
   heldItemId: member.heldItemId ? String(member.heldItemId) : "",
   moveIds: member.moveIds.map((moveId) =>
     moveId === null ? "" : String(moveId),
-  ),
+  ) as PokemonFieldValues["moveIds"],
   natureId: member.natureId ? String(member.natureId) : "",
+  notes: member.notes ?? "",
 });
 
 const toId = (value: string) => (value ? Number(value) : null);
 
-/* The build fields' changes as the Plan saves them. */
-export const fromBuildValues = (
-  changes: Partial<PokemonBuildValues>,
+/* The fields' changes as the Plan saves them. */
+export const fromPlanFieldValues = (
+  changes: Partial<PokemonFieldValues>,
 ): Partial<PlanMember> => ({
   ...(changes.abilityId === undefined
     ? {}
@@ -38,22 +46,24 @@ export const fromBuildValues = (
     : { heldItemId: toId(changes.heldItemId) }),
   ...(changes.gender === undefined
     ? {}
-    : { gender: changes.gender === "any" ? null : changes.gender }),
+    : { gender: changes.gender === "unknown" ? null : changes.gender }),
   ...(changes.moveIds === undefined
     ? {}
     : { moveIds: changes.moveIds.map(toId) as PlanMoveSlots }),
+  ...(changes.notes === undefined ? {} : { notes: changes.notes || null }),
 });
 
 /*
- * What the build loads: held items and moves (the form's abilities and the
- * natures come with the Planner, as the build's `known`). A saved move its
- * learnset here no longer lists stays visible.
+ * The fields' lists: the form's abilities and the natures come with the
+ * Planner (`known`), held items and moves load with the sheet. A saved move
+ * its learnset here no longer lists stays visible.
  */
-export const toBuildChoices = (
+export const toPlanFieldChoices = (
   state: PlanMemberOptionsState,
+  known: Pick<PokemonFieldChoices, "abilities" | "natures">,
   savedMoveIds: PlanMember["moveIds"],
-): PokemonBuildChoicesState => {
-  if (state.status !== "ready") return state;
+): PokemonFieldChoicesState => {
+  if (state.status !== "ready") return { ...state, choices: known };
 
   const { heldItems, moves, movesOnDevice } = state.options;
   const savedOnly = savedMoveIds.flatMap((moveId) =>
@@ -64,10 +74,50 @@ export const toBuildChoices = (
 
   return {
     choices: {
+      ...known,
       heldItems: toItemOptions(heldItems, "held"),
       moves: [...toMoveSlotOptions(moves), ...savedOnly],
       movesOnDevice,
     },
     status: "ready",
   };
+};
+
+/*
+ * The battle forms and Z-Moves a planned Pokémon reaches as it is planned.
+ * A Plan is a wish, so one that can Gigantamax is taken to have the Factor.
+ */
+export const getPlanMemberBattle = (
+  member: PlanMember,
+  state: PlanMemberOptionsState,
+): MemberBattle | null => {
+  if (state.status !== "ready" || !state.options.battle) return null;
+
+  const { battle, heldItems, moves } = state.options;
+
+  return resolveMemberBattle({
+    mechanics: battle.mechanics,
+    member: {
+      formId: member.formId,
+      hasGigantamaxFactor: true,
+      heldItem: heldItems.find((item) => item.id === member.heldItemId) ?? null,
+      moves: member.moveIds.flatMap((moveId) => {
+        const move = moves.find((option) => option.id === moveId);
+
+        return move
+          ? [
+              {
+                id: move.id,
+                isStatus: move.damageClass?.toLowerCase() === "status",
+                name: move.name,
+                slug: move.slug,
+                typeId: move.typeId,
+              },
+            ]
+          : [];
+      }),
+      speciesId: member.speciesId,
+    },
+    reference: battle.reference,
+  });
 };

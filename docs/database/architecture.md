@@ -50,8 +50,8 @@ three places:
   below), served by the app itself on Cloudflare, so the files always fit
   the schema of the app that serves them.
 - `database/schema/07_backups` is hosted only: the account backups table,
-  the private `backups` storage bucket, their size caps and the keep-awake
-  ping function. The device schema leaves it out
+  the private `backups` storage bucket, their size caps, the
+  account deletion functions, the ids of deleted accounts and the keep-awake ping function. The device schema leaves it out
   (`stripHostedOnly` in `scripts/database/device-schema.mjs`).
 - Your tables (`public` profiles, preferences and tags, `gameplay`,
   `planning` and the `mainline_` views) carry no row security, and the API
@@ -95,11 +95,29 @@ three places:
   the device opens when one was never looked at, or was empty then and has
   rows now. Everyday saves don't need it.
 - The database runs in a worker (`local-db-worker.ts`) stored in IndexedDB as
-  `/pglite/voydex`; one tab leads and the others send their queries to it.
+  `/pglite/voydex-pg19`; one tab leads and the others send their queries to
+  it. A database that can't start says so on screen
+  (`worker-start.ts`), never a start screen that stays.
 - PGlite's file system bundle (`pglite.data`, 6 MB, which the host sends
   uncompressed) is read from a gzipped copy the build writes to
   `/local-db/engine/` (`scripts/database/pglite-bundle.mjs`, about 2 MB),
   named by its content so browsers keep it.
+- **A PGlite with a newer Postgres can't open the files an older one left**,
+  so the app brings the older one along (`pglite-postgres-18`, PGlite 0.5)
+  and moves the data once, on the first visit after the update
+  (`carry-device.ts`). The older library brings its database (`/pglite/voydex`)
+  up to the app's schema and reads every table out as text, then the newer one
+  takes it all in, in one transaction (`carry-data.ts`): your data, the game
+  data and the device's own notes, with nothing downloaded again. The older
+  database is kept until a later visit finds the new one complete. When the
+  move fails, the older one stays as it was and the screen offers Try again
+  and a backup file, then a fresh start once you have the file.
+- **Updating PGlite:** Dependabot leaves it alone. `local-db-engine.test.ts`
+  fails when the installed one no longer opens the files its database name
+  stands for. Then the PGlite people have becomes the older one, the new one
+  gets a database name of its own, and `e2e/app/older-device.spec.ts` checks the
+  move in a browser. Remove an older PGlite only when nobody can still have its
+  data.
 - Saves answer before they reach IndexedDB (relaxed durability), so they feel
   instant; the worker writes them right after, through one queue
   (`durable-writes.ts`). `notifyLocalSave` redraws the screen at once, then
@@ -195,7 +213,7 @@ added: true, reason }`). Every release ships the whole list in
   that only marks progress goes (the tables in
   `src/platform/local-db/id-change-drops.json`: ticked milestones,
   decisions, collectibles, Pokédex marks, move slots, content scopes,
-  chosen rules, favourites, library games, rules in a set). A Play, Pokémon or History moment never goes.
+  chosen rules, favourites, rules in a set). A Play, Pokémon or History moment never goes.
 - **Added** (a new milestone that counts): a Play already past it gets it
   ticked, with no notes and no History moment, so a finished Play stays
   complete. Past it means a later milestone that counts, of the same
@@ -280,7 +298,8 @@ starts it from the device gate.
 `npm run codex:build` (`scripts/codex/build-codex-data.mts`, run with `tsx`,
 about 35 seconds after `game-data:build`) installs every game data file into
 an in-memory device database, exactly as a device would, runs the Codex's
-`server/` readers (and the Team Planner's, `planner-files-build.ts`) over it
+`server/` readers (and the Team Planner's and a shared team's, `planner-files-build.ts` and
+`shared-team-file-build.ts`) over it
 and writes one gzipped JSON file per page to `public/codex-data/` (ignored by
 Git). The Codex pages, every game picker and the Team Planner download their
 file in the browser; no page reads a database for game data it only shows.
@@ -297,6 +316,7 @@ file in the browser; no page reads a database for game data it only shows.
 | `game-catalogue.json.gz`          | The game pickers' catalogue (New Play, Home, Collection)              |
 | `planner.json.gz`                 | The games a Plan can be for, and the base group each address opens    |
 | `planner/<group>.json.gz`         | The Team Planner's Pokémon of a base version group and its expansions |
+| `shared-team.json.gz`             | The names, types and moves a team link's ids stand for, in every game |
 
 - Image addresses depend on where the app runs, so a file keeps them as
   `voydex-asset:/…` paths and reading it fills in the app's own assets site
@@ -356,7 +376,7 @@ schema change freely; the first `--release` is run at launch.
 | `public`    | Profiles, preferences and tags (device); `user_backups` (hosted)             | Backups: owner only         |
 | `reference` | Games, Pokémon identity/mechanics, availability, learnsets, and Pokedex data | Client read-only            |
 | `tracking`  | Story, milestone, collectible, decision, and snapshot definitions            | Client read-only            |
-| `gameplay`  | Plays, teams, progress, timeline, history, rules, and backlog                | None (device only)          |
+| `gameplay`  | Plays, teams, progress, timeline, history, and rules                         | None (device only)          |
 | `planning`  | Reusable plans and plan-to-play realization                                  | None (device only)          |
 | `views`     | App-facing derived read models                                               | `reference_resolved_` only  |
 | `private`   | Internal triggers and validation helpers                                     | Not exposed to client roles |

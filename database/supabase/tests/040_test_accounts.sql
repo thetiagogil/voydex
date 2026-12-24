@@ -6,7 +6,7 @@ CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 BEGIN;
 SET LOCAL search_path = extensions, public;
 SELECT
-    plan (61);
+    plan (57);
 -- Accounts
 SELECT
     IS ((
@@ -37,8 +37,7 @@ SELECT
             WHERE
                 id = md5('voydex-test:account:new')::uuid
                 AND display_name IS NULL
-                AND default_trainer_name IS NULL
-                AND welcome_completed_at IS NULL),
+                AND default_trainer_name IS NULL),
             1::bigint,
             'New trainer has an empty profile');
 SELECT
@@ -74,10 +73,9 @@ SELECT
             WHERE
                 id <> md5('voydex-test:account:new')::uuid
                 AND display_name IS NOT NULL
-                AND icon_form_id IS NOT NULL
-                AND welcome_completed_at IS NOT NULL),
+                AND icon_form_id IS NOT NULL),
             6::bigint,
-            'every other account has a named trainer who has seen Welcome');
+            'every other account has a named trainer with an icon');
 -- Every Pokémon is in its game, with four moves it learns there.
 SELECT
     IS ((
@@ -234,23 +232,6 @@ SELECT
                     users.email) AS per_account),
             'every:5,journey:3,long:151,plans:6,specialist:8,trainer:1',
             'every account with Plays has favourite Pokémon');
-SELECT
-    IS ((
-            SELECT
-                string_agg(account_key || ':' || game_count, ',' ORDER BY account_key)
-            FROM (
-                SELECT
-                    split_part(users.email, '@', 1) AS account_key,
-                    COUNT(*) AS game_count
-                FROM
-                    gameplay.user_game_library_entries
-                    JOIN auth.users ON users.id = user_game_library_entries.user_id
-                WHERE
-                    users.email LIKE '%@voydex.test'
-                GROUP BY
-                    users.email) AS per_account),
-            'every:38,journey:5,long:38,plans:5,specialist:4',
-            'five accounts keep a Games library, Pokémon Trainer none');
 -- One journey
 SELECT
     IS ((
@@ -337,25 +318,18 @@ SELECT
                         SELECT
                             1
                         FROM
-                            gameplay.mainline_play_settings
+                            gameplay.mainline_play_pokemon
                         WHERE
                             play_id = mainline_plays.id)
                         OR EXISTS (
                             SELECT
                                 1
                             FROM
-                                gameplay.mainline_play_pokemon
+                                gameplay.mainline_play_events
                             WHERE
-                                play_id = mainline_plays.id)
-                            OR EXISTS (
-                                SELECT
-                                    1
-                                FROM
-                                    gameplay.mainline_play_events
-                                WHERE
-                                    play_id = mainline_plays.id))),
-                        0::bigint,
-                        'Every game''s blank Plays hold nothing');
+                                play_id = mainline_plays.id))),
+                    0::bigint,
+                    'Every game''s blank Plays hold nothing');
 SELECT
     IS ((
             SELECT
@@ -433,47 +407,17 @@ SELECT
                 AND completion.overall_completion_percent BETWEEN 85 AND 99.99),
             4::bigint,
             'Postgame Plays stay short of 100%');
-SELECT
-    IS ((
-            SELECT
-                COUNT(DISTINCT library_status_id)
-            FROM
-                gameplay.user_game_library_entries
-            WHERE
-                user_id = md5('voydex-test:account:every')::uuid),
-            5::bigint,
-            'Every game''s Games library uses every status');
-SELECT
-    IS ((
-            SELECT
-                COUNT(*)
-            FROM
-                gameplay.user_game_library_entries
-            WHERE
-                user_id = md5('voydex-test:account:every')::uuid),
-            (
-                SELECT
-                    COUNT(*)
-                FROM
-                    reference.games),
-                'Every game has every game in its library');
 -- Plans
 SELECT
     IS ((
             SELECT
-                string_agg(status_id::text || ':' || count::text, ',' ORDER BY status_id)
-            FROM (
-                SELECT
-                    status_id,
-                    COUNT(*)
-                FROM
-                    planning.mainline_team_plans
-                WHERE
-                    user_id = md5('voydex-test:account:plans')::uuid
-                GROUP BY
-                    status_id) AS statuses),
-            '1:2,2:2,3:2',
-            'Plans has two Draft, two Active and two Archived Plans');
+                COUNT(*) FILTER (WHERE archived_at IS NULL)::text || ':' || COUNT(*) FILTER (WHERE archived_at IS NOT NULL)::text
+            FROM
+                planning.mainline_team_plans
+            WHERE
+                user_id = md5('voydex-test:account:plans')::uuid),
+            '4:2',
+            'Plans has four Plans in use and two archived');
 SELECT
     IS ((
             SELECT
@@ -793,7 +737,7 @@ SELECT
                             ('long')) AS accounts (account_key) ON public.tags.user_id = md5('voydex-test:account:' || accounts.account_key)::uuid
                     GROUP BY
                         accounts.account_key) AS counts),
-                'every:7,journey:3,long:12',
+                'every:7,journey:2,long:12',
                 'One journey, Every game and Long and full have their own tags');
 SELECT
     IS ((
@@ -809,24 +753,9 @@ SELECT
                     FROM
                         gameplay.mainline_play_tags
                     WHERE
-                        tag_id = tags.id)
-                    AND NOT EXISTS (
-                        SELECT
-                            1
-                        FROM
-                            gameplay.mainline_play_pokemon_tags
-                        WHERE
-                            tag_id = tags.id)),
-                    0::bigint,
-                    'every tag is on a Play or a Pokémon');
-SELECT
-    IS ((
-            SELECT
-                COUNT(DISTINCT user_id)
-            FROM
-                gameplay.mainline_play_pokemon_tags),
-            3::bigint,
-            'One journey, Every game and Long and full each tag a Pokémon');
+                        tag_id = tags.id)),
+                0::bigint,
+                'every tag is on a Play');
 SELECT
     IS ((
             SELECT

@@ -71,6 +71,10 @@ const appPages = [
   "/app/settings",
 ] as const;
 
+/* Shield: six Pokémon with their moves, four with nicknames. */
+const sharedTeamPath =
+  "/team#AfEg9QXyXY7Uukq0-Q4QauOAM6CxhhALiCdhBIIKCHhiQSUBeA_gXeEbAuIIKGahDwK2A0hmILkDCgxwJU2lyIFRhbG9uAyo3sLm6PIAAy03t7ayuQAAaW6sWBJh4QZOBEpvaEBqDHwItl9Qh6Qa6BDmwZ0JeDKQHcmNLhWQZOA8MwokQQQA";
+
 /* A Play's views, after `/app/plays/play`. */
 const playViews = [
   "",
@@ -102,6 +106,9 @@ test.describe("Every page is accessible", () => {
       "/forgot-password",
       "/reset-password",
       "/offline",
+      /* A shared team of six with moves and nicknames, and a broken link. */
+      sharedTeamPath,
+      "/team#broken",
     ]);
   });
 

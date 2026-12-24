@@ -250,14 +250,14 @@ eligible_species AS (
     pokedex_entries.species_id
   FROM
     play_scopes
-    JOIN gameplay.mainline_play_settings ON mainline_play_settings.play_id = play_scopes.play_id
+    JOIN gameplay.mainline_plays ON mainline_plays.id = play_scopes.play_id
     JOIN reference.pokedex ON pokedex.version_group_id = play_scopes.version_group_id
     JOIN reference.pokedex_entries ON pokedex_entries.pokedex_id = pokedex.id
   WHERE
-    mainline_play_settings.include_pokedex_in_completion
+    mainline_plays.include_pokedex_in_completion
     AND pokedex.is_completion_relevant
-    AND (pokedex.pokedex_kind NOT IN ('national', 'special') OR mainline_play_settings.include_optional_pokedexes_in_completion)
-    AND (pokedex_entries.is_source_required_for_completion OR mainline_play_settings.include_optional_pokedex_entries_in_completion)
+    AND (pokedex.pokedex_kind NOT IN ('national', 'special') OR mainline_plays.include_optional_pokedexes_in_completion)
+    AND (pokedex_entries.is_source_required_for_completion OR mainline_plays.include_optional_pokedex_entries_in_completion)
 ),
 ranked_species AS (
   SELECT
@@ -269,7 +269,6 @@ ranked_species AS (
 INSERT INTO gameplay.mainline_play_pokedex_species_progress (
   play_id,
   species_id,
-  is_seen,
   is_caught,
   seen_at,
   caught_at
@@ -277,7 +276,6 @@ INSERT INTO gameplay.mainline_play_pokedex_species_progress (
 SELECT
   play_id,
   species_id,
-  TRUE,
   species_rank <= CEIL(species_count * caught_ratio),
   '2025-02-01 12:00:00+00'::timestamptz + (species_rank || ' hours')::interval,
   CASE WHEN species_rank <= CEIL(species_count * caught_ratio) THEN '2025-02-02 12:00:00+00'::timestamptz + (species_rank || ' hours')::interval ELSE NULL END

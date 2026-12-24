@@ -2,7 +2,6 @@
 
 import { useOptimistic, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { toast } from "sonner";
 
 import { appRoutes } from "@/config/routes";
 import type { MainlinePlayTeamRosterData } from "@/modules/mainline/features/plays/hub/types";
@@ -11,6 +10,7 @@ import { useBottomSheetLayout } from "@/shared/hooks/use-bottom-sheet-layout";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
 import { useStoredChoice } from "@/shared/hooks/use-stored-choice";
 import { getPlayTeamMemberName } from "@/modules/mainline/features/plays/shared/utils/play-team-member-display";
+import type { TeamView } from "@/modules/mainline/shared/components/team-view-switch";
 import { ListWithPanel } from "@/shared/components/surfaces/list-with-panel";
 import { toPlayMomentContext } from "@/modules/mainline/features/plays/shared/data/play-moment-record";
 
@@ -20,11 +20,14 @@ import {
   type AddPokemonPreset,
 } from "@/modules/mainline/features/plays/shared/components/add-pokemon-sheet";
 import type { AddPokemonPlacement } from "@/modules/mainline/features/plays/shared/components/add-pokemon-details-step";
+import { toastReport } from "./client/use-sheet-change-report";
 import type { ChangeReport } from "./data/team-member-quick-edit";
-import { TeamMemberQuickSheet } from "./sections/quick-sheet/team-member-quick-sheet";
+import {
+  TeamMemberSheet,
+  type TeamMemberSheetState,
+} from "./sections/member-sheet/team-member-sheet";
 import { TeamPastMembers } from "./sections/roster/team-past-members";
 import { canEditTeamMember } from "./sections/selected-pokemon/team-member-model";
-import { TeamMemberEditorSheet } from "./sections/editor/team-member-editor-sheet";
 import { TeamRosterHead } from "./sections/roster/team-roster-head";
 import {
   formatTeamRosterSummary,
@@ -33,18 +36,16 @@ import {
   getMemberRuleWarnings,
   getTeamRosterSummary,
   teamRosterViews,
-  type TeamRosterView,
 } from "./sections/roster/team-roster-model";
 import {
   TeamRosterGroupHead,
   TeamRosterSection,
 } from "./sections/roster/team-roster-section";
+import { TeamRosterShare } from "./sections/roster/team-roster-share";
 import {
   TeamMemberDetail,
   TeamRosterStart,
 } from "./sections/selected-pokemon/team-member-detail";
-import { TeamMemberDetailSheet } from "./sections/selected-pokemon/team-member-detail-sheet";
-import { battleFormMechanics } from "@/modules/reference/features/pokemon/data/battle-mechanics";
 
 import { moveMainlinePlayPokemonAction } from "./client/team-member-mutation-actions";
 import {
@@ -52,16 +53,6 @@ import {
   describeRosterMove,
   getRosterMove,
 } from "@/modules/mainline/features/plays/shared/utils/roster-moves";
-
-/* A change said in a toast, its Undo as the toast's action. */
-const toastReport: ChangeReport = {
-  failed: (message) => toast.error(message),
-  saved: (message, undo) =>
-    toast.success(
-      message,
-      undo ? { action: { label: "Undo", onClick: undo } } : undefined,
-    ),
-};
 
 type MainlinePlayTeamRosterProps = {
   /*
@@ -78,11 +69,12 @@ type MainlinePlayTeamRosterProps = {
 /*
  * The Roster, as v3 draws it: the page head with Add Pokémon, the Active
  * team and the Reserve as cards, and the selected Pokémon's profile
- * beside them (a bottom sheet on phones and tablets). Edit opens the
- * editor; Add Pokémon and Replace share one species picker. A Pokémon moves
- * by dragging it onto another slot (at once) or from the editor's Slot (on
- * Save), and the roster redraws at once while the move saves. The compact
- * view writes every Pokémon out on its own wide card instead, with no panel.
+ * beside them. Its one sheet (`TeamMemberSheet`) edits it, and shows its
+ * profile where there is no room beside the roster; Add Pokémon and Replace
+ * share one species picker. A Pokémon moves by dragging it onto another
+ * slot (at once) or from the sheet, and the roster redraws at once while
+ * the move saves. The compact view writes every Pokémon out on its own wide
+ * card instead, with no panel, so its sheet shows the profile there too.
  */
 export const MainlinePlayTeamRoster = ({
   addRequest = null,
@@ -103,24 +95,22 @@ export const MainlinePlayTeamRoster = ({
   const [selectedMemberId, setSelectedMemberId] = useState<string | null>(
     defaultMember?.play_pokemon_id ?? null,
   );
-  /* A Pokémon named by the link opens straight away in the phone sheet. */
-  const [mobileDetailOpen, setMobileDetailOpen] = useState(
+  /* A Pokémon named by the link opens its sheet straight away. */
+  const [sheetOpen, setSheetOpen] = useState(
     Boolean(
       initialPokemonId && defaultMember?.play_pokemon_id === initialPokemonId,
     ),
   );
-  /*
-   * On a phone a Pokémon of yours opens its sheet of quick edits; its
-   * profile (`profile`) is for its battle forms, and for one that has left.
-   */
-  const [phoneSheet, setPhoneSheet] = useState<"edit" | "profile">("edit");
+  /* What its sheet was asked to show; null for what the screen opens on. */
+  const [askedState, setAskedState] = useState<TeamMemberSheetState | null>(
+    null,
+  );
   const [pickerOpen, setPickerOpen] = useState(Boolean(addRequest));
   const [pickerPlacement, setPickerPlacement] =
     useState<AddPokemonPlacement | null>(null);
   const [pickerMode, setPickerMode] = useState<AddPokemonMode>({
     kind: "add",
   });
-  const [editorOpen, setEditorOpen] = useState(false);
   const usesDetailSheet = useBottomSheetLayout();
   const isPhone = useIsMobile();
   const [storedView, storeView] = useStoredChoice(
@@ -160,24 +150,27 @@ export const MainlinePlayTeamRoster = ({
     ]),
   );
 
-  /* What the phone shows of the selected Pokémon. */
-  const phoneView =
+  /*
+   * A phone opens a Pokémon of yours to edit, a tablet to view; one that
+   * has left is only viewed.
+   */
+  const sheetState: TeamMemberSheetState =
     selectedMember && canEditTeamMember(selectedMember)
-      ? phoneSheet
-      : "profile";
+      ? (askedState ?? (isPhone ? "edit" : "view"))
+      : "view";
 
   const selectMember = (member: MainlinePlayTeamMember) => {
     setSelectedMemberId(member.play_pokemon_id);
-    setPhoneSheet("edit");
+    setAskedState(null);
 
     if (opensInSheet) {
-      setMobileDetailOpen(true);
+      setSheetOpen(true);
     }
   };
 
   /* A sheet left open behind the panel never pops up with the new view. */
-  const changeView = (view: TeamRosterView) => {
-    setMobileDetailOpen(false);
+  const changeView = (view: TeamView) => {
+    setSheetOpen(false);
     storeView(view);
   };
 
@@ -206,7 +199,7 @@ export const MainlinePlayTeamRoster = ({
   };
 
   /*
-   * A drop, the editor's Slot once saved, or the phone sheet's Move; its
+   * A drop, the form's Slot once saved, or the phone sheet's Move; its
    * Undo (in the toast, or the sheet's footer) moves it back.
    */
   const moveMember = (
@@ -251,20 +244,13 @@ export const MainlinePlayTeamRoster = ({
     setPickerOpen(true);
   };
 
-  /* A phone edits in its own sheet; wider screens open the editor. */
   const openEditor = () => {
-    if (isPhone) {
-      setPhoneSheet("edit");
-      return;
-    }
-
-    setMobileDetailOpen(false);
-    setEditorOpen(true);
+    setAskedState("edit");
+    setSheetOpen(true);
   };
 
   const openReplace = (member: MainlinePlayTeamMember) => {
-    setEditorOpen(false);
-    setMobileDetailOpen(false);
+    setSheetOpen(false);
     setPickerMode({
       kind: "replace",
       name: getPlayTeamMemberName(member),
@@ -286,10 +272,7 @@ export const MainlinePlayTeamRoster = ({
     pickerMode,
   );
 
-  const canGigantamax =
-    selectedBattle?.forms.some(
-      (form) => form.mechanic === battleFormMechanics.dynamax,
-    ) ?? false;
+  const share = <TeamRosterShare gameId={data.play.game_id} roster={roster} />;
 
   return (
     <div className="grid min-w-0 gap-6 md:gap-8">
@@ -301,6 +284,7 @@ export const MainlinePlayTeamRoster = ({
           canAdd={summary.activeCount < 6 || summary.reserveCount < 6}
           onAdd={() => openAdd()}
           onViewChange={changeView}
+          share={share}
           view={hasPokemon ? storedView : null}
           summary={formatTeamRosterSummary(summary)}
         />
@@ -308,7 +292,11 @@ export const MainlinePlayTeamRoster = ({
 
       <ListWithPanel
         head={
-          <TeamRosterGroupHead count={summary.activeCount} group="active" />
+          <TeamRosterGroupHead
+            action={isPhone ? share : null}
+            count={summary.activeCount}
+            group="active"
+          />
         }
         list={
           <>
@@ -322,7 +310,7 @@ export const MainlinePlayTeamRoster = ({
               onMove={moveMember}
               roster={roster}
               selectedMemberId={
-                isPhone || (isCompact && !mobileDetailOpen && !editorOpen)
+                isPhone || (isCompact && !sheetOpen)
                   ? null
                   : (selectedMember?.play_pokemon_id ?? null)
               }
@@ -357,65 +345,25 @@ export const MainlinePlayTeamRoster = ({
         }
       />
 
-      {/*
-       * Only where no panel stands beside the roster (a narrow window, the
-       * compact view): widen the window and the panel takes over.
-       * A phone opens it for battle forms and for one that has left.
-       */}
-      <TeamMemberDetailSheet
-        battle={selectedBattle}
-        mechanics={mechanics}
-        member={selectedMember}
-        onEdit={openEditor}
-        open={
-          mobileDetailOpen && (isPhone ? phoneView === "profile" : opensInSheet)
-        }
-        moments={selectedMoments}
-        onOpenChange={setMobileDetailOpen}
-        versionGroupSlug={versionGroupSlug}
-        warnings={selectedWarnings}
-      />
-
-      {isPhone &&
-      selectedMember?.play_pokemon_id &&
-      canEditTeamMember(selectedMember) ? (
-        <TeamMemberQuickSheet
-          key={`quick-${selectedMember.play_pokemon_id}`}
-          battleForms={
-            selectedBattle?.forms.length
-              ? "Battle forms"
-              : selectedBattle?.zCrystal
-                ? "Z-Moves"
-                : null
-          }
-          canGigantamax={canGigantamax}
+      {selectedMember?.play_pokemon_id ? (
+        <TeamMemberSheet
+          key={sheetKeys.member}
+          battle={selectedBattle}
           mechanics={mechanics}
           member={selectedMember}
           moments={selectedMoments}
           onMove={moveMember}
-          onOpenChange={setMobileDetailOpen}
+          onOpenChange={setSheetOpen}
           onReplace={() => openReplace(selectedMember)}
-          onShowBattleForms={() => setPhoneSheet("profile")}
-          open={mobileDetailOpen && phoneView === "edit"}
+          onStateChange={setAskedState}
+          /* Widen the window and the panel takes its view over. */
+          open={sheetOpen && (sheetState === "edit" || opensInSheet)}
           playId={playId}
           roster={roster}
+          savesAtOnce={isPhone}
+          state={sheetState}
           versionGroupSlug={versionGroupSlug}
           warnings={selectedWarnings}
-        />
-      ) : null}
-
-      {!isPhone && selectedMember?.play_pokemon_id ? (
-        <TeamMemberEditorSheet
-          key={sheetKeys.editor}
-          canGigantamax={canGigantamax}
-          mechanics={mechanics}
-          member={selectedMember}
-          onMove={moveMember}
-          open={editorOpen}
-          onOpenChange={setEditorOpen}
-          onReplace={() => openReplace(selectedMember)}
-          playId={playId}
-          roster={roster}
         />
       ) : null}
 

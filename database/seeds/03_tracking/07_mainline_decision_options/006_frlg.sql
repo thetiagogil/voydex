@@ -12,6 +12,7 @@
 -- ============================================================================
 
 INSERT INTO tracking.mainline_milestone_decision_options (
+  id,
   milestone_id,
   slug,
   label,
@@ -22,16 +23,16 @@ INSERT INTO tracking.mainline_milestone_decision_options (
   sort_order
 ) VALUES
   -- Choose Starter -> Bulbasaur
-  (60001, 'bulbasaur', 'Bulbasaur', 'Choose Bulbasaur as the first partner Pokémon.', 1, 100, NULL, 1),
+  (6000101, 60001, 'bulbasaur', 'Bulbasaur', 'Choose Bulbasaur as the first partner Pokémon.', 1, 100, NULL, 1),
   -- Choose Starter -> Charmander
-  (60001, 'charmander', 'Charmander', 'Choose Charmander as the first partner Pokémon.', 4, 400, NULL, 2),
+  (6000102, 60001, 'charmander', 'Charmander', 'Choose Charmander as the first partner Pokémon.', 4, 400, NULL, 2),
   -- Choose Starter -> Squirtle
-  (60001, 'squirtle', 'Squirtle', 'Choose Squirtle as the first partner Pokémon.', 7, 700, NULL, 3),
+  (6000103, 60001, 'squirtle', 'Squirtle', 'Choose Squirtle as the first partner Pokémon.', 7, 700, NULL, 3),
   -- Fossil Choice -> Helix Fossil
-  (60004, 'helix-fossil', 'Helix Fossil (Omanyte)', 'Choose the Helix Fossil, which restores into Omanyte.', 138, 13800, 153, 1),
+  (6000401, 60004, 'helix-fossil', 'Helix Fossil (Omanyte)', 'Choose the Helix Fossil, which restores into Omanyte.', 138, 13800, 153, 1),
   -- Fossil Choice -> Dome Fossil
-  (60004, 'dome-fossil', 'Dome Fossil (Kabuto)', 'Choose the Dome Fossil, which restores into Kabuto.', 140, 14000, 154, 2),
+  (6000402, 60004, 'dome-fossil', 'Dome Fossil (Kabuto)', 'Choose the Dome Fossil, which restores into Kabuto.', 140, 14000, 154, 2),
   -- Fighting Dojo Choice -> Hitmonlee
-  (60010, 'hitmonlee', 'Hitmonlee', 'Choose Hitmonlee as the Fighting Dojo prize Pokémon.', 106, 10600, NULL, 1),
+  (6001001, 60010, 'hitmonlee', 'Hitmonlee', 'Choose Hitmonlee as the Fighting Dojo prize Pokémon.', 106, 10600, NULL, 1),
   -- Fighting Dojo Choice -> Hitmonchan
-  (60010, 'hitmonchan', 'Hitmonchan', 'Choose Hitmonchan as the Fighting Dojo prize Pokémon.', 107, 10700, NULL, 2);
+  (6001002, 60010, 'hitmonchan', 'Hitmonchan', 'Choose Hitmonchan as the Fighting Dojo prize Pokémon.', 107, 10700, NULL, 2);

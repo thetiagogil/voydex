@@ -8,12 +8,10 @@ CREATE TABLE reference.item_availability (
     version_group_id integer NOT NULL REFERENCES reference.version_groups (id) ON UPDATE CASCADE ON DELETE RESTRICT,
     game_id integer,
     availability_method_id integer REFERENCES reference.availability_methods (id) ON UPDATE CASCADE ON DELETE RESTRICT,
-    scope_operation text NOT NULL DEFAULT 'add',
     notes text,
     created_at timestamptz NOT NULL DEFAULT NOW(),
     CONSTRAINT item_availability_id_positive_check CHECK (id > 0),
     CONSTRAINT item_availability_game_scope_fkey FOREIGN KEY (game_id, version_group_id) REFERENCES reference.game_content_scopes (game_id, version_group_id) ON UPDATE CASCADE ON DELETE RESTRICT,
-    CONSTRAINT item_availability_scope_operation_check CHECK (scope_operation IN ('add', 'override', 'remove')),
     CONSTRAINT item_availability_notes_length_check CHECK (notes IS NULL OR CHAR_LENGTH(BTRIM(notes)) BETWEEN 1 AND 1000)
 );
 
@@ -40,5 +38,3 @@ COMMENT ON TABLE reference.item_availability IS 'Item availability delta rows fo
 COMMENT ON COLUMN reference.item_availability.availability_method_id IS 'Optional because item-specific acquisition method taxonomy is intentionally not fully modeled yet.';
 
 COMMENT ON COLUMN reference.item_availability.game_id IS 'Nullable for version-group-wide availability. When set, the game must be mapped to the same content scope.';
-
-COMMENT ON COLUMN reference.item_availability.scope_operation IS 'Cumulative content-scope operation. add is the normal positive row; override/remove are reserved for source changes that supersede earlier scopes.';

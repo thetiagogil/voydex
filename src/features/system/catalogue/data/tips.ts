@@ -25,7 +25,10 @@ export const tips: CatalogueFamily = {
       job: "A bare name or short reason on hover and focus",
       also: ["tooltip"],
       names: ["IconTip"],
-      options: ["A white tag"],
+      options: [
+        "A white tag",
+        "`keys` adds the quick key that does the same, each key drawn as one after the label",
+      ],
       phone:
         "Hover and focus only, so a touch screen doesn't show it. The trigger keeps its own name.",
       never: ["`title` (`design:check` fails on it)"],

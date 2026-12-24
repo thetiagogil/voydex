@@ -180,7 +180,7 @@ test.describe("Team Planner", () => {
     await expect(game).toHaveAccessibleName("Game: Sword");
   });
 
-  test("shares a readable link that opens as a new Plan on its version", async ({
+  test("opens an older readable link as a new Plan on its version", async ({
     page,
   }) => {
     await page.goto("/app/planner?version=shield&team=corviknight,pikachu");
@@ -194,11 +194,11 @@ test.describe("Team Planner", () => {
     ).toBeVisible();
     await expect(page).toHaveURL("/app/planner?version=shield");
 
-    /* A new Plan shares the same link, read as it is. */
+    /* A new Plan shares as a team link, 12 characters for two Pokémon. */
     await page.getByRole("button", { name: "Share" }).click();
     const dialog = page.getByRole("dialog", { name: "Share or import a Plan" });
     await expect(dialog.getByRole("textbox", { name: "Export" })).toHaveValue(
-      /\/app\/planner\?version=shield&team=corviknight,pikachu$/,
+      /\/team#[\w-]{12}$/,
     );
   });
 
@@ -682,7 +682,9 @@ test.describe("Team Planner", () => {
       .fill("ponyta");
     await picker.getByRole("button", { name: /^Ponyta,/ }).click();
     const details = page.getByRole("dialog", { name: "Ponyta" });
-    await details.getByRole("spinbutton", { name: "Level" }).fill("20");
+    await details
+      .getByRole("spinbutton", { exact: true, name: "Level" })
+      .fill("20");
     const added = waitForAction(page);
     await details.getByRole("button", { name: "Add Ponyta" }).click();
     await added;
@@ -978,7 +980,6 @@ test.describe("Team Planner", () => {
     const move = sheet.getByRole("button", { name: "Move", exact: true });
     if (await move.isVisible()) await move.click();
 
-    await sheet.getByRole("button", { name: /^Add build details/ }).click();
     await expect(sheet.getByRole("combobox", { name: /^Move 4/ })).toBeAttached(
       forTheAnswer,
     );
@@ -1017,7 +1018,7 @@ test.describe("Team Planner", () => {
       [
         boxOf("Ability", "combobox"),
         boxOf("Nature", "combobox"),
-        boxOf("Gender", "group"),
+        boxOf("Gender", "combobox"),
         boxOf("Held item", "combobox"),
         boxOf(/^Move 1/, "combobox"),
         boxOf(/^Move 2/, "combobox"),

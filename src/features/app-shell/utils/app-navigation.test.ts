@@ -200,6 +200,10 @@ describe("app navigation", () => {
       back: { href: "/app/plans", label: "Back to Planner" },
       title: "Simulator",
     });
+    expect(getPhoneBarPage("/app/plans/import")).toEqual({
+      back: { href: "/app/plans", label: "Back to Planner" },
+      title: "Import a team",
+    });
     expect(getPhoneBarPage("/app/settings")).toEqual({
       back: { href: "/app/you", label: "Back to You" },
       title: "Settings",

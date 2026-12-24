@@ -436,6 +436,7 @@ const frontPages = [
   "/reset-password",
   "/privacy",
   "/terms",
+  "/team#AfEg9QXyXY7Uukq0-Q4QauOAM6CxhhALiCdhBIIKCHhiQSUBeA_gXeEbAuIIKGahDwK2A0hmILkDCgxwJU2lyIFRhbG9uAyo3sLm6PIAAy03t7ayuQAAaW6sWBJh4QZOBEpvaEBqDHwItl9Qh6Qa6BDmwZ0JeDKQHcmNLhWQZOA8MwokQQQA",
   "/no-such-page",
 ] as const;
 

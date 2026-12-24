@@ -10,6 +10,7 @@ import type { MyPlan } from "@/modules/mainline/features/plans/my-plans/data/my-
 import { MyPlansGrid } from "./my-plans-browser";
 
 const plan: MyPlan = {
+  gameId: 1,
   gameName: "Pokémon Sword",
   gameShortName: "Sword",
   gameSlug: "sword",
@@ -52,7 +53,12 @@ describe("MyPlansGrid", () => {
             ...plan,
             members: [
               {
-                formSlug: "grookey",
+                abilityId: null,
+                formId: 81000,
+                gender: null,
+                heldItemId: null,
+                natureId: null,
+                moveIds: [null, null, null, null],
                 imageUrl: null,
                 name: "Grookey",
                 slot: 1,

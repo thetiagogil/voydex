@@ -331,14 +331,6 @@ export const expectedSlugs = {
     "battles",
     "custom",
   ],
-  "gameplay.user_game_library_statuses": [
-    "want_to_play",
-    "planned",
-    "playing",
-    "completed",
-    "skipped",
-  ],
-  "planning.mainline_team_plan_statuses": ["draft", "active", "archived"],
 };
 
 export const snakeSlugTables = new Set([
@@ -349,7 +341,6 @@ export const snakeSlugTables = new Set([
   "gameplay.mainline_play_event_origins",
   "gameplay.mainline_play_event_types",
   "gameplay.mainline_challenge_rule_types",
-  "gameplay.user_game_library_statuses",
 ]);
 
 export const scopedSortTables = new Set([
@@ -368,8 +359,6 @@ export const scopedSortTables = new Set([
   "tracking.mainline_categories",
   "tracking.mainline_collectible_entries",
   "tracking.mainline_collectibles",
-  "tracking.mainline_milestone_badge_refs",
-  "tracking.mainline_milestone_collectible_refs",
   "tracking.mainline_milestone_decision_options",
   "tracking.mainline_battles",
   "tracking.mainline_milestone_pokemon_refs",
@@ -398,9 +387,6 @@ export const generatedIdTables = new Set([
   "reference.pokemon_availability",
   "reference.pokemon_evolution_edges",
   "reference.pokemon_learnsets",
-  "tracking.mainline_milestone_badge_refs",
-  "tracking.mainline_milestone_collectible_refs",
-  "tracking.mainline_milestone_decision_options",
   "tracking.mainline_opponent_team_members",
   "tracking.mainline_milestone_pokemon_refs",
   "tracking.mainline_milestone_prerequisites",
@@ -453,8 +439,6 @@ export const customAuditTables = new Set([
   "reference.type_matchups",
   "tracking.mainline_badges",
   "tracking.mainline_categories",
-  "tracking.mainline_milestone_badge_refs",
-  "tracking.mainline_milestone_collectible_refs",
   "tracking.mainline_milestone_decision_options",
   "tracking.mainline_battles",
   "tracking.mainline_milestone_pokemon_refs",
