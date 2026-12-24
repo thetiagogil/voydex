@@ -50,8 +50,24 @@ const takeTheTour = async (page: Page) => {
     .click({ timeout: 30_000 });
 };
 
+/* One game's file, held so the downloads can't end before their note is read. */
+const holdDownloads = async (page: Page) => {
+  const file = "**/game-data/swsh-learnsets.*.json.gz";
+  let release = () => {};
+  const released = new Promise<void>((resolve) => (release = resolve));
+
+  await page.route(file, async (route) => {
+    await released;
+    await route.continue();
+  });
+
+  return release;
+};
+
 /* The whole tour, place by place, at the size the test runs at. */
 const walkTheTour = async (page: Page) => {
+  const releaseDownloads = await holdDownloads(page);
+
   await takeTheTour(page);
 
   await expect(card(page)).toBeVisible({ timeout: 30_000 });
@@ -65,6 +81,7 @@ const walkTheTour = async (page: Page) => {
 
   /* The games are still downloading on a new device: its ring is explained. */
   expect(await readPart(page)).toEqual(["Getting ready for offline"]);
+  releaseDownloads();
 
   const playId = await startPlay(page, {
     game: "Pokémon Scarlet, 2022",
