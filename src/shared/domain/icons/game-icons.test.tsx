@@ -21,8 +21,6 @@ const gameIdeas = {
     Object.entries(appIcons.moves).map(([key, icon]) => [`moves.${key}`, icon]),
   ),
   "places.arrival": appIcons.places.arrival,
-  "ways.gift": appIcons.ways.gift,
-  "ways.starter": appIcons.ways.starter,
 };
 
 describe("Voydex's own icons", () => {

@@ -19,6 +19,7 @@ import {
   type PokemonDetailWhereToFindRow,
   type PokemonDetailWhereToFindWay,
 } from "@/modules/mainline/features/codex/pokemon/detail/sections/availability/pokemon-detail-availability-display";
+import { EncounterWayTile } from "@/modules/reference/features/pokemon/components/encounter-way-tile";
 import { GameCover } from "@/modules/reference/features/games/components/game-cover";
 import {
   DetailSectionCard,
@@ -122,7 +123,15 @@ const WhereToFindWays = ({
                   key="ways"
                   divide="line"
                   className="text-ink-2"
-                  facts={place.ways}
+                  facts={place.ways.map((way) => (
+                    <span
+                      key={way.label}
+                      className="flex items-start gap-1.5 py-px leading-5"
+                    >
+                      <EncounterWayTile waySlug={way.slug} />
+                      {way.label}
+                    </span>
+                  ))}
                 />,
               ]}
             />

@@ -111,11 +111,18 @@ describe("getPokemonDetailWhereToFindRows places", () => {
     });
 
     expect(rows[0]?.places).toEqual([
-      { key: "place-1", label: "Route 1", ways: ["Walking, Lv 2–5 (night)"] },
+      {
+        key: "place-1",
+        label: "Route 1",
+        ways: [{ label: "Walking, Lv 2–5 (night)", slug: "walking" }],
+      },
       {
         key: "place-4",
         label: "Route 4",
-        ways: ["Walking, Lv 10–14", "Fishing Rod, Lv 20"],
+        ways: [
+          { label: "Walking, Lv 10–14", slug: "walking" },
+          { label: "Fishing Rod, Lv 20", slug: "fishing-rod" },
+        ],
       },
     ]);
     /* Shield's own row shows only in Shield. */
@@ -124,7 +131,9 @@ describe("getPokemonDetailWhereToFindRows places", () => {
       "Slumbering Weald",
       "Route 4",
     ]);
-    expect(rows[1]?.places[1]?.ways).toEqual(["Raid dens, Lv 15–65"]);
+    expect(rows[1]?.places[1]?.ways).toEqual([
+      { label: "Raid dens, Lv 15–65", slug: "raid" },
+    ]);
   });
 
   it("names the rod each line takes, with a rod's own condition", () => {
@@ -144,9 +153,9 @@ describe("getPokemonDetailWhereToFindRows places", () => {
     });
 
     expect(rows[0]?.places[0]?.ways).toEqual([
-      "Old Rod, Lv 10 (during a swarm)",
-      "Good Rod, Lv 20 (night)",
-      "Super Rod, Lv 40",
+      { label: "Old Rod, Lv 10 (during a swarm)", slug: "old-rod" },
+      { label: "Good Rod, Lv 20 (night)", slug: "good-rod" },
+      { label: "Super Rod, Lv 40", slug: "super-rod" },
     ]);
   });
 
@@ -174,7 +183,10 @@ describe("getPokemonDetailWhereToFindRows places", () => {
       {
         key: "place-40",
         label: "Fields of Honor",
-        ways: ["In-game trade", "Raid dens, Lv 15–20, Sword only"],
+        ways: [
+          { label: "In-game trade", slug: "trade" },
+          { label: "Raid dens, Lv 15–20, Sword only", slug: "raid" },
+        ],
       },
     ]);
     expect(rows[2]?.ways).toEqual([]);
@@ -280,7 +292,7 @@ describe("getPokemonDetailCompactWhereToFindRows", () => {
   const route1 = {
     key: "place-1",
     label: "Route 1",
-    ways: ["Tall grass, Lv 2–5"],
+    ways: [{ label: "Tall grass, Lv 2–5", slug: "tall-grass" }],
   };
   const names = (rows: PokemonDetailWhereToFindRow[]) =>
     getPokemonDetailCompactWhereToFindRows(rows).map((compact) =>
@@ -328,7 +340,12 @@ describe("getPokemonDetailCompactWhereToFindRows", () => {
       names([
         sword,
         row("Shield", {
-          places: [{ ...route1, ways: ["Tall grass, Lv 3–6"] }],
+          places: [
+            {
+              ...route1,
+              ways: [{ label: "Tall grass, Lv 3–6", slug: "tall-grass" }],
+            },
+          ],
           ways: [wild],
         }),
       ]),

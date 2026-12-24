@@ -18,7 +18,7 @@ const places = (count: number) =>
   Array.from({ length: count }, (_, index) => ({
     key: `place-${index + 1}`,
     label: `Route ${index + 1}`,
-    ways: [`Tall grass, Lv ${index + 2}`],
+    ways: [{ label: `Tall grass, Lv ${index + 2}`, slug: "tall-grass" }],
   }));
 
 const row = (
@@ -71,6 +71,12 @@ const beforeFold = (markup: string) =>
   markup.slice(0, markup.indexOf('id="where-to-find-other-games"'));
 
 describe("PokemonDetailAvailabilityCard", () => {
+  it("puts each way's picture beside its words, silent for a screen reader", () => {
+    expect(render()).toMatch(
+      /<svg aria-hidden="true"[^>]*data-encounter-way="tall-grass"[^>]*>.*?<\/svg>Tall grass, Lv 2/,
+    );
+  });
+
   it("from 768px lists every game of the generation, each on its own row, with every place", () => {
     const markup = render();
 

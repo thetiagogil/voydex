@@ -140,7 +140,8 @@ colour only.
 - Where to find: one row per game of each of the generation's groups, then
   that group's expansions; a game without the Pokémon says "Not in this game"
   (once the generation records it somewhere, so a data gap never reads as
-  the game lacking it).
+  the game lacking it). Each way met at a place has its picture before its
+  words (`EncounterWayTile`).
 
 On narrow screens, wide data rows become labelled stacked rows inside the same
 section. They must not widen the document or require page-level horizontal

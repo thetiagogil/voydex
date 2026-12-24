@@ -35,9 +35,9 @@ export type PokemonDetailWhereToFindPlace = {
   /*
    * Each way met there: "Tall grass, Lv 3–5", a condition in brackets
    * ("Tall grass, Lv 3–5 (night)"); an expansion's version exclusive adds
-   * "Sword only".
+   * "Sword only". Its slug names its picture.
    */
-  ways: string[];
+  ways: { label: string; slug: string }[];
   key: string;
   label: string;
 };
@@ -105,14 +105,18 @@ const getPlaces = (
 ): PokemonDetailWhereToFindPlace[] => {
   const places = new Map<
     number,
-    { label: string; storyOrder: number; ways: Map<string, string> }
+    {
+      label: string;
+      storyOrder: number;
+      ways: Map<string, { label: string; slug: string }>;
+    }
   >();
 
   for (const row of rows) {
     const place = places.get(row.location.id) ?? {
       label: row.location.name,
       storyOrder: row.storyOrder,
-      ways: new Map<string, string>(),
+      ways: new Map<string, { label: string; slug: string }>(),
     };
     const levels = formatLevels(
       row.encounter.level_min,
@@ -133,7 +137,7 @@ const getPlaces = (
     const wayKey = `${row.way.slug}:${row.game?.id ?? "all"}`;
 
     if (!place.ways.has(wayKey)) {
-      place.ways.set(wayKey, wayLabel);
+      place.ways.set(wayKey, { label: wayLabel, slug: row.way.slug });
     }
 
     places.set(row.location.id, place);
@@ -295,7 +299,11 @@ const isSameWhereToFind = (
     second.places,
     (place, other) =>
       place.key === other.key &&
-      place.ways.join("\n") === other.ways.join("\n"),
+      isSameList(
+        place.ways,
+        other.ways,
+        (way, otherWay) => way.label === otherWay.label,
+      ),
   );
 
 /*
