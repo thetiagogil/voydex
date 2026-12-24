@@ -69,7 +69,8 @@ introduced in (a later `?form=` opens where that form can be found). It must:
   lists each game's places in story order under its ways, with how the
   Pokémon is met there, at what level and for what price, a thin line
   between every game; a game whose map is drawn (Red, Blue, Yellow and the
-  Let's Go games on Kanto's) offers See on the map, which opens that map in
+  Let's Go games on Kanto's, Ruby, Sapphire and Emerald on Hoenn's) offers
+  See on the map, which opens that map in
   a sheet with the Pokémon's places lit and listed under it by how it is
   met, each one showing its place on the map when picked;
 - organize reference content as identity/context, overview, evolution/forms,

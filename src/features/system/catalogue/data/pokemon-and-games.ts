@@ -313,7 +313,7 @@ export const pokemonAndGames: CatalogueFamily = {
         "A `plain` place is drawn with its name and is no button (a map that only shows where things are)",
       ],
       phone:
-        "Never drawn smaller than 640px wide: in less room it opens centred on `here`, or with no `here` on the lit places, drags, and a round button comes back to `here`.",
+        "Never drawn smaller than 640px wide (wider for a region with more squares across, such as Hoenn): in less room it opens centred on `here`, or with no `here` on the lit places, drags, and a round button comes back to `here`.",
       never: ["A map drawn per screen", "A game's own map image"],
     },
     {

@@ -15,6 +15,7 @@ import { cn } from "@/shared/utils/cn";
 
 import {
   getCoastPath,
+  getMapReadingWidth,
   getDrawnMapPlace,
   getMapPlaceAnchor,
   getMapRoads,
@@ -110,7 +111,8 @@ const share = (value: number, of: number) =>
  * wear their names; past that the names would crowd, so a road shows its
  * own under the pointer or when it is opened.
  *
- * The drawing never gets smaller than it reads at (640px): in less room
+ * The drawing never gets smaller than it reads at (640px, more for a
+ * region with more squares across, `getMapReadingWidth`): in less room
  * (a phone) it opens centred on `here`, or with no `here` on the lit
  * places, you drag it to move, and a round button brings you back.
  * `shownSlug` moves it to a place picked outside it (in a list under the
@@ -267,8 +269,11 @@ export const RegionMap = ({
         className="bg-band no-scrollbar overflow-auto overscroll-x-contain rounded-2xl max-md:max-h-[min(30rem,62svh)]"
       >
         <div
-          className="relative w-[max(100%,40rem)]"
-          style={{ aspectRatio: `${mapSheet.width} / ${mapSheet.height}` }}
+          className="relative"
+          style={{
+            aspectRatio: `${mapSheet.width} / ${mapSheet.height}`,
+            width: `max(100%, ${getMapReadingWidth(map)}px)`,
+          }}
         >
           <svg
             aria-hidden

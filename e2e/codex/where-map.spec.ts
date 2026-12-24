@@ -141,6 +141,45 @@ test.describe("Where to find on the map", () => {
     ).toBeVisible();
   });
 
+  test("opens Hoenn's map for Emerald with its own places, and not for Ruby", async ({
+    page,
+  }) => {
+    await page.goto("/app/codex/pokemon/zigzagoon?game=emerald", {
+      waitUntil: "networkidle",
+    });
+
+    const whereToFind = page.locator("#where-to-find");
+
+    await whereToFind
+      .getByRole("button", {
+        name: /See on the map where it is found in Emerald/,
+      })
+      .first()
+      .click();
+
+    const emerald = page.getByRole("dialog", { name: /Zigzagoon in Emerald/ });
+
+    await expect(
+      emerald.locator('[data-lit="hoenn-route-101"]').first(),
+    ).toBeAttached();
+    /* Emerald's own place is drawn on Emerald's map. */
+    await expect(emerald.getByText("Battle Frontier")).toBeVisible();
+
+    await page.keyboard.press("Escape");
+    await expect(emerald).toHaveCount(0);
+    await whereToFind
+      .getByRole("button", { name: /See on the map where it is found in Ruby/ })
+      .first()
+      .click();
+
+    const ruby = page.getByRole("dialog", { name: /Zigzagoon in Ruby/ });
+
+    await expect(
+      ruby.locator('[data-lit="hoenn-route-101"]').first(),
+    ).toBeAttached();
+    await expect(ruby.getByText("Battle Frontier")).toHaveCount(0);
+  });
+
   test("offers no map for a game that has none yet", async ({ page }) => {
     await page.goto("/app/codex/pokemon/magikarp?game=swsh", {
       waitUntil: "networkidle",

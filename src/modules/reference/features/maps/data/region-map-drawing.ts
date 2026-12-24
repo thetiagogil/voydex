@@ -12,6 +12,17 @@ import type {
  */
 export const mapSheet = { height: 640, width: 792 } as const;
 
+/*
+ * The narrowest a map is drawn, in pixels: 640, or more for a region with
+ * more squares across (Hoenn), so a square never gets too narrow for the
+ * names on it. In less room the map is dragged.
+ */
+export const getMapReadingWidth = (map: RegionMap) => {
+  const [left, , right] = map.frame;
+
+  return Math.max(640, Math.round((right - left) * 22));
+};
+
 /* How round a road turns a corner, in sheet units. */
 const cornerRadius = 18;
 

@@ -4,6 +4,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { getDrawnMapPlace } from "./region-map-drawing";
+import { hoennEmeraldMap, hoennMap } from "./hoenn-map";
 import { kantoMap } from "./kanto-map";
 import {
   findRegionMap,
@@ -50,6 +51,33 @@ const getSeededPlaces = (versionGroupSlug: string) => {
   return [...rows.matchAll(/\((\d+), \d+, \d+\)/g)].map(
     (row) => seededSlugs.get(row[1]!) ?? row[1]!,
   );
+};
+
+/*
+ * Every place a game's Story names (its roadmap's places, then its
+ * milestones' own), read from the Story seeds by their file's name
+ * ("005_rs").
+ */
+const getSeededStoryPlaces = (file: string) => {
+  const trackingDir = path.join(process.cwd(), "database/seeds/03_tracking");
+  const steps = readFileSync(
+    path.join(trackingDir, "13_mainline_roadmap_steps", `${file}.sql`),
+    "utf8",
+  );
+  const milestones = readFileSync(
+    path.join(trackingDir, "04_mainline_milestones", `${file}.sql`),
+    "utf8",
+  );
+  const ids = [
+    ...[...steps.matchAll(/^\s*\(\d+, \d+, (\d+), NULL,/gm)].map(
+      (row) => row[1]!,
+    ),
+    ...[...milestones.matchAll(/,\s*(\d+)\s*\)\s*[,;]\s*$/gm)].map(
+      (row) => row[1]!,
+    ),
+  ];
+
+  return [...new Set(ids.map((id) => seededSlugs.get(id) ?? id))];
 };
 
 /*
@@ -272,6 +300,20 @@ describe("findRegionMap", () => {
   it("gives no map to a story with no places", () => {
     expect(findRegionMap([])).toBeNull();
   });
+
+  it("reads a story's places from the seeds as the lists above have them", () => {
+    expect(getSeededStoryPlaces("001_rb").toSorted()).toEqual(redBlue);
+  });
+
+  it.each([
+    ["Ruby and Sapphire", "005_rs", hoennMap],
+    ["Emerald", "007_emerald", hoennEmeraldMap],
+  ])("draws %s on its own Hoenn map", (_game, file, map) => {
+    const places = getSeededStoryPlaces(file);
+
+    expect(places.length).toBeGreaterThan(50);
+    expect(findRegionMap(places)).toBe(map);
+  });
 });
 
 describe("findVersionGroupRegionMap", () => {
@@ -292,6 +334,31 @@ describe("findVersionGroupRegionMap", () => {
 
   it("gives no map to a game Kanto's map lacks places of", () => {
     expect(findVersionGroupRegionMap("frlg")).toBeNull();
+  });
+
+  it("walks Ruby and Sapphire, and Emerald, each on its own Hoenn map", () => {
+    expect(findVersionGroupRegionMap("rs")).toBe(hoennMap);
+    expect(findVersionGroupRegionMap("emerald")).toBe(hoennEmeraldMap);
+  });
+
+  it("keeps a game's own places off the other game's map", () => {
+    const emeraldOnly = getSeededPlaces("emerald").filter(
+      (slug) => !getSeededPlaces("rs").includes(slug),
+    );
+    const rubyOnly = getSeededPlaces("rs").filter(
+      (slug) => !getSeededPlaces("emerald").includes(slug),
+    );
+
+    expect(emeraldOnly).toContain("hoenn-battle-frontier-generation-iii");
+    expect(emeraldOnly.filter((slug) => slug in hoennMap.places)).toEqual([]);
+    expect(rubyOnly).toEqual(["hoenn-team-magma-hideout"]);
+    expect(rubyOnly.filter((slug) => slug in hoennEmeraldMap.places)).toEqual(
+      [],
+    );
+  });
+
+  it("gives no map yet to Omega Ruby and Alpha Sapphire, whose mirage spots Hoenn's lacks", () => {
+    expect(findVersionGroupRegionMap("oras")).toBeNull();
   });
 });
 
