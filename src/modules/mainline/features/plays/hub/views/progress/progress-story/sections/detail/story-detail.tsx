@@ -26,10 +26,7 @@ import {
 } from "./story-milestone-battles";
 import { StoryMilestoneDetail } from "./story-milestone-detail";
 import { StoryPlaceDetail } from "./story-place-detail";
-import {
-  StoryPokemonByWay,
-  type StoryPokemonFind,
-} from "./story-place-pokemon-list";
+import { StoryPokemonByWay } from "./story-place-pokemon-list";
 
 /* What the detail shows: a milestone, or a place on the way to one. */
 export type StoryDetailTarget =
@@ -62,7 +59,6 @@ export type StoryDetailTarget =
 export const StoryDetail = ({
   battles,
   chapterName,
-  find,
   layout,
   onAction,
   onOpenChange,
@@ -75,8 +71,6 @@ export const StoryDetail = ({
   /* The battles at this milestone or place. */
   battles: StoryMatchupBattle[];
   chapterName: string | null;
-  /* On Story's map: a place's Pokémon are picks that light where each is found. */
-  find?: StoryPokemonFind;
   layout: "panel" | "sheet";
   onAction: (milestone: StoryMilestone, choice: StoryMilestoneChoice) => void;
   /* The sheet's open state; the panel beside the route is always there. */
@@ -234,7 +228,6 @@ export const StoryDetail = ({
     <StoryPlaceDetail
       battles={battles}
       compact={layout === "panel"}
-      find={find}
       note={target.note}
       onBattleSelect={showBattle}
       place={target.place}

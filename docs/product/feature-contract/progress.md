@@ -82,10 +82,8 @@ list. Roads and places you've passed are blue, a tunnel is dotted, and your
 first team member stands where you are (your next objective's place). A road,
 a town or a cave opens the same detail the list opens, and so does a mark;
 the open town shows what is inside it (its tower, its Safari Zone) as tags
-that open too. In a place's detail on the map each Pokémon is a pick: the
-picked one's places light up in a soft red that fades out and back, the rest
-of the map goes pale, and a chip on the map says how many places and puts
-the lights out. Below 640px of room the map keeps its size, opens centred on
+that open too. The map stays on the story: where a Pokémon is found is not
+asked here. Below 640px of room the map keeps its size, opens centred on
 where you are and drags, with a button back to you.
 
 Story holds story beats, not one milestone per battle. A beat is a required

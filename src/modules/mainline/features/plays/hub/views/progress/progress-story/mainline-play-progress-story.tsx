@@ -50,7 +50,6 @@ import {
   getStoryMapPlaceId,
   getStoryMapStopId,
   StoryMap,
-  type StoryMapFind,
 } from "./sections/map/story-map";
 import { useStoryView } from "./sections/map/use-story-view";
 import { StoryRoadmap } from "./sections/route/story-roadmap";
@@ -187,8 +186,6 @@ export const MainlinePlayProgressStory = ({
   /* A phone folds the places with nothing to do there until its options show them. */
   const [showsPlaces, setShowsPlaces] = useState(false);
   const [storedView, setView] = useStoryView();
-  /* The Pokémon whose places the map lights, until its chip is taken off. */
-  const [find, setFind] = useState<StoryMapFind | null>(null);
   /* Where focus goes once the page has drawn what a tap changed. */
   const pendingFocusId = useRef<string | null>(null);
 
@@ -407,30 +404,16 @@ export const MainlinePlayProgressStory = ({
     endRecordingReward();
     setActiveScopeId(scopeId);
     setSelection(null);
-    setFind(null);
     setIsDetailSheetOpen(false);
   };
 
-  /* Each view opens on your next objective, with nothing lit. */
+  /* Each view opens on your next objective. */
   const selectView = (next: "list" | "map") => {
     setView(next);
     setSelection(null);
-    setFind(null);
     setIsDetailSheetOpen(false);
   };
 
-  /* Picked again, a Pokémon's lights go out. A sheet steps aside for the map. */
-  const pickFind = (pokemon: StoryMapFind) => {
-    setFind((current) =>
-      current?.formId === pokemon.formId
-        ? null
-        : { formId: pokemon.formId, name: pokemon.name },
-    );
-    setIsDetailSheetOpen(false);
-  };
-  const detailFind = onMap
-    ? { formId: find?.formId ?? null, onPick: pickFind }
-    : undefined;
   /* The member who stands on the map where you are: the first of your team. */
   const partner =
     matchups?.chapters.flatMap((chapter) => chapter.battles)[0]?.members[0]
@@ -596,7 +579,6 @@ export const MainlinePlayProgressStory = ({
         list={
           onMap ? (
             <StoryMap
-              find={find}
               here={
                 partner ? (
                   <PokemonAvatar
@@ -611,7 +593,6 @@ export const MainlinePlayProgressStory = ({
                   </IconDisc>
                 )
               }
-              onFindClear={() => setFind(null)}
               onMilestoneSelect={selectMilestone}
               onPlaceSelect={(place, entry) => {
                 setSelection({
@@ -700,7 +681,6 @@ export const MainlinePlayProgressStory = ({
                   ? getChapterName(activeScope, panelTarget.milestone)
                   : null
               }
-              find={detailFind}
               layout="panel"
               onAction={openEditor}
               open
@@ -720,7 +700,6 @@ export const MainlinePlayProgressStory = ({
             ? getChapterName(activeScope, sheetTarget.milestone)
             : null
         }
-        find={detailFind}
         layout="sheet"
         onAction={openEditor}
         onOpenChange={setIsDetailSheetOpen}

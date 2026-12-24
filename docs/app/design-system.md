@@ -403,8 +403,8 @@ layout keeps one the tab has seen still from first paint, so a reload never
 starts it. Lists of cards appear at once as you scroll, with no fade, the same in every list. Controls don't bounce, and nothing loops but three quiet
 exceptions: the front page's shelf of covers drifting by
 (`animate-shelf-drift`), a Team Planner slot wiggling while it waits to
-be swapped (`animate-wiggle`), and the places a Pokémon is found fading out
-and back on Story's map while you ask for them (`animate-map-glow`), as the
+be swapped (`animate-wiggle`), and the places lit on a region's map fading out
+and back while you ask for them (`animate-map-glow`), as the
 games' own Pokédex map blinks them; all keep still under reduced motion. `app-base.css` honours
 reduced motion. A page change carries the band (#67): the bars stay put,
 the band's blue eases (200ms) from the old page's band to the new one's

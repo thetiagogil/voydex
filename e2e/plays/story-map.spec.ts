@@ -10,7 +10,7 @@ import { startPlay, uniquePlayName } from "../support/plays";
  * opens on where you are and a place opens in a sheet.
  */
 test.describe("Story map", () => {
-  test("draws a Kanto journey, opens a road and lights where a Pokémon is found @phone", async ({
+  test("draws a Kanto journey and opens a road @phone", async ({
     isMobile,
     page,
   }) => {
@@ -51,24 +51,6 @@ test.describe("Story map", () => {
     );
     await expect(drawn.locator('[data-picked="kanto-route-1"]')).toHaveCount(1);
     await expectAccessible(page);
-
-    await detail
-      .getByRole("button", { name: "Where to find Pidgey" })
-      .first()
-      .click();
-
-    /* A sheet steps aside, so the lit places show. */
-    await expect(page.getByRole("dialog")).toHaveCount(0);
-    await expect(page.getByText("Where to find Pidgey")).toBeVisible();
-    await expect(
-      drawn.locator('[data-lit="kanto-route-1"]').first(),
-    ).toBeAttached();
-    await expectAccessible(page);
-
-    await page
-      .getByRole("button", { name: "Stop showing where Pidgey is found" })
-      .click();
-    await expect(drawn.locator("[data-lit]")).toHaveCount(0);
 
     /* The view you picked is the one Story opens on next time. */
     await page.reload({ waitUntil: "networkidle" });

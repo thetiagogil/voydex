@@ -7,10 +7,8 @@ import {
   RegionMap,
   type RegionMapPlaceView,
 } from "@/modules/reference/features/maps/components/region-map";
-import { RemovableChip } from "@/shared/components/labels/removable-chip";
 
 import {
-  getStoryMapPokemonPlaces,
   isStoryMapTopMilestone,
   type StoryMap as StoryMapModel,
   type StoryMapPlaceEntry,
@@ -23,9 +21,6 @@ export const getStoryMapPlaceId = (slug: string) => `story-map-${slug}`;
 /* A milestone's mark id on the map. */
 export const getStoryMapStopId = (milestoneId: number) =>
   `story-map-stop-${milestoneId}`;
-
-/* The Pokémon whose places the map lights. */
-export type StoryMapFind = { formId: number; name: string };
 
 const getMarkLabel = (milestone: StoryMilestone, isNext: boolean) =>
   `${milestone.name}, ${
@@ -43,14 +38,10 @@ const getMarkLabel = (milestone: StoryMilestone, isNext: boolean) =>
  * and places you've passed are blue, and your partner stands where you are.
  * A road, a town or a cave opens as it does from the list, and so does a
  * mark. The open town shows what is inside it (its tower, its Safari Zone)
- * as small tags that open too. Picking a Pokémon in a place's detail lights
- * every place it is found (`find`), and the chip on the map's corner puts
- * the lights out.
+ * as small tags that open too.
  */
 export const StoryMap = ({
-  find,
   here,
-  onFindClear,
   onMilestoneSelect,
   onPlaceSelect,
   opensSheet,
@@ -59,10 +50,8 @@ export const StoryMap = ({
   selectedPlaceId,
   storyMap,
 }: {
-  find: StoryMapFind | null;
   /* Your partner's picture, or a pin: what stands where you are. */
   here: ReactNode;
-  onFindClear: () => void;
   onMilestoneSelect: (milestone: StoryMilestone) => void;
   /* A place opened from the map, with the visit to show when the route has one. */
   onPlaceSelect: (place: StoryPlace, entry: StoryMapPlaceEntry | null) => void;
@@ -86,19 +75,10 @@ export const StoryMap = ({
         ? storyMap.slugByPlaceId.get(selectedMilestone.place.id)
         : null
       : storyMap.slugByPlaceId.get(selectedPlaceId)) ?? null;
-  const found = find
-    ? getStoryMapPokemonPlaces(storyMap, scope, find.formId)
-    : [];
-  const foundBySlug = new Map(found.map((place) => [place.slug, place.names]));
 
   const places: RegionMapPlaceView[] = storyMap.places.map((drawn) => {
-    const foundNames = foundBySlug.get(drawn.slug);
-    /* What is inside it: all of it while it is open, or where the Pokémon is. */
-    const inner = foundNames
-      ? drawn.inner.filter(({ place }) => foundNames.includes(place.name))
-      : !find && drawn.slug === selectedSlug
-        ? drawn.inner
-        : [];
+    /* What is inside it shows while it is open. */
+    const inner = drawn.slug === selectedSlug ? drawn.inner : [];
 
     return {
       id: getStoryMapPlaceId(drawn.slug),
@@ -144,23 +124,7 @@ export const StoryMap = ({
           : null
       }
       label={`${storyMap.map.name} map`}
-      litSlugs={find ? new Set(foundBySlug.keys()) : null}
       map={storyMap.map}
-      notice={
-        find ? (
-          <RemovableChip
-            onRemove={onFindClear}
-            removeLabel={`Stop showing where ${find.name} is found`}
-          >
-            <span aria-live="polite">
-              Where to find {find.name}{" "}
-              <span className="text-ink-3 font-semibold tabular-nums">
-                {found.length} {found.length === 1 ? "place" : "places"}
-              </span>
-            </span>
-          </RemovableChip>
-        ) : null
-      }
       onPlaceSelect={(slug) => {
         const drawn = bySlug.get(slug);
 

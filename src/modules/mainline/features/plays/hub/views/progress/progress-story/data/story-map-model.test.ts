@@ -8,11 +8,7 @@ import type {
   StoryScope,
   StorySection,
 } from "../types";
-import {
-  buildStoryMap,
-  getStoryMapPokemonPlaces,
-  isStoryMapTopMilestone,
-} from "./story-map-model";
+import { buildStoryMap, isStoryMapTopMilestone } from "./story-map-model";
 import type { StoryPlacePokemonGroup } from "./story-place-pokemon";
 
 const town: StoryPlace = { id: 1, name: "First Town" };
@@ -275,31 +271,6 @@ describe("buildStoryMap", () => {
         .find((place) => place.slug === "second-city")
         ?.inner.map(({ place }) => place.name),
     ).toEqual(["Old Tower"]);
-  });
-});
-
-describe("getStoryMapPokemonPlaces", () => {
-  it("names every drawn place a Pokémon is found at, and the place inside it", () => {
-    const story = scope({
-      milestones: [
-        milestone(1, { place: gym }),
-        milestone(2, { place: tower }),
-      ],
-      placePokemon: [
-        [road.id, [group(19), group(16)]],
-        [tower.id, [group(92), group(19)]],
-        [town.id, [group(16)]],
-      ],
-    });
-    const storyMap = buildStoryMap(story, slugs, [map]);
-
-    expect(storyMap && getStoryMapPokemonPlaces(storyMap, story, 19)).toEqual([
-      { names: ["Route 1"], slug: "route-1" },
-      { names: ["Old Tower"], slug: "second-city" },
-    ]);
-    expect(storyMap && getStoryMapPokemonPlaces(storyMap, story, 150)).toEqual(
-      [],
-    );
   });
 });
 
