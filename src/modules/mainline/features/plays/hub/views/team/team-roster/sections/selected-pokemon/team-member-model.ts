@@ -1,3 +1,4 @@
+import { getCompactPokemonFacts } from "@/modules/mainline/shared/utils/compact-pokemon-facts";
 import type {
   MainlinePlayTeamMember,
   MainlinePlayTeamMove,
@@ -9,25 +10,14 @@ import {
 } from "@/modules/reference/features/games/domain/game-mechanics";
 import type { MemberBattleForm } from "@/modules/reference/features/pokemon/data/battle-mechanics";
 
+import type { PokemonFact } from "@/modules/mainline/shared/components/pokemon-fact-list";
 import type { MoveRowMove } from "@/modules/reference/features/moves/components/move-rows";
 
 import { getTeamMemberIdentity } from "../../utils/team-member-display";
 
 export type TeamMove = MoveRowMove;
 
-export type TeamMemberFact = {
-  detail: string | null;
-  /* Nothing recorded: the value is a quiet placeholder. */
-  empty?: true;
-  /* What it is, behind a faint "i" beside the value (a held item's effect). */
-  info?: string | null;
-  /* An item's picture goes before the value: a held item or a Poké Ball. */
-  item?: { kind: "ball" | "held"; slug: string | null };
-  label: string;
-  /* A nature's stats, drawn under it as arrows. */
-  nature?: { decreased: string | null; increased: string | null };
-  value: string;
-};
+export type TeamMemberFact = PokemonFact;
 
 const notRecorded = (
   label: string,
@@ -202,14 +192,7 @@ export const getTeamMemberFacts = (
   return facts;
 };
 
-/* What a compact card lists, in its order: what most games have, so it keeps one shape. */
-const compactFactLabels = ["Nature", "Ability", "Held item"];
-
-/*
- * The same facts for the compact roster. The ball is a picture after the
- * name (`null` when none is recorded), and what few games have, such as a
- * Tera Type, is only in the sheet.
- */
+/* The same facts for the compact roster, and where you met it. */
 export const getCompactTeamMemberFacts = (
   member: MainlinePlayTeamMember,
   mechanics: GameMechanicsProfile,
@@ -221,14 +204,10 @@ export const getCompactTeamMemberFacts = (
   const facts = getTeamMemberFacts(member, mechanics);
 
   return {
-    ball:
-      facts.find((fact) => fact.item?.kind === "ball" && !fact.empty) ?? null,
+    ...getCompactPokemonFacts(facts),
     met:
       facts.find((fact) => fact.label === "Met location" && !fact.empty)
         ?.value ?? null,
-    rows: compactFactLabels.flatMap((label) =>
-      facts.filter((fact) => fact.label === label),
-    ),
   };
 };
 

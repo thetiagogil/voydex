@@ -17,6 +17,11 @@ describe("appRoutes query helpers", () => {
     );
   });
 
+  it("carries a shared team after the hash, which no server sees", () => {
+    expect(appRoutes.sharedTeam("AaQm")).toBe("/team#AaQm");
+    expect(appRoutes.mainlinePlanImport("AaQm")).toBe("/app/plans/import#AaQm");
+  });
+
   it("keeps the plain addresses without the optional values", () => {
     expect(appRoutes.mainlinePlan("plan-1")).toBe("/app/plans/plan?id=plan-1");
     expect(appRoutes.mainlineNewPlay()).toBe("/app?new=1");

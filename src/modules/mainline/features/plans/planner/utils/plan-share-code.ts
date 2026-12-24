@@ -1,13 +1,13 @@
 import { appRoutes } from "@/config/routes";
 
 /*
- * A Plan as a link (v3's Share), readable as it is:
+ * The links a Plan was shared as before team links (`team-share-code.ts`),
+ * which still open as a new, unsaved Plan. The later ones can be read:
  * `/app/planner?version=scarlet&team=koraidon,skeledirge,tinkaton`, the
  * version (which names its game too) and each Pokémon by its form's slug
- * ("galarian-articuno"). Sharing never changes a saved Plan, and importing
- * opens it as a new unsaved Plan. Links from before a Plan had one version
- * name only the game and carry the team as a code after "#plan=" (some with
- * species' slugs and roles, which are ignored); they still import.
+ * ("galarian-articuno"). Those from before a Plan had one version name only
+ * the game and carry the team as a code after "#plan=" (some with species'
+ * slugs and roles, which are ignored).
  */
 export type PlanShare = {
   slots: ({ slug: string } | null)[];
@@ -16,9 +16,6 @@ export type PlanShare = {
   /* The game ("sv"), named only by an older link. */
   versionGroupSlug: string | null;
 };
-
-/* Where a shared Plan is: its version, else (older links) its game. */
-type PlanShareGame = Pick<PlanShare, "versionGameSlug" | "versionGroupSlug">;
 
 const legacyShareKey = "plan";
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -116,31 +113,6 @@ export const toPlannerSlugIndex = <
 
   return index;
 };
-
-/* The Planner's six slots as a share: each Pokémon by its form's slug. */
-export const toPlanShare = (
-  slots: ({ formId: number } | null)[],
-  byFormId: Map<number, { formSlug: string }>,
-  game: PlanShareGame,
-): PlanShare => ({
-  ...game,
-  slots: slots.map((member) => {
-    const pokemon = member ? byFormId.get(member.formId) : undefined;
-    return pokemon ? { slug: pokemon.formSlug } : null;
-  }),
-});
-
-/* A saved Plan's members as a share: each by its slot, one to six. */
-export const toSavedPlanShare = (
-  members: { formSlug: string; slot: number }[],
-  game: PlanShareGame,
-): PlanShare => ({
-  ...game,
-  slots: Array.from({ length: 6 }, (_, index) => {
-    const member = members.find((candidate) => candidate.slot === index + 1);
-    return member ? { slug: member.formSlug } : null;
-  }),
-});
 
 /*
  * Where a share opens: a new Plan on its version (an older link's on its

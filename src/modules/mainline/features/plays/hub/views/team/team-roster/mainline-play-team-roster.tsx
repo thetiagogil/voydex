@@ -10,6 +10,7 @@ import { useBottomSheetLayout } from "@/shared/hooks/use-bottom-sheet-layout";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
 import { useStoredChoice } from "@/shared/hooks/use-stored-choice";
 import { getPlayTeamMemberName } from "@/modules/mainline/features/plays/shared/utils/play-team-member-display";
+import type { TeamView } from "@/modules/mainline/shared/components/team-view-switch";
 import { ListWithPanel } from "@/shared/components/surfaces/list-with-panel";
 import { toPlayMomentContext } from "@/modules/mainline/features/plays/shared/data/play-moment-record";
 
@@ -35,12 +36,12 @@ import {
   getMemberRuleWarnings,
   getTeamRosterSummary,
   teamRosterViews,
-  type TeamRosterView,
 } from "./sections/roster/team-roster-model";
 import {
   TeamRosterGroupHead,
   TeamRosterSection,
 } from "./sections/roster/team-roster-section";
+import { TeamRosterShare } from "./sections/roster/team-roster-share";
 import {
   TeamMemberDetail,
   TeamRosterStart,
@@ -168,7 +169,7 @@ export const MainlinePlayTeamRoster = ({
   };
 
   /* A sheet left open behind the panel never pops up with the new view. */
-  const changeView = (view: TeamRosterView) => {
+  const changeView = (view: TeamView) => {
     setSheetOpen(false);
     storeView(view);
   };
@@ -271,6 +272,8 @@ export const MainlinePlayTeamRoster = ({
     pickerMode,
   );
 
+  const share = <TeamRosterShare gameId={data.play.game_id} roster={roster} />;
+
   return (
     <div className="grid min-w-0 gap-6 md:gap-8">
       {isPhone ? (
@@ -281,6 +284,7 @@ export const MainlinePlayTeamRoster = ({
           canAdd={summary.activeCount < 6 || summary.reserveCount < 6}
           onAdd={() => openAdd()}
           onViewChange={changeView}
+          share={share}
           view={hasPokemon ? storedView : null}
           summary={formatTeamRosterSummary(summary)}
         />
@@ -288,7 +292,11 @@ export const MainlinePlayTeamRoster = ({
 
       <ListWithPanel
         head={
-          <TeamRosterGroupHead count={summary.activeCount} group="active" />
+          <TeamRosterGroupHead
+            action={isPhone ? share : null}
+            count={summary.activeCount}
+            group="active"
+          />
         }
         list={
           <>

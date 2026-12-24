@@ -5,21 +5,19 @@ import {
   BattleFormNote,
   BattleMovesSection,
 } from "@/modules/mainline/shared/components/battle-form-note";
+import { PokemonFactList } from "@/modules/mainline/shared/components/pokemon-fact-list";
 import {
   gameMechanics,
   supportsGameMechanic,
   type GameMechanicsProfile,
 } from "@/modules/reference/features/games/domain/game-mechanics";
 import { MoveRows } from "@/modules/reference/features/moves/components/move-rows";
-import { NatureEffect } from "@/modules/reference/features/pokemon/components/nature-effect";
 import type {
   MemberBattle,
   MemberBattleForm,
 } from "@/modules/reference/features/pokemon/data/battle-mechanics";
 import { SheetSection } from "@/shared/components/overlays/sheet-section";
-import { cn } from "@/shared/utils/cn";
 
-import { TeamMemberFactValue } from "./team-member-fact-value";
 import { getTeamMemberFacts, getTeamMoves } from "./team-member-model";
 import {
   TeamMemberMoments,
@@ -73,38 +71,7 @@ export const TeamMemberProfile = ({
       ) : null}
       <BattleMovesSection battle={battle} battleForm={battleForm} />
       <SheetSection title="Details">
-        <dl className="grid gap-x-4 gap-y-4 sm:grid-cols-2">
-          {facts.map((fact) => (
-            <div key={fact.label} className="min-w-0">
-              <dt className="text-ink-2 copy-label flex h-5 items-center gap-1.5">
-                {fact.label}
-              </dt>
-              <dd
-                className={cn(
-                  "text-15 mt-0.5 flex min-h-6 items-center gap-2 wrap-break-word",
-                  fact.empty ? "text-ink-3 font-semibold" : "font-extrabold",
-                )}
-              >
-                <TeamMemberFactValue fact={fact} />
-              </dd>
-              {fact.nature ? (
-                <dd className="mt-0.5">
-                  <NatureEffect
-                    increased={fact.nature.increased}
-                    decreased={fact.nature.decreased}
-                    size="label"
-                  />
-                </dd>
-              ) : null}
-              {/* One line, so a long effect never moves the rows below; the name opens it all. */}
-              {fact.detail ? (
-                <dd className="text-ink-2 copy-meta h-5 truncate leading-5">
-                  {fact.detail}
-                </dd>
-              ) : null}
-            </div>
-          ))}
-        </dl>
+        <PokemonFactList facts={facts} />
       </SheetSection>
       {member.personal_notes ? (
         <SheetSection title="Notes">
