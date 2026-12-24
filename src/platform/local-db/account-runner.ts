@@ -683,6 +683,25 @@ export const bringOwnDataBackIfLeft = async () => {
   if (back) notifyLocalSave({ background: true });
 };
 
+const leavingListeners = new Set<() => void>();
+
+/*
+ * Runs `listener` once this device's data is cleared on the way out of the
+ * app (Log out, a deleted account, your data deleted), before any screen
+ * reads again; returns the way to stop.
+ */
+export const subscribeLeaving = (listener: () => void) => {
+  leavingListeners.add(listener);
+
+  return () => {
+    leavingListeners.delete(listener);
+  };
+};
+
+const announceLeaving = () => {
+  for (const listener of leavingListeners) listener();
+};
+
 /* A few tries for Log out's last backup: a race or a late save runs it again. */
 const logOutTries = 3;
 
@@ -707,6 +726,7 @@ const leave = async (userId: string, signOut: () => Promise<void>) => {
     await clearAccountData(db);
   }
 
+  announceLeaving();
   accountId = null;
   await signOut();
   /* If it can't come back now, it does the next time the app opens. */
@@ -806,6 +826,7 @@ export const deleteDeviceData = () =>
     await clearAccountData(db);
     await ownDataStore.forget();
     await forgetDeviceCopy();
+    announceLeaving();
     announce();
     await waitForWrites().catch(() => undefined);
   });

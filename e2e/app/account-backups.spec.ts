@@ -141,10 +141,18 @@ test("without an account, you can delete everything on this device @phone", asyn
   await expect(dialog).toBeHidden();
   await expect(open).toBeFocused();
 
+  /* The emptied app never asks who you are on the way out. */
+  await page.evaluate(() => {
+    new MutationObserver(() => {
+      if (document.querySelector('form[aria-label="Your trainer"]'))
+        document.documentElement.dataset.sawTrainer = "true";
+    }).observe(document.body, { childList: true, subtree: true });
+  });
   await open.click();
   await dialog.getByRole("button", { name: "Delete data" }).click();
   await page.waitForURL((url) => url.pathname === "/");
   await expect(page.getByText("Your data is deleted")).toBeVisible();
+  await expect(page.locator("html")).not.toHaveAttribute("data-saw-trainer");
   expect(await readLeft()).toEqual([]);
 
   /* A new device again: it asks who you are, and the Play is gone. */
