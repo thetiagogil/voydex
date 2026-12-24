@@ -60,6 +60,7 @@ export const PokemonFactValue = ({
             }
             /* 24px to press: in a row on a card, more stands right beside it. */
             trigger={oneLine ? <TipWords className="py-1" /> : undefined}
+            nativeButton={oneLine ? false : undefined}
           >
             {fact.value}
           </ExplanatoryTip>
