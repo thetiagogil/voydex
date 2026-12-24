@@ -218,6 +218,8 @@ export type StoryFighter = { imageUrl: string | null; side: BattleSide };
  * sides the verdict and the roles come from.
  */
 export type StoryFight = {
+  /* Your win chance with `team` against `theirs`: 0 to 1. */
+  chance: number;
   game: BattleGame;
   /* Who you send in: your team or its pick, your lead first, then any ally's Pokémon that help. */
   team: StoryFighter[];
@@ -938,6 +940,7 @@ const readSide = ({
 
       return {
         fight: {
+          chance,
           game: estimate.game,
           team:
             chanceBeside > chanceAlone

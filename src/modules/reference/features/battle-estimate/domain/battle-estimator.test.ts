@@ -260,18 +260,115 @@ describe("createBattleEstimator", () => {
       expect(new Set(battles).size).toBeGreaterThan(5);
     });
 
-    it("wins as often as the win chance says", () => {
-      const yours = player(grovyle(32));
-      const theirs = boss(slaking);
+    describe("against the win chance", () => {
+      const twin = (formSlug: string, level = 50) =>
+        pokemon({
+          baseStats: {
+            attack: 100,
+            defense: 100,
+            hp: 100,
+            specialAttack: 100,
+            specialDefense: 100,
+            speed: 100,
+          },
+          formSlug,
+          level,
+          moves: [
+            move("Strength", {
+              category: "physical",
+              power: 80,
+              typeSlug: "normal",
+            }),
+          ],
+          types: ["psychic"],
+        });
       const count = 400;
-      const wins = Array.from(
-        { length: count },
-        (_, seed) => estimator.replayDuel(yours, theirs, seed).score,
-      ).reduce((total, score) => total + score, 0);
+      const seeds = Array.from({ length: count }, (_, seed) => seed);
+      const getRate = (scores: number[]) =>
+        scores.reduce((total, score) => total + score, 0) / count;
 
+      it("wins as often as it says, one on one", () => {
+        const yours = player(twin("yours"));
+        const theirs = boss(twin("theirs"));
+        const rate = getRate(
+          seeds.map((seed) => estimator.replayDuel(yours, theirs, seed).score),
+        );
+
+        /* An even fight, so a battle that always went one way would show. */
+        expect(rate).toBeGreaterThan(0.3);
+        expect(rate).toBeLessThan(0.7);
+        expect(Math.abs(rate - estimator.duel(yours, theirs))).toBeLessThan(
+          0.15,
+        );
+      });
+
+      it("wins as often as it says, team against team, and ends as its turns say", () => {
+        const yours = [player(twin("a")), player(twin("b", 48))];
+        const theirs = [boss(twin("c", 49)), boss(twin("d", 49))];
+        const battles = seeds.map((seed) =>
+          estimator.replayTeam(yours, theirs, seed),
+        );
+        const rate = getRate(battles.map(({ score }) => score));
+
+        expect(rate).toBeGreaterThan(0.2);
+        expect(rate).toBeLessThan(0.8);
+        expect(Math.abs(rate - estimator.team(yours, theirs))).toBeLessThan(
+          0.15,
+        );
+
+        for (const { log, score } of battles) {
+          const faints = (side: "their" | "your") =>
+            log.filter((event) => event.kind === "faint" && event.side === side)
+              .length;
+
+          expect(score === 1).toBe(faints("their") === theirs.length);
+          expect(score === 0).toBe(faints("your") === yours.length);
+        }
+      });
+    });
+
+    it("wakes a sleeping Pokémon up before it moves again", () => {
+      const sleeper = pokemon({
+        ...slaking,
+        abilities: [],
+        item: null,
+        level: 40,
+        moves: slaking.moves.slice(2, 3),
+      });
+      const spore = pokemon({
+        ...grovyle(40),
+        baseStats: { ...grovyle(40).baseStats, defense: 200, hp: 200 },
+        moves: [
+          move("Spore", { category: "status", typeSlug: "grass" }),
+          ...grovyle(40).moves,
+        ],
+      });
+      const yourTurns = Array.from({ length: 30 }, (_, seed) =>
+        estimator
+          .replayDuel(player(sleeper), boss(spore), seed)
+          .log.flatMap((event) =>
+            (event.kind === "skip" ||
+              event.kind === "recover" ||
+              event.kind === "move") &&
+            event.side === "your"
+              ? [event.kind === "skip" ? event.reason : event.kind]
+              : [],
+          ),
+      );
+      const afterSleep = yourTurns.flatMap((turns) =>
+        turns.flatMap((turn, index) =>
+          turn === "asleep" && turns[index + 1] !== "asleep"
+            ? [turns[index + 1]]
+            : [],
+        ),
+      );
+
+      /* It sleeps, and each time its sleep ends it is told before it moves. */
+      expect(afterSleep.length).toBeGreaterThan(0);
       expect(
-        Math.abs(wins / count - estimator.duel(yours, theirs)),
-      ).toBeLessThan(0.15);
+        afterSleep.every((turn) => turn === "recover" || turn === undefined),
+      ).toBe(true);
+      expect(afterSleep).toContain("recover");
     });
 
     it("tells what changes the fight: a loafing turn, HP drained and a berry", () => {
@@ -302,6 +399,31 @@ describe("createBattleEstimator", () => {
           side: "their",
         }),
       );
+    });
+
+    it("leaves out how well a type lands where the move has a rule of its own", () => {
+      const water = pokemon({
+        ...slaking,
+        formSlug: "water",
+        types: ["water"],
+      });
+      const hit = (name: string) =>
+        createBattleEstimator(gameOf(6))
+          .replayDuel(
+            player({
+              ...grovyle(40),
+              moves: [
+                move(name, { category: "special", power: 70, typeSlug: "ice" }),
+              ],
+            }),
+            boss(water),
+            1,
+          )
+          .log.find((event) => event.kind === "move" && event.side === "your");
+
+      /* Ice is resisted by Water, but Freeze-Dry hits it hard. */
+      expect(hit("Icy Wind")).toMatchObject({ multiplier: 0.5 });
+      expect(hit("Freeze-Dry")).toMatchObject({ multiplier: null });
     });
 
     it("sends their next Pokémon in against yours with the HP it has left", () => {
@@ -401,6 +523,27 @@ describe("createBattleEstimator", () => {
           event.kind === "enter" && event.side === "your" ? [event.index] : [],
         ),
       ).toEqual([0, 2, 1]);
+    });
+
+    it("doesn't call a hit that does nothing a critical hit", () => {
+      const { log } = estimator.replayDuel(
+        player({
+          ...pawmo,
+          moves: [
+            move("Storm Throw", {
+              category: "physical",
+              power: 60,
+              typeSlug: "fighting",
+            }),
+          ],
+        }),
+        boss(houndstone),
+        1,
+      );
+
+      expect(
+        log.find((event) => event.kind === "move" && event.side === "your"),
+      ).toMatchObject({ crit: false, damage: 0 });
     });
 
     it("uses Fake Out on its first turn out and never again", () => {

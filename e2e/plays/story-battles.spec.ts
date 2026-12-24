@@ -454,6 +454,47 @@ test.describe("Story battles", () => {
     ).toBeEnabled();
   });
 
+  test("hands the keyboard on as a battle's buttons change", async ({
+    page,
+  }) => {
+    const playId = await startPlay(page, {
+      game: "Pokémon Red, 1996",
+      name: uniquePlayName("Kanto keys"),
+      partner: "Squirtle",
+    });
+
+    const { report } = await openBattle(
+      page,
+      playId,
+      /^Boulder Badge/,
+      /^Brock/,
+      "Brock",
+    );
+    await report.getByRole("button", { name: "Watch the battle" }).click();
+    const replay = page.getByRole("dialog", { name: "Against Brock" });
+    const button = (name: RegExp | string) =>
+      replay.getByRole("button", { name });
+
+    /* Enter starts it and Enter again pauses it: not the button that took Start's place. */
+    await button("Start the battle").focus();
+    await page.keyboard.press("Enter");
+    await expect(button("Pause")).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(button("Play")).toBeFocused();
+
+    /* Into the full history and back out of it. */
+    await button(/see the full history/).press("Enter");
+    await expect(button("Back to the battle")).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(button(/see the full history/)).toBeFocused();
+
+    /* The end switches skip off, and watching again brings the start back. */
+    await button("Skip to the end").press("Enter");
+    await expect(button("Watch again")).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(button("Start the battle")).toBeFocused();
+  });
+
   test("switches between the teams a rival could bring while your starter isn't recorded", async ({
     page,
   }) => {

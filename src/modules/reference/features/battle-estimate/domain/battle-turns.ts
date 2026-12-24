@@ -372,14 +372,13 @@ const canAct = (fighter: Fighter, context: Context) => {
     return skip("recharging");
   }
 
-  /* `sleepTurns` counts the turns it can't move; it wakes after the last. */
+  /*
+   * `sleepTurns` counts the turns it can't move. It stays asleep until its
+   * next turn after the last, when it wakes and moves, as in the games.
+   */
   if (fighter.status === "slp") {
     if (fighter.sleepTurns > 0) {
       fighter.sleepTurns -= 1;
-
-      if (fighter.sleepTurns === 0) {
-        fighter.status = null;
-      }
 
       return skip("asleep");
     }
@@ -499,27 +498,41 @@ const confuse = (target: Fighter, context: Context) => {
   });
 };
 
+/* Moves whose type lands by a rule of their own, not by the type chart. */
+const offChartMoves = new Set([
+  "flying-press",
+  "freeze-dry",
+  "thousand-arrows",
+]);
+
 /*
- * How well a hit's type lands on its target, as Voydex's type chart says it.
- * Null where the chart doesn't explain the hit: a move of set damage, or one
- * that lands though its type wouldn't, or the other way round (Levitate).
+ * How well a hit's type lands on its target, by the game's own type chart
+ * where its rules have one, else Voydex's. Null where the chart doesn't
+ * explain the hit: a move of set damage, one that lands by a rule of its own
+ * (Freeze-Dry), or one that lands though its type wouldn't, or the other way
+ * round (Levitate).
  */
 const getHitMultiplier = (
   move: BattleMove,
   defender: Fighter,
   dealt: number,
-  generation: number,
+  { game, getTypeMultiplier }: RuleBook,
 ) => {
-  if (move.slug && isFixedDamageMove(move.slug)) {
+  if (
+    move.slug &&
+    (isFixedDamageMove(move.slug) || offChartMoves.has(move.slug))
+  ) {
     return null;
   }
 
   const { teraType, types } = defender.pokemon;
-  const multiplier = getDefensiveTypeMultiplier(
-    move.typeSlug,
-    teraType && teraType !== "stellar" ? [teraType] : types,
-    generation,
-  );
+  const multiplier = getTypeMultiplier
+    ? getTypeMultiplier(move.typeSlug, defender)
+    : getDefensiveTypeMultiplier(
+        move.typeSlug,
+        teraType && teraType !== "stellar" ? [teraType] : types,
+        game.generation,
+      );
 
   return multiplier > 0 === dealt > 0 ? multiplier : null;
 };
@@ -795,14 +808,15 @@ const strike = (
     damage = Math.min(defender.hp, damage);
     defender.hp -= damage;
     dealt += damage;
-    event.crit ||= crit;
+    /* A hit that does nothing isn't a critical hit. */
+    event.crit ||= crit && damage > 0;
   }
 
   event.damage = dealt;
   event.targetHp = getHpShare(defender);
 
   if (context.log) {
-    event.multiplier = getHitMultiplier(move, defender, dealt, generation);
+    event.multiplier = getHitMultiplier(move, defender, dealt, rules);
   }
 
   if (enduredBy) {

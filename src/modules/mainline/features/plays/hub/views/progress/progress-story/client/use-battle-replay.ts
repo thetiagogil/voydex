@@ -49,8 +49,13 @@ export const useBattleReplay = (fight: StoryFight | null) => {
   } | null>(null);
   const [hasFailed, setHasFailed] = useState(false);
 
+  /* One for the battle on show, so it keeps the fights it has worked out. */
+  const estimator = useMemo(
+    () => (isOpen && engine && fight ? engine.create(fight.game) : null),
+    [engine, fight, isOpen],
+  );
   const matchup = useMemo(() => {
-    if (!isOpen || !engine || !fight) {
+    if (!estimator || !fight) {
       return null;
     }
 
@@ -58,12 +63,10 @@ export const useBattleReplay = (fight: StoryFight | null) => {
     const theirs = pick ? [fight.theirs[pick.their]] : fight.theirs;
     const yourSides = yours.map(({ side }) => side);
     const theirSides = theirs.map(({ side }) => side);
-    const estimator = engine.create(fight.game);
 
     return {
-      chance: pick
-        ? estimator.duel(yourSides[0], theirSides[0])
-        : estimator.team(yourSides, theirSides),
+      /* The whole battle's chance is the one Story already worked out. */
+      chance: pick ? estimator.duel(yourSides[0], theirSides[0]) : fight.chance,
       fighters: { theirs, yours },
       play: (luck: number) => {
         const { log, score } = pick
@@ -73,7 +76,7 @@ export const useBattleReplay = (fight: StoryFight | null) => {
         return { score, steps: getReplaySteps(log, yourSides, theirSides) };
       },
     };
-  }, [engine, fight, isOpen, pick]);
+  }, [estimator, fight, pick]);
   const replay = useMemo(
     (): BattleReplayView | null =>
       matchup && {

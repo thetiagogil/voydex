@@ -1,6 +1,6 @@
 "use client";
 
-import type { ComponentProps } from "react";
+import { useEffect, useId, useRef, type ComponentProps } from "react";
 
 import { SegmentedControl } from "@/shared/components/choices/segmented-control";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
@@ -18,6 +18,7 @@ import type { StoryFight } from "../../data/story-battle-reading";
 import {
   getChanceWords,
   getReplayEnding,
+  getReplayNames,
 } from "../../data/story-battle-replay";
 import { StoryBattleField, StoryBattleFlow } from "./story-battle-stage";
 
@@ -52,11 +53,16 @@ const getTurnWord = ({ game }: StoryFight) =>
 const getNames = (
   { fight, pick }: BattleReplayControls,
   opponentName: string,
-) => ({
-  their:
-    pick && fight ? fight.theirs[pick.their].side.pokemon.label : opponentName,
-  your: pick && fight ? fight.yours[pick.your].side.pokemon.label : "You",
-});
+) =>
+  getReplayNames(
+    pick && fight
+      ? {
+          their: fight.theirs[pick.their].side,
+          your: fight.yours[pick.your].side,
+        }
+      : null,
+    opponentName,
+  );
 
 export const getReplayMeta = (
   battle: BattleReplayControls,
@@ -164,10 +170,15 @@ export const BattleReplayBody = ({
   );
 };
 
+/* The buttons the keyboard can be handed on to. */
+type ReplayButton = "back" | "main" | "next" | "start" | "turn";
+
 /*
  * For the foot of what holds the battle: the button that starts it, then
  * back, play or pause, next and skip. The turn it is on opens the full
- * history, whose foot is only the way back.
+ * history, whose foot is only the way back. A press that takes its own
+ * button away hands the keyboard to the one that follows from it, so the
+ * next press is never on a button that only took its place.
  */
 export const BattleReplayActions = ({
   battle: {
@@ -188,24 +199,46 @@ export const BattleReplayActions = ({
 }: {
   battle: BattleReplayControls;
 }) => {
+  const id = useId();
+  const focusTarget = useRef<ReplayButton | null>(null);
+
+  useEffect(() => {
+    const target = focusTarget.current;
+
+    if (target) {
+      focusTarget.current = null;
+      document.getElementById(`${id}-${target}`)?.focus();
+    }
+  });
+
   if (!replay || !fight) {
     return null;
   }
 
-  if (index === 0) {
-    const isStill = isMotionReduced();
+  const handOn = (button: ReplayButton | null, act: () => void) => {
+    focusTarget.current = button;
+    act();
+  };
+  const isStill = isMotionReduced();
 
+  if (index === 0) {
     return (
-      <div className="flex w-full items-center gap-2">
+      <div key="start" className="flex w-full items-center gap-2">
         <Button
+          id={`${id}-start`}
           className="flex-1"
           /* Where the page keeps still, you step through it. */
-          onClick={isStill ? () => goTo(1) : play}
+          onClick={() =>
+            isStill ? handOn("next", () => goTo(1)) : handOn("main", play)
+          }
         >
           <AppIcon icon={appIcons.actions.play} data-icon="inline-start" />
           Start the battle
         </Button>
-        <Button variant="secondary" onClick={() => goTo(lastIndex)}>
+        <Button
+          variant="secondary"
+          onClick={() => handOn("main", () => goTo(lastIndex))}
+        >
           <AppIcon icon={appIcons.actions.skipToEnd} data-icon="inline-start" />
           Skip to the end
         </Button>
@@ -215,7 +248,12 @@ export const BattleReplayActions = ({
 
   if (pane === "history") {
     return (
-      <Button variant="secondary" className="mr-auto" onClick={showBattle}>
+      <Button
+        id={`${id}-back`}
+        variant="secondary"
+        className="mr-auto"
+        onClick={() => handOn("turn", showBattle)}
+      >
         <AppIcon icon={appIcons.actions.back} data-icon="inline-start" />
         Back to the battle
       </Button>
@@ -225,12 +263,13 @@ export const BattleReplayActions = ({
   const turn = `${getTurnWord(fight)} ${replay.steps[index].turn} of ${replay.steps[lastIndex].turn}`;
 
   return (
-    <div className="flex w-full items-center gap-2">
+    <div key="steps" className="flex w-full items-center gap-2">
       <Button
+        id={`${id}-turn`}
         variant="secondary"
         className="mr-auto tabular-nums"
         aria-label={`${turn}, see the full history`}
-        onClick={showHistory}
+        onClick={() => handOn("back", showHistory)}
       >
         <AppIcon icon={appIcons.product.details} data-icon="inline-start" />
         {turn}
@@ -239,21 +278,25 @@ export const BattleReplayActions = ({
         variant="secondary"
         size="icon"
         aria-label="Previous step"
-        onClick={() => goTo(index - 1)}
+        onClick={() =>
+          handOn(index === 1 ? "start" : null, () => goTo(index - 1))
+        }
       >
         <AppIcon icon={appIcons.actions.previous} />
       </Button>
       {isAtEnd ? (
         <Button
+          id={`${id}-main`}
           variant="secondary"
           size="icon"
           aria-label="Watch again"
-          onClick={watchAgain}
+          onClick={() => handOn("start", watchAgain)}
         >
           <AppIcon icon={appIcons.actions.retry} />
         </Button>
-      ) : !isMotionReduced() ? (
+      ) : !isStill ? (
         <Button
+          id={`${id}-main`}
           size="icon"
           aria-label={isPlaying ? "Pause" : "Play"}
           onClick={isPlaying ? pause : play}
@@ -266,9 +309,13 @@ export const BattleReplayActions = ({
       <Button
         variant="secondary"
         size="icon"
+        id={`${id}-next`}
         aria-label="Next step"
         disabled={isAtEnd}
-        onClick={() => goTo(index + 1)}
+        /* At the end it switches off, so the keyboard moves to "Watch again". */
+        onClick={() =>
+          handOn(index + 1 === lastIndex ? "main" : null, () => goTo(index + 1))
+        }
       >
         <AppIcon icon={appIcons.actions.next} />
       </Button>
@@ -277,7 +324,7 @@ export const BattleReplayActions = ({
         size="icon"
         aria-label="Skip to the end"
         disabled={isAtEnd}
-        onClick={() => goTo(lastIndex)}
+        onClick={() => handOn("main", () => goTo(lastIndex))}
       >
         <AppIcon icon={appIcons.actions.skipToEnd} />
       </Button>

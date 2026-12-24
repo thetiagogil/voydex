@@ -6,6 +6,7 @@ import type { BattleSide } from "@/modules/reference/features/battle-estimate/ty
 import {
   getChanceWords,
   getReplayEnding,
+  getReplayNames,
   getReplaySteps,
   type ReplayStep,
 } from "./story-battle-replay";
@@ -223,6 +224,30 @@ describe("getChanceWords", () => {
     expect(getChanceWords(0.5, "You")).toBe("You win about 50% of the time");
     expect(getChanceWords(1, "You")).toBe("You win almost every time");
     expect(getChanceWords(0, "Comet")).toBe("Comet almost never wins");
+  });
+});
+
+describe("getReplayNames", () => {
+  it("names you against them, or the two picked one on one", () => {
+    expect(getReplayNames(null, "Norman")).toEqual({
+      their: "Norman",
+      your: "You",
+    });
+    expect(
+      getReplayNames(
+        { their: sideOf("Slaking"), your: sideOf("Comet") },
+        "Norman",
+      ),
+    ).toEqual({ their: "Slaking", your: "Comet" });
+  });
+
+  it("says which is theirs where both are the same Pokémon", () => {
+    expect(
+      getReplayNames(
+        { their: sideOf("Pikachu"), your: sideOf("Pikachu") },
+        "Lt. Surge",
+      ),
+    ).toEqual({ their: "Their Pikachu", your: "Pikachu" });
   });
 });
 

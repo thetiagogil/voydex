@@ -300,6 +300,23 @@ export const getReplaySteps = (
 };
 
 /*
+ * Who a battle's title and ending name: you against them, or the two picked
+ * for a fight one on one, by the names its lines use.
+ */
+export const getReplayNames = (
+  pair: { their: BattleSide; your: BattleSide } | null,
+  opponentName: string,
+) => {
+  if (!pair) {
+    return { their: opponentName, your: "You" };
+  }
+
+  const names = getNames([pair.your], [pair.their]);
+
+  return { their: names.their[0], your: names.your[0] };
+};
+
+/*
  * Your win chance in words, to the nearest 5%: the estimate's fights don't
  * tell 71% from 73%, and it stops early once a battle is one-sided.
  */
