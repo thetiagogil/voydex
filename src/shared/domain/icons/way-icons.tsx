@@ -3,7 +3,10 @@ import type { ReactNode } from "react";
 import { drawnIcon } from "@/shared/domain/icons/drawn-icon";
 import { GiftIcon } from "@/shared/domain/icons/game-icons";
 
-/* A shape on the 24px grid, moved up or down (`shift`) so its middle is the grid's. */
+/*
+ * A shape on the 24px grid, moved up or down (`shift`) so its middle sits
+ * on the middle of the words beside it, the same for every way.
+ */
 const wayIcon = (
   name: string,
   { body, cuts, shift }: { body: ReactNode; cuts?: ReactNode; shift?: number },
@@ -26,6 +29,7 @@ const wayIcon = (
  */
 export const wayIcons = {
   "tall-grass": wayIcon("TallGrassWayIcon", {
+    shift: 0.4,
     body: (
       <>
         <path d="M12 20.5C10.3 15 10.5 8 12 3 13.5 8 13.7 15 12 20.5Z" />
@@ -37,7 +41,7 @@ export const wayIcons = {
     ),
   }),
   ground: wayIcon("GroundWayIcon", {
-    shift: -3.3,
+    shift: -3.1,
     body: (
       <>
         <path d="M2 20.5C4.5 13.5 7.5 10.5 10.5 13 12.8 8 17.5 8.5 22 20.5Z" />
@@ -69,6 +73,7 @@ export const wayIcons = {
     ),
   }),
   indoors: wayIcon("IndoorsWayIcon", {
+    shift: 0.2,
     body: (
       <>
         <path d="M2.8 11 12 3.6 21.2 11H19.2V20.5H4.8V11Z" />
@@ -82,6 +87,7 @@ export const wayIcons = {
     ),
   }),
   overworld: wayIcon("OverworldWayIcon", {
+    shift: 0.3,
     body: (
       <>
         <g stroke="none">
@@ -119,6 +125,7 @@ export const wayIcons = {
     ),
   }),
   surfing: wayIcon("SurfingWayIcon", {
+    shift: -0.2,
     body: (
       <>
         <path d="M2.5 20.3C2 10.8 7.2 4.5 13.8 4.5 18 4.5 21 7 21.3 10.6 19.4 8.7 16.5 9 15.2 11 13.6 13.7 16 17.4 21.5 17.6V20.3Z" />
@@ -202,6 +209,7 @@ export const wayIcons = {
     ),
   }),
   diving: wayIcon("DivingWayIcon", {
+    shift: 0.4,
     body: (
       <>
         <rect x="2.2" y="6.5" width="15" height="10" rx="4" />
@@ -219,6 +227,7 @@ export const wayIcons = {
     ),
   }),
   sky: wayIcon("SkyWayIcon", {
+    shift: -0.2,
     body: (
       <>
         <path d="M6.5 20.5a4 4 0 0 1-.4-8A5.6 5.6 0 0 1 16.6 12a4.3 4.3 0 0 1 .9 8.5Z" />
@@ -227,6 +236,7 @@ export const wayIcons = {
     ),
   }),
   shaking: wayIcon("ShakingWayIcon", {
+    shift: -0.2,
     body: (
       <>
         <path d="M12 20C10.7 15.5 10.9 10.5 12 6.5 13.1 10.5 13.3 15.5 12 20Z" />
@@ -241,6 +251,7 @@ export const wayIcons = {
     ),
   }),
   headbutt: wayIcon("HeadbuttWayIcon", {
+    shift: 0.3,
     body: (
       <>
         <circle cx="14" cy="8.6" r="6" />
@@ -258,6 +269,7 @@ export const wayIcons = {
     ),
   }),
   "rock-smash": wayIcon("RockSmashWayIcon", {
+    shift: 0.5,
     body: (
       <>
         <path d="M4 20.5 2.6 15.5 6.4 10.2 12.6 8.6 18.8 10.6 21.4 16 20 20.5Z" />
@@ -277,6 +289,7 @@ export const wayIcons = {
     ),
   }),
   "honey-tree": wayIcon("HoneyTreeWayIcon", {
+    shift: 0.2,
     body: (
       <>
         <path d="M12 2.6 20.3 7.3V16.7L12 21.4 3.7 16.7V7.3Z" />
@@ -289,6 +302,7 @@ export const wayIcons = {
     ),
   }),
   "poke-radar": wayIcon("PokeRadarWayIcon", {
+    shift: 0.2,
     body: (
       <>
         <path fill="none" strokeWidth="2.4" d="M12 2.9a9.1 9.1 0 1 0 9.1 9.1" />
@@ -299,6 +313,7 @@ export const wayIcons = {
     ),
   }),
   swarm: wayIcon("SwarmWayIcon", {
+    shift: -0.2,
     body: (
       <>
         <path d="M2.8 9.8H7L16 4.4V19.2L7 14.4H2.8Z" />
@@ -313,6 +328,7 @@ export const wayIcons = {
     ),
   }),
   horde: wayIcon("HordeWayIcon", {
+    shift: 0.2,
     body: (
       <>
         <path
@@ -353,6 +369,7 @@ export const wayIcons = {
     ),
   }),
   "dual-slot": wayIcon("DualSlotWayIcon", {
+    shift: 0.2,
     body: (
       <>
         <path d="M4.5 4.5A1.5 1.5 0 0 1 6 3H18A1.5 1.5 0 0 1 19.5 4.5V18L17 21H7L4.5 18Z" />
@@ -366,6 +383,7 @@ export const wayIcons = {
     ),
   }),
   radio: wayIcon("RadioWayIcon", {
+    shift: 0.2,
     body: (
       <>
         <rect x="2.5" y="9.2" width="19" height="11.3" rx="2.6" />
@@ -380,7 +398,7 @@ export const wayIcons = {
     ),
   }),
   "trophy-garden": wayIcon("TrophyGardenWayIcon", {
-    shift: 0.8,
+    shift: 1,
     body: (
       <>
         <circle cx="12" cy="4.1" r="2.7" stroke="none" />
@@ -418,6 +436,7 @@ export const wayIcons = {
     ),
   }),
   curry: wayIcon("CurryWayIcon", {
+    shift: 0.6,
     body: (
       <>
         <path d="M2.6 12.2H21.4C21.4 17.2 18.2 20.5 14.5 20.5H9.5C5.8 20.5 2.6 17.2 2.6 12.2Z" />
@@ -430,6 +449,7 @@ export const wayIcons = {
     ),
   }),
   raid: wayIcon("RaidWayIcon", {
+    shift: 0.4,
     body: (
       <>
         <path d="M2.2 20.8 4.2 15.8 8 13.8H16L19.8 15.8 21.8 20.8Z" />
@@ -447,6 +467,7 @@ export const wayIcons = {
     ),
   }),
   distortion: wayIcon("DistortionWayIcon", {
+    shift: 0.2,
     body: (
       <>
         <circle cx="12" cy="12" r="6.3" />
@@ -467,6 +488,7 @@ export const wayIcons = {
     ),
   }),
   roaming: wayIcon("RoamingWayIcon", {
+    shift: 0.6,
     body: (
       <>
         <circle cx="4.6" cy="18.8" r="2.4" stroke="none" />
@@ -480,6 +502,7 @@ export const wayIcons = {
     ),
   }),
   special: wayIcon("SpecialWayIcon", {
+    shift: 0.2,
     body: (
       <>
         <path d="M5.5 2.8H18.5A2.5 2.5 0 0 1 21 5.3V14.7A2.5 2.5 0 0 1 18.5 17.2H14.6L12 21.2 9.4 17.2H5.5A2.5 2.5 0 0 1 3 14.7V5.3A2.5 2.5 0 0 1 5.5 2.8Z" />
@@ -493,6 +516,7 @@ export const wayIcons = {
     ),
   }),
   starter: wayIcon("StarterWayIcon", {
+    shift: 0.4,
     body: (
       <>
         <circle cx="12" cy="6.9" r="4.3" stroke="none" />
@@ -513,6 +537,7 @@ export const wayIcons = {
   }),
   gift: GiftIcon,
   trade: wayIcon("TradeWayIcon", {
+    shift: 0.2,
     body: (
       <>
         <path d="M3 6.2H14V3.4L20.8 7.6 14 11.8V9H3Z" />
@@ -521,6 +546,7 @@ export const wayIcons = {
     ),
   }),
   fossil: wayIcon("FossilWayIcon", {
+    shift: 0.2,
     body: (
       <>
         <circle cx="12" cy="12" r="9.2" />
@@ -551,6 +577,7 @@ export const wayIcons = {
     ),
   }),
   prize: wayIcon("PrizeWayIcon", {
+    shift: 0.2,
     body: (
       <>
         <path fill="none" strokeWidth="2.4" d="M15.5 3.6A9 9 0 0 1 15.5 20.4" />

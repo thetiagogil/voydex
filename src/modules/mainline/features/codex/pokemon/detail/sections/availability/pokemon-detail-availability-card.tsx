@@ -124,7 +124,10 @@ const WhereToFindWays = ({
                   divide="line"
                   className="text-ink-2"
                   facts={place.ways.map((way) => (
-                    <span key={way.label} className="flex items-start gap-1.5">
+                    <span
+                      key={way.label}
+                      className="flex items-start gap-1.5 leading-5"
+                    >
                       <span className="flex h-lh shrink-0 items-center">
                         <AppIcon icon={getWayIcon(way.slug)} size="sm" />
                       </span>
