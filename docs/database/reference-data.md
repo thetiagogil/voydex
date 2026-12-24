@@ -25,8 +25,8 @@ sources remain authoritative for game-specific mechanics and availability.
 - Every seed file declares its source and file scope in comments.
 - Source labels and research notes stay in SQL comments or this document, not
   product-facing table columns.
-- Base content scopes seed base facts. Child/DLC scopes seed additions,
-  evidence-backed overrides, or removals.
+- Base content scopes seed base facts. Child/DLC scopes seed additions: a
+  row only ever adds, so there is no marker for an override or a removal.
 - Availability distinguishes game/version group, content scope, method, and
   useful condition summary; places and encounters live in their own tables
   (below), story gates do not exist yet.
