@@ -52,7 +52,7 @@ export const CompactPokemonCard = ({
   /* Where it stands, such as "Active slot 1", read and not seen. */
   detail: string;
   gender: "female" | "genderless" | "male" | null;
-  /* What it is: its species, or its form's own name. */
+  /* What its name doesn't say: a nickname's species, or its form's name. */
   identity: string | null;
   imageUrl: string | null;
   level: number | null;

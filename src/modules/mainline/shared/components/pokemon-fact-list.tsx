@@ -1,7 +1,10 @@
 import { getItemImageUrl } from "@/modules/reference/features/items/data/item-images";
 import { NatureEffect } from "@/modules/reference/features/pokemon/components/nature-effect";
 import { ItemIcon } from "@/shared/components/labels/item-icon";
-import { ExplanatoryTip } from "@/shared/components/tips/explanatory-tip";
+import {
+  ExplanatoryTip,
+  TipWords,
+} from "@/shared/components/tips/explanatory-tip";
 import { TipNamed } from "@/shared/components/tips/tip-parts";
 import { cn } from "@/shared/utils/cn";
 
@@ -43,7 +46,7 @@ export const PokemonFactValue = ({
   return (
     <>
       {icon}
-      <span className={cn("min-w-0", oneLine && "truncate")}>
+      <span className={cn("min-w-0", oneLine && "truncate leading-6")}>
         {explains ? (
           <ExplanatoryTip
             content={
@@ -55,6 +58,8 @@ export const PokemonFactValue = ({
                 {explains}
               </TipNamed>
             }
+            /* 24px to press: in a row on a card, more stands right beside it. */
+            trigger={oneLine ? <TipWords className="py-1" /> : undefined}
           >
             {fact.value}
           </ExplanatoryTip>

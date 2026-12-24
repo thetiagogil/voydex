@@ -539,7 +539,7 @@ const CompactPokemonCardSample = () => (
       {...getCompactPokemonFacts(pokemonFacts)}
       detail="Slot 1"
       gender="male"
-      identity={corviknight.name}
+      identity={null}
       imageUrl={corviknight.imageUrl}
       level={62}
       moves={[]}

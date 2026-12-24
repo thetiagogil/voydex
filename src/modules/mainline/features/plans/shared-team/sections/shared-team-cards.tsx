@@ -49,7 +49,7 @@ export const SharedTeamCards = ({
               {...card}
               {...getCompactPokemonFacts(member.facts)}
               gender={member.gender}
-              identity={member.name}
+              identity={member.nickname ? member.name : null}
               moves={member.moves}
               nickname={member.nickname}
               onOpen={() => onOpen(member)}
