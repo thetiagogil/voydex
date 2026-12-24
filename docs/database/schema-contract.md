@@ -54,7 +54,8 @@ columns, foreign keys, constraints, grants, and policies are authoritative in
   and pins it on the Story roadmap. `views.mainline_play_milestone_detail`
   exposes `location_id` and `location_name`, and each `badge_refs` entry its
   `badge_sort_order` (its place in the badge case, which can differ from
-  Story order).
+  Story order). A badge names the milestone that hands it out
+  (`tracking.mainline_badges.milestone_id`), one badge per milestone at most.
 - `tracking.mainline_battles` holds every Story battle once, with its own
   fixed id (`version_group_id` × 1000 + n). A battle that is a milestone (a
   Gym Leader, the League's Elite Four) names `milestone_id` and its

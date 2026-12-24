@@ -2,34 +2,38 @@
 -- Source
 -- ============================================================================
 -- Primary: Bulbapedia Badge, Elite Four, Black / White, and First partner Pokémon pages.
--- Scope: Pokémon Black / White milestone-to-badge references.
+-- Scope: Pokémon Black / White badge data.
 -- ============================================================================
 -- File Scope
 -- ============================================================================
--- Links Black / White Gym milestones to their badge rewards.
+-- Version-group-wide badge definitions for Black / White. Game-specific rows are scoped where the source game changes the badge.
+-- Each names the milestone that hands it out (milestone_id).
 -- ============================================================================
 
-INSERT INTO tracking.mainline_milestone_badge_refs (
-  milestone_id,
-  badge_id,
+INSERT INTO tracking.mainline_badges (
+  id,
   version_group_id,
-  relation_kind,
-  sort_order,
-  notes
+  milestone_id,
+  game_id,
+  slug,
+  name,
+  type_id,
+  sprite_slug,
+  sort_order
 ) VALUES
-  -- Trio Badge milestone -> Trio Badge
-  (110003, 11001, 11, 'reward', 1, NULL),
-  -- Basic Badge milestone -> Basic Badge
-  (110004, 11002, 11, 'reward', 1, NULL),
-  -- Insect Badge milestone -> Insect Badge
-  (110005, 11003, 11, 'reward', 1, NULL),
-  -- Bolt Badge milestone -> Bolt Badge
-  (110006, 11004, 11, 'reward', 1, NULL),
-  -- Quake Badge milestone -> Quake Badge
-  (110007, 11005, 11, 'reward', 1, NULL),
-  -- Jet Badge milestone -> Jet Badge
-  (110008, 11006, 11, 'reward', 1, NULL),
-  -- Freeze Badge milestone -> Freeze Badge
-  (110009, 11007, 11, 'reward', 1, NULL),
-  -- Legend Badge milestone -> Legend Badge
-  (110010, 11008, 11, 'reward', 1, NULL);
+  -- Trio Badge
+  (11001, 11, 110003, NULL, 'trio-badge', 'Trio Badge', NULL, 'trio-badge', 1),
+  -- Basic Badge
+  (11002, 11, 110004, NULL, 'basic-badge', 'Basic Badge', 1, 'basic-badge', 2),
+  -- Insect Badge
+  (11003, 11, 110005, NULL, 'insect-badge', 'Insect Badge', 12, 'insect-badge', 3),
+  -- Bolt Badge
+  (11004, 11, 110006, NULL, 'bolt-badge', 'Bolt Badge', 4, 'bolt-badge', 4),
+  -- Quake Badge
+  (11005, 11, 110007, NULL, 'quake-badge', 'Quake Badge', 9, 'quake-badge', 5),
+  -- Jet Badge
+  (11006, 11, 110008, NULL, 'jet-badge', 'Jet Badge', 10, 'jet-badge', 6),
+  -- Freeze Badge
+  (11007, 11, 110009, NULL, 'freeze-badge', 'Freeze Badge', 6, 'freeze-badge', 7),
+  -- Legend Badge
+  (11008, 11, 110010, NULL, 'legend-badge', 'Legend Badge', 15, 'legend-badge', 8);

@@ -153,13 +153,10 @@ WHERE
                 OR mainline_story_battles.game_id = mainline_plays.game_id)) AS opponent_refs ON TRUE
     LEFT JOIN LATERAL (
         SELECT
-            jsonb_agg(jsonb_build_object('relation_kind', mainline_milestone_badge_refs.relation_kind, 'badge_id', mainline_badges.id, 'slug', mainline_badges.slug, 'name', mainline_badges.name, 'type_id', mainline_badges.type_id, 'sprite_slug', mainline_badges.sprite_slug, 'badge_sort_order', mainline_badges.sort_order, 'notes', mainline_milestone_badge_refs.notes, 'sort_order', mainline_milestone_badge_refs.sort_order)
-            ORDER BY mainline_milestone_badge_refs.sort_order) AS badge_refs
+            jsonb_agg(jsonb_build_object('badge_id', mainline_badges.id, 'slug', mainline_badges.slug, 'name', mainline_badges.name, 'type_id', mainline_badges.type_id, 'sprite_slug', mainline_badges.sprite_slug, 'badge_sort_order', mainline_badges.sort_order)) AS badge_refs
         FROM
-            tracking.mainline_milestone_badge_refs
-            JOIN tracking.mainline_badges ON mainline_badges.id = mainline_milestone_badge_refs.badge_id
-                AND mainline_badges.version_group_id = mainline_milestone_badge_refs.version_group_id
+            tracking.mainline_badges
         WHERE
-            mainline_milestone_badge_refs.milestone_id = mainline_milestones.id) AS badge_refs ON TRUE;
+            mainline_badges.milestone_id = mainline_milestones.id) AS badge_refs ON TRUE;
 
 COMMENT ON VIEW views.mainline_play_milestone_detail IS 'Story milestones available to each play with their place, progress, prerequisites, decisions, static refs (its battles: its own, and those on the way to it with their place), and linked completion event state. Uses security_invoker.';
