@@ -315,21 +315,21 @@ SELECT
             WHERE
                 id = md5('voydex-test:play:every:blank:' || version_group_id)::uuid
                 AND (EXISTS (
+                        SELECT
+                            1
+                        FROM
+                            gameplay.mainline_play_pokemon
+                        WHERE
+                            play_id = mainline_plays.id)
+                        OR EXISTS (
                             SELECT
                                 1
                             FROM
-                                gameplay.mainline_play_pokemon
+                                gameplay.mainline_play_events
                             WHERE
-                                play_id = mainline_plays.id)
-                            OR EXISTS (
-                                SELECT
-                                    1
-                                FROM
-                                    gameplay.mainline_play_events
-                                WHERE
-                                    play_id = mainline_plays.id))),
-                        0::bigint,
-                        'Every game''s blank Plays hold nothing');
+                                play_id = mainline_plays.id))),
+                    0::bigint,
+                    'Every game''s blank Plays hold nothing');
 SELECT
     IS ((
             SELECT

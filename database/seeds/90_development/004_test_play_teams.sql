@@ -178,7 +178,6 @@ UNION ALL
     CASE WHEN every_team.version_group_id = 23 THEN (ARRAY['charcoal', 'magnet', 'leftovers', 'mystic-water', 'never-melt-ice', 'sharp-beak'])[every_team.slot] ELSE NULL END,
     CASE WHEN every_team.version_group_id = 23 THEN (ARRAY['poke-ball', 'quick-ball', 'great-ball', 'dusk-ball', 'ultra-ball', 'luxury-ball'])[every_team.slot] ELSE 'poke-ball' END,
     CASE WHEN every_team.version_group_id = 23 THEN (ARRAY['fire', 'electric', 'fairy', 'water', 'dragon', 'electric'])[every_team.slot] ELSE NULL END,
-    every_team.slot = 1,
     NULL
   FROM
     every_team

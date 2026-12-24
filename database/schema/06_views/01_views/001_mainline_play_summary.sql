@@ -217,9 +217,9 @@ SELECT
 ) AS timeline_event_count
                         FROM
                             gameplay.mainline_plays
-                        JOIN gameplay.mainline_play_statuses ON mainline_play_statuses.id = mainline_plays.status_id
-                        JOIN reference.games ON games.id = mainline_plays.game_id
-                        JOIN reference.version_groups ON version_groups.id = mainline_plays.version_group_id
-                        JOIN reference.generations ON generations.id = games.generation_id;
+                            JOIN gameplay.mainline_play_statuses ON mainline_play_statuses.id = mainline_plays.status_id
+                            JOIN reference.games ON games.id = mainline_plays.game_id
+                            JOIN reference.version_groups ON version_groups.id = mainline_plays.version_group_id
+                            JOIN reference.generations ON generations.id = games.generation_id;
 
 COMMENT ON VIEW views.mainline_play_summary IS 'Compact play summary rows. Uses security_invoker.';

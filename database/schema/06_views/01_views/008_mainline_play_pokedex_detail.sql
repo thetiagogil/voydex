@@ -42,11 +42,10 @@ SELECT
     display_forms.slug AS display_form_slug,
     display_forms.name AS display_form_name,
     mainline_play_pokedex_species_progress.species_id IS NOT NULL AS is_seen,
-    COALESCE(
-        mainline_play_pokedex_species_progress.is_caught, FALSE
+    COALESCE(mainline_play_pokedex_species_progress.is_caught, FALSE
 ) AS is_caught,
-    mainline_play_pokedex_species_progress.seen_at,
-    mainline_play_pokedex_species_progress.caught_at
+mainline_play_pokedex_species_progress.seen_at,
+mainline_play_pokedex_species_progress.caught_at
 FROM
     gameplay.mainline_plays
     JOIN reference.pokedex ON pokedex.version_group_id = mainline_plays.version_group_id

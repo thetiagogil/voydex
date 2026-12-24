@@ -376,9 +376,15 @@ describe("userTables", () => {
       "database/device-updates/0002-account-sync.sql",
       "utf8",
     );
-    const listed = [...sql.matchAll(/\('([a-z_]+\.[a-z_]+)', '/g)].map(
-      (match) => match[1],
-    );
+    /* Device update 0018 removed these three after 0002 listed them. */
+    const removedSince = [
+      "gameplay.user_game_library_entries",
+      "gameplay.mainline_play_settings",
+      "gameplay.mainline_play_pokemon_tags",
+    ];
+    const listed = [...sql.matchAll(/\('([a-z_]+\.[a-z_]+)', '/g)]
+      .map((match) => match[1])
+      .filter((name) => !removedSince.includes(name));
 
     expect(listed).toEqual(userTables.map((table) => table.name));
   });

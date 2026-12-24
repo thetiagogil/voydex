@@ -26,13 +26,13 @@ play_scopes AS (
         play_settings.version_group_id
     FROM
         play_settings
-UNION ALL
-SELECT
-    mainline_play_optional_content_scopes.play_id,
-    mainline_play_optional_content_scopes.game_id,
-    mainline_play_optional_content_scopes.version_group_id
-FROM
-    gameplay.mainline_play_optional_content_scopes
+    UNION ALL
+    SELECT
+        mainline_play_optional_content_scopes.play_id,
+        mainline_play_optional_content_scopes.game_id,
+        mainline_play_optional_content_scopes.version_group_id
+    FROM
+        gameplay.mainline_play_optional_content_scopes
 ),
 eligible_milestones AS (
     SELECT DISTINCT
