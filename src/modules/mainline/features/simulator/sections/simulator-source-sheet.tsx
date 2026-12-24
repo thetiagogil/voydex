@@ -167,7 +167,8 @@ const TeamRow = ({
           slots: picked.members.map(({ imageUrl, name, pokemon }, index) => ({
             disabledReason: isFull ? "This team is full" : undefined,
             image: { name, url: imageUrl },
-            label: `Add ${name}${pokemon.level ? `, level ${pokemon.level}` : ""}`,
+            /* The words it shows are in its name, as speech control goes by them. */
+            label: `Add ${name}${pokemon.level ? `, Lv. ${pokemon.level}` : ""}`,
             mark: pokemon.level ? `Lv. ${pokemon.level}` : "–",
             value: index,
           })),

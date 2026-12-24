@@ -50,6 +50,10 @@ test.describe("Simulator", () => {
 
     const source = page.getByRole("dialog", { name: "Choose their team" });
 
+    /* A rival's battle is one row, which asks what you chose as your starter. */
+    await expect(
+      source.getByRole("group", { name: /^Which team of/ }).first(),
+    ).toBeVisible();
     await source.getByRole("searchbox").fill("brock");
     await expectAccessible(page);
     if (isMobile) expect(await findSmallTaps(page)).toEqual([]);
