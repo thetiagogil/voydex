@@ -9,11 +9,7 @@ import type {
   StoryPlacePokemonGroup,
   StoryPlacePokemonWays,
 } from "../../data/story-place-pokemon";
-import {
-  AppIcon,
-  appIcons,
-  type AppIconComponent,
-} from "@/shared/components/labels/app-icon";
+import { AppIcon, getWayIcon } from "@/shared/components/labels/app-icon";
 import { FactRow } from "@/shared/components/surfaces/fact-row";
 
 const imageOf = (pokemon: { name: string; slug: string }) =>
@@ -50,18 +46,16 @@ export const getStoryHandoverSource = (
   return `From ${afterVerb(giver)}`;
 };
 
-/* A way's icon; a place's pin for a way without one of its own. */
-const getWayIcon = (waySlug: string) =>
-  (appIcons.ways as Record<string, AppIconComponent>)[waySlug] ??
-  appIcons.product.location;
-
-/* Its levels, nickname, held item and price, in one quiet line. */
+/*
+ * Its price, levels, nickname and held item, in one quiet line. The price
+ * comes first: it belongs to the way named over it ("Game Corner prize").
+ */
 const getStoryPokemonFacts = (pokemon: StoryPlacePokemon) =>
   [
+    pokemon.handover?.price,
     pokemon.levels,
     pokemon.handover?.nickname ? `“${pokemon.handover.nickname}”` : null,
     pokemon.handover?.heldItem ? `Holds ${pokemon.handover.heldItem}` : null,
-    pokemon.handover?.price,
   ].filter((fact) => Boolean(fact));
 
 /* Pokémon of one way that share who hands them over and when. */

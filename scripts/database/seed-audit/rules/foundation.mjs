@@ -257,7 +257,7 @@ export function assertCoreMechanicsRowsetFingerprints(context, tableRows) {
       expected: {
         count: 13,
         sha256:
-          "4a89fe0a2b460ddf72458a45990c6e6d340476d3186fbd8be74c0f504ca876d7",
+          "4e493e81c59aa6879ac86cb57e71875b3be9fd36958ccbc7a0f265ca76889d44",
       },
     },
     {

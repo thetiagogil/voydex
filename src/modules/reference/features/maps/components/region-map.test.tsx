@@ -10,9 +10,10 @@ const map: RegionMapData = {
   land: [],
   name: "Test",
   places: {
-    cave: { at: [8, 8], kind: "spot" },
+    cave: { at: [8, 8], kind: "spot", name: "Cave" },
     "route-1": {
       kind: "route",
+      name: "Route 1",
       roads: [
         [
           [1, 1],
@@ -22,6 +23,7 @@ const map: RegionMapData = {
     },
     "route-2": {
       kind: "route",
+      name: "Route 2",
       roads: [
         [
           [5, 1],
@@ -29,9 +31,10 @@ const map: RegionMapData = {
         ],
       ],
     },
-    town: { at: [1, 1], kind: "town" },
+    town: { at: [1, 1], kind: "town", name: "Town" },
     tunnel: {
       kind: "tunnel",
+      name: "Tunnel",
       roads: [
         [
           [1, 1],
@@ -42,6 +45,7 @@ const map: RegionMapData = {
   },
   slug: "test",
   trees: [],
+  versionGroupSlugs: [],
   waves: [],
 };
 
@@ -99,6 +103,23 @@ describe("RegionMap", () => {
     expect(markup).not.toContain('data-walked="route-2"');
   });
 
+  it("draws a plain place with its name and no button", () => {
+    const markup = render(
+      {},
+      places.map(({ id, name, slug, walked }) => ({
+        id,
+        name,
+        plain: true,
+        slug,
+        walked,
+      })),
+    );
+
+    expect(markup).not.toContain("<button");
+    expect(markup).toContain("First Town");
+    expect(markup).toContain("Far Cave");
+  });
+
   it("leaves a place the story doesn't name without a button", () => {
     expect(render()).not.toContain('data-map-place="tunnel"');
   });
@@ -129,6 +150,7 @@ describe("RegionMap", () => {
           slug,
           {
             kind: "route" as const,
+            name: slug,
             roads: [
               [
                 [1, index + 0.5],

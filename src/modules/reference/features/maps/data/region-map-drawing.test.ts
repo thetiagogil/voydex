@@ -20,6 +20,7 @@ const map = (places: RegionMap["places"]): RegionMap => ({
   places,
   slug: "test",
   trees: [],
+  versionGroupSlugs: [],
   waves: [],
 });
 
@@ -91,6 +92,7 @@ describe("getMapRoads", () => {
       map({
         "route-a": {
           kind: "route",
+          name: "Road",
           roads: [
             [
               [1, 1],
@@ -100,6 +102,7 @@ describe("getMapRoads", () => {
         },
         "route-b": {
           kind: "route",
+          name: "Road",
           roads: [
             [
               [5, 1],
@@ -121,6 +124,7 @@ describe("getMapRoads", () => {
       map({
         "route-a": {
           kind: "route",
+          name: "Road",
           roads: [
             [
               [1, 1],
@@ -130,6 +134,7 @@ describe("getMapRoads", () => {
         },
         "route-b": {
           kind: "route",
+          name: "Road",
           roads: [
             [
               [5, 1],
@@ -137,7 +142,7 @@ describe("getMapRoads", () => {
             ],
           ],
         },
-        town: { at: [5, 1], kind: "town" },
+        town: { at: [5, 1], kind: "town", name: "Place" },
       }),
     );
 
@@ -149,6 +154,7 @@ describe("getMapRoads", () => {
       map({
         "route-a": {
           kind: "route",
+          name: "Road",
           roads: [
             [
               [1, 1],
@@ -158,6 +164,7 @@ describe("getMapRoads", () => {
         },
         "route-b": {
           kind: "route",
+          name: "Road",
           roads: [
             [
               [5, 1],
@@ -177,6 +184,7 @@ describe("getMapRoads", () => {
         map({
           tunnel: {
             kind: "tunnel",
+            name: "Tunnel",
             roads: [
               [
                 [1, 1],
@@ -192,7 +200,9 @@ describe("getMapRoads", () => {
 
 describe("getMapPlaceAnchor", () => {
   it("stands on a place's dot", () => {
-    expect(getMapPlaceAnchor({ at: [2, 3], kind: "town" })).toEqual({
+    expect(
+      getMapPlaceAnchor({ at: [2, 3], kind: "town", name: "Place" }),
+    ).toEqual({
       along: "dot",
       at: [2, 3],
     });
@@ -202,6 +212,7 @@ describe("getMapPlaceAnchor", () => {
     expect(
       getMapPlaceAnchor({
         kind: "route",
+        name: "Road",
         roads: [
           [
             [1, 1],
@@ -217,7 +228,7 @@ describe("getMapPlaceAnchor", () => {
 describe("getDrawnMapPlace", () => {
   const places = map({
     gym: { inside: "town", kind: "inside" },
-    town: { at: [5, 5], kind: "town" },
+    town: { at: [5, 5], kind: "town", name: "Place" },
   });
 
   it("finds a place inside another at the one that holds it", () => {

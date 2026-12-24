@@ -309,9 +309,11 @@ export const pokemonAndGames: CatalogueFamily = {
         "`marks` on a town in a white pill, `tags` for what is inside it",
         "`litSlugs` lights places in a soft red that fades out and back",
         "`here` stands a picture over where you are",
+        "`shownSlug` moves the map to a place picked in a list beside it",
+        "A `plain` place is drawn with its name and is no button (a map that only shows where things are)",
       ],
       phone:
-        "Never drawn smaller than 640px wide: in less room it opens centred on `here`, drags, and a round button comes back to it.",
+        "Never drawn smaller than 640px wide: in less room it opens centred on `here`, or with no `here` on the lit places, drags, and a round button comes back to `here`.",
       never: ["A map drawn per screen", "A game's own map image"],
     },
     {

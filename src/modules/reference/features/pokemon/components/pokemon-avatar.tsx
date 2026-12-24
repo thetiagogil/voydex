@@ -53,9 +53,10 @@ export const PokemonAvatar = ({
   /*
    * Why it opens no tip of its own: `covered`, a tip round it already
    * looks it over (its card's link, a hit's tip); `shown`, its row prints
-   * its name and every type.
+   * its name and every type; `subject`, the sheet or page it heads is
+   * about it.
    */
-  noTip?: "covered" | "shown";
+  noTip?: "covered" | "shown" | "subject";
   shape?: PokemonPictureShape;
   /*
    * The disc's colour where it isn't the Pokémon's own (a trainer's ace on

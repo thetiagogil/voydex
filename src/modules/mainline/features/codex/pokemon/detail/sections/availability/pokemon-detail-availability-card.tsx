@@ -19,6 +19,10 @@ import {
   type PokemonDetailWhereToFindRow,
   type PokemonDetailWhereToFindWay,
 } from "@/modules/mainline/features/codex/pokemon/detail/sections/availability/pokemon-detail-availability-display";
+import {
+  type PokemonDetailWhereMapPokemon,
+  PokemonDetailWhereMapSheet,
+} from "@/modules/mainline/features/codex/pokemon/detail/sections/availability/pokemon-detail-where-map-sheet";
 import { GameCover } from "@/modules/reference/features/games/components/game-cover";
 import {
   DetailSectionCard,
@@ -50,6 +54,8 @@ type PokemonDetailAvailabilityCardProps = {
   }[];
   /* `row` on a phone, where the entry lists its sections as rows that open. */
   layout?: DetailSectionLayout;
+  /* Whose places a game's map shows, with its small picture. */
+  pokemon: PokemonDetailWhereMapPokemon;
   /* What it is read in, as in "Generation VIII". */
   scopeName: string;
 };
@@ -76,7 +82,7 @@ const WhereToFindWays = ({
   /* The first place Show all adds, which takes the focus Show all leaves. */
   placeToFocus?: { index: number; ref: RefObject<HTMLLIElement | null> };
   places: PokemonDetailWhereToFindPlace[];
-  /* Under the places: a phone's Show all. */
+  /* Under the places: a phone's Show all, then the game's See on the map. */
   placesEnd?: ReactNode;
   ways: PokemonDetailWhereToFindWay[];
 }) => (
@@ -134,7 +140,32 @@ const WhereToFindWays = ({
   </>
 );
 
-const WhereToFindRow = ({ row }: { row: PokemonDetailWhereToFindRow }) => (
+/* A game's See on the map, when its map is drawn and a place of its is on it. */
+const WhereToFindMap = ({
+  gameName,
+  pokemon,
+  row,
+}: {
+  gameName: string;
+  pokemon: PokemonDetailWhereMapPokemon;
+  row: Pick<PokemonDetailWhereToFindRow, "map" | "places">;
+}) =>
+  row.map ? (
+    <PokemonDetailWhereMapSheet
+      gameName={gameName}
+      map={row.map}
+      places={row.places}
+      pokemon={pokemon}
+    />
+  ) : null;
+
+const WhereToFindRow = ({
+  pokemon,
+  row,
+}: {
+  pokemon: PokemonDetailWhereMapPokemon;
+  row: PokemonDetailWhereToFindRow;
+}) => (
   <div
     className={cn(
       "grid grid-cols-[3rem_minmax(0,1fr)] gap-x-3 gap-y-1.5 pt-4 first:pt-0 sm:grid-cols-[3rem_220px_minmax(0,1fr)] sm:gap-x-4",
@@ -166,6 +197,9 @@ const WhereToFindRow = ({ row }: { row: PokemonDetailWhereToFindRow }) => (
       <WhereToFindWays
         missingLabel={row.missingLabel}
         places={row.places}
+        placesEnd={
+          <WhereToFindMap gameName={row.label} pokemon={pokemon} row={row} />
+        }
         ways={row.ways}
       />
     </dd>
@@ -177,8 +211,10 @@ const WhereToFindRow = ({ row }: { row: PokemonDetailWhereToFindRow }) => (
  * and the places across the card, so a place keeps to one line.
  */
 const CompactWhereToFindRow = ({
+  pokemon,
   row,
 }: {
+  pokemon: PokemonDetailWhereMapPokemon;
   row: PokemonDetailWhereToFindCompactRow;
 }) => {
   const [showAllPlaces, setShowAllPlaces] = useState(false);
@@ -242,17 +278,20 @@ const CompactWhereToFindRow = ({
           }
           places={isCut ? row.places.slice(0, COMPACT_PLACE_COUNT) : row.places}
           placesEnd={
-            isCut ? (
-              <TextLink
-                standalone
-                /* A line among the places: its 44px tap reaches past it. */
-                className="-my-3 self-start"
-                onClick={() => setShowAllPlaces(true)}
-              >
-                Show all {row.places.length} places
-                <span className="sr-only"> in {label}</span>
-              </TextLink>
-            ) : null
+            <>
+              {isCut ? (
+                <TextLink
+                  standalone
+                  /* A line among the places: its 44px tap reaches past it. */
+                  className="-my-3 self-start"
+                  onClick={() => setShowAllPlaces(true)}
+                >
+                  Show all {row.places.length} places
+                  <span className="sr-only"> in {label}</span>
+                </TextLink>
+              ) : null}
+              <WhereToFindMap gameName={label} pokemon={pokemon} row={row} />
+            </>
           }
           ways={row.ways}
         />
@@ -270,11 +309,14 @@ export const PokemonDetailAvailabilityCard = ({
   compact = false,
   groups,
   layout,
+  pokemon,
   scopeName,
 }: PokemonDetailAvailabilityCardProps) => {
   if (!compact) {
-    const rows = groups.flatMap((group) => group.rows);
-    const gameGroups = groups.filter((group) => group.rows.length);
+    const blocks = getGameBlocks(
+      groups.map((group) => group.rows),
+      (row) => row.cover !== null,
+    );
 
     return (
       <DetailSectionCard
@@ -282,12 +324,12 @@ export const PokemonDetailAvailabilityCard = ({
         title="Where to find"
         aside={scopeName}
       >
-        {rows.length ? (
-          <GameGroups
-            groups={gameGroups.map((group) => ({
-              key: group.rows[0]!.key,
-              rows: group.rows.map((row) => (
-                <WhereToFindRow key={row.key} row={row} />
+        {blocks.length ? (
+          <GameBlocks
+            blocks={blocks.map((rows) => ({
+              key: rows[0]!.key,
+              rows: rows.map((row) => (
+                <WhereToFindRow key={row.key} pokemon={pokemon} row={row} />
               )),
             }))}
           />
@@ -312,13 +354,19 @@ export const PokemonDetailAvailabilityCard = ({
     ? compactGroups.filter((group) => !group.isOpen)
     : [];
   const rows = shownGroups.flatMap((group) => group.rows);
-  const toGameGroups = (list: typeof compactGroups) =>
-    list.map((group) => ({
-      key: group.rows[0]!.key,
-      rows: group.rows.map((row) => (
-        <CompactWhereToFindRow key={row.key} row={row} />
-      )),
-    }));
+  const toGameBlocks = (list: typeof compactGroups) => (
+    <GameBlocks
+      blocks={getGameBlocks(
+        list.map((group) => group.rows),
+        (row) => row.names.some((name) => name.cover),
+      ).map((blockRows) => ({
+        key: blockRows[0]!.key,
+        rows: blockRows.map((row) => (
+          <CompactWhereToFindRow key={row.key} pokemon={pokemon} row={row} />
+        )),
+      }))}
+    />
+  );
 
   return (
     <DetailSectionCard
@@ -336,7 +384,7 @@ export const PokemonDetailAvailabilityCard = ({
       }
     >
       {rows.length ? (
-        <GameGroups groups={toGameGroups(shownGroups)} />
+        toGameBlocks(shownGroups)
       ) : (
         <WhereToFindMissing scopeName={scopeName} />
       )}
@@ -346,7 +394,7 @@ export const PokemonDetailAvailabilityCard = ({
           label={`Other ${scopeName} games`}
           className="mt-3"
         >
-          <GameGroups groups={toGameGroups(otherGroups)} />
+          {toGameBlocks(otherGroups)}
         </FoldSection>
       ) : null}
     </DetailSectionCard>
@@ -354,19 +402,41 @@ export const PokemonDetailAvailabilityCard = ({
 };
 
 /*
- * One block for each group of games (Sword and Shield with The Isle of
- * Armor and The Crown Tundra): an expansion is part of its games, never a
- * game of its own, so the thin line falls between groups only.
+ * The rows in blocks, a thin line between them: every game is a block, so
+ * where one game's places end and the next one's begin is never a guess
+ * (Red, Blue and Yellow are three). An expansion is part of its games,
+ * never a game of its own: it stays in their block (Sword and Shield with
+ * The Isle of Armor and The Crown Tundra), and when the games stand as rows
+ * of their own, the expansions they share are one block after them.
  */
-const GameGroups = ({
-  groups,
+const getGameBlocks = <Row,>(
+  groups: Row[][],
+  isGame: (row: Row) => boolean,
+): Row[][] =>
+  groups.flatMap((rows) => {
+    const games = rows.filter(isGame);
+
+    if (games.length <= 1) {
+      return rows.length ? [rows] : [];
+    }
+
+    const expansions = rows.filter((row) => !isGame(row));
+
+    return [
+      ...games.map((game) => [game]),
+      ...(expansions.length ? [expansions] : []),
+    ];
+  });
+
+const GameBlocks = ({
+  blocks,
 }: {
-  groups: { key: string; rows: ReactNode[] }[];
+  blocks: { key: string; rows: ReactNode[] }[];
 }) => (
   <div className="divide-line divide-y">
-    {groups.map((group) => (
-      <dl key={group.key} className="py-4 first:pt-0 last:pb-0">
-        {group.rows}
+    {blocks.map((block) => (
+      <dl key={block.key} className="py-4 first:pt-0 last:pb-0">
+        {block.rows}
       </dl>
     ))}
   </div>

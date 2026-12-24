@@ -14,6 +14,7 @@ import {
   type RegionMapPlaceView,
 } from "@/modules/reference/features/maps/components/region-map";
 import { kantoMap } from "@/modules/reference/features/maps/data/kanto-map";
+import { getRegionMapPlaceNames } from "@/modules/reference/features/maps/data/region-maps";
 import { MoveCategoryIcon } from "@/modules/reference/features/moves/components/move-category-icon";
 import {
   MoveRows,
@@ -921,25 +922,6 @@ const GameShelfPickerSample = () => {
 };
 
 /* A journey a few towns in: what is behind you is walked, the rest is not. */
-const mapNames: Record<string, string> = {
-  "kanto-celadon-city": "Celadon City",
-  "kanto-cerulean-city": "Cerulean City",
-  "kanto-mt-moon": "Mt. Moon",
-  "kanto-pallet-town": "Pallet Town",
-  "kanto-pewter-city": "Pewter City",
-  "kanto-route-1": "Route 1",
-  "kanto-route-2": "Route 2",
-  "kanto-route-3": "Route 3",
-  "kanto-route-4": "Route 4",
-  "kanto-route-5": "Route 5",
-  "kanto-route-6": "Route 6",
-  "kanto-route-7": "Route 7",
-  "kanto-route-16": "Route 16",
-  "kanto-saffron-city": "Saffron City",
-  "kanto-vermilion-city": "Vermilion City",
-  "kanto-viridian-city": "Viridian City",
-  "kanto-viridian-forest": "Viridian Forest",
-};
 const mapWalked = new Set([
   "kanto-cerulean-city",
   "kanto-mt-moon",
@@ -952,9 +934,16 @@ const mapWalked = new Set([
   "kanto-viridian-city",
   "kanto-viridian-forest",
 ]);
-const mapPlaces: RegionMapPlaceView[] = Object.entries(mapNames).map(
-  ([slug, name]) => ({ name, slug, walked: mapWalked.has(slug) }),
+const mapPlaces: RegionMapPlaceView[] = getRegionMapPlaceNames(kantoMap).map(
+  ({ name, slug }) => ({ name, slug, walked: mapWalked.has(slug) }),
 );
+/* Where one Pokémon is found: only these open something. */
+const litSlugs = new Set(["kanto-route-3", "kanto-route-16", "kanto-mt-moon"]);
+const litMapPlaces = mapPlaces.map((place) => ({
+  ...place,
+  plain: !litSlugs.has(place.slug),
+  walked: false,
+}));
 
 const RegionMapSample = () => {
   const [selectedSlug, setSelectedSlug] = useState<string | null>(
@@ -993,18 +982,15 @@ const RegionMapSample = () => {
       </Specimen>
       <Specimen
         label="lit places"
-        note="Where one Pokémon is found: a soft red that fades out and back, the rest pale"
+        note="Where one Pokémon is found: a soft red that fades out and back, the rest pale and plain (only the lit ones are buttons). With no `here` it opens on the lit places."
       >
         <div className="w-full min-w-0">
           <RegionMap
-            here={here}
             label="Kanto map, lit"
-            litSlugs={
-              new Set(["kanto-route-3", "kanto-route-16", "kanto-mt-moon"])
-            }
+            litSlugs={litSlugs}
             map={kantoMap}
             onPlaceSelect={() => {}}
-            places={mapPlaces}
+            places={litMapPlaces}
             selectedSlug={null}
           />
         </div>

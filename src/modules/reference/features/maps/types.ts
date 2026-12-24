@@ -18,13 +18,51 @@ export type MapLabelSide = "above" | "below" | "right";
  * road of its own when one leads only to it. A `route` is a road you walk,
  * and `at` is where its mark stands when something happens on it (Bill's
  * cottage on Route 25). A `tunnel` runs under the ground and is drawn as
- * dots. A place `inside` another (a gym, a tower) shares its pill.
+ * dots. A place `inside` another (a gym, a tower) shares its pill. Each
+ * drawn place carries its `name`, the same as its location's, so the map
+ * can be shown where no game's places are loaded (the Codex).
  */
 export type RegionMapPlace =
-  | { at: MapPoint; kind: "town"; label?: MapLabelSide; roads?: MapRoad[] }
-  | { at: MapPoint; kind: "spot"; label?: MapLabelSide; roads?: MapRoad[] }
-  | { at?: MapPoint; kind: "route"; label?: MapLabelSide; roads: MapRoad[] }
-  | { at?: never; kind: "tunnel"; label?: never; roads: MapRoad[] }
+  | {
+      at: MapPoint;
+      kind: "town";
+      label?: MapLabelSide;
+      name: string;
+      roads?: MapRoad[];
+      tagAt?: never;
+      tagSide?: never;
+    }
+  | {
+      at: MapPoint;
+      kind: "spot";
+      label?: MapLabelSide;
+      name: string;
+      roads?: MapRoad[];
+      tagAt?: never;
+      tagSide?: never;
+    }
+  | {
+      at?: MapPoint;
+      kind: "route";
+      label?: MapLabelSide;
+      name: string;
+      roads: MapRoad[];
+      /*
+       * Where its name tag points and which side of a road running down it
+       * stands on, when the middle and the right would cover a town's name.
+       */
+      tagAt?: MapPoint;
+      tagSide?: "left";
+    }
+  | {
+      at?: never;
+      kind: "tunnel";
+      label?: never;
+      name: string;
+      roads: MapRoad[];
+      tagAt?: never;
+      tagSide?: never;
+    }
   | { inside: string; kind: "inside" };
 
 /* A place that takes room on the drawing: every kind but `inside`. */
@@ -45,5 +83,10 @@ export type RegionMap = {
   places: Readonly<Record<string, RegionMapPlace>>;
   slug: string;
   trees: readonly MapPoint[];
+  /*
+   * The games walked on it, by their version group's slug: the ones whose
+   * every place it has.
+   */
+  versionGroupSlugs: readonly string[];
   waves: readonly MapPoint[];
 };

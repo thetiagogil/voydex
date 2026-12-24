@@ -106,25 +106,39 @@ export const kantoMap: RegionMap = {
   ],
   name: "Kanto",
   places: {
-    "kanto-pallet-town": { at: pallet, kind: "town" },
+    "kanto-pallet-town": { at: pallet, kind: "town", name: "Pallet Town" },
     "kanto-professor-oaks-laboratory": {
       inside: "kanto-pallet-town",
       kind: "inside",
     },
-    "kanto-route-1": { kind: "route", roads: [[pallet, viridian]] },
-    "kanto-viridian-city": { at: viridian, kind: "town" },
+    "kanto-route-1": {
+      kind: "route",
+      name: "Route 1",
+      roads: [[pallet, viridian]],
+    },
+    "kanto-viridian-city": {
+      at: viridian,
+      kind: "town",
+      name: "Viridian City",
+    },
     "kanto-viridian-gym": { inside: "kanto-viridian-city", kind: "inside" },
     "kanto-route-22": {
       kind: "route",
+      name: "Route 22",
       roads: [[viridian, [-0.15, 5.25]]],
     },
-    "kanto-route-2": { kind: "route", roads: [[viridian, pewter]] },
+    "kanto-route-2": {
+      kind: "route",
+      name: "Route 2",
+      roads: [[viridian, pewter]],
+    },
     "kanto-viridian-forest": {
       at: [3.17, 3.1],
       kind: "spot",
       label: "right",
+      name: "Viridian Forest",
     },
-    "kanto-pewter-city": { at: pewter, kind: "town" },
+    "kanto-pewter-city": { at: pewter, kind: "town", name: "Pewter City" },
     "kanto-pewter-gym": { inside: "kanto-pewter-city", kind: "inside" },
     "kanto-pewter-museum-of-science": {
       inside: "kanto-pewter-city",
@@ -132,19 +146,35 @@ export const kantoMap: RegionMap = {
     },
     "kanto-route-3": {
       kind: "route",
+      name: "Route 3",
       roads: [[pewter, [7.2, 1.25], [7.2, 0.2], mtMoon]],
     },
-    "kanto-mt-moon": { at: mtMoon, kind: "spot", label: "above" },
-    "kanto-route-4": { kind: "route", roads: [[mtMoon, cerulean]] },
-    "kanto-cerulean-city": { at: cerulean, kind: "town" },
+    "kanto-mt-moon": {
+      at: mtMoon,
+      kind: "spot",
+      label: "above",
+      name: "Mt. Moon",
+    },
+    "kanto-route-4": {
+      kind: "route",
+      name: "Route 4",
+      roads: [[mtMoon, cerulean]],
+    },
+    "kanto-cerulean-city": {
+      at: cerulean,
+      kind: "town",
+      name: "Cerulean City",
+    },
     "kanto-cerulean-gym": { inside: "kanto-cerulean-city", kind: "inside" },
     "kanto-route-24": {
       kind: "route",
+      name: "Route 24",
       roads: [[cerulean, [13.17, -1.83]]],
     },
     "kanto-route-25": {
       at: [15.7, -1.83],
       kind: "route",
+      name: "Route 25",
       roads: [
         [
           [13.17, -1.83],
@@ -156,6 +186,7 @@ export const kantoMap: RegionMap = {
       at: [10.9, -1.3],
       kind: "spot",
       label: "above",
+      name: "Cerulean Cave",
       roads: [
         [
           [13.17, -1.3],
@@ -163,20 +194,49 @@ export const kantoMap: RegionMap = {
         ],
       ],
     },
-    "kanto-route-5": { kind: "route", roads: [[cerulean, saffronNorth]] },
+    "kanto-route-5": {
+      kind: "route",
+      name: "Route 5",
+      roads: [[cerulean, saffronNorth]],
+      tagAt: saffronNorth,
+    },
     "kanto-underground-path-kanto-routes-5-6": {
       kind: "tunnel",
+      name: "Underground Path (Kanto Routes 5-6)",
       roads: [[saffronNorth, saffronSouth]],
     },
-    "kanto-route-6": { kind: "route", roads: [[saffronSouth, vermilion]] },
-    "kanto-vermilion-city": { at: vermilion, kind: "town" },
+    "kanto-route-6": {
+      kind: "route",
+      name: "Route 6",
+      roads: [[saffronSouth, vermilion]],
+      tagSide: "left",
+    },
+    "kanto-vermilion-city": {
+      at: vermilion,
+      kind: "town",
+      name: "Vermilion City",
+    },
     "kanto-vermilion-gym": { inside: "kanto-vermilion-city", kind: "inside" },
     "kanto-ss-anne": { inside: "kanto-vermilion-city", kind: "inside" },
-    "kanto-route-11": { kind: "route", roads: [[vermilion, [17.2, 6.22]]] },
-    "kanto-digletts-cave": { at: [15.5, 6.22], kind: "spot", label: "above" },
-    "kanto-route-9": { kind: "route", roads: [[cerulean, [17.2, 0.2]]] },
+    "kanto-route-11": {
+      kind: "route",
+      name: "Route 11",
+      roads: [[vermilion, [17.2, 6.22]]],
+    },
+    "kanto-digletts-cave": {
+      at: [15.5, 6.22],
+      kind: "spot",
+      label: "above",
+      name: "Diglett's Cave",
+    },
+    "kanto-route-9": {
+      kind: "route",
+      name: "Route 9",
+      roads: [[cerulean, [17.2, 0.2]]],
+    },
     "kanto-route-10": {
       kind: "route",
+      name: "Route 10",
       roads: [
         [
           [17.2, 0.2],
@@ -187,6 +247,7 @@ export const kantoMap: RegionMap = {
     },
     "kanto-rock-tunnel": {
       kind: "tunnel",
+      name: "Rock Tunnel",
       roads: [
         [
           [17.2, 0.7],
@@ -197,6 +258,7 @@ export const kantoMap: RegionMap = {
     "kanto-power-plant": {
       at: [18.6, 1.35],
       kind: "spot",
+      name: "Power Plant",
       roads: [
         [
           [17.2, 1.35],
@@ -204,17 +266,31 @@ export const kantoMap: RegionMap = {
         ],
       ],
     },
-    "kanto-lavender-town": { at: lavender, kind: "town" },
+    "kanto-lavender-town": {
+      at: lavender,
+      kind: "town",
+      name: "Lavender Town",
+    },
     "kanto-pokemon-tower": { inside: "kanto-lavender-town", kind: "inside" },
-    "kanto-route-8": { kind: "route", roads: [[saffronEast, lavender]] },
+    "kanto-route-8": {
+      kind: "route",
+      name: "Route 8",
+      roads: [[saffronEast, lavender]],
+    },
     "kanto-underground-path-kanto-routes-7-8": {
       kind: "tunnel",
+      name: "Underground Path (Kanto Routes 7-8)",
       roads: [[saffronWest, saffronEast]],
     },
-    "kanto-route-7": { kind: "route", roads: [[celadon, saffronWest]] },
+    "kanto-route-7": {
+      kind: "route",
+      name: "Route 7",
+      roads: [[celadon, saffronWest]],
+    },
     "kanto-saffron-city": {
       at: saffron,
       kind: "town",
+      name: "Saffron City",
       roads: [
         [saffronNorth, saffronSouth],
         [saffronWest, saffronEast],
@@ -223,16 +299,21 @@ export const kantoMap: RegionMap = {
     "kanto-saffron-gym": { inside: "kanto-saffron-city", kind: "inside" },
     "kanto-silph-co": { inside: "kanto-saffron-city", kind: "inside" },
     "kanto-fighting-dojo": { inside: "kanto-saffron-city", kind: "inside" },
-    "kanto-celadon-city": { at: celadon, kind: "town" },
+    "kanto-celadon-city": { at: celadon, kind: "town", name: "Celadon City" },
     "kanto-celadon-gym": { inside: "kanto-celadon-city", kind: "inside" },
     "kanto-celadon-condominiums": {
       inside: "kanto-celadon-city",
       kind: "inside",
     },
     "kanto-rocket-hideout": { inside: "kanto-celadon-city", kind: "inside" },
-    "kanto-route-16": { kind: "route", roads: [[celadon, [6.25, 3.25]]] },
+    "kanto-route-16": {
+      kind: "route",
+      name: "Route 16",
+      roads: [[celadon, [6.25, 3.25]]],
+    },
     "kanto-route-17": {
       kind: "route",
+      name: "Route 17",
       roads: [
         [
           [6.25, 3.25],
@@ -240,13 +321,22 @@ export const kantoMap: RegionMap = {
         ],
       ],
     },
-    "kanto-route-18": { kind: "route", roads: [[[6.25, 9.23], fuchsia]] },
-    "kanto-fuchsia-city": { at: fuchsia, kind: "town" },
+    "kanto-route-18": {
+      kind: "route",
+      name: "Route 18",
+      roads: [[[6.25, 9.23], fuchsia]],
+    },
+    "kanto-fuchsia-city": { at: fuchsia, kind: "town", name: "Fuchsia City" },
     "kanto-fuchsia-gym": { inside: "kanto-fuchsia-city", kind: "inside" },
     "kanto-safari-zone": { inside: "kanto-fuchsia-city", kind: "inside" },
-    "kanto-route-12": { kind: "route", roads: [[lavender, [17.2, 7.95]]] },
+    "kanto-route-12": {
+      kind: "route",
+      name: "Route 12",
+      roads: [[lavender, [17.2, 7.95]]],
+    },
     "kanto-route-13": {
       kind: "route",
+      name: "Route 13",
       roads: [
         [
           [17.2, 7.95],
@@ -256,6 +346,7 @@ export const kantoMap: RegionMap = {
     },
     "kanto-route-14": {
       kind: "route",
+      name: "Route 14",
       roads: [
         [
           [14.2, 7.95],
@@ -263,25 +354,60 @@ export const kantoMap: RegionMap = {
         ],
       ],
     },
-    "kanto-route-15": { kind: "route", roads: [[[14.2, 9.23], fuchsia]] },
-    "kanto-route-19": { kind: "route", roads: [[fuchsia, [11.18, 11.2]]] },
-    "kanto-route-20": { kind: "route", roads: [[[11.18, 11.2], cinnabar]] },
+    "kanto-route-15": {
+      kind: "route",
+      name: "Route 15",
+      roads: [[[14.2, 9.23], fuchsia]],
+    },
+    "kanto-route-19": {
+      kind: "route",
+      name: "Route 19",
+      roads: [[fuchsia, [11.18, 11.2]]],
+    },
+    "kanto-route-20": {
+      kind: "route",
+      name: "Route 20",
+      roads: [[[11.18, 11.2], cinnabar]],
+    },
     "kanto-seafoam-islands": {
       at: [6.82, 11.2],
       kind: "spot",
       label: "above",
+      name: "Seafoam Islands",
     },
-    "kanto-cinnabar-island": { at: cinnabar, kind: "town" },
+    "kanto-cinnabar-island": {
+      at: cinnabar,
+      kind: "town",
+      name: "Cinnabar Island",
+    },
     "kanto-cinnabar-gym": { inside: "kanto-cinnabar-island", kind: "inside" },
     "kanto-cinnabar-lab": { inside: "kanto-cinnabar-island", kind: "inside" },
     "kanto-pokemon-mansion": {
       inside: "kanto-cinnabar-island",
       kind: "inside",
     },
-    "kanto-route-21": { kind: "route", roads: [[cinnabar, pallet]] },
-    "kanto-route-23": { kind: "route", roads: [[[-0.15, 5.25], indigo]] },
-    "kanto-victory-road": { at: [-0.15, 0.4], kind: "spot", label: "right" },
-    "kanto-indigo-plateau": { at: indigo, kind: "town", label: "above" },
+    "kanto-route-21": {
+      kind: "route",
+      name: "Route 21",
+      roads: [[cinnabar, pallet]],
+    },
+    "kanto-route-23": {
+      kind: "route",
+      name: "Route 23",
+      roads: [[[-0.15, 5.25], indigo]],
+    },
+    "kanto-victory-road": {
+      at: [-0.15, 0.4],
+      kind: "spot",
+      label: "right",
+      name: "Victory Road",
+    },
+    "kanto-indigo-plateau": {
+      at: indigo,
+      kind: "town",
+      label: "above",
+      name: "Indigo Plateau",
+    },
   },
   slug: "kanto",
   trees: [
@@ -297,6 +423,7 @@ export const kantoMap: RegionMap = {
     [15.2, 4.8],
     [1.4, 0.2],
   ],
+  versionGroupSlugs: ["rb", "yellow", "lgpe"],
   waves: [
     [8.6, 6.4],
     [9.2, 8.0],
