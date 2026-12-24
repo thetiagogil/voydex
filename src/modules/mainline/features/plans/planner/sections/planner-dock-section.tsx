@@ -183,6 +183,7 @@ export const PlannerDockSection = ({
                       variant="secondary"
                       size="icon"
                       aria-label="Random team"
+                      {...tourTarget("planner-random")}
                     />
                   }
                 >

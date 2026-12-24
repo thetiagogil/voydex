@@ -1,3 +1,4 @@
+import { tourTarget } from "@/config/tour";
 import {
   PlayTimelineMoment,
   PlayTimelineMonth,
@@ -31,6 +32,7 @@ export const PlayHistoryMonthItems = ({
     {month.entries.map(({ date, event }, index) => (
       <PlayTimelineMoment
         key={getPlayHistoryEventKey(event, index)}
+        {...tourTarget("history-moment")}
         id={event.event_id ? `moment-${event.event_id}` : undefined}
       >
         <PlayMomentCard

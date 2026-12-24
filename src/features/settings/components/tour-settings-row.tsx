@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 
 import { appRoutes } from "@/config/routes";
-import { startTour } from "@/config/tour";
+import { startTour, tourTarget } from "@/config/tour";
 import { SettingsRow } from "@/shared/components/rows/settings-row";
 import { Button } from "@/shared/components/ui/button";
 
@@ -19,6 +19,7 @@ export const TourSettingsRow = () => {
       <Button
         type="button"
         variant="secondary"
+        {...tourTarget("settings-tour")}
         onClick={() => {
           startTour();
           router.push(appRoutes.mainline);

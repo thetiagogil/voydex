@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+import { tourTarget } from "@/config/tour";
 import { useOfflineData } from "@/platform/offline/use-offline-data";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import {
@@ -88,6 +89,7 @@ export const OfflineStatus = () => {
             busy ? `${labels.downloading}, ${percent}%` : labels[state]
           }
           data-offline-status={state}
+          {...(busy ? tourTarget("nav-download") : null)}
         >
           <StatusMark percent={percent} state={state} />
           {busy ? (

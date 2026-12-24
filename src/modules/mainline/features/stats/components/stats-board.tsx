@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 
-import { tourTarget } from "@/config/tour";
 import { appRoutes } from "@/config/routes";
 import type {
   StatsFriend,
@@ -50,9 +49,7 @@ export const StatsBoard = ({ stats }: { stats: StatsModel }) => {
 
   return (
     <div className="flex flex-col gap-8 sm:gap-10">
-      <div {...tourTarget("statistics")}>
-        <StatsHeroSection onOpenPokemon={openPokemon} stats={stats} />
-      </div>
+      <StatsHeroSection onOpenPokemon={openPokemon} stats={stats} />
       {/* No Play yet: the way to start one, as on Home and the Plays list. */}
       {stats.playCount ? null : <FirstPlayStart />}
       <StatsStyleSection

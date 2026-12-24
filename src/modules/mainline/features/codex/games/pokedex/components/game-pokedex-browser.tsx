@@ -2,6 +2,7 @@
 
 import { useDeferredValue, useMemo, useState, type ReactNode } from "react";
 
+import { tourTarget } from "@/config/tour";
 import { GamePokedexTable } from "@/modules/mainline/features/codex/games/pokedex/components/game-pokedex-table";
 import { appRoutes } from "@/config/routes";
 import {
@@ -234,6 +235,7 @@ export const GamePokedexBrowser = ({ data, head }: GamePokedexBrowserProps) => {
       <section
         aria-label={`${pokedexName} entries`}
         className="mt-5 max-md:mt-0"
+        {...tourTarget("codex-pokedex-entry")}
       >
         <div className="mt-4 max-md:mt-0">
           {visiblePokemon.length ? (

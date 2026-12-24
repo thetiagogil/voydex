@@ -1,5 +1,6 @@
 "use client";
 
+import { tourTarget } from "@/config/tour";
 import { gameDownloadReason } from "@/platform/local-db/game-downloads";
 import { NeedsInternet } from "@/shared/components/page/needs-internet";
 
@@ -125,6 +126,7 @@ export const PlannerTopSection = ({
     ) : (
       <SelectControl
         ariaLabel={`Game: ${gameLabel}`}
+        {...tourTarget("planner-game")}
         className={cn(isSwitching && "pointer-events-none")}
         options={options}
         placeholder={gameLabel}
@@ -213,6 +215,7 @@ export const PlannerTopSection = ({
                     disabled={!canSave || offline}
                     onClick={onSave}
                     pending={isSaving}
+                    {...tourTarget("planner-save")}
                   >
                     {saveLabel}
                   </Button>
@@ -240,6 +243,7 @@ export const PlannerTopSection = ({
                   label={saveLabel}
                   icon={appIcons.actions.save}
                   busy={isSaving}
+                  {...tourTarget("planner-save")}
                   disabled={!canSave || isSaving || offline}
                   onClick={onSave}
                 />

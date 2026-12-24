@@ -4,30 +4,77 @@
  * your data.
  */
 
-/* What a step can point at, by name, wherever it sits on the screen. */
+/*
+ * What a step can point at, by name, wherever it sits on the screen. A shared
+ * piece that names itself (`list-search`) writes the attribute, since it
+ * reads nothing of the app's.
+ */
 export type TourTarget =
+  | "analysis-coverage"
+  | "analysis-defence"
+  | "analysis-health"
+  | "codex-entry-actions"
   | "codex-entry-game"
+  | "codex-game-exclusives"
+  | "codex-game-leaders"
+  | "codex-game-pokedexes"
+  | "codex-game-version"
   | "codex-games"
+  | "codex-pokedex-entry"
+  | "codex-pokedex-switch"
   | "codex-pokemon"
+  | "collectibles-entry"
+  | "collectibles-pick"
+  | "collection-card"
   | "collection-views"
+  | "history-moment"
+  | "history-note"
+  | "library-new"
   | "library-tabs"
+  | "list-search"
   | "nav-codex"
   | "nav-collection"
+  | "nav-download"
   | "nav-planner"
   | "nav-plays"
   | "nav-you"
   | "planner-check"
+  | "planner-game"
+  | "planner-pool"
+  | "planner-random"
+  | "planner-save"
   | "planner-team"
+  | "plans-card"
   | "plans-new"
+  | "play-facts"
   | "play-history"
+  | "play-name"
+  | "play-objective"
   | "play-overview"
   | "play-progress"
   | "play-record"
+  | "play-settings"
+  | "play-stamps"
   | "play-team"
+  | "pokedex-card"
+  | "pokedex-scopes"
   | "progress-views"
   | "settings-data"
+  | "settings-defaults"
+  | "settings-profile"
+  | "settings-tour"
   | "statistics"
-  | "team-add";
+  | "story-hide"
+  | "story-next"
+  | "story-options"
+  | "story-place"
+  | "story-record"
+  | "story-scopes"
+  | "team-add"
+  | "team-card"
+  | "team-plan-card"
+  | "team-plan-follow"
+  | "team-views";
 
 /* Names an element for the tour, so moving it keeps its step. */
 export const tourTarget = (...targets: TourTarget[]) => ({

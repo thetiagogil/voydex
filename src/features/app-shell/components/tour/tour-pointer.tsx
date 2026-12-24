@@ -14,6 +14,8 @@ import {
 
 /* Room left between what a step points at and its ring. */
 const ringRoom = 4;
+/* What a bar at the top or bottom of the screen can cover. */
+const barRoom = 80;
 
 type Box = {
   height: number;
@@ -43,8 +45,8 @@ const useBox = (element: Element) => {
 
     const { bottom, top } = element.getBoundingClientRect();
 
-    /* Off the screen, or low enough to sit under the phone's bar. */
-    if (top < 0 || bottom > window.innerHeight - 80) {
+    /* Off the screen, or under the bar that stays at its top or bottom. */
+    if (top < barRoom || bottom > window.innerHeight - barRoom) {
       element.scrollIntoView({ block: "center" });
     }
 

@@ -40,6 +40,8 @@ const readPart = async (page: Page) => {
 
 const isPhone = (page: Page) => (page.viewportSize()?.width ?? 0) < 768;
 
+const hasSidePanel = (page: Page) => (page.viewportSize()?.width ?? 0) >= 1024;
+
 const takeTheTour = async (page: Page) => {
   await page.goto("/app");
   await page
@@ -48,10 +50,8 @@ const takeTheTour = async (page: Page) => {
     .click({ timeout: 30_000 });
 };
 
-test("the tour shows each place's part the first time there @phone", async ({
-  page,
-}) => {
-  test.setTimeout(180_000);
+/* The whole tour, place by place, at the size the test runs at. */
+const walkTheTour = async (page: Page) => {
   await takeTheTour(page);
 
   await expect(card(page)).toBeVisible({ timeout: 30_000 });
@@ -63,33 +63,97 @@ test("the tour shows each place's part the first time there @phone", async ({
       : ["Plays", "Planner", "Codex", "Collection", "You"],
   );
 
+  /* The games are still downloading on a new device: its ring is explained. */
+  expect(await readPart(page)).toEqual(["Getting ready for offline"]);
+
   const playId = await startPlay(page, {
-    game: "Pokémon Sword, 2019",
+    game: "Pokémon Scarlet, 2022",
     name: uniquePlayName("Tour"),
-    partner: "Grookey",
+    partner: "Sprigatito",
   });
-  const play = await readPart(page);
+  const play = (view: string) => `/app/plays/play${view}?id=${playId}`;
 
-  expect(play.slice(0, 4)).toEqual(["Overview", "Team", "Progress", "History"]);
-  /* A phone's red + is Record; a computer has no bar button for it. */
-  expect(play.slice(4)).toEqual(isPhone(page) ? ["Record"] : []);
+  expect(await readPart(page)).toEqual([
+    "Overview",
+    "Team",
+    "Progress",
+    "History",
+    /* A phone's red + is Record. A computer has no bar button for it. */
+    ...(isPhone(page) ? ["Record"] : []),
+  ]);
+  expect(await readPart(page)).toEqual([
+    "This Play",
+    "Next objective",
+    "Stamp card",
+  ]);
 
-  await page.goto(`/app/plays/play/team?id=${playId}`);
-  expect(await readPart(page)).toEqual(["Add your Pokémon"]);
-
-  await page.goto(`/app/plays/play/progress/story?id=${playId}`);
+  await page.goto(play("/progress/story"));
   expect(await readPart(page)).toEqual(["Progress views"]);
 
   for (const [address, titles] of [
+    [
+      play("/progress/story"),
+      [
+        "Your next step",
+        "Places on the way",
+        /* The step opens beside the list from 1024 wide, with its Record. */
+        ...(hasSidePanel(page) ? ["Record"] : []),
+        isPhone(page) ? "Story options" : "Hide recorded",
+      ],
+    ],
+    [play("/progress/pokedex"), ["Mark a Pokémon", "Search and filter"]],
+    [play("/progress/collectibles"), ["Collectibles", "Tick what you find"]],
+    [
+      play("/team"),
+      ["Add your Pokémon", "Open a Pokémon", "More about your team"],
+    ],
+    [play("/team/plan"), ["Follow a Plan"]],
+    [
+      play("/team/analysis"),
+      ["Team health", "Defensive matchups", "Move coverage"],
+    ],
+    [
+      play("/history"),
+      [
+        "Moments",
+        ...(isPhone(page) ? [] : ["Add a note"]),
+        "Search and filter",
+      ],
+    ],
+    [play("/settings"), ["Play settings"]],
     ["/app/plans", ["New Plan"]],
-    ["/app/planner?vg=swsh", ["Your six", "Team check"]],
-    ["/app/codex/pokemon", ["Pokémon"]],
-    ["/app/codex/pokemon/eevee", ["Choose a game"]],
+    [
+      "/app/planner?vg=swsh",
+      [
+        "The game",
+        "Pick a Pokémon",
+        "Search and filter",
+        "Your six",
+        "Random team",
+        "Team check",
+        "Save",
+      ],
+    ],
+    ["/app/codex/pokemon", ["Pokémon", "Search and filter"]],
+    ["/app/codex/pokemon/eevee", ["Choose a game", "This Pokémon"]],
     ["/app/codex/games", ["Games"]],
-    ["/app/collection", ["Collection"]],
+    [
+      "/app/codex/games/swsh",
+      [
+        "This game's Pokédex",
+        "Versions",
+        "The big battles",
+        "Version exclusives",
+      ],
+    ],
+    [
+      "/app/codex/games/swsh/pokedexes/galar",
+      ["Open a Pokémon", "Other Pokédexes", "Search and filter"],
+    ],
+    ["/app/collection", ["Collection", "Open a Pokémon"]],
     ["/app/statistics", ["Statistics"]],
-    ["/app/library", ["Library"]],
-    ["/app/settings", ["Your data"]],
+    ["/app/library", ["Library", "Make your own"]],
+    ["/app/settings", ["Your trainer", "New Plays", "Your data", "This tour"]],
   ] as const) {
     await page.goto(address);
     expect(await readPart(page), address).toEqual(titles);
@@ -100,6 +164,25 @@ test("the tour shows each place's part the first time there @phone", async ({
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await page.waitForTimeout(1500);
   await expect(card(page)).toHaveCount(0);
+};
+
+test("the tour shows each place's part the first time there @phone", async ({
+  page,
+}) => {
+  test.setTimeout(180_000);
+  await walkTheTour(page);
+});
+
+test.describe("on a tablet", () => {
+  /* The narrowest screen with the computer's bar. */
+  test.use({ hasTouch: true, viewport: { width: 768, height: 1024 } });
+
+  test("the tour shows each place's part the first time there", async ({
+    page,
+  }) => {
+    test.setTimeout(180_000);
+    await walkTheTour(page);
+  });
 });
 
 test("Skip tour ends it, and Settings starts it again @phone", async ({

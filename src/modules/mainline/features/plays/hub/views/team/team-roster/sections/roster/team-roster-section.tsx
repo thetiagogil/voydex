@@ -77,6 +77,7 @@ const RosterPlace = ({
   <li
     {...(memberId ? drag.sourceProps(memberId, { disabled: !canDrag }) : {})}
     {...drag.targetProps(storedSlot, { item: memberId })}
+    {...(memberId ? tourTarget("team-card") : null)}
     className={cn(
       "min-w-0",
       slotDragSourceClassName,

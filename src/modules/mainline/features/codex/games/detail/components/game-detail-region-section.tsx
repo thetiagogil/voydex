@@ -1,3 +1,4 @@
+import { tourTarget } from "@/config/tour";
 import type {
   CodexGameDetailData,
   CodexGameLeader,
@@ -105,6 +106,7 @@ export const GameDetailRegionSection = ({
       {leaders.length ? (
         <DetailSectionCard
           title={getLeadersTitle(leaders)}
+          {...tourTarget("codex-game-leaders")}
           aside="In the order you meet them, with the ace of your first battle"
           className="mt-8 sm:mt-10"
         >

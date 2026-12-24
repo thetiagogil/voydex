@@ -89,20 +89,42 @@ const TourPartRun = ({ part }: { part: TourPart }) => {
   const [element, setElement] = useState<Element | null>(null);
   const step = steps?.[index];
 
+  const isLast = index === (steps?.length ?? 0) - 1;
+
   /*
-   * The step's element, found again whenever the window changes size, since
-   * a phone and a computer draw different bars.
+   * The step's element, looked for as long as its card is open: a page can
+   * draw it anew, and a phone and a computer draw different bars. One that
+   * went for good, such as the download's ring once it is done, takes its
+   * step with it.
    */
   useEffect(() => {
     if (!step) return;
 
-    const find = () => setElement(findTourElement(step));
+    let goneSince = 0;
+    const find = () => {
+      const found = findTourElement(step);
+
+      setElement(found);
+
+      if (found) {
+        goneSince = 0;
+        return;
+      }
+
+      goneSince ||= Date.now();
+
+      if (Date.now() - goneSince < settle) return;
+      if (isLast) markTourPartSeen(part.key);
+      else setIndex((current) => current + 1);
+
+      goneSince = 0;
+    };
 
     find();
-    window.addEventListener("resize", find);
+    const timer = window.setInterval(find, lookEvery);
 
-    return () => window.removeEventListener("resize", find);
-  }, [step]);
+    return () => window.clearInterval(timer);
+  }, [isLast, part.key, step]);
 
   if (!steps || !step || !element) return null;
 
@@ -115,7 +137,7 @@ const TourPartRun = ({ part }: { part: TourPart }) => {
       index={index}
       onClose={done}
       onNext={() => {
-        if (index === steps.length - 1) done();
+        if (isLast) done();
         else setIndex(index + 1);
       }}
       onSkip={endTour}

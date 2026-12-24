@@ -182,7 +182,7 @@ export const MainlinePlayNavigation = ({
         <NavigationMenuControlTrigger
           active={state.activeSection === "team"}
           className="px-4"
-          {...tourTarget("play-team")}
+          {...tourTarget("play-team", "team-views")}
         >
           {teamLabel}
         </NavigationMenuControlTrigger>

@@ -1,3 +1,4 @@
+import { tourTarget } from "@/config/tour";
 import { PageHeader } from "@/shared/components/page/page-header";
 import { SegmentedControl } from "@/shared/components/choices/segmented-control";
 import { SelectControl } from "@/shared/components/fields/select-control";
@@ -36,6 +37,7 @@ export const CollectiblesPageHead = ({
   const counts = getCollectibleGroupCounts({ group, stateByEntryId });
   const picker = {
     ariaLabel: "Collectible",
+    ...tourTarget("collectibles-pick"),
     onValueChange: (value: string) => onGroupChange(Number(value)),
     value: String(group.id),
   };

@@ -1,5 +1,6 @@
 "use client";
 
+import { tourTarget } from "@/config/tour";
 import { Link } from "@/shared/components/actions/link";
 import { useTransition } from "react";
 import { toast } from "sonner";
@@ -70,6 +71,7 @@ export const TeamPlanFollowMenu = ({
       <DropdownMenuTrigger
         aria-label={ariaLabel}
         disabled={isPending}
+        {...tourTarget("team-plan-follow")}
         render={
           <Button
             type="button"

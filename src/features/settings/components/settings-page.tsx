@@ -87,6 +87,16 @@ const sectionRows: Record<
  * (install and backups) first, and opens each as a page of its own
  * (`section`), whose name the title bar says.
  */
+/* The rows the tour points at: a phone lists the sections. */
+const settingsTour: Partial<
+  Record<SettingsSectionKey, ReturnType<typeof tourTarget>>
+> = {
+  about: tourTarget("settings-tour"),
+  data: tourTarget("settings-data"),
+  defaults: tourTarget("settings-defaults"),
+  profile: tourTarget("settings-profile"),
+};
+
 export const SettingsPage = ({
   choices,
   defaultTrainerName,
@@ -123,7 +133,11 @@ export const SettingsPage = ({
             quietOnPhones
             description="How Voydex looks and behaves for you"
           />
-          <div id="profile" className="mt-5 max-md:mt-0">
+          <div
+            id="profile"
+            className="mt-5 max-md:mt-0"
+            {...tourTarget("settings-profile")}
+          >
             <SettingsProfileSection
               choices={choices}
               defaultTrainerName={defaultTrainerName}
@@ -147,7 +161,7 @@ export const SettingsPage = ({
                 icon={sectionRows[row.key].icon}
                 title={row.title}
                 description={sectionRows[row.key].description({ email })}
-                {...(row.key === "data" ? tourTarget("settings-data") : null)}
+                {...settingsTour[row.key]}
               />
             ))}
           </PageRows>
@@ -157,7 +171,10 @@ export const SettingsPage = ({
         <div className={onPhone("look")}>
           <SettingsLookSection lookAndFeel={lookAndFeel} />
         </div>
-        <div className={onPhone("defaults")}>
+        <div
+          className={onPhone("defaults")}
+          {...tourTarget("settings-defaults")}
+        >
           <SettingsNewPlayDefaultsSection defaults={newPlayDefaults} />
         </div>
         <div id="account" className={onPhone("account")}>

@@ -96,7 +96,7 @@ export const PlayViewSwitch = ({
         variant="quiet-tabs"
         {...(state.activeSection === "progress"
           ? tourTarget("progress-views")
-          : null)}
+          : tourTarget("team-views"))}
       />
       <div ref={slot?.setElement} className="ml-auto flex shrink-0" />
     </div>

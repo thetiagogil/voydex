@@ -1,3 +1,4 @@
+import { tourTarget } from "@/config/tour";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { ExplanatoryTip } from "@/shared/components/tips/explanatory-tip";
 import { PhonePinnedBar } from "@/shared/components/page/phone-pinned-bar";
@@ -98,6 +99,7 @@ export const CollectiblesPhoneBar = ({
         {groups.length > 1 ? (
           <SelectControl
             ariaLabel="Collectible"
+            {...tourTarget("collectibles-pick")}
             className="w-auto max-w-full min-w-0 shrink"
             onValueChange={(value) => onGroupChange(Number(value))}
             options={getCollectibleGroupOptions({ groups, stateByEntryId })}

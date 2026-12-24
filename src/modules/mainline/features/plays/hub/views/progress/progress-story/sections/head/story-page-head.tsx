@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 
+import { tourTarget } from "@/config/tour";
 import { PlayViewTool } from "@/modules/mainline/features/plays/hub/shell/phone/play-view-switch";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { FilterSheetRow } from "@/shared/components/rows/filter-toolbar";
@@ -68,6 +69,7 @@ const StoryPhoneOptions = ({
               variant="secondary"
               size="icon"
               aria-label="Story options"
+              {...tourTarget("story-options")}
             >
               <AppIcon icon={appIcons.actions.filter} />
             </Button>
@@ -159,7 +161,10 @@ export const StoryPageHead = (props: StoryPageHeadProps) => {
       action={
         <div className="flex min-w-0 flex-wrap items-center gap-6 sm:ml-auto lg:flex-nowrap">
           {props.stamps}
-          <label className="text-ink-2 copy-meta flex shrink-0 cursor-pointer items-center gap-2">
+          <label
+            className="text-ink-2 copy-meta flex shrink-0 cursor-pointer items-center gap-2"
+            {...tourTarget("story-hide")}
+          >
             <Switch
               size="sm"
               checked={hidesRecorded}
@@ -170,6 +175,7 @@ export const StoryPageHead = (props: StoryPageHeadProps) => {
           {scopes.length > 1 ? (
             <SegmentedControl
               ariaLabel="Story scope"
+              {...tourTarget("story-scopes")}
               selectedTone="strong"
               phoneScroll
               onValueChange={(value) => onScopeChange(Number(value))}

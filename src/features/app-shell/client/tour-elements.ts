@@ -18,12 +18,18 @@ const isShown = (element: Element) => {
   );
 };
 
-/* The element a step points at, or null when this screen doesn't have it. */
-export const findTourElement = ({ firstLink, target }: TourStep) => {
-  for (const match of document.querySelectorAll(`[data-tour~="${target}"]`)) {
-    const element = firstLink ? match.querySelector("a") : match;
+/* A section too tall to ring whole is pointed at by its head. */
+const toReadable = (element: Element) =>
+  element.getBoundingClientRect().height > window.innerHeight * 0.6
+    ? (element.querySelector("[data-slot='section-head']") ?? element)
+    : element;
 
-    if (element && isShown(element)) return element;
+/* The element a step points at, or null when this screen doesn't have it. */
+export const findTourElement = ({ first, target }: TourStep) => {
+  for (const match of document.querySelectorAll(`[data-tour~="${target}"]`)) {
+    const element = first ? match.querySelector("a, button") : match;
+
+    if (element && isShown(element)) return toReadable(element);
   }
 
   return null;

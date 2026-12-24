@@ -68,6 +68,7 @@ export const ObjectiveCard = ({
   children,
   className,
   closeLabel,
+  "data-tour": tour,
   onClose,
   titleId,
 }: {
@@ -85,6 +86,8 @@ export const ObjectiveCard = ({
   children: ReactNode;
   className?: string;
   closeLabel?: string;
+  /* The name the tour points at it by. */
+  "data-tour"?: string;
   /* Shows a close button in the corner, such as back to the next objective. */
   onClose?: () => void;
   titleId: string;
@@ -92,6 +95,7 @@ export const ObjectiveCard = ({
   <Card
     role="region"
     aria-labelledby={titleId}
+    data-tour={tour}
     className={cn("relative", className)}
   >
     {onClose ? (
