@@ -218,8 +218,8 @@ describe("buildSharedTeam", () => {
     /* Sword has all but Terastal, and the ability as it works there. */
     expect(show(30)).toEqual({
       facts: [
-        ["Nature", "Modest", null],
         ["Ability", "Levitate", "Floats."],
+        ["Nature", "Modest", null],
         ["Held item", "Leftovers", "Heals a little each turn."],
         ["Poké Ball", "Poké Ball", null],
         ["Gigantamax", "Can Gigantamax", null],

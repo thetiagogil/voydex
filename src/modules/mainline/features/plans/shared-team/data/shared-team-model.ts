@@ -162,16 +162,8 @@ const readBuild = (
   const teraType = has(gameMechanics.terastal)
     ? find(data.teraTypes, sharedTeamTables.teraTypes, build?.teraTypeId)
     : null;
+  /* In the order of the Roster's own sheet. */
   const facts: (PokemonFact | null)[] = [
-    nature && {
-      detail: null,
-      label: "Nature",
-      nature: {
-        decreased: nature.decreased_stat,
-        increased: nature.increased_stat,
-      },
-      value: nature.name,
-    },
     ability && {
       detail: null,
       info: resolveAbilityEffects(
@@ -182,6 +174,15 @@ const readBuild = (
       label: "Ability",
       value: ability.name,
     },
+    nature && {
+      detail: null,
+      label: "Nature",
+      nature: {
+        decreased: nature.decreased_stat,
+        increased: nature.increased_stat,
+      },
+      value: nature.name,
+    },
     heldItem && {
       detail: null,
       info: heldItem.effect_summary,
@@ -189,13 +190,13 @@ const readBuild = (
       label: "Held item",
       value: heldItem.name,
     },
+    teraType && { detail: null, label: "Tera Type", value: teraType.name },
     ball && {
       detail: null,
       item: { kind: "ball", slug: ball.slug },
       label: "Poké Ball",
       value: ball.name,
     },
-    teraType && { detail: null, label: "Tera Type", value: teraType.name },
     build?.hasGigantamaxFactor && has(gameMechanics.dynamax)
       ? { detail: null, label: "Gigantamax", value: "Can Gigantamax" }
       : null,
