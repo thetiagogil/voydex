@@ -44,8 +44,20 @@ read leaves them out, not the Roster. Home's "Continue with {name}" opens here t
 and the selected detail; Plan and Analysis are its sibling views in the Team
 menu. A link may name the member to open on
 (`/app/plays/play/team?id=[playId]&pokemon=[playPokemonId]`, as an Overview
-team card does). On narrow screens, member selection opens a focused Team detail
-sheet with a clear return to the roster.
+team card does).
+
+A Pokémon has **one sheet** (`TeamMemberSheet`), with a view and an edit
+state, and it swaps between them in place. Both have the same head (the
+picture in its square, the name, who it is, its types and its battle form
+menu) and the same parts in the same order, and so do the panel beside the
+roster, Add Pokémon and a Plan's slot. The view reads what is recorded and
+ends on the latest moments. Where
+there is room for that panel, only Edit opens the sheet. Without it, a card
+opens the sheet: on its view on a tablet, on its edit on a phone. A Pokémon
+that has left the team has only the view. Its battle form menu is in the head
+of both states: in the edit the picture and types become the form's, one tile
+says what else changes (ability, stats) and the fields stay the Pokémon's own. On a phone every change saves as it is made, with Undo in the
+footer. Elsewhere the edit is a form that waits for Save.
 
 From a tablet up, a switch of two icons in the Roster head chooses how the team is shown,
 once the Play has a Pokémon. **Comfortable** (the default) is the list and
@@ -84,19 +96,20 @@ move to an empty reserve slot. The V1 path for
 preserving a meaningful lineup is `Record Team moment`.
 
 The selected-Pokémon detail is an identity-first Play member record. It leads
-with larger correct-form artwork, nickname and species identity, shiny state,
+with correct-form artwork (the same square as every Pokémon sheet), nickname and species identity, shiny state,
 Active or Reserve position, level, types, and recorded held item. Current
 setup, origin and personal facts, four ordered move positions, notes, and
 contextual member actions follow in progressive groups. Missing imported facts
 remain explicitly unrecorded, and fields unsupported by the game are omitted.
 
 The member stays its stored form. Where the Play's game has the mechanic, a
-`Battle form` switch under its name shows a Mega, Primal, Ultra Burst or
+`Battle form` switch in its head shows a Mega, Primal, Ultra Burst or
 Gigantamax form its stored form reaches. It lists "Base", then each battle form
 by its own name (Mega X, Gigantamax) with its mechanic as the quieter line;
 Gigantamax shows but can't be picked until the member has the Gigantamax
-Factor. A picked battle form previews only: art, types, ability and stat changes
-become the form's, and a Gigantamax form lists its Max Moves. A quiet note says
+Factor. The edit and a Plan's slot have the same menu. A picked battle form previews only: the picture and types
+become the form's, one tile says its ability and stat changes, and a Gigantamax
+form lists its Max Moves under its own. A quiet note says
 when the member can't reach it as recorded (a wrong or missing Mega Stone, no
 Gigantamax Factor, Mega Rayquaza without Dragon Ascent or holding a Z-Crystal);
 Let's Go keeps Mega Stones in the bag, so it checks none. In Sun / Moon and
@@ -170,19 +183,19 @@ beside its species as its own card with the same number (never a battle form
 or a form it switches to later); a variant that only changes its looks
 (Vivillon's patterns, Unown's letters, Gastrodon's seas) is picked from a
 Pattern select in the details step instead. Then the Pokémon is laid out as
-a Plan's slot sheet (the same head, with Swap Pokémon back to the list and Open in Codex for its entry in the Play's game, left out when the sheet opened from that entry):
-Nickname and level, Where it goes (team or reserve), and the shared **Build**
-section (`PokemonBuildSection`, the Planner's too): "Add build details" opens
-ability, nature and held item (each only where the game records it) and the
-four moves in place, loaded once the Pokémon is picked. The server checks them
-as Edit's save does, takes the first open slot, the moment joins History and
-the toast offers Undo, which deletes the Pokémon and that moment together.
-Replacing a Pokémon has no Build section. **Edit Pokémon** is the same kind of sheet: Who (with shiny and can Gigantamax), Slot,
-Details (nature, ability, held item, Poké Ball, and where and at what level it
-was met; held items are only the holdable items the Play's exact game has,
-grouped by category), Moves (in Add, Edit and the Team Planner, the move
+a Plan's slot sheet (the same head, with Swap Pokémon back to the list and Open in Codex for its entry in the Play's game, left out when the sheet opened from that entry),
+in the fields every Pokémon sheet shares (`PokemonFields`: your team, Add
+Pokémon and a Plan's slot), with Where it goes (team or reserve) in the place
+of the slots. Everything Edit records can be recorded as you add it, and none
+of it is needed. The save checks it as Edit's does, takes the first open slot,
+the moment joins History and the toast offers Undo, which deletes the Pokémon
+and that moment together. When its details can't be saved, it isn't added.
+Replacing a Pokémon asks only its nickname and level. **Edit Pokémon** is the edit state of that one sheet, as a form: Who (nickname, level, shiny and can Gigantamax), Slot,
+Moves (in Add, Edit and the Team Planner, the move
 list is grouped by how it is learned: Level up with the level, TM, Egg,
-Tutor) and Notes, then Review changes before Save, offering only what
+Tutor), Details (ability, nature, gender, held item, Tera Type, Poké Ball, and where and at what level it
+was met; held items are only the holdable items the Play's exact game has,
+grouped by category) and Notes, then Review changes before Save, offering only what
 the game records. Evolve and Change form record their moment; Replace (picking
 the incoming Pokémon in the Add sheet), Retire and Delete record act from its
 head. Slot shows the twelve slots as squares; picking one previews the team

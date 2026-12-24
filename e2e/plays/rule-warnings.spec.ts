@@ -87,7 +87,9 @@ test.describe("Rule warnings", () => {
       })
       .click();
     const details = page.getByRole("dialog", { name: "Mewtwo" });
-    const warning = details.getByRole("status");
+    const warning = details
+      .getByRole("status")
+      .filter({ hasText: "Against this Play's rules" });
 
     await expect(warning).toContainText("Monotype: Mewtwo isn't Water type.");
     await expect(warning).toContainText(
@@ -221,13 +223,19 @@ test.describe("Rule warnings", () => {
       .fill("pidgey");
     await choices.getByRole("button", { name: /^Pidgey, #016/ }).click();
     const details = page.getByRole("dialog", { name: "Pidgey" });
-    const level = details.getByRole("spinbutton", { name: "Level" });
+    const level = details.getByRole("spinbutton", {
+      exact: true,
+      name: "Level",
+    });
+    const warning = details
+      .getByRole("status")
+      .filter({ hasText: "Against this Play's rules" });
 
     /* At the cap it's fine; one level over, it warns as it's typed. */
     await level.fill("14");
-    await expect(details.getByRole("status")).toHaveCount(0);
+    await expect(warning).toHaveCount(0);
     await level.fill("15");
-    await expect(details.getByRole("status")).toContainText(
+    await expect(warning).toContainText(
       "Level caps: Pidgey is Lv. 15, over the Lv. 14 cap from Gym Leader Brock.",
     );
     await details.getByRole("button", { name: "Add Pidgey" }).click();

@@ -20,11 +20,7 @@ import {
 } from "@/modules/mainline/features/plays/shared/data/rule-checks";
 import { pokemonSheetHead } from "@/modules/mainline/shared/components/pokemon-sheet-head";
 import { formatPokedexNumber } from "@/modules/reference/features/pokemon/utils/pokemon-formatters";
-import {
-  gameMechanics,
-  supportsGameMechanic,
-  type GameMechanicsProfile,
-} from "@/modules/reference/features/games/domain/game-mechanics";
+import type { GameMechanicsProfile } from "@/modules/reference/features/games/domain/game-mechanics";
 import { OverlaySheet } from "@/shared/components/overlays/overlay-sheet";
 import { PokemonTypeList } from "@/modules/reference/features/pokemon/components/pokemon-type-list";
 import { isPokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
@@ -54,28 +50,32 @@ import {
   AddPokemonDetailsStep,
   type AddPokemonPlacement,
 } from "@/modules/mainline/features/plays/shared/components/add-pokemon-details-step";
-import type { PokemonBuildOptions } from "@/modules/mainline/features/plays/shared/client/pokemon-build-options-reader";
-import { CodexEntryLink } from "@/modules/mainline/shared/components/codex-entry-link";
-import { toItemOptions } from "@/modules/mainline/shared/components/item-options";
-import { toMoveSlotOptions } from "@/modules/mainline/shared/components/move-slot-select";
+import { toPokemonFieldChoices } from "@/modules/mainline/features/plays/shared/components/pokemon-field-choices";
 import {
-  PokemonBuildSection,
-  type PokemonBuildChoicesState,
-  type PokemonBuildValues,
-} from "@/modules/mainline/shared/components/pokemon-build-section";
-import { toNatureOptions } from "@/modules/reference/features/pokemon/components/nature-options";
+  getTeamMemberEditorSupport,
+  toPokemonFieldOffers,
+  toUpdateTeamMemberInput,
+  type TeamMemberEditorOptions,
+} from "@/modules/mainline/features/plays/shared/utils/team-member-editor-model";
+import { CodexEntryLink } from "@/modules/mainline/shared/components/codex-entry-link";
+import type { PokemonFieldChoicesState } from "@/modules/mainline/shared/components/pokemon-fields";
+import { emptyPokemonFieldValues } from "@/modules/mainline/shared/utils/pokemon-field-values";
 import { FactRow } from "@/shared/components/surfaces/fact-row";
 
 /*
- * A Pokémon to pick as the Play's rule checks read it; its shininess isn't
- * known yet, and its nickname and level only once they're typed.
+ * A Pokémon to pick as the Play's rule checks read it; its nickname, level
+ * and shininess are known only in its details.
  */
 const toChoiceRuleCheck = (
   choice: PokemonChoice,
-  { level, nickname }: { level: number | null; nickname: string | null },
+  {
+    isShiny,
+    level,
+    nickname,
+  }: { isShiny: boolean | null; level: number | null; nickname: string | null },
 ): RuleCheckPokemon => ({
   formId: choice.formId,
-  isShiny: null,
+  isShiny,
   /* Only a level the save would take: a whole number from 1 to 100. */
   level:
     level !== null && Number.isInteger(level) && level >= 1 && level <= 100
@@ -99,58 +99,30 @@ export type AddPokemonMode =
 /* The list grows as you scroll, so a whole Pokédex opens at once. */
 const choiceBatchSize = 48;
 
-/* A build pick as the add action takes it; null when not recorded. */
-const toBuildId = (value: string, supported: boolean) =>
-  supported && value ? Number(value) : null;
-
-/* Nothing picked: the build every new pick starts from. */
-const emptyBuild: PokemonBuildValues = {
-  abilityId: "",
-  gender: "any",
-  heldItemId: "",
-  moveIds: ["", "", "", ""],
-  natureId: "",
-};
-
 /* The picked form's choices, loaded once it is picked. */
-type AddPokemonBuildState =
+type AddPokemonOptionsState =
   | { formId: number; message: string; status: "error" }
   | {
+      canGigantamax: boolean;
       formId: number;
-      gameName: string;
-      options: PokemonBuildOptions;
+      options: TeamMemberEditorOptions;
       status: "ready";
     };
 
-/* What the shared Build section lists, from the Play's game. */
-const toBuildChoices = (
-  state: AddPokemonBuildState | null,
-): PokemonBuildChoicesState =>
+/* What the shared fields list, from the Play's game. */
+const toFieldsState = (
+  state: AddPokemonOptionsState | null,
+): PokemonFieldChoicesState =>
   !state
-    ? { status: "loading" }
+    ? { choices: {}, status: "loading" }
     : state.status === "error"
-      ? { message: state.message, status: "error" }
-      : {
-          choices: {
-            abilities: state.options.abilities.map((ability) => ({
-              info: ability.effect ?? undefined,
-              label: ability.name,
-              value: String(ability.id),
-            })),
-            heldItems: toItemOptions(state.options.heldItems, "held"),
-            moves: toMoveSlotOptions(state.options.moves),
-            movesOnDevice: state.options.movesOnDevice,
-            natures: toNatureOptions(state.options.natures),
-          },
-          status: "ready",
-        };
+      ? { choices: {}, message: state.message, status: "error" }
+      : { choices: toPokemonFieldChoices(state.options), status: "ready" };
 
 /*
  * Add Pokémon (v3 `addMonSheet`): first which Pokémon, from the whole of the
  * Play's Pokédex in order or searched by name or number, then the Pokémon
- * laid out as a Plan's slot sheet: its nickname, level and where it goes,
- * and its build (nature, ability, held item and moves), which opens in
- * place through the same Build section as the Planner's. A bottom sheet on
+ * in the fields your team's sheet has. A bottom sheet on
  * phones, a side sheet wider. Once added, the toast offers Undo. It also
  * picks who replaces a Pokémon, from the editor.
  */
@@ -202,13 +174,9 @@ export const AddPokemonSheet = ({
   const [shownCount, setShownCount] = useState(choiceBatchSize);
   const [rulesOnly, setRulesOnly] = useState(false);
   const [picked, setPicked] = useState<PokemonChoice | null>(null);
-  const [nickname, setNickname] = useState("");
-  const [level, setLevel] = useState("");
-  const [buildOpen, setBuildOpen] = useState(false);
-  const [build, setBuild] = useState<PokemonBuildValues>(emptyBuild);
-  const [buildState, setBuildState] = useState<AddPokemonBuildState | null>(
-    null,
-  );
+  const [values, setValues] = useState(emptyPokemonFieldValues);
+  const [optionsState, setOptionsState] =
+    useState<AddPokemonOptionsState | null>(null);
   const teamIsFull = teamCount >= 6;
   const reserveIsFull = reserveCount >= 6;
   const defaultPlacement: AddPokemonPlacement =
@@ -232,12 +200,20 @@ export const AddPokemonSheet = ({
   const [isSaving, startSaving] = useTransition();
   const isReplace = mode.kind === "replace";
   const rosterIsFull = !isReplace && teamIsFull && reserveIsFull;
-  const supports = {
-    abilities: supportsGameMechanic(mechanics, gameMechanics.abilities),
-    heldItems: supportsGameMechanic(mechanics, gameMechanics.heldItems),
-    natures: supportsGameMechanic(mechanics, gameMechanics.natures),
-  };
   const pickedFormId = picked?.formId ?? null;
+  const pickedSpeciesId = picked?.speciesId ?? null;
+  const pickedOptions =
+    optionsState?.formId === pickedFormId ? optionsState : null;
+  const supports = getTeamMemberEditorSupport(mechanics, {
+    canGigantamax:
+      pickedOptions?.status === "ready" && pickedOptions.canGigantamax,
+    hasGigantamaxFactor: false,
+  });
+  /* Its form's one Tera Type shows, and is never saved as a pick. */
+  const fixedTeraTypeId =
+    pickedOptions?.status === "ready"
+      ? pickedOptions.options.fixedTeraTypeId
+      : null;
   const versionGroupSlug =
     loadState.status === "ready" ? loadState.versionGroupSlug : null;
   const codexHref =
@@ -285,46 +261,56 @@ export const AddPokemonSheet = ({
 
   /* Again once the game's moves come in, if they weren't on the device. */
   const movesRevision = useLocalDataRevision(
-    buildState?.status === "ready" && !buildState.options.movesOnDevice,
+    optionsState?.status === "ready" && !optionsState.options.movesOnDevice,
   );
 
-  /* The build's choices load once a Pokémon is picked to add. */
+  /* Its choices load once a Pokémon is picked to add. */
   useEffect(() => {
-    if (!open || isReplace || pickedFormId === null) {
+    if (
+      !open ||
+      isReplace ||
+      pickedFormId === null ||
+      pickedSpeciesId === null
+    ) {
       return;
     }
 
     let isCurrent = true;
 
-    void loadPokemonBuildOptionsAction({ formId: pickedFormId, playId }).then(
-      (result) => {
-        if (!isCurrent) {
-          return;
-        }
+    void loadPokemonBuildOptionsAction({
+      formId: pickedFormId,
+      playId,
+      speciesId: pickedSpeciesId,
+    }).then((result) => {
+      if (!isCurrent) {
+        return;
+      }
 
-        setBuildState(
-          result.status === "error"
-            ? { formId: pickedFormId, message: result.message, status: "error" }
-            : {
-                formId: pickedFormId,
-                gameName: result.gameName,
-                options: result.options,
-                status: "ready",
-              },
-        );
-      },
-    );
+      setOptionsState(
+        result.status === "error"
+          ? { formId: pickedFormId, message: result.message, status: "error" }
+          : {
+              formId: pickedFormId,
+              canGigantamax: result.canGigantamax,
+              options: result.options,
+              status: "ready",
+            },
+      );
+    });
 
     return () => {
       isCurrent = false;
     };
-  }, [isReplace, movesRevision, open, pickedFormId, playId]);
+  }, [isReplace, movesRevision, open, pickedFormId, pickedSpeciesId, playId]);
 
-  /* Another Pokémon, or another of its patterns, starts its details over. */
+  /* Another Pokémon keeps its name and level, and starts the rest over. */
   const pick = (choice: PokemonChoice | null) => {
     setPicked(choice);
-    setBuild(emptyBuild);
-    setBuildOpen(false);
+    setValues((current) => ({
+      ...emptyPokemonFieldValues,
+      level: current.level,
+      nickname: current.nickname,
+    }));
   };
 
   const search = (nextQuery: string) => {
@@ -339,9 +325,8 @@ export const AddPokemonSheet = ({
 
   const reset = () => {
     search("");
-    pick(null);
-    setNickname("");
-    setLevel("");
+    setPicked(null);
+    setValues(emptyPokemonFieldValues);
     setError(null);
     setPresetMissing(false);
     setPlacement(defaultPlacement);
@@ -359,7 +344,8 @@ export const AddPokemonSheet = ({
     }
   };
 
-  const parsedLevel = level.trim() ? Number(level) : null;
+  const parsedLevel = values.level.trim() ? Number(values.level) : null;
+  const nickname = values.nickname.trim();
 
   /* Undo takes the Pokémon off again with its "added" moment, together. */
   const undoAdd = (playPokemonId: string) => {
@@ -383,12 +369,12 @@ export const AddPokemonSheet = ({
     }
 
     startSaving(async () => {
-      const name = nickname.trim() || picked.speciesName;
+      const name = nickname || picked.speciesName;
 
       if (mode.kind === "replace") {
         const result = await replaceMainlinePlayPokemonAction({
           level: parsedLevel,
-          nickname: nickname.trim() || null,
+          nickname: nickname || null,
           playId,
           playPokemonId: mode.playPokemonId,
           replacementFormId: picked.formId,
@@ -406,14 +392,22 @@ export const AddPokemonSheet = ({
         return;
       }
 
+      let details;
+
+      try {
+        details = toUpdateTeamMemberInput(values, supports);
+      } catch (inputError) {
+        setError(
+          inputError instanceof Error
+            ? inputError.message
+            : "That can't be saved.",
+        );
+        return;
+      }
+
       const result = await addMainlinePlayPokemonAction({
-        abilityId: toBuildId(build.abilityId, supports.abilities),
+        details,
         formId: picked.formId,
-        heldItemId: toBuildId(build.heldItemId, supports.heldItems),
-        level: parsedLevel,
-        moveIds: build.moveIds.filter(Boolean).map(Number),
-        natureId: toBuildId(build.natureId, supports.natures),
-        nickname: nickname.trim() || null,
         placement,
         playId,
         speciesId: picked.speciesId,
@@ -478,7 +472,7 @@ export const AddPokemonSheet = ({
    */
   const getBrokenRules = (choice: PokemonChoice) =>
     checkPokemonRules(
-      toChoiceRuleCheck(choice, { level: null, nickname: null }),
+      toChoiceRuleCheck(choice, { isShiny: null, level: null, nickname: null }),
       ruleChecks,
     )
       .filter((warning) => warning.ruleKind !== "nickname_everything")
@@ -504,8 +498,10 @@ export const AddPokemonSheet = ({
   const warnings = picked
     ? checkPokemonRules(
         toChoiceRuleCheck(picked, {
+          /* Replace doesn't ask. */
+          isShiny: isReplace ? null : values.isShiny,
           level: parsedLevel,
-          nickname: nickname.trim() || null,
+          nickname: nickname || null,
         }),
         ruleChecks,
       ).map((warning) => ({ ...warning, key: warning.ruleId }))
@@ -513,44 +509,18 @@ export const AddPokemonSheet = ({
 
   const stepTwo = picked ? (
     <AddPokemonDetailsStep
-      build={
-        isReplace ? null : (
-          <PokemonBuildSection
-            id={id}
-            gameName={
-              buildState?.status === "ready" ? buildState.gameName : null
-            }
-            emptyLabel="Not recorded"
-            emptyMoveLabel="Empty move slot"
-            offers={{
-              ability: supports.abilities,
-              /* Add doesn't record a gender yet; Edit does. */
-              gender: false,
-              heldItem: supports.heldItems,
-              nature: supports.natures,
-            }}
-            open={buildOpen}
-            onOpen={() => setBuildOpen(true)}
-            values={build}
-            choices={toBuildChoices(
-              buildState?.formId === pickedFormId ? buildState : null,
-            )}
-            onChange={(changes) =>
-              setBuild((current) => ({ ...current, ...changes }))
-            }
-            onRemove={() => {
-              setBuild(emptyBuild);
-              setBuildOpen(false);
-            }}
-          />
-        )
-      }
+      change={(field, value) => {
+        setValues((current) => ({ ...current, [field]: value }));
+        setError(null);
+      }}
       error={error}
       id={id}
-      level={level}
-      nickname={nickname}
-      onLevelChange={setLevel}
-      onNicknameChange={setNickname}
+      /* Replace keeps a name and a level: the rest waits for Edit. */
+      offers={
+        isReplace
+          ? { level: true, nickname: true }
+          : toPokemonFieldOffers(supports)
+      }
       /*
        * Another of its patterns keeps what is typed and picked: a pattern
        * changes only its looks.
@@ -565,7 +535,14 @@ export const AddPokemonSheet = ({
       placement={placement}
       replacesName={isReplace ? mode.name : null}
       reserveIsFull={reserveIsFull}
+      state={toFieldsState(pickedOptions)}
       teamCount={teamCount}
+      teraTypeLocked={fixedTeraTypeId !== null}
+      values={
+        fixedTeraTypeId === null
+          ? values
+          : { ...values, teraTypeId: String(fixedTeraTypeId) }
+      }
       warnings={warnings}
     />
   ) : null;

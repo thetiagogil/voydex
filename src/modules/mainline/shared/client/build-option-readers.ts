@@ -427,7 +427,7 @@ export const readMoveOptions = async (
       supabase
         .schema("reference")
         .from("moves")
-        .select("id, name")
+        .select("id, name, slug")
         .in("id", moveIds),
       supabase
         .schema("reference")
@@ -484,6 +484,8 @@ export const readMoveOptions = async (
         name: move.name,
         power: attributes?.power ?? null,
         pp: attributes?.pp ?? null,
+        slug: move.slug,
+        typeId: type?.id ?? null,
         typeName: type?.name ?? null,
         typeSlug: type?.slug ?? null,
       };

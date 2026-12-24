@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+import { BattleFormNote } from "@/modules/mainline/shared/components/battle-form-note";
 import { ChallengeRuleOptionsForm } from "@/modules/mainline/shared/components/challenge-rule-options-form";
 import { ChallengeRulesField } from "@/modules/mainline/shared/components/challenge-rules-field";
 import {
@@ -14,16 +15,22 @@ import {
   type MoveSlotOption,
 } from "@/modules/mainline/shared/components/move-slot-select";
 import {
-  PokemonBuildSection,
-  type PokemonBuildValues,
-} from "@/modules/mainline/shared/components/pokemon-build-section";
+  PokemonFields,
+  type PokemonFieldOffers,
+} from "@/modules/mainline/shared/components/pokemon-fields";
 import type {
   ChallengeRuleChoice,
   ChallengeRuleConfig,
   PlayRuleSelection,
 } from "@/modules/mainline/shared/data/challenge-rule-options";
 import type { RulePreset } from "@/modules/mainline/shared/data/rule-presets";
+import type { PokemonFieldValues } from "@/modules/mainline/shared/types";
+import { emptyPokemonFieldValues } from "@/modules/mainline/shared/utils/pokemon-field-values";
 import { toNatureOptions } from "@/modules/reference/features/pokemon/components/nature-options";
+import {
+  battleFormMechanics,
+  type MemberBattleForm,
+} from "@/modules/reference/features/pokemon/data/battle-mechanics";
 import { ItemIcon } from "@/shared/components/labels/item-icon";
 
 import { Specimen } from "@/features/system/components/gallery/gallery-parts";
@@ -246,22 +253,15 @@ const MoveSlotSelectSample = () => {
   );
 };
 
-const emptyBuild: PokemonBuildValues = {
-  abilityId: "",
-  gender: "any",
-  heldItemId: "",
-  moveIds: ["", "", "", ""],
-  natureId: "",
-};
-
-const pickedBuild: PokemonBuildValues = {
-  ...emptyBuild,
+const pickedValues: PokemonFieldValues = {
+  ...emptyPokemonFieldValues,
   abilityId: "pressure",
+  level: "50",
   moveIds: ["1", "4", "", ""],
   natureId: "1",
 };
 
-const buildChoices = {
+const fieldChoices = {
   choices: {
     abilities: [
       {
@@ -278,6 +278,13 @@ const buildChoices = {
         value: "leftovers",
       },
     ],
+    balls: [
+      {
+        icon: <ItemIcon kind="ball" name="Ultra Ball" />,
+        label: "Ultra Ball",
+        value: "ultra-ball",
+      },
+    ],
     moves,
     movesOnDevice: true,
     natures: toNatureOptions([
@@ -292,47 +299,130 @@ const buildChoices = {
   status: "ready" as const,
 };
 
-const BuildSection = ({ start }: { start: PokemonBuildValues }) => {
+/* What a Plan keeps, and what a Play of a first-generation game does. */
+const planOffers: PokemonFieldOffers = {
+  abilityId: true,
+  gender: true,
+  heldItemId: true,
+  moveIds: true,
+  natureId: true,
+  notes: true,
+};
+const firstGamesOffers: PokemonFieldOffers = {
+  ballItemId: true,
+  isShiny: true,
+  level: true,
+  metLevel: true,
+  metLocation: true,
+  moveIds: true,
+  nickname: true,
+  notes: true,
+};
+
+const megaForm: MemberBattleForm = {
+  abilityName: "Tough Claws",
+  formId: 1,
+  label: "Mega X",
+  maxMoves: null,
+  mechanic: battleFormMechanics.megaEvolution,
+  name: "Mega Charizard X",
+  primaryType: null,
+  secondaryType: null,
+  slug: "mega-charizard-x",
+  statChanges: [
+    { change: 46, key: "attack" },
+    { change: 33, key: "defense" },
+    { change: 21, key: "specialAttack" },
+  ],
+  warning: null,
+};
+
+const Fields = ({
+  emptyLabel,
+  id,
+  offers,
+  start,
+}: {
+  emptyLabel?: string;
+  id: string;
+  offers: PokemonFieldOffers;
+  start: PokemonFieldValues;
+}) => {
   const [values, setValues] = useState(start);
-  const [open, setOpen] = useState(false);
 
   return (
-    <PokemonBuildSection
-      choices={buildChoices}
-      emptyLabel="Any"
-      emptyMoveLabel="Any move"
-      gameName="Sword"
-      id={`gallery-build-${start.abilityId || "empty"}`}
-      offers={{ ability: true, gender: true, heldItem: true, nature: true }}
-      onChange={(changes) =>
-        setValues((current) => ({ ...current, ...changes }))
-      }
-      onOpen={() => setOpen(true)}
-      onRemove={() => {
-        setValues(emptyBuild);
-        setOpen(false);
-      }}
-      open={open}
-      values={values}
-    />
+    <div className="grid gap-6">
+      <PokemonFields
+        change={(field, value) =>
+          setValues((current) => ({ ...current, [field]: value }))
+        }
+        emptyLabel={emptyLabel}
+        id={`gallery-fields-${id}`}
+        nicknamePlaceholder="Pokémon"
+        offers={offers}
+        state={fieldChoices}
+        values={values}
+      />
+    </div>
   );
 };
 
-const PokemonBuildSectionSample = () => (
+const PokemonFieldsSample = () => (
   <>
     <Specimen
-      label="with a build"
-      note="It stays open once something is picked"
+      label="in a Play"
+      note="Everything the game records"
       className={column}
     >
-      <BuildSection start={pickedBuild} />
+      <Fields
+        id="play"
+        offers={{ ...planOffers, ...firstGamesOffers }}
+        start={pickedValues}
+      />
     </Specimen>
     <Specimen
-      label="nothing yet"
-      note="One row that opens the fields in place"
+      label="on a Plan"
+      note="No name, level, ball or place met, and no gap for them"
       className={column}
     >
-      <BuildSection start={emptyBuild} />
+      <Fields
+        emptyLabel="Any"
+        id="plan"
+        offers={planOffers}
+        start={emptyPokemonFieldValues}
+      />
+    </Specimen>
+    <Specimen
+      label="in a first-generation game"
+      note="No abilities, natures, genders or held items"
+      className={column}
+    >
+      <Fields
+        id="first"
+        offers={firstGamesOffers}
+        start={emptyPokemonFieldValues}
+      />
+    </Specimen>
+  </>
+);
+
+const BattleFormNoteSample = () => (
+  <>
+    <Specimen label="a form it can reach" className={column}>
+      <BattleFormNote battleForm={megaForm} showsAbility />
+    </Specimen>
+    <Specimen
+      label="a form it can't reach yet"
+      note="Says what it needs"
+      className={column}
+    >
+      <BattleFormNote
+        battleForm={{
+          ...megaForm,
+          warning: "Needs to hold Charizardite X to Mega Evolve.",
+        }}
+        showsAbility
+      />
     </Specimen>
   </>
 );
@@ -343,8 +433,6 @@ export const mainlineFormSamples: GallerySamples = {
     Sample: ChallengeRulesFieldSample,
   },
   "move-slot-select": { phoneHeight: 560, Sample: MoveSlotSelectSample },
-  "pokemon-build-section": {
-    phoneHeight: 720,
-    Sample: PokemonBuildSectionSample,
-  },
+  "battle-form-note": { phoneHeight: 420, Sample: BattleFormNoteSample },
+  "pokemon-fields": { phoneHeight: 720, Sample: PokemonFieldsSample },
 };

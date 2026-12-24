@@ -8,7 +8,7 @@ import type { ServerSupabaseClient } from "@/platform/supabase/server-client";
 
 import { findUnofferedEditorChoice } from "@/modules/mainline/features/plays/shared/utils/team-member-editor-model";
 import type { UpdateMainlinePlayPokemonInput } from "@/modules/mainline/features/plays/shared/utils/team-member-validation";
-import { readTeamMemberEditorOptions } from "./team-member-editor-options-reader";
+import { readTeamMemberEditorOptions } from "@/modules/mainline/features/plays/shared/client/team-member-editor-options-reader";
 
 /*
  * Saves the editor's fields. A mechanic the Play's game doesn't have (a

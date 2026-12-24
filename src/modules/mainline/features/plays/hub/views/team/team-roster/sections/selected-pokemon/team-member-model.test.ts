@@ -10,6 +10,7 @@ import type { MemberBattleForm } from "@/modules/reference/features/pokemon/data
 import {
   canEditTeamMember,
   getCompactTeamMemberFacts,
+  getShownTeamMember,
   getTeamMemberFacts,
   getTeamMemberGender,
   getTeamMemberMeta,
@@ -21,11 +22,6 @@ const modernGame = resolveGameMechanics({
   gameId: 1,
   generationId: 8,
   versionGroupId: 1,
-});
-const xy = resolveGameMechanics({
-  gameId: 24,
-  generationId: 6,
-  versionGroupId: 13,
 });
 const letsGo = resolveGameMechanics({
   gameId: 29,
@@ -72,6 +68,25 @@ describe("getTeamMemberMeta", () => {
         slot: 8,
       }),
     ).toEqual(["Lv. 48"]);
+  });
+});
+
+describe("getShownTeamMember", () => {
+  it("reads as its battle form while one is picked, and as itself otherwise", () => {
+    const mega = {
+      name: "Mega Rillaboom",
+      slug: "mega-rillaboom",
+    } as MemberBattleForm;
+
+    /* One name for both, never "Rillaboom (Mega Rillaboom)". */
+    for (const member of [buddy, { ...buddy, nickname: null }]) {
+      expect(getTeamMemberMeta(member, mega)).toEqual([
+        "Mega Rillaboom",
+        "Lv. 48",
+      ]);
+      expect(getShownTeamMember(member, null)).toBe(member);
+      expect(getShownTeamMember(member, mega).form_slug).toBe("mega-rillaboom");
+    }
   });
 });
 
@@ -131,15 +146,15 @@ describe("getTeamMemberFacts", () => {
   it("lists the facts the game supports, in the edit sheet's order", () => {
     expect(getTeamMemberFacts(buddy, modernGame)).toEqual([
       {
+        detail: "Powers up Grass-type moves when HP is low.",
+        label: "Ability",
+        value: "Overgrow",
+      },
+      {
         detail: null,
         label: "Nature",
         nature: { decreased: "special_attack", increased: "attack" },
         value: "Adamant",
-      },
-      {
-        detail: "Powers up Grass-type moves when HP is low.",
-        label: "Ability",
-        value: "Overgrow",
       },
       {
         detail: null,
@@ -157,7 +172,6 @@ describe("getTeamMemberFacts", () => {
       {
         detail: null,
         label: "Met location",
-        section: "met",
         value: "Slumbering Weald at Lv. 5",
       },
     ]);
@@ -193,53 +207,18 @@ describe("getTeamMemberFacts", () => {
         modernGame,
       ).map(({ label, value }) => [label, value]),
     ).toEqual([
-      ["Nature", "Not recorded"],
       ["Ability", "Not recorded"],
+      ["Nature", "Not recorded"],
       ["Held item", "None"],
       ["Poké Ball", "Poké Ball"],
       ["Met location", "At Lv. 5"],
     ]);
   });
 
-  describe("in a battle form", () => {
-    const megaForm = {
-      abilityName: "Tough Claws",
-      formId: 601,
-      label: "Mega X",
-      maxMoves: null,
-      mechanic: "mega-evolution",
-      name: "Mega Charizard X",
-      primaryType: null,
-      secondaryType: null,
-      slug: "mega-charizard-x",
-      statChanges: [
-        { change: 46, key: "attack" },
-        { change: 21, key: "specialAttack" },
-      ],
-      warning: null,
-    } satisfies MemberBattleForm;
-
-    it("shows the form's ability and what it changes", () => {
-      expect(
-        getTeamMemberFacts(buddy, xy, megaForm).map(({ label, value }) => [
-          label,
-          value,
-        ]),
-      ).toEqual([
-        ["Nature", "Adamant"],
-        ["Ability", "Tough Claws"],
-        ["Held item", "Miracle Seed"],
-        ["Poké Ball", "Poké Ball"],
-        ["Stat changes", "Atk +46, Sp. Atk +21"],
-        ["Met location", "Slumbering Weald at Lv. 5"],
-      ]);
-    });
-
-    it("shows no ability in a game without abilities (Let's Go)", () => {
-      expect(
-        getTeamMemberFacts(buddy, letsGo, megaForm).map(({ label }) => label),
-      ).not.toContain("Ability");
-    });
+  it("shows no ability in a game without abilities (Let's Go)", () => {
+    expect(
+      getTeamMemberFacts(buddy, letsGo).map(({ label }) => label),
+    ).not.toContain("Ability");
   });
 
   it("adds the Tera Type in Scarlet / Violet, recorded or not", () => {
@@ -286,8 +265,8 @@ describe("getTeamMemberFacts", () => {
         modernGame,
       ).map(({ label, value }) => [label, value]),
     ).toEqual([
-      ["Nature", "Not recorded"],
       ["Ability", "Not recorded"],
+      ["Nature", "Not recorded"],
       ["Held item", "None"],
       ["Poké Ball", "Not recorded"],
       ["Met location", "Not recorded"],

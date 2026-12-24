@@ -395,7 +395,10 @@ test.describe("Team on a phone", () => {
 
     /* Picked, the level is what is left to type. */
     const details = page.getByRole("dialog", { name: "Pidgey" });
-    const level = details.getByRole("spinbutton", { name: "Level" });
+    const level = details.getByRole("spinbutton", {
+      exact: true,
+      name: "Level",
+    });
 
     await expect(level).toBeFocused();
     await expect(

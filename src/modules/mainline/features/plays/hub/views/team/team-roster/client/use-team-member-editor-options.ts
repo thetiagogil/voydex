@@ -16,8 +16,8 @@ export type TeamMemberEditorOptionsState =
  * What a Pokémon's editor offers (natures, abilities, items, moves, where it
  * can evolve), read each time it opens, again once it evolves or changes
  * form (`formId`), and once the game's moves come in, if they weren't on
- * the device. The editor sheet and the phone's
- * Pokémon sheet share it.
+ * the device. Both ways its sheet edits (as a form, or saving at once)
+ * share it.
  */
 export const useTeamMemberEditorOptions = ({
   formId,

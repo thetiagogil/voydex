@@ -3,14 +3,13 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 import type { MainlinePlayTeamMember } from "@/modules/mainline/features/plays/shared/types";
-import type { GameMechanicsProfile } from "@/modules/reference/features/games/domain/game-mechanics";
 import {
   getTeamMemberEditorOptionName,
-  getTeamMemberEditorSupport,
   getTeamMemberEditorValues,
   toUpdateTeamMemberInput,
   type TeamMemberEditorField,
   type TeamMemberEditorOptions,
+  type TeamMemberEditorSupport,
   type TeamMemberEditorValues,
 } from "@/modules/mainline/features/plays/shared/utils/team-member-editor-model";
 import { validateUpdateMainlinePlayPokemon } from "@/modules/mainline/features/plays/shared/utils/team-member-validation";
@@ -32,6 +31,9 @@ import { updateMainlinePlayPokemonAction } from "./team-member-mutation-actions"
 /* How long a run of − and + taps waits before it saves, as one change. */
 const stepSaveDelayMs = 700;
 
+/* Nothing waits for a Save, so no field is marked as edited. */
+const notEdited = () => false;
+
 /*
  * The phone's Pokémon sheet saves each fact the moment it changes: a pick
  * at once, a typed field when it is left, a run of level taps once they
@@ -42,26 +44,20 @@ const stepSaveDelayMs = 700;
  * goes back.
  */
 export const useTeamMemberQuickEdit = ({
-  canGigantamax,
-  mechanics,
   member,
   options,
   playId,
   report,
+  supports,
 }: {
-  canGigantamax: boolean;
-  mechanics: GameMechanicsProfile;
   member: MainlinePlayTeamMember;
   options: TeamMemberEditorOptions | null;
   playId: string;
   report: ChangeReport;
+  supports: TeamMemberEditorSupport;
 }) => {
   const playPokemonId = member.play_pokemon_id ?? "";
   const saved = getTeamMemberEditorValues(member);
-  const supports = getTeamMemberEditorSupport(mechanics, {
-    canGigantamax,
-    hasGigantamaxFactor: member.has_gigantamax_factor === true,
-  });
   const [queue] = useState(() => createQuickEditQueue(saved));
   const pending = useSyncExternalStore(
     queue.subscribe,
@@ -217,5 +213,5 @@ export const useTeamMemberQuickEdit = ({
   );
   const values = { ...base, ...drafts } as TeamMemberEditorValues;
 
-  return { change, commit, flush, stepLevel, supports, values };
+  return { change, commit, edited: notEdited, flush, stepLevel, values };
 };

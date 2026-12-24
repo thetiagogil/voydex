@@ -2,7 +2,7 @@ import { resolveGameMechanics } from "@/modules/reference/features/games/domain/
 
 import { getOwnedPlayPokemon } from "@/modules/mainline/features/plays/shared/client/team-member-action-support";
 import type { TeamMemberEditorOptions } from "@/modules/mainline/features/plays/shared/utils/team-member-editor-model";
-import { readTeamMemberEditorOptions } from "./team-member-editor-options-reader";
+import { readTeamMemberEditorOptions } from "@/modules/mainline/features/plays/shared/client/team-member-editor-options-reader";
 
 export type TeamMemberEditorOptionsResult =
   | { options: TeamMemberEditorOptions; status: "success" }

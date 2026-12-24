@@ -303,7 +303,11 @@ export const StoryBattleReport = ({
           variant={matchupStates[reading.state].alert}
           className="mt-5"
         >
-          <AppIcon icon={matchupStates[reading.state].icon} />
+          {/* In its title's size, so it sits on the title's line. */}
+          <AppIcon
+            icon={matchupStates[reading.state].icon}
+            className="text-15"
+          />
           <AlertTitle className="text-15">
             {matchupStates[reading.state].label}
           </AlertTitle>
