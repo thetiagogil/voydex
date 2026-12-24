@@ -20,23 +20,17 @@ SELECT
     pokedex_entries.pokedex_number,
     pokedex_entries.is_source_required_for_completion,
     (
-        COALESCE(
-            mainline_play_settings.include_pokedex_in_completion, TRUE
-)
+        mainline_plays.include_pokedex_in_completion
         AND pokedex.is_completion_relevant
         AND (
             pokedex.pokedex_kind NOT IN (
                 'national', 'special'
 )
-            OR COALESCE(
-                mainline_play_settings.include_optional_pokedexes_in_completion, FALSE
-)
+            OR mainline_plays.include_optional_pokedexes_in_completion
 )
         AND (
             pokedex_entries.is_source_required_for_completion
-            OR COALESCE(
-                mainline_play_settings.include_optional_pokedex_entries_in_completion, TRUE
-)
+            OR mainline_plays.include_optional_pokedex_entries_in_completion
 )
 ) AS is_included_in_completion,
     pokedex_entries.species_id,
@@ -47,17 +41,13 @@ SELECT
     pokedex_entries.display_form_id,
     display_forms.slug AS display_form_slug,
     display_forms.name AS display_form_name,
-    COALESCE(
-        mainline_play_pokedex_species_progress.is_seen, FALSE
-) AS is_seen,
-    COALESCE(
-        mainline_play_pokedex_species_progress.is_caught, FALSE
+    mainline_play_pokedex_species_progress.species_id IS NOT NULL AS is_seen,
+    COALESCE(mainline_play_pokedex_species_progress.is_caught, FALSE
 ) AS is_caught,
-    mainline_play_pokedex_species_progress.seen_at,
-    mainline_play_pokedex_species_progress.caught_at
+mainline_play_pokedex_species_progress.seen_at,
+mainline_play_pokedex_species_progress.caught_at
 FROM
     gameplay.mainline_plays
-    LEFT JOIN gameplay.mainline_play_settings ON mainline_play_settings.play_id = mainline_plays.id
     JOIN reference.pokedex ON pokedex.version_group_id = mainline_plays.version_group_id
         OR EXISTS (
             SELECT

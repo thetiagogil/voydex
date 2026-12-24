@@ -1,10 +1,7 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import {
-  pokemonAvailabilityRowLabel,
-  scopeOperation,
-} from "./availability.mjs";
+import { pokemonAvailabilityRowLabel } from "./availability.mjs";
 import { seedsRoot } from "../context.mjs";
 import {
   addCompositeDuplicateErrors,
@@ -3051,9 +3048,9 @@ export function assertPokemonEvolutionEdgeRows(context, tableRows) {
   }
   const evolutionAvailabilityMethodId =
     availabilityMethodsBySlug.get("evolution")?.id;
-  const positiveItemAvailabilityRows = itemAvailabilityRows
-    .map(({ row }) => row)
-    .filter((row) => scopeOperation(row) !== "remove");
+  const positiveItemAvailabilityRows = itemAvailabilityRows.map(
+    ({ row }) => row,
+  );
   function edgeAppliesToVersionGroup(edgeRow, versionGroupId) {
     const versionGroup = versionGroupsById.get(versionGroupId);
     if (!versionGroup) return false;
@@ -3092,10 +3089,7 @@ export function assertPokemonEvolutionEdgeRows(context, tableRows) {
   }
   if (evolutionAvailabilityMethodId !== undefined) {
     for (const { row, filePath } of pokemonAvailabilityRows) {
-      if (
-        row.availability_method_id !== evolutionAvailabilityMethodId ||
-        scopeOperation(row) === "remove"
-      )
+      if (row.availability_method_id !== evolutionAvailabilityMethodId)
         continue;
       const applicableEdges = edgeRows
         .map(({ row }) => row)

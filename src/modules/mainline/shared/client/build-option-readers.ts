@@ -30,7 +30,6 @@ export type {
 type LearnsetRow = {
   game_id: number | null;
   move_id: number;
-  scope_operation: string;
 };
 
 /*
@@ -51,7 +50,7 @@ export const readFormLearnsetRows = async (
       supabase
         .schema("reference")
         .from("pokemon_learnsets")
-        .select("move_id, game_id, scope_operation")
+        .select("move_id, game_id")
         .eq("form_id", learnsetFormId)
         .eq("version_group_id", versionGroupId)
         .order("id", { ascending: true })
@@ -63,24 +62,15 @@ export const readFormLearnsetRows = async (
 /*
  * The moves a learnset lets it know in every one of the given games: a
  * group-wide row counts for all of them, a game's own row only for that
- * game, and a removal takes the move out.
+ * game.
  */
 export const getLearnableMoveIds = (
   rows: readonly LearnsetRow[],
   gameIds: readonly number[],
 ): number[] => {
-  const removedMoveIds = new Set(
-    rows
-      .filter((row) => row.scope_operation === "remove")
-      .map((row) => row.move_id),
-  );
   const gamesByMoveId = new Map<number, Set<number | null>>();
 
   for (const row of rows) {
-    if (row.scope_operation === "remove" || removedMoveIds.has(row.move_id)) {
-      continue;
-    }
-
     const games = gamesByMoveId.get(row.move_id) ?? new Set();
     games.add(row.game_id);
     gamesByMoveId.set(row.move_id, games);

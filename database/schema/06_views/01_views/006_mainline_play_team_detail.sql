@@ -38,8 +38,6 @@ SELECT
     ball_items.name AS ball_item_name,
     mainline_play_pokemon.met_location_label,
     mainline_play_pokemon.met_level,
-    mainline_play_pokemon.is_mvp,
-    mainline_play_pokemon.final_status,
     mainline_play_pokemon.personal_notes,
     mainline_play_pokemon.created_at,
     mainline_play_pokemon.updated_at,

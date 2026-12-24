@@ -75,8 +75,6 @@ export function assertTrackingCoreRows(context, tableRows) {
     tableRows.get("tracking.mainline_milestone_pokemon_refs") ?? [];
   const battles = tableRows.get("tracking.mainline_battles") ?? [];
   const roadmapSteps = tableRows.get("tracking.mainline_roadmap_steps") ?? [];
-  const badgeRefs =
-    tableRows.get("tracking.mainline_milestone_badge_refs") ?? [];
   const decisionOptions =
     tableRows.get("tracking.mainline_milestone_decision_options") ?? [];
   const prerequisites =
@@ -85,7 +83,6 @@ export function assertTrackingCoreRows(context, tableRows) {
     categories.map(({ row }) => [`${row.version_group_id}/${row.id}`, row]),
   );
   const opponentsById = mapParsedRowsByColumn(opponents, "id");
-  const badgesById = mapParsedRowsByColumn(badges, "id");
   const collectiblesById = mapParsedRowsByColumn(collectibles, "id");
   const milestonesById = mapParsedRowsByColumn(milestones, "id");
   const scopeKey = (row) =>
@@ -214,7 +211,24 @@ export function assertTrackingCoreRows(context, tableRows) {
         `${relative(filePath)}: tracking.mainline_badges row ${row.id} references unseeded type_id ${row.type_id}.`,
       );
     }
+    const milestone = milestonesById.get(row.milestone_id)?.row;
+    if (!milestone) {
+      context.errors.push(
+        `${relative(filePath)}: tracking.mainline_badges row ${row.id} references unseeded milestone_id ${row.milestone_id}.`,
+      );
+    } else if (milestone.version_group_id !== row.version_group_id) {
+      context.errors.push(
+        `${relative(filePath)}: tracking.mainline_badges row ${row.id} has version_group_id ${row.version_group_id}, but milestone ${row.milestone_id} belongs to ${milestone.version_group_id}.`,
+      );
+    }
   }
+  addCompositeDuplicateErrors(
+    context,
+    "tracking.mainline_badges",
+    badges,
+    "milestone_id",
+    (row) => `${row.milestone_id}`,
+  );
   addCompositeDuplicateErrors(
     context,
     "tracking.mainline_collectibles",
@@ -624,50 +638,6 @@ export function assertTrackingCoreRows(context, tableRows) {
   }
   addCompositeDuplicateErrors(
     context,
-    "tracking.mainline_milestone_badge_refs",
-    badgeRefs,
-    "milestone_id/badge_id/version_group_id/relation_kind",
-    (row) =>
-      `${row.milestone_id}/${row.badge_id}/${row.version_group_id}/${row.relation_kind}`,
-  );
-  addCompositeDuplicateErrors(
-    context,
-    "tracking.mainline_milestone_badge_refs",
-    badgeRefs,
-    "milestone_id/sort_order",
-    (row) => `${row.milestone_id}/${row.sort_order}`,
-  );
-  assertScopedContiguousSortOrder(
-    context,
-    "tracking.mainline_milestone_badge_refs",
-    badgeRefs,
-    "milestone_id",
-    (row) => row.milestone_id,
-  );
-  for (const { row, filePath } of badgeRefs) {
-    const milestone = milestonesById.get(row.milestone_id)?.row;
-    const badge = badgesById.get(row.badge_id)?.row;
-    if (!milestone) {
-      context.errors.push(
-        `${relative(filePath)}: tracking.mainline_milestone_badge_refs row ${row.milestone_id}/${row.badge_id} references unseeded milestone_id ${row.milestone_id}.`,
-      );
-    } else if (milestone.version_group_id !== row.version_group_id) {
-      context.errors.push(
-        `${relative(filePath)}: tracking.mainline_milestone_badge_refs row ${row.milestone_id}/${row.badge_id} has version_group_id ${row.version_group_id}, but milestone ${row.milestone_id} belongs to ${milestone.version_group_id}.`,
-      );
-    }
-    if (!badge) {
-      context.errors.push(
-        `${relative(filePath)}: tracking.mainline_milestone_badge_refs row ${row.milestone_id}/${row.badge_id} references unseeded badge_id ${row.badge_id}.`,
-      );
-    } else if (badge.version_group_id !== row.version_group_id) {
-      context.errors.push(
-        `${relative(filePath)}: tracking.mainline_milestone_badge_refs row ${row.milestone_id}/${row.badge_id} has version_group_id ${row.version_group_id}, but badge ${row.badge_id} belongs to ${badge.version_group_id}.`,
-      );
-    }
-  }
-  addCompositeDuplicateErrors(
-    context,
     "tracking.mainline_milestone_decision_options",
     decisionOptions,
     "milestone_id/slug",
@@ -687,7 +657,20 @@ export function assertTrackingCoreRows(context, tableRows) {
     "milestone_id",
     (row) => row.milestone_id,
   );
+  addCompositeDuplicateErrors(
+    context,
+    "tracking.mainline_milestone_decision_options",
+    decisionOptions,
+    "id",
+    (row) => `${row.id}`,
+  );
   for (const { row, filePath } of decisionOptions) {
+    /* A saved choice points at the ID, so it is the milestone's own. */
+    if (Math.floor(row.id / 100) !== row.milestone_id || row.id % 100 === 0) {
+      context.errors.push(
+        `${relative(filePath)}: tracking.mainline_milestone_decision_options row ${row.milestone_id}/${row.slug} needs an ID of its milestone ID followed by two digits from 01; got ${row.id}.`,
+      );
+    }
     if (!milestonesById.has(row.milestone_id)) {
       context.errors.push(
         `${relative(filePath)}: tracking.mainline_milestone_decision_options row ${row.milestone_id}/${row.slug} references unseeded milestone_id ${row.milestone_id}.`,

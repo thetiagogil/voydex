@@ -9,14 +9,12 @@ CREATE TABLE reference.move_machines (
     game_id integer,
     learn_method_id integer NOT NULL REFERENCES reference.learn_methods (id) ON UPDATE CASCADE ON DELETE RESTRICT,
     machine_label text NOT NULL,
-    scope_operation text NOT NULL DEFAULT 'add',
     sort_order integer NOT NULL,
     created_at timestamptz NOT NULL DEFAULT NOW(),
     CONSTRAINT move_machines_id_positive_check CHECK (id > 0),
     CONSTRAINT move_machines_game_scope_fkey FOREIGN KEY (game_id, version_group_id) REFERENCES reference.game_content_scopes (game_id, version_group_id) ON UPDATE CASCADE ON DELETE RESTRICT,
     CONSTRAINT move_machines_method_check CHECK (learn_method_id IN (2, 3, 4)),
     CONSTRAINT move_machines_label_shape_check CHECK ((learn_method_id = 2 AND machine_label ~ '^TM[0-9]{2,3}$') OR (learn_method_id = 3 AND machine_label ~ '^HM[0-9]{2}$') OR (learn_method_id = 4 AND machine_label ~ '^TR[0-9]{2}$')),
-    CONSTRAINT move_machines_scope_operation_check CHECK (scope_operation IN ('add', 'override', 'remove')),
     CONSTRAINT move_machines_machine_label_length_check CHECK (CHAR_LENGTH(BTRIM(machine_label)) BETWEEN 1 AND 40),
     CONSTRAINT move_machines_sort_order_positive_check CHECK (sort_order > 0)
 );
@@ -42,5 +40,3 @@ COMMENT ON COLUMN reference.move_machines.game_id IS 'Nullable for version-group
 COMMENT ON COLUMN reference.move_machines.learn_method_id IS 'Must reference a machine learn method: TM, HM, or TR.';
 
 COMMENT ON COLUMN reference.move_machines.machine_label IS 'Machine display label such as TM24, HM03, or TR10.';
-
-COMMENT ON COLUMN reference.move_machines.scope_operation IS 'Cumulative content-scope operation. add is the normal positive row; override/remove are reserved for source changes that supersede earlier scopes.';

@@ -10,6 +10,7 @@
 -- ============================================================================
 
 INSERT INTO tracking.mainline_milestone_decision_options (
+  id,
   milestone_id,
   slug,
   label,
@@ -20,8 +21,8 @@ INSERT INTO tracking.mainline_milestone_decision_options (
   sort_order
 ) VALUES
   -- Choose Starter -> Sprigatito
-  (230001, 'sprigatito', 'Sprigatito', 'Choose Sprigatito as the first partner Pokémon.', 906, 90600, NULL, 1),
+  (23000101, 230001, 'sprigatito', 'Sprigatito', 'Choose Sprigatito as the first partner Pokémon.', 906, 90600, NULL, 1),
   -- Choose Starter -> Fuecoco
-  (230001, 'fuecoco', 'Fuecoco', 'Choose Fuecoco as the first partner Pokémon.', 909, 90900, NULL, 2),
+  (23000102, 230001, 'fuecoco', 'Fuecoco', 'Choose Fuecoco as the first partner Pokémon.', 909, 90900, NULL, 2),
   -- Choose Starter -> Quaxly
-  (230001, 'quaxly', 'Quaxly', 'Choose Quaxly as the first partner Pokémon.', 912, 91200, NULL, 3);
+  (23000103, 230001, 'quaxly', 'Quaxly', 'Choose Quaxly as the first partner Pokémon.', 912, 91200, NULL, 3);

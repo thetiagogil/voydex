@@ -103,7 +103,6 @@ function buildTableRows({ withOpponentRef }) {
         : [],
     ),
     rows("tracking.mainline_roadmap_steps", []),
-    rows("tracking.mainline_milestone_badge_refs", []),
     rows("tracking.mainline_milestone_decision_options", []),
     rows("tracking.mainline_milestone_prerequisites", []),
   ]);

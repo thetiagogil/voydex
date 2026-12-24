@@ -5,7 +5,7 @@ SET LOCAL search_path = extensions, public;
 INSERT INTO auth.users (instance_id, id, aud, role, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data, created_at, updated_at)
     VALUES ('00000000-0000-0000-0000-000000000000', '00000000-0000-0000-0000-0000000000c1', 'authenticated', 'authenticated', 'atomic-a@example.test', '', NOW(), '{"provider":"email","providers":["email"]}', '{}', NOW(), NOW()), ('00000000-0000-0000-0000-000000000000', '00000000-0000-0000-0000-0000000000d2', 'authenticated', 'authenticated', 'atomic-b@example.test', '', NOW(), '{"provider":"email","providers":["email"]}', '{}', NOW(), NOW());
 SELECT
-    plan (50);
+    plan (49);
 -- Starting a Play
 SELECT
     set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000c1', TRUE);
@@ -34,20 +34,6 @@ SELECT
                     AND version_group_id = 15),
                 1::bigint,
                 'starting a Play writes one playing Play owned by the caller');
-SELECT
-    IS ((
-            SELECT
-                COUNT(*)
-            FROM
-                gameplay.mainline_play_settings
-            WHERE
-                play_id = (
-                    SELECT
-                        result_play_id
-                    FROM
-                        started_sun)),
-                1::bigint,
-                'starting a Play writes its settings');
 SELECT
     IS ((
             SELECT
@@ -284,9 +270,9 @@ FROM
 SELECT
     results_eq ($$
         SELECT
-            result_created, game_id, version_group_id, status_id, name FROM created_plan
+            result_created, game_id, version_group_id, archived_at IS NULL, name FROM created_plan
             JOIN planning.mainline_team_plans ON mainline_team_plans.id = created_plan.result_team_plan_id $$, $$
-        VALUES (TRUE, 25, 15, 2, 'Alola Plan'::text) $$, 'a new Plan is active and stores its version group first game');
+        VALUES (TRUE, 25, 15, TRUE, 'Alola Plan'::text) $$, 'a new Plan is not archived and stores its version group first game');
 SELECT
     results_eq ($$
         SELECT
@@ -436,7 +422,7 @@ SELECT
                 FROM started_sun), (
             SELECT
                 result_team_plan_id
-            FROM created_plan), FALSE) $$, 'the owner links the Plan to a Play');
+            FROM created_plan)) $$, 'the owner links the Plan to a Play');
 SELECT
     throws_ok ($$
         SELECT

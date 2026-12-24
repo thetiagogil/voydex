@@ -2,7 +2,7 @@
 -- Functions: planning mainline team plan to play mutations
 -- Links a Play to its team Plan.
 -- ============================================================================
-CREATE FUNCTION planning.link_mainline_team_plan_to_play (p_play_id uuid, p_team_plan_id uuid, p_created_from_plan boolean DEFAULT FALSE, p_replace_existing boolean DEFAULT FALSE)
+CREATE FUNCTION planning.link_mainline_team_plan_to_play (p_play_id uuid, p_team_plan_id uuid, p_replace_existing boolean DEFAULT FALSE)
     RETURNS TABLE (
         result_play_plan_link_id uuid)
     LANGUAGE plpgsql
@@ -68,8 +68,8 @@ BEGIN
             USING ERRCODE = '23505';
     END IF;
     IF v_existing_play_plan_link.id IS NULL THEN
-        INSERT INTO planning.mainline_play_plan_links (play_id, team_plan_id, user_id, game_id, version_group_id, created_from_plan)
-            VALUES (v_play.id, v_team_plan.id, v_play.user_id, v_play.game_id, v_play.version_group_id, p_created_from_plan)
+        INSERT INTO planning.mainline_play_plan_links (play_id, team_plan_id, user_id, game_id, version_group_id)
+            VALUES (v_play.id, v_team_plan.id, v_play.user_id, v_play.game_id, v_play.version_group_id)
         RETURNING
             id
         INTO
@@ -79,8 +79,7 @@ BEGIN
         UPDATE
             planning.mainline_play_plan_links
         SET
-            team_plan_id = v_team_plan.id,
-            created_from_plan = p_created_from_plan
+            team_plan_id = v_team_plan.id
         WHERE
             mainline_play_plan_links.id = v_existing_play_plan_link.id
         RETURNING
@@ -88,17 +87,7 @@ BEGIN
         INTO
             v_play_plan_link_id;
     ELSE
-        UPDATE
-            planning.mainline_play_plan_links
-        SET
-            created_from_plan = planning.mainline_play_plan_links.created_from_plan
-            OR p_created_from_plan
-        WHERE
-            mainline_play_plan_links.id = v_existing_play_plan_link.id
-        RETURNING
-            id
-        INTO
-            v_play_plan_link_id;
+        v_play_plan_link_id := v_existing_play_plan_link.id;
     END IF;
     RETURN QUERY
     SELECT
@@ -106,10 +95,10 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION planning.link_mainline_team_plan_to_play (UUID, UUID, BOOLEAN, BOOLEAN) FROM PUBLIC;
+REVOKE ALL ON FUNCTION planning.link_mainline_team_plan_to_play (UUID, UUID, BOOLEAN) FROM PUBLIC;
 
-REVOKE ALL ON FUNCTION planning.link_mainline_team_plan_to_play (UUID, UUID, BOOLEAN, BOOLEAN) FROM anon;
+REVOKE ALL ON FUNCTION planning.link_mainline_team_plan_to_play (UUID, UUID, BOOLEAN) FROM anon;
 
-GRANT EXECUTE ON FUNCTION planning.link_mainline_team_plan_to_play (UUID, UUID, BOOLEAN, BOOLEAN) TO service_role;
+GRANT EXECUTE ON FUNCTION planning.link_mainline_team_plan_to_play (UUID, UUID, BOOLEAN) TO service_role;
 
-COMMENT ON FUNCTION planning.link_mainline_team_plan_to_play (UUID, UUID, BOOLEAN, BOOLEAN) IS 'Links a mainline play to its single reusable team Plan, moving an existing link when asked. Plan comparison is derived at read time instead of stored in per-member relationship rows.';
+COMMENT ON FUNCTION planning.link_mainline_team_plan_to_play (UUID, UUID, BOOLEAN) IS 'Links a mainline play to its single reusable team Plan, moving an existing link when asked. Plan comparison is derived at read time instead of stored in per-member relationship rows.';

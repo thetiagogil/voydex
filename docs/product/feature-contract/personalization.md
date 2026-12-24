@@ -165,6 +165,8 @@ Users should be able to track game-level intent:
 
 This is separate from a play. A user may want to play a game before creating a concrete playthrough.
 
+Nothing saves this yet: the Game List gets its tables when it is designed.
+
 Creating or completing a play can suggest updates to backlog/wishlist status, but the game intent row remains independent user intent rather than a strict mirror of play status.
 
 Game List lives as the second clear view inside Mainline Plans Hub. `Add game`
@@ -183,10 +185,9 @@ Play Pokémon should support optional personal biography fields:
 - Met level.
 - Ball.
 - Personal notes.
-- MVP flag.
-- Final status.
 
-These fields enrich Collection and timeline features.
+These fields enrich Collection and timeline features. An MVP flag and a final
+status are not saved yet: each gets its column when its screen is designed.
 
 ## Pokémon-Relevant Items
 

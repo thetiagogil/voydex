@@ -107,7 +107,6 @@ export const buildMainlinePlayTeamPlanSummary = (
     otherVersionExclusives: {},
     planId: plan.team_plan_id,
     planName: plan.team_plan_name,
-    statusName: plan.team_plan_status_name ?? "Draft",
     targetCount: comparisons.length,
   };
 };

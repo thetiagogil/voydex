@@ -3,7 +3,7 @@
 -- Static options for decision mainline_milestones.
 -- ============================================================================
 CREATE TABLE tracking.mainline_milestone_decision_options (
-    id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    id integer PRIMARY KEY,
     milestone_id integer NOT NULL REFERENCES tracking.mainline_milestones (id) ON UPDATE CASCADE ON DELETE CASCADE,
     slug text NOT NULL,
     label text NOT NULL,
@@ -34,6 +34,8 @@ WHERE
     item_id IS NOT NULL;
 
 COMMENT ON TABLE tracking.mainline_milestone_decision_options IS 'Static options for curated decision mainline_milestones. User choices live in gameplay.';
+
+COMMENT ON COLUMN tracking.mainline_milestone_decision_options.id IS 'Written in the seeds and never reused, since a Play''s saved choice points at it: the milestone ID followed by two digits.';
 
 COMMENT ON COLUMN tracking.mainline_milestone_decision_options.pokemon_species_id IS 'Optional Pokémon species associated with this decision option, such as a starter or fossil restoration result.';
 

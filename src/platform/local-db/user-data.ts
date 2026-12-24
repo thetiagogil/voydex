@@ -33,10 +33,8 @@ export const userTables: readonly UserTable[] = [
     where:
       "rule_set_id IN (SELECT id FROM gameplay.mainline_challenge_rule_sets WHERE user_id IS NOT NULL)",
   },
-  { name: "gameplay.user_game_library_entries" },
   { name: "gameplay.user_favourite_pokemon" },
   { name: "gameplay.mainline_plays" },
-  { name: "gameplay.mainline_play_settings" },
   { name: "gameplay.mainline_play_optional_content_scopes" },
   { name: "gameplay.mainline_play_pokemon" },
   { name: "gameplay.mainline_play_pokemon_moves" },
@@ -49,7 +47,6 @@ export const userTables: readonly UserTable[] = [
   { name: "gameplay.mainline_play_event_team_snapshots" },
   { name: "gameplay.mainline_play_event_team_snapshot_moves" },
   { name: "gameplay.mainline_play_tags" },
-  { name: "gameplay.mainline_play_pokemon_tags" },
   { name: "gameplay.mainline_play_challenge_rules" },
   { name: "planning.mainline_team_plans" },
   { name: "planning.mainline_team_plan_optional_content_scopes" },

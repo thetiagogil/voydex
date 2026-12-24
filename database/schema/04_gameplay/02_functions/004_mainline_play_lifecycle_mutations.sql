@@ -255,16 +255,14 @@ BEGIN
         RAISE EXCEPTION 'Version groups % are not expansions of game %', v_invalid_expansion_ids, v_game.id
             USING ERRCODE = '23514';
     END IF;
-    INSERT INTO gameplay.mainline_plays (user_id, game_id, version_group_id, status_id, name, trainer_name, started_on)
-        VALUES (v_user_id, v_game.id, v_game.version_group_id, v_status_id, p_name, p_trainer_name, p_started_on)
+    INSERT INTO gameplay.mainline_plays (user_id, game_id, version_group_id, status_id, name, trainer_name, started_on, story_tracking_enabled, pokedex_mode, collectibles_tracking_enabled, include_collectibles_in_completion)
+        VALUES (v_user_id, v_game.id, v_game.version_group_id, v_status_id, p_name, p_trainer_name, p_started_on, v_track_story, v_pokedex_mode, v_track_collectibles, v_track_collectibles)
     RETURNING
         id
     INTO
         v_play_id;
     PERFORM
         pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtext(v_play_id::text)::bigint);
-    INSERT INTO gameplay.mainline_play_settings (play_id, story_tracking_enabled, pokedex_mode, collectibles_tracking_enabled, include_collectibles_in_completion)
-        VALUES (v_play_id, v_track_story, v_pokedex_mode, v_track_collectibles, v_track_collectibles);
     INSERT INTO gameplay.mainline_play_optional_content_scopes (play_id, game_id, version_group_id)
     SELECT
         v_play_id,

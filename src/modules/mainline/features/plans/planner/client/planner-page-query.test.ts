@@ -137,8 +137,8 @@ describe("getPlannerPageData", () => {
   it("opens a saved Plan on its own game", async () => {
     savedPlan = {
       game_slug: "red",
+      archived_at: null,
       linked_play_count: 0,
-      status_slug: "active",
       team_plan_id: "4f0a7c1e-3b9d-4c2a-8e6f-1a2b3c4d5e6f",
       team_plan_name: "Kanto run",
       updated_at: null,

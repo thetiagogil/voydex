@@ -22,8 +22,6 @@ CREATE TABLE gameplay.mainline_play_pokemon (
     met_level integer,
     ball_item_id integer REFERENCES reference.items (id) ON UPDATE CASCADE ON DELETE RESTRICT,
     personal_notes text,
-    is_mvp boolean NOT NULL DEFAULT FALSE,
-    final_status text,
     created_at timestamptz NOT NULL DEFAULT NOW(),
     updated_at timestamptz NOT NULL DEFAULT NOW(),
     CONSTRAINT play_pokemon_form_fkey FOREIGN KEY (species_id, form_id) REFERENCES reference.pokemon_forms (species_id, id) ON UPDATE CASCADE ON DELETE RESTRICT,
@@ -36,8 +34,7 @@ CREATE TABLE gameplay.mainline_play_pokemon (
     CONSTRAINT play_pokemon_gender_check CHECK (gender IN ('male', 'female', 'genderless', 'unknown')),
     CONSTRAINT play_pokemon_nickname_length_check CHECK (nickname IS NULL OR CHAR_LENGTH(BTRIM(nickname)) BETWEEN 1 AND 100),
     CONSTRAINT play_pokemon_met_location_length_check CHECK (met_location_label IS NULL OR CHAR_LENGTH(BTRIM(met_location_label)) BETWEEN 1 AND 200),
-    CONSTRAINT play_pokemon_personal_notes_length_check CHECK (personal_notes IS NULL OR CHAR_LENGTH(BTRIM(personal_notes)) BETWEEN 1 AND 5000),
-    CONSTRAINT play_pokemon_final_status_format_check CHECK (final_status IS NULL OR (final_status = LOWER(final_status) AND final_status ~ '^[a-z0-9]+(?:-[a-z0-9]+)*$' AND CHAR_LENGTH(final_status) <= 80))
+    CONSTRAINT play_pokemon_personal_notes_length_check CHECK (personal_notes IS NULL OR CHAR_LENGTH(BTRIM(personal_notes)) BETWEEN 1 AND 5000)
 );
 
 CREATE TRIGGER set_play_pokemon_updated_at

@@ -37,7 +37,7 @@ const readSavedPlan = async (
       .schema("views")
       .from("mainline_team_plan_summary")
       .select(
-        "game_slug, linked_play_count, status_slug, team_plan_id, team_plan_name, updated_at, version_group_slug",
+        "archived_at, game_slug, linked_play_count, team_plan_id, team_plan_name, updated_at, version_group_slug",
       )
       .eq("team_plan_id", planId)
       .eq("user_id", userId)
@@ -92,8 +92,8 @@ const readSavedPlan = async (
           ]
         : [],
     ),
+    isArchived: summary.archived_at !== null,
     name: summary.team_plan_name ?? "Untitled Plan",
-    statusSlug: summary.status_slug,
     updatedAt: summary.updated_at,
     /* A Plan is for one version: one saved for either opens on the first. */
     versionGameSlug: summary.game_slug,
