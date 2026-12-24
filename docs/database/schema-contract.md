@@ -9,8 +9,7 @@ columns, foreign keys, constraints, grants, and policies are authoritative in
 - `public.profiles` is one-to-one with `auth.users`; the signup trigger also
   creates `public.user_preferences`. It holds the display name, the Pokémon
   icon (`icon_form_id`, a foreign key to `reference.pokemon_forms` added in the
-  reference tables, which load after it), the default trainer name and
-  `welcome_completed_at`.
+  reference tables, which load after it) and the default trainer name.
 - `public.tags` are user-owned, reusable, and attached through typed gameplay
   and planning join tables.
 - `public.user_preferences` holds global defaults that are not play-specific:
@@ -176,8 +175,6 @@ row directly; no function is needed.
   ability, nature, held item, gender, and moves are optional.
 - Plan comparison is computed at read time. No per-member status or manual
   Plan-member-to-Play-member relationship is persisted.
-- `planning.clone_mainline_team_plan_for_play` copies a linked Plan and relinks
-  only the selected Play for future Play-scoped editing.
 
 ## App-Facing Mutations
 
@@ -252,8 +249,6 @@ Use reviewed security-invoker functions for atomic workflows:
   progress, notes, decisions, milestone-linked History events, snapshots, and
   snapshot moves. Suggested and unrelated branches are not part of the
   correction.
-- `gameplay.set_mainline_play_collectible_entry_progress`.
-- `gameplay.set_mainline_play_pokedex_species_progress`.
 - `planning.link_mainline_team_plan_to_play` links a Play to a Plan of the
   same owner and version group (a Plan is for either game; the link keeps the
   Play's game), moving an existing link when asked; plus plan-member

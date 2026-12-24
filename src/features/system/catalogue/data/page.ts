@@ -35,6 +35,7 @@ export const page: CatalogueFamily = {
       options: [
         "`headingLevel` `h1` or `h2`",
         "steps out of sight on phones where the bar already names the page",
+        "`actionKeepsRow` for a small action, such as a select, that a long line under the title must not push onto two rows",
       ],
       phone:
         "Below 640px the actions sit under the title. Below 768px a title the red bar or a tab already says steps out of sight, and `quietOnPhones` drops the line under it.",

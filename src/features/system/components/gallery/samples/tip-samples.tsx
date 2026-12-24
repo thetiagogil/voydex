@@ -1,5 +1,6 @@
 import { useState } from "react";
 
+import { ItemIcon } from "@/shared/components/labels/item-icon";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { FactRow } from "@/shared/components/surfaces/fact-row";
 import { IconTip } from "@/shared/components/tips/icon-tip";
@@ -39,6 +40,19 @@ const IconTipSample = () => (
       trigger={
         <Button variant="secondary" size="icon" aria-label="Random team">
           <AppIcon icon={appIcons.actions.random} />
+        </Button>
+      }
+    />
+    <IconTip
+      keys={["⌘", "K"]}
+      label="Search and filter"
+      trigger={
+        <Button
+          variant="secondary"
+          size="icon"
+          aria-label="Search and filter, with its quick key"
+        >
+          <AppIcon icon={appIcons.actions.search} />
         </Button>
       }
     />
@@ -176,6 +190,18 @@ const ExplanatoryTipSample = () => (
         triggerTone="danger"
         triggerVariant="raised"
       />
+    </Specimen>
+    <Specimen
+      label="mark"
+      note="A small picture that stands for the words: a ball"
+    >
+      <ExplanatoryTip
+        content="Met: Route 1 at Lv. 5"
+        triggerLabel="Poké Ball"
+        triggerVariant="mark"
+      >
+        <ItemIcon kind="ball" name="Poké Ball" />
+      </ExplanatoryTip>
     </Specimen>
   </>
 );

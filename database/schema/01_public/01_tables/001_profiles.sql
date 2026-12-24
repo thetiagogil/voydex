@@ -7,7 +7,6 @@ CREATE TABLE public.profiles (
     display_name text,
     icon_form_id integer,
     default_trainer_name text,
-    welcome_completed_at timestamptz,
     created_at timestamptz NOT NULL DEFAULT NOW(),
     updated_at timestamptz NOT NULL DEFAULT NOW(),
     CONSTRAINT profiles_display_name_length_check CHECK (display_name IS NULL OR CHAR_LENGTH(BTRIM(display_name)) BETWEEN 1 AND 100),
@@ -28,5 +27,3 @@ COMMENT ON COLUMN public.profiles.display_name IS 'User-controlled display name 
 COMMENT ON COLUMN public.profiles.icon_form_id IS 'The Pokémon form the trainer picked as their icon; its foreign key to reference.pokemon_forms is added once the reference tables exist.';
 
 COMMENT ON COLUMN public.profiles.default_trainer_name IS 'Trainer name a new Play starts with; the display name stands in while this is empty.';
-
-COMMENT ON COLUMN public.profiles.welcome_completed_at IS 'When Welcome was finished or skipped; empty while Welcome is still to show.';

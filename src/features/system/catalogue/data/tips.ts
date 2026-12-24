@@ -25,7 +25,10 @@ export const tips: CatalogueFamily = {
       job: "A bare name or short reason on hover and focus",
       also: ["tooltip"],
       names: ["IconTip"],
-      options: ["A white tag"],
+      options: [
+        "A white tag",
+        "`keys` adds the quick key that does the same, each key drawn as one after the label",
+      ],
       phone:
         "Hover and focus only, so a touch screen doesn't show it. The trigger keeps its own name.",
       never: ["`title` (`design:check` fails on it)"],
@@ -81,6 +84,7 @@ export const tips: CatalogueFamily = {
       options: [
         "Plain words become a card with only an inside",
         "inside a list row it never takes focus",
+        "`triggerVariant` `mark` for a small picture that stands for the words (a ball)",
       ],
       phone: "Opens on a tap. The words or the mark reach 44px below 768px.",
       never: ["A hand-drawn info dot"],
