@@ -278,7 +278,8 @@ legendary, Titan or Totem picks at random; you pick the strongest hit and
 never a status move. Each of yours meets each of theirs one on one from full
 HP, and the battle is played as a team battle: their Pokémon come out in
 order, yours starts with your lead and sends in whichever has the best chance
-against theirs when one faints, HP and status carrying over. **Strong** at a
+against theirs when one faints (among equals, the one that takes the most off
+it), HP and status carrying over. **Strong** at a
 65% win chance or more, **Challenging** at 35% or less, **Balanced** between;
 each of your Pokémon wins, is close or loses each duel by the same lines and
 its role (Strong, Even, At risk) follows from those (Strong loses none and
@@ -299,11 +300,10 @@ nothing, and what came of it across, beside the one it happened to (HP lost or
 won back, a status, a berry, a faint). The turn at the foot ("Turn 11 of 15")
 opens the full history so far, with the room to itself, and a press on
 anything there goes back to it. The fight shown is a typical one: it ends as
-most of them do, and is the one of middling length among those. The win chance
+most of them do, and is of middling length among those, with the fewest critical hits. The win chance
 stands under the title, or in the sheet before the battle starts, to the
 nearest 5% ("You win about 70% of the time"), or as "almost every time" and
-"almost never" at 95% and 5%. "One on one" plays any one of yours against any
-one of theirs from full HP instead. Once started it plays by itself, with
+"almost never" at 95% and 5%. "One on one" plays any one of yours against any one of theirs from full HP instead, each picked by its picture in the row under its side. Once started it plays by itself, with
 pause, a step back and forward, skip and watch again. Where the page keeps
 still (Motion None, or the device's reduced motion) it doesn't, and you step
 through it. Stat changes aren't told. Legends: Z-A has no turns, so its

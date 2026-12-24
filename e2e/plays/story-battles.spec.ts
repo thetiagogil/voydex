@@ -304,7 +304,7 @@ test.describe("Story battles", () => {
     const squirtle = report.getByRole("row", { name: /Squirtle/ });
     await expect(squirtle).toContainText("Strong");
     await expect(squirtle).toContainText(
-      "Hits two of theirs hard: Geodude 4× by Water type, Onix 4× by Water type",
+      "Strong against two of theirs: Geodude 4× by Water type, Onix 4× by Water type",
     );
     await expectAccessible(page);
   });
@@ -387,8 +387,10 @@ test.describe("Story battles", () => {
     /* One on one: any of yours against any of theirs, waiting each time. */
     await replay.getByRole("button", { name: "One on one" }).click();
     await expect(start).toBeVisible();
-    await replay.getByRole("combobox", { name: "Their Pokémon" }).click();
-    await page.getByRole("option", { name: /Onix/ }).click();
+    await replay
+      .getByRole("group", { name: "Their Pokémon" })
+      .getByRole("button", { name: /^Onix/ })
+      .click();
     await expect(start).toBeVisible();
     await expect(
       replay.getByRole("meter", { name: "Onix's HP" }),

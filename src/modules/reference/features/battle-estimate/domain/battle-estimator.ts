@@ -79,19 +79,28 @@ export type BattleReplay = PlayedFight & { chance: number };
 const countTurns = ({ log }: PlayedFight) =>
   log.filter((event) => event.kind === "turn").length;
 
+const countCrits = ({ log }: PlayedFight) =>
+  log.filter((event) => event.kind === "move" && event.crit).length;
+
 /*
  * The fight that stands for the rest: one that ends as most of them do, and
- * of those the one of middling length, so it is neither a lucky rush nor a
- * drawn-out one.
+ * of those one of middling length, so it is neither a lucky rush nor a
+ * drawn-out one. Among those as long, it is the one with the fewest critical
+ * hits: they happen, but a short fight shouldn't seem to turn on one.
  */
 const pickTypicalFight = (fights: PlayedFight[], chance: number) => {
   const expected = chance >= 0.5 ? 1 : 0;
   const alike = fights.filter((fight) => fight.score === expected);
   const pool = alike.length ? alike : fights;
 
-  return [...pool].sort((left, right) => countTurns(left) - countTurns(right))[
-    Math.floor((pool.length - 1) / 2)
-  ];
+  const turns = pool.map(countTurns).sort((left, right) => left - right);
+  const middle = turns[Math.floor((turns.length - 1) / 2)];
+
+  return pool
+    .filter((fight) => countTurns(fight) === middle)
+    .reduce((best, fight) =>
+      countCrits(fight) < countCrits(best) ? fight : best,
+    );
 };
 
 /*

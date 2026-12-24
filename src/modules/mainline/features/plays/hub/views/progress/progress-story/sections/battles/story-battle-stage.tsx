@@ -9,7 +9,7 @@ import {
   getPokemonTypeColour,
   getPokemonTypeCssVariables,
 } from "@/modules/reference/features/pokemon/components/pokemon-type-styles";
-import { SelectControl } from "@/shared/components/fields/select-control";
+import { PictureChoice } from "@/shared/components/choices/picture-choice";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { IconDisc } from "@/shared/components/labels/icon-disc";
 import {
@@ -83,11 +83,50 @@ const ReplayTeam = ({
             state.fainted.includes(index) && "opacity-30 grayscale",
             index === state.index &&
               !state.fainted.includes(index) &&
-              "outline-primary outline-2",
+              "outline-calm outline-2",
           )}
         />
       ))}
     </div>
+  </div>
+);
+
+/* One on one, everyone it could be, to press the one that fights. */
+const FighterPicker = ({
+  fighters,
+  label,
+  onPick,
+  picked,
+}: {
+  fighters: StoryFighter[];
+  label: string;
+  onPick: (index: number) => void;
+  picked: number;
+}) => (
+  /* Three across on a phone, so each is easy to press. */
+  <div
+    role="group"
+    aria-label={label}
+    className="flex flex-wrap justify-center gap-1 max-md:max-w-32 max-md:gap-3"
+  >
+    {fighters.map(({ imageUrl, side: { pokemon } }, index) => (
+      <PictureChoice
+        key={index}
+        size="sm"
+        label={`${pokemon.label}, Lv. ${pokemon.level}`}
+        picked={index === picked}
+        onClick={() => onPick(index)}
+      >
+        <PokemonAvatar
+          decorative
+          className="size-7"
+          detail={`Lv. ${pokemon.level}`}
+          imageUrl={imageUrl}
+          name={pokemon.label}
+          typeSlugs={pokemon.types}
+        />
+      </PictureChoice>
+    ))}
   </div>
 );
 
@@ -137,15 +176,15 @@ const ReplayCorner = ({
   faces,
   fighters,
   label,
-  name,
+  picker,
   state,
 }: {
   /* Which way its picture looks: at the other side. */
   faces: "left" | "right";
   fighters: StoryFighter[];
   label: string;
-  /* Takes its name's place: the pick of who fights, one on one. */
-  name?: ReactNode;
+  /* Takes its team's place: the pick of who fights, one on one. */
+  picker?: ReactNode;
   state: ReplayFighter;
 }) => {
   const fighter = fighters[state.index];
@@ -188,11 +227,9 @@ const ReplayCorner = ({
           <AppIcon icon={appIcons.product.details} size="sm" />
         </IconDisc>
       </ExplanatoryTip>
-      {name ?? (
-        <p className="text-ink copy-strong max-w-full truncate">
-          {pokemon.label}
-        </p>
-      )}
+      <p className="text-ink copy-strong max-w-full truncate">
+        {pokemon.label}
+      </p>
       {/* As tall with a status as without one, so nothing below moves. */}
       <div className="flex h-6 items-center justify-center gap-1.5">
         <p className="text-ink-3 copy-label mr-0.5 tabular-nums">
@@ -217,19 +254,13 @@ const ReplayCorner = ({
       <p aria-hidden className="text-ink copy-label leading-none tabular-nums">
         {percent}%
       </p>
-      {fighters.length > 1 ? (
-        <ReplayTeam fighters={fighters} state={state} />
-      ) : null}
+      {picker ??
+        (fighters.length > 1 ? (
+          <ReplayTeam fighters={fighters} state={state} />
+        ) : null)}
     </section>
   );
 };
-
-const toOptions = (fighters: StoryFighter[]) =>
-  fighters.map(({ side }, index) => ({
-    description: `Lv. ${side.pokemon.level}`,
-    label: side.pokemon.label,
-    value: String(index),
-  }));
 
 const toPercent = (share: number) =>
   `${Math.max(1, Math.round(Math.abs(share) * 100))}%`;
@@ -499,7 +530,7 @@ export const StoryBattleFlow = ({
                 type="button"
                 aria-current={at === index ? "step" : undefined}
                 onClick={() => goTo(at)}
-                className="focus-ring hover:bg-hover -mx-2 min-w-0 rounded-sm px-2 py-1 text-left"
+                className="focus-ring min-w-0 rounded-sm text-left transition-opacity hover:opacity-75"
               >
                 {lines}
               </button>
@@ -535,17 +566,13 @@ export const StoryBattleField = ({
         faces="right"
         fighters={fighters.yours}
         label="Your side"
-        name={
-          pick ? (
-            <SelectControl
-              ariaLabel="Your Pokémon"
-              placeholder="Yours"
-              size="sm"
-              options={toOptions(fight.yours)}
-              value={String(pick.your)}
-              onValueChange={(value) =>
-                changePick({ ...pick, your: Number(value) })
-              }
+        picker={
+          pick && fight.yours.length > 1 ? (
+            <FighterPicker
+              fighters={fight.yours}
+              label="Your Pokémon"
+              picked={pick.your}
+              onPick={(your) => changePick({ ...pick, your })}
             />
           ) : undefined
         }
@@ -555,17 +582,13 @@ export const StoryBattleField = ({
         faces="left"
         fighters={fighters.theirs}
         label="Their side"
-        name={
-          pick ? (
-            <SelectControl
-              ariaLabel="Their Pokémon"
-              placeholder="Theirs"
-              size="sm"
-              options={toOptions(fight.theirs)}
-              value={String(pick.their)}
-              onValueChange={(value) =>
-                changePick({ ...pick, their: Number(value) })
-              }
+        picker={
+          pick && fight.theirs.length > 1 ? (
+            <FighterPicker
+              fighters={fight.theirs}
+              label="Their Pokémon"
+              picked={pick.their}
+              onPick={(their) => changePick({ ...pick, their })}
             />
           ) : undefined
         }

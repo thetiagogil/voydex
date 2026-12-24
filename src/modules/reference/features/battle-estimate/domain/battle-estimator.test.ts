@@ -415,4 +415,47 @@ describe("createBattleEstimator", () => {
       ).toBe(true);
     });
   });
+
+  it("shows a fight that doesn't turn on a lucky critical hit", () => {
+    const stats = {
+      attack: 80,
+      defense: 80,
+      hp: 80,
+      specialAttack: 80,
+      specialDefense: 80,
+      speed: 80,
+    };
+    const estimator = createBattleEstimator(gameOf(9));
+    const tackle = move("Tackle", {
+      category: "physical",
+      power: 60,
+      typeSlug: "normal",
+    });
+    const hasCrit = (level: number) =>
+      estimator
+        .replayDuel(
+          player(
+            pokemon({
+              baseStats: stats,
+              formSlug: `mine-${level}`,
+              level,
+              moves: [tackle],
+              types: ["water"],
+            }),
+          ),
+          boss(
+            pokemon({
+              baseStats: stats,
+              formSlug: "theirs",
+              level: 50,
+              moves: [tackle],
+              types: ["water"],
+            }),
+          ),
+        )
+        .log.some((event) => event.kind === "move" && event.crit);
+    const levels = Array.from({ length: 25 }, (_, index) => 56 + index);
+
+    expect(levels.filter(hasCrit)).toEqual([]);
+  });
 });

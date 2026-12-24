@@ -127,8 +127,9 @@ export const choices: CatalogueFamily = {
       names: ["PictureChoice"],
       options: [
         "48px disc, `tint` on a type's wash, the pick ringed in the blue",
+        "`sm` 32px, for a row beside other things (who fights, one on one)",
       ],
-      phone: "Same on a phone.",
+      phone: "`sm` gets a 44px tap below 768px.",
       never: ["A raw `<button>` with a ring"],
     },
   ],

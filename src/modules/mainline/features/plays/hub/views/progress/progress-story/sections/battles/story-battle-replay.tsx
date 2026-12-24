@@ -70,7 +70,7 @@ export const getReplayMeta = (
  * What stays put over the battle's flow: which battle it is, and both sides
  * as they stand. The full history has the room to itself.
  */
-export const BattleReplayHead = ({
+export const BattleReplaySides = ({
   battle,
 }: {
   battle: BattleReplayControls;
@@ -319,7 +319,9 @@ export const StoryBattleReplay = ({
       trigger={<WatchBattleButton className={className} />}
       title={`Against ${opponentName}`}
       meta={getReplayMeta(battle, opponentName)}
-      toolbar={battle.pane === "battle" ? <BattleReplayHead battle={battle} /> : null}
+      toolbar={
+        battle.pane === "battle" ? <BattleReplaySides battle={battle} /> : null
+      }
       footer={battle.replay ? <BattleReplayActions battle={battle} /> : null}
     >
       <BattleReplayBody battle={battle} opponentName={opponentName} />
