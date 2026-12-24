@@ -25,6 +25,8 @@ import { Button } from "@/shared/components/ui/button";
 
 type AccountGateProps = {
   children: ReactNode;
+  /* The account was deleted from another device: its data has left this one. */
+  onAccountDeleted: () => Promise<void>;
   /*
    * Log out from the step, when the account can't open: the device's own
    * data comes back and Log in opens (the route knows how to get there).
@@ -144,6 +146,7 @@ let checkedThisVisit: string | null = null;
 
 export const AccountGate = ({
   children,
+  onAccountDeleted,
   onLogOut,
   prepare,
 }: AccountGateProps) => {
@@ -212,7 +215,7 @@ export const AccountGate = ({
 
   return (
     <>
-      <AccountBackupRunner />
+      <AccountBackupRunner onAccountDeleted={onAccountDeleted} />
       {step === "open" ? (
         <GateFrame>
           <OpenStep onLogOut={onLogOut} />
