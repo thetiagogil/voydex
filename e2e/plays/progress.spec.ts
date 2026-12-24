@@ -72,6 +72,23 @@ test.describe("Progress", () => {
     ).toBeVisible();
   });
 
+  test("keeps a milestone that shows as recorded when you reload at once", async ({
+    page,
+  }) => {
+    await page.goto(`/app/plays/play/progress/story?id=${playId}`, {
+      waitUntil: "networkidle",
+    });
+    await page.getByRole("button", { name: /^Receive Pokédex/ }).click();
+    const sheet = storyDetail(page, "Receive Pokédex");
+
+    await sheet.getByRole("button", { name: "Record Receive Pokédex" }).click();
+    /* What reads recorded is on the device: no wait for the save (#658). */
+    await expect(sheet).toContainText("Recorded");
+    await page.reload();
+
+    await expect(page.getByText("2 of 19 milestones")).toBeVisible();
+  });
+
   test("records the ones before it together, then undoes them", async ({
     page,
   }) => {

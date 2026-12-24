@@ -67,58 +67,44 @@ const milestone = { id: 60007, name: "Soul Badge" };
 const flush = () => new Promise((done) => setTimeout(done, 0));
 
 describe("recordMilestoneInstantly", () => {
-  it("shows it recorded and the toast before the save comes back", () => {
+  it("shows it recorded and the toast only once the save comes back", async () => {
     const pending = deferred<PlayMilestoneRecordResult>();
     const { changes, deps, options, toasts } = setup({
       record: pending.promise,
     });
 
     void recordMilestoneInstantly(deps, "play", milestone, options);
+    await flush();
+    expect(changes).toEqual([]);
+    expect(toasts).toEqual([]);
 
+    pending.resolve(saved([60005, 60006]));
+    await flush();
     expect(changes).toEqual([[[60005, 60006, 60007], true]]);
     expect(toasts[0]?.message).toBe(options.toastMessage);
   });
 
-  it("puts it back and says why when the save fails", async () => {
-    const { changes, deps, options } = setup({
+  it("shows nothing but why when the save fails", async () => {
+    const { changes, deps, options, toasts } = setup({
       record: Promise.resolve({ message: "No", status: "error" }),
     });
 
-    await expect(
-      recordMilestoneInstantly(deps, "play", milestone, options),
-    ).resolves.toBeNull();
-    expect(changes.at(-1)).toEqual([[60005, 60006, 60007], false]);
+    await recordMilestoneInstantly(deps, "play", milestone, options);
+
+    expect(changes).toEqual([]);
+    expect(toasts).toEqual([]);
     expect(deps.notify.error).toHaveBeenCalledWith("No");
   });
 
-  it("waits for the save before Undo clears anything", async () => {
-    const pending = deferred<PlayMilestoneRecordResult>();
-    const { changes, clickUndo, deps, options } = setup({
-      record: pending.promise,
-    });
-
-    void recordMilestoneInstantly(deps, "play", milestone, options);
-    clickUndo();
-    await flush();
-    expect(deps.undo).not.toHaveBeenCalled();
-
-    pending.resolve(saved([60005, 60006]));
-    await flush();
-    expect(deps.undo).toHaveBeenCalledWith({
-      earlierMilestoneIds: [60005, 60006],
-      milestoneId: 60007,
-      playId: "play",
-    });
-    expect(changes.at(-1)).toEqual([[60005, 60006, 60007], false]);
-  });
-
-  it("clears only what the save recorded, never one already there", async () => {
+  it("shows and clears only what the save recorded, never one already there", async () => {
     // Another tab had already recorded 60005, so the database kept it.
     const { changes, clickUndo, deps, options } = setup({
       record: Promise.resolve(saved([60006])),
     });
 
     await recordMilestoneInstantly(deps, "play", milestone, options);
+    expect(changes).toEqual([[[60006, 60007], true]]);
+
     clickUndo();
     await flush();
 
@@ -130,19 +116,27 @@ describe("recordMilestoneInstantly", () => {
     expect(changes.at(-1)).toEqual([[60006, 60007], false]);
   });
 
-  it("does nothing on Undo after a failed save", async () => {
-    const { clickUndo, deps, options } = setup({
-      record: Promise.resolve({ message: "No", status: "error" }),
+  it("shows it cleared only once Undo is saved", async () => {
+    const undoing = deferred<PlayMilestoneUndoResult>();
+    const { changes, clickUndo, deps, options, toasts } = setup({
+      record: Promise.resolve(saved([60005, 60006])),
+      undo: undoing.promise,
     });
 
     await recordMilestoneInstantly(deps, "play", milestone, options);
     clickUndo();
     await flush();
+    expect(changes).toEqual([[[60005, 60006, 60007], true]]);
 
-    expect(deps.undo).not.toHaveBeenCalled();
+    undoing.resolve({ message: "Undone", status: "success" });
+    await flush();
+    expect(changes.at(-1)).toEqual([[60005, 60006, 60007], false]);
+    expect(toasts.at(-1)?.message).toBe(
+      "Soul Badge and the 2 before it are no longer recorded",
+    );
   });
 
-  it("shows it recorded again when Undo fails", async () => {
+  it("keeps it recorded and says why when Undo fails", async () => {
     const { changes, clickUndo, deps, options } = setup({
       record: Promise.resolve(saved([60005, 60006])),
       undo: Promise.resolve({ message: "Changed since", status: "error" }),
@@ -152,7 +146,7 @@ describe("recordMilestoneInstantly", () => {
     clickUndo();
     await flush();
 
-    expect(changes.at(-1)).toEqual([[60005, 60006, 60007], true]);
+    expect(changes).toEqual([[[60005, 60006, 60007], true]]);
     expect(deps.notify.error).toHaveBeenCalledWith("Changed since");
   });
 

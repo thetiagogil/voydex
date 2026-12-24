@@ -65,6 +65,7 @@ export const StoryDetail = ({
   open,
   returnTo,
   returnsFocus,
+  savingMilestoneId = null,
   scope,
   target,
 }: {
@@ -86,6 +87,8 @@ export const StoryDetail = ({
    * closing the sheet behind it never pulls focus out from under it.
    */
   returnsFocus: boolean;
+  /* The milestone whose Record is being saved, if any. */
+  savingMilestoneId?: number | null;
   scope: StoryScope;
   target: StoryDetailTarget | null;
 }) => {
@@ -240,6 +243,7 @@ export const StoryDetail = ({
         inHead={inHead}
         milestone={milestone}
         onAction={(choice) => onAction(milestone, choice)}
+        saving={milestone.id === savingMilestoneId}
       />
     ) : undefined;
 

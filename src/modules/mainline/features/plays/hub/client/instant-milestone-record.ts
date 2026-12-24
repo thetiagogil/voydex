@@ -12,11 +12,11 @@ export type RecordableMilestone = {
 };
 
 /*
- * Recording at once (Story, Overview's next objective): the page shows it
- * recorded, the reward plays and the toast comes up straight away, while it
- * saves in the background, as the Pokédex and Collectibles mark. `onChange`
- * shows milestones recorded (true) or not (false), and is called again the
- * other way round if a save fails.
+ * Recording in one tap (Story, Overview's next objective): no form, and the
+ * page shows it recorded, plays the reward and brings the toast up as soon
+ * as the save is on the device, never before, so what shows as recorded is
+ * still there after a reload. `onChange` shows milestones recorded (true)
+ * or, after Undo, not (false).
  */
 export type InstantRecordOptions = {
   earlierMilestoneIds: number[];
@@ -48,68 +48,55 @@ export type InstantRecordDeps = {
 };
 
 /*
- * Records a milestone at once and saves it in the background. The toast's
- * Undo waits for that save and clears only what it recorded: the database
- * keeps a milestone that was already recorded, so the ones it reports, not
- * the ones this page asked for, are the ones Undo may clear. Resolves to the
- * earlier milestones recorded with it, or null if the save failed.
+ * Records a milestone and, once it is saved, shows it with its toast. Undo
+ * clears only what the save recorded: the database keeps a milestone that
+ * was already recorded, so the ones it reports, not the ones this page
+ * asked for, are the ones shown and the ones Undo may clear. A save that
+ * fails shows nothing but why.
  */
-export const recordMilestoneInstantly = (
+export const recordMilestoneInstantly = async (
   deps: InstantRecordDeps,
   playId: string,
   milestone: RecordableMilestone,
   options: InstantRecordOptions,
-): Promise<number[] | null> => {
-  const shownIds = [...options.earlierMilestoneIds, milestone.id];
+): Promise<void> => {
+  const result = await deps.record({
+    earlierMilestoneIds: options.earlierMilestoneIds,
+    includeTeam: options.includeTeam,
+    milestoneId: milestone.id,
+    playId,
+  });
 
-  options.onChange(shownIds, true);
+  if (result.status === "error") {
+    deps.notify.error(result.message);
+    return;
+  }
 
-  const saved = deps
-    .record({
-      earlierMilestoneIds: options.earlierMilestoneIds,
-      includeTeam: options.includeTeam,
+  const { recordedEarlierIds } = result;
+  const recordedIds = [...recordedEarlierIds, milestone.id];
+
+  options.onChange(recordedIds, true);
+
+  const undo = async () => {
+    const undone = await deps.undo({
+      earlierMilestoneIds: recordedEarlierIds,
       milestoneId: milestone.id,
       playId,
-    })
-    .then((result) => {
-      if (result.status === "error") {
-        options.onChange(shownIds, false);
-        deps.notify.error(result.message);
-        return null;
-      }
-
-      return result.recordedEarlierIds;
     });
 
-  const undo = () =>
-    void saved.then(async (recordedEarlierIds) => {
-      if (!recordedEarlierIds) {
-        return;
-      }
+    if (undone.status === "error") {
+      deps.notify.error(undone.message);
+      return;
+    }
 
-      const undoneIds = [...recordedEarlierIds, milestone.id];
-
-      options.onChange(undoneIds, false);
-
-      const result = await deps.undo({
-        earlierMilestoneIds: recordedEarlierIds,
-        milestoneId: milestone.id,
-        playId,
-      });
-
-      if (result.status === "error") {
-        options.onChange(undoneIds, true);
-        deps.notify.error(result.message);
-        return;
-      }
-
-      deps.notify.success(
-        recordedEarlierIds.length
-          ? `${milestone.name} and ${formatMilestoneRange(recordedEarlierIds.length, "before")} are no longer recorded`
-          : `${milestone.name} is no longer recorded`,
-      );
-    });
-  const undoAction = { label: "Undo", onClick: undo };
+    options.onChange(recordedIds, false);
+    deps.notify.success(
+      recordedEarlierIds.length
+        ? `${milestone.name} and ${formatMilestoneRange(recordedEarlierIds.length, "before")} are no longer recorded`
+        : `${milestone.name} is no longer recorded`,
+    );
+  };
+  const undoAction = { label: "Undo", onClick: () => void undo() };
 
   deps.notify.success(
     options.toastMessage,
@@ -117,12 +104,7 @@ export const recordMilestoneInstantly = (
       ? {
           action: {
             label: "Add team",
-            onClick: () =>
-              void saved.then((ids) => {
-                if (ids) {
-                  deps.addTeam(milestone);
-                }
-              }),
+            onClick: () => deps.addTeam(milestone),
           },
           cancel: undoAction,
           /* Two choices to read, so it stays a little longer. */
@@ -130,6 +112,4 @@ export const recordMilestoneInstantly = (
         }
       : { action: undoAction },
   );
-
-  return saved;
 };
