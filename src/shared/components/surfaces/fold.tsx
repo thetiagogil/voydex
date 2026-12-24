@@ -14,6 +14,7 @@ import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { PageHeadToolProvider } from "@/shared/components/page/page-head-tool";
 import { Button } from "@/shared/components/ui/button";
 import { IconTip } from "@/shared/components/tips/icon-tip";
+import { useQuickKey } from "@/shared/hooks/use-quick-key";
 import { cn } from "@/shared/utils/cn";
 
 /* How long the fold takes, so it stops clipping once it has opened. */
@@ -141,7 +142,9 @@ const FilterDot = () => (
 
 /*
  * The round search button that folds a list's bar, as tall as the head's
- * main action beside it; the bar opens under the title.
+ * main action beside it; the bar opens under the title. The quick key (⌘K,
+ * or Ctrl+K off a Mac) opens the bar from anywhere on the page, brings it
+ * into view and puts the cursor in its search. Its tip names the key.
  */
 export const FoldToggle = ({
   activeCount = 0,
@@ -153,30 +156,64 @@ export const FoldToggle = ({
   controls: string;
   onOpenChange: (open: boolean) => void;
   open: boolean;
-}) => (
-  <span className="relative shrink-0">
-    <IconTip
-      label={open ? "Hide search and filter" : "Search and filter"}
-      side="bottom"
-      trigger={
-        <Button
-          type="button"
-          variant="secondary"
-          size="icon"
-          aria-expanded={open}
-          aria-controls={controls}
-          aria-label={foldLabel(open)}
-          onClick={() => onOpenChange(!open)}
-        >
-          <AppIcon
-            icon={open ? appIcons.actions.close : appIcons.actions.search}
-          />
-        </Button>
-      }
-    />
-    {!open && activeCount ? <FilterDot /> : null}
-  </span>
-);
+}) => {
+  const placeRef = useRef<HTMLSpanElement>(null);
+  const quickKey = useQuickKey((event) => {
+    const place = placeRef.current;
+
+    /* Not while a sheet or dialog covers the page, or where the button hides. */
+    if (
+      !place?.getClientRects().length ||
+      place.closest('[inert], [aria-hidden="true"]')
+    ) {
+      return;
+    }
+
+    event.preventDefault();
+    place.scrollIntoView({ block: "nearest" });
+
+    /* Opening moves focus to the search by itself (`FoldPanel`). */
+    if (open) {
+      document
+        .getElementById(controls)
+        ?.querySelector<HTMLInputElement>("input")
+        ?.focus({ preventScroll: true });
+    } else {
+      onOpenChange(true);
+    }
+  });
+
+  return (
+    <span
+      ref={placeRef}
+      /* Clear of the app's bar above, with room for the search bar below. */
+      className="relative shrink-0 scroll-mt-[calc(var(--bar-h)+1.5rem)] scroll-mb-40"
+    >
+      <IconTip
+        keys={open ? undefined : quickKey.keys}
+        label={open ? "Hide search and filter" : "Search and filter"}
+        side="bottom"
+        trigger={
+          <Button
+            type="button"
+            variant="secondary"
+            size="icon"
+            aria-expanded={open}
+            aria-controls={controls}
+            aria-keyshortcuts={open ? undefined : quickKey.shortcut}
+            aria-label={foldLabel(open)}
+            onClick={() => onOpenChange(!open)}
+          >
+            <AppIcon
+              icon={open ? appIcons.actions.close : appIcons.actions.search}
+            />
+          </Button>
+        }
+      />
+      {!open && activeCount ? <FilterDot /> : null}
+    </span>
+  );
+};
 
 const FoldsOpenContext = createContext(false);
 
