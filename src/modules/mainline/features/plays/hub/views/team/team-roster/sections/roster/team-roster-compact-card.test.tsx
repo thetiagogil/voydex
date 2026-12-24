@@ -65,6 +65,15 @@ describe("TeamRosterCompactCard", () => {
     expect(getWords(html)).toMatch(/Held item\s+Charcoal/);
   });
 
+  it("makes a fact that explains itself a button a keyboard can open", () => {
+    const html = render({
+      ...salsa,
+      abilityEffectSummary: "Powers up Fire-type moves when HP is low.",
+    } as unknown as MainlinePlayTeamMember);
+
+    expect(html).toMatch(/<span[^>]*role="button"[^>]*>Blaze</);
+  });
+
   it("leaves the Tera Type and the note to the sheet", () => {
     const html = render(salsa);
 
