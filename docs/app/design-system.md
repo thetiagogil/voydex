@@ -924,9 +924,9 @@ Three waits, one look each:
 - **Work in place** (a save, a restore, a download): what is on the page
   stays, and the control responsible shows the wait. A button is
   `pending`: it ignores presses at once and keeps its focus and its words
-  (never "Saving…"), and once the wait passes 200ms it turns pale and a
-  `Spinner` takes its icon's place, before the words when it has none, so
-  a save on the device that takes milliseconds never flashes it.
+  (never "Saving…") at full strength, never pale, and once the wait passes
+  200ms a `Spinner` takes its icon's place, before the words when it has
+  none, so a save on the device that takes milliseconds never flashes it.
   `design:check` fails on a spinner or a "Saving…" put in a button by
   hand.
 

@@ -91,7 +91,7 @@ export const labels: CatalogueFamily = {
       level: "special",
       job: "The one picked thing on a picture",
       names: ["PickedMark"],
-      options: ["Red disc in a white band, top right"],
+      options: ["Blue disc in a white band, top right"],
       phone: "Same on a phone.",
       never: ["A tick drawn by hand"],
     },
