@@ -84,7 +84,12 @@ export type BattleMove = {
   zMoveName: string | null;
 };
 
-/* One Pokémon as it enters a battle. */
+/* A number for each stat, by the damage calculator's short names. */
+export type BattleStatSpread = Record<
+  "atk" | "def" | "hp" | "spa" | "spd" | "spe",
+  number
+>;
+
 /*
  * A boss in a game with boss battles (Legends: Z-A's rogue Megas): how many
  * times its plain stats it has, and the damage cuts it takes.
@@ -94,7 +99,7 @@ export type BattleBoss = {
   cutsNonPlusDamage: boolean;
   /* It takes a further 0.63× from moves that hit it for 4× or more. */
   cutsSuperEffectiveDamage: boolean;
-  multipliers: Record<"atk" | "def" | "hp" | "spa" | "spd" | "spe", number>;
+  multipliers: BattleStatSpread;
 };
 
 /*
@@ -109,6 +114,7 @@ export type BattleBossMove = {
   windUp: number;
 };
 
+/* One Pokémon as it enters a battle. */
 export type BattlePokemon = {
   /*
    * The abilities it may have: one when it's known, two when the game picks
@@ -120,10 +126,14 @@ export type BattlePokemon = {
   boss?: BattleBoss;
   /* It Dynamaxes for three turns as it comes out. */
   dynamaxes: boolean;
+  /* Its EVs, for the stats someone set; none for the rest. */
+  evs?: Partial<BattleStatSpread>;
   /* Its form, as a slug ("charizard-mega-x"), for its weight and gender. */
   formSlug: string;
   /* Its held item's name; null for none or in a game without them. */
   item: string | null;
+  /* Its IVs, for the stats someone set; middling for the rest. */
+  ivs?: Partial<BattleStatSpread>;
   /* For what the battle says: "Comet", "Slaking". */
   label: string;
   level: number;

@@ -300,6 +300,9 @@ const FoldSectionSample = () => (
     <FoldSection id="gallery-fold-section" label="Past members">
       <p className="copy-body text-ink-2">Pidgey, retired in Cerulean City.</p>
     </FoldSection>
+    <FoldSection id="gallery-fold-centre" align="center" label="More details">
+      <p className="copy-body text-ink-2">Every matchup, one on one.</p>
+    </FoldSection>
   </Specimen>
 );
 

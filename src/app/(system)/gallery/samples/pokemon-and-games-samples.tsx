@@ -178,6 +178,24 @@ const PokemonCollectorCardSample = () => (
       <CollectorCard size="lg" level={60} shiny pokemon={toxtricity} />
     </Specimen>
     <Specimen
+      label="colour"
+      note="In a battle: your team in the blue, theirs in the red"
+      ground="ground"
+    >
+      <CollectorCard
+        size="lg"
+        level={62}
+        colour="var(--side-yours)"
+        pokemon={corviknight}
+      />
+      <CollectorCard
+        size="lg"
+        level={60}
+        colour="var(--side-theirs)"
+        pokemon={toxtricity}
+      />
+    </Specimen>
+    <Specimen
       label="md"
       note="In the Collection, with its number and its Plays"
       ground="ground"
@@ -304,6 +322,22 @@ const PokemonAvatarSample = () => (
         />
       ))}
       <PokemonAvatarSlot className="size-11" label="Open slot" />
+    </Specimen>
+    <Specimen label="colour" note="In a battle, on its side's colour">
+      <PokemonAvatar
+        className="size-11"
+        colour="var(--side-yours)"
+        imageUrl={corviknight.imageUrl}
+        name={corviknight.name}
+        typeSlugs={corviknight.typeSlugs}
+      />
+      <PokemonAvatar
+        className="size-11"
+        colour="var(--side-theirs)"
+        imageUrl={toxtricity.imageUrl}
+        name={toxtricity.name}
+        typeSlugs={toxtricity.typeSlugs}
+      />
     </Specimen>
     <Specimen label="square" note="A slot on a Plan's board">
       {[corviknight, toxtricity].map(({ imageUrl, name, typeSlugs }) => (

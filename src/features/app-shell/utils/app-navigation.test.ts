@@ -74,6 +74,7 @@ describe("app navigation", () => {
     expect(planner.href).toBe("/app/plans");
     expect(isCurrentBarItem("/app/planner", planner)).toBe(true);
     expect(isCurrentBarItem("/app/plans", planner)).toBe(true);
+    expect(isCurrentBarItem("/app/simulator", planner)).toBe(true);
     expect(isCurrentBarItem("/app/plays", planner)).toBe(false);
   });
 
@@ -93,7 +94,7 @@ describe("app navigation", () => {
     ]);
   });
 
-  it("gives Collection and the Codex a menu of their pages, Planner a link to Plans", () => {
+  it("gives Planner, Collection and the Codex a menu of their pages", () => {
     const withMenus = appBarItems.filter((item) => item.views);
 
     expect(appBarItems.map((item) => item.label)).toEqual([
@@ -105,12 +106,14 @@ describe("app navigation", () => {
       "Codex",
     ]);
     expect(withMenus.map((item) => item.label)).toEqual([
+      "Planner",
       "Collection",
       "Codex",
     ]);
     expect(
       withMenus.map((item) => item.views?.map((view) => view.label)),
     ).toEqual([
+      ["Plans", "Simulator"],
       ["Pokémon", "Favourites", "Games"],
       ["Pokémon", "Games"],
     ]);
@@ -133,6 +136,16 @@ describe("app navigation", () => {
     expect(isCurrentBarView("/app/collection", "games", pokemon)).toBe(false);
     expect(isCurrentBarView("/app/collection", "games", games)).toBe(true);
     expect(isCurrentBarView("/app/plays", "games", games)).toBe(false);
+  });
+
+  it("marks the Planner's page you are on in its menu", () => {
+    const [plans, simulator] = appBarItems.find(
+      (item) => item.label === "Planner",
+    )!.views!;
+
+    expect(isCurrentBarView("/app/plans", null, plans)).toBe(true);
+    expect(isCurrentBarView("/app/simulator", null, plans)).toBe(false);
+    expect(isCurrentBarView("/app/simulator", null, simulator)).toBe(true);
   });
 
   it("keeps a Codex page current on its entries", () => {
@@ -182,6 +195,10 @@ describe("app navigation", () => {
     expect(getPhoneBarPage("/app/plans/plan")).toEqual({
       back: { href: "/app/plans", label: "Back to Planner" },
       title: "Team Planner",
+    });
+    expect(getPhoneBarPage("/app/simulator")).toEqual({
+      back: { href: "/app/plans", label: "Back to Planner" },
+      title: "Simulator",
     });
     expect(getPhoneBarPage("/app/plans/import")).toEqual({
       back: { href: "/app/plans", label: "Back to Planner" },

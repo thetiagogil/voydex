@@ -93,7 +93,10 @@ export const surfaces: CatalogueFamily = {
       job: "One quieter part of a page, folded under its button",
       also: ["accordion", "collapsible", "show more"],
       names: ["FoldSection"],
-      options: ["A quiet button with an arrow that turns, 16px over the part"],
+      options: [
+        "A quiet button with an arrow that turns, 16px over the part",
+        '`align="center"` puts the button in the middle, for extra detail under a page\'s answer',
+      ],
       phone: "Same on a phone.",
       never: ["A button and a `FoldPanel` put together by hand"],
     },

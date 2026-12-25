@@ -76,9 +76,9 @@ const hpPowerMoves = new Set([
 ]);
 
 /*
- * IVs: middling for both sides (15 of 31). Generations 1 and 2 use DVs, and
- * their trainers' Pokémon all have the same ones (Attack 9, the rest 8), so
- * both sides get those.
+ * IVs where a Pokémon's own aren't set: middling for both sides (15 of 31).
+ * Generations 1 and 2 use DVs, and their trainers' Pokémon all have the same
+ * ones (Attack 9, the rest 8), so both sides get those.
  */
 const getIvs = (generation: number): Partial<StatsTable> =>
   generation <= 2
@@ -170,10 +170,10 @@ export const createCalcDamage = (generationNumber: number) => {
         fighter.hp === undefined
           ? undefined
           : Math.ceil(fighter.hp / (dynamaxed ? 2 : 1)),
-      evs: {},
+      evs: pokemon.evs ?? {},
       isDynamaxed: dynamaxed,
       item: fighter.item ?? undefined,
-      ivs,
+      ivs: { ...ivs, ...pokemon.ivs },
       level: pokemon.level,
       nature: pokemon.nature ?? undefined,
       overrides: {

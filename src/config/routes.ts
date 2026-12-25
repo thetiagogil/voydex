@@ -172,6 +172,11 @@ export const appRoutes = {
   mainlinePlays: "/app/plays",
   /* The Plays you archived, each with Restore. */
   mainlinePlaysArchived: "/app/plays?view=archived",
+  /* The battle simulator, on the setup you left. */
+  mainlineSimulator: "/app/simulator",
+  /* The simulator on one version, by its game's slug. */
+  mainlineSimulatorGame: (versionGameSlug: string) =>
+    `/app/simulator?version=${versionGameSlug}`,
   mainlineStats: "/app/statistics",
   privacy: "/privacy",
   /* Choose a new password, from the reset link. */

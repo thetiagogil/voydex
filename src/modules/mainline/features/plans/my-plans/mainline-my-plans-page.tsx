@@ -22,6 +22,7 @@ import { PageHeader } from "@/shared/components/page/page-header";
 import {
   PhoneBarTools,
   PhoneBarButton,
+  PhoneBarLink,
 } from "@/shared/components/page/phone-title-bar";
 import { Button } from "@/shared/components/ui/button";
 
@@ -104,6 +105,12 @@ export const MainlineMyPlansPage = ({
   const head = (
     <div className="flex flex-col gap-1">
       <PhoneBarTools>
+        {/* A phone's way to the Simulator. The top bar's Planner menu is the computer's. */}
+        <PhoneBarLink
+          href={appRoutes.mainlineSimulator}
+          label="Simulator"
+          icon={appIcons.product.battle}
+        />
         <PhoneBarButton
           label="New Plan"
           icon={appIcons.actions.create}

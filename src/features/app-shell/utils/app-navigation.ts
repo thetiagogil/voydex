@@ -27,8 +27,12 @@ const youSectionHrefs = new Set<string>([
   appRoutes.mainlineStats,
 ]);
 
-/* The Team Planner's two pages: the planner itself and Plans. */
-const plannerSections = [appRoutes.mainlinePlanNew(), appRoutes.mainlinePlans];
+/* The Planner's pages: a Plan's own, your Plans and the Simulator. */
+const plannerSections = [
+  appRoutes.mainlinePlanNew(),
+  appRoutes.mainlinePlans,
+  appRoutes.mainlineSimulator,
+];
 
 /*
  * The app's bar: Mainline's views sit in the middle in the order the module
@@ -123,6 +127,11 @@ export const getPhoneBarPage = (
       };
     case appRoutes.mainlinePlans:
       return { title: "Planner" };
+    case appRoutes.mainlineSimulator:
+      return {
+        back: backTo(appRoutes.mainlinePlans, "Planner"),
+        title: "Simulator",
+      };
     case appRoutes.codexPokemon:
       return { title: "Pokémon" };
     case appRoutes.codexGames:
@@ -184,7 +193,7 @@ export const codexViewLinks: readonly CodexViewLink[] = modules.codex.views.map(
 /* One page in a bar item's menu. */
 export type BarMenuView = AppNavigationLink & {
   description: string;
-  icon: "favourites" | "games" | "planner" | "plans" | "pokemon";
+  icon: "favourites" | "games" | "planner" | "plans" | "pokemon" | "simulator";
 };
 
 /* One item of the app's bars: a link, or a name that opens its pages. */
@@ -217,12 +226,26 @@ const barMenuViews: Partial<Record<string, readonly BarMenuView[]>> = {
       label: "Games",
     },
   ],
+  planner: [
+    {
+      description: "The teams you plan ahead",
+      href: appRoutes.mainlinePlans,
+      icon: "plans",
+      label: "Plans",
+    },
+    {
+      description: "Put two teams against each other",
+      href: appRoutes.mainlineSimulator,
+      icon: "simulator",
+      label: "Simulator",
+    },
+  ],
 };
 
 /*
- * The app's top bar, in order: Mainline's views, then the Codex. Team
- * Planner, Collection and the Codex open a menu of their pages, so each is
- * one step away; the rest are plain links.
+ * The app's top bar, in order: Mainline's views, then the Codex. Planner,
+ * Collection and the Codex open a menu of their pages, so each is one step
+ * away; the rest are plain links.
  */
 export const appBarItems: readonly AppBarItem[] = [
   ...mainlineLinks.map((link): AppBarItem => ({

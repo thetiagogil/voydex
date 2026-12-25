@@ -3,19 +3,26 @@ import { expect, test } from "../support/test";
 import { expectAccessible } from "../support/accessibility";
 
 /*
- * The top bar's menus: Collection and the Codex each open their pages, so
- * the Collection's Games are one step away from anywhere. Planner is a plain
- * link to Plans, as Plays is to your Plays.
+ * The top bar's menus: Planner, Collection and the Codex each open their
+ * pages, so the Simulator and the Collection's Games are one step away from
+ * anywhere.
  */
 test.describe("Bar menus", () => {
-  test("Planner opens Plans and Collection opens its pages from the bar", async ({
+  test("Planner and Collection open their pages from the bar", async ({
     page,
   }) => {
     await page.goto("/app");
 
     const bar = page.getByRole("navigation", { name: "Main" });
 
-    await bar.getByRole("link", { name: "Planner" }).click();
+    await bar.getByRole("button", { name: "Planner" }).click();
+    await page.getByRole("link", { name: /^Simulator Put two teams/ }).click();
+    await page.waitForURL("**/app/simulator");
+    await bar.getByRole("button", { name: "Planner" }).click();
+    await expect(
+      page.getByRole("link", { name: /^Simulator Put two teams/ }),
+    ).toHaveAttribute("aria-current", "page");
+    await page.getByRole("link", { name: /^Plans The teams/ }).click();
     await page.waitForURL("**/app/plans");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 
