@@ -223,7 +223,7 @@ export const tourParts: readonly TourPart[] = [
       {
         target: "story-options",
         title: "Story options",
-        text: "Hide what you've recorded, show every place on the way or switch to a DLC.",
+        text: "Hide what you've recorded or show every place on the way. If the game has DLC, its stories are here, too.",
       },
       {
         target: "story-scopes",
@@ -391,7 +391,7 @@ export const tourParts: readonly TourPart[] = [
       {
         target: "codex-entry-actions",
         title: "This Pokémon",
-        text: "Tap the heart to keep it in your favourites. Its shiny colours and other forms are here, too.",
+        text: "Tap the heart to keep it in your favourites. Its shiny colours are here, and its other forms if it has any.",
       },
     ],
   },

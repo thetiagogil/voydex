@@ -73,4 +73,25 @@ const PopoverTitle = ({
   );
 };
 
-export { Popover, PopoverClose, PopoverContent, PopoverTitle, PopoverTrigger };
+/* What the popover says under its title, read out with it. */
+const PopoverDescription = ({
+  className,
+  ...props
+}: PopoverPrimitive.Description.Props) => {
+  return (
+    <PopoverPrimitive.Description
+      data-slot="popover-description"
+      className={cn("text-ink-2 copy-note", className)}
+      {...props}
+    />
+  );
+};
+
+export {
+  Popover,
+  PopoverClose,
+  PopoverContent,
+  PopoverDescription,
+  PopoverTitle,
+  PopoverTrigger,
+};

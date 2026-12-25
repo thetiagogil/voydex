@@ -89,7 +89,10 @@ export const OfflineStatus = () => {
             busy ? `${labels.downloading}, ${percent}%` : labels[state]
           }
           data-offline-status={state}
-          {...(busy ? tourTarget("nav-download") : null)}
+          /* Waiting for Wi-Fi, nothing downloads: its note would be wrong. */
+          {...(busy && !data.waitingForWifi
+            ? tourTarget("nav-download")
+            : null)}
         >
           <StatusMark percent={percent} state={state} />
           {busy ? (
@@ -110,7 +113,7 @@ export const OfflineStatus = () => {
  */
 export const useOfflineTabStatus = () => {
   const online = useOnline();
-  const { percent, state } = useOfflineData(online, false);
+  const { percent, state, waitingForWifi } = useOfflineData(online, false);
 
   if (state === "ready" || state === "checking") return null;
 
@@ -121,6 +124,7 @@ export const useOfflineTabStatus = () => {
         : labels[state],
     percent,
     state,
+    waitingForWifi,
   };
 };
 

@@ -191,6 +191,7 @@ export const overlays: CatalogueFamily = {
         "PopoverTrigger",
         "PopoverContent",
         "PopoverTitle",
+        "PopoverDescription",
         "PopoverClose",
       ],
       options: ["The floating white panel"],

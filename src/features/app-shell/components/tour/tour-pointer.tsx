@@ -9,6 +9,7 @@ import {
   Popover,
   PopoverClose,
   PopoverContent,
+  PopoverDescription,
   PopoverTitle,
 } from "@/shared/components/ui/popover";
 
@@ -41,24 +42,30 @@ const useBox = (element: Element) => {
         width: width + 2 * ringRoom,
       });
     };
+    /* Off the screen, or under the bar that stays at its top or bottom. */
+    const bringIntoView = () => {
+      const { bottom, top } = element.getBoundingClientRect();
+
+      if (top < barRoom || bottom > window.innerHeight - barRoom) {
+        element.scrollIntoView({ block: "center" });
+      }
+    };
+    /* A turned or resized screen can leave it off the screen again. */
+    const follow = () => {
+      bringIntoView();
+      measure();
+    };
     const observer = new ResizeObserver(measure);
 
-    const { bottom, top } = element.getBoundingClientRect();
-
-    /* Off the screen, or under the bar that stays at its top or bottom. */
-    if (top < barRoom || bottom > window.innerHeight - barRoom) {
-      element.scrollIntoView({ block: "center" });
-    }
-
-    measure();
+    follow();
     observer.observe(element);
     observer.observe(document.body);
-    window.addEventListener("resize", measure);
+    window.addEventListener("resize", follow);
     window.addEventListener("scroll", measure, true);
 
     return () => {
       observer.disconnect();
-      window.removeEventListener("resize", measure);
+      window.removeEventListener("resize", follow);
       window.removeEventListener("scroll", measure, true);
     };
   }, [element]);
@@ -93,6 +100,7 @@ export const TourPointer = ({
   /* Enter goes on. It never ends the tour. */
   const nextRef = useRef<HTMLButtonElement>(null);
   const isLast = index === count - 1;
+  const progress = count > 1 ? `${index + 1} of ${count}` : null;
 
   if (!box) return null;
 
@@ -133,10 +141,14 @@ export const TourPointer = ({
           className="w-72 gap-2 p-4"
         >
           <PopoverTitle>{step.title}</PopoverTitle>
-          <p className="text-ink-2 copy-note">{step.text}</p>
+          <PopoverDescription>
+            {step.text}
+            {/* Read out with the note: the focus goes straight to Next. */}
+            {progress ? <span className="sr-only"> {progress}.</span> : null}
+          </PopoverDescription>
           <div className="mt-2 flex items-center justify-between gap-2">
-            <p className="text-ink-3 copy-meta">
-              {count > 1 ? `${index + 1} of ${count}` : null}
+            <p aria-hidden className="text-ink-3 copy-meta">
+              {progress}
             </p>
             <div className="flex gap-2">
               <PopoverClose

@@ -67,8 +67,8 @@ export const AppTabBar = () => {
         detail={offline ? `, ${offline.label}` : undefined}
         isCurrent={youLinks.some((link) => isCurrentLink(pathname, link))}
         label="You"
-        /* Its ring is the download, while there is one. */
-        {...(offline?.state === "downloading"
+        /* Its ring is the download, while something downloads. */
+        {...(offline?.state === "downloading" && !offline.waitingForWifi
           ? tourTarget("nav-you", "nav-download")
           : tourTarget("nav-you"))}
       />

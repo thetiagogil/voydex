@@ -25,9 +25,11 @@ import {
 } from "@/features/app-shell/client/tour-elements";
 import { TourOffer } from "@/features/app-shell/components/tour/tour-offer";
 import { TourPointer } from "@/features/app-shell/components/tour/tour-pointer";
+import { createSettle } from "@/features/app-shell/utils/settle";
 import {
   findTourPart,
   type TourPart,
+  type TourStep,
 } from "@/features/app-shell/utils/tour-parts";
 
 const lookEvery = 250;
@@ -38,41 +40,37 @@ const settle = 600;
  * What `look` finds, once it has found it for as long as a page takes to
  * settle (loads, slides in). Null until then.
  */
-const useSettled = <T,>(look: () => T | null) => {
+const useSettled = <T,>(look: () => T | null, keyOf: (found: T) => string) => {
   const [settled, setSettled] = useState<T | null>(null);
 
   useEffect(() => {
-    let firstSeen = 0;
+    const whenSettled = createSettle(settle, keyOf);
     const timer = window.setInterval(() => {
-      const found = look();
+      const found = whenSettled(look(), Date.now());
 
-      if (found === null) {
-        firstSeen = 0;
-        return;
-      }
+      if (found === null) return;
 
-      firstSeen ||= Date.now();
-
-      if (Date.now() - firstSeen >= settle) {
-        window.clearInterval(timer);
-        setSettled(() => found);
-      }
+      window.clearInterval(timer);
+      setSettled(() => found);
     }, lookEvery);
 
     return () => window.clearInterval(timer);
-  }, [look]);
+  }, [keyOf, look]);
 
   return settled;
 };
 
 const lookForQuiet = () => (isPageBusy() ? null : true);
+const quietKey = () => "quiet";
+const stepsKey = (steps: readonly TourStep[]) =>
+  steps.map((step) => step.target).join(" ");
 
 /*
  * The question waits until nothing else is open: Start a Play on the front
  * page brings New Play with it, and one dialog is enough.
  */
 const TourOfferWhenQuiet = (props: ComponentProps<typeof TourOffer>) =>
-  useSettled(lookForQuiet) ? <TourOffer {...props} /> : null;
+  useSettled(lookForQuiet, quietKey) ? <TourOffer {...props} /> : null;
 
 /* One part of the tour, a step at a time. */
 const TourPartRun = ({ part }: { part: TourPart }) => {
@@ -84,7 +82,7 @@ const TourPartRun = ({ part }: { part: TourPart }) => {
 
     return found.length ? found : null;
   }, [part]);
-  const steps = useSettled(lookForSteps);
+  const steps = useSettled(lookForSteps, stepsKey);
   const [index, setIndex] = useState(0);
   const [element, setElement] = useState<Element | null>(null);
   const step = steps?.[index];

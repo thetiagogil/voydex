@@ -82,13 +82,6 @@ const sectionRows: Record<
   },
 };
 
-/*
- * Settings: one column, the trainer card on the band (it is the profile
- * form), then quiet sections: Look and feel, New Play defaults, Account,
- * Your data and About Voydex. A phone lists the sections as rows, Your data
- * (install and backups) first, and opens each as a page of its own
- * (`section`), whose name the title bar says.
- */
 /* The rows the tour points at: a phone lists the sections. */
 const settingsTour: Partial<
   Record<SettingsSectionKey, ReturnType<typeof tourTarget>>
@@ -99,6 +92,13 @@ const settingsTour: Partial<
   profile: tourTarget("settings-profile"),
 };
 
+/*
+ * Settings: one column, the trainer card on the band (it is the profile
+ * form), then quiet sections: Look and feel, New Play defaults, Account,
+ * Your data and About Voydex. A phone lists the sections as rows, Your data
+ * (install and backups) first, and opens each as a page of its own
+ * (`section`), whose name the title bar says.
+ */
 export const SettingsPage = ({
   choices,
   defaultTrainerName,
