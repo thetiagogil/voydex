@@ -80,6 +80,13 @@ const moves: DrawnIcon[] = [
 
 const sizes = ["sm", "md", "lg", "xl"] as const;
 
+/* Every way of catching a Pokémon, so a new one shows up here by itself. */
+const ways: DrawnIcon[] = Object.entries(appIcons.ways).map(([slug, icon]) => ({
+  icon,
+  label: slug.replaceAll("-", " "),
+  use: `ways.${slug}`,
+}));
+
 const IconRow = ({ icons }: { icons: DrawnIcon[] }) => (
   <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
     {icons.map(({ className, icon, label, use }) => (
@@ -243,6 +250,9 @@ const AppIconSample = () => (
     </Specimen>
     <Specimen label="appIcons.moves" note="The games' shapes and colours">
       <IconRow icons={moves} />
+    </Specimen>
+    <Specimen label="appIcons.ways" note="Beside the way's name">
+      <IconRow icons={ways} />
     </Specimen>
   </>
 );

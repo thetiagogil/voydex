@@ -9,11 +9,7 @@ import type {
   StoryPlacePokemonGroup,
   StoryPlacePokemonWays,
 } from "../../data/story-place-pokemon";
-import {
-  AppIcon,
-  appIcons,
-  type AppIconComponent,
-} from "@/shared/components/labels/app-icon";
+import { AppIcon, getWayIcon } from "@/shared/components/labels/app-icon";
 import { FactRow } from "@/shared/components/surfaces/fact-row";
 
 const imageOf = (pokemon: { name: string; slug: string }) =>
@@ -49,11 +45,6 @@ export const getStoryHandoverSource = (
 
   return `From ${afterVerb(giver)}`;
 };
-
-/* A way's icon; a place's pin for a way without one of its own. */
-const getWayIcon = (waySlug: string) =>
-  (appIcons.ways as Record<string, AppIconComponent>)[waySlug] ??
-  appIcons.product.location;
 
 /* Its levels, nickname, held item and price, in one quiet line. */
 const getStoryPokemonFacts = (pokemon: StoryPlacePokemon) =>

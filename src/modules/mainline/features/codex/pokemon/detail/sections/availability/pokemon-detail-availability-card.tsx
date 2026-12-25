@@ -25,6 +25,7 @@ import {
   type DetailSectionLayout,
 } from "@/shared/components/surfaces/detail-section-card";
 import { FoldSection } from "@/shared/components/surfaces/fold";
+import { AppIcon, getWayIcon } from "@/shared/components/labels/app-icon";
 import { TextLink } from "@/shared/components/actions/text-link";
 import { cn } from "@/shared/utils/cn";
 import { FactRow } from "@/shared/components/surfaces/fact-row";
@@ -122,7 +123,17 @@ const WhereToFindWays = ({
                   key="ways"
                   divide="line"
                   className="text-ink-2"
-                  facts={place.ways}
+                  facts={place.ways.map((way) => (
+                    <span
+                      key={way.label}
+                      className="flex items-start gap-1.5 leading-5"
+                    >
+                      <span className="flex h-lh shrink-0 items-center">
+                        <AppIcon icon={getWayIcon(way.slug)} size="sm" />
+                      </span>
+                      {way.label}
+                    </span>
+                  ))}
                 />,
               ]}
             />
