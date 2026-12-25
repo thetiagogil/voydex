@@ -54,19 +54,6 @@ const SegmentedControlSample = () => {
   return (
     <>
       <Specimen
-        label="tabs"
-        note="Under a page's title: switches what the whole page shows, as a Play's tabs"
-        ground="band"
-      >
-        <SegmentedControl
-          ariaLabel="Library sections"
-          variant="tabs"
-          value={view}
-          onValueChange={setView}
-          options={viewOptions}
-        />
-      </Specimen>
-      <Specimen
         label="pills, strong"
         note="Picks a scope: which Pokédex, which journey"
         ground="band"

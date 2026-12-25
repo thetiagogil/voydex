@@ -1,7 +1,7 @@
 import { tourTarget } from "@/config/tour";
 import { appRoutes } from "@/config/routes";
 import type { CollectionView } from "@/modules/mainline/features/collection/types";
-import { SegmentedControl } from "@/shared/components/choices/segmented-control";
+import { PageTabs } from "@/shared/components/page/page-tabs";
 
 type CollectionViewSwitchProps = {
   /* Hearted Pokémon. */
@@ -16,7 +16,7 @@ type CollectionViewSwitchProps = {
 /*
  * The Collection's Pokémon | Favourites | Games switch, under the page's
  * head on phones and tablets, where the You page leads here and no bar
- * holds the views. On a phone the three share the row (`phoneFit`) and name
+ * holds the views. On a phone the three share the row and name
  * the page, so the head's own title and line step aside. From `lg` up the top bar's Collection menu does this, so
  * the switch stays off the page. Each view is its own address
  * (`?view=games`), as Library's tabs.
@@ -27,12 +27,10 @@ export const CollectionViewSwitch = ({
   pokemonCount,
   value,
 }: CollectionViewSwitchProps) => (
-  <SegmentedControl
+  <PageTabs
     ariaLabel="Collection views"
     {...tourTarget("collection-views")}
     className="mt-5 max-md:mt-0 md:hidden"
-    phoneFit
-    variant="tabs"
     value={value}
     options={[
       {

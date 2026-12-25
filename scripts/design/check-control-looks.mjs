@@ -15,7 +15,9 @@
  *   control, or the control gets the option.
  * - `exported look`: a class string exported for others to wear (a
  *   `fooClassName`) hands a component's look to raw elements. It becomes a
- *   component, or stays inside the one component that wears it.
+ *   component, or stays inside the one component that wears it. In a
+ *   plain `.ts` file only a whole control's look counts (a corner with a
+ *   height, an edge or a fill), so a single mark or colour stays free.
  * - `borrowed look`: `buttonVariants()` on anything outside the shared
  *   components dresses it as a button the browser check can't see (it finds
  *   controls by their `data-control`). A link is a `ButtonLink`, anything
@@ -64,6 +66,9 @@ const controlHosts = new Set([
   "InputGroupButton",
   "NewPlayTrigger",
   "NumberStepper",
+  "PageTab",
+  "PageTabMenu",
+  "PageTabs",
   "PasswordInput",
   "PickedMark",
   "RadioCard",
@@ -104,7 +109,14 @@ const lookClassesIn = (text) =>
       return lookClass.test(base) && !layoutException.test(base);
     });
 
-const listSourceFiles = (dir) => {
+/* A whole control's look: a corner with a height, an edge or a fill. */
+const drawsControl = (looks) =>
+  looks.some((token) => /^rounded/.test(baseClass(token))) &&
+  looks.some((token) =>
+    /^(?:(?:min-)?h-|size-|border|bg-)/.test(baseClass(token)),
+  );
+
+const listSourceFiles = (dir, extension) => {
   const absolute = path.join(rootDir, dir);
   if (!fs.existsSync(absolute)) return [];
   return fs
@@ -112,8 +124,8 @@ const listSourceFiles = (dir) => {
     .filter(
       (entry) =>
         entry.isFile() &&
-        entry.name.endsWith(".tsx") &&
-        !/\.(test|spec)\.tsx$/.test(entry.name),
+        entry.name.endsWith(extension) &&
+        !/\.(test|spec)\.tsx?$/.test(entry.name),
     )
     .map((entry) =>
       path.relative(rootDir, path.join(entry.parentPath, entry.name)),
@@ -129,7 +141,7 @@ const scanFile = (file) => {
     fs.readFileSync(path.join(rootDir, file), "utf8"),
     ts.ScriptTarget.Latest,
     true,
-    ts.ScriptKind.TSX,
+    file.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
   );
   const lineOf = (node) =>
     source.getLineAndCharacterOfPosition(node.getStart(source)).line + 1;
@@ -210,12 +222,7 @@ const scanFile = (file) => {
 
       if (!isSharedComponent && rawControls.has(tag) && name === "className") {
         const looks = looksOf(value);
-        const drawn =
-          looks.some((token) => /^rounded/.test(baseClass(token))) &&
-          looks.some((token) =>
-            /^(?:(?:min-)?h-|size-|border|bg-)/.test(baseClass(token)),
-          );
-        if (drawn) {
+        if (drawsControl(looks)) {
           report("hand-drawn control", node, `<${tag}> ${looks.join(" ")}`);
         }
       }
@@ -234,7 +241,7 @@ const scanFile = (file) => {
           /ClassNames?$/.test(declaration.name.text)
         ) {
           const looks = looksOf(declaration.initializer);
-          if (looks.length) {
+          if (file.endsWith(".tsx") ? looks.length : drawsControl(looks)) {
             report(
               "exported look",
               declaration,
@@ -251,7 +258,10 @@ const scanFile = (file) => {
   visit(source);
 };
 
-for (const file of listSourceFiles("src")) {
+for (const file of [
+  ...listSourceFiles("src", ".tsx"),
+  ...listSourceFiles("src", ".ts"),
+]) {
   if (file.startsWith(galleryDir + path.sep)) continue;
   scanFile(file);
 }
