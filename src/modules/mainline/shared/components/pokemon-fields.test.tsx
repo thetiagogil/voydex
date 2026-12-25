@@ -86,6 +86,65 @@ describe("PokemonFields", () => {
     ]);
   });
 
+  const metOffers = { metLevel: true, metLocation: true };
+  const metPlaces = [
+    {
+      description: "Tall grass, Lv. 3–5",
+      group: "Found here in this game",
+      label: "Viridian Forest",
+      value: "88",
+    },
+  ];
+
+  it("picks where it was met from the game's places, and types one the list lacks", () => {
+    const withPlaces = {
+      choices: { ...choices, metPlaces },
+      status: "ready",
+    } as const;
+
+    expect(words(render({ offers: metOffers, state: withPlaces }))).toEqual([
+      "Details",
+      "Met location",
+      "Met level",
+    ]);
+    expect(
+      render({
+        offers: metOffers,
+        state: withPlaces,
+        values: { ...emptyPokemonFieldValues, metLocation: ["88", ""] },
+      }),
+    ).toContain("Viridian Forest");
+
+    const typed = render({
+      offers: metOffers,
+      state: withPlaces,
+      values: {
+        ...emptyPokemonFieldValues,
+        metLocation: ["", "Poké Transfer"],
+      },
+    });
+
+    expect(words(typed)).toEqual([
+      "Details",
+      "Met location",
+      "Place name",
+      "Met level",
+    ]);
+    expect(typed).toContain("Somewhere else");
+    expect(typed).toContain('value="Poké Transfer"');
+  });
+
+  it("waits for the places before it draws where it was met", () => {
+    expect(
+      words(
+        render({
+          offers: metOffers,
+          state: { choices: {}, status: "loading" },
+        }),
+      ),
+    ).toEqual(["Details", "Met level"]);
+  });
+
   it("leaves Details out when nothing in it is kept", () => {
     expect(words(render({ offers: { moveIds: true, notes: true } }))).toEqual([
       "Moves",

@@ -651,6 +651,7 @@ export type Database = {
           is_shiny: boolean;
           level: number | null;
           met_level: number | null;
+          met_location_id: number | null;
           met_location_label: string | null;
           nature_id: number | null;
           nickname: string | null;
@@ -675,6 +676,7 @@ export type Database = {
           is_shiny?: boolean;
           level?: number | null;
           met_level?: number | null;
+          met_location_id?: number | null;
           met_location_label?: string | null;
           nature_id?: number | null;
           nickname?: string | null;
@@ -698,6 +700,7 @@ export type Database = {
           is_shiny?: boolean;
           level?: number | null;
           met_level?: number | null;
+          met_location_id?: number | null;
           met_location_label?: string | null;
           nature_id?: number | null;
           nickname?: string | null;
@@ -993,6 +996,7 @@ export type Database = {
           p_is_shiny?: boolean;
           p_level?: number;
           p_met_level?: number;
+          p_met_location_id?: number;
           p_met_location_label?: string;
           p_move_ids?: number[];
           p_nature_id?: number;
@@ -1150,6 +1154,7 @@ export type Database = {
           p_replacement_is_shiny?: boolean;
           p_replacement_level?: number;
           p_replacement_met_level?: number;
+          p_replacement_met_location_id?: number;
           p_replacement_met_location_label?: string;
           p_replacement_move_ids?: number[];
           p_replacement_nature_id?: number;
@@ -1219,6 +1224,7 @@ export type Database = {
           p_is_shiny?: boolean;
           p_level?: number;
           p_met_level?: number;
+          p_met_location_id?: number;
           p_met_location_label?: string;
           p_move_ids?: number[];
           p_nature_id?: number;
@@ -5834,7 +5840,9 @@ export type Database = {
           is_shiny: boolean;
           level: number | null;
           met_level: number | null;
+          met_location_id: number | null;
           met_location_label: string | null;
+          met_location_name: string | null;
           moves: NonNullable<Json>;
           national_number: number;
           nature_id: number | null;

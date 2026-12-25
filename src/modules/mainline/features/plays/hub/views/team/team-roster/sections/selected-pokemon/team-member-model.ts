@@ -174,14 +174,16 @@ export const getTeamMemberFacts = (
   );
 
   const metLevel = member.met_level ? `Lv. ${member.met_level}` : null;
+  /* A place of the game, or one typed by hand. */
+  const metPlace = member.met_location_name ?? member.met_location_label;
 
   facts.push(
-    member.met_location_label || metLevel
+    metPlace || metLevel
       ? {
           detail: null,
           label: "Met location",
-          value: member.met_location_label
-            ? [member.met_location_label, metLevel ? `at ${metLevel}` : null]
+          value: metPlace
+            ? [metPlace, metLevel ? `at ${metLevel}` : null]
                 .filter(Boolean)
                 .join(" ")
             : `At ${metLevel}`,

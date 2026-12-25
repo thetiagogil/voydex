@@ -37,6 +37,8 @@ SELECT
     mainline_play_pokemon.ball_item_id,
     ball_items.name AS ball_item_name,
     mainline_play_pokemon.met_location_label,
+    mainline_play_pokemon.met_location_id,
+    met_locations.name AS met_location_name,
     mainline_play_pokemon.met_level,
     mainline_play_pokemon.personal_notes,
     mainline_play_pokemon.created_at,
@@ -60,6 +62,7 @@ FROM
     LEFT JOIN reference.pokemon_fixed_tera_types ON pokemon_fixed_tera_types.form_id = mainline_play_pokemon.form_id
     LEFT JOIN reference.tera_types AS fixed_tera_types ON fixed_tera_types.id = pokemon_fixed_tera_types.tera_type_id
     LEFT JOIN reference.items AS ball_items ON ball_items.id = mainline_play_pokemon.ball_item_id
+    LEFT JOIN reference.locations AS met_locations ON met_locations.id = mainline_play_pokemon.met_location_id
     LEFT JOIN LATERAL (
         SELECT
             jsonb_agg(
@@ -74,4 +77,4 @@ FROM
             mainline_play_pokemon_moves.play_pokemon_id = mainline_play_pokemon.id
 ) AS moves ON TRUE;
 
-COMMENT ON VIEW views.mainline_play_team_detail IS 'Pokémon team detail rows with display identity, move slots and the form''s fixed Tera Type, if any. Uses security_invoker.';
+COMMENT ON VIEW views.mainline_play_team_detail IS 'Pokémon team detail rows with display identity, move slots, the place it was met and the form''s fixed Tera Type, if any. Uses security_invoker.';

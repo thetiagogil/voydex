@@ -222,7 +222,10 @@ Use reviewed security-invoker functions for atomic workflows:
 - `gameplay.add_mainline_play_pokemon` and related lifecycle functions.
 - `gameplay.update_mainline_play_pokemon` saves a Play Pokémon's editable
   details (every field is written) and replaces its current moves in slot
-  order, at most four, in one transaction. It is not a moment.
+  order, at most four, in one transaction. It is not a moment. Where it was
+  met is a place of the game (`met_location_id`) or a place typed by hand
+  (`met_location_label`): a picked place clears the typed one, and the table
+  never holds both.
 - `gameplay.move_mainline_play_pokemon` moves a team or reserve Pokémon to
   another slot (1–6 team, 7–12 reserve; the state follows the slot) and swaps
   it with the Pokémon already there, in one statement. It refuses to leave the

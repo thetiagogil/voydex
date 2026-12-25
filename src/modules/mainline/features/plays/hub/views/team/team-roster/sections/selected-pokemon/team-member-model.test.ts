@@ -194,6 +194,24 @@ describe("getTeamMemberFacts", () => {
     ).not.toContain("Can Gigantamax");
   });
 
+  it("names a met place picked from the game's list", () => {
+    expect(
+      getTeamMemberFacts(
+        {
+          ...buddy,
+          met_location_id: 88,
+          met_location_label: null,
+          met_location_name: "Viridian Forest",
+        },
+        firstGenerationGame,
+      ).at(-1),
+    ).toEqual({
+      detail: null,
+      label: "Met location",
+      value: "Viridian Forest at Lv. 5",
+    });
+  });
+
   it("keeps the met level when the location is missing", () => {
     expect(
       getTeamMemberFacts(

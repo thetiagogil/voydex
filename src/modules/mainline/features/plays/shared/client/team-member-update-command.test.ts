@@ -16,6 +16,7 @@ vi.mock(
       heldItems: [],
       moves: [{ id: 3 }, { id: 4 }],
       natures: [],
+      places: [{ found: null, id: 88, name: "Viridian Forest" }],
       teraTypes: [],
     }),
   }),
@@ -41,7 +42,12 @@ const createFakeClient = (
   const tableWrites: string[] = [];
   const reads: Record<string, Result> = {
     mainline_play_pokemon: {
-      data: { ability_id: null, held_item_id: null, nature_id: null },
+      data: {
+        ability_id: null,
+        held_item_id: null,
+        met_location_id: null,
+        nature_id: null,
+      },
       error: null,
     },
     mainline_play_pokemon_moves: {
@@ -102,6 +108,7 @@ const input: UpdateMainlinePlayPokemonInput = {
   level: 30,
   metLevel: null,
   metLocation: null,
+  metLocationId: null,
   moveIds: [3, 4, 1],
   natureId: null,
   nickname: "Hoot",
@@ -140,6 +147,7 @@ describe("updatePlayPokemon", () => {
           p_is_shiny: true,
           p_level: 30,
           p_met_level: undefined,
+          p_met_location_id: undefined,
           p_met_location_label: undefined,
           p_move_ids: [3, 4, 1],
           p_nature_id: undefined,
@@ -175,6 +183,56 @@ describe("updatePlayPokemon", () => {
       }),
     ).rejects.toThrow("It can't learn that move in this game.");
     expect(rpcCalls).toEqual([]);
+  });
+
+  it("saves a met place of the game by its id", async () => {
+    const { client, rpcCalls } = createFakeClient({ data: [], error: null });
+
+    await updatePlayPokemon(client, {
+      ...target,
+      input: { ...input, metLocationId: 88 },
+    });
+
+    expect(rpcCalls[0]?.args).toMatchObject({
+      p_met_location_id: 88,
+      p_met_location_label: undefined,
+    });
+  });
+
+  it("refuses a met place the game doesn't have before writing", async () => {
+    const { client, rpcCalls } = createFakeClient({ data: [], error: null });
+
+    await expect(
+      updatePlayPokemon(client, {
+        ...target,
+        input: { ...input, metLocationId: 501 },
+      }),
+    ).rejects.toThrow("That place isn't in this game.");
+    expect(rpcCalls).toEqual([]);
+  });
+
+  it("keeps a met place it already has, though the list lacks it", async () => {
+    const { client, rpcCalls } = createFakeClient(
+      { data: [], error: null },
+      {
+        mainline_play_pokemon: {
+          data: {
+            ability_id: null,
+            held_item_id: null,
+            met_location_id: 501,
+            nature_id: null,
+          },
+          error: null,
+        },
+      },
+    );
+
+    await updatePlayPokemon(client, {
+      ...target,
+      input: { ...input, metLocationId: 501 },
+    });
+
+    expect(rpcCalls).toHaveLength(1);
   });
 
   it.each([

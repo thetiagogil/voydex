@@ -10,7 +10,7 @@ export const emptyPokemonFieldValues: PokemonFieldValues = {
   isShiny: false,
   level: "",
   metLevel: "",
-  metLocation: "",
+  metLocation: ["", ""],
   moveIds: ["", "", "", ""],
   natureId: "",
   nickname: "",
