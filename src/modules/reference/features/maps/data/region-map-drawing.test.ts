@@ -115,7 +115,7 @@ describe("two drawings side by side", () => {
 describe("getMapReadingWidth", () => {
   it("draws a map 640px wide at least, and wider for more squares across", () => {
     expect(getMapReadingWidth(kantoMap)).toBe(640);
-    expect(getMapReadingWidth(hoennMap)).toBe(700);
+    expect(getMapReadingWidth(hoennMap)).toBe(788);
   });
 });
 
