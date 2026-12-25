@@ -83,10 +83,13 @@ regions (the Johto games reach Kanto) has them side by side on one map,
 joined by the road between them (Route 27 runs from New Bark Town into
 Kanto), with a switch on the map's corner that slides from one to the other:
 the map opens on the region you are in, and a milestone opened from the
-badge row slides to its region. The drawing shows a badge or the League as a
-mark in a white pill on its town, and nothing else of the story: a rival or
-a boss is in its place's tip, its panel and the list, and a choice or a
-legendary you may skip is in the list only.
+badge row slides to its region. A town is a small round picture (buildings
+for a city, houses for the rest), blue once you've passed it. The Milestones
+button on the map's corner, off at first and kept on the device, puts the
+story on the drawing: each place's milestones as marks in a white pill, a
+badge or the League a little bigger than a rival or a boss (a choice or a
+legendary you may skip is in the list only). Off, a place's tip, its panel
+and the list still name them.
 Names are off at first, so only where you are, the open place and a lit one
 are named; the Names button on the map's corner shows every name, and the
 device remembers it. Pointing at a place shows a tip with its name, how many

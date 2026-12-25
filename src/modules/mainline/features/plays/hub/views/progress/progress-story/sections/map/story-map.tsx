@@ -110,13 +110,14 @@ const StoryMapPlaceTip = ({
 
 /*
  * Story on its region's map (#109): the same journey as the list, drawn
- * where it happens. A town wears its badge as a mark, and the League its
- * crown. A rival or a boss stays off the drawing: its place's tip names it,
- * and the place's panel and the list open it (a choice or a legendary you
- * may skip is in the list only). The roads and places you've passed are blue, and
- * your partner stands where you are. A road, a town or a cave opens as it
- * does from the list, and so does a mark. The open town shows what is
- * inside it (its tower, its Safari Zone) as small tags that open too.
+ * where it happens. Each town is a small picture, the roads and places
+ * you've passed are blue, and your partner stands where you are. The
+ * Milestones button puts what happens on the map: a badge on its town and
+ * the League's crown at full size, a rival or a boss smaller beside them
+ * (a choice or a legendary you may skip is in the list only). Off, a
+ * place's tip still names them. A road, a town or a cave opens as it does
+ * from the list, and so does a mark. The open town shows what is inside it
+ * (its tower, its Safari Zone) as small tags that open too.
  */
 export const StoryMap = ({
   here,
@@ -160,32 +161,28 @@ export const StoryMap = ({
 
     return {
       id: getStoryMapPlaceId(drawn.slug),
-      marks: drawn.milestones
-        .filter(isStoryMapTopMilestone)
-        .map((milestone) => {
-          const isNext = milestone.id === nextMilestoneId;
+      marks: drawn.milestones.map((milestone) => {
+        const isNext = milestone.id === nextMilestoneId;
 
-          return {
-            id: getStoryMapStopId(milestone.id),
-            key: String(milestone.id),
-            label: getMarkLabel(milestone, isNext),
-            node: (
-              <MilestoneMarker
-                ahead="art"
-                badge={milestone.badge}
-                sequence={milestone.sequence}
-                size="md"
-                state={
-                  milestone.isCompleted ? "done" : isNext ? "next" : "todo"
-                }
-                subject={milestone.subject}
-                typeSlug={milestone.typeSlug}
-              />
-            ),
-            onSelect: () => onMilestoneSelect(milestone),
-            selected: milestone.id === selectedMilestoneId,
-          };
-        }),
+        return {
+          id: getStoryMapStopId(milestone.id),
+          key: String(milestone.id),
+          label: getMarkLabel(milestone, isNext),
+          node: (
+            <MilestoneMarker
+              ahead="art"
+              badge={milestone.badge}
+              sequence={milestone.sequence}
+              size={isStoryMapTopMilestone(milestone) ? "md" : "sm"}
+              state={milestone.isCompleted ? "done" : isNext ? "next" : "todo"}
+              subject={milestone.subject}
+              typeSlug={milestone.typeSlug}
+            />
+          ),
+          onSelect: () => onMilestoneSelect(milestone),
+          selected: milestone.id === selectedMilestoneId,
+        };
+      }),
       name: drawn.place.name,
       slug: drawn.slug,
       tags: inner.map(({ entry, place }) => ({
@@ -214,6 +211,7 @@ export const StoryMap = ({
       }
       label={`${storyMap.map.name} map`}
       map={storyMap.map}
+      marksName="Milestones"
       onPlaceSelect={(slug) => {
         const drawn = bySlug.get(slug);
 

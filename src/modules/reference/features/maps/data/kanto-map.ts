@@ -1,14 +1,5 @@
-import type { MapPoint, MapRoad, RegionMap } from "../types";
-
-/* A small round island round a point. */
-const isle = (x: number, y: number, a: number, b: number): MapRoad => [
-  [x - a, y],
-  [x - a * 0.6, y - b],
-  [x + a * 0.5, y - b * 1.1],
-  [x + a, y],
-  [x + a * 0.6, y + b],
-  [x - a * 0.5, y + b * 0.9],
-];
+import type { MapPoint, RegionMap } from "../types";
+import { kantoJohtoCoast, toKantoSquare } from "./kanto-johto-coast";
 
 const pallet: MapPoint = [3.17, 8.24];
 const viridian: MapPoint = [3.17, 5.25];
@@ -31,79 +22,23 @@ const saffronEast: MapPoint = [15.3, 3.25];
 
 /*
  * Kanto, as Red, Blue, Yellow and the Let's Go games walk it. Towns and
- * routes sit on the squares of the game's own region map. A few places off
- * the roads (Cerulean Cave, the Power Plant, Victory Road, Indigo Plateau)
- * are moved a little so their names have room. The Sevii Islands are not
- * on it, so FireRed and LeafGreen get no map yet.
+ * routes sit on the squares of the game's own region map, and the coast is
+ * traced from it, at its real proportions. A few places off the roads
+ * (Cerulean Cave, the Power Plant, Victory Road, Indigo Plateau) are moved
+ * a little so their names have room. The Sevii Islands are not on it, so
+ * FireRed and LeafGreen get no map yet.
  */
 export const kantoMap: RegionMap = {
-  frame: [-3.18, -3.54, 21.78, 13.46],
+  frame: [-1.9, -3.7, 20.4, 14.32],
   hills: [
     [5.4, -1.5, 1],
     [6.9, -2.3, 0.8],
     [9.6, -2.2, 0.9],
     [1.6, -1.9, 0.9],
-    [-0.9, 3.4, 0.9],
     [15.4, 1.6, 0.9],
     [1.5, 3.3, 0.7],
   ],
-  land: [
-    [
-      [-4, -6],
-      [14.1, -6],
-      [14.05, -4.2],
-      [13.9, -3.2],
-      [15.8, -2.7],
-      [16.3, -1.7],
-      [18.0, -1.3],
-      [18.9, -0.4],
-      [19.4, 0.8],
-      [19.4, 1.9],
-      [18.5, 2.7],
-      [18.1, 3.5],
-      [19.0, 4.2],
-      [18.9, 4.9],
-      [17.9, 5.2],
-      [17.6, 6.0],
-      [17.5, 6.85],
-      [17.3, 8.4],
-      [17.3, 9.4],
-      [16.2, 10.1],
-      [15.25, 10.45],
-      [13.55, 10.45],
-      [11.86, 10.65],
-      [10.6, 10.45],
-      [9.74, 9.93],
-      [10.63, 9.4],
-      [10.9, 8.0],
-      [11.86, 7.5],
-      [12.5, 6.65],
-      [12.5, 5.2],
-      [12.0, 4.4],
-      [10.7, 4.3],
-      [10.1, 4.8],
-      [9.55, 5.35],
-      [8.6, 4.6],
-      [6.77, 4.1],
-      [5.5, 4.45],
-      [4.3, 5.2],
-      [4.2, 6.0],
-      [4.87, 7.4],
-      [4.3, 8.35],
-      [4.13, 9.2],
-      [3.39, 9.7],
-      [2.54, 9.6],
-      [2.4, 8.55],
-      [2.3, 6.9],
-      [1.8, 6.45],
-      [1.27, 7.7],
-      [0.95, 9.4],
-      [-0.85, 9.8],
-      [-4, 9.9],
-    ],
-    isle(3.17, 11.3, 1.5, 0.95),
-    isle(6.82, 11.25, 1.05, 0.6),
-  ],
+  land: kantoJohtoCoast.map((coast) => coast.map(toKantoSquare)),
   name: "Kanto",
   places: {
     "kanto-pallet-town": { at: pallet, kind: "town", name: "Pallet Town" },
@@ -425,15 +360,16 @@ export const kantoMap: RegionMap = {
   ],
   versionGroupSlugs: ["rb", "yellow", "lgpe"],
   waves: [
-    [8.6, 6.4],
-    [9.2, 8.0],
-    [8.0, 10.3],
-    [14.6, 11.6],
-    [18.9, 7.5],
-    [17.6, -2.3],
-    [0.6, 11.3],
-    [19.2, 10.6],
-    [5.2, 6.9],
-    [1.7, 8.4],
+    [7.1, 5.7],
+    [8.6, 7.5],
+    [5.1, 9.7],
+    [7.9, 13.3],
+    [11.9, 12.1],
+    [16.3, 12.1],
+    [19.1, 9.7],
+    [19.1, 6.1],
+    [19.1, -2.7],
+    [-0.9, 13.3],
+    [3.9, 13.3],
   ],
 };

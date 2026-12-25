@@ -8,6 +8,7 @@ import {
   getDrawnMapPlace,
   getMapAreaIndex,
   getMapPlaceAnchor,
+  getMapSheet,
 } from "./region-map-drawing";
 import { hoennEmeraldMap, hoennMap } from "./hoenn-map";
 import { kantoMap } from "./kanto-map";
@@ -443,6 +444,20 @@ describe("regionMaps", () => {
           expect(getDrawnMapPlace(map, slug)?.slug, slug).toBe(place.inside);
         }
       }
+    },
+  );
+
+  /* A frame of another shape would stretch the land (Kanto was 19% too tall). */
+  it.each(pages)(
+    "%s is drawn at its real proportions, its squares square",
+    (_name, map) => {
+      const [left, top, right, bottom] = map.frame;
+      const sheet = getMapSheet(map);
+
+      expect((right - left) / (bottom - top)).toBeCloseTo(
+        sheet.width / sheet.height,
+        2,
+      );
     },
   );
 

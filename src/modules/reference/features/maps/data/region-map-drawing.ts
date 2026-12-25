@@ -8,8 +8,8 @@ import type {
 
 /*
  * Every region map is drawn on the same sheet, in these units, and scaled
- * to the room it gets. A square of the game's map is wider than it is tall
- * here, so a town's name has room under it.
+ * to the room it gets. A drawing's frame has the sheet's shape, so a square
+ * of the game's map stays square and the land keeps its real proportions.
  */
 export const mapSheet = { height: 640, width: 792 } as const;
 

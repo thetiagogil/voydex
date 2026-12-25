@@ -117,6 +117,13 @@ const share = (value: number, of: number) =>
 /* Whether every name shows, kept on this device for every map. */
 const nameChoices = ["off", "on"] as const;
 
+/* Whether the marks show on their places, kept the same way. */
+const markChoices = ["off", "on"] as const;
+
+/* A town's picture: tall buildings for a city, houses for the rest. */
+const getTownIcon = (name: string) =>
+  name.endsWith(" City") ? appIcons.places.city : appIcons.places.town;
+
 /* A move of the map you watch, or at once for someone who asked for less motion. */
 const getGlide = (): ScrollBehavior =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -197,12 +204,19 @@ const PlaceBox = ({
  * are, the open place and the lit ones wear theirs. The Names button shows
  * every name, and the device remembers it for every map. A place with a
  * `tip` shows that card under the pointer and on focus.
+ *
+ * A town is a round picture of a city or of houses, blue once you've been
+ * there. With `marksName` ("Milestones") a second button stands by Names:
+ * off at first, it puts each place's marks on the map in place of its
+ * picture, and the device remembers it too. With no `marksName` the marks
+ * always show.
  */
 export const RegionMap = ({
   here = null,
   label,
   litSlugs = null,
   map,
+  marksName,
   notice,
   onPlaceSelect,
   opensSheet = false,
@@ -217,6 +231,8 @@ export const RegionMap = ({
   label: string;
   litSlugs?: ReadonlySet<string> | null;
   map: RegionMapData;
+  /* What its marks are called, on the button that shows them: "Milestones". */
+  marksName?: string;
   /* Stands on the map's top corner: what the lit places are, and its way out. */
   notice?: ReactNode;
   onPlaceSelect: (slug: string) => void;
@@ -247,6 +263,11 @@ export const RegionMap = ({
     nameChoices,
   );
   const namesOn = namesChoice === "on";
+  const [marksChoice, chooseMarks] = useStoredChoice(
+    "voydex-map-marks",
+    markChoices,
+  );
+  const marksOn = !marksName || marksChoice === "on";
   const lit = litSlugs?.size ? litSlugs : null;
   const sheet = getMapSheet(map);
   const areas = map.areas ?? [];
@@ -465,7 +486,7 @@ export const RegionMap = ({
   });
 
   return (
-    <div data-slot="region-map" className="relative min-w-0">
+    <div data-slot="region-map" className="@container/map relative min-w-0">
       <div
         ref={viewport}
         role="group"
@@ -705,12 +726,15 @@ export const RegionMap = ({
             const pale = lit !== null && !isLit;
             const paleClassName = pale && "opacity-55 grayscale";
             const anchor = getMapPlaceAnchor(place);
-            const marks = view.marks ?? [];
+            const marks = marksOn ? (view.marks ?? []) : [];
             const tags = view.tags ?? [];
             const isRoad = place.kind === "route" || place.kind === "tunnel";
-            /* Where its name stands from its dot or pill. */
+            /*
+             * Where its name stands from its dot or pill. You stand over the
+             * place you are at, so its name goes under it.
+             */
             const nameSide =
-              place.label === "above"
+              place.label === "above" && hereAt?.slug !== view.slug
                 ? "bottom-full left-1/2 mb-1 -translate-x-1/2"
                 : place.label === "right"
                   ? "top-1/2 left-full ml-1.5 -translate-y-1/2"
@@ -756,22 +780,37 @@ export const RegionMap = ({
                 )}
               </span>
             );
-            /* A town's or a cave's dot: filled once you've been there. */
-            const dot = (
-              <span
-                className={cn(
-                  "relative rounded-full transition-[scale,opacity] duration-150 group-hover/place:scale-125",
-                  paleClassName,
-                  place.kind === "town" ? "size-4.5" : "size-3.5",
-                  view.walked
-                    ? "bg-progress inset-ring-surface inset-ring-2"
-                    : "bg-surface inset-ring-dash inset-ring-[3px]",
-                  selected && "outline-action outline-[3px] outline-offset-2",
-                )}
-              >
-                {glow}
-              </span>
-            );
+            /* A town's picture or a cave's dot: filled once you've been there. */
+            const dot =
+              place.kind === "town" ? (
+                <span
+                  data-map-town={view.slug}
+                  className={cn(
+                    "bubble relative grid size-6.5 place-items-center rounded-full transition-[scale,opacity] duration-150 group-hover/place:scale-115",
+                    paleClassName,
+                    view.walked
+                      ? "bg-progress text-white"
+                      : "bg-surface text-ink-3",
+                    selected && "outline-action outline-[3px] outline-offset-2",
+                  )}
+                >
+                  <AppIcon icon={getTownIcon(place.name)} size="sm" />
+                  {glow}
+                </span>
+              ) : (
+                <span
+                  className={cn(
+                    "relative size-3.5 rounded-full transition-[scale,opacity] duration-150 group-hover/place:scale-125",
+                    paleClassName,
+                    view.walked
+                      ? "bg-progress inset-ring-surface inset-ring-2"
+                      : "bg-surface inset-ring-dash inset-ring-[3px]",
+                    selected && "outline-action outline-[3px] outline-offset-2",
+                  )}
+                >
+                  {glow}
+                </span>
+              );
 
             const roadButton =
               box && !view.plain ? (
@@ -974,7 +1013,14 @@ export const RegionMap = ({
       </div>
 
       {areas.length > 1 || notice ? (
-        <div className="absolute top-3 left-3 z-10 flex max-w-[calc(100%-6.5rem)] flex-col items-start gap-2">
+        <div
+          className={cn(
+            "absolute top-3 left-3 z-10 flex flex-col items-start gap-2",
+            marksName
+              ? "max-w-[calc(100%-8.5rem)]"
+              : "max-w-[calc(100%-6.5rem)]",
+          )}
+        >
           {areas.length > 1 ? (
             <SegmentedControl
               ariaLabel={`${label}, its regions`}
@@ -994,15 +1040,27 @@ export const RegionMap = ({
         </div>
       ) : null}
 
-      <Button
-        type="button"
-        variant="secondary"
-        aria-pressed={namesOn}
-        onClick={() => chooseNames(namesOn ? "off" : "on")}
-        className="absolute top-3 right-3 z-10"
-      >
-        Names
-      </Button>
+      {/* Side by side, or one under the other where the map is a phone's width. */}
+      <div className="absolute top-3 right-3 z-10 flex flex-col items-end gap-2 @md/map:flex-row">
+        {marksName ? (
+          <Button
+            type="button"
+            variant="secondary"
+            aria-pressed={marksOn}
+            onClick={() => chooseMarks(marksOn ? "off" : "on")}
+          >
+            {marksName}
+          </Button>
+        ) : null}
+        <Button
+          type="button"
+          variant="secondary"
+          aria-pressed={namesOn}
+          onClick={() => chooseNames(namesOn ? "off" : "on")}
+        >
+          Names
+        </Button>
+      </div>
 
       {canMove && here && herePoint ? (
         <Button

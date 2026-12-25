@@ -2,6 +2,7 @@
 
 import { useId, useState } from "react";
 
+import { MilestoneMarker } from "@/modules/mainline/features/plays/shared/components/milestone-marker";
 import { GameCover } from "@/modules/reference/features/games/components/game-cover";
 import { GameOptionCover } from "@/modules/reference/features/games/components/game-option-cover";
 import {
@@ -936,8 +937,33 @@ const mapWalked = new Set([
   "kanto-viridian-city",
   "kanto-viridian-forest",
 ]);
+/* What happens in two towns: the Milestones button puts it on the map. */
+const mapMarks: Record<string, { name: string; sequence: number }> = {
+  "kanto-pewter-city": { name: "Boulder Badge", sequence: 1 },
+  "kanto-vermilion-city": { name: "Thunder Badge", sequence: 3 },
+};
 const mapPlaces: RegionMapPlaceView[] = getRegionMapPlaceNames(kantoMap).map(
   ({ name, slug }) => ({
+    marks: mapMarks[slug]
+      ? [
+          {
+            key: slug,
+            label: `${mapMarks[slug].name}, ${
+              mapWalked.has(slug) ? "recorded" : "your next objective"
+            }`,
+            node: (
+              <MilestoneMarker
+                badge={null}
+                sequence={mapMarks[slug].sequence}
+                state={mapWalked.has(slug) ? "done" : "next"}
+                typeSlug="gym"
+              />
+            ),
+            onSelect: () => {},
+            selected: false,
+          },
+        ]
+      : undefined,
     name,
     slug,
     tip: (
@@ -993,13 +1019,14 @@ const RegionMapSample = () => {
     <>
       <Specimen
         label="a journey"
-        note="Walked roads are blue, the open one red with its name, and your partner stands where you are. Names are off until the Names button turns them on, and a place's tip shows under the pointer. In less room it opens on you and drags."
+        note="Walked roads are blue, the open one red with its name, and your partner stands where you are. A town is a picture of a city or of houses. Names are off until the Names button turns them on, the Milestones button puts the marks on their places, and a place's tip shows under the pointer. In less room it opens on you and drags."
       >
         <div className="w-full min-w-0">
           <RegionMap
             here={here}
             label="Kanto map"
             map={kantoMap}
+            marksName="Milestones"
             onPlaceSelect={setSelectedSlug}
             places={mapPlaces}
             selectedSlug={selectedSlug}

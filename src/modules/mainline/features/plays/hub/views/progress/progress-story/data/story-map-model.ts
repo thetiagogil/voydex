@@ -47,7 +47,7 @@ export type StoryMap = {
   slugByPlaceId: ReadonlyMap<number, string>;
 };
 
-/* A badge or the League: the only moments the map draws as marks. */
+/* A badge or the League: the moments the map draws at full size. */
 export const isStoryMapTopMilestone = (milestone: StoryMilestone) =>
   milestone.badge !== null || milestone.typeSlug === "champion";
 

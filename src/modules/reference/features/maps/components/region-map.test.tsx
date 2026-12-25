@@ -206,6 +206,43 @@ describe("RegionMap", () => {
     });
   });
 
+  describe("towns and marks", () => {
+    const towns: RegionMapData = {
+      ...map,
+      places: {
+        city: { at: [2, 2], kind: "town", name: "Big City" },
+        town: { at: [6, 6], kind: "town", name: "Small Town" },
+      },
+    };
+    const views: RegionMapPlaceView[] = [
+      { name: "Big City", slug: "city", walked: false },
+      { name: "Small Town", slug: "town", walked: true },
+    ];
+
+    it("draws a city as buildings and a town as houses", () => {
+      const markup = render({ map: towns }, views);
+
+      expect(markup).toMatch(/data-map-town="city"[^>]*>\s*<svg[^>]*building/);
+      expect(markup).toMatch(/data-map-town="town"[^>]*>\s*<svg[^>]*houses/);
+    });
+
+    it("shows a place's marks with no button for them", () => {
+      const markup = render();
+
+      expect(markup).toContain('aria-label="First Badge, recorded"');
+      expect(markup).not.toContain("data-map-town");
+      expect(markup).not.toContain(">Milestones<");
+    });
+
+    it("keeps the marks off the map until their button is on", () => {
+      const markup = render({ marksName: "Milestones" });
+
+      expect(markup).not.toContain('aria-label="First Badge, recorded"');
+      expect(markup).toContain('data-map-town="town"');
+      expect(markup).toMatch(/aria-pressed="false"[^>]*>Milestones</);
+    });
+  });
+
   it("keeps a place with a tip a button", () => {
     const markup = render({}, [
       { ...places[0], tip: <b>About the town</b> },

@@ -6,10 +6,11 @@ import type {
   RegionMapPlace,
 } from "../types";
 import { kantoMap } from "./kanto-map";
-import { getUnjoinedPoint, joinMapDrawings } from "./region-map-drawing";
+import { kantoJohtoCoast, toKantoSquare } from "./kanto-johto-coast";
+import { joinMapDrawings } from "./region-map-drawing";
 
-/* A small round island round a point. */
-const isle = (x: number, y: number, a: number, b: number): MapRoad => [
+/* A small round lake round a point. */
+const pond = (x: number, y: number, a: number, b: number): MapRoad => [
   [x - a, y],
   [x - a * 0.6, y - b],
   [x + a * 0.5, y - b * 1.1],
@@ -19,138 +20,86 @@ const isle = (x: number, y: number, a: number, b: number): MapRoad => [
 ];
 
 /*
- * Towns and roads stand on the squares of the games' own map of Johto
- * (HeartGold and SoulSilver's, which has Gold's places where Gold has them).
- * One row holds Ecruteak City, Mahogany Town and Blackthorn City, and one
- * holds Olivine City, the National Park and Violet City, as the game draws
- * them a square apart at most.
+ * Towns and roads stand where the regions' own map has them, on the land
+ * traced from it. One row holds Ecruteak City, Mahogany Town and Blackthorn
+ * City, one holds the National Park and Violet City, one holds Cherrygrove
+ * City and New Bark Town, and one holds Ilex Forest, Azalea Town and Union
+ * Cave.
  */
-const northRow = 7.5;
-const midRow = 10.8;
-const southRow = 16.1;
-const coastRow = 18.5;
+const northRow = 7.6;
+const midRow = 10.5;
+const southRow = 17.45;
+const coastRow = 20.35;
 
-const newBark: MapPoint = [24.4, southRow];
-const cherrygrove: MapPoint = [19.6, southRow];
-const violet: MapPoint = [16.4, midRow];
-const azalea: MapPoint = [14.4, coastRow];
-const goldenrod: MapPoint = [12.5, 14.4];
-const ecruteak: MapPoint = [13.7, northRow];
-const olivine: MapPoint = [9.6, midRow];
-const cianwood: MapPoint = [5.5, 14.6];
-const mahogany: MapPoint = [18.5, northRow];
-const blackthorn: MapPoint = [23.2, northRow];
+const newBark: MapPoint = [26.2, southRow];
+const cherrygrove: MapPoint = [20.75, southRow];
+const violet: MapPoint = [18.4, midRow];
+const azalea: MapPoint = [15.8, coastRow];
+const goldenrod: MapPoint = [13.15, 15.0];
+const ecruteak: MapPoint = [15.6, northRow];
+const olivine: MapPoint = [8.7, 9.5];
+const cianwood: MapPoint = [6.8, 16.1];
+const mahogany: MapPoint = [21.2, northRow];
+const blackthorn: MapPoint = [25.2, northRow];
 
-const unionCave: MapPoint = [16.4, 15.3];
-const ilexForest: MapPoint = [12.5, 17.4];
-const nationalPark: MapPoint = [12.5, midRow];
-const lakeOfRage: MapPoint = [18.5, 3.7];
-const whirlIslands: MapPoint = [7.6, 14.6];
-const safariZone: MapPoint = [2.8, 11.9];
+const unionCave: MapPoint = [18.4, coastRow];
+const ilexForest: MapPoint = [13.15, coastRow];
+const nationalPark: MapPoint = [13.15, midRow];
+const lakeOfRage: MapPoint = [21.2, 3.4];
+const whirlIslands: MapPoint = [8.7, 14.6];
+const safariZone: MapPoint = [4.0, 14.9];
 
 /*
- * Johto's land: mountains across the north and the east, the bay of
- * Olivine City with the Whirl Islands, Cianwood City's land beyond it, the
- * point that holds Azalea Town, and the bay of Cherrygrove City. East of
- * New Bark Town it runs on into Kanto.
+ * Johto's sheet of the land it shares with Kanto. Kanto's sheet starts
+ * where this one ends, just east of New Bark Town, so the two are one map.
  */
-const mainland: MapRoad = [
-  [-3, -3],
-  [28.2, -3],
-  [28.2, 16.9],
-  [26.6, 17.2],
-  [25.4, 17.3],
-  [24.3, 17.8],
-  [23.4, 18.6],
-  [22.5, 18.7],
-  [21.6, 17.9],
-  [20.8, 17.2],
-  [19.8, 17.0],
-  [18.6, 17.1],
-  [17.8, 17.5],
-  [17.6, 18.4],
-  [17.3, 19.3],
-  [16.5, 20.1],
-  [15.2, 20.5],
-  [13.6, 20.3],
-  [12.2, 19.8],
-  [11.2, 18.6],
-  [10.6, 17.0],
-  [10.2, 15.6],
-  [10.0, 14.0],
-  [9.4, 12.9],
-  [8.8, 12.1],
-  [8.6, 11.0],
-  [8.3, 10.0],
-  [7.2, 9.3],
-  [5.2, 9.1],
-  [2.6, 9.4],
-  [0.6, 9.9],
-  [-3, 10.2],
-];
-
-/* Cianwood City's land, west of the bay. */
-const westLand: MapRoad = [
-  [-3, 11.0],
-  [1.4, 10.8],
-  [3.6, 10.7],
-  [4.9, 11.6],
-  [6.0, 12.6],
-  [6.5, 13.9],
-  [6.5, 15.3],
-  [5.9, 16.4],
-  [4.6, 17.0],
-  [2.4, 17.2],
-  [0.2, 17.0],
-  [-3, 16.8],
-];
+const johtoEdge = 28.2;
+const sheetWidth = 31;
+const sheetTop = 0;
+const sheetBottom = 25.05;
 
 const johto = {
-  frame: [0.4, 1.4, 27.4, 21.2],
+  frame: [johtoEdge - sheetWidth, sheetTop, johtoEdge, sheetBottom],
   hills: [
-    [15.6, 5.0, 1],
-    [17.0, 4.2, 0.8],
-    [21.0, 5.2, 1],
-    [22.2, 4.3, 0.8],
-    [25.4, 5.6, 0.9],
-    [25.2, 10.6, 1],
-    [21.0, 12.6, 0.8],
-    [10.6, 5.2, 0.9],
-    [7.0, 6.0, 0.8],
-    [3.6, 6.6, 0.9],
-    [2.0, 14.6, 0.7],
+    [10.0, 5.6, 1],
+    [7.2, 6.2, 0.8],
+    [12.6, 4.4, 0.8],
+    [18.4, 5.2, 0.9],
+    [22.9, 5.4, 0.9],
+    [27.2, 6.4, 1],
+    [27.4, 10.8, 0.9],
+    [22.8, 13.6, 0.8],
+    [3.0, 4.6, 0.9],
   ],
-  land: [
-    mainland,
-    westLand,
-    isle(7.9, 13.9, 0.45, 0.32),
-    isle(8.3, 15.1, 0.4, 0.3),
-    isle(7.0, 15.5, 0.4, 0.3),
-  ],
+  /* The Lake of Rage. */
+  lakes: [pond(21.5, 2.2, 1.4, 0.8)],
+  land: kantoJohtoCoast,
   name: "Johto",
   trees: [
-    [11.4, 17.4],
-    [11.9, 16.9],
-    [13.4, 17.2],
-    [14.6, 13.4],
-    [15.0, 14.0],
-    [18.0, 13.4],
-    [20.8, 14.6],
-    [11.0, 9.0],
-    [15.2, 9.2],
-    [20.2, 9.4],
-    [3.6, 12.9],
+    [10.6, 9.0],
+    [16.2, 16.6],
+    [15.0, 18.4],
+    [19.8, 13.0],
+    [22.4, 15.4],
+    [22.8, 19.0],
+    [17.0, 9.0],
+    [19.8, 9.0],
+    [4.2, 17.6],
+    [23.4, 9.4],
   ],
   waves: [
-    [3.0, 10.0],
-    [7.4, 11.9],
-    [8.4, 17.4],
-    [5.6, 19.0],
-    [19.0, 19.6],
-    [22.6, 20.4],
-    [10.4, 20.4],
-    [1.6, 19.4],
-    [25.8, 19.2],
+    [1.0, 11.6],
+    [4.2, 11.8],
+    [10.6, 13.2],
+    [10.0, 17.8],
+    [2.0, 21.4],
+    [8.0, 22.0],
+    [13.0, 23.6],
+    [19.6, 22.8],
+    [24.6, 22.2],
+    [-1.6, 16.0],
+    [26.8, 20.8],
+    [-1.4, 8.8],
   ],
 } satisfies Omit<RegionMapDrawing, "places">;
 
@@ -162,8 +111,8 @@ const inside = (holder: string): RegionMapPlace => ({
 });
 
 /* Where Route 46 leaves Route 29, and where Route 45 comes down to it. */
-const route46: MapPoint = [22.0, southRow];
-const route45: MapPoint = [22.0, 13.4];
+const route46: MapPoint = [24.3, southRow];
+const route45: MapPoint = [24.3, 13.4];
 
 /* Johto's places, as Gold, Silver and Crystal walk them. */
 const johtoPlaces: Places = {
@@ -183,31 +132,27 @@ const johtoPlaces: Places = {
     kind: "town",
     name: "Cherrygrove City",
   },
+  /* Mr. Pokémon's house is on it: its name has no room beside the road. */
   "johto-route-30": {
     kind: "route",
     name: "Route 30",
-    roads: [[cherrygrove, [19.6, midRow]]],
+    roads: [[cherrygrove, [20.75, midRow]]],
   },
-  "johto-mr-pokemons-house": {
-    at: [19.6, 13.4],
-    kind: "spot",
-    label: "right",
-    name: "Mr. Pokémon's House",
-  },
+  "johto-mr-pokemons-house": inside("johto-route-30"),
   "johto-route-31": {
     kind: "route",
     name: "Route 31",
-    roads: [[[19.6, midRow], violet]],
+    roads: [[[20.75, midRow], violet]],
   },
   "johto-dark-cave": {
-    at: [21.0, midRow],
+    at: [22.6, midRow],
     kind: "spot",
     label: "above",
     name: "Dark Cave",
     roads: [
       [
-        [19.6, midRow],
-        [21.0, midRow],
+        [20.75, midRow],
+        [22.6, midRow],
       ],
     ],
   },
@@ -225,13 +170,13 @@ const johtoPlaces: Places = {
     roads: [[violet, unionCave]],
   },
   "johto-ruins-of-alph": {
-    at: [14.7, 12.4],
+    at: [16.4, 12.8],
     kind: "spot",
     name: "Ruins of Alph",
     roads: [
       [
-        [16.4, 12.4],
-        [14.7, 12.4],
+        [18.4, 12.8],
+        [16.4, 12.8],
       ],
     ],
   },
@@ -244,7 +189,7 @@ const johtoPlaces: Places = {
   "johto-route-33": {
     kind: "route",
     name: "Route 33",
-    roads: [[unionCave, [16.4, coastRow], azalea]],
+    roads: [[unionCave, azalea]],
   },
   "johto-azalea-town": { at: azalea, kind: "town", name: "Azalea Town" },
   "johto-slowpoke-well": inside("johto-azalea-town"),
@@ -252,9 +197,8 @@ const johtoPlaces: Places = {
   "johto-ilex-forest": {
     at: ilexForest,
     kind: "spot",
-    label: "right",
     name: "Ilex Forest",
-    roads: [[azalea, [12.5, coastRow], ilexForest]],
+    roads: [[azalea, ilexForest]],
   },
   "johto-route-34": {
     kind: "route",
@@ -290,7 +234,7 @@ const johtoPlaces: Places = {
   "johto-route-37": {
     kind: "route",
     name: "Route 37",
-    roads: [[[13.7, midRow], ecruteak]],
+    roads: [[[15.6, midRow], ecruteak]],
   },
   "johto-ecruteak-city": {
     at: ecruteak,
@@ -304,12 +248,12 @@ const johtoPlaces: Places = {
   "johto-route-38": {
     kind: "route",
     name: "Route 38",
-    roads: [[ecruteak, [9.6, northRow]]],
+    roads: [[ecruteak, [8.7, northRow]]],
   },
   "johto-route-39": {
     kind: "route",
     name: "Route 39",
-    roads: [[[9.6, northRow], olivine]],
+    roads: [[[8.7, northRow], olivine]],
   },
   "johto-olivine-city": {
     at: olivine,
@@ -322,12 +266,12 @@ const johtoPlaces: Places = {
   "johto-route-40": {
     kind: "route",
     name: "Route 40",
-    roads: [[olivine, [7.6, midRow], [7.6, 12.8]]],
+    roads: [[olivine, [8.7, 13.0]]],
   },
   "johto-route-41": {
     kind: "route",
     name: "Route 41",
-    roads: [[[7.6, 12.8], whirlIslands, cianwood]],
+    roads: [[[8.7, 13.0], [8.7, 16.1], cianwood]],
   },
   "johto-whirl-islands": {
     at: whirlIslands,
@@ -347,7 +291,7 @@ const johtoPlaces: Places = {
     roads: [[ecruteak, mahogany]],
   },
   "johto-mt-mortar": {
-    at: [16.1, northRow],
+    at: [18.4, northRow],
     kind: "spot",
     label: "above",
     name: "Mt. Mortar",
@@ -367,18 +311,18 @@ const johtoPlaces: Places = {
   "johto-lake-of-rage": {
     at: lakeOfRage,
     kind: "spot",
-    label: "above",
+    label: "right",
     name: "Lake of Rage",
   },
   "johto-route-44": {
     kind: "route",
     name: "Route 44",
-    roads: [[mahogany, [20.6, northRow]]],
+    roads: [[mahogany, [23.0, northRow]]],
   },
   "johto-ice-path": {
     kind: "tunnel",
     name: "Ice Path",
-    roads: [[[20.6, northRow], blackthorn]],
+    roads: [[[23.0, northRow], blackthorn]],
   },
   "johto-blackthorn-city": {
     at: blackthorn,
@@ -388,16 +332,16 @@ const johtoPlaces: Places = {
   },
   "johto-blackthorn-gym": inside("johto-blackthorn-city"),
   "johto-dragons-den": {
-    at: [23.2, 5.2],
+    at: [25.2, 5.4],
     kind: "spot",
     label: "above",
     name: "Dragon's Den",
-    roads: [[blackthorn, [23.2, 5.2]]],
+    roads: [[blackthorn, [25.2, 5.4]]],
   },
   "johto-route-45": {
     kind: "route",
     name: "Route 45",
-    roads: [[blackthorn, [23.2, 13.4], route45]],
+    roads: [[blackthorn, [25.2, 13.4], route45]],
   },
   "johto-route-46": {
     kind: "route",
@@ -413,7 +357,7 @@ const johtoHgssPlaces: Places = {
   "johto-route-47": {
     kind: "route",
     name: "Route 47",
-    roads: [[cianwood, [2.8, 14.6]]],
+    roads: [[cianwood, [4.0, 16.1]]],
   },
   "johto-cliff-edge-gate": inside("johto-route-47"),
   "johto-cliff-cave": inside("johto-route-47"),
@@ -421,7 +365,7 @@ const johtoHgssPlaces: Places = {
   "johto-route-48": {
     kind: "route",
     name: "Route 48",
-    roads: [[[2.8, 14.6], safariZone]],
+    roads: [[[4.0, 16.1], safariZone]],
   },
   "johto-safari-zone": {
     at: safariZone,
@@ -438,11 +382,10 @@ const indigo: MapPoint = [-0.15, -0.75];
 const mtSilver: MapPoint = [-2.0, 5.25];
 
 /*
- * Where New Bark Town stands on Kanto's own squares, once Kanto is drawn
- * after Johto: Route 27 starts there, so the road runs from one drawing
- * into the other.
+ * New Bark Town in Kanto's own squares: Route 27 starts there, so the road
+ * runs from one sheet onto the other.
  */
-const [newBarkX, seaRoad] = getUnjoinedPoint(johto, kantoMap, newBark);
+const [newBarkX, seaRoad] = toKantoSquare(newBark);
 
 /*
  * What the Johto games add west of Kanto: the way in from New Bark Town
@@ -461,7 +404,7 @@ const kantoWest: Places = {
     ],
   },
   "kanto-tohjo-falls": {
-    at: [-1.8, seaRoad],
+    at: [-2.85, seaRoad],
     kind: "spot",
     label: "above",
     name: "Tohjo Falls",
@@ -522,14 +465,22 @@ const heartGoldLacks = [
   "kanto-underground-path-kanto-routes-7-8",
 ];
 
-/* Kanto as a Johto game walks it: the same drawing, with that game's places. */
+/*
+ * Kanto as a Johto game walks it, with that game's places: the next sheet
+ * of the same land, in Kanto's own squares, so it brings no land of its own.
+ */
+const kantoSheet = [
+  ...toKantoSquare([johtoEdge, sheetTop]),
+  ...toKantoSquare([johtoEdge + sheetWidth, sheetBottom]),
+] as const;
+
 const getKanto = (
   lacks: readonly string[],
   more: Places,
 ): RegionMapDrawing => ({
-  frame: kantoMap.frame,
+  frame: [kantoSheet[0], kantoSheet[1], kantoSheet[2], kantoSheet[3]],
   hills: kantoMap.hills,
-  land: kantoMap.land,
+  land: [],
   name: kantoMap.name,
   places: {
     ...Object.fromEntries(

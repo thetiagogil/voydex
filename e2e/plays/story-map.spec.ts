@@ -57,7 +57,9 @@ test.describe("Story map", () => {
     await expect(map).toBeVisible(forTheAnswer);
   });
 
-  test("opens a badge from its mark on its town", async ({ page }) => {
+  test("shows towns as pictures, and a badge on its town once Milestones is on", async ({
+    page,
+  }) => {
     const playId = await startPlay(page, {
       game: "Pokémon Red, 1996",
       name: uniquePlayName("Map badge run"),
@@ -73,7 +75,19 @@ test.describe("Story map", () => {
       .click();
 
     const map = page.getByRole("group", { name: "Kanto map" });
+    const drawn = page.locator('[data-slot="region-map"]');
 
+    /* A town is a picture until the milestones are asked for. */
+    await expect(
+      drawn.locator('[data-map-town="kanto-pewter-city"]'),
+    ).toHaveCount(1, forTheAnswer);
+    await expect(
+      map.getByRole("button", { name: /^Boulder Badge,/ }),
+    ).toHaveCount(0);
+    await drawn.getByRole("button", { name: "Milestones" }).click();
+    await expect(
+      drawn.locator('[data-map-town="kanto-pewter-city"]'),
+    ).toHaveCount(0);
     await map.getByRole("button", { name: /^Boulder Badge,/ }).click();
 
     await expect(
