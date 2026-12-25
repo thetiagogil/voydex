@@ -66,7 +66,7 @@ const places: [string, (current: boolean) => ReactNode][] = [
 ];
 
 const look =
-  /^(?:h-|text-|font-|border|bg-|rounded-|hover:|transition|py-|after:|max-md:after:)/;
+  /^(?:h-|px-|text-|font-|border|bg-|rounded-|hover:|transition|py-|after:|max-md:after:)/;
 const lookOf = (node: ReactNode) =>
   readTabs(node)[0].classes.filter((name) => look.test(name));
 

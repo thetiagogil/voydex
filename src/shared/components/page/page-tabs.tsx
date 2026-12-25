@@ -85,7 +85,8 @@ export const PageTabMenu = ({
 }) => (
   <NavigationMenuTrigger
     data-control="page-tab"
-    className={getPageTabClassName(current)}
+    /* The trigger spaces its own chevron. */
+    className={cn(getPageTabClassName(current), "gap-0")}
     {...props}
   />
 );
@@ -148,7 +149,8 @@ export const PageTabs = <TValue extends string>({
             data-control="page-tab"
             className={cn(
               getPageTabClassName(current),
-              "max-[340px]:px-2 max-md:flex-auto max-md:px-2.5",
+              /* In rem, as `md` is: a px width would lose to it. */
+              "max-md:flex-auto max-md:px-2.5 max-[21.25rem]:px-2",
             )}
           >
             {label}
