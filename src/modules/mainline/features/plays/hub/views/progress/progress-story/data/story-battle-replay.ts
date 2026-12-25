@@ -318,16 +318,18 @@ export const getReplayNames = (
 
 /*
  * Your win chance in words, to the nearest 5%: the estimate's fights don't
- * tell 71% from 73%, and it stops early once a battle is one-sided.
+ * tell 71% from 73%. Past 90% and under 10% it gives no number, as the
+ * estimate stops early once a battle is that one-sided and can't tell 3%
+ * from 15%.
  */
 export const getChanceWords = (chance: number, who: string) => {
   const percent = Math.round(chance * 20) * 5;
   const verb = who === "You" ? "win" : "wins";
 
-  return percent >= 95
-    ? `${who} ${verb} almost every time`
-    : percent <= 5
-      ? `${who} almost never ${verb}`
+  return percent >= 90
+    ? `${who} nearly always ${verb}`
+    : percent <= 10
+      ? `${who} rarely ${verb}`
       : `${who} ${verb} about ${percent}% of the time`;
 };
 

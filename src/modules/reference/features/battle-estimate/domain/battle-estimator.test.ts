@@ -426,6 +426,33 @@ describe("createBattleEstimator", () => {
       expect(hit("Freeze-Dry")).toMatchObject({ multiplier: null });
     });
 
+    it("calls a double knockout a draw, with both faints told", () => {
+      const bomb = pokemon({
+        ...slaking,
+        abilities: [],
+        formSlug: "bomb",
+        item: null,
+        level: 60,
+        moves: [
+          move("Explosion", {
+            category: "physical",
+            power: 250,
+            typeSlug: "normal",
+          }),
+        ],
+      });
+      const { log, score } = createBattleEstimator(gameOf(4)).replayDuel(
+        player(bomb),
+        boss({ ...grovyle(20), abilities: [] }),
+        1,
+      );
+
+      expect(score).toBe(0.5);
+      expect(
+        log.flatMap((event) => (event.kind === "faint" ? [event.side] : [])),
+      ).toHaveLength(2);
+    });
+
     it("sends their next Pokémon in against yours with the HP it has left", () => {
       const theirs = [boss(slaking), boss({ ...slaking, level: 5 })];
       const yours = [player(grovyle(60))];
@@ -575,5 +602,242 @@ describe("createBattleEstimator", () => {
         uses.slice(1).every(({ damage, failed }) => failed && damage === 0),
       ).toBe(true);
     });
+    it("keeps Fake Out spent when their next Pokémon comes in", () => {
+      const frail = pokemon({
+        baseStats: { ...stats, defense: 20, hp: 20 },
+        formSlug: "frail",
+        level: 3,
+        moves: [
+          move("Tackle", {
+            category: "physical",
+            power: 10,
+            typeSlug: "normal",
+          }),
+        ],
+        types: ["normal"],
+      });
+      const wall = pokemon({
+        ...frail,
+        baseStats: { ...stats, defense: 200, hp: 200 },
+        formSlug: "wall",
+        level: 60,
+      });
+      const { log } = estimator.replayTeam(
+        [player({ ...pawmo, moves: [fakeOut] })],
+        [boss(frail), boss(wall)],
+        1,
+      );
+      const uses = log.flatMap((event) =>
+        event.kind === "move" && event.side === "your" ? [event] : [],
+      );
+
+      /* It knocks the first out with it, and is no longer on its first turn out. */
+      expect(uses[0].damage).toBeGreaterThan(0);
+      expect(log.filter((event) => event.kind === "enter")).toHaveLength(3);
+      expect(uses.length).toBeGreaterThan(1);
+      expect(uses.slice(1).every(({ failed }) => failed)).toBe(true);
+    });
   });
+});
+
+/*
+ * Many battles of mixed Pokémon in every generation and in Legends: Arceus,
+ * each checked against what must hold in any battle.
+ */
+describe("any battle the estimate plays", () => {
+  const stats = (speed: number, bulk = 80) => ({
+    attack: 90,
+    defense: bulk,
+    hp: bulk,
+    specialAttack: 90,
+    specialDefense: bulk,
+    speed,
+  });
+  const hit = (
+    name: string,
+    typeSlug: BattleMove["typeSlug"],
+    power: number,
+    fields: Partial<BattleMove> = {},
+  ) => move(name, { category: "physical", power, typeSlug, ...fields });
+  const status = (
+    name: string,
+    typeSlug: BattleMove["typeSlug"],
+    accuracy: number | null = 100,
+  ) => move(name, { accuracy, category: "status", typeSlug });
+  /* Moves and types every generation has. */
+  const pool = [
+    pokemon({
+      baseStats: stats(110, 60),
+      formSlug: "sleeper",
+      level: 40,
+      moves: [
+        status("Sleep Powder", "grass", 75),
+        hit("Mega Drain", "grass", 40),
+      ],
+      types: ["grass", "poison"],
+    }),
+    pokemon({
+      baseStats: stats(60, 120),
+      formSlug: "bomber",
+      level: 42,
+      moves: [hit("Explosion", "normal", 170), hit("Rock Slide", "rock", 75)],
+      types: ["rock", "ground"],
+    }),
+    pokemon({
+      baseStats: stats(100),
+      formSlug: "sparker",
+      level: 41,
+      moves: [
+        status("Thunder Wave", "electric"),
+        hit("Body Slam", "normal", 85),
+      ],
+      types: ["electric"],
+    }),
+    pokemon({
+      baseStats: stats(90),
+      formSlug: "reckless",
+      level: 43,
+      moves: [
+        hit("Double-Edge", "normal", 100),
+        hit("Hyper Beam", "normal", 150),
+      ],
+      types: ["normal"],
+    }),
+    pokemon({
+      baseStats: stats(120, 55),
+      formSlug: "flier",
+      level: 40,
+      moves: [
+        hit("Fly", "flying", 70),
+        hit("Quick Attack", "normal", 40, { priority: 1 }),
+      ],
+      types: ["normal", "flying"],
+    }),
+    pokemon({
+      baseStats: stats(95, 70),
+      formSlug: "ghost",
+      level: 44,
+      moves: [
+        status("Confuse Ray", "ghost"),
+        hit("Lick", "ghost", 30),
+        status("Toxic", "poison", 85),
+      ],
+      types: ["ghost", "poison"],
+    }),
+    pokemon({
+      baseStats: stats(30, 130),
+      formSlug: "rester",
+      level: 45,
+      moves: [
+        status("Rest", "psychic", null),
+        hit("Surf", "water", 90, { category: "special" }),
+      ],
+      types: ["water"],
+    }),
+    pokemon({
+      baseStats: stats(85),
+      formSlug: "stinger",
+      level: 39,
+      moves: [
+        hit("Pin Missile", "bug", 14),
+        hit("Fire Blast", "fire", 110, { accuracy: 85, category: "special" }),
+      ],
+      types: ["bug", "fire"],
+    }),
+  ];
+  const games: BattleGame[] = [
+    ...[1, 2, 3, 4, 5, 6, 7, 8, 9].map(gameOf),
+    {
+      generation: 8,
+      hasAbilities: false,
+      hasHeldItems: false,
+      hasNatures: true,
+      ruleSet: "legends-arceus",
+    },
+  ];
+  const BATTLES = 40;
+  const names = (game: BattleGame) =>
+    game.ruleSet === "mainline"
+      ? `Generation ${game.generation}`
+      : "Legends: Arceus";
+
+  it.each(games.map((game) => [names(game), game] as const))(
+    "holds to its own rules in %s",
+    (_, game) => {
+      const estimator = createBattleEstimator(game);
+
+      for (let battle = 0; battle < BATTLES; battle += 1) {
+        /* Three a side, a different mix each time. */
+        const pick = (offset: number) =>
+          [0, 1, 2].map(
+            (slot) => pool[(battle * 3 + offset + slot * 5) % pool.length],
+          );
+        const yours = pick(0).map(player);
+        const theirs = pick(4).map(boss);
+        const { log, score } = estimator.replayTeam(yours, theirs, battle);
+        const faints = { their: 0, your: 0 };
+        const isOut = { their: false, your: false };
+        const entered: Record<"their" | "your", number[]> = {
+          their: [],
+          your: [],
+        };
+        const shares: number[] = [];
+        let turn = 0;
+
+        for (const event of log) {
+          switch (event.kind) {
+            case "enter":
+              isOut[event.side] = true;
+              entered[event.side].push(event.index);
+              shares.push(event.hp);
+              break;
+            case "faint":
+              /* One faints once, and only while it is out. */
+              expect(isOut[event.side]).toBe(true);
+              isOut[event.side] = false;
+              faints[event.side] += 1;
+              break;
+            case "move":
+              /* Nobody moves after fainting, and a hit for nothing is no critical hit. */
+              expect(isOut[event.side]).toBe(true);
+              expect(event.damage).toBeGreaterThanOrEqual(0);
+              expect(event.crit && event.damage === 0).toBe(false);
+              shares.push(event.targetHp);
+              break;
+            case "skip":
+              expect(isOut[event.side]).toBe(true);
+              shares.push(event.hp);
+              break;
+            case "berry":
+            case "heal":
+            case "hurt":
+              shares.push(event.hp);
+              break;
+            case "turn":
+              /* Turns count up one at a time, from 1 again as a new one comes out. */
+              expect([1, turn + 1]).toContain(event.number);
+              turn = event.number;
+              shares.push(event.theirHp, event.yourHp);
+              break;
+            default:
+              break;
+          }
+        }
+
+        /* HP stays between nothing and full. */
+        expect(Math.min(...shares)).toBeGreaterThanOrEqual(0);
+        expect(Math.max(...shares)).toBeLessThanOrEqual(1);
+        /* Theirs come out in order, and none of yours comes out twice. */
+        expect(entered.their).toEqual(entered.their.map((_, index) => index));
+        expect(new Set(entered.your).size).toBe(entered.your.length);
+        /* The score is what the faints say. */
+        const theirOut = faints.their === theirs.length;
+        const yourOut = faints.your === yours.length;
+
+        expect(score).toBe(theirOut === yourOut ? 0.5 : theirOut ? 1 : 0);
+        /* The same luck plays the same battle. */
+        expect(estimator.replayTeam(yours, theirs, battle).log).toEqual(log);
+      }
+    },
+  );
 });

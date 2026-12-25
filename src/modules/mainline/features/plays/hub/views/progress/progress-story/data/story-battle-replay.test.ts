@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
 
+import { createBattleEstimator } from "@/modules/reference/features/battle-estimate/domain/battle-estimator";
 import type { BattleEvent } from "@/modules/reference/features/battle-estimate/domain/battle-turns";
-import type { BattleSide } from "@/modules/reference/features/battle-estimate/types";
+import type {
+  BattleMove,
+  BattlePokemon,
+  BattleSide,
+} from "@/modules/reference/features/battle-estimate/types";
 
 import {
   getChanceWords,
@@ -216,14 +221,191 @@ describe("getReplaySteps", () => {
   });
 });
 
+/* Battles the estimate really plays, not logs written by hand. */
+describe("getReplaySteps on a battle the estimate plays", () => {
+  const attack = (
+    name: string,
+    fields: Partial<BattleMove> & Pick<BattleMove, "category" | "typeSlug">,
+  ): BattleMove => ({
+    accuracy: 100,
+    name,
+    power: null,
+    priority: 0,
+    slug: name.toLowerCase().replace(/ /g, "-"),
+    zMoveName: null,
+    ...fields,
+  });
+  const fighter = (
+    label: string,
+    speed: number,
+    moves: BattleMove[],
+    types: BattlePokemon["types"],
+  ): BattlePokemon => ({
+    abilities: [],
+    baseStats: {
+      attack: 90,
+      defense: 80,
+      hp: 90,
+      specialAttack: 90,
+      specialDefense: 80,
+      speed,
+    },
+    dynamaxes: false,
+    formSlug: label.toLowerCase(),
+    item: null,
+    label,
+    level: 40,
+    moves,
+    nature: null,
+    teraType: null,
+    types,
+  });
+  const slam = attack("Body Slam", {
+    category: "physical",
+    power: 85,
+    typeSlug: "normal",
+  });
+  const yours: BattleSide[] = [
+    fighter("Comet", 70, [slam], ["normal"]),
+    fighter(
+      "Ember",
+      95,
+      [
+        attack("Flamethrower", {
+          category: "special",
+          power: 90,
+          typeSlug: "fire",
+        }),
+      ],
+      ["fire"],
+    ),
+  ].map((pokemon) => ({ picker: "player", pokemon }));
+  const theirs: BattleSide[] = [
+    fighter(
+      "Spore",
+      110,
+      [
+        attack("Sleep Powder", {
+          accuracy: 75,
+          category: "status",
+          typeSlug: "grass",
+        }),
+        attack("Mega Drain", {
+          category: "special",
+          power: 40,
+          typeSlug: "grass",
+        }),
+      ],
+      ["grass"],
+    ),
+    fighter("Comet", 60, [slam], ["normal"]),
+  ].map((pokemon) => ({ picker: "smart-trainer", pokemon }));
+  const estimator = createBattleEstimator({
+    generation: 4,
+    hasAbilities: true,
+    hasHeldItems: true,
+    hasNatures: true,
+    ruleSet: "mainline",
+  });
+  const battles = Array.from({ length: 60 }, (_, seed) => {
+    const { log, score } = estimator.replayTeam(yours, theirs, seed);
+
+    return { log, score, steps: getReplaySteps(log, yours, theirs) };
+  });
+
+  it("keeps its turns, HP and faints in step with the battle", () => {
+    for (const { log, steps } of battles) {
+      const last = steps[steps.length - 1];
+      const faints = (side: "their" | "your") =>
+        log.filter((event) => event.kind === "faint" && event.side === side)
+          .length;
+
+      /* Only the opening is before the first turn, and turns never go back. */
+      expect(steps[0].turn).toBe(0);
+      expect(steps.slice(1).every((step) => step.turn >= 1)).toBe(true);
+      expect(
+        steps.every(
+          (step, index) => index === 0 || step.turn >= steps[index - 1].turn,
+        ),
+      ).toBe(true);
+      expect(last.turn).toBe(
+        log.filter((event) => event.kind === "turn").length,
+      );
+
+      for (const step of steps) {
+        expect(step.events.length).toBeGreaterThan(0);
+
+        for (const side of [step.their, step.your]) {
+          expect(side.hp).toBeGreaterThanOrEqual(0);
+          expect(side.hp).toBeLessThanOrEqual(1);
+        }
+      }
+
+      expect(last.their.fainted).toHaveLength(faints("their"));
+      expect(last.your.fainted).toHaveLength(faints("your"));
+    }
+  });
+
+  it("tells a sleeper waking up before it moves, and takes its badge off", () => {
+    const woken = battles.flatMap(({ steps }) =>
+      steps.filter((step) =>
+        getTexts(step).some((text) => text.includes("wakes up")),
+      ),
+    );
+
+    expect(woken.length).toBeGreaterThan(0);
+
+    for (const step of woken) {
+      const texts = getTexts(step);
+      const side = texts.some((text) => text.startsWith("Their Comet wakes"))
+        ? step.their
+        : step.your;
+
+      expect(side.status).toBeNull();
+    }
+  });
+
+  it("says which Comet is theirs, and ends as the score says", () => {
+    for (const { score, steps } of battles) {
+      const last = steps[steps.length - 1];
+      const ending = getReplayEnding(score, last, {
+        theirCount: theirs.length,
+        theirName: "Norman",
+        yourCount: yours.length,
+        yourName: "You",
+      });
+
+      expect(ending).toMatch(
+        score === 1
+          ? /^You win with [12] of 2 Pokémon left\.$/
+          : score === 0
+            ? /^Norman wins with [12] of 2 Pokémon left\.$/
+            : /^Nobody wins/,
+      );
+    }
+
+    expect(
+      battles.some(({ steps }) =>
+        steps.some((step) =>
+          getTexts(step).some((text) => text.startsWith("Their Comet")),
+        ),
+      ),
+    ).toBe(true);
+  });
+});
+
 describe("getChanceWords", () => {
   it("rounds to the nearest 5%, and doesn't put a number on a sure thing", () => {
     expect(getChanceWords(0.703, "Comet")).toBe(
       "Comet wins about 70% of the time",
     );
     expect(getChanceWords(0.5, "You")).toBe("You win about 50% of the time");
-    expect(getChanceWords(1, "You")).toBe("You win almost every time");
-    expect(getChanceWords(0, "Comet")).toBe("Comet almost never wins");
+    expect(getChanceWords(0.86, "You")).toBe("You win about 85% of the time");
+    expect(getChanceWords(1, "You")).toBe("You nearly always win");
+    expect(getChanceWords(0.9, "Comet")).toBe("Comet nearly always wins");
+    expect(getChanceWords(0, "Comet")).toBe("Comet rarely wins");
+    /* One win in the 16 fights a one-sided estimate stops at. */
+    expect(getChanceWords(1 / 16, "You")).toBe("You rarely win");
   });
 });
 

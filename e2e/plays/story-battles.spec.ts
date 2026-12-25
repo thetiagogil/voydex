@@ -336,7 +336,7 @@ test.describe("Story battles", () => {
       .filter({ has: page.getByRole("heading", { name: "Against Brock" }) });
 
     /* It opens with the win chance and waits for you to start it. */
-    await expect(replay).toContainText("You win almost every time");
+    await expect(replay).toContainText("You nearly always win");
     const start = replay.getByRole("button", { name: "Start the battle" });
     await expect(start).toBeVisible();
     await expect(replay).not.toContainText("Turn 1");
@@ -407,7 +407,7 @@ test.describe("Story battles", () => {
     await expect(
       replay.getByRole("meter", { name: "Onix's HP" }),
     ).toHaveAttribute("aria-valuetext", "100%");
-    await expect(replay).toContainText("Squirtle wins almost every time");
+    await expect(replay).toContainText("Squirtle nearly always wins");
     await expectAccessible(page);
 
     /* The way out goes back to the report, on the button that opened it. */
