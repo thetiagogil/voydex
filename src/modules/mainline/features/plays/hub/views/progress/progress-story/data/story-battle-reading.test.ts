@@ -1084,4 +1084,26 @@ describe("readStoryBattle with the battle estimate", () => {
     expect(hard.state).toBe("challenging");
     expect(hard.members[0].duels[0].outcome).toBe("loses");
   });
+
+  it("counts your recorded status moves, beside attacks of its types while none is recorded", () => {
+    const estimate = createStoryEstimate(createBattleEstimator(game), game);
+    const thunderWave = move("Thunder Wave", "electric", null);
+    const withMoves = (moves: MainlinePlayTeamMove[]) => ({
+      ...yours(30),
+      moves,
+    });
+    const getMoves = (moves: MainlinePlayTeamMove[]) =>
+      estimate
+        .yourSide(withMoves(moves), 30)
+        .pokemon.moves.map(({ category, name }) => [category, name]);
+
+    expect(getMoves([move("Surf", "water", 90), thunderWave])).toEqual([
+      ["physical", "Surf"],
+      ["status", "Thunder Wave"],
+    ]);
+    expect(getMoves([thunderWave])).toEqual([
+      ["special", "Water"],
+      ["status", "Thunder Wave"],
+    ]);
+  });
 });

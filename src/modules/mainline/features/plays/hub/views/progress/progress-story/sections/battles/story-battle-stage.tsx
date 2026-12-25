@@ -118,8 +118,8 @@ const ReplayTeam = ({
 
 /* What it can use: each move with its type, power and category. */
 const FighterMovesTip = ({ pokemon }: { pokemon: BattlePokemon }) => {
-  /* Its moves aren't known, so ones of its types stand in for them. */
-  const isByType = pokemon.moves.every(({ slug }) => slug === null);
+  /* Its attacks aren't known, so ones of its types stand in for them. */
+  const isByType = pokemon.moves.some(({ slug }) => slug === null);
 
   return (
     <TipCard tint={getPokemonTypeColour(pokemon.types[0])} width="sm">
@@ -136,7 +136,7 @@ const FighterMovesTip = ({ pokemon }: { pokemon: BattlePokemon }) => {
                   size="md"
                 />
               }
-              name={isByType ? `${move.name} move` : move.name}
+              name={move.slug === null ? `${move.name} move` : move.name}
               detail={
                 move.category === "status"
                   ? "Status"
@@ -149,7 +149,7 @@ const FighterMovesTip = ({ pokemon }: { pokemon: BattlePokemon }) => {
         </TipRows>
         {isByType ? (
           <TipNote>
-            Voydex doesn&apos;t know its moves, so it uses its types.
+            Voydex doesn&apos;t know its attacks, so it uses its types.
           </TipNote>
         ) : null}
       </TipBody>

@@ -277,13 +277,20 @@ style (its stat and damage formulas, 2.5× and 0.4× for a double weakness or
 resistance, turns that come by Speed on a timeline, everyone at effort level
 0); Legends: Z-A, fought in real time, is played
 as a rough estimate, move by move. Each of
-yours hits with its recorded damaging moves (Hidden Power is left out,
-Judgment and its kind take its type, Tera Blast its Tera Type), or with its
-own types at a power usual for its level while none is recorded, as theirs
-do without moves. Their side picks moves as an in-game trainer does (the
+yours brings its recorded moves (Hidden Power is left out,
+Judgment and its kind take its type, Tera Blast its Tera Type), and hits with
+its own types at a power usual for its level while no attack is recorded, as
+theirs do without moves. Their side picks moves as an in-game trainer does (the
 sure knockout, else the strongest hit, status moves when they help); a wild
-legendary, Titan or Totem picks at random; you pick the strongest hit and
-never a status move. Each of yours meets each of theirs one on one from full
+legendary, Titan or Totem picks at random; you take the sure knockout, else
+the strongest hit. Your status moves (conditions, confusion, stat changes and
+healing) are tried too: each fight is played attacking only and again with
+them, and they are used where they win clearly more often (0.1 or more), so
+a recorded status move doesn't count against you. With them, yours heals
+under half its HP, gives a condition as soon as it can take hold, and changes
+stats up to two stages, then attacks. A status move whose effect the estimate
+doesn't know (Leech Seed, Reflect, Substitute, weather) is never used by
+you, and none is in Legends: Z-A. Each of yours meets each of theirs one on one from full
 HP, and the battle is played as a team battle: their Pokémon come out in
 order, yours starts with your lead and sends in whichever has the best chance
 against theirs when one faints (among equals, the one that takes the most off
@@ -316,7 +323,9 @@ nearest 5% ("You win about 70% of the time"), or as "nearly always" and
 "rarely" from 90% and 10%, where the estimate stops early and can't put a number on it. "One on one" plays any one of yours against any one of theirs from full HP instead, each picked by its picture in the row under its side. Once started it plays by itself, with
 pause, a step back and forward, skip and watch again. Where the page keeps
 still (Motion None, or the device's reduced motion) it doesn't, and you step
-through it. Stat changes aren't told. Legends: Z-A has no turns, so its
+through it. A status move says what it changed ("Comet's Attack rises
+sharply"), or that it had no effect; stat changes that come with a hit
+aren't told. Legends: Z-A has no turns, so its
 steps are counted as moves. Without the estimate, each
 of yours meets each of theirs by the games' damage formula (`reference`
 battle math: a hit's expected damage from power, stats, the same-type bonus,

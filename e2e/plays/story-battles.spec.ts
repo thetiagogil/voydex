@@ -403,7 +403,7 @@ test.describe("Story battles", () => {
     /* A Pokémon opens its moves; Squirtle has none recorded, so its types'. */
     await replay.getByRole("button", { name: "Squirtle's moves" }).click();
     await expect(
-      page.getByText("Voydex doesn't know its moves, so it uses its types."),
+      page.getByText("Voydex doesn't know its attacks, so it uses its types."),
     ).toBeVisible();
     await page.keyboard.press("Escape");
 
