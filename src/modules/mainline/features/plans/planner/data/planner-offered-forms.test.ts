@@ -166,6 +166,46 @@ describe("placePlannerSpecies", () => {
     ]);
     expect([...placed.displayFormIdBySpecies]).toEqual([[52, 5202]]);
   });
+
+  it("counts a species as placed only by a Pokédex the Planner lists", () => {
+    /*
+     * Platinum: the Sinnoh Pokédex has Turtwig. Articuno roams Sinnoh but
+     * only the National Pokédex, which the Planner doesn't list, has it.
+     */
+    const { placedSpeciesIds } = placePlannerSpecies(
+      [
+        {
+          id: 901,
+          is_completion_relevant: true,
+          pokedex_kind: "regional",
+          sort_order: 1,
+          version_group_id: 9,
+        },
+      ],
+      [
+        {
+          display_form_id: null,
+          pokedex_id: 901,
+          pokedex_number: 1,
+          species_id: 387,
+        },
+        {
+          display_form_id: null,
+          pokedex_id: 902,
+          pokedex_number: 144,
+          species_id: 144,
+        },
+        {
+          display_form_id: null,
+          pokedex_id: 902,
+          pokedex_number: 387,
+          species_id: 387,
+        },
+      ],
+    );
+
+    expect([...placedSpeciesIds]).toEqual([387]);
+  });
 });
 
 describe("placePlannerExtras", () => {
