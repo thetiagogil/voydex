@@ -1,6 +1,6 @@
 "use client";
 
-import { getScrollBehavior } from "@/shared/utils/motion";
+import { glideTo } from "@/shared/utils/glide";
 import { readVersionGroupOnDevice } from "@/platform/local-db/game-downloads";
 import { useLocalRead } from "@/platform/local-db/local-db-context";
 import { TextLink } from "@/shared/components/actions/text-link";
@@ -589,9 +589,9 @@ export const PlannerWorkspace = ({
         onSwap={(index) => {
           setOpenSlot(null);
           setSwapIndex(index);
-          document.getElementById("planner-pool")?.scrollIntoView({
-            behavior: getScrollBehavior(),
-          });
+          const pool = document.getElementById("planner-pool");
+
+          if (pool) glideTo(pool);
         }}
         onUnlock={() => askToUnlock(() => {})}
         onUpdate={team.updateSlot}

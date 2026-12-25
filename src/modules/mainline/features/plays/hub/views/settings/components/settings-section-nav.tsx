@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect, useState, type MouseEvent } from "react";
+import { useEffect, useState } from "react";
 
 import { SideNavLink } from "@/shared/components/page/side-nav-link";
-import { getScrollBehavior } from "@/shared/utils/motion";
 
 type SettingsSection = { href: `#${string}`; label: string };
 
@@ -63,8 +62,7 @@ const useCurrentSection = (hrefs: string[]) => {
 /*
  * The side list of Settings' cards on wide screens. It follows the scroll and
  * marks the card you're reading with the selected tint; a pick glides to its
- * card instead of jumping (unless you ask for less motion) and still updates
- * the address, as a plain link would.
+ * card, as every link to a place on its page does.
  */
 export const SettingsSectionNav = ({
   sections,
@@ -72,21 +70,6 @@ export const SettingsSectionNav = ({
   sections: SettingsSection[];
 }) => {
   const current = useCurrentSection(sections.map((section) => section.href));
-
-  const glideTo = (
-    event: MouseEvent<HTMLAnchorElement>,
-    href: `#${string}`,
-  ) => {
-    const target = document.getElementById(href.slice(1));
-
-    if (!target || event.metaKey || event.ctrlKey || event.shiftKey) {
-      return;
-    }
-
-    event.preventDefault();
-    target.scrollIntoView({ behavior: getScrollBehavior(), block: "start" });
-    window.history.pushState(null, "", href);
-  };
 
   return (
     <nav
@@ -99,11 +82,7 @@ export const SettingsSectionNav = ({
 
           return (
             <li key={section.href}>
-              <SideNavLink
-                href={section.href}
-                current={isCurrent}
-                onClick={(event) => glideTo(event, section.href)}
-              >
+              <SideNavLink href={section.href} current={isCurrent}>
                 {section.label}
               </SideNavLink>
             </li>
