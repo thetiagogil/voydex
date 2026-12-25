@@ -277,6 +277,7 @@ export const MainlineSimulatorPage = ({
       />
 
       <SimulatorSourceSheet
+        facts={facts}
         context={context}
         count={filling ? sides[filling].pokemon.length : 0}
         gameName={gameName}

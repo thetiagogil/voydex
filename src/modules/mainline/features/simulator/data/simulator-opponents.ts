@@ -13,7 +13,10 @@ export type OpponentBattleRow = {
   gameId: number | null;
   milestoneName: string;
   opponentName: string;
+  /* MOCK */
+  portraitUrl?: string | null;
   role: string;
+  typeId?: number | null;
 };
 
 /* One Pokémon of a team in a battle, in its slot. */
@@ -142,6 +145,11 @@ export const toOpponentTeams = ({
           ]
             .filter(Boolean)
             .join(", "),
+          face: {
+            isTrainer: !isLoneLegendary,
+            portraitUrl: battle.portraitUrl ?? null,
+            typeId: battle.typeId ?? null,
+          },
           key: `${battle.battleId}:${teamKey}`,
           members: team.map((member) => ({
             imageUrl: member.imageUrl,

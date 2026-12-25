@@ -7,8 +7,9 @@ Set up any battle and see how often your team wins, with the same battle
 estimate Story uses.
 
 - **One game.** Both teams use one version's Pokémon, moves, items and rules,
-  picked in the Game control under the page's title. The other version of the
-  same games takes the setup along. Any other game starts over, and asks first
+  picked in the Game control at the head of the page, before the Saved setups
+  and Save setup buttons (on a phone it has the row to itself). The other
+  version of the same games takes the setup along. Any other game starts over, and asks first
   when that would lose something you made and didn't save.
 - **Two teams, one to six Pokémon each, yours in blue and theirs in red.**
   The colour is the team's, not the Pokémon's type: its title, its cards, its
