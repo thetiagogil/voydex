@@ -20,6 +20,9 @@
 -- 2026-12-21: the sub-area tables and the set encounter list, read through
 -- PKHeX (#575), with Serebii's Hisui pages. A Pokémon sits at the sub-area
 -- the game names when you catch it.
+-- Roaming Pokémon (#580): the level and the game come from the games' own
+-- roamer set-up and set encounter lists. What sets each one free comes from
+-- a second source alone, not from the games' files.
 -- ============================================================================
 -- File Scope
 -- ============================================================================
@@ -10002,4 +10005,13 @@ VALUES
   (437, 43700, 322, 22, NULL, 5, 51, 54, NULL),
   (478, 47800, 322, 22, NULL, 5, 53, 56, 'Night'),
   (475, 47500, 322, 22, NULL, 25, 70, 70, NULL),
-  (486, 48600, 322, 22, NULL, 25, 70, 70, 'In the mission The Plate of Snowpoint Temple');
+  (486, 48600, 322, 22, NULL, 25, 70, 70, 'In the mission The Plate of Snowpoint Temple'),
+  -- Crown Tundra in swsh-ct
+  (144, 14401, 1044, 20, NULL, 36, 70, 70, 'Once the three birds scatter from Dyna Tree Hill'),
+  -- Wild Area in swsh-ct
+  (145, 14501, 1045, 20, NULL, 36, 70, 70, 'Once the three birds scatter from Dyna Tree Hill'),
+  -- Isle of Armor in swsh-ct
+  (146, 14601, 1046, 20, NULL, 36, 70, 70, 'Once the three birds scatter from Dyna Tree Hill'),
+  -- Sinnoh in bdsp
+  (481, 48100, 1042, 21, NULL, 36, 50, 50, 'Once you meet it in Verity Cavern'),
+  (488, 48800, 1042, 21, NULL, 36, 50, 50, 'Once you meet it on Fullmoon Island');

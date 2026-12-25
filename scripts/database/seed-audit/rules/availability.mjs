@@ -3128,7 +3128,7 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
       {
         count: 342,
         sha256:
-          "e44aeb4d530023558cbb796e1348f2334d339029e7c4d664f16ca18a5f5538d1",
+          "2369e3cc89d3b7394492afca15f13c8608fe11eec0f0e38d1ded736e3a1a8915",
       },
     ],
     [

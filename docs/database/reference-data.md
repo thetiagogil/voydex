@@ -500,8 +500,20 @@ sources remain authoritative for game-specific mechanics and availability.
   counts as tall grass; Route 8 and Moor of Icirrus swarm rows keep "Spring,
   summer and autumn" and the Castelia Sewers water "Spring and summer"; the
   ghost Marowak, the catching lesson Pokémon and Burned Tower's leftover
-  Entei are not rows; and roaming Pokémon are left for their own issue
-  (#580).
+  Entei are not rows.
+  A roaming Pokémon (#580, held by pgTAP 955) is a Roaming row at the region
+  it moves around: Johto, Kanto, Hoenn, Sinnoh, Unova, or the Crown Tundra,
+  the Wild Area and the Isle of Armor for the Galarian birds. It has its set
+  level and says what sets it free ("Once you wake it in the Burned Tower"),
+  with the starter or the TV colour that picks it where one does. A region
+  place comes last in its game's order (in Emerald before Southern Island, the
+  event place of the same Pokémon), holds only Roaming rows and is not a
+  Story stop: the Pokémon's own milestone is. X / Y's legendary bird always
+  flees until it settles, so its one row stays at Sea Spirit's Den. The
+  levels come from each game's own data. What starts them was read in the
+  game scripts for Gold / Silver to HeartGold / SoulSilver except Diamond /
+  Pearl, and comes from a second source for Diamond / Pearl, Black / White,
+  Brilliant Diamond / Shining Pearl and The Crown Tundra.
   X / Y to Let's Go were checked the same way, read through PKHeX. Hordes
   are their own rows at the horde level, Pokémon you only find hidden with
   the DexNav say "Hidden Pokémon, after you catch or beat Groudon or

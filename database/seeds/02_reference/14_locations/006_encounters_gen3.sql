@@ -9,6 +9,9 @@
 -- the same location pages, cross-checked rod by rod against PokeAPI.
 -- Checked row by row against the games' own data on 2026-12-21: the pret
 -- pokeruby, pokefirered and pokeemerald wild tables and map scripts (#575).
+-- Roaming Pokémon (#580): the level and the game come from the games' own
+-- roamer set-up and set encounter lists. What sets each one free comes from
+-- the map scripts.
 -- ============================================================================
 -- File Scope
 -- ============================================================================
@@ -2447,4 +2450,14 @@ VALUES
   (235, 23500, 141, 7, NULL, 3, 40, 50, NULL),
   -- Southern Island in emerald
   (380, 38000, 247, 7, NULL, 25, 50, 50, 'Event only'),
-  (381, 38100, 247, 7, NULL, 25, 50, 50, 'Event only');
+  (381, 38100, 247, 7, NULL, 25, 50, 50, 'Event only'),
+  -- Hoenn in rs
+  (380, 38000, 1041, 5, 8, 36, 40, 40, 'After the Hall of Fame, once you watch the news on the TV at home'),
+  (381, 38100, 1041, 5, 7, 36, 40, 40, 'After the Hall of Fame, once you watch the news on the TV at home'),
+  -- Kanto in frlg
+  (243, 24300, 1039, 6, NULL, 36, 50, 50, 'Once Celio''s Network Machine is finished, if you chose Squirtle'),
+  (244, 24400, 1039, 6, NULL, 36, 50, 50, 'Once Celio''s Network Machine is finished, if you chose Bulbasaur'),
+  (245, 24500, 1039, 6, NULL, 36, 50, 50, 'Once Celio''s Network Machine is finished, if you chose Charmander'),
+  -- Hoenn in emerald
+  (380, 38000, 1041, 7, NULL, 36, 40, 40, 'After the Hall of Fame, if you tell your mom you saw red on the TV news'),
+  (381, 38100, 1041, 7, NULL, 36, 40, 40, 'After the Hall of Fame, if you tell your mom you saw blue on the TV news');
