@@ -12,7 +12,7 @@ import {
   type HomeActivityDay,
 } from "@/modules/mainline/features/home/data/home-activity-model";
 import { Medallion } from "@/modules/mainline/features/plays/shared/components/medallion";
-import type { HomeActivity } from "@/modules/mainline/features/home/types";
+import type { HomeProfile } from "@/modules/mainline/features/home/types";
 import {
   getPlayMomentRecord,
   toPlayMomentContext,
@@ -104,7 +104,7 @@ export const HomeActivityDayTip = ({
   contextByPlayId,
   day,
 }: {
-  contextByPlayId: HomeActivity["contextByPlayId"];
+  contextByPlayId: HomeProfile["contextByPlayId"];
   day: HomeActivityDay;
 }) => (
   <TipCard width="lg">
