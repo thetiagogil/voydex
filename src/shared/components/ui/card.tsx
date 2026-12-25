@@ -19,7 +19,7 @@ const cardVariants = cva(
       /*
        * Two paddings, set here and never on a screen: a section card is
        * 20px on phones and 24px from 640px; a card in a list or a grid of
-       * many is 16px. Content that pads itself (a table, a list of rows)
+       * many is 16px. Content that pads itself (a list of rows)
        * takes \`p-0\`.
        */
       size: {
