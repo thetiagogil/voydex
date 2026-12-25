@@ -939,6 +939,9 @@ entries through `AppIcon`. Add a semantic entry before using a new icon.
 `appIcons.actions.close` closes a menu or panel; `actions.clear` empties a
 field or filter. Milestone medallion icons live under `appIcons.milestones`;
 the mark of each place a milestone is about lives under `appIcons.places`.
+A place in a list of places wears the same marks by its kind, read from its
+name (`getPlaceIcon`: Route 1 a signpost, Viridian Forest trees, a pin when
+the name doesn't say), so its rows never look like the list's group titles.
 Type icons are `public/icons/types/*.svg`, drawn white on type colour.
 
 **Voydex's own icons (#537).** One game idea, one shape, drawn by Voydex in

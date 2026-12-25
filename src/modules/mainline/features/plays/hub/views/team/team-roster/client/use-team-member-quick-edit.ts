@@ -18,7 +18,7 @@ import {
   describeQuickEdit,
   type ChangeReport,
   getQuickEditBase,
-  isTypedQuickEditField,
+  isTypedQuickEdit,
   withQuickEdit,
   type QuickEditValue,
 } from "../data/team-member-quick-edit";
@@ -132,6 +132,15 @@ export const useTeamMemberQuickEdit = ({
     [queue],
   );
 
+  const base = getQuickEditBase(
+    saved,
+    new Map(Object.entries(pending)) as Map<
+      TeamMemberEditorField,
+      QuickEditValue
+    >,
+  );
+  const values = { ...base, ...drafts } as TeamMemberEditorValues;
+
   const clearDraft = (field: TeamMemberEditorField) =>
     setDrafts((current) => {
       const rest = { ...current };
@@ -177,7 +186,7 @@ export const useTeamMemberQuickEdit = ({
     field: TField,
     value: TeamMemberEditorValues[TField],
   ) => {
-    if (isTypedQuickEditField(field)) {
+    if (isTypedQuickEdit(field, values[field], value)) {
       if (field === "level") {
         stopStepping();
       }
@@ -186,6 +195,8 @@ export const useTeamMemberQuickEdit = ({
       return;
     }
 
+    /* A pick takes the place of what was being typed in its field. */
+    clearDraft(field);
     queue.enqueue(field, value as QuickEditValue);
   };
 
@@ -203,15 +214,6 @@ export const useTeamMemberQuickEdit = ({
       value,
     };
   };
-
-  const base = getQuickEditBase(
-    saved,
-    new Map(Object.entries(pending)) as Map<
-      TeamMemberEditorField,
-      QuickEditValue
-    >,
-  );
-  const values = { ...base, ...drafts } as TeamMemberEditorValues;
 
   return { change, commit, edited: notEdited, flush, stepLevel, values };
 };

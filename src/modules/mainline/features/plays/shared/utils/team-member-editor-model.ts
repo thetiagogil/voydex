@@ -11,6 +11,7 @@ import type {
   PokemonField,
   PokemonFieldValues,
 } from "@/modules/mainline/shared/types";
+import type { MetPlace } from "@/modules/mainline/shared/utils/met-place";
 
 import { formatRosterSlot } from "@/modules/mainline/features/plays/shared/utils/roster-moves";
 import type {
@@ -61,6 +62,8 @@ export type TeamMemberEditorOptions = {
     decreased: string | null;
     increased: string | null;
   })[];
+  /* The game's places in story order, with how it is met at each. */
+  places: MetPlace[];
 };
 
 /* The editor's fields as typed, before they are parsed to save. */
@@ -126,7 +129,9 @@ export const getTeamMemberEditorValues = (
     isShiny: member.is_shiny === true,
     level: toText(member.level),
     metLevel: toText(member.met_level),
-    metLocation: member.met_location_label ?? "",
+    metLocation: member.met_location_id
+      ? [toText(member.met_location_id), ""]
+      : ["", member.met_location_label ?? ""],
     moveIds: [0, 1, 2, 3].map((index) => toText(moves[index]?.id)) as [
       string,
       string,
@@ -147,8 +152,8 @@ const isSame = (
   left: TeamMemberEditorValues,
   right: TeamMemberEditorValues,
 ) =>
-  field === "moveIds"
-    ? left.moveIds.join() === right.moveIds.join()
+  field === "moveIds" || field === "metLocation"
+    ? left[field].join() === right[field].join()
     : left[field] === right[field];
 
 /*
@@ -183,6 +188,14 @@ export const getTeamMemberEditorChanges = (
         .filter(Boolean)
         .map((moveId) => nameOf(field, moveId));
       return names.length ? names.join(", ") : "Not recorded";
+    }
+
+    if (field === "metLocation") {
+      const [placeId, typedName] = values.metLocation;
+
+      return placeId
+        ? nameOf(field, placeId)
+        : typedName.trim() || "Not recorded";
     }
 
     const value = values[field].trim();
@@ -296,6 +309,7 @@ export const getTeamMemberEditorOptionName = (
     abilityId: options?.abilities,
     ballItemId: options?.balls,
     heldItemId: options?.heldItems,
+    metLocation: options?.places,
     moveIds: [
       ...(options?.moves ?? []),
       ...member.moves.map((move) => ({ id: move.id, name: move.name })),
@@ -307,13 +321,17 @@ export const getTeamMemberEditorOptionName = (
     abilityId: member.ability_name,
     ballItemId: member.ball_item_name,
     heldItemId: member.held_item_name,
+    metLocation: member.met_location_name,
     natureId: member.nature_name,
     teraTypeId: member.tera_type_name,
   };
 
   return (
     lists[field]?.find((option) => String(option.id) === value)?.name ??
-    (value === initial[field] ? fromMember[field] : null) ??
+    (value ===
+    (field === "metLocation" ? initial.metLocation[0] : initial[field])
+      ? fromMember[field]
+      : null) ??
     value
   );
 };
@@ -339,7 +357,9 @@ export const toUpdateTeamMemberInput = (
   isShiny: values.isShiny,
   level: toOptionalNumber(values.level, "Level"),
   metLevel: toOptionalNumber(values.metLevel, "Met level"),
-  metLocation: values.metLocation,
+  /* A place picked from the list stands in for a typed one. */
+  metLocation: values.metLocation[0] ? null : values.metLocation[1],
+  metLocationId: toOptionalNumber(values.metLocation[0], "Met location"),
   moveIds: values.moveIds
     .filter(Boolean)
     .map((moveId) => Number(moveId))

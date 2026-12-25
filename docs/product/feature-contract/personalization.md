@@ -181,7 +181,12 @@ History data.
 
 Play Pokémon should support optional personal biography fields:
 
-- Met/caught location.
+- Met location: a place picked from the game's own places (the ones where
+  the game has that Pokémon, or a stage before it, come first with how it is
+  met there), or "Somewhere else" and the place typed by hand. Each place
+  in the list has the icon of its kind (route, town, cave). A picked
+  place is saved as the place itself (`met_location_id`), a typed one as
+  text (`met_location_label`), never both.
 - Met level.
 - Ball.
 - Personal notes.

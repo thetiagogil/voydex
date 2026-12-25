@@ -160,7 +160,9 @@ export type UpdateMainlinePlayPokemonInput = {
   isShiny: boolean;
   level: number | null;
   metLevel: number | null;
+  /* A place typed by hand; null when one is picked from the game's list. */
   metLocation: string | null;
+  metLocationId: number | null;
   /* In slot order; at most four, each once. */
   moveIds: number[];
   natureId: number | null;
@@ -202,6 +204,7 @@ const optionalIdSchema = (label: string) =>
 const updateMainlinePlayPokemonSchema = z.object({
   nickname: optionalTextSchema("Nickname", 100),
   metLocation: optionalTextSchema("Met location", 200),
+  metLocationId: optionalIdSchema("Met location"),
   notes: optionalTextSchema("Notes", 5000),
   level: integerInRangeSchema("Level", 1, 100).nullable(),
   metLevel: integerInRangeSchema("Met level", 1, 100).nullable(),

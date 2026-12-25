@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 
 import {
   MoveSlotGrid,
@@ -10,6 +10,9 @@ import type {
   PokemonField,
   PokemonFieldValues,
 } from "@/modules/mainline/shared/types";
+import { typedMetPlaceValue } from "@/modules/mainline/shared/utils/met-place";
+import { getPlaceIcon } from "@/modules/mainline/shared/utils/place-icon";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { GenderIcon } from "@/modules/reference/features/pokemon/components/gender-icon";
 import { CheckboxCard } from "@/shared/components/choices/checkbox-card";
 import { EditedMark } from "@/shared/components/fields/edited-mark";
@@ -37,6 +40,8 @@ export type PokemonFieldChoices = {
   abilities?: SelectControlOption[];
   balls?: SelectControlOption[];
   heldItems?: SelectControlOption[];
+  /* The game's places, where it is found first; none leaves it typed. */
+  metPlaces?: SelectControlOption[];
   moves?: MoveSlotOption[];
   /* False while the game's moves haven't downloaded. */
   movesOnDevice?: boolean;
@@ -126,6 +131,8 @@ export const PokemonFields = ({
   values: PokemonFieldValues;
 }) => {
   const { choices } = state;
+  /* "Somewhere else" is picked and its name not typed yet. */
+  const [typesMetPlace, setTypesMetPlace] = useState(false);
 
   const choiceField = (
     field:
@@ -168,7 +175,7 @@ export const PokemonFields = ({
     ) : null;
 
   const textField = (
-    field: "level" | "metLevel" | "metLocation" | "nickname",
+    field: "level" | "metLevel" | "nickname",
     label: string,
     input: Omit<
       React.ComponentProps<typeof Input>,
@@ -241,6 +248,96 @@ export const PokemonFields = ({
     value: gender,
   }));
 
+  /*
+   * Where it was met: a place of the game picked from the list, or
+   * "Somewhere else" and its name typed in a field of its own. Without the
+   * game's places it is typed.
+   */
+  const [metPlaceId, metPlaceName] = values.metLocation;
+  const picksMetPlace = Boolean(choices.metPlaces?.length);
+  /* Until the places load there is no telling a list from a typed field. */
+  const metPlacesLoad = state.status === "loading" && !choices.metPlaces;
+  const metPlaceInput = (label: string) => (
+    <LabelledField
+      key="metLocationName"
+      edited={edited("metLocation")}
+      htmlFor={`${id}-metLocationName`}
+      label={label}
+    >
+      <Input
+        id={`${id}-metLocationName`}
+        maxLength={200}
+        placeholder={picksMetPlace ? "Such as Poké Transfer" : "Not recorded"}
+        value={metPlaceName}
+        onChange={(event) => {
+          /* Emptied while typing, it stays a place typed by hand. */
+          setTypesMetPlace(true);
+          change("metLocation", ["", event.target.value]);
+        }}
+      />
+    </LabelledField>
+  );
+  const metFields =
+    !offers.metLocation || metPlacesLoad
+      ? []
+      : picksMetPlace
+        ? [
+            <LabelledField
+              key="metLocation"
+              edited={edited("metLocation")}
+              htmlFor={`${id}-metLocation`}
+              label="Met location"
+            >
+              <SelectControl
+                id={`${id}-metLocation`}
+                ariaLabel="Met location"
+                placeholder={emptyLabel}
+                searchPlaceholder="Search places"
+                value={
+                  metPlaceId ||
+                  (metPlaceName || typesMetPlace
+                    ? typedMetPlaceValue
+                    : noneValue)
+                }
+                onValueChange={(value) => {
+                  const typed = value === typedMetPlaceValue;
+
+                  setTypesMetPlace(typed);
+
+                  if (!typed) {
+                    change("metLocation", [
+                      value === noneValue ? "" : value,
+                      "",
+                    ]);
+                  } else if (metPlaceId) {
+                    change("metLocation", ["", ""]);
+                  }
+                }}
+                options={[
+                  { label: emptyLabel, value: noneValue },
+                  /* Each place wears the mark of its kind, as milestones do. */
+                  ...(choices.metPlaces ?? []).map((option) => ({
+                    ...option,
+                    icon: (
+                      <AppIcon icon={getPlaceIcon(option.label)} size="md" />
+                    ),
+                  })),
+                  {
+                    description: "Type the place yourself",
+                    group: "Not on the list",
+                    icon: <AppIcon icon={appIcons.actions.edit} size="md" />,
+                    label: "Somewhere else",
+                    value: typedMetPlaceValue,
+                  },
+                ]}
+              />
+            </LabelledField>,
+            !metPlaceId && (metPlaceName || typesMetPlace)
+              ? metPlaceInput("Place name")
+              : null,
+          ]
+        : [metPlaceInput("Met location")];
+
   const detailFields = [
     choiceField("abilityId", "Ability", choices.abilities),
     choiceField("natureId", "Nature", choices.natures),
@@ -277,10 +374,7 @@ export const PokemonFields = ({
     choiceField("ballItemId", "Poké Ball", choices.balls, {
       itemKind: "ball",
     }),
-    textField("metLocation", "Met location", {
-      maxLength: 200,
-      placeholder: "Not recorded",
-    }),
+    ...metFields,
     textField("metLevel", "Met level", levelInput),
   ].filter(Boolean);
 
@@ -302,7 +396,8 @@ export const PokemonFields = ({
       (offers.natureId && !choices.natures) ||
       (offers.heldItemId && !choices.heldItems) ||
       (offers.teraTypeId && !choices.teraTypes) ||
-      (offers.ballItemId && !choices.balls));
+      (offers.ballItemId && !choices.balls) ||
+      (offers.metLocation && metPlacesLoad));
   const movesWait = waiting !== null && offers.moveIds && !choices.moves;
   const waitsIn = movesWait ? "moves" : detailsWait ? "details" : null;
 

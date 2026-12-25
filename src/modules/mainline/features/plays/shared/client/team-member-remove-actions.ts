@@ -77,6 +77,7 @@ export const replaceMainlinePlayPokemonAction = async ({
       level,
       metLevel: null,
       metLocation: null,
+      metLocationId: null,
       moveIds: [],
       natureId: null,
       nickname,

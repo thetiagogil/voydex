@@ -145,7 +145,8 @@ SELECT
                     OR ability_id IS NULL
                     OR held_item_id IS NULL
                     OR ball_item_id IS NULL
-                    OR met_location_label IS NULL
+                    OR (met_location_label IS NULL
+                        AND met_location_id IS NULL)
                     OR met_level IS NULL
                     OR met_level > level
                     OR (
@@ -174,7 +175,8 @@ SELECT
                 ARRAY[COUNT(*) FILTER (WHERE level IS NULL), COUNT(*) FILTER (WHERE nature_id IS NULL
                     AND ability_id IS NULL
                     AND ball_item_id IS NULL
-                    AND gender = 'unknown'), COUNT(*) FILTER (WHERE met_location_label IS NULL)]
+                    AND gender = 'unknown'), COUNT(*) FILTER (WHERE met_location_label IS NULL
+                    AND met_location_id IS NULL)]
             FROM
                 gameplay.mainline_play_pokemon
             WHERE
