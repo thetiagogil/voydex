@@ -10,122 +10,172 @@ const isle = (x: number, y: number, a: number, b: number): MapRoad => [
   [x - a * 0.5, y + b * 0.9],
 ];
 
-const littleroot: MapPoint = [5.0, 11.2];
-const oldale: MapPoint = [5.0, 9.4];
-const petalburg: MapPoint = [1.5, 9.4];
-const rustboro: MapPoint = [0.0, 4.7];
-const dewford: MapPoint = [2.5, 14];
-const slateport: MapPoint = [10.0, 10.4];
-const mauville: MapPoint = [10.0, 6];
-const verdanturf: MapPoint = [5.25, 6];
-const lavaridge: MapPoint = [6.0, 3];
-const fallarbor: MapPoint = [3.75, 0];
-const fortree: MapPoint = [15.2, 0];
-const lilycove: MapPoint = [21.4, 3];
-const mossdeep: MapPoint = [26.32, 5];
-const sootopolis: MapPoint = [23.6, 7.2];
-const pacifidlog: MapPoint = [20, 10.4];
-const everGrande: MapPoint = [28.24, 9.2];
+const littleroot: MapPoint = [4, 11];
+const oldale: MapPoint = [4, 9];
+const petalburg: MapPoint = [1, 9];
+const rustboro: MapPoint = [0, 5.2];
+const dewford: MapPoint = [2, 14];
+const slateport: MapPoint = [8, 10.4];
+const mauville: MapPoint = [8, 6];
+const verdanturf: MapPoint = [4, 6];
+const lavaridge: MapPoint = [5, 3];
+const fallarbor: MapPoint = [3, 0];
+const fortree: MapPoint = [12, 0];
+const lilycove: MapPoint = [18.4, 3];
+const mossdeep: MapPoint = [24.4, 5];
+const sootopolis: MapPoint = [21, 7.1];
+const pacifidlog: MapPoint = [17, 10.4];
+const everGrande: MapPoint = [26.8, 9.2];
 
 /*
- * Hoenn, as Ruby, Sapphire and Emerald walk it: the west a little wider
- * than the game draws it and the open sea in the east a little narrower,
- * so the names have room. One drawing for the three, and each game's own
- * places on it: Emerald's Battle Frontier, Mirage Tower and the rest are
- * on Emerald's map only. Towns and routes sit on the
- * squares of the game's own region map, with a few places off the roads
- * moved a little so their names have room. A place the game reaches by
- * ferry and never shows on its map (Faraway Island, Birth Island, Navel
- * Rock) is inside Lilycove City, where the ferry leaves. The caves that move
- * (Marine Cave, Terra Cave) and the sea floor (Underwater) are inside one
- * of the routes they are met on. Omega Ruby and Alpha Sapphire's mirage
- * spots are not on it, so those games get no map yet.
+ * Hoenn, as Ruby, Sapphire and Emerald walk it. Towns, routes and the coast
+ * follow the games' own map of the region, square for square: the mountain
+ * in the north-west, the long south coast with its bays, and the open sea
+ * in the east with Mossdeep City, Sootopolis City in its crater and Ever
+ * Grande City on their islands. One drawing for the three, and each game's
+ * own places on it: Emerald's Battle Frontier, Mirage Tower and the rest
+ * are on Emerald's map only. A place the game reaches by ferry and never
+ * shows on its map (Faraway Island, Birth Island, Navel Rock) is inside
+ * Lilycove City, where the ferry leaves. The caves that move (Marine Cave,
+ * Terra Cave) and the sea floor (Underwater) are inside one of the routes
+ * they are met on. Omega Ruby and Alpha Sapphire's mirage spots are not on
+ * it, so those games get no map yet.
  */
-const battleFrontierIsle = isle(26.64, 14.3, 1.2, 0.65);
-
 const hoenn = {
-  frame: [-3.4, -2.7, 31.4, 16.6],
+  frame: [-2.5, -4.3, 29.3, 17.5],
   hills: [
-    [6.5, 1.0, 1],
-    [8.88, 1.3, 0.8],
-    [3.0, 2.0, 0.8],
-    [15.6, 2.2, 0.8],
-    [18.2, 4.4, 0.8],
-    [2.75, 7.4, 0.7],
+    [6.4, 0.3, 1.1],
+    [4.9, -0.9, 0.8],
+    [2.0, 2.6, 0.8],
+    [9.8, 1.6, 0.8],
+    [14.6, 1.2, 0.8],
+    [13.6, 4.6, 0.9],
+    [2.2, 7.3, 0.7],
   ],
   land: [
     [
-      [-1.88, -1.7],
-      [3.75, -1.9],
-      [10.0, -1.8],
-      [15.5, -1.8],
-      [18.2, -1.2],
-      [18.6, 0.4],
-      [20.4, 1.2],
-      [22.64, 1.6],
-      [22.88, 3.0],
-      [22.32, 4.1],
-      [20.8, 4.3],
-      [20.5, 5.4],
-      [20.7, 6.6],
-      [19.9, 7.3],
-      [17.0, 7.2],
-      [15.0, 7.4],
-      [13.0, 7.3],
-      [12.38, 8.2],
-      [12.88, 9.3],
-      [11.88, 10.0],
-      [11.5, 11.5],
-      [10.12, 12.1],
-      [8.75, 11.6],
-      [8.0, 10.6],
-      [7.0, 12.1],
-      [5.0, 12.6],
-      [3.25, 12.0],
-      [2.25, 10.7],
-      [1.12, 10.5],
-      [-0.75, 10.3],
-      [-1.62, 9.0],
-      [-1.88, 5],
-      [-2.0, 2],
+      [-0.5, 1.6],
+      [-0.5, 0.4],
+      [0.2, -0.6],
+      [1.4, -1.0],
+      [2.7, -1.1],
+      [3.6, -1.9],
+      [4.5, -2.3],
+      [5.1, -1.9],
+      [5.7, -2.4],
+      [6.5, -1.8],
+      [7.3, -1.2],
+      [8.7, -0.9],
+      [10.6, -0.9],
+      [11.4, -1.1],
+      [12.6, -1.0],
+      [13.7, -0.9],
+      [14.9, -0.2],
+      [15.9, 0.3],
+      [16.7, 1.2],
+      [17.6, 1.1],
+      [18.6, 1.6],
+      [19.6, 2.5],
+      [19.9, 3.5],
+      [19.3, 4.2],
+      [18.8, 4.9],
+      [18.4, 6.1],
+      [18.0, 7.0],
+      [17.0, 7.4],
+      [15.8, 7.2],
+      [14.4, 7.8],
+      [13.4, 7.4],
+      [12.4, 7.8],
+      [11.4, 7.2],
+      [10.6, 7.0],
+      [10.4, 7.7],
+      [10.5, 8.5],
+      [10.2, 9.3],
+      [9.5, 9.9],
+      [9.4, 10.9],
+      [8.6, 11.5],
+      [7.6, 11.4],
+      [7.0, 12.0],
+      [6.3, 11.9],
+      [5.9, 11.3],
+      [5.5, 11.6],
+      [5.3, 12.4],
+      [5.3, 13.1],
+      [4.2, 13.3],
+      [3.1, 12.6],
+      [2.5, 11.6],
+      [1.9, 10.5],
+      [0.9, 10.0],
+      [-0.1, 9.8],
+      [-0.7, 8.7],
+      [-0.8, 7.4],
+      [-1.1, 6.6],
+      [-1.5, 6.0],
+      [-1.5, 5.0],
+      [-0.8, 4.4],
+      [-0.6, 3.4],
     ],
-    isle(2.38, 14.1, 1.5, 0.8),
-    isle(26.4, 5, 1.6, 0.85),
-    isle(23.6, 7.2, 1.2, 0.95),
-    isle(28.24, 8.5, 1.25, 1.9),
-    isle(20.0, 10.4, 0.75, 0.5),
-    isle(16.4, 13.6, 0.9, 0.55),
-    isle(26.32, 3.1, 0.7, 0.45),
-    isle(22.0, 11.6, 0.6, 0.45),
+    /* Dewford Town's island. */
+    isle(1.95, 14.3, 2.1, 0.7),
+    /* Southern Island. */
+    isle(12.0, 14.1, 0.5, 0.4),
+    /* Mossdeep City, with Shoal Cave to its north. */
+    isle(24.4, 5.0, 1.35, 0.7),
+    isle(24.4, 3.2, 0.5, 0.4),
+    /* Sootopolis City's crater. */
+    isle(21.0, 7.1, 1.15, 1.05),
+    /* Ever Grande City. */
+    [
+      [26.1, 6.7],
+      [27.1, 6.4],
+      [27.8, 7.4],
+      [28.0, 9.0],
+      [28.3, 10.2],
+      [28.6, 11.3],
+      [28.1, 11.9],
+      [27.3, 11.1],
+      [26.3, 10.3],
+      [25.9, 8.6],
+      [25.8, 7.5],
+    ],
+    /* Sky Pillar, the island of mirages, and the one the Battle Frontier stands on. */
+    isle(18.3, 8.9, 0.45, 0.4),
+    isle(21.8, 11.9, 0.5, 0.4),
+    isle(17.6, 13.0, 1.4, 0.9),
+    isle(24.9, 13.1, 0.7, 0.5),
   ],
   name: "Hoenn",
   trees: [
-    [2.0, 7.9],
-    [3.25, 8.2],
-    [7.0, 5.0],
-    [8.0, 7.0],
-    [12.25, 0.9],
-    [15.4, 4.2],
-    [16.0, 5.0],
-    [15.6, -0.9],
-    [18.0, 5.3],
-    [7.0, 9.6],
-    [3.25, 10.4],
-    [20.6, 2.2],
+    [1.6, 7.9],
+    [2.4, 8.2],
+    [5.8, 4.9],
+    [6.6, 7.0],
+    [9.6, 4.6],
+    [12.2, 4.0],
+    [12.9, 2.0],
+    [15.0, 5.0],
+    [5.4, 9.8],
+    [2.6, 10.3],
+    [17.8, 2.2],
+    [17.3, 5.6],
+    [1.8, 4.0],
   ],
   waves: [
-    [5.5, 13.0],
-    [13.0, 12.6],
-    [18.6, 12.2],
-    [22.32, 12.6],
-    [27.92, 12.2],
-    [24.88, 1.2],
-    [28.24, 3.4],
-    [21.6, 6.6],
-    [28.88, 5.6],
-    [-2.0, 12.2],
-    [19.4, 8.6],
-    [24.72, 5.9],
+    [4.6, 14.9],
+    [10.6, 12.8],
+    [15.2, 12.2],
+    [14.8, 15.2],
+    [21.6, 14.8],
+    [27.2, 14.6],
+    [22.6, 1.4],
+    [26.8, 3.2],
+    [22.6, 4.4],
+    [15.4, 9.0],
+    [-1.4, 11.8],
+    [22.9, 9.2],
+    [20.6, -1.6],
+    [12.0, -2.6],
+    [6.2, 16.0],
   ],
 } satisfies Omit<RegionMap, "places" | "slug" | "versionGroupSlugs">;
 
@@ -159,7 +209,7 @@ const places: RegionMap["places"] = {
   "hoenn-route-103": {
     kind: "route",
     name: "Route 103",
-    roads: [[oldale, [5.0, 7.8], [10.0, 7.8]]],
+    roads: [[oldale, [4, 7.6], [8, 7.6]]],
   },
   "hoenn-petalburg-city": {
     at: petalburg,
@@ -170,10 +220,10 @@ const places: RegionMap["places"] = {
   "hoenn-route-104": {
     kind: "route",
     name: "Route 104",
-    roads: [[petalburg, [0.0, 9.4], rustboro]],
+    roads: [[petalburg, [0, 9], rustboro]],
   },
   "hoenn-petalburg-woods": {
-    at: [0.0, 7.2],
+    at: [0, 7.7],
     kind: "spot",
     label: "right",
     name: "Petalburg Woods",
@@ -184,12 +234,12 @@ const places: RegionMap["places"] = {
   "hoenn-route-116": {
     kind: "route",
     name: "Route 116",
-    roads: [[rustboro, [3.25, 4.7]]],
+    roads: [[rustboro, [2.8, 5.2]]],
   },
   "hoenn-rusturf-tunnel": {
     kind: "tunnel",
     name: "Rusturf Tunnel",
-    roads: [[[3.25, 4.7], [5.25, 4.7], verdanturf]],
+    roads: [[[2.8, 5.2], [4, 5.2], verdanturf]],
   },
   "hoenn-verdanturf-town": {
     at: verdanturf,
@@ -206,24 +256,24 @@ const places: RegionMap["places"] = {
     name: "Route 105",
     roads: [
       [
-        [0.0, 9.4],
-        [0.0, 13],
+        [0, 9],
+        [0, 13],
       ],
     ],
   },
   "hoenn-island-cave": {
-    at: [0.0, 11.4],
+    at: [0, 11.0],
     kind: "spot",
-    label: "right",
+    label: "below",
     name: "Island Cave",
   },
   "hoenn-route-106": {
     kind: "route",
     name: "Route 106",
-    roads: [[[0.0, 13], [0.0, 14], dewford]],
+    roads: [[[0, 13], [0, 14], dewford]],
   },
   "hoenn-granite-cave": {
-    at: [0.0, 13.1],
+    at: [0, 13.1],
     kind: "spot",
     label: "right",
     name: "Granite Cave",
@@ -233,20 +283,20 @@ const places: RegionMap["places"] = {
   "hoenn-route-107": {
     kind: "route",
     name: "Route 107",
-    roads: [[dewford, [6.75, 14]]],
+    roads: [[dewford, [5.4, 14]]],
   },
   "hoenn-route-108": {
     kind: "route",
     name: "Route 108",
     roads: [
       [
-        [6.75, 14],
-        [10.0, 14],
+        [5.4, 14],
+        [8, 14],
       ],
     ],
   },
   "hoenn-abandoned-ship": {
-    at: [8.38, 14],
+    at: [6.7, 14],
     kind: "spot",
     label: "below",
     name: "Abandoned Ship",
@@ -254,7 +304,7 @@ const places: RegionMap["places"] = {
   "hoenn-route-109": {
     kind: "route",
     name: "Route 109",
-    roads: [[[10.0, 14], slateport]],
+    roads: [[[8, 14], slateport]],
   },
   "hoenn-slateport-city": {
     at: slateport,
@@ -269,14 +319,14 @@ const places: RegionMap["places"] = {
     roads: [[slateport, mauville]],
   },
   "hoenn-new-mauville": {
-    at: [11.75, 8.6],
+    at: [9.4, 8.6],
     kind: "spot",
-    label: "below",
+    label: "right",
     name: "New Mauville",
     roads: [
       [
-        [10.0, 8.6],
-        [11.75, 8.6],
+        [8, 8.6],
+        [9.4, 8.6],
       ],
     ],
   },
@@ -285,17 +335,17 @@ const places: RegionMap["places"] = {
   "hoenn-route-111": {
     kind: "route",
     name: "Route 111",
-    roads: [[mauville, [10.0, 0]]],
+    roads: [[mauville, [8, 0]]],
   },
   "hoenn-desert-ruins": {
-    at: [11.88, 3.6],
+    at: [9.5, 3.6],
     kind: "spot",
     label: "below",
     name: "Desert Ruins",
     roads: [
       [
-        [10.0, 3.6],
-        [11.88, 3.6],
+        [8, 3.6],
+        [9.5, 3.6],
       ],
     ],
   },
@@ -303,10 +353,10 @@ const places: RegionMap["places"] = {
     kind: "route",
     name: "Route 112",
     roads: [
-      [lavaridge, [7.38, 3]],
+      [lavaridge, [6.0, 3]],
       [
-        [8.88, 3],
-        [10.0, 3],
+        [7.2, 3],
+        [8, 3],
       ],
     ],
   },
@@ -315,8 +365,8 @@ const places: RegionMap["places"] = {
     name: "Fiery Path",
     roads: [
       [
-        [7.38, 3],
-        [8.88, 3],
+        [6.0, 3],
+        [7.2, 3],
       ],
     ],
   },
@@ -327,14 +377,14 @@ const places: RegionMap["places"] = {
   },
   "hoenn-lavaridge-gym": { inside: "hoenn-lavaridge-town", kind: "inside" },
   "hoenn-mt-chimney": {
-    at: [7.88, 1.5],
+    at: [6.4, 1.5],
     kind: "spot",
     label: "above",
     name: "Mt. Chimney",
     roads: [
       [
-        [7.88, 3],
-        [7.88, 1.5],
+        [6.4, 3],
+        [6.4, 1.5],
       ],
     ],
   },
@@ -342,7 +392,7 @@ const places: RegionMap["places"] = {
   "hoenn-route-113": {
     kind: "route",
     name: "Route 113",
-    roads: [[[10.0, 0], fallarbor]],
+    roads: [[[8, 0], fallarbor]],
   },
   "hoenn-fallarbor-town": {
     at: fallarbor,
@@ -353,10 +403,10 @@ const places: RegionMap["places"] = {
   "hoenn-route-114": {
     kind: "route",
     name: "Route 114",
-    roads: [[fallarbor, [1.25, 0], [1.25, 2.2], [0.0, 2.2]]],
+    roads: [[fallarbor, [0.8, 0], [0.8, 2.2], [0, 2.2]]],
   },
   "hoenn-meteor-falls": {
-    at: [0.0, 2.2],
+    at: [0, 2.2],
     kind: "spot",
     label: "right",
     name: "Meteor Falls",
@@ -364,20 +414,20 @@ const places: RegionMap["places"] = {
   "hoenn-route-115": {
     kind: "route",
     name: "Route 115",
-    roads: [[[0.0, 2.2], rustboro]],
+    roads: [[[0, 2.2], rustboro]],
   },
   "hoenn-route-118": {
     kind: "route",
     name: "Route 118",
-    roads: [[mauville, [13.75, 6]]],
+    roads: [[mauville, [11, 6]]],
   },
   "hoenn-route-119": {
     kind: "route",
     name: "Route 119",
-    roads: [[[13.75, 6], [13.75, 0], fortree]],
+    roads: [[[11, 6], [11, 0], fortree]],
   },
   "hoenn-weather-institute": {
-    at: [13.75, 3.9],
+    at: [11, 3.9],
     kind: "spot",
     label: "right",
     name: "Weather Institute",
@@ -392,34 +442,34 @@ const places: RegionMap["places"] = {
   "hoenn-route-120": {
     kind: "route",
     name: "Route 120",
-    roads: [[fortree, [17.6, 0], [17.6, 3]]],
+    roads: [[fortree, [13.2, 0], [13.2, 3]]],
   },
   "hoenn-ancient-tomb": {
-    at: [16, 1.7],
+    at: [14.5, 1.6],
     kind: "spot",
     label: "below",
     name: "Ancient Tomb",
     roads: [
       [
-        [17.6, 1.7],
-        [16, 1.7],
+        [13.2, 1.6],
+        [14.5, 1.6],
       ],
     ],
   },
   "hoenn-route-121": {
     kind: "route",
     name: "Route 121",
-    roads: [[[17.6, 3], lilycove]],
+    roads: [[[13.2, 3], lilycove]],
   },
   "hoenn-safari-zone": {
-    at: [19.4, 1.6],
+    at: [16.9, 1.9],
     kind: "spot",
     label: "above",
     name: "Safari Zone",
     roads: [
       [
-        [19.4, 3],
-        [19.4, 1.6],
+        [16.9, 3],
+        [16.9, 1.9],
       ],
     ],
   },
@@ -428,13 +478,13 @@ const places: RegionMap["places"] = {
     name: "Route 122",
     roads: [
       [
-        [19, 3],
-        [19, 6],
+        [16, 3],
+        [16, 6],
       ],
     ],
   },
   "hoenn-mt-pyre": {
-    at: [19, 5.0],
+    at: [16, 4.7],
     kind: "spot",
     label: "right",
     name: "Mt. Pyre",
@@ -444,8 +494,8 @@ const places: RegionMap["places"] = {
     name: "Route 123",
     roads: [
       [
-        [19, 6],
-        [13.75, 6],
+        [16, 6],
+        [11, 6],
       ],
     ],
   },
@@ -460,8 +510,8 @@ const places: RegionMap["places"] = {
     kind: "route",
     name: "Route 124",
     roads: [
-      [lilycove, [23.6, 3], [23.6, 5]],
-      [[23.6, 5], mossdeep],
+      [lilycove, [21, 3], [21, 5]],
+      [[21, 5], mossdeep],
     ],
   },
   "hoenn-mossdeep-city": {
@@ -474,10 +524,10 @@ const places: RegionMap["places"] = {
   "hoenn-route-125": {
     kind: "route",
     name: "Route 125",
-    roads: [[mossdeep, [26.32, 3.2]]],
+    roads: [[mossdeep, [24.4, 3.2]]],
   },
   "hoenn-shoal-cave": {
-    at: [26.32, 3.2],
+    at: [24.4, 3.2],
     kind: "spot",
     label: "above",
     name: "Shoal Cave",
@@ -485,7 +535,7 @@ const places: RegionMap["places"] = {
   "hoenn-route-126": {
     kind: "route",
     name: "Route 126",
-    roads: [[[23.6, 5], sootopolis]],
+    roads: [[[21, 5], sootopolis]],
   },
   "hoenn-underwater": { inside: "hoenn-route-126", kind: "inside" },
   "hoenn-sootopolis-city": {
@@ -499,22 +549,22 @@ const places: RegionMap["places"] = {
   "hoenn-route-127": {
     kind: "route",
     name: "Route 127",
-    roads: [[mossdeep, [26.32, 7.6]]],
+    roads: [[mossdeep, [24.4, 7.6]]],
   },
   "hoenn-route-128": {
     kind: "route",
     name: "Route 128",
-    roads: [[[26.32, 7.6], [26.32, 9.2], everGrande]],
+    roads: [[[24.4, 7.6], [24.4, 9.2], everGrande]],
   },
   "hoenn-seafloor-cavern": {
-    at: [25.36, 8.4],
+    at: [23.2, 8.4],
     kind: "spot",
     label: "below",
     name: "Seafloor Cavern",
     roads: [
       [
-        [26.32, 8.4],
-        [25.36, 8.4],
+        [24.4, 8.4],
+        [23.2, 8.4],
       ],
     ],
   },
@@ -524,20 +574,20 @@ const places: RegionMap["places"] = {
     name: "Ever Grande City",
   },
   "hoenn-victory-road": {
-    at: [28.24, 7.4],
+    at: [26.8, 7.4],
     kind: "spot",
     label: "above",
     name: "Victory Road",
-    roads: [[everGrande, [28.24, 7.4]]],
+    roads: [[everGrande, [26.8, 7.4]]],
   },
   "hoenn-route-129": {
     kind: "route",
     name: "Route 129",
     roads: [
       [
-        [27.12, 9.2],
-        [27.12, 10.4],
-        [25.68, 10.4],
+        [25.4, 9.2],
+        [25.4, 10.4],
+        [23.6, 10.4],
       ],
     ],
   },
@@ -546,80 +596,79 @@ const places: RegionMap["places"] = {
     name: "Route 130",
     roads: [
       [
-        [25.68, 10.4],
-        [23.28, 10.4],
+        [23.6, 10.4],
+        [19.4, 10.4],
       ],
     ],
   },
   "hoenn-mirage-island-generation-iii": {
-    at: [24.72, 12.8],
+    at: [21.8, 11.9],
     kind: "spot",
     label: "below",
     name: "Mirage Island (Generation III)",
     roads: [
       [
-        [24.72, 10.4],
-        [24.72, 12.8],
+        [21.8, 10.4],
+        [21.8, 11.9],
       ],
     ],
   },
   "hoenn-route-131": {
     kind: "route",
     name: "Route 131",
-    roads: [[[23.28, 10.4], pacifidlog]],
+    roads: [[[19.4, 10.4], pacifidlog]],
   },
   "hoenn-sky-pillar": {
-    at: [22, 11.5],
+    at: [18.3, 8.9],
     kind: "spot",
-    label: "below",
+    label: "above",
     name: "Sky Pillar",
     roads: [
       [
-        [22, 10.4],
-        [22, 11.5],
+        [18.3, 10.4],
+        [18.3, 8.9],
       ],
     ],
   },
   "hoenn-pacifidlog-town": {
     at: pacifidlog,
     kind: "town",
-    label: "above",
     name: "Pacifidlog Town",
   },
   "hoenn-route-132": {
     kind: "route",
     name: "Route 132",
-    roads: [[pacifidlog, [17.4, 10.4]]],
+    roads: [[pacifidlog, [14.4, 10.4]]],
   },
   "hoenn-route-133": {
     kind: "route",
     name: "Route 133",
     roads: [
       [
-        [17.4, 10.4],
-        [14.0, 10.4],
+        [14.4, 10.4],
+        [11.2, 10.4],
       ],
     ],
   },
   "hoenn-route-134": {
     kind: "route",
     name: "Route 134",
-    roads: [[[14.0, 10.4], slateport]],
+    roads: [[[11.2, 10.4], slateport]],
   },
   "hoenn-sealed-chamber": {
-    at: [14.0, 11.7],
+    at: [11.2, 11.6],
     kind: "spot",
     label: "below",
     name: "Sealed Chamber",
     roads: [
       [
-        [14.0, 10.4],
-        [14.0, 11.7],
+        [11.2, 10.4],
+        [11.2, 11.6],
       ],
     ],
   },
   "hoenn-southern-island": {
-    at: [16.4, 13.6],
+    at: [12.0, 14.1],
     kind: "spot",
     label: "below",
     name: "Southern Island",
@@ -641,24 +690,23 @@ export const hoennMap: RegionMap = {
 
 export const hoennEmeraldMap: RegionMap = {
   ...hoenn,
-  land: [...hoenn.land, battleFrontierIsle],
   places: {
     ...places,
     "kanto-altering-cave": {
-      at: [8.25, 7.8],
+      at: [6.6, 7.6],
       kind: "spot",
       label: "below",
       name: "Altering Cave",
     },
     "hoenn-mirage-tower": {
-      at: [11.88, 1.9],
+      at: [9.5, 1.8],
       kind: "spot",
-      label: "above",
+      label: "below",
       name: "Mirage Tower",
       roads: [
         [
-          [10.0, 1.9],
-          [11.88, 1.9],
+          [8, 1.8],
+          [9.5, 1.8],
         ],
       ],
     },
@@ -667,7 +715,7 @@ export const hoennEmeraldMap: RegionMap = {
       kind: "inside",
     },
     "hoenn-desert-underpass": {
-      at: [2.38, 0],
+      at: [1.9, 0],
       kind: "spot",
       label: "below",
       name: "Desert Underpass",
@@ -682,7 +730,7 @@ export const hoennEmeraldMap: RegionMap = {
     "hoenn-marine-cave": { inside: "hoenn-route-127", kind: "inside" },
     "hoenn-terra-cave": { inside: "hoenn-route-114", kind: "inside" },
     "hoenn-battle-frontier-generation-iii": {
-      at: [26.64, 14.3],
+      at: [17.6, 13.1],
       kind: "spot",
       label: "below",
       name: "Battle Frontier (Generation III)",

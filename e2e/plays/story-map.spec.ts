@@ -84,7 +84,7 @@ test.describe("Story map", () => {
     ).toBeVisible(forTheAnswer);
   });
 
-  test("draws a Johto journey with Kanto as its second page @phone", async ({
+  test("draws a Johto journey with Kanto beside it @phone", async ({
     isMobile,
     page,
   }) => {
@@ -103,11 +103,17 @@ test.describe("Story map", () => {
       .click();
 
     const drawn = page.locator('[data-slot="region-map"]');
+    const map = page.getByRole("group", { name: "Johto map", exact: true });
+    const regions = page.getByRole("group", { name: "Johto map, its regions" });
+    /* How far across the two regions the window is. */
+    const getPlace = () =>
+      map.evaluate(
+        (frame) =>
+          (frame.scrollLeft + frame.clientWidth / 2) / frame.scrollWidth,
+      );
 
-    /* It opens on the page you are on: Johto, where the journey starts. */
-    await expect(
-      page.getByRole("group", { name: "Johto map, Johto" }),
-    ).toBeVisible(forTheAnswer);
+    /* It opens on the region you are in: Johto, where the journey starts. */
+    await expect(map).toBeVisible(forTheAnswer);
     await expect(drawn.locator("[data-map-here]")).toHaveCount(1);
 
     if (isMobile) {
@@ -115,23 +121,28 @@ test.describe("Story map", () => {
     }
 
     await expect(
-      drawn.locator('[data-map-place="kanto-pallet-town"]'),
-    ).toHaveCount(0);
+      regions.getByRole("button", { name: "Johto" }),
+    ).toHaveAttribute("aria-pressed", "true");
+    expect(await getPlace()).toBeLessThan(0.5);
 
-    await page
-      .getByRole("group", { name: "Johto map, its regions" })
-      .getByRole("button", { name: "Kanto" })
-      .click();
+    /* Names are off until asked for: only where you are wears its name. */
+    await expect(map.getByText("Violet City")).toHaveClass(/sr-only/);
+    await expect(map.getByText("New Bark Town")).not.toHaveClass(/sr-only/);
+    await drawn.getByRole("button", { name: "Names" }).click();
+    await expect(map.getByText("Violet City")).not.toHaveClass(/sr-only/);
+    await drawn.getByRole("button", { name: "Names" }).click();
+    await expect(map.getByText("Violet City")).toHaveClass(/sr-only/);
 
-    const kanto = page.getByRole("group", { name: "Johto map, Kanto" });
-
-    /* Kanto as Gold walks it: in from Tohjo Falls, and you are not on it. */
-    await expect(kanto).toBeVisible();
-    await expect(kanto.getByText("Tohjo Falls")).toBeVisible();
-    await expect(drawn.locator("[data-map-here]")).toHaveCount(0);
+    /* The switch slides to Kanto, on the same drawing, and you stay in Johto. */
+    await regions.getByRole("button", { name: "Kanto" }).click();
     await expect(
-      drawn.locator('[data-map-place="johto-new-bark-town"]'),
-    ).toHaveCount(0);
+      regions.getByRole("button", { name: "Kanto" }),
+    ).toHaveAttribute("aria-pressed", "true");
+    await expect.poll(getPlace).toBeGreaterThan(0.5);
+    await expect(drawn.locator("[data-map-here]")).toHaveCount(1);
+    await expect(
+      drawn.locator('[data-map-place="kanto-tohjo-falls"]'),
+    ).toHaveCount(1);
     await expectAccessible(page);
   });
 

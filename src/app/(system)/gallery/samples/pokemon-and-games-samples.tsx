@@ -70,6 +70,7 @@ import { ItemIcon } from "@/shared/components/labels/item-icon";
 import { SelectControl } from "@/shared/components/fields/select-control";
 
 import { FallbackImage } from "@/shared/components/labels/fallback-image";
+import { TipCard, TipHead } from "@/shared/components/tips/tip-parts";
 
 import { toPieceHref } from "@/features/system/components/gallery/gallery-address";
 import { Specimen } from "@/features/system/components/gallery/gallery-parts";
@@ -936,7 +937,16 @@ const mapWalked = new Set([
   "kanto-viridian-forest",
 ]);
 const mapPlaces: RegionMapPlaceView[] = getRegionMapPlaceNames(kantoMap).map(
-  ({ name, slug }) => ({ name, slug, walked: mapWalked.has(slug) }),
+  ({ name, slug }) => ({
+    name,
+    slug,
+    tip: (
+      <TipCard width="fit">
+        <TipHead name={name} sub={mapWalked.has(slug) ? "Passed" : undefined} />
+      </TipCard>
+    ),
+    walked: mapWalked.has(slug),
+  }),
 );
 /* Where one Pokémon is found: only these open something. */
 const litSlugs = new Set(["kanto-route-3", "kanto-route-16", "kanto-mt-moon"]);
@@ -946,7 +956,7 @@ const litMapPlaces = mapPlaces.map((place) => ({
   walked: false,
 }));
 
-/* A map of two pages: Johto, then the Kanto its games reach after it. */
+/* A map of two regions: Johto, with the Kanto its games reach after it beside it. */
 const twoPageLitSlugs = new Set([
   "johto-route-29",
   "johto-national-park",
@@ -983,7 +993,7 @@ const RegionMapSample = () => {
     <>
       <Specimen
         label="a journey"
-        note="Walked roads are blue, the open one red with its name, and your partner stands where you are. In less room it opens on you and drags."
+        note="Walked roads are blue, the open one red with its name, and your partner stands where you are. Names are off until the Names button turns them on, and a place's tip shows under the pointer. In less room it opens on you and drags."
       >
         <div className="w-full min-w-0">
           <RegionMap
@@ -1013,7 +1023,7 @@ const RegionMapSample = () => {
       </Specimen>
       <Specimen
         label="two regions"
-        note="A game that walks two regions has a page for each, with a switch on the map's corner that counts each page's lit places."
+        note="A game that walks two regions has them side by side, joined by the road between them. The switch on the map's corner slides from one to the other and counts each region's lit places."
       >
         <div className="w-full min-w-0">
           <RegionMap

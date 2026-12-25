@@ -5,13 +5,15 @@ import { hoennMap } from "./hoenn-map";
 import { kantoMap } from "./kanto-map";
 import {
   getDrawnMapPlace,
-  getDrawnPagePlace,
-  getMapPages,
-  getMapPlace,
+  getJoinedPoint,
+  getMapAreaIndex,
   getMapPlaceAnchor,
   getMapReadingWidth,
   getMapRoads,
+  getMapSheet,
   getRoadPath,
+  getUnjoinedPoint,
+  joinMapDrawings,
   mapSheet,
   toSheet,
   toSheetShare,
@@ -30,46 +32,90 @@ const map = (places: RegionMap["places"]): RegionMap => ({
   waves: [],
 });
 
-describe("a map of two pages", () => {
-  const next = map({ harbour: { at: [3, 3], kind: "town", name: "Harbour" } });
-  const first = {
+describe("two drawings side by side", () => {
+  const left = map({
+    gym: { inside: "town", kind: "inside" },
+    town: { at: [1, 1], kind: "town", name: "Town" },
+  });
+  /* Twice as many squares each way, so it is drawn at half the size. */
+  const right: RegionMap = {
     ...map({
-      gym: { inside: "town", kind: "inside" },
-      town: { at: [1, 1], kind: "town", name: "Town" },
+      harbour: { at: [10, 10], kind: "town", name: "Harbour" },
+      pier: {
+        kind: "route",
+        name: "Pier",
+        roads: [
+          [
+            [0, 10],
+            [10, 10],
+          ],
+        ],
+      },
     }),
-    more: [next],
+    frame: [0, 0, 20, 20],
+    name: "Next",
   };
+  const joined = joinMapDrawings(left, right);
 
-  it("lists its own drawing first, then the ones after it", () => {
-    expect(getMapPages(first)).toEqual([first, next]);
-    expect(getMapPages(next)).toEqual([next]);
+  it("gives each its own sheet, the second after the first", () => {
+    expect(joined.areas).toEqual(["Test", "Next"]);
+    expect(getMapSheet(joined)).toEqual({
+      height: mapSheet.height,
+      width: mapSheet.width * 2,
+    });
+    expect(getMapSheet(left)).toEqual(mapSheet);
+    expect(toSheet(joined, [1, 1])).toEqual(toSheet(left, [1, 1]));
   });
 
-  it("finds a place on whichever page has it", () => {
-    expect(getMapPlace(first, "harbour")?.page).toBe(next);
-    expect(getMapPlace(first, "gym")?.page).toBe(first);
-    expect(getMapPlace(first, "nowhere")).toBeNull();
-    expect(getDrawnMapPlace(first, "harbour")).toMatchObject({
-      page: next,
-      slug: "harbour",
-    });
-    expect(getDrawnMapPlace(first, "gym")).toMatchObject({
-      page: first,
-      slug: "town",
+  it("draws the second as big as it is drawn alone", () => {
+    const [x, y] = toSheet(right, [10, 10]);
+    const harbour = joined.places.harbour;
+
+    expect(harbour.kind === "town" && toSheet(joined, harbour.at)).toEqual([
+      mapSheet.width + x,
+      y,
+    ]);
+  });
+
+  it("moves the second's roads with its places, and keeps the first's", () => {
+    expect(joined.places.town).toBe(left.places.town);
+    expect(joined.places.gym).toBe(left.places.gym);
+    expect(joined.places.pier).toMatchObject({
+      roads: [
+        [
+          [10, 5],
+          [15, 5],
+        ],
+      ],
     });
   });
 
-  it("draws on a page only what that page has", () => {
-    expect(getDrawnPagePlace(first, "gym")?.slug).toBe("town");
-    expect(getDrawnPagePlace(first, "harbour")).toBeNull();
-    expect(getDrawnPagePlace(next, "town")).toBeNull();
+  it("turns a square of the second into the joined squares, and back", () => {
+    expect(getJoinedPoint(left, right, [10, 10])).toEqual([15, 5]);
+    expect(getUnjoinedPoint(left, right, [15, 5])).toEqual([10, 10]);
+  });
+
+  it("says which region a square is in", () => {
+    expect(getMapAreaIndex(joined, [1, 1])).toBe(0);
+    expect(getMapAreaIndex(joined, [15, 5])).toBe(1);
+    expect(getMapAreaIndex(left, [9, 9])).toBe(0);
+  });
+
+  it("reads each region as wide as a map of one", () => {
+    expect(getMapReadingWidth(joined)).toBe(getMapReadingWidth(left) * 2);
+  });
+
+  it("finds a place of either region, and one inside at its holder", () => {
+    expect(getDrawnMapPlace(joined, "harbour")?.slug).toBe("harbour");
+    expect(getDrawnMapPlace(joined, "gym")?.slug).toBe("town");
+    expect(getDrawnMapPlace(joined, "nowhere")).toBeNull();
   });
 });
 
 describe("getMapReadingWidth", () => {
   it("draws a map 640px wide at least, and wider for more squares across", () => {
     expect(getMapReadingWidth(kantoMap)).toBe(640);
-    expect(getMapReadingWidth(hoennMap)).toBe(766);
+    expect(getMapReadingWidth(hoennMap)).toBe(700);
   });
 });
 

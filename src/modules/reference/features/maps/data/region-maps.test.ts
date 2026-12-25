@@ -6,8 +6,8 @@ import { describe, expect, it } from "vitest";
 import { johtoCrystalMap, johtoHgssMap, johtoMap } from "./johto-map";
 import {
   getDrawnMapPlace,
-  getMapPages,
-  getMapPlace,
+  getMapAreaIndex,
+  getMapPlaceAnchor,
 } from "./region-map-drawing";
 import { hoennEmeraldMap, hoennMap } from "./hoenn-map";
 import { kantoMap } from "./kanto-map";
@@ -333,50 +333,60 @@ describe("findVersionGroupRegionMap", () => {
       const map = findVersionGroupRegionMap(slug);
 
       expect(places.length).toBeGreaterThan(0);
-      expect(
-        places.filter((place) => !map || !getMapPlace(map, place)),
-      ).toEqual([]);
+      expect(places.filter((place) => !map || !(place in map.places))).toEqual(
+        [],
+      );
     },
   );
 
   it.each(regionMaps.map((map) => [map.slug, map] as const))(
-    "has on the %s map only places its games have, each on one page",
+    "has on the %s map only places its games have",
     (_slug, map) => {
       const seeded = new Set(map.versionGroupSlugs.flatMap(getSeededPlaces));
-      const drawn = getMapPages(map).flatMap((page) =>
-        Object.keys(page.places),
-      );
 
-      expect(drawn.filter((slug) => !seeded.has(slug))).toEqual([]);
       expect(
-        drawn.filter((slug, index) => drawn.indexOf(slug) !== index),
+        Object.keys(map.places).filter((slug) => !seeded.has(slug)),
       ).toEqual([]);
     },
   );
 
-  it("walks the Johto games on Johto's map, each with its own places, and Kanto as the second page", () => {
+  it("walks the Johto games on Johto's map, each with its own places, and Kanto beside it", () => {
     expect(findVersionGroupRegionMap("gs")).toBe(johtoMap);
     expect(findVersionGroupRegionMap("crystal")).toBe(johtoCrystalMap);
     expect(findVersionGroupRegionMap("hgss")).toBe(johtoHgssMap);
 
+    const getArea = (map: typeof johtoMap, slug: string) => {
+      const drawn = getDrawnMapPlace(map, slug);
+
+      return drawn
+        ? map.areas?.[getMapAreaIndex(map, getMapPlaceAnchor(drawn.place).at)]
+        : null;
+    };
+
     for (const map of [johtoMap, johtoCrystalMap, johtoHgssMap]) {
-      expect(getMapPages(map).map((page) => page.name)).toEqual([
-        "Johto",
-        "Kanto",
-      ]);
-      expect(getMapPlace(map, "kanto-pallet-town")?.page.name).toBe("Kanto");
-      expect(getMapPlace(map, "johto-new-bark-town")?.page.name).toBe("Johto");
+      expect(map.areas).toEqual(["Johto", "Kanto"]);
+      expect(getArea(map, "kanto-pallet-town")).toBe("Kanto");
+      expect(getArea(map, "johto-new-bark-town")).toBe("Johto");
     }
 
     /* Red waits on Mt. Silver at the end of Kanto's Route 28. */
-    expect(getDrawnMapPlace(johtoMap, "johto-mt-silver-cave")).toMatchObject({
-      page: { name: "Kanto" },
-      slug: "johto-mt-silver",
-    });
-    expect(getMapPlace(johtoMap, "johto-safari-zone")).toBeNull();
-    expect(getMapPlace(johtoHgssMap, "johto-safari-zone")?.page.name).toBe(
-      "Johto",
+    expect(getDrawnMapPlace(johtoMap, "johto-mt-silver-cave")?.slug).toBe(
+      "johto-mt-silver",
     );
+    expect(getArea(johtoMap, "johto-mt-silver-cave")).toBe("Kanto");
+    expect(getArea(johtoMap, "johto-safari-zone")).toBeNull();
+    expect(getArea(johtoHgssMap, "johto-safari-zone")).toBe("Johto");
+  });
+
+  it("runs Route 27 from New Bark Town into Kanto, as one road", () => {
+    const newBark = johtoMap.places["johto-new-bark-town"];
+    const route27 = johtoMap.places["kanto-route-27"];
+
+    expect(
+      newBark.kind === "town" &&
+        route27.kind === "route" &&
+        route27.roads[0][0],
+    ).toEqual(newBark.kind === "town" && newBark.at);
   });
 
   it("gives no map to a game Kanto's map lacks places of", () => {
@@ -423,11 +433,7 @@ describe("regionMaps", () => {
     },
   );
 
-  const pages = regionMaps.flatMap((map) =>
-    getMapPages(map).map(
-      (page) => [`${map.slug}, ${page.name}`, page] as const,
-    ),
-  );
+  const pages = regionMaps.map((map) => [map.slug, map] as const);
 
   it.each(pages)(
     "%s puts every place inside another in a drawn one",

@@ -69,10 +69,13 @@ export type RegionMapPlace =
 export type RegionMapDrawnPlace = Exclude<RegionMapPlace, { kind: "inside" }>;
 
 /*
- * One drawing: a region's land, with each place where the game's region map
- * has it. Places are keyed by their location's slug.
+ * One drawing: land, with each place where the game's region map has it.
+ * Places are keyed by their location's slug. `areas` names the regions
+ * drawn side by side on it, left to right, each one sheet wide (Johto, then
+ * Kanto, for the Johto games), so the map slides from one to the next.
  */
-export type RegionMapPage = {
+export type RegionMapDrawing = {
+  areas?: readonly string[];
   /* The squares at the drawing's left, top, right and bottom edges. */
   frame: readonly [left: number, top: number, right: number, bottom: number];
   /* Hills on the land: where, and how big beside the others. */
@@ -85,13 +88,8 @@ export type RegionMapPage = {
   waves: readonly MapPoint[];
 };
 
-/*
- * The map some games are walked on: a region's drawing, the first page,
- * and after it the drawings of what else those games walk, each a page of
- * its own (Kanto for the Johto games). A place is on one page only.
- */
-export type RegionMap = RegionMapPage & {
-  more?: readonly RegionMapPage[];
+/* The map some games are walked on: a drawing with every place they have. */
+export type RegionMap = RegionMapDrawing & {
   slug: string;
   /*
    * The games walked on it, by their version group's slug: the ones whose

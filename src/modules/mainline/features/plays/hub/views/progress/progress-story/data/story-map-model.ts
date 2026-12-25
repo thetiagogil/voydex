@@ -2,10 +2,7 @@ import {
   findRegionMap,
   regionMaps,
 } from "@/modules/reference/features/maps/data/region-maps";
-import {
-  getDrawnMapPlace,
-  getMapPlace,
-} from "@/modules/reference/features/maps/data/region-map-drawing";
+import { getDrawnMapPlace } from "@/modules/reference/features/maps/data/region-map-drawing";
 import type { RegionMap } from "@/modules/reference/features/maps/types";
 
 import type { StoryMilestone, StoryPlace, StoryScope } from "../types";
@@ -15,7 +12,7 @@ import { buildStoryRoute, type StoryRouteEntry } from "./story-route-model";
 export type StoryMapPlaceEntry = Extract<StoryRouteEntry, { kind: "place" }>;
 
 /*
- * The map shows the big moments (#109): badges, the League and the story's
+ * The map knows the big moments (#109): badges, the League and the story's
  * own beats. A choice or a legendary Pokémon you may skip stays in the list.
  */
 const offMapTypeSlugs = new Set(["decision", "legendary"]);
@@ -50,7 +47,7 @@ export type StoryMap = {
   slugByPlaceId: ReadonlyMap<number, string>;
 };
 
-/* A badge or the League: the marks the map draws biggest. */
+/* A badge or the League: the only moments the map draws as marks. */
 export const isStoryMapTopMilestone = (milestone: StoryMilestone) =>
   milestone.badge !== null || milestone.typeSlug === "champion";
 
@@ -117,9 +114,7 @@ export const buildStoryMap = (
   /* Drawn places first, so a place inside one always finds its holder. */
   const ordered = [...places.values()].sort((a, b) => {
     const [aInside, bInside] = [a, b].map(
-      (place) =>
-        getMapPlace(map, placeSlugs.get(place.id) ?? "")?.place.kind ===
-        "inside",
+      (place) => map.places[placeSlugs.get(place.id) ?? ""]?.kind === "inside",
     );
 
     return Number(aInside) - Number(bInside);
