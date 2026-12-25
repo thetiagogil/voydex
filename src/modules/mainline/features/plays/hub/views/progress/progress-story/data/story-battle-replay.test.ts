@@ -31,6 +31,7 @@ const move = (
   crit: false,
   damage: 20,
   failed: false,
+  hasNoEffect: false,
   isStatus: false,
   isStuck: false,
   kind: "move",
@@ -160,6 +161,39 @@ describe("getReplaySteps", () => {
       null,
       "Slaking loafs around and does nothing.",
     ]);
+  });
+
+  it("tells each stat change as the games do, and a status move that did nothing", () => {
+    const steps = getReplaySteps(
+      [
+        turn(1),
+        move({ damage: 0, isStatus: true, move: "Dragon Dance", targetHp: 1 }),
+        { changes: { atk: 1, spe: 1 }, kind: "boost", side: "your" },
+        { changes: { def: -2 }, kind: "boost", side: "their" },
+        { changes: { atk: 2, def: -1 }, kind: "boost", side: "your" },
+        move({
+          damage: 0,
+          hasNoEffect: true,
+          isStatus: true,
+          move: "Thunder Wave",
+          targetHp: 1,
+        }),
+      ],
+      [sideOf("Comet")],
+      [sideOf("Slaking")],
+    );
+
+    expect(steps.flatMap(getTexts)).toEqual([
+      "Comet: Dragon Dance",
+      "Comet's Attack and Speed rise.",
+      "Slaking's Defense falls harshly.",
+      "Comet's Attack rises sharply.",
+      "Comet's Defense falls.",
+      "Comet: Thunder Wave",
+    ]);
+    expect(steps.at(-1)?.events[0]).toMatchObject({
+      move: { outcome: "no-effect" },
+    });
   });
 
   it("puts each thing on the side it happened to, and the weather on neither", () => {

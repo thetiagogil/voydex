@@ -31,7 +31,12 @@ import {
   type Weather,
 } from "./battle-fighter";
 import { pickOne, roll, type Random } from "./battle-random";
-import { isPastFirstTurn, pickMove } from "./move-choice";
+import {
+  isAimedAtFoe,
+  isPastFirstTurn,
+  isStatusMoveBlocked,
+  pickMove,
+} from "./move-choice";
 import type { BattleStat, StatBoosts, StatusSlug } from "./move-effects";
 import { getMoveUse, getUseWaits, type MoveUse } from "./move-styles";
 
@@ -73,6 +78,8 @@ export type BattleEvent =
       damage: number;
       /* It fails: the time to use it has passed (Fake Out after the first turn). */
       failed: boolean;
+      /* A status move that changes nothing about the one it's used on. */
+      hasNoEffect: boolean;
       /* A status move, which deals no damage. */
       isStatus: boolean;
       /* None of its user's moves does anything to this target. */
@@ -107,6 +114,8 @@ export type BattleEvent =
       side: Fighter["side"];
       status: StatusSlug | "confusion" | "drowsy";
     }
+  /* A status move changed its stats, by this many stages each. */
+  | { kind: "boost"; changes: StatBoosts; side: Fighter["side"] }
   /* It wakes up or thaws, and moves. */
   | { kind: "recover"; from: "frozen" | "asleep"; side: Fighter["side"] }
   /* It eats its berry, for its HP or to cure a status. */
@@ -168,13 +177,16 @@ const statusOptions = (context: Context) => ({
 
 /*
  * Stat changes, held for `turns` of the target's own turns in a game where
- * they wear off, and no further than the game's stages go.
+ * they wear off, and no further than the game's stages go. Returns what
+ * changed.
  */
 const applyBoosts = (
   target: Fighter,
   boosts: StatBoosts,
   { maxStage, turns }: { maxStage?: number; turns?: number } = {},
-) => {
+): StatBoosts => {
+  const changes: StatBoosts = {};
+
   for (const [stat, change] of Object.entries(boosts)) {
     const key = stat as BattleStat;
     const blocked =
@@ -183,10 +195,17 @@ const applyBoosts = (
         target.ability === "White Smoke" ||
         target.ability === "Full Metal Body" ||
         (key === "atk" && target.ability === "Hyper Cutter") ||
+        (key === "def" && target.ability === "Big Pecks") ||
         (key === "accuracy" && target.ability === "Keen Eye"));
 
     if (!blocked) {
-      target.boosts[key] = clampStage(target.boosts[key] + change, maxStage);
+      const before = target.boosts[key];
+
+      target.boosts[key] = clampStage(before + change, maxStage);
+
+      if (target.boosts[key] !== before) {
+        changes[key] = target.boosts[key] - before;
+      }
 
       if (turns && target.boosts[key] !== 0) {
         target.boostTurns[key] = turns;
@@ -195,6 +214,8 @@ const applyBoosts = (
       }
     }
   }
+
+  return changes;
 };
 
 /*
@@ -563,6 +584,7 @@ const playMove = (
     crit: false,
     damage: 0,
     failed: false,
+    hasNoEffect: false,
     isStatus: move.category === "status",
     isStuck: choice.isStuck,
     kind: "move",
@@ -579,6 +601,11 @@ const playMove = (
 
   if (choice.useZ) {
     attacker.zUsed = true;
+  }
+
+  if (move.category === "status") {
+    attacker.statusUses[choice.index] =
+      (attacker.statusUses[choice.index] ?? 0) + 1;
   }
 
   /* A move that charges or flies up first: this turn it gets ready. */
@@ -637,13 +664,27 @@ const strike = (
   };
 
   if (move.category === "status") {
-    if (
-      !roll(random, getHitChance(attacker, defender, move.accuracy, generation))
-    ) {
-      event.missed = true;
+    if (isAimedAtFoe(effect)) {
+      if (isStatusMoveBlocked(attacker, defender, move, rules)) {
+        event.hasNoEffect = true;
 
-      return;
+        return;
+      }
+
+      if (
+        (defender.semiInvulnerable && attacker.ability !== "No Guard") ||
+        !roll(
+          random,
+          getHitChance(attacker, defender, move.accuracy, generation),
+        )
+      ) {
+        event.missed = true;
+
+        return;
+      }
     }
+
+    const eventsBefore = context.log?.length;
 
     if (effect.status) {
       inflictMoveStatus(defender, effect.status, effect.turns, context);
@@ -663,10 +704,13 @@ const strike = (
     }
 
     if (effect.boosts) {
-      if (effect.boostsSelf) {
-        applySelfBoosts(attacker, effect.boosts, boostRules);
-      } else {
-        applyBoosts(defender, effect.boosts, boostRules);
+      const target = effect.boostsSelf ? attacker : defender;
+      const changes = effect.boostsSelf
+        ? applySelfBoosts(attacker, effect.boosts, boostRules)
+        : applyBoosts(defender, effect.boosts, boostRules);
+
+      if (Object.keys(changes).length) {
+        context.log?.push({ changes, kind: "boost", side: target.side });
       }
     }
 
@@ -689,6 +733,13 @@ const strike = (
         side: attacker.side,
         status: "slp",
       });
+    }
+
+    event.hasNoEffect =
+      isAimedAtFoe(effect) && context.log?.length === eventsBefore;
+
+    if (effect.selfDestruct) {
+      attacker.hp = 0;
     }
 
     return;
@@ -1184,6 +1235,13 @@ const chooseMove = (
         weather: context.field.weather,
       });
 
+/* A move's priority, one more for a status move with Prankster. */
+const getPriority = ({ ability, pokemon }: Fighter, { index }: MoveChoice) => {
+  const { category, priority } = pokemon.moves[index];
+
+  return priority + (ability === "Prankster" && category === "status" ? 1 : 0);
+};
+
 const logFaints = (fighters: Fighter[], context: Context) => {
   for (const fighter of fighters) {
     if (fighter.hp <= 0) {
@@ -1413,8 +1471,8 @@ export const playUntilFaint = (
     const [first, second] = getOrder(
       your,
       their,
-      your.pokemon.moves[yourChoice.index].priority,
-      their.pokemon.moves[theirChoice.index].priority,
+      getPriority(your, yourChoice),
+      getPriority(their, theirChoice),
       context,
     );
 

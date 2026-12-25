@@ -245,6 +245,160 @@ describe("createBattleEstimator", () => {
     expect(burned).toBeLessThan(even - 0.2);
   });
 
+  describe("your status moves", () => {
+    const twin = (
+      moves: BattleMove[],
+      fields: Partial<BattlePokemon> = {},
+    ): BattlePokemon =>
+      pokemon({
+        baseStats: {
+          attack: 100,
+          defense: 100,
+          hp: 100,
+          specialAttack: 100,
+          specialDefense: 100,
+          speed: 100,
+        },
+        formSlug: "mew",
+        level: 50,
+        moves,
+        types: ["psychic"],
+        ...fields,
+      });
+    const hit = move("Strength", {
+      category: "physical",
+      power: 60,
+      typeSlug: "normal",
+    });
+    const status = (
+      name: string,
+      typeSlug: BattleMove["typeSlug"],
+      accuracy: number | null = 100,
+    ) => move(name, { accuracy, category: "status", typeSlug });
+    const burn = status("Will-O-Wisp", "fire", 85);
+    const leer = status("Leer", "normal");
+    const memento = status("Memento", "dark");
+    const swordsDance = status("Swords Dance", "normal", null);
+    const thunderWave = status("Thunder Wave", "electric");
+    const withdraw = status("Withdraw", "water", null);
+    const estimator = createBattleEstimator(gameOf(7));
+    const duel = (your: BattlePokemon, their: BattlePokemon) =>
+      estimator.duel(player(your), boss(their));
+    /* What each side did, over a few battles of one on one. */
+    const getLogs = (your: BattlePokemon, their: BattlePokemon) =>
+      Array.from(
+        { length: 12 },
+        (_, seed) =>
+          estimator.replayDuel(player(your), boss(their), seed + 1).log,
+      );
+    const getUses = (logs: ReturnType<typeof getLogs>, name: string) =>
+      logs.map(
+        (log) =>
+          log.filter(
+            (event) =>
+              event.kind === "move" &&
+              event.side === "your" &&
+              event.move === name,
+          ).length,
+      );
+
+    it("uses one where it wins more often, one on one and in a team battle", () => {
+      const attacking = duel(twin([hit]), twin([hit]));
+
+      expect(duel(twin([hit, burn]), twin([hit]))).toBeGreaterThan(
+        attacking + 0.2,
+      );
+      expect(
+        estimator.team([player(twin([hit, burn]))], [boss(twin([hit]))]),
+      ).toBeGreaterThan(
+        estimator.team([player(twin([hit]))], [boss(twin([hit]))]) + 0.2,
+      );
+    });
+
+    it("keeps attacking where one doesn't help", () => {
+      /* It wins by hitting: a turn spent on Leer is a turn lost. */
+      const strong = twin([hit, leer], { level: 60 });
+      const logs = getLogs(strong, twin([hit]));
+
+      expect(duel(strong, twin([hit]))).toBeGreaterThan(0.9);
+      expect(getUses(logs, "Leer").every((uses) => uses === 0)).toBe(true);
+    });
+
+    it("never uses one on a Pokémon it does nothing to", () => {
+      const ground = twin([hit], { types: ["ground"] });
+
+      expect(duel(twin([hit, thunderWave]), ground)).toBeCloseTo(
+        duel(twin([hit]), ground),
+        0,
+      );
+      expect(
+        getUses(getLogs(twin([hit, thunderWave]), ground), "Thunder Wave"),
+      ).toEqual(Array(12).fill(0));
+    });
+
+    it("doesn't faint its user for a status move", () => {
+      expect(
+        getUses(getLogs(twin([hit, memento]), twin([hit])), "Memento"),
+      ).toEqual(Array(12).fill(0));
+    });
+
+    it("stops after a few tries where theirs undoes it each time", () => {
+      const wall = twin([withdraw], { level: 45 });
+      const logs = getLogs(twin([hit, leer]), wall);
+
+      expect(getUses(logs, "Leer").every((uses) => uses <= 2)).toBe(true);
+      expect(duel(twin([hit, leer]), wall)).toBe(1);
+    });
+
+    it("lets both sides use theirs where two players meet", () => {
+      const setUp = player(twin([hit, swordsDance]));
+      const chance = estimator.duel(setUp, setUp);
+      const team = estimator.team([setUp], [setUp]);
+
+      expect(Math.abs(chance - 0.5)).toBeLessThan(0.2);
+      expect(Math.abs(team - 0.5)).toBeLessThan(0.2);
+    });
+
+    it("goes before a faster foe with Prankster", () => {
+      const prankster = twin([hit, burn], {
+        abilities: ["Prankster"],
+        baseStats: { ...twin([]).baseStats, speed: 40 },
+      });
+      const [log] = getLogs(prankster, twin([hit]));
+      const first = log.find((event) => event.kind === "move");
+
+      expect(first).toMatchObject({ move: "Will-O-Wisp", side: "your" });
+    });
+
+    it("tells which stats a status move changed, and when it changed nothing", () => {
+      const dancer = twin([hit, swordsDance]);
+      const wall = twin([hit], {
+        baseStats: { ...twin([]).baseStats, attack: 60, defense: 200 },
+      });
+
+      expect(getLogs(dancer, wall).flat()).toContainEqual({
+        changes: { atk: 2 },
+        kind: "boost",
+        side: "your",
+      });
+
+      /* A trainer that picks at random has only Thunder Wave to use. */
+      const blocked = estimator.replayDuel(
+        player(twin([hit], { types: ["ground"] })),
+        { picker: "basic-trainer", pokemon: twin([thunderWave]) },
+        1,
+      ).log;
+
+      expect(blocked).toContainEqual(
+        expect.objectContaining({
+          hasNoEffect: true,
+          kind: "move",
+          move: "Thunder Wave",
+        }),
+      );
+    });
+  });
+
   describe("replays", () => {
     const estimator = createBattleEstimator(gameOf(3));
 

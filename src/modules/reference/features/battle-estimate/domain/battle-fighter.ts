@@ -9,6 +9,7 @@ import type {
   MoveStyleSlug,
 } from "../types";
 import type { Random } from "./battle-random";
+import { statusImmuneAbilities } from "./battle-rules";
 import type { BattleStat, MoveEffect, StatusSlug } from "./move-effects";
 
 /*
@@ -129,11 +130,18 @@ export type Fighter = {
   status: StatusSlug | null;
   /* Its own turns left of a status that wears off; 0 for one that lasts. */
   statusTurns: number;
+  /* How often it has used each status move on this foe, by the move's place. */
+  statusUses: Record<number, number>;
   toxicCount: number;
   /* Truant: it loafs around this turn. */
   truantLoafing: boolean;
   /* Turns it has been out, counting from 1 on its first. */
   turnsOut: number;
+  /*
+   * A player's Pokémon uses its status moves against this foe, and doesn't
+   * only attack. A trainer of the game picks its own way.
+   */
+  usesStatusMoves: boolean;
   zUsed: boolean;
 };
 
@@ -186,9 +194,11 @@ export const createFighter = ({
     stats,
     status: null,
     statusTurns: 0,
+    statusUses: {},
     toxicCount: 0,
     truantLoafing: false,
     turnsOut: 0,
+    usesStatusMoves: false,
     zUsed: false,
   };
 };
@@ -214,33 +224,29 @@ export const canTakeStatus = (
   status: StatusSlug,
   generation: number,
 ) => {
-  if (target.status || target.hp <= 0) {
+  if (
+    target.status ||
+    target.hp <= 0 ||
+    (target.ability && statusImmuneAbilities[target.ability]?.includes(status))
+  ) {
     return false;
   }
 
   switch (status) {
     case "brn":
-      return !hasType(target, "fire") && target.ability !== "Water Veil";
+      return !hasType(target, "fire");
     case "frz":
-      return !hasType(target, "ice") && target.ability !== "Magma Armor";
+      return !hasType(target, "ice");
     case "par":
-      return (
-        !(generation >= 6 && hasType(target, "electric")) &&
-        target.ability !== "Limber"
-      );
+      return !(generation >= 6 && hasType(target, "electric"));
     case "psn":
     case "tox":
       return (
         !hasType(target, "poison") &&
-        !(generation >= 2 && hasType(target, "steel")) &&
-        target.ability !== "Immunity"
+        !(generation >= 2 && hasType(target, "steel"))
       );
     case "slp":
-      return (
-        target.ability !== "Insomnia" &&
-        target.ability !== "Vital Spirit" &&
-        target.ability !== "Sweet Veil"
-      );
+      return true;
   }
 };
 
