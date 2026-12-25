@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   answerWriteRequests,
   createWriteQueue,
+  spaceWrites,
   waitForWrites,
 } from "@/platform/local-db/durable-writes";
 
@@ -200,5 +201,60 @@ describe("waitForWrites", () => {
     await expect(waitForWrites(20)).rejects.toThrow(
       "The device database didn't finish writing.",
     );
+  });
+});
+
+describe("spaceWrites", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it("writes at once, then holds the next write until the gap has passed", async () => {
+    vi.useFakeTimers();
+
+    const write = vi.fn(async () => undefined);
+    const writeQuietly = spaceWrites(write, 100);
+
+    await writeQuietly();
+    expect(write).toHaveBeenCalledTimes(1);
+
+    const next = writeQuietly();
+
+    await vi.advanceTimersByTimeAsync(99);
+    expect(write).toHaveBeenCalledTimes(1);
+
+    await vi.advanceTimersByTimeAsync(1);
+    await next;
+    expect(write).toHaveBeenCalledTimes(2);
+  });
+
+  it("waits no longer than the gap when the device's clock is set back", async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-12-24T12:00:00Z"));
+
+    const write = vi.fn(async () => undefined);
+    const writeQuietly = spaceWrites(write, 100);
+
+    await writeQuietly();
+    vi.setSystemTime(new Date("2026-12-24T11:00:00Z"));
+
+    const next = writeQuietly();
+
+    await vi.advanceTimersByTimeAsync(100);
+    await next;
+    expect(write).toHaveBeenCalledTimes(2);
+  });
+
+  it("writes at once when the last write began longer ago than the gap", async () => {
+    vi.useFakeTimers();
+
+    const write = vi.fn(async () => undefined);
+    const writeQuietly = spaceWrites(write, 100);
+
+    await writeQuietly();
+    await vi.advanceTimersByTimeAsync(150);
+    await writeQuietly();
+
+    expect(write).toHaveBeenCalledTimes(2);
   });
 });
