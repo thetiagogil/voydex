@@ -37,12 +37,15 @@ export const StoryMilestoneActions = ({
   inHead = false,
   milestone,
   onAction,
+  saving = false,
 }: {
   className?: string;
   /* In the panel's head, beside the milestone's name. */
   inHead?: boolean;
   milestone: StoryMilestone;
   onAction: (choice: StoryMilestoneChoice) => void;
+  /* Its Record is being saved. */
+  saving?: boolean;
 }) => {
   if (!milestone.isCompleted) {
     const keepsTeam = milestone.snapshotPolicySlug !== "none";
@@ -61,6 +64,7 @@ export const StoryMilestoneActions = ({
       >
         <RecordMilestoneButton
           disabled={!milestone.isAvailable}
+          pending={saving}
           onClick={() => onAction("complete")}
           label={inHead ? "Record" : `Record ${milestone.name}`}
           aria-label={inHead ? `Record ${milestone.name}` : undefined}

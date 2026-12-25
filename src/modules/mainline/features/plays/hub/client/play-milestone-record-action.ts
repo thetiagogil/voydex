@@ -1,4 +1,4 @@
-import { notifyLocalSave } from "@/platform/local-db/local-db-context";
+import { notifyWrittenSave } from "@/platform/local-db/local-db-context";
 import { z } from "zod";
 
 import {
@@ -94,7 +94,7 @@ export const recordMainlinePlayMilestoneAction = async (input: {
       playId,
     });
 
-    notifyLocalSave();
+    await notifyWrittenSave();
 
     return { ...result, status: "success" };
   } catch (error) {
@@ -122,7 +122,7 @@ export const recordMainlinePlayMilestoneTeamAction = async (input: {
       playId,
     });
 
-    notifyLocalSave();
+    await notifyWrittenSave();
 
     return {
       message: `Team saved with ${milestoneName ?? "the milestone"}`,
@@ -160,7 +160,7 @@ export const undoMainlinePlayMilestoneAction = async (input: {
       milestoneId,
       playId,
     });
-    notifyLocalSave();
+    await notifyWrittenSave();
 
     return { message: "Undone", status: "success" };
   } catch (error) {

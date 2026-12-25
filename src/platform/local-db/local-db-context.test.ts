@@ -11,8 +11,12 @@ vi.mock("@/platform/local-db/durable-writes", () => ({
     }),
 }));
 
-const { notifyLocalSave, preparePageReads, subscribeLocalSaves } =
-  await import("@/platform/local-db/local-db-context");
+const {
+  notifyLocalSave,
+  notifyWrittenSave,
+  preparePageReads,
+  subscribeLocalSaves,
+} = await import("@/platform/local-db/local-db-context");
 const { currentPageReadRevision, movePageReadRevision, startPageRead } =
   await import("@/platform/local-db/page-reads");
 
@@ -99,6 +103,64 @@ describe("notifyLocalSave", () => {
     expect(root.dataset.saves).toBeUndefined();
     expect(leaving()).toBe("leaves");
     expect(logged).toHaveBeenCalledOnce();
+  });
+});
+
+describe("notifyWrittenSave", () => {
+  let page: EventTarget;
+  let root: { dataset: Record<string, string | undefined> };
+
+  beforeEach(() => {
+    page = new EventTarget();
+    root = { dataset: {} };
+    vi.stubGlobal("window", page);
+    vi.stubGlobal("document", { documentElement: root });
+    writes.pending.length = 0;
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  it("redraws the screen only once the save is written", async () => {
+    const redraw = vi.fn();
+    const stop = subscribeLocalSaves(redraw);
+    const revision = currentPageReadRevision();
+    let told = false;
+
+    void notifyWrittenSave().then(() => {
+      told = true;
+    });
+    await flush();
+
+    expect(redraw).not.toHaveBeenCalled();
+    expect(currentPageReadRevision()).toBe(revision);
+    expect(told).toBe(false);
+    expect(root.dataset.savesStarted).toBe("1");
+
+    writes.pending[0]!.resolve();
+    await flush();
+
+    expect(redraw).toHaveBeenCalledOnce();
+    expect(currentPageReadRevision()).not.toBe(revision);
+    expect(told).toBe(true);
+    expect(root.dataset.saves).toBe("1");
+    stop();
+  });
+
+  it("still redraws when the write fails, as the page's database holds the save", async () => {
+    const logged = vi.spyOn(console, "error").mockImplementation(() => {});
+    const redraw = vi.fn();
+    const stop = subscribeLocalSaves(redraw);
+    const told = notifyWrittenSave();
+
+    writes.pending[0]!.reject(new Error("Storage is full."));
+    await told;
+
+    expect(redraw).toHaveBeenCalledOnce();
+    expect(logged).toHaveBeenCalledOnce();
+    stop();
   });
 });
 

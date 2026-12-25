@@ -94,10 +94,10 @@ export const usePlayJustRecorded = () => usePlayRecording().slappingMilestoneId;
 export const useEndPlayJustRecorded = () => usePlayRecording().endSlap;
 
 /*
- * Records a milestone at once, as Story's Record does, from anywhere in the
- * Play outside Story: it shows straight away while it saves, the toast
- * offers Undo, and on Overview the next objective's stamp slaps when it is
- * the one recorded.
+ * Records a milestone in one tap, as Story's Record does, from anywhere in
+ * the Play outside Story: it shows as soon as it is saved, the toast offers
+ * Undo, and on Overview the next objective's stamp slaps when it is the one
+ * recorded.
  */
 export const useRecordMilestoneInstantly = () => {
   const { endSlap, record, startSlap } = usePlayRecording();
@@ -118,8 +118,8 @@ export const useRecordMilestoneInstantly = () => {
 };
 
 /*
- * Records the next objective at once: its stamp slaps and the toast shows
- * straight away while it saves, as Story's Record does.
+ * Records the next objective in one tap: its stamp slaps and the toast
+ * shows as soon as it is saved, as Story's Record does.
  */
 export const useRecordNextObjective = () => {
   const { record } = usePlayRecording();
@@ -158,7 +158,7 @@ export const PlayRecordButton = ({
   label?: string;
   milestoneId: number;
   milestoneName: string;
-  /* The next objective, recorded at once (`useRecordNextObjective`). */
+  /* The next objective, recorded in one tap (`useRecordNextObjective`). */
   nextObjective?: NextObjectiveRecord;
   /* The short word phones show in place of the label (`RecordMilestoneButton`). */
   phoneLabel?: string;

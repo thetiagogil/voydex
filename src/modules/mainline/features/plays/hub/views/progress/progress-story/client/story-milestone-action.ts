@@ -1,4 +1,7 @@
-import { notifyLocalSave } from "@/platform/local-db/local-db-context";
+import {
+  notifyLocalSave,
+  notifyWrittenSave,
+} from "@/platform/local-db/local-db-context";
 import { z } from "zod";
 
 import { formatMilestoneRange } from "@/modules/mainline/features/plays/shared/data/play-milestones";
@@ -158,7 +161,7 @@ export const updateStoryMilestoneAction = async (
         incompleteResult.data?.[0]?.affected_milestone_count ??
         expectedAffectedMilestoneIds.length;
 
-      notifyLocalSave();
+      await notifyWrittenSave();
 
       return {
         milestoneIds: incompleteResult.data?.[0]?.affected_milestone_ids ?? [],
@@ -217,7 +220,7 @@ export const updateStoryMilestoneAction = async (
       throw new Error(mutationResult.error.message);
     }
 
-    notifyLocalSave();
+    await notifyWrittenSave();
 
     if (createMoment) {
       notifyLocalSave();
