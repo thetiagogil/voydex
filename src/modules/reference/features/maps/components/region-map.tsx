@@ -260,6 +260,11 @@ export const RegionMap = ({
     () => map.land.map((coast) => getCoastPath(map, coast)),
     [map],
   );
+  const lakes = useMemo(
+    () => (map.lakes ?? []).map((lake) => getCoastPath(map, lake)),
+    [map],
+  );
+
   const bySlug = useMemo(
     () => new Map(places.map((place) => [place.slug, place])),
     [places],
@@ -508,6 +513,16 @@ export const RegionMap = ({
               ))}
               {coasts.map((coast) => (
                 <path key={coast} d={coast} className="fill-hill" />
+              ))}
+              {/* A lake is shallow water with the coast's white line round it. */}
+              {lakes.map((lake) => (
+                <path
+                  key={lake}
+                  d={lake}
+                  className="fill-map-shore stroke-surface"
+                  strokeWidth={3}
+                  strokeLinejoin="round"
+                />
               ))}
               {map.hills.map(([x, y, scale]) => {
                 const [left, top] = toSheet(map, [x, y]);

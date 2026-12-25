@@ -368,6 +368,7 @@ export const joinMapDrawings = (
       ...left.hills,
       ...right.hills.map(([x, y, scale]) => [...move([x, y]), scale] as const),
     ],
+    lakes: [...(left.lakes ?? []), ...(right.lakes ?? []).map(moveRoad)],
     land: [...left.land, ...right.land.map(moveRoad)],
     name: left.name,
     places: {
