@@ -493,6 +493,11 @@ test.describe("Story battles", () => {
     await expect(button("Watch again")).toBeFocused();
     await page.keyboard.press("Enter");
     await expect(button("Start the battle")).toBeFocused();
+
+    /* As it closes it still shows the battle, not a spinner in its place. */
+    await page.keyboard.press("Escape");
+    expect(await replay.locator('[data-slot="spinner"]').count()).toBe(0);
+    await expect(replay).toBeHidden();
   });
 
   test("switches between the teams a rival could bring while your starter isn't recorded", async ({

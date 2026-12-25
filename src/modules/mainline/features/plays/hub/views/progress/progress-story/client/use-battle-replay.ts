@@ -40,6 +40,8 @@ export type BattleReplayView = {
  */
 export const useBattleReplay = (fight: StoryFight | null) => {
   const [isOpen, setIsOpen] = useState(false);
+  /* Once opened it keeps its battle, so what holds it still shows it while it closes. */
+  const [hasOpened, setHasOpened] = useState(false);
   const [pick, setPick] = useState<ReplayPick>(null);
   const [seed, setSeed] = useState(0);
   const [playback, setPlayback] = useState(start);
@@ -51,8 +53,8 @@ export const useBattleReplay = (fight: StoryFight | null) => {
 
   /* One for the battle on show, so it keeps the fights it has worked out. */
   const estimator = useMemo(
-    () => (isOpen && engine && fight ? engine.create(fight.game) : null),
-    [engine, fight, isOpen],
+    () => (hasOpened && engine && fight ? engine.create(fight.game) : null),
+    [engine, fight, hasOpened],
   );
   const matchup = useMemo(() => {
     if (!estimator || !fight) {
@@ -133,10 +135,14 @@ export const useBattleReplay = (fight: StoryFight | null) => {
       setIsOpen(open);
 
       if (open) {
+        setHasOpened(true);
         setPick(null);
         startOver();
 
         if (!engine) void load();
+      } else {
+        /* It stops where it is, and doesn't play on out of sight. */
+        setPlayback({ index, isPlaying: false });
       }
     },
     changePick: (next: ReplayPick) => {
