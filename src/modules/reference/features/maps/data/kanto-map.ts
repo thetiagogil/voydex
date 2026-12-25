@@ -7,12 +7,12 @@ const pewter: MapPoint = [3.17, 1.25];
 const mtMoon: MapPoint = [8.2, 0.2];
 const cerulean: MapPoint = [13.17, 0.2];
 const saffron: MapPoint = [13.17, 3.25];
-const celadon: MapPoint = [9.8, 3.25];
+const celadon: MapPoint = [10.1, 3.25];
 const lavender: MapPoint = [17.2, 3.25];
 const vermilion: MapPoint = [13.17, 6.22];
 const fuchsia: MapPoint = [11.18, 9.23];
 const cinnabar: MapPoint = [3.17, 11.2];
-const indigo: MapPoint = [-0.15, -0.75];
+const indigo: MapPoint = [-0.15, -0.1];
 
 /* Saffron City's four gates, where its streets end and the routes begin. */
 const saffronNorth: MapPoint = [13.17, 1.9];
@@ -23,9 +23,8 @@ const saffronEast: MapPoint = [15.3, 3.25];
 /*
  * Kanto, as Red, Blue, Yellow and the Let's Go games walk it. Towns and
  * routes sit on the squares of the game's own region map, and the coast is
- * traced from it, at its real proportions. A few places off the roads
- * (Cerulean Cave, the Power Plant, Victory Road, Indigo Plateau) are moved
- * a little so their names have room. The Sevii Islands are not on it, so
+ * traced from it, at its real proportions. Cerulean Cave stands off its
+ * road, as it does in the games. The Sevii Islands are not on it, so
  * FireRed and LeafGreen get no map yet.
  */
 export const kantoMap: RegionMap = {
@@ -159,7 +158,7 @@ export const kantoMap: RegionMap = {
       roads: [[vermilion, [17.2, 6.22]]],
     },
     "kanto-digletts-cave": {
-      at: [15.5, 6.22],
+      at: [14.3, 6.22],
       kind: "spot",
       label: "above",
       name: "Diglett's Cave",
@@ -175,29 +174,25 @@ export const kantoMap: RegionMap = {
       roads: [
         [
           [17.2, 0.2],
-          [17.2, 0.7],
+          [17.2, 1.6],
         ],
-        [[17.2, 2.3], lavender],
+        [[17.2, 2.6], lavender],
       ],
+    },
+    /* On Route 10, before the tunnel: the regions' map marks it there. */
+    "kanto-power-plant": {
+      at: [17.2, 1.1],
+      kind: "spot",
+      label: "right",
+      name: "Power Plant",
     },
     "kanto-rock-tunnel": {
       kind: "tunnel",
       name: "Rock Tunnel",
       roads: [
         [
-          [17.2, 0.7],
-          [17.2, 2.3],
-        ],
-      ],
-    },
-    "kanto-power-plant": {
-      at: [18.6, 1.35],
-      kind: "spot",
-      name: "Power Plant",
-      roads: [
-        [
-          [17.2, 1.35],
-          [18.6, 1.35],
+          [17.2, 1.6],
+          [17.2, 2.6],
         ],
       ],
     },
@@ -332,7 +327,7 @@ export const kantoMap: RegionMap = {
       roads: [[[-0.15, 5.25], indigo]],
     },
     "kanto-victory-road": {
-      at: [-0.15, 0.4],
+      at: [-0.15, 1.0],
       kind: "spot",
       label: "right",
       name: "Victory Road",

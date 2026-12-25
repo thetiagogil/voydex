@@ -47,16 +47,17 @@ const ilexForest: MapPoint = [13.15, coastRow];
 const nationalPark: MapPoint = [13.15, midRow];
 const lakeOfRage: MapPoint = [21.2, 3.4];
 const whirlIslands: MapPoint = [8.7, 14.6];
-const safariZone: MapPoint = [4.0, 14.9];
+const safariZone: MapPoint = [5.1, 15.1];
 
 /*
  * Johto's sheet of the land it shares with Kanto. Kanto's sheet starts
- * where this one ends, just east of New Bark Town, so the two are one map.
+ * where this one ends, between New Bark Town and Mt. Silver, so the two are
+ * one map.
  */
-const johtoEdge = 28.2;
+const johtoEdge = 27.4;
 const sheetWidth = 31;
-const sheetTop = 0;
-const sheetBottom = 25.05;
+const sheetTop = -1;
+const sheetBottom = 24.05;
 
 const johto = {
   frame: [johtoEdge - sheetWidth, sheetTop, johtoEdge, sheetBottom],
@@ -94,7 +95,7 @@ const johto = {
     [10.0, 17.8],
     [2.0, 21.4],
     [8.0, 22.0],
-    [13.0, 23.6],
+    [10.6, 22.8],
     [19.6, 22.8],
     [24.6, 22.2],
     [-1.6, 16.0],
@@ -170,13 +171,13 @@ const johtoPlaces: Places = {
     roads: [[violet, unionCave]],
   },
   "johto-ruins-of-alph": {
-    at: [16.4, 12.8],
+    at: [17.1, 12.7],
     kind: "spot",
     name: "Ruins of Alph",
     roads: [
       [
-        [18.4, 12.8],
-        [16.4, 12.8],
+        [18.4, 12.7],
+        [17.1, 12.7],
       ],
     ],
   },
@@ -291,7 +292,7 @@ const johtoPlaces: Places = {
     roads: [[ecruteak, mahogany]],
   },
   "johto-mt-mortar": {
-    at: [18.4, northRow],
+    at: [18.0, northRow],
     kind: "spot",
     label: "above",
     name: "Mt. Mortar",
@@ -332,11 +333,11 @@ const johtoPlaces: Places = {
   },
   "johto-blackthorn-gym": inside("johto-blackthorn-city"),
   "johto-dragons-den": {
-    at: [25.2, 5.4],
+    at: [25.2, 6.3],
     kind: "spot",
     label: "above",
     name: "Dragon's Den",
-    roads: [[blackthorn, [25.2, 5.4]]],
+    roads: [[blackthorn, [25.2, 6.3]]],
   },
   "johto-route-45": {
     kind: "route",
@@ -357,7 +358,7 @@ const johtoHgssPlaces: Places = {
   "johto-route-47": {
     kind: "route",
     name: "Route 47",
-    roads: [[cianwood, [4.0, 16.1]]],
+    roads: [[cianwood, [5.1, 16.1]]],
   },
   "johto-cliff-edge-gate": inside("johto-route-47"),
   "johto-cliff-cave": inside("johto-route-47"),
@@ -365,7 +366,7 @@ const johtoHgssPlaces: Places = {
   "johto-route-48": {
     kind: "route",
     name: "Route 48",
-    roads: [[[4.0, 16.1], safariZone]],
+    roads: [[[5.1, 16.1], safariZone]],
   },
   "johto-safari-zone": {
     at: safariZone,
@@ -378,8 +379,8 @@ const johtoHgssPlaces: Places = {
 
 /* The gate west of Viridian City, where Route 22 ends. */
 const gate: MapPoint = [-0.15, 5.25];
-const indigo: MapPoint = [-0.15, -0.75];
-const mtSilver: MapPoint = [-2.0, 5.25];
+const indigo: MapPoint = [-0.15, -0.1];
+const mtSilver: MapPoint = [-3.1, 5.25];
 
 /*
  * New Bark Town in Kanto's own squares: Route 27 starts there, so the road
@@ -415,7 +416,7 @@ const kantoWest: Places = {
     roads: [[[-0.15, seaRoad], gate]],
   },
   "kanto-victory-road": {
-    at: [-0.15, 3.4],
+    at: [-0.15, 1.0],
     kind: "spot",
     label: "right",
     name: "Victory Road",
