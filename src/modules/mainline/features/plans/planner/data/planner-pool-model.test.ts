@@ -3,10 +3,48 @@ import { describe, expect, it } from "vitest";
 import type { PlannerPokemon } from "@/modules/mainline/features/plans/types";
 
 import {
+  getPlannerExtrasNote,
   getPlannerFormTip,
   getPlannerPokemonNames,
   matchesPoolFilters,
 } from "./planner-pool-model";
+
+describe("the note on what a game gives beyond its Pokédexes", () => {
+  it("names the one Pokédex listed when the National one has the rest", () => {
+    expect(
+      getPlannerExtrasNote({
+        hasNationalPokedex: true,
+        listedPokedexNames: ["Sinnoh Pokedex"],
+      }),
+    ).toBe("outside the Sinnoh Pokédex");
+  });
+
+  it("says the National Pokédex has them when several are listed", () => {
+    expect(
+      getPlannerExtrasNote({
+        hasNationalPokedex: true,
+        listedPokedexNames: [
+          "Central Kalos Pokedex",
+          "Coastal Kalos Pokedex",
+          "Mountain Kalos Pokedex",
+        ],
+      }),
+    ).toBe("only in the National Pokédex");
+  });
+
+  it("says no Pokédex has them in a game with no National Pokédex", () => {
+    expect(
+      getPlannerExtrasNote({
+        hasNationalPokedex: false,
+        listedPokedexNames: [
+          "Paldea Pokedex",
+          "Kitakami Pokedex",
+          "Blueberry Pokedex",
+        ],
+      }),
+    ).toBe("outside the Pokédex");
+  });
+});
 
 describe("the Planner's names", () => {
   const pikachu = getPlannerPokemonNames(
