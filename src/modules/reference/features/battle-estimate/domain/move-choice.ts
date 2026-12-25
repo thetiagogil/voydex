@@ -61,7 +61,7 @@ const getExpectedShare = ({
   move: BattleMove;
   rolls: number[];
 }) => {
-  if (move.category === "status" || defender.hp <= 0) {
+  if (move.category === "status" || !rolls.length || defender.hp <= 0) {
     return 0;
   }
 
@@ -113,6 +113,13 @@ const getUsesToKnockOut = ({
 
   return Math.ceil(defender.hp / (average * hits));
 };
+
+/* Moves that only work on the first turn their user is out. */
+const firstTurnMoves = new Set(["fake-out", "first-impression"]);
+
+/* Whether a move fails because its user has already had a turn since it came out. */
+export const isPastFirstTurn = (move: BattleMove, turnsHad: number) =>
+  turnsHad > 0 && move.slug !== null && firstTurnMoves.has(move.slug);
 
 /*
  * Whether a status move would do anything now: a condition the target can
@@ -213,7 +220,10 @@ export const pickMove = ({
         const useZ =
           Boolean(move.zMoveName) && !attacker.zUsed && attacker.item !== null;
         const rolls =
-          move.category === "status"
+          move.category === "status" ||
+          (attacker.dynamaxTurns === 0 &&
+            !useZ &&
+            isPastFirstTurn(move, attacker.actions))
             ? []
             : rules.getRolls({
                 attacker,
@@ -263,14 +273,20 @@ export const pickMove = ({
           knocksOut,
           move,
           style,
+          touches: share > 0,
           useful,
           useZ,
         };
       },
     ),
   );
+  /* None of its moves does anything here: it uses one all the same. */
+  const isStuck =
+    attacker.pokemon.moves.every((_, index) => isReady(index)) &&
+    !options.some((option) => option.touches || option.useful);
   const choose = (option: (typeof options)[number]): MoveChoice => ({
     index: option.index,
+    isStuck,
     style: option.style,
     useZ: option.useZ,
   });

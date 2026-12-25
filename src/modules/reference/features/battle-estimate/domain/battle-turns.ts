@@ -1,4 +1,8 @@
-import type { MoveStyleSlug } from "../types";
+import type { PokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
+import { isTypeEffectiveMove } from "@/modules/reference/features/moves/domain/move-hit-types";
+import { getDefensiveTypeMultiplier } from "@/modules/reference/features/pokemon/domain/type-effectiveness";
+
+import type { BattleMove, MoveStyleSlug } from "../types";
 import {
   clampStage,
   curingBerries,
@@ -27,7 +31,7 @@ import {
   type Weather,
 } from "./battle-fighter";
 import { pickOne, roll, type Random } from "./battle-random";
-import { pickMove } from "./move-choice";
+import { isPastFirstTurn, pickMove } from "./move-choice";
 import type { BattleStat, StatBoosts, StatusSlug } from "./move-effects";
 import { getMoveUse, getUseWaits, type MoveUse } from "./move-styles";
 
@@ -43,36 +47,87 @@ export type BattleField = {
   weatherTurns: number;
 };
 
-/* One thing that happened, for a turn-by-turn view of the fight. */
+/* Why a Pokémon loses its move. */
+export type SkipReason =
+  | "asleep"
+  | "confused"
+  | "flinch"
+  | "frozen"
+  | "loafing"
+  | "paralysed"
+  | "recharging";
+
+/*
+ * One thing that happened, for a turn-by-turn view of the fight. `side` is
+ * who it happens to, and `hp` what that one has left after it, as a share of
+ * its full HP. Only a fight that keeps a log makes these.
+ */
 export type BattleEvent =
   | {
       kind: "move";
+      /* It names a type, as the Pokémon's moves aren't known. */
+      byType: boolean;
+      /* It gets ready this turn and strikes the next (Fly, Solar Beam). */
+      charging: boolean;
       crit: boolean;
       damage: number;
+      /* It fails: the time to use it has passed (Fake Out after the first turn). */
+      failed: boolean;
+      /* A status move, which deals no damage. */
+      isStatus: boolean;
+      /* None of its user's moves does anything to this target. */
+      isStuck: boolean;
       missed: boolean;
       move: string;
+      /* Its type effectiveness on the target; null where that doesn't apply. */
+      multiplier: number | null;
       side: Fighter["side"];
       /* Its style, in a game with move styles. */
       style: MoveStyleSlug | null;
+      /* What the target has left after the hit. */
+      targetHp: number;
+      /* The type it hits with. */
+      type: PokemonTypeSlug;
+    }
+  /* A Pokémon comes out: which of its side's, counting from 0. */
+  | {
+      kind: "enter";
+      hp: number;
+      index: number;
+      side: Fighter["side"];
+      status: StatusSlug | null;
     }
   | { kind: "faint"; side: Fighter["side"] }
+  | { kind: "skip"; hp: number; reason: SkipReason; side: Fighter["side"] }
+  /* HP lost or won back outside a hit, and what did it: "its burn", "Leftovers". */
+  | { kind: "hurt"; by: string; hp: number; side: Fighter["side"] }
+  | { kind: "heal"; by: string; hp: number; side: Fighter["side"] }
   | {
-      kind: "skip";
-      reason:
-        | "flinch"
-        | "frozen"
-        | "loafing"
-        | "paralysed"
-        | "recharging"
-        | "asleep"
-        | "confused";
+      kind: "status";
       side: Fighter["side"];
+      status: StatusSlug | "confusion" | "drowsy";
     }
-  | { kind: "turn"; number: number; theirHp: number; yourHp: number };
+  /* It wakes up or thaws, and moves. */
+  | { kind: "recover"; from: "frozen" | "asleep"; side: Fighter["side"] }
+  /* It eats its berry, for its HP or to cure a status. */
+  | { kind: "berry"; hp: number; item: string; side: Fighter["side"] }
+  /* A hit that would knock it out leaves it 1 HP. */
+  | { kind: "endure"; by: string; side: Fighter["side"] }
+  | { kind: "weather"; weather: Weather }
+  | {
+      kind: "turn";
+      number: number;
+      theirHp: number;
+      theirStatus: StatusSlug | null;
+      yourHp: number;
+      yourStatus: StatusSlug | null;
+    };
 
 /* The move a side picks: which of its moves, as a Z-Move or not, and in which style. */
 export type MoveChoice = {
   index: number;
+  /* No move of its would do anything, so it uses one for nothing. */
+  isStuck: boolean;
   style: MoveStyleSlug | null;
   useZ: boolean;
 };
@@ -82,6 +137,26 @@ type Context = {
   log: BattleEvent[] | null;
   random: Random;
   rules: RuleBook;
+};
+
+/* What it has left, as a share of its full HP. */
+export const getHpShare = (fighter: Fighter) =>
+  Math.max(0, fighter.hp) / fighter.maxHp;
+
+const logTurn = (
+  number: number,
+  your: Fighter,
+  their: Fighter,
+  context: Context,
+) => {
+  context.log?.push({
+    kind: "turn",
+    number,
+    theirHp: getHpShare(their),
+    theirStatus: their.status,
+    yourHp: getHpShare(your),
+    yourStatus: your.status,
+  });
 };
 
 const statusOptions = (context: Context) => ({
@@ -142,6 +217,26 @@ const applySelfBoosts = (
   });
 
 /*
+ * A status takes hold where it can, or the berry that cures it is eaten at
+ * once. Returns whether it stays.
+ */
+const giveStatus = (target: Fighter, status: StatusSlug, context: Context) => {
+  const { item, side } = target;
+
+  if (!inflictStatus(target, status, statusOptions(context))) {
+    return false;
+  }
+
+  context.log?.push({ kind: "status", side, status });
+
+  if (item && !target.item) {
+    context.log?.push({ hp: getHpShare(target), item, kind: "berry", side });
+  }
+
+  return target.status === status;
+};
+
+/*
  * A status from a move, held for `turns` of the target's own turns in a
  * game where it wears off. Sleep keeps its own count.
  */
@@ -151,37 +246,74 @@ const inflictMoveStatus = (
   turns: number | undefined,
   context: Context,
 ) => {
-  if (
-    inflictStatus(target, status, statusOptions(context)) &&
-    target.status === status &&
-    status !== "slp"
-  ) {
+  if (giveStatus(target, status, context) && status !== "slp") {
     target.statusTurns = turns ?? 0;
   }
 };
 
-const heal = (fighter: Fighter, amount: number) => {
-  if (fighter.hp > 0) {
-    fighter.hp = Math.min(fighter.maxHp, fighter.hp + Math.max(0, amount));
+/* HP won back, and what gives it. */
+const heal = (
+  fighter: Fighter,
+  amount: number,
+  by: string,
+  context: Context,
+) => {
+  if (fighter.hp <= 0) {
+    return;
+  }
+
+  const before = fighter.hp;
+
+  fighter.hp = Math.min(fighter.maxHp, fighter.hp + Math.max(0, amount));
+
+  if (fighter.hp > before) {
+    context.log?.push({
+      by,
+      hp: getHpShare(fighter),
+      kind: "heal",
+      side: fighter.side,
+    });
   }
 };
 
-/* Damage that isn't a hit: status, weather, recoil. Never below zero. */
-const hurt = (fighter: Fighter, amount: number) => {
+/* Damage that isn't a hit (status, weather, recoil), and what deals it. Never below zero. */
+const hurt = (
+  fighter: Fighter,
+  amount: number,
+  by: string,
+  context: Context,
+) => {
+  const before = fighter.hp;
+
   fighter.hp = Math.max(0, fighter.hp - Math.max(0, amount));
+
+  if (fighter.hp < before) {
+    context.log?.push({
+      by,
+      hp: getHpShare(fighter),
+      kind: "hurt",
+      side: fighter.side,
+    });
+  }
 };
 
 /* A berry that heals at half HP or less is eaten as soon as HP drops there. */
-const checkBerry = (fighter: Fighter, generation: number) => {
+const checkBerry = (fighter: Fighter, context: Context) => {
   if (!fighter.item || fighter.hp <= 0 || fighter.hp * 2 > fighter.maxHp) {
     return;
   }
 
-  const healing = getBerryHealing(fighter.item, generation, fighter.maxHp);
+  const { item, side } = fighter;
+  const healing = getBerryHealing(
+    item,
+    context.rules.game.generation,
+    fighter.maxHp,
+  );
 
   if (healing > 0) {
     fighter.item = null;
-    heal(fighter, healing);
+    fighter.hp = Math.min(fighter.maxHp, fighter.hp + healing);
+    context.log?.push({ hp: getHpShare(fighter), item, kind: "berry", side });
   }
 };
 
@@ -205,6 +337,7 @@ export const enterBattle = (
     context.field.weather =
       weather === "Hail" && generation >= 9 ? "Snow" : weather;
     context.field.weatherTurns = getAbilityWeatherTurns(generation);
+    context.log?.push({ kind: "weather", weather: context.field.weather });
   }
 
   if (fighter.pokemon.dynamaxes && fighter.dynamaxTurns === 0) {
@@ -222,8 +355,13 @@ const endDynamax = (fighter: Fighter) => {
 /* Before it moves: sleep, freeze, Truant, flinching, confusion, paralysis. */
 const canAct = (fighter: Fighter, context: Context) => {
   const { generation } = context.rules.game;
-  const skip = (reason: Extract<BattleEvent, { kind: "skip" }>["reason"]) => {
-    context.log?.push({ kind: "skip", reason, side: fighter.side });
+  const skip = (reason: SkipReason) => {
+    context.log?.push({
+      hp: getHpShare(fighter),
+      kind: "skip",
+      reason,
+      side: fighter.side,
+    });
 
     return false;
   };
@@ -234,24 +372,29 @@ const canAct = (fighter: Fighter, context: Context) => {
     return skip("recharging");
   }
 
-  /* `sleepTurns` counts the turns it can't move; it wakes after the last. */
+  /*
+   * `sleepTurns` counts the turns it can't move. It stays asleep until its
+   * next turn after the last, when it wakes and moves, as in the games.
+   */
   if (fighter.status === "slp") {
     if (fighter.sleepTurns > 0) {
       fighter.sleepTurns -= 1;
-
-      if (fighter.sleepTurns === 0) {
-        fighter.status = null;
-      }
 
       return skip("asleep");
     }
 
     fighter.status = null;
+    context.log?.push({ from: "asleep", kind: "recover", side: fighter.side });
   }
 
   if (fighter.status === "frz") {
     if (roll(context.random, getThawChance(generation))) {
       fighter.status = null;
+      context.log?.push({
+        from: "frozen",
+        kind: "recover",
+        side: fighter.side,
+      });
     } else {
       return skip("frozen");
     }
@@ -301,7 +444,8 @@ const canAct = (fighter: Fighter, context: Context) => {
         weather: null,
       });
 
-      hurt(fighter, pickOne(context.random, rolls));
+      /* What it does to itself shows with the move it loses. */
+      fighter.hp = Math.max(0, fighter.hp - pickOne(context.random, rolls));
 
       return skip("confused");
     }
@@ -339,6 +483,87 @@ const getHitChance = (
   return Math.min(generation === 1 ? 255 / 256 : 1, chance);
 };
 
+/* Confusion takes hold, unless it already has or its ability keeps it out. */
+const confuse = (target: Fighter, context: Context) => {
+  if (target.confusionTurns !== 0 || target.ability === "Own Tempo") {
+    return;
+  }
+
+  target.confusionTurns =
+    getConfusion(context.rules.game.generation, context.random).turns + 1;
+  context.log?.push({
+    kind: "status",
+    side: target.side,
+    status: "confusion",
+  });
+};
+
+/*
+ * Moves whose type lands by a rule of their own, or that hit with another
+ * type than their own (Weather Ball in rain), so the chart for their type
+ * isn't what was used.
+ */
+const offChartMoves = new Set([
+  "flying-press",
+  "freeze-dry",
+  "hidden-power",
+  "natural-gift",
+  "techno-blast",
+  "terrain-pulse",
+  "thousand-arrows",
+  "weather-ball",
+]);
+/* Abilities that change the type its user's moves hit with. */
+const typeChangingAbilities = new Set([
+  "Aerilate",
+  "Galvanize",
+  "Liquid Voice",
+  "Normalize",
+  "Pixilate",
+  "Refrigerate",
+]);
+
+/*
+ * How well a hit's type lands on its target, by the game's own type chart
+ * where its rules have one, else Voydex's. Null where the chart for the
+ * move's type doesn't explain the hit: a move of set damage, one that lands
+ * by a rule of its own (Freeze-Dry), one whose type an ability or the
+ * weather changes (Pixilate, Weather Ball), a target whose ability sets how
+ * hits land (Tera Shell), or a hit that lands though its type wouldn't, or
+ * the other way round (Levitate).
+ */
+const getHitMultiplier = (
+  move: BattleMove,
+  attacker: Fighter,
+  defender: Fighter,
+  dealt: number,
+  { game, getTypeMultiplier }: RuleBook,
+) => {
+  if (
+    (move.slug &&
+      (offChartMoves.has(move.slug) ||
+        !isTypeEffectiveMove({
+          damageClass: move.category,
+          slug: move.slug,
+        }))) ||
+    (attacker.ability && typeChangingAbilities.has(attacker.ability)) ||
+    defender.ability === "Tera Shell"
+  ) {
+    return null;
+  }
+
+  const { teraType, types } = defender.pokemon;
+  const multiplier = getTypeMultiplier
+    ? getTypeMultiplier(move.typeSlug, defender)
+    : getDefensiveTypeMultiplier(
+        move.typeSlug,
+        teraType && teraType !== "stellar" ? [teraType] : types,
+        game.generation,
+      );
+
+  return multiplier > 0 === dealt > 0 ? multiplier : null;
+};
+
 const contactAbilityChance = (generation: number) =>
   generation <= 4 ? 1 / 3 : 0.3;
 
@@ -360,13 +585,21 @@ const playMove = (
   );
   const { effect, move } = use;
   const event: Extract<BattleEvent, { kind: "move" }> = {
+    byType: move.slug === null,
+    charging: false,
     crit: false,
     damage: 0,
+    failed: false,
+    isStatus: move.category === "status",
+    isStuck: choice.isStuck,
     kind: "move",
     missed: false,
     move: choice.useZ && move.zMoveName ? move.zMoveName : move.name,
+    multiplier: null,
     side: attacker.side,
     style: use.style,
+    targetHp: getHpShare(defender),
+    type: move.typeSlug,
   };
 
   context.log?.push(event);
@@ -387,6 +620,7 @@ const playMove = (
     attacker.dynamaxTurns === 0 &&
     !choice.useZ
   ) {
+    event.charging = true;
     attacker.charging = choice.index;
     attacker.semiInvulnerable = Boolean(effect.semiInvulnerable);
 
@@ -399,7 +633,12 @@ const playMove = (
 
   /* A move that costs its user HP takes it once it's used, hit or miss. */
   if (effect.hpCost) {
-    hurt(attacker, Math.floor(attacker.maxHp * effect.hpCost));
+    hurt(
+      attacker,
+      Math.floor(attacker.maxHp * effect.hpCost),
+      `using ${event.move}`,
+      context,
+    );
   }
 
   return use;
@@ -439,14 +678,15 @@ const strike = (
 
     if (effect.yawn && !defender.status && !defender.drowsy) {
       defender.drowsy = 2;
+      context.log?.push({
+        kind: "status",
+        side: defender.side,
+        status: "drowsy",
+      });
     }
 
-    if (
-      effect.confuse &&
-      defender.confusionTurns === 0 &&
-      defender.ability !== "Own Tempo"
-    ) {
-      defender.confusionTurns = getConfusion(generation, random).turns + 1;
+    if (effect.confuse) {
+      confuse(defender, context);
     }
 
     if (effect.boosts) {
@@ -458,15 +698,35 @@ const strike = (
     }
 
     if (effect.heal) {
-      heal(attacker, Math.floor(attacker.maxHp * effect.heal));
+      heal(
+        attacker,
+        Math.floor(attacker.maxHp * effect.heal),
+        event.move,
+        context,
+      );
     }
 
     if (effect.rest && attacker.hp < attacker.maxHp) {
-      attacker.hp = attacker.maxHp;
+      heal(attacker, attacker.maxHp, event.move, context);
       attacker.status = "slp";
       attacker.statusTurns = 0;
       attacker.sleepTurns = 2;
+      context.log?.push({
+        kind: "status",
+        side: attacker.side,
+        status: "slp",
+      });
     }
+
+    return;
+  }
+
+  if (
+    attacker.dynamaxTurns === 0 &&
+    !choice.useZ &&
+    isPastFirstTurn(move, attacker.actions - 1)
+  ) {
+    event.failed = true;
 
     return;
   }
@@ -491,6 +751,7 @@ const strike = (
 
     if (roll(random, chance)) {
       event.damage = defender.hp;
+      event.targetHp = 0;
       defender.hp = 0;
     } else {
       event.missed = true;
@@ -530,6 +791,7 @@ const strike = (
           )
         : minHits + Math.floor(random() * (maxHits - minHits + 1));
   let dealt = 0;
+  let enduredBy: string | null = null;
   const wasFull = defender.hp === defender.maxHp;
 
   for (let hit = 0; hit < hits && defender.hp > 0; hit += 1) {
@@ -559,6 +821,10 @@ const strike = (
 
       if (holdsOn && defender.hp > 1) {
         damage = defender.hp - 1;
+        enduredBy =
+          wasFull && defender.ability === "Sturdy" && generation >= 5
+            ? "Sturdy"
+            : defender.item;
 
         if (defender.item === "Focus Sash") {
           defender.item = null;
@@ -569,19 +835,29 @@ const strike = (
     damage = Math.min(defender.hp, damage);
     defender.hp -= damage;
     dealt += damage;
-    event.crit ||= crit;
+    /* A hit that does nothing isn't a critical hit. */
+    event.crit ||= crit && damage > 0;
   }
 
   event.damage = dealt;
+  event.targetHp = getHpShare(defender);
+
+  if (context.log) {
+    event.multiplier = getHitMultiplier(move, attacker, defender, dealt, rules);
+  }
+
+  if (enduredBy) {
+    context.log?.push({ by: enduredBy, kind: "endure", side: defender.side });
+  }
 
   if (dealt > 0) {
     if (effect.drain) {
       const amount = Math.max(1, Math.floor(dealt * effect.drain));
 
       if (defender.ability === "Liquid Ooze") {
-        hurt(attacker, amount);
+        hurt(attacker, amount, "Liquid Ooze", context);
       } else {
-        heal(attacker, amount);
+        heal(attacker, amount, event.move, context);
       }
     }
 
@@ -590,15 +866,20 @@ const strike = (
       attacker.ability !== "Rock Head" &&
       attacker.ability !== "Magic Guard"
     ) {
-      hurt(attacker, Math.max(1, Math.floor(dealt * effect.recoil)));
+      hurt(
+        attacker,
+        Math.max(1, Math.floor(dealt * effect.recoil)),
+        "recoil",
+        context,
+      );
     }
 
     if (attacker.item === "Life Orb" && attacker.ability !== "Magic Guard") {
-      hurt(attacker, Math.floor(attacker.maxHp / 10));
+      hurt(attacker, Math.floor(attacker.maxHp / 10), "its Life Orb", context);
     }
 
     if (attacker.item === "Shell Bell") {
-      heal(attacker, Math.floor(dealt / 8));
+      heal(attacker, Math.floor(dealt / 8), "its Shell Bell", context);
     }
 
     if (rules.isContact(move) && attacker.hp > 0) {
@@ -606,11 +887,21 @@ const strike = (
         defender.ability === "Rough Skin" ||
         defender.ability === "Iron Barbs"
       ) {
-        hurt(attacker, Math.floor(attacker.maxHp / (generation <= 4 ? 16 : 8)));
+        hurt(
+          attacker,
+          Math.floor(attacker.maxHp / (generation <= 4 ? 16 : 8)),
+          defender.ability,
+          context,
+        );
       }
 
       if (defender.item === "Rocky Helmet") {
-        hurt(attacker, Math.floor(attacker.maxHp / 6));
+        hurt(
+          attacker,
+          Math.floor(attacker.maxHp / 6),
+          "the Rocky Helmet",
+          context,
+        );
       }
 
       const contactStatus =
@@ -623,7 +914,7 @@ const strike = (
               : null;
 
       if (contactStatus && roll(random, contactAbilityChance(generation))) {
-        inflictStatus(attacker, contactStatus, statusOptions(context));
+        giveStatus(attacker, contactStatus, context);
       }
     }
 
@@ -654,12 +945,8 @@ const strike = (
           defender.flinched = true;
         }
 
-        if (
-          secondary.volatile === "confusion" &&
-          defender.confusionTurns === 0 &&
-          defender.ability !== "Own Tempo"
-        ) {
-          defender.confusionTurns = getConfusion(generation, random).turns + 1;
+        if (secondary.volatile === "confusion") {
+          confuse(defender, context);
         }
 
         if (secondary.boosts) {
@@ -675,14 +962,23 @@ const strike = (
       generation >= 2
     ) {
       defender.status = null;
+
+      /* Told only where it is still standing to thaw. */
+      if (defender.hp > 0) {
+        context.log?.push({
+          from: "frozen",
+          kind: "recover",
+          side: defender.side,
+        });
+      }
     }
 
     if (effect.selfBoosts) {
       applySelfBoosts(attacker, effect.selfBoosts, boostRules);
     }
 
-    checkBerry(defender, generation);
-    checkBerry(attacker, generation);
+    checkBerry(defender, context);
+    checkBerry(attacker, context);
   }
 
   /* Hyper Beam rests after, but not in Generation 1 when it knocks out. */
@@ -733,7 +1029,6 @@ const wearOffSeconds = (fighter: Fighter, seconds: number) => {
 
 /* End of turn: weather, status damage, Leftovers, Yawn, Speed Boost, timers. */
 const endTurn = (fighters: Fighter[], context: Context) => {
-  const { generation } = context.rules.game;
   const { field } = context;
 
   for (const fighter of fighters) {
@@ -756,6 +1051,8 @@ const endTurn = (fighters: Fighter[], context: Context) => {
       hurt(
         fighter,
         Math.max(1, Math.floor(fighter.maxHp * WEATHER_CHIP_SHARE)),
+        field.weather === "Sand" ? "the sandstorm" : "the hail",
+        context,
       );
     }
 
@@ -767,10 +1064,12 @@ const endTurn = (fighters: Fighter[], context: Context) => {
             1,
             Math.floor(fighter.maxHp * getBurnDamageShare(context.rules.game)),
           ),
+          "its burn",
+          context,
         );
       } else if (fighter.status === "psn") {
         if (fighter.ability === "Poison Heal") {
-          heal(fighter, Math.floor(fighter.maxHp / 8));
+          heal(fighter, Math.floor(fighter.maxHp / 8), "Poison Heal", context);
         } else {
           hurt(
             fighter,
@@ -780,39 +1079,58 @@ const endTurn = (fighters: Fighter[], context: Context) => {
                 fighter.maxHp * getPoisonDamageShare(context.rules.game),
               ),
             ),
+            "poison",
+            context,
           );
         }
       } else if (fighter.status === "tox") {
         fighter.toxicCount += 1;
 
         if (fighter.ability === "Poison Heal") {
-          heal(fighter, Math.floor(fighter.maxHp / 8));
+          heal(fighter, Math.floor(fighter.maxHp / 8), "Poison Heal", context);
         } else {
           hurt(
             fighter,
             Math.max(1, Math.floor((fighter.maxHp * fighter.toxicCount) / 16)),
+            "poison",
+            context,
           );
         }
       }
     }
 
     if (fighter.item === "Leftovers") {
-      heal(fighter, Math.max(1, Math.floor(fighter.maxHp * LEFTOVERS_SHARE)));
+      heal(
+        fighter,
+        Math.max(1, Math.floor(fighter.maxHp * LEFTOVERS_SHARE)),
+        "its Leftovers",
+        context,
+      );
     } else if (fighter.item === "Black Sludge") {
       if (hasType(fighter, "poison")) {
-        heal(fighter, Math.max(1, Math.floor(fighter.maxHp / 16)));
+        heal(
+          fighter,
+          Math.max(1, Math.floor(fighter.maxHp / 16)),
+          "its Black Sludge",
+          context,
+        );
       } else {
-        hurt(fighter, Math.max(1, Math.floor(fighter.maxHp / 8)));
+        hurt(
+          fighter,
+          Math.max(1, Math.floor(fighter.maxHp / 8)),
+          "its Black Sludge",
+          context,
+        );
       }
     }
 
-    checkBerry(fighter, generation);
+    checkBerry(fighter, context);
 
     if (fighter.drowsy > 0) {
       fighter.drowsy -= 1;
 
       if (fighter.drowsy === 0) {
-        inflictStatus(fighter, "slp", statusOptions(context));
+        giveStatus(fighter, "slp", context);
       }
     }
 
@@ -892,7 +1210,7 @@ const chooseMove = (
   isReady?: (index: number) => boolean,
 ): MoveChoice =>
   attacker.charging !== null
-    ? { index: attacker.charging, style: null, useZ: false }
+    ? { index: attacker.charging, isStuck: false, style: null, useZ: false }
     : pickMove({
         attacker,
         defender,
@@ -930,12 +1248,7 @@ const playTimeline = (
   ]);
 
   for (let turn = 1; turn <= turnLimit * 2; turn += 1) {
-    context.log?.push({
-      kind: "turn",
-      number: turn,
-      theirHp: their.hp / their.maxHp,
-      yourHp: your.hp / your.maxHp,
-    });
+    logTurn(turn, your, their, context);
 
     const yourTime = next.get(your) ?? 0;
     const theirTime = next.get(their) ?? 0;
@@ -1074,12 +1387,7 @@ const playRealTime = (
     }
 
     now = action.landsAt;
-    context.log?.push({
-      kind: "turn",
-      number: turn,
-      theirHp: their.hp / their.maxHp,
-      yourHp: your.hp / your.maxHp,
-    });
+    logTurn(turn, your, their, context);
     playMove(attacker, defender, action.choice, true, context);
     actions.set(attacker, null);
     freeAt.set(attacker, action.endsAt);
@@ -1090,6 +1398,7 @@ const playRealTime = (
 
     if (defender.flinched && foeAction && foeAction.landsAt > now) {
       context.log?.push({
+        hp: getHpShare(defender),
         kind: "skip",
         reason: "flinch",
         side: defender.side,
@@ -1131,12 +1440,7 @@ export const playUntilFaint = (
   }
 
   for (let turn = 1; turn <= turnLimit; turn += 1) {
-    context.log?.push({
-      kind: "turn",
-      number: turn,
-      theirHp: their.hp / their.maxHp,
-      yourHp: your.hp / your.maxHp,
-    });
+    logTurn(turn, your, their, context);
 
     const choose = (attacker: Fighter, defender: Fighter) =>
       chooseMove(attacker, defender, context);
@@ -1156,6 +1460,8 @@ export const playUntilFaint = (
       if (attacker.hp <= 0 || defender.hp <= 0) {
         continue;
       }
+
+      attacker.actions += 1;
 
       if (canAct(attacker, context) && attacker.hp > 0) {
         playMove(

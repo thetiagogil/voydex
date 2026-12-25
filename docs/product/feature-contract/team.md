@@ -275,7 +275,8 @@ or each of the two half the time), Dynamax, Terastal and Z-Moves where their
 Pokémon use them. Legends: Arceus plays by its own rules in its Standard
 style (its stat and damage formulas, 2.5× and 0.4× for a double weakness or
 resistance, turns that come by Speed on a timeline, everyone at effort level
-0); Legends: Z-A, fought in real time, keeps the battle math below. Each of
+0); Legends: Z-A, fought in real time, is played
+as a rough estimate, move by move. Each of
 yours hits with its recorded damaging moves (Hidden Power is left out,
 Judgment and its kind take its type, Tera Blast its Tera Type), or with its
 own types at a power usual for its level while none is recorded, as theirs
@@ -285,14 +286,38 @@ legendary, Titan or Totem picks at random; you pick the strongest hit and
 never a status move. Each of yours meets each of theirs one on one from full
 HP, and the battle is played as a team battle: their Pokémon come out in
 order, yours starts with your lead and sends in whichever has the best chance
-against theirs when one faints, HP and status carrying over. **Strong** at a
+against theirs when one faints (among equals, the one that takes the most off
+it), HP and status carrying over. **Strong** at a
 65% win chance or more, **Challenging** at 35% or less, **Balanced** between;
 each of your Pokémon wins, is close or loses each duel by the same lines and
 its role (Strong, Even, At risk) follows from those (Strong loses none and
 is close in one at most, At risk loses half or more). The words stay
-levels and types: no percentage shows. The same fight always gives the same
+levels and types: the report shows no percentage. The same fight always gives the same
 answer, as it is seeded by who is in it, and Story works it out a battle at a
-time so the page keeps answering. Without the estimate (Legends: Z-A), each
+time so the page keeps answering. **Watch the battle**, under the verdict of a
+battle ahead that has an estimate, plays a battle by the estimate's rules,
+step by step: in a dialog beside Story's route, and on phones and
+tablets in the report's own sheet, with a button back to the report. It waits
+until you start it, and again each time you pick who fights. Both sides stay
+put on top: who is out with their level, types, status and HP bar, and small
+pictures of everyone they brought, those that fainted faded. A Pokémon's
+picture opens its moves, under the pointer or on a press. Under them only the
+battle scrolls, turn by turn with the newest last: each move beside the
+Pokémon that used it, with its type, multiplier, a critical hit or why it did
+nothing, and what came of it across, beside the one it happened to (HP lost or
+won back, a status, a berry, a faint). The turn at the foot ("Turn 11 of 15")
+opens the full history so far, with the room to itself, and a press on
+anything there goes back to it. Each battle has luck of its own (damage
+rolls, critical hits, misses, whether paralysis holds), drawn when it opens, when you pick
+who fights and on "Watch again", so no two play out the same and an unlikely one
+can go against the win chance. The win chance stays the same: it comes from many battles, and
+stands under the title, or in the sheet before the battle starts, to the
+nearest 5% ("You win about 70% of the time"), or as "nearly always" and
+"rarely" from 90% and 10%, where the estimate stops early and can't put a number on it. "One on one" plays any one of yours against any one of theirs from full HP instead, each picked by its picture in the row under its side. Once started it plays by itself, with
+pause, a step back and forward, skip and watch again. Where the page keeps
+still (Motion None, or the device's reduced motion) it doesn't, and you step
+through it. Stat changes aren't told. Legends: Z-A has no turns, so its
+steps are counted as moves. Without the estimate, each
 of yours meets each of theirs by the games' damage formula (`reference`
 battle math: a hit's expected damage from power, stats, the same-type bonus,
 type effectiveness and accuracy), what knocking it out costs is the share of

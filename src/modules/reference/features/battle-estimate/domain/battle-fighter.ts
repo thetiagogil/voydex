@@ -1,3 +1,5 @@
+import type { PokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
+
 import type {
   BattleGame,
   BattleMove,
@@ -47,6 +49,11 @@ export type RuleBook = {
     weather: Weather | null;
   }) => number[];
   getStats: (pokemon: BattlePokemon) => BattleStats;
+  /*
+   * For a game with a type chart of its own (the Legends games): how well a
+   * type lands on this target. Without it, the usual chart.
+   */
+  getTypeMultiplier?: (typeSlug: PokemonTypeSlug, defender: Fighter) => number;
   /* It makes contact (for Static, Rough Skin, Rocky Helmet). */
   isContact: (move: BattleMove) => boolean;
   /*
@@ -85,6 +92,8 @@ export type RuleBook = {
 
 export type Fighter = {
   ability: string | null;
+  /* Turns it has had to act since it came out, a lost one too. */
+  actions: number;
   /* Agile moves it has used in a row, each counting for less than the one before. */
   agileStreak: number;
   boosts: Record<BattleStat, number>;
@@ -155,6 +164,7 @@ export const createFighter = ({
 
   return {
     ability,
+    actions: 0,
     agileStreak: 0,
     boosts: noBoosts(),
     boostTurns: {},

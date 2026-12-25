@@ -21,11 +21,14 @@ import {
 import type { LegendaryRarity } from "@/modules/reference/features/pokemon/types";
 import type {
   BattleBoss,
+  BattleGame,
+  BattleSide,
   MovePicker,
 } from "@/modules/reference/features/battle-estimate/types";
 import type { Type } from "@/modules/reference/types";
 
 import { getDamagingMoveTypeSlug } from "@/modules/mainline/features/plays/hub/data/team-battlers";
+import { getPlayTeamMemberImageUrl } from "@/modules/mainline/features/plays/shared/utils/play-team-member-display";
 import {
   battleCostLimits,
   getAnswerCost,
@@ -207,7 +210,28 @@ export type StoryLevelsReading = {
 /* What your team doesn't record, which makes the verdict a rough read. */
 export type StoryReadingGap = "levels" | "moves";
 
+/* One Pokémon in a battle the estimate plays, with its picture to show it. */
+export type StoryFighter = { imageUrl: string | null; side: BattleSide };
+
+/*
+ * The battle as the estimate plays it, to show it turn by turn: the same
+ * sides the verdict and the roles come from.
+ */
+export type StoryFight = {
+  /* Your win chance with `team` against `theirs`: 0 to 1. */
+  chance: number;
+  game: BattleGame;
+  /* Who you send in: your team or its pick, your lead first, then any ally's Pokémon that help. */
+  team: StoryFighter[];
+  /* Their Pokémon, in the order they come out. */
+  theirs: StoryFighter[];
+  /* Your whole team in its order, for a fight one on one. */
+  yours: StoryFighter[];
+};
+
 export type StoryBattleReading = {
+  /* Null while the team is empty or the estimate doesn't play the battle. */
+  fight: StoryFight | null;
   /* Null while the team is empty, so nothing is read. */
   state: MatchupState | null;
   /* What the verdict had to assume; empty when your team records it all. */
@@ -864,6 +888,7 @@ const readSide = ({
 
   if (!members.length || !their.length) {
     return {
+      fight: null,
       levels,
       members: memberReadings,
       missing: [],
@@ -888,20 +913,45 @@ const readSide = ({
    * The verdict and the share of the battle you lose: what's left of your win
    * chance with the estimate, else what beating theirs costs your HP.
    */
-  const getVerdict = (): { share: number; state: MatchupState } => {
+  const getVerdict = (): {
+    fight: StoryFight | null;
+    share: number;
+    state: MatchupState;
+  } => {
     if (estimate && sides) {
       const chanceAlone = estimate.estimator.team(sides.yours, sides.their);
-      const chance = allies.length
-        ? Math.max(
-            chanceAlone,
-            estimate.estimator.team(
-              [...sides.yours, ...sides.allies],
-              sides.their,
-            ),
+      const chanceBeside = allies.length
+        ? estimate.estimator.team(
+            [...sides.yours, ...sides.allies],
+            sides.their,
           )
-        : chanceAlone;
+        : 0;
+      const chance = Math.max(chanceAlone, chanceBeside);
+      const yours = members.map((member, index): StoryFighter => ({
+        imageUrl: getPlayTeamMemberImageUrl(member),
+        side: sides.yours[index],
+      }));
+      const toFighter =
+        (fighters: BattleSide[]) =>
+        (pokemon: StoryOpponentPokemon, index: number): StoryFighter => ({
+          imageUrl: pokemon.imageUrl,
+          side: fighters[index],
+        });
 
-      return { share: 1 - chance, state: toChanceState(chance) };
+      return {
+        fight: {
+          chance,
+          game: estimate.game,
+          team:
+            chanceBeside > chanceAlone
+              ? [...yours, ...allies.map(toFighter(sides.allies))]
+              : yours,
+          theirs: their.map(toFighter(sides.their)),
+          yours,
+        },
+        share: 1 - chance,
+        state: toChanceState(chance),
+      };
     }
 
     const theirBattlers = their.map((pokemon) =>
@@ -947,7 +997,7 @@ const readSide = ({
         )
       : shareAlone;
 
-    return { share, state: toBattleState(share) };
+    return { fight: null, share, state: toBattleState(share) };
   };
 
   return {
@@ -1159,9 +1209,12 @@ export const readStoryBattle = ({
     }
   }
 
-  const { levels, state, summary, uncoveredTypes } = best?.reading ?? whole;
+  const { fight, levels, state, summary, uncoveredTypes } =
+    best?.reading ?? whole;
 
   return {
+    /* A pick plays the battle, but any of yours can meet theirs one on one. */
+    fight: fight && { ...fight, yours: whole.fight?.yours ?? fight.yours },
     levels,
     members: whole.members,
     missing: whole.missing,

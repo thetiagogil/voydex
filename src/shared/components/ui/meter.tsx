@@ -9,6 +9,8 @@ type MeterProps = {
   className?: string;
   /* The fill colour, such as `var(--t)` for a Pokémon's type. */
   fill: string;
+  /* The fill slides to a new value, for one that changes while you watch (HP). */
+  glides?: boolean;
   max?: number;
   min?: number;
   value: number;
@@ -25,6 +27,7 @@ export const Meter = ({
   "aria-label": ariaLabel,
   className,
   fill,
+  glides = false,
   max = 100,
   min = 0,
   value,
@@ -47,7 +50,11 @@ export const Meter = ({
         <MeterPrimitive.Indicator
           data-slot="meter-indicator"
           style={{ backgroundColor: fill }}
-          className="rounded-full"
+          className={cn(
+            "rounded-full",
+            glides &&
+              "transition-[width,background-color] duration-500 ease-out",
+          )}
         />
       </MeterPrimitive.Track>
     </MeterPrimitive.Root>

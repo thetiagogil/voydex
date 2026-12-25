@@ -304,10 +304,213 @@ test.describe("Story battles", () => {
     const squirtle = report.getByRole("row", { name: /Squirtle/ });
     await expect(squirtle).toContainText("Strong");
     await expect(squirtle).toContainText(
-      "Hits two of theirs hard: Geodude 4× by Water type, Onix 4× by Water type",
+      "Strong against two of theirs: Geodude 4× by Water type, Onix 4× by Water type",
     );
     await expectAccessible(page);
   });
+
+  test("plays a battle turn by turn @phone", async ({ page }) => {
+    const playId = await startPlay(page, {
+      game: "Pokémon Red, 1996",
+      name: uniquePlayName("Kanto replay"),
+      partner: "Squirtle",
+    });
+
+    const { report } = await openBattle(
+      page,
+      playId,
+      /^Boulder Badge/,
+      /^Brock/,
+      "Brock",
+    );
+    const watch = report.getByRole("button", { name: "Watch the battle" });
+    /* Each battle draws its own luck: hold it still, so this one is always won. */
+    await page.evaluate(() => {
+      Math.random = () => 0.5;
+    });
+    await watch.click();
+    /* Beside the route it opens in a dialog of its own; on a phone it takes the sheet. */
+    const back = page.getByRole("button", { name: "Back to Brock" });
+    const replay = page
+      .getByRole("dialog")
+      .filter({ has: page.getByRole("heading", { name: "Against Brock" }) });
+
+    /* It opens with the win chance and waits for you to start it. */
+    await expect(replay).toContainText("You nearly always win");
+    const start = replay.getByRole("button", { name: "Start the battle" });
+    await expect(start).toBeVisible();
+    await expect(replay).not.toContainText("Turn 1");
+    await start.click();
+    await expect(replay.getByRole("button", { name: "Pause" })).toBeVisible();
+    await expect(replay).toContainText("Turn 1");
+
+    /* A step of yours stops it: Squirtle has no moves recorded, so it hits by type. */
+    await replay.getByRole("button", { name: "Next step" }).click();
+    await expect(replay.getByRole("button", { name: "Play" })).toBeVisible();
+    await expectAccessible(page);
+
+    /* The end: Brock's two are out, and yours is still standing. */
+    await replay.getByRole("button", { name: "Skip to the end" }).click();
+    await expect(replay).toContainText(
+      /Squirtle uses Water move\s*4×\s*Onix\s*−\d+% HP/,
+    );
+    await expect(replay).toContainText("Onix faints.");
+    await expect(replay).toContainText(
+      /You win\. Squirtle has \d+% of its HP left\./,
+    );
+    /* A screen reader hears the step you land on and the ending, not every step skipped. */
+    const heard = replay.locator('[role="status"].sr-only');
+    await expect(heard).toContainText("Onix faints.");
+    await expect(heard).toContainText(/You win\. Squirtle has/);
+    await expect(heard).not.toContainText("Geodude faints.");
+    await expect(
+      replay.getByRole("meter", { name: "Onix's HP" }),
+    ).toHaveAttribute("aria-valuetext", "0%");
+    await expect(
+      replay.getByRole("button", { name: "Skip to the end" }),
+    ).toBeDisabled();
+
+    /* Both sides and the controls stay put: only what happened scrolls. */
+    await expect(
+      replay.getByRole("region", { name: "Their side" }),
+    ).toBeInViewport({ ratio: 1 });
+
+    /* The turn opens all that happened, and a press there goes back to it. */
+    await replay
+      .getByRole("button", { name: /^Turn \d+ of \d+, see the full history$/ })
+      .click();
+    await expect(
+      replay.getByRole("region", { name: "Their side" }),
+    ).toBeHidden();
+    await expectAccessible(page);
+    await replay.getByRole("button", { name: /Geodude faints/ }).click();
+    /* Back at the battle, the keyboard is on the turn that opens the history again. */
+    await expect(
+      replay.getByRole("button", { name: /see the full history$/ }),
+    ).toBeFocused();
+    await expect(
+      replay.getByRole("meter", { name: "Geodude's HP" }),
+    ).toHaveAttribute("aria-valuetext", "0%");
+
+    /* Watching again is another battle, which waits for you too. */
+    await replay.getByRole("button", { name: "Skip to the end" }).click();
+    await replay.getByRole("button", { name: "Watch again" }).click();
+    await expect(start).toBeVisible();
+    await expect(
+      replay.getByRole("meter", { name: "Geodude's HP" }),
+    ).toHaveAttribute("aria-valuetext", "100%");
+
+    /* A Pokémon opens its moves; Squirtle has none recorded, so its types'. */
+    await replay.getByRole("button", { name: "Squirtle's moves" }).click();
+    await expect(
+      page.getByText("Voydex doesn't know its moves, so it uses its types."),
+    ).toBeVisible();
+    await page.keyboard.press("Escape");
+
+    /* One on one: any of yours against any of theirs, waiting each time. */
+    await replay.getByRole("button", { name: "One on one" }).click();
+    await expect(start).toBeVisible();
+    await replay
+      .getByRole("group", { name: "Their Pokémon" })
+      .getByRole("button", { name: /^Onix/ })
+      .click();
+    await expect(start).toBeVisible();
+    await expect(
+      replay.getByRole("meter", { name: "Onix's HP" }),
+    ).toHaveAttribute("aria-valuetext", "100%");
+    await expect(replay).toContainText("Squirtle nearly always wins");
+    await expectAccessible(page);
+
+    /* The way out goes back to the report, on the button that opened it. */
+    if (await back.isVisible()) {
+      await back.click();
+      await expect(back).toBeHidden();
+    } else {
+      await replay.getByRole("button", { name: "Close" }).click();
+    }
+
+    await expect(
+      page.getByRole("heading", { name: "Against Brock" }),
+    ).toBeHidden();
+    await expect(watch).toBeFocused();
+  });
+
+  test("steps through a battle without moving where the page keeps still", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    const playId = await startPlay(page, {
+      game: "Pokémon Red, 1996",
+      name: uniquePlayName("Kanto still"),
+      partner: "Squirtle",
+    });
+
+    const { report } = await openBattle(
+      page,
+      playId,
+      /^Boulder Badge/,
+      /^Brock/,
+      "Brock",
+    );
+    await report.getByRole("button", { name: "Watch the battle" }).click();
+    const replay = page.getByRole("dialog", { name: "Against Brock" });
+
+    await replay.getByRole("button", { name: "Start the battle" }).click();
+    await expect(replay).toContainText("Turn 1");
+    await expect(replay.getByRole("button", { name: "Pause" })).toHaveCount(0);
+    await expect(replay.getByRole("button", { name: "Play" })).toHaveCount(0);
+    await replay.getByRole("button", { name: "Next step" }).click();
+    await expect(
+      replay.getByRole("button", { name: "Previous step" }),
+    ).toBeEnabled();
+  });
+
+  test("hands the keyboard on as a battle's buttons change", async ({
+    page,
+  }) => {
+    const playId = await startPlay(page, {
+      game: "Pokémon Red, 1996",
+      name: uniquePlayName("Kanto keys"),
+      partner: "Squirtle",
+    });
+
+    const { report } = await openBattle(
+      page,
+      playId,
+      /^Boulder Badge/,
+      /^Brock/,
+      "Brock",
+    );
+    await report.getByRole("button", { name: "Watch the battle" }).click();
+    const replay = page.getByRole("dialog", { name: "Against Brock" });
+    const button = (name: RegExp | string) =>
+      replay.getByRole("button", { name });
+
+    /* Enter starts it and Enter again pauses it: not the button that took Start's place. */
+    await button("Start the battle").focus();
+    await page.keyboard.press("Enter");
+    await expect(button("Pause")).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(button("Play")).toBeFocused();
+
+    /* Into the full history and back out of it. */
+    await button(/see the full history/).press("Enter");
+    await expect(button("Back to the battle")).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(button(/see the full history/)).toBeFocused();
+
+    /* The end switches skip off, and watching again brings the start back. */
+    await button("Skip to the end").press("Enter");
+    await expect(button("Watch again")).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(button("Start the battle")).toBeFocused();
+
+    /* As it closes it still shows the battle, not a spinner in its place. */
+    await page.keyboard.press("Escape");
+    expect(await replay.locator('[data-slot="spinner"]').count()).toBe(0);
+    await expect(replay).toBeHidden();
+  });
+
   test("switches between the teams a rival could bring while your starter isn't recorded", async ({
     page,
   }) => {
