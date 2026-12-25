@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
 import type { PlannerPokemon } from "@/modules/mainline/features/plans/types";
-import { getScrollBehavior } from "@/shared/utils/motion";
+import { glideTo } from "@/shared/utils/glide";
 
 const replaceToastId = "planner-replace";
 
@@ -39,10 +39,10 @@ export const usePlannerReplace = ({
       duration: Infinity,
       id: replaceToastId,
     });
-    document.getElementById("planner-team")?.scrollIntoView({
-      behavior: getScrollBehavior(),
-      block: "center",
-    });
+
+    const team = document.getElementById("planner-team");
+
+    if (team) glideTo(team, { block: "center" });
   };
 
   /* The toast waits on this page only. */

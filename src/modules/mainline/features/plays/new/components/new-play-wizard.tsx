@@ -52,7 +52,7 @@ import { FieldLabel } from "@/shared/components/ui/field";
 import { Progress } from "@/shared/components/ui/progress";
 import { Spinner } from "@/shared/components/ui/spinner";
 import { cn } from "@/shared/utils/cn";
-import { getScrollBehavior } from "@/shared/utils/motion";
+import { glideTo } from "@/shared/utils/glide";
 import { FactRow } from "@/shared/components/surfaces/fact-row";
 import { PartnerTile } from "@/modules/mainline/features/plays/shared/components/partner-tile";
 
@@ -162,10 +162,7 @@ export const NewPlayWizard = ({ data, onClose }: NewPlayWizardProps) => {
   useEffect(() => {
     if (!isMoreOpen) return;
 
-    moreButtonRef.current?.scrollIntoView({
-      behavior: getScrollBehavior(),
-      block: "start",
-    });
+    if (moreButtonRef.current) glideTo(moreButtonRef.current);
   }, [isMoreOpen]);
 
   const pickGame = (slug: string | null) => {

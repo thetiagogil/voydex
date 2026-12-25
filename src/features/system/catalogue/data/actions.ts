@@ -67,7 +67,7 @@ export const actions: CatalogueFamily = {
       names: ["ButtonLink"],
       options: [
         "The same `variant`, `size` and `wrap` as `Button`",
-        "a place on the same page (`#your-plays`) jumps there without a page change",
+        "a place on the same page (`#your-plays`) glides there without a page change",
       ],
       phone: "Drawn the same, with a button's 44px tap below 768px.",
       never: [
