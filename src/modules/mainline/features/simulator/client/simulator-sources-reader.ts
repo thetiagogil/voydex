@@ -12,6 +12,7 @@ import {
   toPlanMoveSlots,
 } from "@/modules/mainline/public-simulator-sources";
 import { getPokemonFormImageUrl } from "@/modules/reference/features/pokemon/data/pokemon-images";
+import { getTrainerPortraitUrl } from "@/modules/reference/features/trainers/data/trainer-portraits";
 import { readLegendarySpecies } from "@/modules/reference/features/pokemon/server/legendary-species-reader";
 import {
   loadChunkedReferenceRows,
@@ -237,7 +238,9 @@ const readOpponentTeams = async (
         .in("version_group_id", versionGroupIds),
       tracking
         .from("mainline_opponents")
-        .select("game_id, id, name, opponent_role")
+        .select(
+          "game_id, id, name, opponent_role, primary_type_id, sprite_slug",
+        )
         .in("version_group_id", versionGroupIds),
       tracking
         .from("mainline_milestones")
@@ -287,6 +290,8 @@ const readOpponentTeams = async (
               gameId: battle.game_id ?? opponent.game_id,
               milestoneName: milestone.name,
               opponentName: opponent.name,
+              portraitUrl: getTrainerPortraitUrl(opponent.sprite_slug),
+              typeId: opponent.primary_type_id,
               order: [
                 versionGroupIds.indexOf(battle.version_group_id ?? 0),
                 categoryOrderById.get(milestone.category_id) ?? 0,

@@ -10,6 +10,7 @@ import {
 import { newSimulatorPokemon } from "@/modules/mainline/features/simulator/data/simulator-setup";
 import {
   simulatorSideSize,
+  type SimulatorFacts,
   type SimulatorPokemon,
   type SimulatorSideKey,
   type SimulatorSources,
@@ -19,7 +20,10 @@ import {
   matchesPoolFilters,
   type PlannerContext,
 } from "@/modules/mainline/public-simulator-sources";
+import { PokemonAvatar } from "@/modules/reference/features/pokemon/components/pokemon-avatar";
 import { PokemonCard } from "@/modules/reference/features/pokemon/components/pokemon-card";
+import { OpponentAvatar } from "@/modules/reference/features/trainers/components/opponent-avatar";
+import { cn } from "@/shared/utils/cn";
 import { PokemonTypeFilter } from "@/modules/reference/features/pokemon/components/pokemon-type-filter";
 import { getPokemonTypeCssVariables } from "@/modules/reference/features/pokemon/components/pokemon-type-styles";
 import { isPokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
@@ -38,6 +42,7 @@ type SimulatorSourceSheetProps = {
   /* How many the side already holds. */
   count: number;
   context: PlannerContext;
+  facts: SimulatorFacts;
   gameName: string;
   onAdd: (pokemon: SimulatorPokemon, name: string) => void;
   onOpenChange: (open: boolean) => void;
@@ -125,7 +130,16 @@ const TeamChoice = ({
  * Pokémon adds it alone. A battle whose team depends on something you did
  * is one row, with the choice over its Pokémon.
  */
+/* MOCK: which look the rows wear, from ?rows=A|B|C. */
+const getRowsLook = () =>
+  typeof window === "undefined"
+    ? null
+    : (new URLSearchParams(window.location.search).get("rows") ??
+      window.localStorage.getItem("zz-rows"));
+
 const TeamRow = ({
+  facts,
+  typesOf,
   isFull,
   onAdd,
   onPick,
@@ -133,50 +147,180 @@ const TeamRow = ({
   picked,
   teams,
 }: {
+  facts: SimulatorFacts;
+  typesOf: (formId: number) => { name: string; slug: string }[];
   isFull: boolean;
   onAdd: (team: SimulatorSourceTeam, index: number) => void;
   onPick: (label: string) => void;
   onUse: (team: SimulatorSourceTeam) => void;
   picked: SimulatorSourceTeam;
   teams: SimulatorSourceTeam[];
-}) => (
-  <li className="border-line grid gap-3 border-b py-4 first:pt-0 last:border-b-0">
-    <div className="flex items-center gap-3">
-      <div className="min-w-0 flex-1">
-        <h3 className="copy-strong text-ink wrap-anywhere">{picked.name}</h3>
-        <p className="text-ink-2 copy-note">{picked.detail}</p>
+}) => {
+  const look = getRowsLook();
+  const face = picked.face;
+  const levels = picked.members.flatMap(({ pokemon }) => pokemon.level ?? []);
+  const levelWords = levels.length
+    ? Math.min(...levels) === Math.max(...levels)
+      ? `Lv. ${levels[0]}`
+      : `Lv. ${Math.min(...levels)} to ${Math.max(...levels)}`
+    : null;
+  const discs = (
+    <ul className="flex flex-wrap gap-x-3 gap-y-2">
+      {picked.members.map(({ imageUrl, name, pokemon }, index) => (
+        <li key={index}>
+          <button
+            type="button"
+            disabled={isFull}
+            aria-label={`Add ${name}${pokemon.level ? `, Lv. ${pokemon.level}` : ""}`}
+            onClick={() => onAdd(picked, index)}
+            className="focus-ring grid w-14 justify-items-center gap-1 rounded-2xl transition-transform hover:-translate-y-0.5 disabled:opacity-50"
+          >
+            <PokemonAvatar
+              decorative
+              className="w-full"
+              imageUrl={imageUrl}
+              name={name}
+              noTip="covered"
+              typeSlugs={typesOf(pokemon.formId).map((type) => type.slug)}
+            />
+            <span className="text-ink-2 copy-mark tabular-nums">
+              {pokemon.level ? `Lv. ${pokemon.level}` : "–"}
+            </span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
+  const cards = (
+    <ul className="grid grid-cols-3 gap-2 min-[480px]:grid-cols-6">
+      {picked.members.map(({ imageUrl, name, pokemon }, index) => {
+        const types = typesOf(pokemon.formId);
+
+        return (
+          <li key={index} className="min-w-0">
+            <button
+              type="button"
+              disabled={isFull}
+              aria-label={`Add ${name}${pokemon.level ? `, Lv. ${pokemon.level}` : ""}`}
+              onClick={() => onAdd(picked, index)}
+              style={getPokemonTypeCssVariables(
+                types[0] && isPokemonTypeSlug(types[0].slug)
+                  ? types[0].slug
+                  : null,
+              )}
+              className="focus-ring block h-full w-full rounded-lg disabled:opacity-50"
+            >
+              <PokemonCard
+                size="sm"
+                imageAlt=""
+                imageUrl={imageUrl}
+                name={name}
+                number={pokemon.level ? `Lv. ${pokemon.level}` : undefined}
+                types={types}
+              />
+            </button>
+          </li>
+        );
+      })}
+    </ul>
+  );
+
+  return look ? (
+    <li
+      className={cn(
+        "grid gap-3",
+        look === "C"
+          ? "plain-card mb-3 rounded-lg p-4"
+          : "border-line border-b py-4 first:pt-0 last:border-b-0",
+      )}
+    >
+      <div className="flex items-center gap-3">
+        {look === "C" && face ? (
+          <OpponentAvatar
+            ace={
+              face.isTrainer
+                ? null
+                : {
+                    imageUrl: picked.members[0]?.imageUrl ?? null,
+                    name: picked.members[0]?.name ?? picked.name,
+                    typeSlugs: typesOf(
+                      picked.members[0]?.pokemon.formId ?? 0,
+                    ).map((type) => type.slug),
+                  }
+            }
+            className="size-12"
+            decorative
+            isTrainer={face.isTrainer}
+            name={picked.name}
+            portraitUrl={face.portraitUrl}
+            typeSlug={
+              face.typeId === null
+                ? null
+                : (facts.typeSlugById.get(face.typeId) ?? null)
+            }
+          />
+        ) : null}
+        <div className="min-w-0 flex-1">
+          <h3 className="copy-strong text-ink wrap-anywhere">{picked.name}</h3>
+          <p className="text-ink-2 copy-note">
+            {look === "C" && levelWords && face
+              ? `${picked.detail}, ${levelWords}`
+              : picked.detail}
+          </p>
+        </div>
+        <Button
+          type="button"
+          variant="secondary"
+          aria-label={`Use team: ${[picked.name, picked.detail, picked.choice?.label].filter(Boolean).join(", ")}`}
+          onClick={() => onUse(picked)}
+        >
+          Use team
+        </Button>
       </div>
-      <Button
-        type="button"
-        variant="secondary"
-        aria-label={`Use team: ${[picked.name, picked.detail, picked.choice?.label].filter(Boolean).join(", ")}`}
-        onClick={() => onUse(picked)}
-      >
-        Use team
-      </Button>
-    </div>
-    {teams.length > 1 ? (
-      <TeamChoice teams={teams} picked={picked} onPick={onPick} />
-    ) : null}
-    <SlotPicker
-      ariaLabel={`Add one of ${picked.name}'s Pokémon`}
-      selected={null}
-      onPick={(index) => onAdd(picked, index)}
-      groups={[
-        {
-          slots: picked.members.map(({ imageUrl, name, pokemon }, index) => ({
-            disabledReason: isFull ? "This team is full" : undefined,
-            image: { name, url: imageUrl },
-            /* The words it shows are in its name, as speech control goes by them. */
-            label: `Add ${name}${pokemon.level ? `, Lv. ${pokemon.level}` : ""}`,
-            mark: pokemon.level ? `Lv. ${pokemon.level}` : "–",
-            value: index,
-          })),
-        },
-      ]}
-    />
-  </li>
-);
+      {teams.length > 1 ? (
+        <TeamChoice teams={teams} picked={picked} onPick={onPick} />
+      ) : null}
+      {look === "B" ? cards : discs}
+    </li>
+  ) : (
+    <li className="border-line grid gap-3 border-b py-4 first:pt-0 last:border-b-0">
+      <div className="flex items-center gap-3">
+        <div className="min-w-0 flex-1">
+          <h3 className="copy-strong text-ink wrap-anywhere">{picked.name}</h3>
+          <p className="text-ink-2 copy-note">{picked.detail}</p>
+        </div>
+        <Button
+          type="button"
+          variant="secondary"
+          aria-label={`Use team: ${[picked.name, picked.detail, picked.choice?.label].filter(Boolean).join(", ")}`}
+          onClick={() => onUse(picked)}
+        >
+          Use team
+        </Button>
+      </div>
+      {teams.length > 1 ? (
+        <TeamChoice teams={teams} picked={picked} onPick={onPick} />
+      ) : null}
+      <SlotPicker
+        ariaLabel={`Add one of ${picked.name}'s Pokémon`}
+        selected={null}
+        onPick={(index) => onAdd(picked, index)}
+        groups={[
+          {
+            slots: picked.members.map(({ imageUrl, name, pokemon }, index) => ({
+              disabledReason: isFull ? "This team is full" : undefined,
+              image: { name, url: imageUrl },
+              /* The words it shows are in its name, as speech control goes by them. */
+              label: `Add ${name}${pokemon.level ? `, Lv. ${pokemon.level}` : ""}`,
+              mark: pokemon.level ? `Lv. ${pokemon.level}` : "–",
+              value: index,
+            })),
+          },
+        ]}
+      />
+    </li>
+  );
+};
 
 /*
  * Where a side's Pokémon come from: your Plays and Plans in this game, the
@@ -184,6 +328,7 @@ const TeamRow = ({
  * place and closes the sheet; single Pokémon add up while it stays open.
  */
 export const SimulatorSourceSheet = ({
+  facts,
   context,
   count,
   gameName,
@@ -220,6 +365,12 @@ export const SimulatorSourceSheet = ({
   }
 
   const isFull = count >= simulatorSideSize;
+  /* MOCK: types from the Planner's pool, then the setup's own. */
+  const poolTypes = new Map(
+    context.pokemon.map((one) => [one.formId, one.types]),
+  );
+  const typesOf = (formId: number) =>
+    poolTypes.get(formId) ?? facts.formById.get(formId)?.types ?? [];
   const side = shownSide === "yours" ? "your team" : "their team";
   const search = query.trim();
   const teams =
@@ -348,6 +499,8 @@ export const SimulatorSourceSheet = ({
         <ul>
           {teams.slice(0, visible).map((row) => (
             <TeamRow
+              facts={facts}
+              typesOf={typesOf}
               key={row[0].key}
               teams={row}
               picked={

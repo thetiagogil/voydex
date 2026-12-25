@@ -133,6 +133,12 @@ export type SimulatorSourceTeam = {
   choice?: { battle: string; label: string };
   /* "Gym Leader, Boulder Badge", or how many Pokémon it has. */
   detail: string;
+  /* MOCK: an opponent's face. */
+  face?: {
+    isTrainer: boolean;
+    portraitUrl: string | null;
+    typeId: number | null;
+  };
   key: string;
   members: SimulatorSourcePokemon[];
   name: string;
