@@ -42,6 +42,8 @@ export type SegmentedControlOption<TValue extends string> = {
 
 type SegmentedControlProps<TValue extends string> = {
   ariaLabel: string;
+  /* The name the tour points at it by. */
+  "data-tour"?: string;
   className?: string;
   /* Options share the row's width equally. */
   fullWidth?: boolean;
@@ -131,6 +133,7 @@ export const getSegmentedOptionState = <TValue extends string>(
 export const SegmentedControl = <TValue extends string>({
   ariaLabel,
   className,
+  "data-tour": tour,
   evenWidth = false,
   fullWidth = false,
   iconOnly = false,
@@ -165,6 +168,7 @@ export const SegmentedControl = <TValue extends string>({
     <Container
       ref={containerRef}
       data-slot="segmented-control"
+      data-tour={tour}
       data-control="segmented-control"
       data-variant={variant}
       data-size={size}

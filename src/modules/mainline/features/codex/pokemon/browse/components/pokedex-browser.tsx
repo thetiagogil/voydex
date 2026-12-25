@@ -2,6 +2,7 @@
 
 import { useCallback, useDeferredValue, useMemo, useState } from "react";
 
+import { tourTarget } from "@/config/tour";
 import { appRoutes } from "@/config/routes";
 import {
   filterPokedexPokemon,
@@ -347,7 +348,10 @@ export const PokedexBrowser = ({ data }: PokedexBrowserProps) => {
                     }
                   />
                 ) : null}
-                <PokemonCardGrid className={group.label ? "mt-4.5" : undefined}>
+                <PokemonCardGrid
+                  className={group.label ? "mt-4.5" : undefined}
+                  {...tourTarget("codex-pokemon")}
+                >
                   {group.pokemon.map((pokemon) => (
                     <PokemonCardLink
                       key={pokemon.id}

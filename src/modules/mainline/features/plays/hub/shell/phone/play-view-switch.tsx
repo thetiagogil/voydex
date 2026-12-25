@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { createContext, useContext, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 
+import { tourTarget } from "@/config/tour";
 import {
   getMainlinePlayNavigationState,
   getMainlinePlayProgressViews,
@@ -93,6 +94,9 @@ export const PlayViewSwitch = ({
             : state.activeProgressView) ?? ""
         }
         variant="quiet-tabs"
+        {...(state.activeSection === "progress"
+          ? tourTarget("progress-views")
+          : tourTarget("team-views"))}
       />
       <div ref={slot?.setElement} className="ml-auto flex shrink-0" />
     </div>

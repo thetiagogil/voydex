@@ -1,5 +1,6 @@
 "use client";
 
+import { tourTarget } from "@/config/tour";
 import type { MainlinePlayTeamMember } from "@/modules/mainline/features/plays/shared/types";
 import { playTeamSize } from "@/modules/mainline/features/plays/shared/utils/play-team-slots";
 import type { TeamView } from "@/modules/mainline/shared/components/team-view-switch";
@@ -73,6 +74,7 @@ const RosterPlace = ({
   <li
     {...(memberId ? drag.sourceProps(memberId, { disabled: !canDrag }) : {})}
     {...drag.targetProps(storedSlot, { item: memberId })}
+    {...(memberId ? tourTarget("team-card") : null)}
     className={cn(
       "min-w-0",
       slotDragSourceClassName,
@@ -236,6 +238,8 @@ export const TeamRosterSection = ({
                 text="Add Pokémon"
                 ring
                 onClick={onAdd}
+                /* A phone has no Add button above the team: the slot is it. */
+                {...tourTarget("team-add")}
                 target={drag.isOver(position)}
               />
             ) : (

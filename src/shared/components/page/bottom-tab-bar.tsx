@@ -50,7 +50,10 @@ export const BottomTab = ({
   label,
   onClick,
   transitionTypes,
+  ...props
 }: {
+  /* The name the tour points at it by. */
+  "data-tour"?: string;
   /* What the tab carries besides its name, read after it (the offline status). */
   detail?: string;
   href: string;
@@ -67,6 +70,7 @@ export const BottomTab = ({
     transitionTypes={transitionTypes}
     aria-current={isCurrent ? "page" : undefined}
     className={bottomTabClassName(isCurrent)}
+    {...props}
   >
     <BottomTabIcon>{icon}</BottomTabIcon>
     <BottomTabLabel>

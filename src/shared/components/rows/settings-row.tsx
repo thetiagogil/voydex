@@ -10,6 +10,8 @@ type SettingsRowProps = {
   title: ReactNode;
   /* Ties the row's words to its control, such as a switch's `aria-labelledby`. */
   titleId?: string;
+  /* The name the tour points at it by. */
+  "data-tour"?: string;
 };
 
 /*
@@ -24,9 +26,11 @@ export const SettingsRow = ({
   description,
   title,
   titleId,
+  "data-tour": tour,
 }: SettingsRowProps) => (
   <div
     data-slot="settings-row"
+    data-tour={tour}
     className={cn(
       "flex flex-col items-start gap-3 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4",
       className,

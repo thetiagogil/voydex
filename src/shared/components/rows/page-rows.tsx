@@ -65,9 +65,12 @@ export const PageRow = ({
   className,
   href,
   onFollow,
+  "data-tour": tour,
   ...content
 }: PageRowContentProps & {
   className?: string;
+  /* The name the tour points at it by. */
+  "data-tour"?: string;
   href: string;
   /* Runs as the row is followed, such as marking that you left the app. */
   onFollow?: () => void;
@@ -76,6 +79,7 @@ export const PageRow = ({
     href={href}
     onClick={onFollow}
     data-slot="page-row"
+    data-tour={tour}
     className={cn(pageRowClassName, className)}
   >
     <PageRowContent {...content} />

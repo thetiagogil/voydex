@@ -2,6 +2,7 @@
 
 import { useMemo, useState, type ReactNode } from "react";
 
+import { tourTarget } from "@/config/tour";
 import { appRoutes } from "@/config/routes";
 import {
   countActiveLibraryFilters,
@@ -194,6 +195,7 @@ export const LibraryBrowser = ({
          */}
         <SegmentedControl
           ariaLabel="Library sections"
+          {...tourTarget("library-tabs")}
           className="mt-5 max-md:mt-3"
           phoneFit
           variant="tabs"

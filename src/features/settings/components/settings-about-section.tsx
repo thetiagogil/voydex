@@ -1,4 +1,5 @@
 import { appRoutes } from "@/config/routes";
+import { TourSettingsRow } from "@/features/settings/components/tour-settings-row";
 import { DetailSectionCard } from "@/shared/components/surfaces/detail-section-card";
 import { TextLink } from "@/shared/components/actions/text-link";
 
@@ -15,6 +16,7 @@ const aboutLinks = [
  */
 export const SettingsAboutSection = () => (
   <DetailSectionCard title="About Voydex">
+    <TourSettingsRow />
     <nav
       aria-label="About Voydex"
       className="copy-strong flex flex-wrap gap-x-4 gap-y-2 py-1.5"

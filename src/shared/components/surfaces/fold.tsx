@@ -202,6 +202,7 @@ export const FoldToggle = ({
             aria-controls={controls}
             aria-keyshortcuts={open ? undefined : quickKey.shortcut}
             aria-label={foldLabel(open)}
+            data-tour="list-search"
             onClick={() => onOpenChange(!open)}
           >
             <AppIcon

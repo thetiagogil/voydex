@@ -26,6 +26,7 @@ import { SearchControl } from "@/shared/components/fields/search-control";
 import {
   Popover,
   PopoverContent,
+  PopoverDescription,
   PopoverTitle,
   PopoverTrigger,
 } from "@/shared/components/ui/popover";
@@ -416,7 +417,7 @@ const PopoverSample = () => (
       </PopoverTrigger>
       <PopoverContent>
         <PopoverTitle>Monday</PopoverTitle>
-        <p className="copy-note text-ink-2">3 moments in Late Journey.</p>
+        <PopoverDescription>3 moments in Late Journey.</PopoverDescription>
       </PopoverContent>
     </Popover>
   </Specimen>

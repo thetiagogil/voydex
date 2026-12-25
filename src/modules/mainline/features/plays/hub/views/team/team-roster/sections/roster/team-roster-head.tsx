@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { tourTarget } from "@/config/tour";
 import {
   TeamViewSwitch,
   type TeamView,
@@ -52,6 +53,7 @@ export const TeamRosterHead = ({
             type="button"
             disabled={!canAdd}
             onClick={onAdd}
+            {...tourTarget("team-add")}
             aria-label={
               canAdd ? undefined : "Add Pokémon: your team and reserve are full"
             }

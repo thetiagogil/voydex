@@ -95,12 +95,16 @@ PokemonCardLink.displayName = "PokemonCardLink";
 export const PokemonCardGrid = ({
   children,
   className,
+  ...props
 }: {
   children: ReactNode;
   className?: string;
+  /* The name the tour points at it by. */
+  "data-tour"?: string;
 }) => {
   return (
     <div
+      {...props}
       className={cn(
         "grid min-w-0 grid-cols-3 gap-2 sm:grid-cols-[repeat(auto-fill,minmax(128px,1fr))] sm:gap-3",
         className,

@@ -1,3 +1,4 @@
+import { tourTarget } from "@/config/tour";
 import { Link } from "@/shared/components/actions/link";
 
 import { appRoutes } from "@/config/routes";
@@ -81,6 +82,7 @@ export const GamePokedexHeadSection = ({
               ariaLabel={`Pokédexes in ${versionGroupTitle}`}
               selectedTone="strong"
               className="max-md:hidden"
+              {...tourTarget("codex-pokedex-switch")}
               value={data.pokedex.slug}
               options={data.pokedexes.map((pokedex) => ({
                 count: data.pokemonCountByPokedexId[pokedex.id],

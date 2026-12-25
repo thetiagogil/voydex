@@ -106,9 +106,14 @@ export const FilterToolbar = ({
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const isMobile = useIsMobile();
   const hasSheet = Boolean(filters || controls || row);
-  const ownProps: ComponentProps<"div"> & { "data-slot": string } = {
+  const ownProps: ComponentProps<"div"> & {
+    "data-slot": string;
+    "data-tour"?: string;
+  } = {
     "aria-label": ariaLabel,
     "data-slot": "card",
+    /* A phone shows it always. From 768px the button that folds it is pointed at. */
+    "data-tour": bare ? "list-search" : undefined,
     className: cn(
       "text-ink grid min-w-0",
       !bare && "bg-surface shadow-card overflow-hidden rounded-[28px] p-2.5",

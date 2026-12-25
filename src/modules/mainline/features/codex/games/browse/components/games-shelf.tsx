@@ -1,3 +1,4 @@
+import { tourTarget } from "@/config/tour";
 import type { GamesShelfSection } from "@/modules/mainline/features/codex/games/browse/data/games-browse-model";
 import {
   GameShelfCard,
@@ -20,7 +21,10 @@ type GamesShelfProps = {
  */
 export const GamesShelf = ({ sections }: GamesShelfProps) => {
   return (
-    <div className="mt-6 flex flex-col gap-8 max-md:mt-3">
+    <div
+      className="mt-6 flex flex-col gap-8 max-md:mt-3"
+      {...tourTarget("codex-games")}
+    >
       {sections.map((section, sectionIndex) => {
         const titleId = `games-section-${section.key}`;
 

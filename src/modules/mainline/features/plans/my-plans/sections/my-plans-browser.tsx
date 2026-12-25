@@ -1,5 +1,6 @@
 "use client";
 
+import { tourTarget } from "@/config/tour";
 import { Link } from "@/shared/components/actions/link";
 import { useMemo, useState, type ReactNode } from "react";
 
@@ -281,7 +282,11 @@ export const MyPlansBrowser = ({ head, plans }: MyPlansBrowserProps) => {
         )}
       />
 
-      <section aria-label="Your Plans" className="flex flex-col gap-4">
+      <section
+        aria-label="Your Plans"
+        className="flex flex-col gap-4"
+        {...tourTarget("plans-card")}
+      >
         {shown.length ? (
           <MyPlansGrid plans={shown} />
         ) : (

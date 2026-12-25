@@ -1,3 +1,4 @@
+import { tourTarget } from "@/config/tour";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 
 import type { CollectibleAreaSummary } from "../../utils/collectibles-progress-model";
@@ -13,7 +14,11 @@ export const CollectibleAreaList = ({
   areas: CollectibleAreaSummary[];
   onOpen: (areaId: string) => void;
 }) => (
-  <ul aria-label="Areas" className="grid grid-cols-[minmax(0,1fr)] gap-2">
+  <ul
+    aria-label="Areas"
+    className="grid grid-cols-[minmax(0,1fr)] gap-2"
+    {...tourTarget("collectibles-entry")}
+  >
     {areas.map((area) => (
       <li key={area.id}>
         <button

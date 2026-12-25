@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { toast } from "sonner";
 
+import { tourTarget } from "@/config/tour";
 import {
   addBackupFile,
   deleteYourData,
@@ -258,6 +259,7 @@ export const SettingsDataSection = ({
         </>
       ) : null}
       <SettingsRow
+        {...tourTarget("settings-data")}
         title="Export"
         description={
           status.status === "ready" && !signedIn

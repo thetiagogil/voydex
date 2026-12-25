@@ -1,5 +1,6 @@
 "use client";
 
+import { tourTarget } from "@/config/tour";
 import { PokemonCollectorCard } from "@/modules/reference/features/pokemon/components/pokemon-collector-card";
 import { PokemonEmptySlot } from "@/modules/reference/features/pokemon/components/pokemon-empty-slot";
 import { CornerBubble } from "@/shared/components/labels/corner-bubble";
@@ -182,6 +183,7 @@ export const PlannerDockSection = ({
                       variant="secondary"
                       size="icon"
                       aria-label="Random team"
+                      {...tourTarget("planner-random")}
                     />
                   }
                 >
@@ -240,7 +242,10 @@ export const PlannerDockSection = ({
        * Three across on a phone, so the team takes half the screen, not all
        * of it, 12px apart: a slot's corner × reaches 10px past its edge.
        */}
-      <ol className="grid grid-cols-3 gap-3 sm:gap-4 lg:grid-cols-6">
+      <ol
+        className="grid grid-cols-3 gap-3 sm:gap-4 lg:grid-cols-6"
+        {...tourTarget("planner-team")}
+      >
         {slots.map((member, index) => {
           const pokemon = member ? byId.get(member.formId) : undefined;
           const worst = member ? getWorstIssueFor(member.formId, issues) : null;
@@ -379,6 +384,7 @@ export const PlannerDockSection = ({
         <button
           type="button"
           onClick={onOpenCheck}
+          {...tourTarget("planner-check")}
           className="tile-link focus-ring text-ink-2 copy-note flex items-center gap-2 text-left md:hidden"
         >
           <TipMark tone={tip.tone} />
@@ -395,6 +401,7 @@ export const PlannerDockSection = ({
       ) : null}
       <p
         aria-live="polite"
+        {...tourTarget("planner-check")}
         className={cn(
           "text-ink-2 copy-note flex items-center gap-2",
           filled && "max-md:sr-only",

@@ -26,6 +26,8 @@ type DetailSectionCardProps = {
   children: ReactNode;
   className?: string;
   contentClassName?: string;
+  /* The name the tour points at it by (the `card` layout). */
+  "data-tour"?: string;
   description?: ReactNode;
   headerClassName?: string;
   /* `3` when the section sits under a page or tab heading at level 2. */
@@ -61,6 +63,7 @@ export const DetailSectionCard = ({
   children,
   className,
   contentClassName,
+  "data-tour": tour,
   description,
   headerClassName,
   headingLevel,
@@ -119,6 +122,7 @@ export const DetailSectionCard = ({
     <section
       id={id}
       aria-labelledby={headingId}
+      data-tour={tour}
       style={style}
       className={cn("flex w-full min-w-0 flex-col gap-3", className)}
     >

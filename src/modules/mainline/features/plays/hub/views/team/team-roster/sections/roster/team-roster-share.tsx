@@ -1,5 +1,6 @@
 "use client";
 
+import { tourTarget } from "@/config/tour";
 import type { MainlinePlayTeamMember } from "@/modules/mainline/features/plays/shared/types";
 import { shareTeam } from "@/modules/mainline/shared/client/send-team-link";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
@@ -34,6 +35,7 @@ export const TeamRosterShare = ({
           size="icon"
           aria-label="Share the team"
           onClick={() => void shareTeam(share, isPhone)}
+          {...tourTarget("team-share")}
         >
           <AppIcon icon={appIcons.actions.share} />
         </Button>

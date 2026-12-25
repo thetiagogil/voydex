@@ -5,6 +5,7 @@ import {
   test,
   type Browser,
   type Page,
+  passTourOffer,
   passTrainerStep,
 } from "../support/test";
 
@@ -38,6 +39,7 @@ const newDeviceFor = async (browser: Browser) => {
   const page = await context.newPage();
 
   await passTrainerStep(page);
+  await passTourOffer(page);
 
   return { context, page };
 };

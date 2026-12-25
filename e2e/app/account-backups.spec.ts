@@ -1,4 +1,10 @@
-import { expect, test, type Page, passTrainerStep } from "../support/test";
+import {
+  expect,
+  test,
+  type Page,
+  passTourOffer,
+  passTrainerStep,
+} from "../support/test";
 
 import { newTestEmail, newDevice, testPassword } from "../support/accounts";
 import { forTheAnswer, waitForAction } from "../support/actions";
@@ -193,6 +199,7 @@ test.describe("Account backups: your Plays on every device, never merged", () =>
     const second = await other.newPage();
 
     await passTrainerStep(second);
+    await passTourOffer(second);
 
     try {
       await logIn(second, email);
@@ -382,6 +389,7 @@ test.describe("Account backups: your Plays on every device, never merged", () =>
     const laptop = await other.newPage();
 
     await passTrainerStep(laptop);
+    await passTourOffer(laptop);
 
     try {
       await logIn(laptop, email);

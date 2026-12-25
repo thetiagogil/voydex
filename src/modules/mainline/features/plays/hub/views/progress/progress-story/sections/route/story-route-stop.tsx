@@ -1,5 +1,6 @@
 import type { AnimationEventHandler, CSSProperties, ReactNode } from "react";
 
+import { tourTarget } from "@/config/tour";
 import type { PlayMilestoneState } from "@/modules/mainline/features/plays/shared/data/play-milestones";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import type { AppIconComponent } from "@/shared/domain/icons/app-icons";
@@ -69,6 +70,7 @@ export const StoryRouteStop = ({
     type="button"
     aria-haspopup={opensSheet ? "dialog" : undefined}
     aria-current={selected ? "true" : undefined}
+    {...(state === "next" ? tourTarget("story-next") : null)}
     onClick={onSelect}
     onAnimationEnd={onAnimationEnd}
     style={tint ?? undefined}
@@ -199,6 +201,7 @@ export const StoryRoutePlace = ({
     id={id}
     type="button"
     aria-haspopup={opensSheet ? "dialog" : undefined}
+    {...tourTarget("story-place")}
     aria-current={selected ? "true" : undefined}
     onClick={onSelect}
     className="focus-ring group flex w-full items-center gap-3 rounded-lg pr-2 pl-1.5 text-left"

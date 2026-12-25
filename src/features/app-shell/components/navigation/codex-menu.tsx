@@ -3,6 +3,8 @@
 import { Link } from "@/shared/components/actions/link";
 import { usePathname } from "next/navigation";
 
+import { tourTarget } from "@/config/tour";
+
 import {
   codexLink,
   codexViewLinks,
@@ -46,7 +48,11 @@ export const CodexTabMenu = () => {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger render={<BottomTabButton current={isCurrent} />}>
+      <DropdownMenuTrigger
+        render={
+          <BottomTabButton current={isCurrent} {...tourTarget("nav-codex")} />
+        }
+      >
         <BottomTabIcon>
           <AppIcon icon={appIcons.modules.codex} size="xl" />
         </BottomTabIcon>

@@ -62,6 +62,24 @@ copy, and move focus to the invalid field or summary. Pending state disables
 only the submitted action. An expired session explicitly asks the user to log
 in again, preserves safe read intent, and never silently replays a write.
 
+**The first tour** (2026-12-23): once the trainer step is saved, the app asks
+"Take the tour?". Not now turns it off. Taken, it shows one short part for
+each place the first time you get there: every page of the app, a Play's
+views and a game's Codex page and Pokédex among them. A part says how to use
+the page, one step for each thing you do on it and seven at most. On Home a
+last note says what the download's ring is: every game downloads in the
+background, Voydex works meanwhile while you're online, and offline once the
+ring is gone. Each step dims the page round the button it is about. Skip tour ends all of it, Escape ends only the part
+on screen, and Settings, About Voydex, starts it again. The answer and the
+parts seen are a note in this browser, not part of your data or its backups.
+A step points at its button by name (`tourTarget`), so a button that moves
+keeps its step, one this screen doesn't have is left out, and one that goes
+while its step is open takes the step with it. The parts and
+their words are in `src/features/app-shell/utils/tour-parts.ts`. Its test
+lists every page with the notes it shows, so a new page fails the checks until
+it has a part or a reason for none. A change to what a place does updates its
+words in the same pull request.
+
 ## Global Settings
 
 Global Settings is one `/app/settings` page outside product modules, open to
