@@ -24,6 +24,13 @@ import { ChoiceChip } from "@/shared/components/choices/choice-chip";
 import { OverlaySheet } from "@/shared/components/overlays/overlay-sheet";
 import { SheetSection } from "@/shared/components/overlays/sheet-section";
 import { FactRow } from "@/shared/components/surfaces/fact-row";
+import {
+  TipBody,
+  TipCard,
+  TipHead,
+  TipRow,
+  TipRows,
+} from "@/shared/components/tips/tip-parts";
 import { Badge } from "@/shared/components/ui/badge";
 import { Button } from "@/shared/components/ui/button";
 
@@ -61,6 +68,41 @@ const getChipId = (
   place: PokemonDetailWhereToFindPlace,
   find: PokemonDetailWhereToFindPlaceWay,
 ) => `where-map-${place.key}-${find.key}`;
+
+/*
+ * A place's tip on the map: its name and, where the Pokémon is found, each
+ * way it is met there with its level, and the place inside it that holds it.
+ */
+const WherePlaceTip = ({
+  found,
+  name,
+}: {
+  found: WherePlace[];
+  name: string;
+}) => (
+  <TipCard width="fit">
+    <TipHead name={name} />
+    {found.length ? (
+      <TipBody>
+        <TipRows>
+          {found.flatMap(({ drawnSlug, place }) =>
+            place.finds.map((find) => (
+              <TipRow
+                key={`${place.key}-${find.key}`}
+                detail={find.facts.join(", ")}
+                name={
+                  place.slug === drawnSlug
+                    ? find.name
+                    : `${find.name} in ${place.label}`
+                }
+              />
+            )),
+          )}
+        </TipRows>
+      </TipBody>
+    ) : null}
+  </TipCard>
+);
 
 /*
  * The map and, under it, the places by how the Pokémon is met there: each
@@ -101,6 +143,12 @@ const WhereMap = ({
     () =>
       getRegionMapPlaceNames(map).map(({ name, slug }) => ({
         name,
+        tip: (
+          <WherePlaceTip
+            found={wherePlaces.filter(({ drawnSlug }) => drawnSlug === slug)}
+            name={name}
+          />
+        ),
         /* Only where it is found opens something here. */
         plain: !litSlugs.has(slug),
         slug,

@@ -12,23 +12,30 @@ import {
 import { SegmentedControl } from "@/shared/components/choices/segmented-control";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { Button } from "@/shared/components/ui/button";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/shared/components/ui/tooltip";
+import { useStoredChoice } from "@/shared/hooks/use-stored-choice";
 import { cn } from "@/shared/utils/cn";
 
 import {
   getCoastPath,
-  getMapReadingWidth,
-  getDrawnPagePlace,
-  getMapPages,
+  getDrawnMapPlace,
+  getMapAreaIndex,
   getMapPlaceAnchor,
+  getMapReadingWidth,
   getMapRoads,
-  mapSheet,
+  getMapSheet,
   toSheet,
   toSheetShare,
 } from "../data/region-map-drawing";
 import type {
+  MapPoint,
   MapRoad,
   RegionMap as RegionMapData,
-  RegionMapPage,
+  RegionMapDrawing,
 } from "../types";
 
 /* Something that stands on a place: a milestone's mark, already drawn. */
@@ -59,6 +66,8 @@ export type RegionMapPlaceView = {
   /* Its location's slug, which is its key on the map. */
   slug: string;
   tags?: RegionMapTag[];
+  /* A tip card about it, shown under the pointer and on focus. */
+  tip?: ReactNode;
   /* You've been there: its road is blue and its dot filled. */
   walked: boolean;
 };
@@ -79,7 +88,7 @@ const tagClassName =
   "bg-surface text-link copy-mark inset-ring-action/25 grid min-h-6 place-items-center rounded-full px-2 whitespace-nowrap inset-ring";
 
 /* A road's straight stretches as boxes round it, on the sheet. */
-const getRoadBoxes = (map: RegionMapPage, roads: readonly MapRoad[]) => {
+const getRoadBoxes = (map: RegionMapDrawing, roads: readonly MapRoad[]) => {
   const stretches = roads.flatMap((road) =>
     road.slice(1).map((point, index) => {
       const [from, to] = [toSheet(map, road[index]), toSheet(map, point)];
@@ -103,7 +112,65 @@ const getRoadBoxes = (map: RegionMapPage, roads: readonly MapRoad[]) => {
 };
 
 const share = (value: number, of: number) =>
-  `${Math.round((value / of) * 1000) / 10}%`;
+  `${Math.round((value / of) * 10000) / 100}%`;
+
+/* Whether every name shows, kept on this device for every map. */
+const nameChoices = ["off", "on"] as const;
+
+/* Whether the marks show on their places, kept the same way. */
+const markChoices = ["off", "on"] as const;
+
+/* A town's picture: tall buildings for a city, houses for the rest. */
+const getTownIcon = (name: string) =>
+  name.endsWith(" City") ? appIcons.places.city : appIcons.places.town;
+
+/* A move of the map you watch, or at once for someone who asked for less motion. */
+const getGlide = (): ScrollBehavior =>
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ? "instant"
+    : "smooth";
+
+/* The middle of some squares. */
+const getMiddle = (points: readonly MapPoint[]): MapPoint | null => {
+  if (!points.length) {
+    return null;
+  }
+
+  const xs = points.map(([x]) => x);
+  const ys = points.map(([, y]) => y);
+
+  return [
+    (Math.min(...xs) + Math.max(...xs)) / 2,
+    (Math.min(...ys) + Math.max(...ys)) / 2,
+  ];
+};
+
+/* A town's or a cave's place on the map, with its tip when it has one. */
+const PlaceBox = ({
+  children,
+  style,
+  tip,
+}: {
+  children: ReactNode;
+  style: { left: string; top: string };
+  tip?: ReactNode;
+}) => {
+  const className =
+    "absolute z-10 grid -translate-x-1/2 -translate-y-1/2 place-items-center";
+
+  return tip ? (
+    <Tooltip>
+      <TooltipTrigger render={<div className={className} style={style} />}>
+        {children}
+      </TooltipTrigger>
+      <TooltipContent variant="card">{tip}</TooltipContent>
+    </Tooltip>
+  ) : (
+    <div className={className} style={style}>
+      {children}
+    </div>
+  );
+};
 
 /*
  * A region's map (#109): our own drawing of its land with every town, cave
@@ -125,17 +192,31 @@ const share = (value: number, of: number) =>
  * map). A `plain` place is only drawn, for a map that shows where things
  * are and opens nothing else.
  *
- * A map of two regions (the Johto games walk Johto, then Kanto) shows one
- * at a time, with a switch on its corner. It opens on the open place's
- * page, else yours, else the first with a lit place. A place opened or
- * shown from outside the map brings its page, and the switch counts the
- * lit places of each so none is missed on the page not shown.
+ * A map of two regions (the Johto games walk Johto, then Kanto) draws
+ * them side by side, each as big as a map of one, joined by the road
+ * between them. A switch on its corner slides from one to the other and
+ * says which is in the window, and you can drag across too. It opens on the
+ * open place's region, else yours, else the first with a lit place, and a
+ * place opened or shown from outside the map slides to its region. The
+ * switch counts the lit places of each, so none is missed off the window.
+ *
+ * Names are off at first, so the map reads as a drawing: only where you
+ * are, the open place and the lit ones wear theirs. The Names button shows
+ * every name, and the device remembers it for every map. A place with a
+ * `tip` shows that card under the pointer and on focus.
+ *
+ * A town is a round picture of a city or of houses, blue once you've been
+ * there. With `marksName` ("Milestones") a second button stands by Names:
+ * off at first, it puts each place's marks on the map in place of its
+ * picture, and the device remembers it too. With no `marksName` the marks
+ * always show.
  */
 export const RegionMap = ({
   here = null,
   label,
   litSlugs = null,
-  map: wholeMap,
+  map,
+  marksName,
   notice,
   onPlaceSelect,
   opensSheet = false,
@@ -150,6 +231,8 @@ export const RegionMap = ({
   label: string;
   litSlugs?: ReadonlySet<string> | null;
   map: RegionMapData;
+  /* What its marks are called, on the button that shows them: "Milestones". */
+  marksName?: string;
   /* Stands on the map's top corner: what the lit places are, and its way out. */
   notice?: ReactNode;
   onPlaceSelect: (slug: string) => void;
@@ -171,48 +254,26 @@ export const RegionMap = ({
   const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
   /* The drawing is bigger than its window, so it can be dragged about. */
   const [canMove, setCanMove] = useState(false);
+  /* The region in the middle of the window, on a map of several. */
+  const [areaIndex, setAreaIndex] = useState(0);
+  /* The region a slide is on its way to, so the switch doesn't flick back. */
+  const slidingTo = useRef<number | null>(null);
+  const [namesChoice, chooseNames] = useStoredChoice(
+    "voydex-map-names",
+    nameChoices,
+  );
+  const namesOn = namesChoice === "on";
+  const [marksChoice, chooseMarks] = useStoredChoice(
+    "voydex-map-marks",
+    markChoices,
+  );
+  const marksOn = !marksName || marksChoice === "on";
   const lit = litSlugs?.size ? litSlugs : null;
-  const pages = useMemo(() => getMapPages(wholeMap), [wholeMap]);
-  const getPageIndex = (slug: string | null | undefined) => {
-    const index = slug ? pages.findIndex((page) => slug in page.places) : -1;
-
-    return index < 0 ? null : index;
-  };
-  /* A map opens on the open place's page, else yours, else the first with a lit place. */
-  const homeIndex =
-    getPageIndex(chosenSlug) ??
-    getPageIndex(here?.slug) ??
-    getPageIndex(
-      [...(lit ?? [])].find((slug) => getPageIndex(slug) !== null),
-    ) ??
-    0;
-  const [turned, setTurned] = useState({
-    chosenSlug,
-    index: homeIndex,
-    shownSlug,
-    wholeMap,
-  });
-  let pageIndex = turned.index;
-
-  /* A place opened or shown from outside the map brings its page with it. */
-  if (
-    turned.wholeMap !== wholeMap ||
-    turned.chosenSlug !== chosenSlug ||
-    turned.shownSlug !== shownSlug
-  ) {
-    pageIndex =
-      turned.wholeMap === wholeMap
-        ? (getPageIndex(turned.shownSlug === shownSlug ? null : shownSlug) ??
-          getPageIndex(turned.chosenSlug === chosenSlug ? null : chosenSlug) ??
-          turned.index)
-        : homeIndex;
-    setTurned({ chosenSlug, index: pageIndex, shownSlug, wholeMap });
-  }
-
-  /* The page shown: all that is drawn below is this one drawing. */
-  const map = pages[pageIndex] ?? wholeMap;
+  const sheet = getMapSheet(map);
+  const areas = map.areas ?? [];
+  const areaCount = Math.max(areas.length, 1);
   const selectedSlug =
-    pointedSlug && getDrawnPagePlace(map, pointedSlug)
+    pointedSlug && getDrawnMapPlace(map, pointedSlug)
       ? pointedSlug
       : chosenSlug;
   const roads = useMemo(() => getMapRoads(map), [map]);
@@ -220,81 +281,181 @@ export const RegionMap = ({
     () => map.land.map((coast) => getCoastPath(map, coast)),
     [map],
   );
+  const lakes = useMemo(
+    () => (map.lakes ?? []).map((lake) => getCoastPath(map, lake)),
+    [map],
+  );
+
   const bySlug = useMemo(
     () => new Map(places.map((place) => [place.slug, place])),
     [places],
   );
-  const hereAt = here ? getDrawnPagePlace(map, here.slug) : null;
+  const getPoint = (slug: string | null | undefined) => {
+    const drawn = slug ? getDrawnMapPlace(map, slug) : null;
+
+    return drawn ? getMapPlaceAnchor(drawn.place).at : null;
+  };
+  const hereAt = here ? getDrawnMapPlace(map, here.slug) : null;
   const herePoint = hereAt ? getMapPlaceAnchor(hereAt.place).at : null;
   /* Lit roads wear their names while they are few enough to read apart. */
   const namesLit = (lit?.size ?? 0) <= maxNamedLit;
 
-  /* The middle of the lit places, where the map opens with no `here`. */
-  const litMiddle = useMemo(() => {
-    const points = [...(lit ?? [])].flatMap((slug) => {
-      const drawn = getDrawnPagePlace(map, slug);
+  /* The lit places of each region, as squares. */
+  const litPoints = useMemo(() => {
+    const byArea: MapPoint[][] = Array.from({ length: areaCount }, () => []);
 
-      return drawn ? [getMapPlaceAnchor(drawn.place).at] : [];
-    });
+    for (const slug of lit ?? []) {
+      const drawn = getDrawnMapPlace(map, slug);
 
-    if (!points.length) {
-      return null;
+      if (drawn) {
+        const at = getMapPlaceAnchor(drawn.place).at;
+
+        byArea[getMapAreaIndex(map, at)].push(at);
+      }
     }
 
-    const xs = points.map(([x]) => x);
-    const ys = points.map(([, y]) => y);
+    return byArea;
+  }, [areaCount, lit, map]);
+  /* Where the map opens with no `here`: the middle of the first region's lit places. */
+  const litMiddle = getMiddle(litPoints.find((points) => points.length) ?? []);
+  const home = herePoint ?? litMiddle;
 
-    return [
-      (Math.min(...xs) + Math.max(...xs)) / 2,
-      (Math.min(...ys) + Math.max(...ys)) / 2,
-    ] as const;
-  }, [lit, map]);
-  const [homeX, homeY] = herePoint ?? litMiddle ?? [null, null];
-
-  const centreOn = (
-    [pointX, pointY]: readonly [number, number],
-    behavior: ScrollBehavior,
-  ) => {
+  /*
+   * Brings a square into the window. Where a region fits the window (a
+   * map of two on a computer) its whole region comes, else the square
+   * comes to the middle.
+   */
+  const bring = (point: MapPoint, behavior: ScrollBehavior) => {
     const frame = viewport.current;
 
     if (!frame) {
       return;
     }
 
-    const [x, y] = toSheet(map, [pointX, pointY]);
+    const [x, y] = toSheet(map, point);
+    const areaWidth = frame.scrollWidth / areaCount;
+    const index = getMapAreaIndex(map, point);
+
+    if (areaCount > 1 && behavior !== "instant") {
+      slidingTo.current = index;
+      setAreaIndex(index);
+    }
 
     frame.scrollTo({
       behavior,
-      left: (x / mapSheet.width) * frame.scrollWidth - frame.clientWidth / 2,
-      top: (y / mapSheet.height) * frame.scrollHeight - frame.clientHeight / 2,
+      left:
+        areaCount > 1 && areaWidth <= frame.clientWidth + 1
+          ? index * areaWidth
+          : (x / sheet.width) * frame.scrollWidth - frame.clientWidth / 2,
+      top: (y / sheet.height) * frame.scrollHeight - frame.clientHeight / 2,
     });
   };
-  const centre = (behavior: ScrollBehavior) => {
-    if (homeX !== null && homeY !== null) {
-      centreOn([homeX, homeY], behavior);
-    }
-  };
-  const centreRef = useRef(centre);
-  const centreOnRef = useRef(centreOn);
+  /* The switch: slides to a region, onto you or its lit places when they are there. */
+  const slideTo = (index: number) => {
+    const frame = viewport.current;
+    const target =
+      herePoint && getMapAreaIndex(map, herePoint) === index
+        ? herePoint
+        : getMiddle(litPoints[index] ?? []);
 
-  useEffect(() => {
-    centreRef.current = centre;
-    centreOnRef.current = centreOn;
+    slidingTo.current = index;
+    setAreaIndex(index);
+
+    if (!frame) {
+      return;
+    }
+
+    if (target) {
+      bring(target, getGlide());
+
+      return;
+    }
+
+    const areaWidth = frame.scrollWidth / areaCount;
+
+    frame.scrollTo({
+      behavior: getGlide(),
+      left: index * areaWidth + Math.max(0, areaWidth - frame.clientWidth) / 2,
+    });
+  };
+  /* Which region the middle of the window is on. */
+  const readArea = () => {
+    const frame = viewport.current;
+
+    if (!frame || areaCount < 2 || !frame.scrollWidth) {
+      return;
+    }
+
+    const index = Math.min(
+      areaCount - 1,
+      Math.floor(
+        (frame.scrollLeft + frame.clientWidth / 2) /
+          (frame.scrollWidth / areaCount),
+      ),
+    );
+
+    if (slidingTo.current !== null) {
+      if (slidingTo.current === index) {
+        slidingTo.current = null;
+      }
+
+      return;
+    }
+
+    setAreaIndex(index);
+  };
+  /* A square shows in the window, clear of its edges. */
+  const isInView = (point: MapPoint) => {
+    const frame = viewport.current;
+
+    if (!frame) {
+      return true;
+    }
+
+    const x = (toSheet(map, point)[0] / sheet.width) * frame.scrollWidth;
+
+    return (
+      x >= frame.scrollLeft + 24 &&
+      x <= frame.scrollLeft + frame.clientWidth - 24
+    );
+  };
+  const actions = { bring, getPoint, isInView, readArea };
+  const actionsRef = useRef(actions);
+  const openOn = getPoint(chosenSlug) ?? home;
+  const openOnRef = useRef(openOn);
+
+  /* Before the effects below, so a new map opens with its own squares. */
+  useLayoutEffect(() => {
+    actionsRef.current = actions;
+    openOnRef.current = openOn;
   });
 
-  /* Opens on where you are, or on the lit places. */
+  /* Opens on the open place, else on where you are, else on the lit places. */
   useLayoutEffect(() => {
-    centreRef.current("instant");
+    if (openOnRef.current) {
+      actionsRef.current.bring(openOnRef.current, "instant");
+    }
+
+    actionsRef.current.readArea();
   }, [map]);
 
   /* A place picked in a list comes into view. */
   useEffect(() => {
-    const drawn = shownSlug ? getDrawnPagePlace(map, shownSlug) : null;
+    const point = actionsRef.current.getPoint(shownSlug);
 
-    if (drawn) {
-      centreOnRef.current(getMapPlaceAnchor(drawn.place).at, "smooth");
+    if (point) {
+      actionsRef.current.bring(point, getGlide());
     }
   }, [map, shownSlug]);
+
+  /* A place opened from outside the window (a badge in the row above) slides in. */
+  useEffect(() => {
+    const point = actionsRef.current.getPoint(chosenSlug);
+
+    if (point && !actionsRef.current.isInView(point)) {
+      actionsRef.current.bring(point, getGlide());
+    }
+  }, [chosenSlug, map]);
 
   useEffect(() => {
     const frame = viewport.current;
@@ -303,11 +464,13 @@ export const RegionMap = ({
       return;
     }
 
-    const measure = () =>
+    const measure = () => {
       setCanMove(
         frame.scrollWidth > frame.clientWidth + 1 ||
           frame.scrollHeight > frame.clientHeight + 1,
       );
+      actionsRef.current.readArea();
+    };
     const observer = new ResizeObserver(measure);
 
     observer.observe(frame);
@@ -323,23 +486,30 @@ export const RegionMap = ({
   });
 
   return (
-    <div data-slot="region-map" className="relative min-w-0">
+    <div data-slot="region-map" className="@container/map relative min-w-0">
       <div
         ref={viewport}
         role="group"
-        aria-label={pages.length > 1 ? `${label}, ${map.name}` : label}
+        aria-label={label}
+        onScroll={readArea}
+        onPointerDown={() => {
+          slidingTo.current = null;
+        }}
+        onWheel={() => {
+          slidingTo.current = null;
+        }}
         className="bg-band no-scrollbar overflow-auto overscroll-x-contain rounded-2xl max-md:max-h-[min(30rem,62svh)]"
       >
         <div
           className="relative"
           style={{
-            aspectRatio: `${mapSheet.width} / ${mapSheet.height}`,
-            width: `max(100%, ${getMapReadingWidth(map)}px)`,
+            aspectRatio: `${sheet.width} / ${sheet.height}`,
+            width: `max(${areaCount * 100}%, ${getMapReadingWidth(map)}px)`,
           }}
         >
           <svg
             aria-hidden
-            viewBox={`0 0 ${mapSheet.width} ${mapSheet.height}`}
+            viewBox={`0 0 ${sheet.width} ${sheet.height}`}
             className="absolute inset-0 size-full"
           >
             <g className={cn("transition-opacity", lit && "opacity-50")}>
@@ -352,12 +522,27 @@ export const RegionMap = ({
                   strokeLinejoin="round"
                 />
               ))}
+              {/* Every coast's white line, then every land over them: land that overlaps is one land. */}
               {coasts.map((coast) => (
                 <path
                   key={coast}
                   d={coast}
-                  className="fill-hill stroke-surface"
+                  className="stroke-surface fill-none"
+                  strokeWidth={6}
+                  strokeLinejoin="round"
+                />
+              ))}
+              {coasts.map((coast) => (
+                <path key={coast} d={coast} className="fill-hill" />
+              ))}
+              {/* A lake is shallow water with the coast's white line round it. */}
+              {lakes.map((lake) => (
+                <path
+                  key={lake}
+                  d={lake}
+                  className="fill-map-shore stroke-surface"
                   strokeWidth={3}
+                  strokeLinejoin="round"
                 />
               ))}
               {map.hills.map(([x, y, scale]) => {
@@ -541,12 +726,15 @@ export const RegionMap = ({
             const pale = lit !== null && !isLit;
             const paleClassName = pale && "opacity-55 grayscale";
             const anchor = getMapPlaceAnchor(place);
-            const marks = view.marks ?? [];
+            const marks = marksOn ? (view.marks ?? []) : [];
             const tags = view.tags ?? [];
             const isRoad = place.kind === "route" || place.kind === "tunnel";
-            /* Where its name stands from its dot or pill. */
+            /*
+             * Where its name stands from its dot or pill. You stand over the
+             * place you are at, so its name goes under it.
+             */
             const nameSide =
-              place.label === "above"
+              place.label === "above" && hereAt?.slug !== view.slug
                 ? "bottom-full left-1/2 mb-1 -translate-x-1/2"
                 : place.label === "right"
                   ? "top-1/2 left-full ml-1.5 -translate-y-1/2"
@@ -563,9 +751,13 @@ export const RegionMap = ({
                 className="animate-map-glow ring-action/55 pointer-events-none absolute -inset-1 rounded-full ring-[3px] motion-reduce:animate-none"
               />
             ) : null;
+            /* Names are off at first: only yours, the open one and the lit ones show. */
+            const named =
+              namesOn || selected || isLit || hereAt?.slug === view.slug;
             const name = (
               <span
                 className={cn(
+                  !named && "sr-only",
                   "bg-surface/80 block rounded-full px-1.5 leading-tight whitespace-nowrap",
                   place.kind === "spot" ? "copy-number" : "copy-mark",
                   selected || isLit
@@ -588,58 +780,85 @@ export const RegionMap = ({
                 )}
               </span>
             );
-            /* A town's or a cave's dot: filled once you've been there. */
-            const dot = (
-              <span
-                className={cn(
-                  "relative rounded-full transition-[scale,opacity] duration-150 group-hover/place:scale-125",
-                  paleClassName,
-                  place.kind === "town" ? "size-4.5" : "size-3.5",
-                  view.walked
-                    ? "bg-progress inset-ring-surface inset-ring-2"
-                    : "bg-surface inset-ring-dash inset-ring-[3px]",
-                  selected && "outline-action outline-[3px] outline-offset-2",
-                )}
-              >
-                {glow}
-              </span>
-            );
+            /* A town's picture or a cave's dot: filled once you've been there. */
+            const dot =
+              place.kind === "town" ? (
+                <span
+                  data-map-town={view.slug}
+                  className={cn(
+                    "bubble relative grid size-6.5 place-items-center rounded-full transition-[scale,opacity] duration-150 group-hover/place:scale-115",
+                    paleClassName,
+                    view.walked
+                      ? "bg-progress text-white"
+                      : "bg-surface text-ink-3",
+                    selected && "outline-action outline-[3px] outline-offset-2",
+                  )}
+                >
+                  <AppIcon icon={getTownIcon(place.name)} size="sm" />
+                  {glow}
+                </span>
+              ) : (
+                <span
+                  className={cn(
+                    "relative size-3.5 rounded-full transition-[scale,opacity] duration-150 group-hover/place:scale-125",
+                    paleClassName,
+                    view.walked
+                      ? "bg-progress inset-ring-surface inset-ring-2"
+                      : "bg-surface inset-ring-dash inset-ring-[3px]",
+                    selected && "outline-action outline-[3px] outline-offset-2",
+                  )}
+                >
+                  {glow}
+                </span>
+              );
+
+            const roadButton =
+              box && !view.plain ? (
+                <button
+                  id={view.id}
+                  type="button"
+                  aria-haspopup={opensSheet ? "dialog" : undefined}
+                  aria-current={selected ? "true" : undefined}
+                  aria-label={`${view.name}${view.walked ? ", passed" : ""}`}
+                  onClick={() => onPlaceSelect(view.slug)}
+                  onPointerEnter={() => setHoveredSlug(view.slug)}
+                  onPointerLeave={() => setHoveredSlug(null)}
+                  className="focus-ring pointer-events-none absolute rounded-full"
+                  style={{
+                    height: share(height, sheet.height),
+                    left: share(box.left, sheet.width),
+                    top: share(box.top, sheet.height),
+                    width: share(width, sheet.width),
+                  }}
+                >
+                  {stretches.map((stretch) => (
+                    <span
+                      key={`${stretch.left}/${stretch.top}/${stretch.right}/${stretch.bottom}`}
+                      className="pointer-events-auto absolute -m-3 cursor-pointer p-3 pointer-coarse:-m-5 pointer-coarse:p-5"
+                      style={{
+                        height: share(stretch.bottom - stretch.top, height),
+                        left: share(stretch.left - box.left, width),
+                        top: share(stretch.top - box.top, height),
+                        width: share(stretch.right - stretch.left, width),
+                      }}
+                    />
+                  ))}
+                </button>
+              ) : null;
 
             return (
               <div key={view.slug} data-map-place={view.slug}>
-                {/* A road is a button along its whole length. */}
-                {box && !view.plain ? (
-                  <button
-                    id={view.id}
-                    type="button"
-                    aria-haspopup={opensSheet ? "dialog" : undefined}
-                    aria-current={selected ? "true" : undefined}
-                    aria-label={`${view.name}${view.walked ? ", passed" : ""}`}
-                    onClick={() => onPlaceSelect(view.slug)}
-                    onPointerEnter={() => setHoveredSlug(view.slug)}
-                    onPointerLeave={() => setHoveredSlug(null)}
-                    className="focus-ring pointer-events-none absolute rounded-full"
-                    style={{
-                      height: share(height, mapSheet.height),
-                      left: share(box.left, mapSheet.width),
-                      top: share(box.top, mapSheet.height),
-                      width: share(width, mapSheet.width),
-                    }}
-                  >
-                    {stretches.map((stretch) => (
-                      <span
-                        key={`${stretch.left}/${stretch.top}/${stretch.right}/${stretch.bottom}`}
-                        className="pointer-events-auto absolute -m-3 cursor-pointer p-3 pointer-coarse:-m-5 pointer-coarse:p-5"
-                        style={{
-                          height: share(stretch.bottom - stretch.top, height),
-                          left: share(stretch.left - box.left, width),
-                          top: share(stretch.top - box.top, height),
-                          width: share(stretch.right - stretch.left, width),
-                        }}
-                      />
-                    ))}
-                  </button>
-                ) : null}
+                {/* A road is a button along its whole length. Its tip follows the pointer along it. */}
+                {roadButton && view.tip ? (
+                  <Tooltip trackCursorAxis="both">
+                    <TooltipTrigger render={roadButton} />
+                    <TooltipContent variant="card" sideOffset={16}>
+                      {view.tip}
+                    </TooltipContent>
+                  </Tooltip>
+                ) : (
+                  roadButton
+                )}
 
                 {/* A road's name shows only while it is open or lit. */}
                 {isRoad &&
@@ -660,7 +879,7 @@ export const RegionMap = ({
                         ? "bg-action text-white"
                         : "bg-surface text-link inset-ring-action/25 inset-ring",
                     )}
-                    style={toSheetShare(map, place.tagAt ?? anchor.at)}
+                    style={toSheetShare(map, anchor.at)}
                   >
                     {view.name}
                   </span>
@@ -668,12 +887,7 @@ export const RegionMap = ({
 
                 {/* A town, a cave, or a road with something on it: a dot or a pill, and its name. */}
                 {!isRoad || marks.length ? (
-                  <div
-                    className={cn(
-                      "absolute z-10 grid -translate-x-1/2 -translate-y-1/2 place-items-center",
-                    )}
-                    style={toSheetShare(map, anchor.at)}
-                  >
+                  <PlaceBox style={toSheetShare(map, anchor.at)} tip={view.tip}>
                     {marks.length ? (
                       <span
                         className={cn(
@@ -773,7 +987,7 @@ export const RegionMap = ({
                         )}
                       </span>
                     ) : null}
-                  </div>
+                  </PlaceBox>
                 ) : null}
               </div>
             );
@@ -798,35 +1012,55 @@ export const RegionMap = ({
         </div>
       </div>
 
-      {pages.length > 1 || notice ? (
-        <div className="absolute top-3 left-3 z-10 flex max-w-[calc(100%-1.5rem)] flex-col items-start gap-2">
-          {pages.length > 1 ? (
+      {areas.length > 1 || notice ? (
+        <div
+          className={cn(
+            "absolute top-3 left-3 z-10 flex flex-col items-start gap-2",
+            marksName
+              ? "max-w-[calc(100%-8.5rem)]"
+              : "max-w-[calc(100%-6.5rem)]",
+          )}
+        >
+          {areas.length > 1 ? (
             <SegmentedControl
               ariaLabel={`${label}, its regions`}
               size="sm"
               selectedTone="strong"
-              options={pages.map((page, index) => ({
-                /* How many lit places it has, so none is missed on the page not shown. */
-                count: lit
-                  ? [...lit].filter((slug) => slug in page.places).length
-                  : undefined,
-                label: page.name,
+              options={areas.map((area, index) => ({
+                /* How many lit places it has, so none is missed off the window. */
+                count: lit ? litPoints[index].length : undefined,
+                label: area,
                 value: String(index),
               }))}
-              value={String(pageIndex)}
-              onValueChange={(value) =>
-                setTurned({
-                  chosenSlug,
-                  index: Number(value),
-                  shownSlug,
-                  wholeMap,
-                })
-              }
+              value={String(areaIndex)}
+              onValueChange={(value) => slideTo(Number(value))}
             />
           ) : null}
           {notice}
         </div>
       ) : null}
+
+      {/* Side by side, or one under the other where the map is a phone's width. */}
+      <div className="absolute top-3 right-3 z-10 flex flex-col items-end gap-2 @md/map:flex-row">
+        {marksName ? (
+          <Button
+            type="button"
+            variant="secondary"
+            aria-pressed={marksOn}
+            onClick={() => chooseMarks(marksOn ? "off" : "on")}
+          >
+            {marksName}
+          </Button>
+        ) : null}
+        <Button
+          type="button"
+          variant="secondary"
+          aria-pressed={namesOn}
+          onClick={() => chooseNames(namesOn ? "off" : "on")}
+        >
+          Names
+        </Button>
+      </div>
 
       {canMove && here && herePoint ? (
         <Button
@@ -834,7 +1068,11 @@ export const RegionMap = ({
           variant="secondary"
           size="icon"
           aria-label={`Back to ${here.label}`}
-          onClick={() => centre("smooth")}
+          onClick={() => {
+            if (herePoint) {
+              bring(herePoint, getGlide());
+            }
+          }}
           className="absolute right-3 bottom-3 z-10"
         >
           <AppIcon icon={appIcons.actions.recenter} />

@@ -13,8 +13,8 @@ export type MapLabelSide = "above" | "below" | "right";
 
 /*
  * How a place is drawn. A `town` is a white pill that holds what happens
- * there, and may own the streets through it (Saffron City's two gates
- * roads). A `spot` is a small dot (a cave, a building out of town), with a
+ * there, with no streets of its own: a route runs to its dot, so no route
+ * looks cut short. A `spot` is a small dot (a cave, a building out of town), with a
  * road of its own when one leads only to it. A `route` is a road you walk,
  * and `at` is where its mark stands when something happens on it (Bill's
  * cottage on Route 25). A `tunnel` runs under the ground and is drawn as
@@ -28,8 +28,7 @@ export type RegionMapPlace =
       kind: "town";
       label?: MapLabelSide;
       name: string;
-      roads?: MapRoad[];
-      tagAt?: never;
+      roads?: never;
       tagSide?: never;
     }
   | {
@@ -38,7 +37,6 @@ export type RegionMapPlace =
       label?: MapLabelSide;
       name: string;
       roads?: MapRoad[];
-      tagAt?: never;
       tagSide?: never;
     }
   | {
@@ -48,10 +46,9 @@ export type RegionMapPlace =
       name: string;
       roads: MapRoad[];
       /*
-       * Where its name tag points and which side of a road running down it
-       * stands on, when the middle and the right would cover a town's name.
+       * The side of a road running down that its name tag stands on, when
+       * the right would cover a town's name.
        */
-      tagAt?: MapPoint;
       tagSide?: "left";
     }
   | {
@@ -60,7 +57,6 @@ export type RegionMapPlace =
       label?: never;
       name: string;
       roads: MapRoad[];
-      tagAt?: never;
       tagSide?: never;
     }
   | { inside: string; kind: "inside" };
@@ -69,14 +65,19 @@ export type RegionMapPlace =
 export type RegionMapDrawnPlace = Exclude<RegionMapPlace, { kind: "inside" }>;
 
 /*
- * One drawing: a region's land, with each place where the game's region map
- * has it. Places are keyed by their location's slug.
+ * One drawing: land, with each place where the game's region map has it.
+ * Places are keyed by their location's slug. `areas` names the regions
+ * drawn side by side on it, left to right, each one sheet wide (Johto, then
+ * Kanto, for the Johto games), so the map slides from one to the next.
  */
-export type RegionMapPage = {
+export type RegionMapDrawing = {
+  areas?: readonly string[];
   /* The squares at the drawing's left, top, right and bottom edges. */
   frame: readonly [left: number, top: number, right: number, bottom: number];
   /* Hills on the land: where, and how big beside the others. */
   hills: readonly (readonly [x: number, y: number, scale: number])[];
+  /* The shore of each lake on the land, closed by itself. */
+  lakes?: readonly MapRoad[];
   /* The coast of each piece of land, clockwise or not, closed by itself. */
   land: readonly MapRoad[];
   name: string;
@@ -85,13 +86,8 @@ export type RegionMapPage = {
   waves: readonly MapPoint[];
 };
 
-/*
- * The map some games are walked on: a region's drawing, the first page,
- * and after it the drawings of what else those games walk, each a page of
- * its own (Kanto for the Johto games). A place is on one page only.
- */
-export type RegionMap = RegionMapPage & {
-  more?: readonly RegionMapPage[];
+/* The map some games are walked on: a drawing with every place they have. */
+export type RegionMap = RegionMapDrawing & {
   slug: string;
   /*
    * The games walked on it, by their version group's slug: the ones whose

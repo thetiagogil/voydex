@@ -79,18 +79,28 @@ the device. The map is Voydex's own drawing, kept in code
 and a journey gets it only when the map has every one of its places
 (FireRed / LeafGreen wait for the Sevii Islands). One region's games share
 its drawing and each shows only its own places. A game that walks two
-regions (the Johto games reach Kanto) has a page for each, with a switch on
-the map's corner: the map opens on the page you are on, and a milestone
-opened from the badge row brings its page. It shows the big moments
-only: a badge or the League as a large mark, a story beat as a small one, in
-a white pill on its town; a choice or a legendary you may skip stays in the
-list. Roads and places you've passed are blue, a tunnel is dotted, and your
-first team member stands where you are (your next objective's place). A road,
-a town or a cave opens the same detail the list opens, and so does a mark;
-the open town shows what is inside it (its tower, its Safari Zone) as tags
-that open too. The map stays on the story: where a Pokémon is found is not
-asked here. Below 640px of room the map keeps its size, opens centred on
-where you are and drags, with a button back to you.
+regions (the Johto games reach Kanto) has them side by side on one map,
+joined by the road between them (Route 27 runs from New Bark Town into
+Kanto), with a switch on the map's corner that slides from one to the other:
+the map opens on the region you are in, and a milestone opened from the
+badge row slides to its region. A town is a small round picture (buildings
+for a city, houses for the rest), blue once you've passed it. The Milestones
+button on the map's corner, off at first and kept on the device, puts the
+story on the drawing: each place's milestones as marks in a white pill, a
+badge or the League a little bigger than a rival or a boss (a choice or a
+legendary you may skip is in the list only). Off, a place's tip, its panel
+and the list still name them.
+Names are off at first, so only where you are, the open place and a lit one
+are named; the Names button on the map's corner shows every name, and the
+device remembers it. Pointing at a place shows a tip with its name, how many
+Pokémon are found there, what happens there (recorded, next or ahead) and
+what is inside it. Roads and places you've passed are blue, a tunnel is
+dotted, and your first team member stands where you are (your next
+objective's place). A road, a town or a cave opens the same detail the list
+opens, and so does a mark; the open town shows what is inside it (its tower,
+its Safari Zone) as tags that open too. The map stays on the story: where a
+Pokémon is found is not asked here. Below 640px of room the map keeps its
+size, opens centred on where you are and drags, with a button back to you.
 
 Story holds story beats, not one milestone per battle. A beat is a required
 visit where the story stops you: a Gym, trial or League match; a confrontation

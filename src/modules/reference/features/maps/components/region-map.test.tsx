@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
+import { joinMapDrawings } from "../data/region-map-drawing";
 import type { RegionMap as RegionMapData } from "../types";
 import { RegionMap, type RegionMapPlaceView } from "./region-map";
 
@@ -115,7 +116,8 @@ describe("RegionMap", () => {
       })),
     );
 
-    expect(markup).not.toContain("<button");
+    /* The Names button is the only one. */
+    expect(markup.match(/<button/g)).toHaveLength(1);
     expect(markup).toContain("First Town");
     expect(markup).toContain("Far Cave");
   });
@@ -180,79 +182,141 @@ describe("RegionMap", () => {
     expect(markup).toContain(", you are here");
   });
 
-  describe("with a second page", () => {
-    const twoPages: RegionMapData = {
+  describe("names", () => {
+    it("are off at first, and still read to a screen reader", () => {
+      const markup = render();
+
+      expect(markup).toMatch(/aria-pressed="false"[^>]*>Names</);
+      expect(markup).toMatch(/class="sr-only[^"]*">Far Cave</);
+      expect(markup).toMatch(/class="sr-only[^"]*">First Town</);
+    });
+
+    it("show for where you are, the open place and the lit ones", () => {
+      expect(
+        render({
+          here: { label: "you are here", node: <i>you</i>, slug: "cave" },
+        }),
+      ).not.toMatch(/class="sr-only[^"]*">Far Cave</);
+      expect(render({ selectedSlug: "town" })).not.toMatch(
+        /class="sr-only[^"]*">First Town</,
+      );
+      expect(render({ litSlugs: new Set(["cave"]) })).not.toMatch(
+        /class="sr-only[^"]*">Far Cave</,
+      );
+    });
+  });
+
+  describe("towns and marks", () => {
+    const towns: RegionMapData = {
       ...map,
-      more: [
-        {
-          ...map,
-          name: "Next",
-          places: { harbour: { at: [3, 3], kind: "town", name: "Harbour" } },
-        },
-      ],
+      places: {
+        city: { at: [2, 2], kind: "town", name: "Big City" },
+        town: { at: [6, 6], kind: "town", name: "Small Town" },
+      },
+    };
+    const views: RegionMapPlaceView[] = [
+      { name: "Big City", slug: "city", walked: false },
+      { name: "Small Town", slug: "town", walked: true },
+    ];
+
+    it("draws a city as buildings and a town as houses", () => {
+      const markup = render({ map: towns }, views);
+
+      expect(markup).toMatch(/data-map-town="city"[^>]*>\s*<svg[^>]*building/);
+      expect(markup).toMatch(/data-map-town="town"[^>]*>\s*<svg[^>]*houses/);
+    });
+
+    it("shows a place's marks with no button for them", () => {
+      const markup = render();
+
+      expect(markup).toContain('aria-label="First Badge, recorded"');
+      expect(markup).not.toContain("data-map-town");
+      expect(markup).not.toContain(">Milestones<");
+    });
+
+    it("keeps the marks off the map until their button is on", () => {
+      const markup = render({ marksName: "Milestones" });
+
+      expect(markup).not.toContain('aria-label="First Badge, recorded"');
+      expect(markup).toContain('data-map-town="town"');
+      expect(markup).toMatch(/aria-pressed="false"[^>]*>Milestones</);
+    });
+  });
+
+  it("keeps a place with a tip a button", () => {
+    const markup = render({}, [
+      { ...places[0], tip: <b>About the town</b> },
+      { ...places[1], tip: <b>About the road</b> },
+    ]);
+
+    expect(markup).toContain('id="place-town"');
+    expect(markup).toContain('aria-label="Route 1, passed"');
+    expect(markup).not.toContain("About the");
+  });
+
+  describe("with two regions side by side", () => {
+    const twoRegions: RegionMapData = {
+      ...joinMapDrawings(map, {
+        ...map,
+        name: "Next",
+        places: { harbour: { at: [3, 3], kind: "town", name: "Harbour" } },
+      }),
+      slug: "test",
+      versionGroupSlugs: [],
     };
     const both: RegionMapPlaceView[] = [
       ...places,
       { name: "Harbour", slug: "harbour", walked: false },
     ];
 
-    it("opens on the first page, with a switch between the two", () => {
-      const markup = render({ map: twoPages }, both);
+    it("draws both, with a switch that slides from one to the other", () => {
+      const markup = render({ map: twoRegions }, both);
 
-      expect(markup).toContain('aria-label="Test map, Test"');
+      expect(markup).toContain('aria-label="Test map"');
       expect(markup).toContain('aria-label="Test map, its regions"');
       expect(markup).toContain('data-map-place="town"');
-      expect(markup).not.toContain('data-map-place="harbour"');
+      expect(markup).toContain('data-map-place="harbour"');
+      /* Each region as wide as the window, at least. */
+      expect(markup).toContain("max(200%");
     });
 
-    it("gives a map of one page no switch", () => {
-      expect(render()).not.toContain("its regions");
+    it("gives a map of one region no switch", () => {
+      const markup = render();
+
+      expect(markup).not.toContain("its regions");
+      expect(markup).toContain("max(100%");
     });
 
-    it("opens on the page you are on, and stands you on that page only", () => {
-      const here = { label: "you are here", node: <i>you</i>, slug: "harbour" };
-      const markup = render({ here, map: twoPages }, both);
-
-      expect(markup).toContain('aria-label="Test map, Next"');
-      expect(markup).toContain('data-map-here="harbour"');
-      expect(markup).not.toContain('data-map-place="town"');
-      expect(
-        render({ here: { ...here, slug: "cave" }, map: twoPages }, both),
-      ).not.toContain('data-map-place="harbour"');
-    });
-
-    it("opens on the open place's page before yours", () => {
-      expect(
-        render(
-          {
-            here: { label: "you are here", node: <i>you</i>, slug: "cave" },
-            map: twoPages,
-            selectedSlug: "harbour",
-          },
-          both,
-        ),
-      ).toContain('aria-label="Test map, Next"');
-    });
-
-    it("opens on the first page with a lit place and counts them on the switch", () => {
+    it("stands you once, on the region you are in", () => {
       const markup = render(
-        { litSlugs: new Set(["harbour"]), map: twoPages },
+        {
+          here: { label: "you are here", node: <i>you</i>, slug: "harbour" },
+          map: twoRegions,
+        },
         both,
       );
 
-      expect(markup).toContain('aria-label="Test map, Next"');
+      expect(markup.match(/data-map-here=/g)).toHaveLength(1);
+      expect(markup).toContain('data-map-here="harbour"');
+    });
+
+    it("counts each region's lit places on the switch", () => {
+      const markup = render(
+        { litSlugs: new Set(["harbour"]), map: twoRegions },
+        both,
+      );
+
       expect(markup).toMatch(/Test<[^>]*>0</);
       expect(markup).toMatch(/Next<[^>]*>1</);
     });
 
-    it("never turns the page for a place only pointed at", () => {
-      const markup = render({ map: twoPages, pointedSlug: "harbour" }, both);
-
-      expect(markup).toContain('aria-label="Test map, Test"');
-      expect(markup).not.toContain("data-picked");
-      expect(render({ map: twoPages, pointedSlug: "route-1" }, both)).toContain(
-        'data-picked="route-1"',
-      );
+    it("shows a place only pointed at as open, in either region", () => {
+      expect(
+        render({ map: twoRegions, pointedSlug: "route-1" }, both),
+      ).toContain('data-picked="route-1"');
+      expect(
+        render({ map: twoRegions, pointedSlug: "harbour" }, both),
+      ).not.toMatch(/class="sr-only[^"]*">Harbour</);
     });
   });
 

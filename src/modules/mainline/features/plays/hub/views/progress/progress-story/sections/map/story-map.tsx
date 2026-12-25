@@ -9,8 +9,17 @@ import {
 } from "@/modules/reference/features/maps/components/region-map";
 
 import {
+  TipBody,
+  TipCard,
+  TipHead,
+  TipRow,
+  TipRows,
+} from "@/shared/components/tips/tip-parts";
+
+import {
   isStoryMapTopMilestone,
   type StoryMap as StoryMapModel,
+  type StoryMapPlace,
   type StoryMapPlaceEntry,
 } from "../../data/story-map-model";
 import type { StoryMilestone, StoryPlace, StoryScope } from "../../types";
@@ -31,14 +40,84 @@ const getMarkLabel = (milestone: StoryMilestone, isNext: boolean) =>
         : "not recorded yet"
   }`;
 
+/* How many different Pokémon are found at a place and inside it. */
+const countFound = (drawn: StoryMapPlace, scope: StoryScope) =>
+  new Set(
+    [drawn.place, ...drawn.inner.map(({ place }) => place)].flatMap((place) =>
+      (scope.placePokemon.get(place.id) ?? []).flatMap((group) =>
+        group.pokemon.map((pokemon) => pokemon.name),
+      ),
+    ),
+  ).size;
+
+/*
+ * A place's tip on the map: its name, how many Pokémon are found there,
+ * what happens there and whether you've recorded it, and what is inside.
+ */
+const StoryMapPlaceTip = ({
+  drawn,
+  nextMilestoneId,
+  scope,
+}: {
+  drawn: StoryMapPlace;
+  nextMilestoneId: number | null;
+  scope: StoryScope;
+}) => {
+  const found = countFound(drawn, scope);
+
+  return (
+    <TipCard width="fit">
+      <TipHead
+        name={drawn.place.name}
+        sub={
+          found
+            ? `${found} Pokémon found here`
+            : drawn.walked
+              ? "Passed"
+              : undefined
+        }
+      />
+      {drawn.milestones.length || drawn.inner.length ? (
+        <TipBody>
+          <TipRows>
+            {drawn.milestones.map((milestone) => (
+              <TipRow
+                key={milestone.id}
+                chip={
+                  milestone.isCompleted
+                    ? "Recorded"
+                    : milestone.id === nextMilestoneId
+                      ? "Next"
+                      : "Ahead"
+                }
+                name={milestone.name}
+                tone="plain"
+              />
+            ))}
+            {drawn.inner.map(({ place }) => (
+              <TipRow
+                key={`in-${place.id}`}
+                detail="Inside"
+                name={place.name}
+              />
+            ))}
+          </TipRows>
+        </TipBody>
+      ) : null}
+    </TipCard>
+  );
+};
+
 /*
  * Story on its region's map (#109): the same journey as the list, drawn
- * where it happens. Each town holds its badges and big story moments as
- * marks (a choice or a legendary you may skip stays in the list), the roads
- * and places you've passed are blue, and your partner stands where you are.
- * A road, a town or a cave opens as it does from the list, and so does a
- * mark. The open town shows what is inside it (its tower, its Safari Zone)
- * as small tags that open too.
+ * where it happens. Each town is a small picture, the roads and places
+ * you've passed are blue, and your partner stands where you are. The
+ * Milestones button puts what happens on the map: a badge on its town and
+ * the League's crown at full size, a rival or a boss smaller beside them
+ * (a choice or a legendary you may skip is in the list only). Off, a
+ * place's tip still names them. A road, a town or a cave opens as it does
+ * from the list, and so does a mark. The open town shows what is inside it
+ * (its tower, its Safari Zone) as small tags that open too.
  */
 export const StoryMap = ({
   here,
@@ -111,6 +190,13 @@ export const StoryMap = ({
         label: place.name,
         onSelect: () => onPlaceSelect(place, entry),
       })),
+      tip: (
+        <StoryMapPlaceTip
+          drawn={drawn}
+          nextMilestoneId={nextMilestoneId}
+          scope={scope}
+        />
+      ),
       walked: drawn.walked,
     };
   });
@@ -125,6 +211,7 @@ export const StoryMap = ({
       }
       label={`${storyMap.map.name} map`}
       map={storyMap.map}
+      marksName="Milestones"
       onPlaceSelect={(slug) => {
         const drawn = bySlug.get(slug);
 

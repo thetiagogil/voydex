@@ -163,7 +163,11 @@ test.describe("Where to find on the map", () => {
       emerald.locator('[data-lit="hoenn-route-101"]').first(),
     ).toBeAttached();
     /* Emerald's own place is drawn on Emerald's map. */
-    await expect(emerald.getByText("Battle Frontier")).toBeVisible();
+    await expect(
+      emerald.locator(
+        '[data-map-place="hoenn-battle-frontier-generation-iii"]',
+      ),
+    ).toHaveCount(1);
 
     await page.keyboard.press("Escape");
     await expect(emerald).toHaveCount(0);
@@ -177,12 +181,12 @@ test.describe("Where to find on the map", () => {
     await expect(
       ruby.locator('[data-lit="hoenn-route-101"]').first(),
     ).toBeAttached();
-    await expect(ruby.getByText("Battle Frontier")).toHaveCount(0);
+    await expect(
+      ruby.locator('[data-map-place="hoenn-battle-frontier-generation-iii"]'),
+    ).toHaveCount(0);
   });
 
-  test("opens Johto's map for Gold with Kanto as a second page", async ({
-    page,
-  }) => {
+  test("opens Johto's map for Gold with Kanto beside it", async ({ page }) => {
     await page.goto("/app/codex/pokemon/pidgey?game=gs", {
       waitUntil: "networkidle",
     });
@@ -195,36 +199,45 @@ test.describe("Where to find on the map", () => {
 
     const sheet = page.getByRole("dialog", { name: "Pidgey in Gold" });
     const drawn = sheet.locator('[data-slot="region-map"]');
+    const map = sheet.getByRole("group", { name: /Johto map$/ });
     const regions = sheet.getByRole("group", { name: /its regions$/ });
+    /* How far across the two regions the window is. */
+    const getPlace = () =>
+      map.evaluate(
+        (frame) =>
+          (frame.scrollLeft + frame.clientWidth / 2) / frame.scrollWidth,
+      );
 
-    /* It opens on Johto, and the switch counts what is lit on each page. */
-    await expect(
-      sheet.getByRole("group", { name: /Johto map, Johto$/ }),
-    ).toBeVisible();
+    /* It opens on Johto, and the switch counts what is lit in each region. */
+    await expect(map).toBeVisible();
     await expect(regions.getByRole("button")).toHaveText([
       /^Johto\s*\d+$/,
       /^Kanto\s*\d+$/,
     ]);
     await expect(
+      regions.getByRole("button", { name: /Johto/ }),
+    ).toHaveAttribute("aria-pressed", "true");
+    await expect(
       drawn.locator('[data-lit="johto-route-29"]').first(),
     ).toBeAttached();
-    await expect(drawn.locator('[data-lit="kanto-route-1"]')).toHaveCount(0);
+    await expect(
+      drawn.locator('[data-lit="kanto-route-1"]').first(),
+    ).toBeAttached();
 
-    /* A Kanto place picked in the list brings Kanto's page. */
+    /* A Kanto place picked in the list slides the map to Kanto. */
     await sheet
       .getByRole("button", { name: /^Route 1 Lv/ })
       .first()
       .click();
-    await expect(
-      sheet.getByRole("group", { name: /Johto map, Kanto$/ }),
-    ).toBeVisible();
     await expect(drawn.locator('[data-picked="kanto-route-1"]')).toHaveCount(1);
-
-    /* And the switch goes back. */
-    await regions.getByRole("button", { name: /Johto/ }).click();
     await expect(
-      drawn.locator('[data-lit="johto-route-29"]').first(),
-    ).toBeAttached();
+      regions.getByRole("button", { name: /Kanto/ }),
+    ).toHaveAttribute("aria-pressed", "true");
+    await expect.poll(getPlace).toBeGreaterThan(0.5);
+
+    /* And the switch slides back. */
+    await regions.getByRole("button", { name: /Johto/ }).click();
+    await expect.poll(getPlace).toBeLessThan(0.5);
     await expectAccessible(page);
   });
 

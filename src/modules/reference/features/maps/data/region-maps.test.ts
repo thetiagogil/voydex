@@ -6,8 +6,9 @@ import { describe, expect, it } from "vitest";
 import { johtoCrystalMap, johtoHgssMap, johtoMap } from "./johto-map";
 import {
   getDrawnMapPlace,
-  getMapPages,
-  getMapPlace,
+  getMapAreaIndex,
+  getMapPlaceAnchor,
+  getMapSheet,
 } from "./region-map-drawing";
 import { hoennEmeraldMap, hoennMap } from "./hoenn-map";
 import { kantoMap } from "./kanto-map";
@@ -333,49 +334,79 @@ describe("findVersionGroupRegionMap", () => {
       const map = findVersionGroupRegionMap(slug);
 
       expect(places.length).toBeGreaterThan(0);
-      expect(
-        places.filter((place) => !map || !getMapPlace(map, place)),
-      ).toEqual([]);
+      expect(places.filter((place) => !map || !(place in map.places))).toEqual(
+        [],
+      );
     },
   );
 
   it.each(regionMaps.map((map) => [map.slug, map] as const))(
-    "has on the %s map only places its games have, each on one page",
+    "has on the %s map only places its games have",
     (_slug, map) => {
       const seeded = new Set(map.versionGroupSlugs.flatMap(getSeededPlaces));
-      const drawn = getMapPages(map).flatMap((page) =>
-        Object.keys(page.places),
-      );
 
-      expect(drawn.filter((slug) => !seeded.has(slug))).toEqual([]);
       expect(
-        drawn.filter((slug, index) => drawn.indexOf(slug) !== index),
+        Object.keys(map.places).filter((slug) => !seeded.has(slug)),
       ).toEqual([]);
     },
   );
 
-  it("walks the Johto games on Johto's map, each with its own places, and Kanto as the second page", () => {
+  it("walks the Johto games on Johto's map, each with its own places, and Kanto beside it", () => {
     expect(findVersionGroupRegionMap("gs")).toBe(johtoMap);
     expect(findVersionGroupRegionMap("crystal")).toBe(johtoCrystalMap);
     expect(findVersionGroupRegionMap("hgss")).toBe(johtoHgssMap);
 
+    const getArea = (map: typeof johtoMap, slug: string) => {
+      const drawn = getDrawnMapPlace(map, slug);
+
+      return drawn
+        ? map.areas?.[getMapAreaIndex(map, getMapPlaceAnchor(drawn.place).at)]
+        : null;
+    };
+
     for (const map of [johtoMap, johtoCrystalMap, johtoHgssMap]) {
-      expect(getMapPages(map).map((page) => page.name)).toEqual([
-        "Johto",
-        "Kanto",
-      ]);
-      expect(getMapPlace(map, "kanto-pallet-town")?.page.name).toBe("Kanto");
-      expect(getMapPlace(map, "johto-new-bark-town")?.page.name).toBe("Johto");
+      expect(map.areas).toEqual(["Johto", "Kanto"]);
+      expect(getArea(map, "kanto-pallet-town")).toBe("Kanto");
+      expect(getArea(map, "johto-new-bark-town")).toBe("Johto");
     }
 
     /* Red waits on Mt. Silver at the end of Kanto's Route 28. */
-    expect(getDrawnMapPlace(johtoMap, "johto-mt-silver-cave")).toMatchObject({
-      page: { name: "Kanto" },
-      slug: "johto-mt-silver",
-    });
-    expect(getMapPlace(johtoMap, "johto-safari-zone")).toBeNull();
-    expect(getMapPlace(johtoHgssMap, "johto-safari-zone")?.page.name).toBe(
-      "Johto",
+    expect(getDrawnMapPlace(johtoMap, "johto-mt-silver-cave")?.slug).toBe(
+      "johto-mt-silver",
+    );
+    expect(getArea(johtoMap, "johto-mt-silver-cave")).toBe("Kanto");
+    expect(getArea(johtoMap, "johto-safari-zone")).toBeNull();
+    expect(getArea(johtoHgssMap, "johto-safari-zone")).toBe("Johto");
+  });
+
+  it("runs Route 27 from New Bark Town into Kanto, as one road", () => {
+    const newBark = johtoMap.places["johto-new-bark-town"];
+    const route27 = johtoMap.places["kanto-route-27"];
+
+    expect(
+      newBark.kind === "town" &&
+        route27.kind === "route" &&
+        route27.roads[0][0],
+    ).toEqual(newBark.kind === "town" && newBark.at);
+  });
+
+  /* Each stopped at a gate short of the city, and read as two routes. */
+  it.each([
+    ["kanto-route-5", "kanto-cerulean-city"],
+    ["kanto-route-6", "kanto-vermilion-city"],
+    ["kanto-route-7", "kanto-celadon-city"],
+    ["kanto-route-8", "kanto-lavender-town"],
+  ])("runs %s whole, from Saffron City to %s", (route, town) => {
+    const dot = (slug: string) => {
+      const town = kantoMap.places[slug];
+
+      return town?.kind === "town" ? town.at : undefined;
+    };
+    const place = kantoMap.places[route];
+    const road = place?.kind === "route" ? place.roads[0] : undefined;
+
+    expect([road?.[0], road?.at(-1)]).toEqual(
+      expect.arrayContaining([dot("kanto-saffron-city"), dot(town)]),
     );
   });
 
@@ -423,11 +454,7 @@ describe("regionMaps", () => {
     },
   );
 
-  const pages = regionMaps.flatMap((map) =>
-    getMapPages(map).map(
-      (page) => [`${map.slug}, ${page.name}`, page] as const,
-    ),
-  );
+  const pages = regionMaps.map((map) => [map.slug, map] as const);
 
   it.each(pages)(
     "%s puts every place inside another in a drawn one",
@@ -435,6 +462,56 @@ describe("regionMaps", () => {
       for (const [slug, place] of Object.entries(map.places)) {
         if (place.kind === "inside") {
           expect(getDrawnMapPlace(map, slug)?.slug, slug).toBe(place.inside);
+        }
+      }
+    },
+  );
+
+  /* A frame of another shape would stretch the land (Kanto was 19% too tall). */
+  it.each(pages)(
+    "%s is drawn at its real proportions, its squares square",
+    (_name, map) => {
+      const [left, top, right, bottom] = map.frame;
+      const sheet = getMapSheet(map);
+
+      expect((right - left) / (bottom - top)).toBeCloseTo(
+        sheet.width / sheet.height,
+        2,
+      );
+    },
+  );
+
+  /* A route in pieces reads as two routes (Route 8 stopped short of Saffron City). */
+  it.each(pages)(
+    "%s draws each route as one road, in pieces only where a tunnel joins them",
+    (_name, map) => {
+      const places = Object.entries(map.places);
+      const tunnelPoints = new Set(
+        places.flatMap(([, place]) =>
+          place.kind === "tunnel" ? place.roads.flat().map(String) : [],
+        ),
+      );
+
+      for (const [slug, place] of places) {
+        if (place.kind !== "route" || place.roads.length < 2) {
+          continue;
+        }
+
+        for (const road of place.roads) {
+          const others = new Set(
+            place.roads
+              .filter((other) => other !== road)
+              .flat()
+              .map(String),
+          );
+
+          expect(
+            road.some(
+              (point) =>
+                others.has(String(point)) || tunnelPoints.has(String(point)),
+            ),
+            slug,
+          ).toBe(true);
         }
       }
     },
