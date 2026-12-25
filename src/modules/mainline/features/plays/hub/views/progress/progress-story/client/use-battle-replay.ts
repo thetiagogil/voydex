@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import type { createBattleEstimator } from "@/modules/reference/features/battle-estimate/domain/battle-estimator";
 
@@ -20,6 +20,9 @@ const start: Playback = { index: 0, isPlaying: false };
 
 /* The luck of a battle: a new one each time, so no two play out the same. */
 const drawSeed = () => Math.floor(Math.random() * 2 ** 32);
+
+/* The foot's buttons the keyboard can be handed on to. */
+export type ReplayButton = "back" | "main" | "next" | "start" | "turn";
 
 /* The battle as it plays, or all that has happened so far on its own. */
 export type ReplayPane = "battle" | "history";
@@ -50,6 +53,8 @@ export const useBattleReplay = (fight: StoryFight | null) => {
     create: typeof createBattleEstimator;
   } | null>(null);
   const [hasFailed, setHasFailed] = useState(false);
+  /* The button the keyboard goes to once the one pressed has gone. */
+  const focusTarget = useRef<ReplayButton | null>(null);
 
   /* One for the battle on show, so it keeps the fights it has worked out. */
   const estimator = useMemo(
@@ -153,6 +158,13 @@ export const useBattleReplay = (fight: StoryFight | null) => {
       setPlayback({ index: next, isPlaying: false });
       setPane("battle");
     },
+    /*
+     * A press that takes its own button away names the one that follows from
+     * it, and the foot hands the keyboard on once it has drawn that one.
+     */
+    handOn: (button: ReplayButton | null) => {
+      focusTarget.current = button;
+    },
     hasFailed,
     index,
     isAtEnd,
@@ -169,6 +181,13 @@ export const useBattleReplay = (fight: StoryFight | null) => {
     pause: () => setPlayback({ index, isPlaying: false }),
     replay,
     showBattle: () => setPane("battle"),
+    takeHandOn: () => {
+      const button = focusTarget.current;
+
+      focusTarget.current = null;
+
+      return button;
+    },
     /* It holds still while you read. */
     showHistory: () => {
       setPlayback({ index, isPlaying: false });

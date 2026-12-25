@@ -355,7 +355,14 @@ test.describe("Story battles", () => {
       /Squirtle uses Water move\s*4×\s*Onix\s*−\d+% HP/,
     );
     await expect(replay).toContainText("Onix faints.");
-    await expect(replay).toContainText(/You win with \d+% of its HP left\./);
+    await expect(replay).toContainText(
+      /You win\. Squirtle has \d+% of its HP left\./,
+    );
+    /* A screen reader hears the step you land on and the ending, not every step skipped. */
+    const heard = replay.locator('[role="status"].sr-only');
+    await expect(heard).toContainText("Onix faints.");
+    await expect(heard).toContainText(/You win\. Squirtle has/);
+    await expect(heard).not.toContainText("Geodude faints.");
     await expect(
       replay.getByRole("meter", { name: "Onix's HP" }),
     ).toHaveAttribute("aria-valuetext", "0%");
@@ -377,6 +384,10 @@ test.describe("Story battles", () => {
     ).toBeHidden();
     await expectAccessible(page);
     await replay.getByRole("button", { name: /Geodude faints/ }).click();
+    /* Back at the battle, the keyboard is on the turn that opens the history again. */
+    await expect(
+      replay.getByRole("button", { name: /see the full history$/ }),
+    ).toBeFocused();
     await expect(
       replay.getByRole("meter", { name: "Geodude's HP" }),
     ).toHaveAttribute("aria-valuetext", "0%");

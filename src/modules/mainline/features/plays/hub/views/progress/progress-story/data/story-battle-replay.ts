@@ -333,33 +333,46 @@ export const getChanceWords = (chance: number, who: string) => {
       : `${who} ${verb} about ${percent}% of the time`;
 };
 
-/* How it ended: "You win with 3 of your 6 left." */
+/* A name as it reads inside a sentence: "their Pikachu", not "Their Pikachu". */
+export const midSentence = (name: string) => name.replace(/^Their /, "their ");
+
+/*
+ * How it ended: "You win with 3 of 6 Pokémon left." With one Pokémon on the
+ * winning side it says whose HP it is: "You win. Squirtle has 45% of its HP
+ * left.", or "Squirtle wins with 45% of its HP left." one on one.
+ */
 export const getReplayEnding = (
   score: BattleReplay["score"],
   last: ReplayStep,
   {
-    theirName,
-    theirCount,
-    yourName,
-    yourCount,
-  }: {
-    theirCount: number;
-    theirName: string;
-    yourCount: number;
-    yourName: string;
-  },
+    their,
+    your,
+  }: Record<
+    "their" | "your",
+    {
+      count: number;
+      name: string;
+      /* Its one Pokémon, where the side goes by another name (you, a trainer). */
+      pokemon: string | null;
+    }
+  >,
 ) => {
   if (score === 0.5) {
     return "Nobody wins this one.";
   }
 
   const won = score === 1;
-  const name = won ? yourName : theirName;
-  const count = won ? yourCount : theirCount;
+  const { count, name, pokemon } = won ? your : their;
   const { fainted, hp } = won ? last.your : last.their;
-  const verb = name === "You" ? "win" : "wins";
+  /* "You win", and so do two trainers who battle as a pair (Tate & Liza). */
+  const verb = name === "You" || name.includes(" & ") ? "win" : "wins";
+  const hpLeft = `${Math.max(1, Math.round(hp * 100))}% of its HP left`;
 
-  return count > 1
-    ? `${name} ${verb} with ${count - fainted.length} of ${count} Pokémon left.`
-    : `${name} ${verb} with ${Math.max(1, Math.round(hp * 100))}% of its HP left.`;
+  if (count > 1) {
+    return `${name} ${verb} with ${count - fainted.length} of ${count} Pokémon left.`;
+  }
+
+  return pokemon && pokemon !== name
+    ? `${name} ${verb}. ${pokemon} has ${hpLeft}.`
+    : `${name} ${verb} with ${hpLeft}.`;
 };

@@ -1,5 +1,5 @@
 import type { PokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
-import { isFixedDamageMove } from "@/modules/reference/features/pokemon/domain/battle-math";
+import { isTypeEffectiveMove } from "@/modules/reference/features/moves/domain/move-hit-types";
 import { getDefensiveTypeMultiplier } from "@/modules/reference/features/pokemon/domain/type-effectiveness";
 
 import type { BattleMove, MoveStyleSlug } from "../types";
@@ -498,29 +498,56 @@ const confuse = (target: Fighter, context: Context) => {
   });
 };
 
-/* Moves whose type lands by a rule of their own, not by the type chart. */
+/*
+ * Moves whose type lands by a rule of their own, or that hit with another
+ * type than their own (Weather Ball in rain), so the chart for their type
+ * isn't what was used.
+ */
 const offChartMoves = new Set([
   "flying-press",
   "freeze-dry",
+  "hidden-power",
+  "natural-gift",
+  "techno-blast",
+  "terrain-pulse",
   "thousand-arrows",
+  "weather-ball",
+]);
+/* Abilities that change the type its user's moves hit with. */
+const typeChangingAbilities = new Set([
+  "Aerilate",
+  "Galvanize",
+  "Liquid Voice",
+  "Normalize",
+  "Pixilate",
+  "Refrigerate",
 ]);
 
 /*
  * How well a hit's type lands on its target, by the game's own type chart
- * where its rules have one, else Voydex's. Null where the chart doesn't
- * explain the hit: a move of set damage, one that lands by a rule of its own
- * (Freeze-Dry), or one that lands though its type wouldn't, or the other way
- * round (Levitate).
+ * where its rules have one, else Voydex's. Null where the chart for the
+ * move's type doesn't explain the hit: a move of set damage, one that lands
+ * by a rule of its own (Freeze-Dry), one whose type an ability or the
+ * weather changes (Pixilate, Weather Ball), a target whose ability sets how
+ * hits land (Tera Shell), or a hit that lands though its type wouldn't, or
+ * the other way round (Levitate).
  */
 const getHitMultiplier = (
   move: BattleMove,
+  attacker: Fighter,
   defender: Fighter,
   dealt: number,
   { game, getTypeMultiplier }: RuleBook,
 ) => {
   if (
-    move.slug &&
-    (isFixedDamageMove(move.slug) || offChartMoves.has(move.slug))
+    (move.slug &&
+      (offChartMoves.has(move.slug) ||
+        !isTypeEffectiveMove({
+          damageClass: move.category,
+          slug: move.slug,
+        }))) ||
+    (attacker.ability && typeChangingAbilities.has(attacker.ability)) ||
+    defender.ability === "Tera Shell"
   ) {
     return null;
   }
@@ -816,7 +843,7 @@ const strike = (
   event.targetHp = getHpShare(defender);
 
   if (context.log) {
-    event.multiplier = getHitMultiplier(move, defender, dealt, rules);
+    event.multiplier = getHitMultiplier(move, attacker, defender, dealt, rules);
   }
 
   if (enduredBy) {
@@ -935,6 +962,15 @@ const strike = (
       generation >= 2
     ) {
       defender.status = null;
+
+      /* Told only where it is still standing to thaw. */
+      if (defender.hp > 0) {
+        context.log?.push({
+          from: "frozen",
+          kind: "recover",
+          side: defender.side,
+        });
+      }
     }
 
     if (effect.selfBoosts) {

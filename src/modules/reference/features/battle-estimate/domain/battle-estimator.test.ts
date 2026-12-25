@@ -7,6 +7,10 @@ import type {
   BattleSide,
 } from "../types";
 import { createBattleEstimator } from "./battle-estimator";
+import { createFighter } from "./battle-fighter";
+import { createRandom } from "./battle-random";
+import { playUntilFaint, type BattleEvent } from "./battle-turns";
+import { createMainlineRules } from "./mainline-rules";
 
 const gameOf = (generation: number): BattleGame => ({
   generation,
@@ -453,6 +457,96 @@ describe("createBattleEstimator", () => {
       ).toHaveLength(2);
     });
 
+    it("leaves it out where an ability changes the move's type, or its damage is set", () => {
+      const rock = pokemon({ ...slaking, formSlug: "rock", types: ["rock"] });
+      const hit = (attacker: BattlePokemon) =>
+        createBattleEstimator(gameOf(6))
+          .replayDuel(player(attacker), boss(rock), 1)
+          .log.find((event) => event.kind === "move" && event.side === "your");
+      const voice = move("Hyper Voice", {
+        category: "special",
+        power: 90,
+        typeSlug: "normal",
+      });
+
+      /* Normal is resisted by Rock, but Refrigerate makes it an Ice move. */
+      expect(
+        hit({ ...grovyle(40), abilities: [], moves: [voice] }),
+      ).toMatchObject({ multiplier: 0.5 });
+      expect(
+        hit({ ...grovyle(40), abilities: ["Refrigerate"], moves: [voice] }),
+      ).toMatchObject({ multiplier: null });
+      /* Final Gambit takes the user's HP off, whatever Fighting does to Rock. */
+      expect(
+        hit({
+          ...grovyle(40),
+          abilities: [],
+          moves: [
+            move("Final Gambit", {
+              category: "special",
+              power: null,
+              typeSlug: "fighting",
+            }),
+          ],
+        }),
+      ).toMatchObject({ multiplier: null });
+    });
+
+    it("tells a frozen Pokémon thawing when a Fire move hits it", () => {
+      const rules = createMainlineRules(gameOf(4));
+      const log: BattleEvent[] = [];
+      const fighterOf = (side: "their" | "your", fighter: BattlePokemon) =>
+        createFighter({
+          ability: null,
+          picker: side === "your" ? "player" : "smart-trainer",
+          pokemon: fighter,
+          rules,
+          side,
+        });
+      /* Quick enough to hit before the frozen one tries to move. */
+      const yours = fighterOf("your", {
+        ...slaking,
+        abilities: [],
+        baseStats: { ...slaking.baseStats, speed: 250 },
+        formSlug: "torch",
+        item: null,
+        level: 60,
+        moves: [
+          move("Ember", { category: "special", power: 40, typeSlug: "fire" }),
+        ],
+        types: ["fire"],
+      });
+      const theirs = fighterOf("their", {
+        ...slaking,
+        abilities: [],
+        level: 60,
+      });
+
+      theirs.status = "frz";
+      playUntilFaint(
+        yours,
+        theirs,
+        {
+          field: { weather: null, weatherTurns: 0 },
+          log,
+          random: createRandom(1),
+          rules,
+        },
+        1,
+      );
+
+      const hit = log.findIndex(
+        (event) => event.kind === "move" && event.side === "your",
+      );
+
+      expect(log[hit + 1]).toEqual({
+        from: "frozen",
+        kind: "recover",
+        side: "their",
+      });
+      expect(theirs.status).toBeNull();
+    });
+
     it("sends their next Pokémon in against yours with the HP it has left", () => {
       const theirs = [boss(slaking), boss({ ...slaking, level: 5 })];
       const yours = [player(grovyle(60))];
@@ -664,11 +758,12 @@ describe("any battle the estimate plays", () => {
     typeSlug: BattleMove["typeSlug"],
     accuracy: number | null = 100,
   ) => move(name, { accuracy, category: "status", typeSlug });
-  /* Moves and types every generation has. */
+  /* Moves and types every generation has, with the abilities and items the later ones add. */
   const pool = [
     pokemon({
       baseStats: stats(110, 60),
       formSlug: "sleeper",
+      item: "Sitrus Berry",
       level: 40,
       moves: [
         status("Sleep Powder", "grass", 75),
@@ -678,6 +773,7 @@ describe("any battle the estimate plays", () => {
     }),
     pokemon({
       baseStats: stats(60, 120),
+      abilities: ["Sturdy"],
       formSlug: "bomber",
       level: 42,
       moves: [hit("Explosion", "normal", 170), hit("Rock Slide", "rock", 75)],
@@ -685,7 +781,9 @@ describe("any battle the estimate plays", () => {
     }),
     pokemon({
       baseStats: stats(100),
+      abilities: ["Static"],
       formSlug: "sparker",
+      item: "Lum Berry",
       level: 41,
       moves: [
         status("Thunder Wave", "electric"),
@@ -695,6 +793,7 @@ describe("any battle the estimate plays", () => {
     }),
     pokemon({
       baseStats: stats(90),
+      abilities: ["Intimidate", "Rock Head"],
       formSlug: "reckless",
       level: 43,
       moves: [
@@ -727,6 +826,7 @@ describe("any battle the estimate plays", () => {
     pokemon({
       baseStats: stats(30, 130),
       formSlug: "rester",
+      item: "Leftovers",
       level: 45,
       moves: [
         status("Rest", "psychic", null),
@@ -736,7 +836,9 @@ describe("any battle the estimate plays", () => {
     }),
     pokemon({
       baseStats: stats(85),
+      abilities: ["Flame Body"],
       formSlug: "stinger",
+      item: "Focus Sash",
       level: 39,
       moves: [
         hit("Pin Missile", "bug", 14),

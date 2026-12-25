@@ -34,11 +34,12 @@ import type {
   BattleReplayView,
 } from "../../client/use-battle-replay";
 import type { StoryFight, StoryFighter } from "../../data/story-battle-reading";
-import type {
-  ReplayFighter,
-  ReplayMove,
-  ReplaySide,
-  ReplayStep,
+import {
+  midSentence,
+  type ReplayFighter,
+  type ReplayMove,
+  type ReplaySide,
+  type ReplayStep,
 } from "../../data/story-battle-replay";
 
 const statusBadges: Record<
@@ -257,9 +258,9 @@ const getOutcomeWords = ({ outcome, target, user }: ReplayMove) => {
     case "missed":
       return "Misses";
     case "no-effect":
-      return `Has no effect on ${target}`;
+      return `Has no effect on ${midSentence(target)}`;
     case "stuck":
-      return `None of ${user}'s moves can hurt ${target}`;
+      return `None of ${midSentence(user)}'s moves can hurt ${midSentence(target)}`;
     case null:
       return null;
   }
@@ -447,7 +448,7 @@ const TurnLabel = ({ children }: { children: ReactNode }) => (
  * takes you back to it.
  */
 export const StoryBattleFlow = ({
-  battle: { goTo, index, isPlaying, pane },
+  battle: { goTo, handOn, index, isPlaying, pane },
   ending,
   replay: { fighters, steps },
   turnWord,
@@ -490,11 +491,7 @@ export const StoryBattleFlow = ({
   }, [index, isHistory]);
 
   return (
-    /* Read out as you step; while it plays by itself it would never stop talking. */
-    <div
-      aria-live={isPlaying ? "off" : "polite"}
-      className="grid content-start gap-4"
-    >
+    <div className="grid content-start gap-4">
       {steps.slice(0, index + 1).map((step, at) => {
         const lines = (
           <StepLines fighters={fighters} isNow={at === index} step={step} />
@@ -511,7 +508,11 @@ export const StoryBattleFlow = ({
               <button
                 type="button"
                 aria-current={at === index ? "step" : undefined}
-                onClick={() => goTo(at)}
+                onClick={() => {
+                  /* Back at the battle, on the button that opens this again. */
+                  handOn(at === 0 ? "start" : "turn");
+                  goTo(at);
+                }}
                 className="focus-ring min-w-0 rounded-sm text-left transition-opacity hover:opacity-75"
               >
                 {lines}
@@ -529,6 +530,30 @@ export const StoryBattleFlow = ({
     </div>
   );
 };
+
+/*
+ * For a screen reader: the step on show and how it ended, read out as you
+ * step. Nothing while it plays by itself, which would never stop talking,
+ * and only this step after a skip, not every one skipped.
+ */
+export const StoryBattleStatus = ({
+  battle: { index, isPlaying },
+  ending,
+  replay: { fighters, steps },
+}: {
+  battle: BattleReplayControls;
+  ending: string | null;
+  replay: BattleReplayView;
+}) => (
+  <div role="status" className="sr-only">
+    {index > 0 && !isPlaying ? (
+      <>
+        <StepLines fighters={fighters} isNow step={steps[index]} />
+        {ending}
+      </>
+    ) : null}
+  </div>
+);
 
 /* Both sides as they stand, over the flow: who is out, one on one your pick. */
 export const StoryBattleField = ({

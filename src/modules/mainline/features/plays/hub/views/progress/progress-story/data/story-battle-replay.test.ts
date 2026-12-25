@@ -13,6 +13,7 @@ import {
   getReplayEnding,
   getReplayNames,
   getReplaySteps,
+  midSentence,
   type ReplayStep,
 } from "./story-battle-replay";
 
@@ -369,10 +370,8 @@ describe("getReplaySteps on a battle the estimate plays", () => {
     for (const { score, steps } of battles) {
       const last = steps[steps.length - 1];
       const ending = getReplayEnding(score, last, {
-        theirCount: theirs.length,
-        theirName: "Norman",
-        yourCount: yours.length,
-        yourName: "You",
+        their: { count: theirs.length, name: "Norman", pokemon: null },
+        your: { count: yours.length, name: "You", pokemon: null },
       });
 
       expect(ending).toMatch(
@@ -440,14 +439,12 @@ describe("getReplayEnding", () => {
     turn: 9,
     your: { fainted: [1, 2, 4], hp: 0.9, index: 0, status: null },
   };
-  const names = {
-    theirCount: 1,
-    theirName: "Raikou",
-    yourCount: 6,
-    yourName: "You",
-  };
+  const you = { count: 6, name: "You", pokemon: "Comet" };
+  const raikou = { count: 1, name: "Raikou", pokemon: null };
 
   it("says who wins and with what", () => {
+    const names = { their: raikou, your: you };
+
     expect(getReplayEnding(1, last, names)).toBe(
       "You win with 3 of 6 Pokémon left.",
     );
@@ -455,5 +452,35 @@ describe("getReplayEnding", () => {
       "Raikou wins with 40% of its HP left.",
     );
     expect(getReplayEnding(0.5, last, names)).toBe("Nobody wins this one.");
+  });
+
+  it("names the one Pokémon whose HP it is, where the side goes by another name", () => {
+    const names = {
+      their: { count: 1, name: "May", pokemon: "Torchic" },
+      your: { count: 1, name: "You", pokemon: "Squirtle" },
+    };
+
+    expect(getReplayEnding(1, last, names)).toBe(
+      "You win. Squirtle has 90% of its HP left.",
+    );
+    expect(getReplayEnding(0, last, names)).toBe(
+      "May wins. Torchic has 40% of its HP left.",
+    );
+  });
+
+  it("says two trainers who battle as a pair win, not wins", () => {
+    expect(
+      getReplayEnding(0, last, {
+        their: { count: 2, name: "Tate & Liza", pokemon: null },
+        your: you,
+      }),
+    ).toBe("Tate & Liza win with 2 of 2 Pokémon left.");
+  });
+});
+
+describe("midSentence", () => {
+  it("lowers the word that says whose it is, and leaves a name alone", () => {
+    expect(midSentence("Their Pikachu")).toBe("their Pikachu");
+    expect(midSentence("Pikachu")).toBe("Pikachu");
   });
 });
