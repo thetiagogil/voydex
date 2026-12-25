@@ -13,7 +13,7 @@ const isle = (x: number, y: number, a: number, b: number): MapRoad => [
 const littleroot: MapPoint = [7.2, 16.8];
 const oldale: MapPoint = [7.2, 13.85];
 const petalburg: MapPoint = [4.47, 13.85];
-const rustboro: MapPoint = [1.75, 10.0];
+const rustboro: MapPoint = [1.75, 9.1];
 const dewford: MapPoint = [4.97, 21.3];
 const slateport: MapPoint = [10.7, 16.7];
 const mauville: MapPoint = [10.7, 10.0];
@@ -402,7 +402,7 @@ const places: RegionMap["places"] = {
   "hoenn-oldale-town": {
     at: oldale,
     kind: "town",
-    label: "above",
+    label: "right",
     name: "Oldale Town",
   },
   "hoenn-route-102": {
@@ -413,7 +413,7 @@ const places: RegionMap["places"] = {
   "hoenn-route-103": {
     kind: "route",
     name: "Route 103",
-    roads: [[oldale, [10.7, 13.85]]],
+    roads: [[oldale, [7.2, 13.0], [10.7, 13.0]]],
   },
   "hoenn-petalburg-city": {
     at: petalburg,
@@ -438,12 +438,12 @@ const places: RegionMap["places"] = {
   "hoenn-route-116": {
     kind: "route",
     name: "Route 116",
-    roads: [[rustboro, [4.3, 10.0]]],
+    roads: [[rustboro, [5.0, 9.1]]],
   },
   "hoenn-rusturf-tunnel": {
     kind: "tunnel",
     name: "Rusturf Tunnel",
-    roads: [[[4.3, 10.0], verdanturf]],
+    roads: [[[5.0, 9.1], [7.2, 9.1], verdanturf]],
   },
   "hoenn-verdanturf-town": {
     at: verdanturf,
@@ -884,9 +884,9 @@ export const hoennEmeraldMap: RegionMap = {
   places: {
     ...places,
     "kanto-altering-cave": {
-      at: [9.2, 13.85],
+      at: [9.2, 13.0],
       kind: "spot",
-      label: "below",
+      label: "above",
       name: "Altering Cave",
     },
     "hoenn-mirage-tower": { inside: "hoenn-route-111", kind: "inside" },
