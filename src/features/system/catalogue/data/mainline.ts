@@ -87,7 +87,10 @@ export const mainline: CatalogueFamily = {
       id: "defensive-matchups-table",
       job: "The defensive matchups, as a table or a list",
       names: ["DefensiveMatchupsTable", "DefensiveMatchupsList"],
-      options: ["Table from tablets, list on phones"],
+      options: [
+        "Table from tablets, list on phones",
+        "`counts={false}`: no Weak and Resist columns, for a sheet 640px wide",
+      ],
       phone:
         "The list takes the table's place below 768px: a row per type to watch, each opening in place, and See all for the rest.",
       never: ["A second matchup table"],
@@ -106,7 +109,10 @@ export const mainline: CatalogueFamily = {
       level: "special",
       job: "One type in a team's coverage",
       names: ["TypeCoverageChip"],
-      options: ["The type's chip, or dashed for a gap"],
+      options: [
+        "The type's chip, or dashed for a gap",
+        "`count` moves that cover it, or battles a gap would help in",
+      ],
       phone: "Same on a phone.",
       never: ["A coverage chip by hand"],
     },

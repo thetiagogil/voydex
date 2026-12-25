@@ -112,17 +112,23 @@ export const StoryBattleTeam = ({
   <table className="w-full table-fixed border-collapse text-left">
     <thead>
       <tr className="text-ink-3 copy-mark">
-        <th scope="col" className="w-[38%] pb-2 font-extrabold">
+        <th scope="col" className="w-[38%] pb-2 font-extrabold max-md:w-[46%]">
           <span className="sr-only">Pokémon</span>
         </th>
         {hasParty ? (
-          <th scope="col" className="w-[28%] pb-2 font-extrabold">
+          <th
+            scope="col"
+            className="w-[28%] pb-2 font-extrabold max-md:w-[14%]"
+          >
             Role
           </th>
         ) : null}
         <th
           scope="col"
-          className={cn("pb-2 font-extrabold", hasParty ? "w-[16%]" : null)}
+          className={cn(
+            "pb-2 font-extrabold",
+            hasParty ? "w-[16%] max-md:w-[20%]" : null,
+          )}
         >
           Best hit
         </th>

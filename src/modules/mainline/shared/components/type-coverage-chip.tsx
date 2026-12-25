@@ -9,7 +9,8 @@ import { IconDisc } from "@/shared/components/labels/icon-disc";
  * One type in a team's coverage, the same in a Play's Team analysis and the
  * Planner's Team check: the type's own chip when the team hits it super
  * effectively (with `count`, how many ways), or a dashed chip when nothing
- * does, a gap in coverage. `spoken` says what the chip shows in words.
+ * does, a gap in coverage (its `count` says in how many battles, in the
+ * Planner's Story battles). `spoken` says what the chip shows in words.
  */
 export const TypeCoverageChip = ({
   count,
@@ -49,7 +50,7 @@ export const TypeCoverageChip = ({
           <PokemonTypeIcon type={typeSlug} className="size-3.5 opacity-60" />
         ) : null}
       </IconDisc>
-      {type.name}
+      {count ? `${type.name} ${count}` : type.name}
       <span className="sr-only">, {spoken}</span>
     </span>
   );

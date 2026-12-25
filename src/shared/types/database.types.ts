@@ -4821,6 +4821,48 @@ export type Database = {
           },
         ];
       };
+      mainline_encounter_unlocks: {
+        Row: {
+          created_at: string;
+          encounter_way_id: number | null;
+          id: number;
+          location_id: number | null;
+          minimum_level: number;
+          sort_order: number;
+          species_id: number | null;
+          version_group_id: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          encounter_way_id?: number | null;
+          id?: never;
+          location_id?: number | null;
+          minimum_level?: number;
+          sort_order: number;
+          species_id?: number | null;
+          version_group_id: number;
+        };
+        Update: {
+          created_at?: string;
+          encounter_way_id?: number | null;
+          id?: never;
+          location_id?: number | null;
+          minimum_level?: number;
+          sort_order?: number;
+          species_id?: number | null;
+          version_group_id?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "mainline_encounter_unlocks_step_fkey";
+            columns: ["version_group_id", "sort_order"];
+            isOneToOne: false;
+            referencedRelation: "mainline_roadmap_steps";
+            referencedColumns: ["version_group_id", "sort_order"];
+          },
+        ];
+      };
       mainline_milestone_decision_options: {
         Row: {
           created_at: string;

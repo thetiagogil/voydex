@@ -1084,4 +1084,32 @@ describe("readStoryBattle with the battle estimate", () => {
     expect(hard.state).toBe("challenging");
     expect(hard.members[0].duels[0].outcome).toBe("loses");
   });
+
+  it("reads a win that costs most of the team as Balanced", () => {
+    const input = (fainted: number) => ({
+      estimate: createStoryEstimate(
+        {
+          ...createBattleEstimator(game),
+          team: () => ({ chance: 1, fainted }),
+        },
+        game,
+      ),
+      generationOrder: 3,
+      members: ["a", "b", "c", "d", "e"].map((id) => ({
+        ...yours(40),
+        play_pokemon_id: id,
+      })),
+      opponentName: "Brock",
+      their: [theirs(40)],
+      types,
+    });
+
+    const costly = readStoryBattle(input(4));
+
+    expect(costly.state).toBe("balanced");
+    expect(costly.summary).toBe(
+      "You'd likely win, but about 4 of your 5 would faint.",
+    );
+    expect(readStoryBattle(input(2)).state).toBe("strong");
+  });
 });

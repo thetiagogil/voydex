@@ -286,7 +286,9 @@ never a status move. Each of yours meets each of theirs one on one from full
 HP, and the battle is played as a team battle: their Pokémon come out in
 order, yours starts with your lead and sends in whichever has the best chance
 against theirs when one faints, HP and status carrying over. **Strong** at a
-65% win chance or more, **Challenging** at 35% or less, **Balanced** between;
+65% win chance or more, **Challenging** at 35% or less, **Balanced** between,
+and Balanced too where more than 40% of your team (and more than one) would
+faint in a likely win;
 each of your Pokémon wins, is close or loses each duel by the same lines and
 its role (Strong, Even, At risk) follows from those (Strong loses none and
 is close in one at most, At risk loses half or more). The words stay

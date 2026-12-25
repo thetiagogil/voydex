@@ -642,6 +642,14 @@ sources remain authoritative for game-specific mechanics and availability.
   Town three times). Every milestone of the version group is one step, side
   content and post-game included, where the walkthrough reaches it.
   `570_story_roadmap_steps.sql` pins Red / Blue's.
+- When a wild Pokémon can first be met or caught
+  (`17_mainline_encounter_unlocks`): a row sits on the step that gives the
+  tool, or on the badge where the move needs one. Swarms, the radio and the
+  like count from when they can first happen. A row can also name a place, a
+  species or a lowest level: a place across water, the upper floors of
+  Mt. Coronet, and in Sword / Shield each raid star, the highest level each
+  badge lets you catch, and the Pokémon only in dens on the water. Raid stars
+  are read from the encounter's lowest level (15, 25, 35, 45 and 55).
 - The Story pattern, for every game as its review reaches it (Red / Blue
   first, then Yellow; `610_story_pattern.sql` holds every game with a roadmap
   to it):

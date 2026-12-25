@@ -19,6 +19,7 @@ import {
 } from "@/shared/components/ui/tooltip";
 import { cn } from "@/shared/utils/cn";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { FactRow } from "@/shared/components/surfaces/fact-row";
 import { PendingData } from "@/shared/components/surfaces/pending-data";
 import { SheetSection } from "@/shared/components/overlays/sheet-section";
 import { StatusBadge } from "@/shared/components/labels/status-badge";
@@ -96,6 +97,45 @@ const BattleState = ({ battle }: { battle: StoryMatchupBattle }) => {
   ) : battle.party ? null : (
     /* TODO(v3-data): games without opponent teams in Voydex read no verdict. */
     <PendingData variant="inline" label="No reading" />
+  );
+};
+
+/*
+ * The same in a line of its own: from a tablet up the chip with its word,
+ * and on a phone the verdict's icon alone, so who you face keeps the line.
+ * The word is still read out there.
+ */
+const BattleLineState = ({ battle }: { battle: StoryMatchupBattle }) => {
+  const range = getVerdictRange(battle);
+  const states =
+    battle.state === "won"
+      ? []
+      : range
+        ? [range.best, range.worst]
+        : battle.reading?.state
+          ? [battle.reading.state]
+          : [];
+  const icons =
+    battle.state === "won"
+      ? [{ icon: appIcons.status.active, text: "text-ok-deep" }]
+      : states.map((state) => matchupStates[state]);
+
+  return icons.length ? (
+    <span className="flex shrink-0 items-center gap-1">
+      {icons.map(({ icon, text }) => (
+        <AppIcon
+          key={text}
+          icon={icon}
+          aria-hidden
+          className={cn("size-5 md:hidden", text)}
+        />
+      ))}
+      <span className="max-md:sr-only">
+        <BattleState battle={battle} />
+      </span>
+    </span>
+  ) : (
+    <BattleState battle={battle} />
   );
 };
 
@@ -212,19 +252,21 @@ const BattleTip = ({ battle }: { battle: StoryMatchupBattle }) => {
 };
 
 /*
- * One battle's button: a line with who you face, their kind and levels and
- * where it stands, or beside the route a short card with only who you face,
+ * One battle's button: two short lines (who you face and their kind, then
+ * their levels and the place) with where it stands, or beside the route a short card with only who you face,
  * their kind and its verdict, so it takes little room. Beside the route
  * their team and levels wait in its tip.
  */
 const BattleButton = ({
   battle,
   onSelect,
+  place,
   short,
   withTip,
 }: {
   battle: StoryMatchupBattle;
   onSelect: (battle: StoryMatchupBattle) => void;
+  place: string | null;
   short: boolean;
   withTip: boolean;
 }) => {
@@ -240,7 +282,7 @@ const BattleButton = ({
     >
       <BattleFace
         battle={battle}
-        className={short ? "size-9" : "size-10"}
+        className={short ? "size-9" : "size-11"}
         markClassName={short ? "size-4" : "size-5"}
       />
       {short ? (
@@ -257,25 +299,28 @@ const BattleButton = ({
         </>
       ) : (
         <>
-          <span className="grid min-w-0 flex-1">
-            <b className="text-ink copy-strong truncate">{battle.name}</b>
-            {/* Its kind from a fixed list is a badge; its levels stay words. */}
-            <span className="flex min-w-0 items-center gap-2">
+          <span className="grid min-w-0 flex-1 gap-0.5">
+            <span className="flex min-w-0 items-baseline gap-2">
+              <b className="text-ink copy-strong min-w-0 truncate">
+                {battle.name}
+              </b>
               {battle.kind ? (
-                <StatusBadge dot={false} className="shrink-0">
+                <span className="text-ink-2 copy-meta max-w-1/2 shrink-0 truncate">
                   {battle.kind}
-                </StatusBadge>
+                </span>
               ) : null}
-              <span className="text-ink-3 copy-meta truncate">
-                {battle.partyLevels}
-              </span>
             </span>
+            <FactRow
+              wrap={false}
+              className="text-ink-3 copy-meta"
+              facts={[battle.partyLevels, place]}
+            />
           </span>
-          <BattleState battle={battle} />
+          <BattleLineState battle={battle} />
           <AppIcon
             icon={appIcons.actions.next}
             size="sm"
-            className="text-ink-3 shrink-0"
+            className="text-ink-3 -ml-2 shrink-0"
           />
         </>
       )}
@@ -293,6 +338,42 @@ const BattleButton = ({
     button
   );
 };
+
+/*
+ * Battles one under another, a line each, or beside the route short cards,
+ * two across where there is room (`inCard`). Away from their story points
+ * each says where it is (`getPlace`). Each opens its report.
+ */
+export const StoryBattleList = ({
+  battles,
+  getPlace,
+  inCard = false,
+  onSelect,
+}: {
+  battles: StoryMatchupBattle[];
+  getPlace?: (battle: StoryMatchupBattle) => string | null;
+  inCard?: boolean;
+  onSelect: (battle: StoryMatchupBattle) => void;
+}) => (
+  <ul
+    className={cn(
+      "grid gap-2",
+      inCard && "grid-cols-[repeat(auto-fill,minmax(15rem,1fr))]",
+    )}
+  >
+    {battles.map((battle) => (
+      <li key={battle.id} className="min-w-0">
+        <BattleButton
+          battle={battle}
+          onSelect={onSelect}
+          place={getPlace?.(battle) ?? null}
+          short={inCard}
+          withTip={inCard}
+        />
+      </li>
+    ))}
+  </ul>
+);
 
 /*
  * The battles at a milestone: in its sheet one line each, and beside the
@@ -314,23 +395,7 @@ export const StoryMilestoneBattles = ({
       heading={inCard ? "label" : "title"}
       title={battles.length === 1 ? "The battle here" : "Battles here"}
     >
-      <ul
-        className={cn(
-          "grid gap-2",
-          inCard && "grid-cols-[repeat(auto-fill,minmax(15rem,1fr))]",
-        )}
-      >
-        {battles.map((battle) => (
-          <li key={battle.id}>
-            <BattleButton
-              battle={battle}
-              onSelect={onSelect}
-              short={inCard}
-              withTip={inCard}
-            />
-          </li>
-        ))}
-      </ul>
+      <StoryBattleList battles={battles} inCard={inCard} onSelect={onSelect} />
     </SheetSection>
   ) : null;
 };

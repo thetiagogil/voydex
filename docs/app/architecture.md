@@ -290,7 +290,9 @@ Codex's pieces about your Plays (an entry's Add to a Play, heart and In your
 Plays, a game page's Your Plays with Start a Play and Plan a team), drawn
 from several Mainline features, and the Codex feature imports it directly.
 Like every module-root file it is no feature boundary, so keep it to those
-pieces; anything else shared goes in a `shared` folder. The Pokémon type colour tokens are the only feature-owned CSS; they stay beside Pokemon and
+pieces; anything else shared goes in a `shared` folder.
+`public-story-battles.ts` is the same for Story's battle estimate: the Team
+Planner reads a game's battles, their verdicts, list and report through it. The Pokémon type colour tokens are the only feature-owned CSS; they stay beside Pokemon and
 are composed through the module's public `styles.css` manifest. Game colours
 are one TypeScript table in `games/utils/game-color-styles.ts`. Concrete game and Pokemon components or domain utilities
 use their explicit feature paths. Codex-owned page composition remains in
