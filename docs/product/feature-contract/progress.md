@@ -69,6 +69,23 @@ they could bring, starting on the first, and its row shows the range of
 verdicts (Strong to challenging). There is no separate list of battles
 anywhere.
 
+Where a journey's region has a map (Kanto for Red / Blue, Yellow and Let's
+Go; a region joins when its map is drawn), List and Map switch Story between
+the route and the same journey on the map (`RegionMap`), the choice kept on
+the device. The map is Voydex's own drawing, kept in code
+(`src/modules/reference/features/maps`) and keyed by each location's slug,
+and a journey gets it only when the map has every one of its places
+(FireRed / LeafGreen wait for the Sevii Islands). It shows the big moments
+only: a badge or the League as a large mark, a story beat as a small one, in
+a white pill on its town; a choice or a legendary you may skip stays in the
+list. Roads and places you've passed are blue, a tunnel is dotted, and your
+first team member stands where you are (your next objective's place). A road,
+a town or a cave opens the same detail the list opens, and so does a mark;
+the open town shows what is inside it (its tower, its Safari Zone) as tags
+that open too. The map stays on the story: where a Pokémon is found is not
+asked here. Below 640px of room the map keeps its size, opens centred on
+where you are and drags, with a button back to you.
+
 Story holds story beats, not one milestone per battle. A beat is a required
 visit where the story stops you: a Gym, trial or League match; a confrontation
 with a named boss (Giovanni's hideouts, Mt. Chimney, the Galactic HQ, Lysandre

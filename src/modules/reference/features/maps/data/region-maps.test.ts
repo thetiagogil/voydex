@@ -1,0 +1,266 @@
+import { describe, expect, it } from "vitest";
+
+import { getDrawnMapPlace } from "./region-map-drawing";
+import { kantoMap } from "./kanto-map";
+import { findRegionMap, regionMaps } from "./region-maps";
+
+/*
+ * Every place each Kanto game's Story names (its roadmap's places and its
+ * milestones' own), as the game data has them. A place added there with no
+ * spot on the map would take the Map view away, so it fails here first.
+ */
+const redBlue = [
+  "kanto-celadon-city",
+  "kanto-celadon-condominiums",
+  "kanto-celadon-gym",
+  "kanto-cerulean-cave",
+  "kanto-cerulean-city",
+  "kanto-cerulean-gym",
+  "kanto-cinnabar-gym",
+  "kanto-cinnabar-island",
+  "kanto-cinnabar-lab",
+  "kanto-digletts-cave",
+  "kanto-fighting-dojo",
+  "kanto-fuchsia-city",
+  "kanto-fuchsia-gym",
+  "kanto-indigo-plateau",
+  "kanto-lavender-town",
+  "kanto-mt-moon",
+  "kanto-pallet-town",
+  "kanto-pewter-city",
+  "kanto-pewter-gym",
+  "kanto-pewter-museum-of-science",
+  "kanto-pokemon-mansion",
+  "kanto-pokemon-tower",
+  "kanto-power-plant",
+  "kanto-professor-oaks-laboratory",
+  "kanto-rock-tunnel",
+  "kanto-rocket-hideout",
+  "kanto-route-1",
+  "kanto-route-10",
+  "kanto-route-11",
+  "kanto-route-12",
+  "kanto-route-13",
+  "kanto-route-14",
+  "kanto-route-15",
+  "kanto-route-16",
+  "kanto-route-17",
+  "kanto-route-18",
+  "kanto-route-19",
+  "kanto-route-2",
+  "kanto-route-20",
+  "kanto-route-21",
+  "kanto-route-22",
+  "kanto-route-23",
+  "kanto-route-24",
+  "kanto-route-25",
+  "kanto-route-3",
+  "kanto-route-4",
+  "kanto-route-5",
+  "kanto-route-6",
+  "kanto-route-7",
+  "kanto-route-8",
+  "kanto-route-9",
+  "kanto-safari-zone",
+  "kanto-saffron-city",
+  "kanto-saffron-gym",
+  "kanto-seafoam-islands",
+  "kanto-silph-co",
+  "kanto-ss-anne",
+  "kanto-underground-path-kanto-routes-5-6",
+  "kanto-underground-path-kanto-routes-7-8",
+  "kanto-vermilion-city",
+  "kanto-vermilion-gym",
+  "kanto-victory-road",
+  "kanto-viridian-city",
+  "kanto-viridian-forest",
+  "kanto-viridian-gym",
+];
+
+const yellow = [
+  "kanto-celadon-city",
+  "kanto-celadon-condominiums",
+  "kanto-celadon-gym",
+  "kanto-cerulean-cave",
+  "kanto-cerulean-city",
+  "kanto-cerulean-gym",
+  "kanto-cinnabar-gym",
+  "kanto-cinnabar-island",
+  "kanto-cinnabar-lab",
+  "kanto-digletts-cave",
+  "kanto-fighting-dojo",
+  "kanto-fuchsia-city",
+  "kanto-fuchsia-gym",
+  "kanto-indigo-plateau",
+  "kanto-lavender-town",
+  "kanto-mt-moon",
+  "kanto-pallet-town",
+  "kanto-pewter-city",
+  "kanto-pewter-gym",
+  "kanto-pewter-museum-of-science",
+  "kanto-pokemon-mansion",
+  "kanto-pokemon-tower",
+  "kanto-power-plant",
+  "kanto-professor-oaks-laboratory",
+  "kanto-rock-tunnel",
+  "kanto-rocket-hideout",
+  "kanto-route-1",
+  "kanto-route-10",
+  "kanto-route-11",
+  "kanto-route-12",
+  "kanto-route-13",
+  "kanto-route-14",
+  "kanto-route-15",
+  "kanto-route-16",
+  "kanto-route-17",
+  "kanto-route-18",
+  "kanto-route-19",
+  "kanto-route-2",
+  "kanto-route-20",
+  "kanto-route-21",
+  "kanto-route-22",
+  "kanto-route-23",
+  "kanto-route-24",
+  "kanto-route-25",
+  "kanto-route-3",
+  "kanto-route-4",
+  "kanto-route-5",
+  "kanto-route-6",
+  "kanto-route-7",
+  "kanto-route-8",
+  "kanto-route-9",
+  "kanto-safari-zone",
+  "kanto-saffron-city",
+  "kanto-saffron-gym",
+  "kanto-seafoam-islands",
+  "kanto-silph-co",
+  "kanto-ss-anne",
+  "kanto-underground-path-kanto-routes-5-6",
+  "kanto-underground-path-kanto-routes-7-8",
+  "kanto-vermilion-city",
+  "kanto-vermilion-gym",
+  "kanto-victory-road",
+  "kanto-viridian-city",
+  "kanto-viridian-forest",
+  "kanto-viridian-gym",
+];
+
+const letsGo = [
+  "kanto-celadon-city",
+  "kanto-celadon-gym",
+  "kanto-cerulean-cave",
+  "kanto-cerulean-city",
+  "kanto-cerulean-gym",
+  "kanto-cinnabar-gym",
+  "kanto-cinnabar-island",
+  "kanto-cinnabar-lab",
+  "kanto-digletts-cave",
+  "kanto-fighting-dojo",
+  "kanto-fuchsia-city",
+  "kanto-fuchsia-gym",
+  "kanto-indigo-plateau",
+  "kanto-lavender-town",
+  "kanto-mt-moon",
+  "kanto-pallet-town",
+  "kanto-pewter-city",
+  "kanto-pewter-gym",
+  "kanto-pokemon-mansion",
+  "kanto-pokemon-tower",
+  "kanto-power-plant",
+  "kanto-professor-oaks-laboratory",
+  "kanto-rock-tunnel",
+  "kanto-rocket-hideout",
+  "kanto-route-1",
+  "kanto-route-10",
+  "kanto-route-11",
+  "kanto-route-12",
+  "kanto-route-13",
+  "kanto-route-14",
+  "kanto-route-15",
+  "kanto-route-16",
+  "kanto-route-17",
+  "kanto-route-18",
+  "kanto-route-19",
+  "kanto-route-2",
+  "kanto-route-20",
+  "kanto-route-21",
+  "kanto-route-22",
+  "kanto-route-23",
+  "kanto-route-24",
+  "kanto-route-25",
+  "kanto-route-3",
+  "kanto-route-4",
+  "kanto-route-5",
+  "kanto-route-6",
+  "kanto-route-7",
+  "kanto-route-8",
+  "kanto-route-9",
+  "kanto-saffron-city",
+  "kanto-saffron-gym",
+  "kanto-seafoam-islands",
+  "kanto-silph-co",
+  "kanto-ss-anne",
+  "kanto-vermilion-city",
+  "kanto-vermilion-gym",
+  "kanto-victory-road",
+  "kanto-viridian-city",
+  "kanto-viridian-forest",
+  "kanto-viridian-gym",
+];
+
+describe("findRegionMap", () => {
+  it.each([
+    ["Red and Blue", redBlue],
+    ["Yellow", yellow],
+    ["Let's Go", letsGo],
+  ])("draws %s on Kanto's map", (_game, slugs) => {
+    expect(findRegionMap(slugs)).toBe(kantoMap);
+  });
+
+  it("gives no map to a story with a place off it, such as the Sevii Islands", () => {
+    expect(findRegionMap([...redBlue, "kanto-one-island-town"])).toBeNull();
+  });
+
+  it("gives no map to a story with no places", () => {
+    expect(findRegionMap([])).toBeNull();
+  });
+});
+
+describe("regionMaps", () => {
+  it.each(regionMaps.map((map) => [map.name, map] as const))(
+    "%s puts every place inside another in a drawn one",
+    (_name, map) => {
+      for (const [slug, place] of Object.entries(map.places)) {
+        if (place.kind === "inside") {
+          expect(getDrawnMapPlace(map, slug)?.slug, slug).toBe(place.inside);
+        }
+      }
+    },
+  );
+
+  it.each(regionMaps.map((map) => [map.name, map] as const))(
+    "%s keeps every place and road inside its frame",
+    (_name, map) => {
+      const [left, top, right, bottom] = map.frame;
+
+      for (const [slug, place] of Object.entries(map.places)) {
+        if (place.kind === "inside") {
+          continue;
+        }
+
+        const points = [
+          ...(place.at ? [place.at] : []),
+          ...(place.roads ?? []).flat(),
+        ];
+
+        expect(points.length, slug).toBeGreaterThan(0);
+
+        for (const [x, y] of points) {
+          expect(x > left && x < right && y > top && y < bottom, slug).toBe(
+            true,
+          );
+        }
+      }
+    },
+  );
+});

@@ -9,6 +9,11 @@ import {
   GameShelfGrid,
 } from "@/modules/reference/features/games/components/game-shelf-card";
 import { GameShelfPicker } from "@/modules/reference/features/games/components/game-shelf-picker";
+import {
+  RegionMap,
+  type RegionMapPlaceView,
+} from "@/modules/reference/features/maps/components/region-map";
+import { kantoMap } from "@/modules/reference/features/maps/data/kanto-map";
 import { MoveCategoryIcon } from "@/modules/reference/features/moves/components/move-category-icon";
 import {
   MoveRows,
@@ -915,6 +920,99 @@ const GameShelfPickerSample = () => {
   );
 };
 
+/* A journey a few towns in: what is behind you is walked, the rest is not. */
+const mapNames: Record<string, string> = {
+  "kanto-celadon-city": "Celadon City",
+  "kanto-cerulean-city": "Cerulean City",
+  "kanto-mt-moon": "Mt. Moon",
+  "kanto-pallet-town": "Pallet Town",
+  "kanto-pewter-city": "Pewter City",
+  "kanto-route-1": "Route 1",
+  "kanto-route-2": "Route 2",
+  "kanto-route-3": "Route 3",
+  "kanto-route-4": "Route 4",
+  "kanto-route-5": "Route 5",
+  "kanto-route-6": "Route 6",
+  "kanto-route-7": "Route 7",
+  "kanto-route-16": "Route 16",
+  "kanto-saffron-city": "Saffron City",
+  "kanto-vermilion-city": "Vermilion City",
+  "kanto-viridian-city": "Viridian City",
+  "kanto-viridian-forest": "Viridian Forest",
+};
+const mapWalked = new Set([
+  "kanto-cerulean-city",
+  "kanto-mt-moon",
+  "kanto-pallet-town",
+  "kanto-pewter-city",
+  "kanto-route-1",
+  "kanto-route-2",
+  "kanto-route-3",
+  "kanto-route-4",
+  "kanto-viridian-city",
+  "kanto-viridian-forest",
+]);
+const mapPlaces: RegionMapPlaceView[] = Object.entries(mapNames).map(
+  ([slug, name]) => ({ name, slug, walked: mapWalked.has(slug) }),
+);
+
+const RegionMapSample = () => {
+  const [selectedSlug, setSelectedSlug] = useState<string | null>(
+    "kanto-route-5",
+  );
+  const here = {
+    label: "you are here",
+    node: (
+      <PokemonPicture
+        alt=""
+        className="size-9"
+        imageUrl={charizard.imageUrl}
+        name={charizard.name}
+        tintSlug="fire"
+      />
+    ),
+    slug: "kanto-cerulean-city",
+  };
+
+  return (
+    <>
+      <Specimen
+        label="a journey"
+        note="Walked roads are blue, the open one red with its name, and your partner stands where you are. In less room it opens on you and drags."
+      >
+        <div className="w-full min-w-0">
+          <RegionMap
+            here={here}
+            label="Kanto map"
+            map={kantoMap}
+            onPlaceSelect={setSelectedSlug}
+            places={mapPlaces}
+            selectedSlug={selectedSlug}
+          />
+        </div>
+      </Specimen>
+      <Specimen
+        label="lit places"
+        note="Where one Pokémon is found: a soft red that fades out and back, the rest pale"
+      >
+        <div className="w-full min-w-0">
+          <RegionMap
+            here={here}
+            label="Kanto map, lit"
+            litSlugs={
+              new Set(["kanto-route-3", "kanto-route-16", "kanto-mt-moon"])
+            }
+            map={kantoMap}
+            onPlaceSelect={() => {}}
+            places={mapPlaces}
+            selectedSlug={null}
+          />
+        </div>
+      </Specimen>
+    </>
+  );
+};
+
 export const pokemonAndGamesSamples: GallerySamples = {
   "collector-card-root": { Sample: CollectorCardRootSample },
   "game-cover": { Sample: GameCoverSample },
@@ -940,6 +1038,7 @@ export const pokemonAndGamesSamples: GallerySamples = {
   "pokemon-tip": { Sample: PokemonTipSample },
   "pokemon-type-filter": { Sample: PokemonTypeFilterSample },
   "pokemon-type-icon": { Sample: PokemonTypeIconSample },
+  "region-map": { Sample: RegionMapSample },
   "pokemon-type-list": { Sample: PokemonTypeListSample },
   "pokemon-wide-card": { phoneHeight: 480, Sample: PokemonWideCardSample },
 };

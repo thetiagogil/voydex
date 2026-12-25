@@ -62,6 +62,7 @@ new code prefers the role names.
 | Action         | `action #CF342B` and `action-deep` (hover), `action-lip` (pressed), `action-soft`, `action-ink` (small eyebrows and marks), `link`, `focus`                                                                                                                                                                                                                          |
 | Meaning        | `gold`, `gold-deep`, `gold-ring`; `ok`, `warn`, `danger` families (deep, soft, line); `calm` (ink, soft); `ball`; `female` (the female symbol; male wears `calm-ink`)                                                                                                                                                                                                |
 | Band, mound    | `band #DBE7F9` (the PageBand, a step deeper than the wall); `hill`, `hill-2` (the small mound under a Pokémon in an empty state and on the 404 page; the meadow itself is gone since 2026-11-19)                                                                                                                                                                     |
+| Map            | `map-shore`, `map-hill`, `map-tree`, `map-tree-2`, `map-wave` (a region map's shore, hills, trees and waves, on land in `hill` and sea in `band`); `action-lit` (a lit road on it: the action red at about half strength)                                                                                                                                            |
 | Selection      | `select-soft`, `select-ink` (every picked row, chip and pill); `game`, `game-strong` (a game's own colour, only on marks that tell games apart)                                                                                                                                                                                                                      |
 | Corners        | Four sizes and the pill: `rounded-xs 6` (small marks), `sm 14` (inset tiles, rows), `lg 24` (stickers, tiles, cards inside a page card), `2xl 32` (page cards, sheets), `full` (every control and label). `design:check` fails on the two retired steps between them                                                                                                 |
 | Shadows        | `shadow-card` (a section's thin line) and `shadow-open` (the line and the small edge of a card you can open), both worn through `Card` alone: `design:check` fails on either typed by hand, `shadow-button` and `shadow-button-pressed` (the main button's lift), `shadow-cover`, `shadow-soft`, and `shadow-float`, `shadow-menu`, `shadow-overlay` for what floats |
@@ -399,10 +400,12 @@ once-per-visit reveals on Statistics: its title rises in, its covers fade
 up and a title's Pokémon pop in (`animate-pop-in`), once per browser tab. A reveal takes its name from
 `useFirstVisit` as `data-first-visit`, and `FirstVisitGuard` in the root
 layout keeps one the tab has seen still from first paint, so a reload never
-starts it. Lists of cards appear at once as you scroll, with no fade, the same in every list. Controls don't bounce, and nothing loops but two quiet
+starts it. Lists of cards appear at once as you scroll, with no fade, the same in every list. Controls don't bounce, and nothing loops but three quiet
 exceptions: the front page's shelf of covers drifting by
-(`animate-shelf-drift`) and a Team Planner slot wiggling while it waits to
-be swapped (`animate-wiggle`); both keep still under reduced motion. `app-base.css` honours
+(`animate-shelf-drift`), a Team Planner slot wiggling while it waits to
+be swapped (`animate-wiggle`), and the places lit on a region's map fading out
+and back while you ask for them (`animate-map-glow`), as the
+games' own Pokédex map blinks them; all keep still under reduced motion. `app-base.css` honours
 reduced motion. A page change carries the band (#67): the bars stay put,
 the band's blue eases (200ms) from the old page's band to the new one's
 height, and the old page melts into the new one (200ms, the two always adding

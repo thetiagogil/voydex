@@ -9,6 +9,10 @@ import {
   stampStepMs,
   type StampOrder,
 } from "@/modules/mainline/features/plays/shared/data/play-stamps";
+import { getPlayTeamMemberTip } from "@/modules/mainline/features/plays/shared/utils/play-team-member-display";
+import { PokemonAvatar } from "@/modules/reference/features/pokemon/components/pokemon-avatar";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { IconDisc } from "@/shared/components/labels/icon-disc";
 import { EmptyState } from "@/shared/components/surfaces/empty-state";
 import { useBottomSheetLayout } from "@/shared/hooks/use-bottom-sheet-layout";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
@@ -20,6 +24,7 @@ import {
   type StoryMatchupBattle,
   type StoryMatchupsModel,
 } from "./data/story-matchups-model";
+import { buildStoryMap } from "./data/story-map-model";
 import { buildStoryProgressModel } from "./data/story-progress-model";
 import {
   applyStoryRecordingOverrides,
@@ -37,7 +42,16 @@ import {
   StoryDetail,
   type StoryDetailTarget,
 } from "./sections/detail/story-detail";
-import { StoryPageHead } from "./sections/head/story-page-head";
+import {
+  StoryPageHead,
+  StoryViewSwitch,
+} from "./sections/head/story-page-head";
+import {
+  getStoryMapPlaceId,
+  getStoryMapStopId,
+  StoryMap,
+} from "./sections/map/story-map";
+import { useStoryView } from "./sections/map/use-story-view";
 import { StoryRoadmap } from "./sections/route/story-roadmap";
 import { getStoryRouteStopId } from "./sections/route/story-route-stop";
 import { StoryStampCardSection } from "./sections/stamps/story-stamp-card-section";
@@ -88,7 +102,9 @@ const getChapterName = (scope: StoryScope, milestone: StoryMilestone | null) =>
  * content where it sits. A stop or place opens in the detail beside the
  * route from 1024px (your next objective until you pick another), or in a
  * bottom sheet below that, with its battles inside. A game with DLC switches
- * scopes in the page head. A phone opens on your next objective with the
+ * scopes in the page head. Where the scope's region has a map (#109), List
+ * and Map switch the route for the same journey drawn where it happens, with
+ * the same detail beside it. A phone opens on your next objective with the
  * empty places folded away (its options bring them back; one with a battle,
  * a gift or a trade stays). The objective's sheet records it, as the red +
  * does from anywhere.
@@ -131,6 +147,7 @@ export const MainlinePlayProgressStory = ({
     () => groupStoryBattlesByMilestone(matchups),
     [matchups],
   );
+  const placeSlugs = useMemo(() => new Map(data.placeSlugs), [data.placeSlugs]);
   const battlesById = useMemo(
     () =>
       new Map(
@@ -168,6 +185,7 @@ export const MainlinePlayProgressStory = ({
   const isPhone = useIsMobile();
   /* A phone folds the places with nothing to do there until its options show them. */
   const [showsPlaces, setShowsPlaces] = useState(false);
+  const [storedView, setView] = useStoryView();
   /* Where focus goes once the page has drawn what a tap changed. */
   const pendingFocusId = useRef<string | null>(null);
 
@@ -228,6 +246,12 @@ export const MainlinePlayProgressStory = ({
     model.scopes.find((scope) => scope.id === activeScopeId) ??
     defaultScope ??
     null;
+  /* The scope's journey on its region's map; null where no map has all of it. */
+  const storyMap = useMemo(
+    () => (activeScope ? buildStoryMap(activeScope, placeSlugs) : null),
+    [activeScope, placeSlugs],
+  );
+  const view = storyMap ? storedView : "list";
   /*
    * A phone opens on the next objective, once, on arrival, unless Record
    * brought you here: it stays put when the objective is on the first
@@ -289,6 +313,10 @@ export const MainlinePlayProgressStory = ({
   }
 
   const scopeMilestones = getScopeMilestones(activeScope);
+  const onMap = view === "map" && storyMap !== null;
+  /* A milestone's stop or mark, whichever the open view draws. */
+  const getStopId = (milestoneId: number) =>
+    onMap ? getStoryMapStopId(milestoneId) : getStoryRouteStopId(milestoneId);
   const toTarget = (
     picked: StorySelection | null,
   ): StoryDetailTarget | null => {
@@ -343,6 +371,12 @@ export const MainlinePlayProgressStory = ({
       : noBattles;
   };
   const editorMilestone = findMilestone(editorMilestoneId);
+  /* What is marked as open: the sheet's while it is open, else the panel's. */
+  const shownTarget = usesDetailSheet
+    ? isDetailSheetOpen
+      ? sheetTarget
+      : null
+    : panelTarget;
 
   const selectMilestone = (milestone: StoryMilestone) => {
     setActiveScopeId(findScope(milestone.id)?.id ?? activeScope.id);
@@ -371,6 +405,34 @@ export const MainlinePlayProgressStory = ({
     setActiveScopeId(scopeId);
     setSelection(null);
     setIsDetailSheetOpen(false);
+  };
+
+  /* Each view opens on your next objective. */
+  const selectView = (next: "list" | "map") => {
+    setView(next);
+    setSelection(null);
+    setIsDetailSheetOpen(false);
+  };
+
+  /* The member who stands on the map where you are: the first of your team. */
+  const partner =
+    matchups?.chapters.flatMap((chapter) => chapter.battles)[0]?.members[0]
+      ?.member ?? null;
+  /* Back onto what opened the sheet: on the map, its mark, tag or place. */
+  const getSheetReturn = () => {
+    if (!onMap || !storyMap || !sheetTarget) {
+      return null;
+    }
+
+    if (sheetTarget.kind === "milestone") {
+      return document.getElementById(
+        getStoryMapStopId(sheetTarget.milestone.id),
+      );
+    }
+
+    const slug = storyMap.slugByPlaceId.get(sheetTarget.place.id);
+
+    return slug ? document.getElementById(getStoryMapPlaceId(slug)) : null;
   };
 
   const startRecordingReward = (milestoneIds: number[]) => {
@@ -437,7 +499,7 @@ export const MainlinePlayProgressStory = ({
        */
       if (!usesDetailSheet) {
         setSelection({ id: milestone.id, kind: "milestone" });
-        pendingFocusId.current = getStoryRouteStopId(milestone.id);
+        pendingFocusId.current = getStopId(milestone.id);
       }
 
       recording.recordInstant(
@@ -487,6 +549,7 @@ export const MainlinePlayProgressStory = ({
         scope={activeScope}
         scopes={model.scopes}
         showsPlaces={showsPlaces}
+        view={storyMap ? { onChange: selectView, value: view } : null}
         stamps={
           activeScope.stamps && !isPhone ? (
             <StoryStampCardSection
@@ -507,57 +570,107 @@ export const MainlinePlayProgressStory = ({
         />
       ) : null}
 
+      {/* A phone's head is one button, so its switch takes a line here. */}
+      {isPhone && storyMap ? (
+        <StoryViewSwitch fullWidth onChange={selectView} value={view} />
+      ) : null}
+
       <ListWithPanel
         list={
-          <StoryRoadmap
-            fadingMilestoneIds={fadingMilestoneIds}
-            getPlaceBattleCount={(entry) =>
-              getTargetBattles({
-                battleIds: entry.battleIds,
-                key: entry.key,
-                kind: "place",
-                note: entry.note,
-                place: entry.place,
-                toward: entry.firstPass ? entry.toward : null,
-              }).length
-            }
-            onMilestoneSelect={selectMilestone}
-            onMotionEnd={(milestoneId) => {
-              setRowStampOrder((order) => withoutMilestone(order, milestoneId));
-              setFadingMilestoneIds((ids) => {
-                const next = new Set(ids);
-                next.delete(milestoneId);
-                return next;
-              });
-            }}
-            onPlaceSelect={(entry) => {
-              setSelection({
-                battleIds: entry.battleIds,
-                firstPass: entry.firstPass,
-                key: entry.key,
-                kind: "place",
-                note: entry.note,
-                place: entry.place,
-                towardId: entry.toward.id,
-              });
-              setIsDetailSheetOpen(usesDetailSheet);
-            }}
-            opensSheet={usesDetailSheet}
-            scope={activeScope}
-            opensNextStop={isPhone}
-            showPlaces={!isPhone || showsPlaces}
-            selectedKey={
-              usesDetailSheet
-                ? isDetailSheetOpen
-                  ? getTargetKey(sheetTarget)
+          onMap ? (
+            <StoryMap
+              here={
+                partner ? (
+                  <PokemonAvatar
+                    className="size-9"
+                    decorative
+                    noTip="covered"
+                    {...getPlayTeamMemberTip(partner)}
+                  />
+                ) : (
+                  <IconDisc tone="band">
+                    <AppIcon icon={appIcons.product.location} />
+                  </IconDisc>
+                )
+              }
+              onMilestoneSelect={selectMilestone}
+              onPlaceSelect={(place, entry) => {
+                setSelection({
+                  battleIds: entry?.battleIds ?? [],
+                  firstPass: entry?.firstPass ?? false,
+                  key: entry?.key ?? `map-${place.id}`,
+                  kind: "place",
+                  note: entry?.note ?? null,
+                  place,
+                  towardId: entry?.toward.id ?? 0,
+                });
+                setIsDetailSheetOpen(usesDetailSheet);
+              }}
+              opensSheet={usesDetailSheet}
+              scope={activeScope}
+              selectedMilestoneId={
+                shownTarget?.kind === "milestone"
+                  ? shownTarget.milestone.id
                   : null
-                : getTargetKey(panelTarget)
-            }
-            stampOrder={rowStampOrder}
-            waitingMilestoneIds={waitingSet}
-          />
+              }
+              selectedPlaceId={
+                shownTarget?.kind === "place" ? shownTarget.place.id : null
+              }
+              storyMap={storyMap}
+            />
+          ) : (
+            <StoryRoadmap
+              fadingMilestoneIds={fadingMilestoneIds}
+              getPlaceBattleCount={(entry) =>
+                getTargetBattles({
+                  battleIds: entry.battleIds,
+                  key: entry.key,
+                  kind: "place",
+                  note: entry.note,
+                  place: entry.place,
+                  toward: entry.firstPass ? entry.toward : null,
+                }).length
+              }
+              onMilestoneSelect={selectMilestone}
+              onMotionEnd={(milestoneId) => {
+                setRowStampOrder((order) =>
+                  withoutMilestone(order, milestoneId),
+                );
+                setFadingMilestoneIds((ids) => {
+                  const next = new Set(ids);
+                  next.delete(milestoneId);
+                  return next;
+                });
+              }}
+              onPlaceSelect={(entry) => {
+                setSelection({
+                  battleIds: entry.battleIds,
+                  firstPass: entry.firstPass,
+                  key: entry.key,
+                  kind: "place",
+                  note: entry.note,
+                  place: entry.place,
+                  towardId: entry.toward.id,
+                });
+                setIsDetailSheetOpen(usesDetailSheet);
+              }}
+              opensSheet={usesDetailSheet}
+              scope={activeScope}
+              opensNextStop={isPhone}
+              showPlaces={!isPhone || showsPlaces}
+              selectedKey={
+                usesDetailSheet
+                  ? isDetailSheetOpen
+                    ? getTargetKey(sheetTarget)
+                    : null
+                  : getTargetKey(panelTarget)
+              }
+              stampOrder={rowStampOrder}
+              waitingMilestoneIds={waitingSet}
+            />
+          )
         }
-        listWidth="route"
+        listWidth={onMap ? "map" : "route"}
         panel={
           usesDetailSheet ? null : (
             <StoryDetail
@@ -590,6 +703,7 @@ export const MainlinePlayProgressStory = ({
         layout="sheet"
         onAction={openEditor}
         onOpenChange={setIsDetailSheetOpen}
+        returnTo={onMap ? getSheetReturn : undefined}
         open={isDetailSheetOpen && usesDetailSheet}
         returnsFocus={!isEditorOpen}
         scope={activeScope}

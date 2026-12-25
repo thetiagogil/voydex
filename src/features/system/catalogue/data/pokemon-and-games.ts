@@ -300,6 +300,21 @@ export const pokemonAndGames: CatalogueFamily = {
       never: ["A Pokémon tip built per screen"],
     },
     {
+      id: "region-map",
+      level: "special",
+      job: "A region's map with a journey on it",
+      names: ["RegionMap"],
+      options: [
+        "Walked roads blue, tunnels dotted, the open place red with its name",
+        "`marks` on a town in a white pill, `tags` for what is inside it",
+        "`litSlugs` lights places in a soft red that fades out and back",
+        "`here` stands a picture over where you are",
+      ],
+      phone:
+        "Never drawn smaller than 640px wide: in less room it opens centred on `here`, drags, and a round button comes back to it.",
+      never: ["A map drawn per screen", "A game's own map image"],
+    },
+    {
       id: "move-tip",
       level: "special",
       job: "A move's tip",

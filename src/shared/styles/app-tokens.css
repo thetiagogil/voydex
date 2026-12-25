@@ -108,6 +108,18 @@
   --hill: #dbe9d4;
   --hill-2: #cddfc4;
   /*
+   * A region's map (Story's Map view): the land is the mound's green, the
+   * sea the band's blue. These are the shore round the land, the hills and
+   * trees on it and the waves off it.
+   */
+  --map-shore: #c9daf5;
+  --map-hill: #b9cfae;
+  --map-tree: #a9cb9b;
+  --map-tree-2: #b7d5aa;
+  --map-wave: #a9c4ec;
+  /* A lit road on it (where a Pokémon is found): the action red, softer. */
+  --action-lit: color-mix(in oklab, var(--action) 55%, #fff);
+  /*
    * The band that opens every page: the blue of a Pokémon Center's windows,
    * under the top bar and the page's head. A clear step deeper than the wall
    * (and its dots), so the two never blur into one, yet calm on a tall band.
@@ -290,6 +302,12 @@
   --color-avatar-ink: var(--avatar-ink);
   --color-hill: var(--hill);
   --color-hill-2: var(--hill-2);
+  --color-map-shore: var(--map-shore);
+  --color-map-hill: var(--map-hill);
+  --color-map-tree: var(--map-tree);
+  --color-map-tree-2: var(--map-tree-2);
+  --color-map-wave: var(--map-wave);
+  --color-action-lit: var(--action-lit);
   --color-band: var(--band-fill);
   --color-band-deep: var(--band-deep);
   --color-game: var(--game);
