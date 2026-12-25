@@ -13,8 +13,8 @@ export type MapLabelSide = "above" | "below" | "right";
 
 /*
  * How a place is drawn. A `town` is a white pill that holds what happens
- * there, and may own the streets through it (Saffron City's two gates
- * roads). A `spot` is a small dot (a cave, a building out of town), with a
+ * there, with no streets of its own: a route runs to its dot, so no route
+ * looks cut short. A `spot` is a small dot (a cave, a building out of town), with a
  * road of its own when one leads only to it. A `route` is a road you walk,
  * and `at` is where its mark stands when something happens on it (Bill's
  * cottage on Route 25). A `tunnel` runs under the ground and is drawn as
@@ -28,8 +28,7 @@ export type RegionMapPlace =
       kind: "town";
       label?: MapLabelSide;
       name: string;
-      roads?: MapRoad[];
-      tagAt?: never;
+      roads?: never;
       tagSide?: never;
     }
   | {
@@ -38,7 +37,6 @@ export type RegionMapPlace =
       label?: MapLabelSide;
       name: string;
       roads?: MapRoad[];
-      tagAt?: never;
       tagSide?: never;
     }
   | {
@@ -48,10 +46,9 @@ export type RegionMapPlace =
       name: string;
       roads: MapRoad[];
       /*
-       * Where its name tag points and which side of a road running down it
-       * stands on, when the middle and the right would cover a town's name.
+       * The side of a road running down that its name tag stands on, when
+       * the right would cover a town's name.
        */
-      tagAt?: MapPoint;
       tagSide?: "left";
     }
   | {
@@ -60,7 +57,6 @@ export type RegionMapPlace =
       label?: never;
       name: string;
       roads: MapRoad[];
-      tagAt?: never;
       tagSide?: never;
     }
   | { inside: string; kind: "inside" };

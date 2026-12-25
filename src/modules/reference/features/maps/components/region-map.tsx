@@ -879,7 +879,7 @@ export const RegionMap = ({
                         ? "bg-action text-white"
                         : "bg-surface text-link inset-ring-action/25 inset-ring",
                     )}
-                    style={toSheetShare(map, place.tagAt ?? anchor.at)}
+                    style={toSheetShare(map, anchor.at)}
                   >
                     {view.name}
                   </span>

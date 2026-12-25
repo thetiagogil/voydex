@@ -358,7 +358,6 @@ export const joinMapDrawings = (
           ...place,
           ...(place.at ? { at: move(place.at) } : {}),
           ...(place.roads ? { roads: place.roads.map(moveRoad) } : {}),
-          ...(place.tagAt ? { tagAt: move(place.tagAt) } : {}),
         } as RegionMapPlace);
 
   return {

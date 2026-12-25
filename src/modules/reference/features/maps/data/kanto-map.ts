@@ -14,12 +14,6 @@ const fuchsia: MapPoint = [11.18, 9.23];
 const cinnabar: MapPoint = [3.17, 11.2];
 const indigo: MapPoint = [-0.15, -0.1];
 
-/* Saffron City's four gates, where its streets end and the routes begin. */
-const saffronNorth: MapPoint = [13.17, 1.9];
-const saffronSouth: MapPoint = [13.17, 5.0];
-const saffronWest: MapPoint = [11.4, 3.25];
-const saffronEast: MapPoint = [15.3, 3.25];
-
 /*
  * Kanto, as Red, Blue, Yellow and the Let's Go games walk it. Towns and
  * routes sit on the squares of the game's own region map, and the coast is
@@ -131,18 +125,17 @@ export const kantoMap: RegionMap = {
     "kanto-route-5": {
       kind: "route",
       name: "Route 5",
-      roads: [[cerulean, saffronNorth]],
-      tagAt: saffronNorth,
+      roads: [[cerulean, saffron]],
     },
+    /* The Underground Paths run under their routes, so each is in the one you enter it from. */
     "kanto-underground-path-kanto-routes-5-6": {
-      kind: "tunnel",
-      name: "Underground Path (Kanto Routes 5-6)",
-      roads: [[saffronNorth, saffronSouth]],
+      inside: "kanto-route-5",
+      kind: "inside",
     },
     "kanto-route-6": {
       kind: "route",
       name: "Route 6",
-      roads: [[saffronSouth, vermilion]],
+      roads: [[saffron, vermilion]],
       tagSide: "left",
     },
     "kanto-vermilion-city": {
@@ -205,27 +198,18 @@ export const kantoMap: RegionMap = {
     "kanto-route-8": {
       kind: "route",
       name: "Route 8",
-      roads: [[saffronEast, lavender]],
+      roads: [[saffron, lavender]],
     },
     "kanto-underground-path-kanto-routes-7-8": {
-      kind: "tunnel",
-      name: "Underground Path (Kanto Routes 7-8)",
-      roads: [[saffronWest, saffronEast]],
+      inside: "kanto-route-8",
+      kind: "inside",
     },
     "kanto-route-7": {
       kind: "route",
       name: "Route 7",
-      roads: [[celadon, saffronWest]],
+      roads: [[celadon, saffron]],
     },
-    "kanto-saffron-city": {
-      at: saffron,
-      kind: "town",
-      name: "Saffron City",
-      roads: [
-        [saffronNorth, saffronSouth],
-        [saffronWest, saffronEast],
-      ],
-    },
+    "kanto-saffron-city": { at: saffron, kind: "town", name: "Saffron City" },
     "kanto-saffron-gym": { inside: "kanto-saffron-city", kind: "inside" },
     "kanto-silph-co": { inside: "kanto-saffron-city", kind: "inside" },
     "kanto-fighting-dojo": { inside: "kanto-saffron-city", kind: "inside" },

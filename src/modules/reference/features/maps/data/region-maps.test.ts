@@ -390,6 +390,26 @@ describe("findVersionGroupRegionMap", () => {
     ).toEqual(newBark.kind === "town" && newBark.at);
   });
 
+  /* Each stopped at a gate short of the city, and read as two routes. */
+  it.each([
+    ["kanto-route-5", "kanto-cerulean-city"],
+    ["kanto-route-6", "kanto-vermilion-city"],
+    ["kanto-route-7", "kanto-celadon-city"],
+    ["kanto-route-8", "kanto-lavender-town"],
+  ])("runs %s whole, from Saffron City to %s", (route, town) => {
+    const dot = (slug: string) => {
+      const town = kantoMap.places[slug];
+
+      return town?.kind === "town" ? town.at : undefined;
+    };
+    const place = kantoMap.places[route];
+    const road = place?.kind === "route" ? place.roads[0] : undefined;
+
+    expect([road?.[0], road?.at(-1)]).toEqual(
+      expect.arrayContaining([dot("kanto-saffron-city"), dot(town)]),
+    );
+  });
+
   it("gives no map to a game Kanto's map lacks places of", () => {
     expect(findVersionGroupRegionMap("frlg")).toBeNull();
   });
@@ -458,6 +478,42 @@ describe("regionMaps", () => {
         sheet.width / sheet.height,
         2,
       );
+    },
+  );
+
+  /* A route in pieces reads as two routes (Route 8 stopped short of Saffron City). */
+  it.each(pages)(
+    "%s draws each route as one road, in pieces only where a tunnel joins them",
+    (_name, map) => {
+      const places = Object.entries(map.places);
+      const tunnelPoints = new Set(
+        places.flatMap(([, place]) =>
+          place.kind === "tunnel" ? place.roads.flat().map(String) : [],
+        ),
+      );
+
+      for (const [slug, place] of places) {
+        if (place.kind !== "route" || place.roads.length < 2) {
+          continue;
+        }
+
+        for (const road of place.roads) {
+          const others = new Set(
+            place.roads
+              .filter((other) => other !== road)
+              .flat()
+              .map(String),
+          );
+
+          expect(
+            road.some(
+              (point) =>
+                others.has(String(point)) || tunnelPoints.has(String(point)),
+            ),
+            slug,
+          ).toBe(true);
+        }
+      }
     },
   );
 
