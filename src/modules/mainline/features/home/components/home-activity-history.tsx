@@ -14,7 +14,7 @@ import {
   getHomeActivityMonthLabels,
   type HomeActivityDay,
 } from "@/modules/mainline/features/home/data/home-activity-model";
-import type { HomeActivity } from "@/modules/mainline/features/home/types";
+import type { HomeProfile } from "@/modules/mainline/features/home/types";
 import { useViewerClock } from "@/modules/mainline/features/plays/shared/client/use-viewer-clock";
 import {
   ActivitySquare,
@@ -38,12 +38,14 @@ const describeDay = (day: HomeActivityDay) =>
  * The line under the grid always sums the weeks up.
  */
 export const HomeActivityHistory = ({
-  activity,
+  contextByPlayId,
+  moments,
 }: {
-  activity: HomeActivity;
+  contextByPlayId: HomeProfile["contextByPlayId"];
+  moments: HomeProfile["activityMoments"];
 }) => {
   const { timeZone } = useViewerClock();
-  const weeks = buildHomeActivityWeeks(activity.moments, timeZone);
+  const weeks = buildHomeActivityWeeks(moments, timeZone);
   /* The day the sheet shows, kept while it closes. */
   const [sheetDay, setSheetDay] = useState<HomeActivityDay | null>(null);
   const [sheetOpen, setSheetOpen] = useState(false);
@@ -90,7 +92,7 @@ export const HomeActivityHistory = ({
                 pinOnPress={false}
                 content={
                   <HomeActivityDayTip
-                    contextByPlayId={activity.contextByPlayId}
+                    contextByPlayId={contextByPlayId}
                     day={day}
                   />
                 }
@@ -135,7 +137,7 @@ export const HomeActivityHistory = ({
         </p>
       </div>
       <HomeActivityDaySheet
-        contextByPlayId={activity.contextByPlayId}
+        contextByPlayId={contextByPlayId}
         day={findHomeActivitySheetDay(activeDays, sheetDay)}
         finalFocus={opener}
         open={sheetOpen}

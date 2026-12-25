@@ -41,7 +41,7 @@ const moments = [
 
 const render = (given: HomeMoment[]) =>
   renderToStaticMarkup(
-    <HomeActivityHistory activity={{ contextByPlayId: {}, moments: given }} />,
+    <HomeActivityHistory contextByPlayId={{}} moments={given} />,
   );
 
 const daysOf = (markup: string) =>

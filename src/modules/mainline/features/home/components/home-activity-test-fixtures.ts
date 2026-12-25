@@ -1,7 +1,7 @@
 import type { HomeActivityDay } from "@/modules/mainline/features/home/data/home-activity-model";
 import type {
-  HomeActivity,
   HomeMoment,
+  HomeProfile,
 } from "@/modules/mainline/features/home/types";
 import type { MainlinePlayTimelineEvent } from "@/modules/mainline/features/plays/shared/types";
 
@@ -85,4 +85,4 @@ export const contextByPlayId = {
     trophyMilestoneIds: [],
     typeSlugsByFormId: [[25, ["electric"]]],
   },
-} satisfies HomeActivity["contextByPlayId"];
+} satisfies HomeProfile["contextByPlayId"];
