@@ -149,6 +149,7 @@ import {
   Venus,
   Warehouse,
   Waves,
+  Wheat,
   WifiOff,
   Wind,
   X,
@@ -285,6 +286,8 @@ export const appIcons = {
     volcano: Flame,
     weather: CloudSun,
     well: Droplets,
+    /* Open land where Pokémon roam: fields, plains, a wild area. */
+    wilds: Wheat,
     wind: Wind,
   },
   /* A move's kind, in the colours players know (`MoveCategoryIcon`). */

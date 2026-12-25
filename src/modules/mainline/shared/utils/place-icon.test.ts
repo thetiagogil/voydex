@@ -20,6 +20,10 @@ describe("getPlaceIcon", () => {
     ["Pokémon Mansion", appIcons.places.mansion],
     ["Lake of Rage", appIcons.places.lake],
     ["Sea Route 19", appIcons.places.lake],
+    ["Indigo Plateau", appIcons.places.tournament],
+    ["Silph Co.", appIcons.places.city],
+    ["Hammerlocke", appIcons.places.city],
+    ["Rolling Fields", appIcons.places.wilds],
   ])("gives %s the mark of its kind", (name, icon) => {
     expect(getPlaceIcon(name)).toBe(icon);
   });
@@ -31,6 +35,6 @@ describe("getPlaceIcon", () => {
   });
 
   it("gives a pin to a place whose kind the name doesn't say", () => {
-    expect(getPlaceIcon("Indigo Plateau")).toBe(appIcons.product.location);
+    expect(getPlaceIcon("Meetup Spot")).toBe(appIcons.product.location);
   });
 });
