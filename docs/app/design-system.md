@@ -433,8 +433,9 @@ moving. Settings' Motion is Full or None: None sets
 transition; Full leaves it off and still keeps still for a device that asks
 for reduced motion. Scripted scrolls ask `isMotionReduced` /
 `getScrollBehavior` (`src/shared/utils/motion.ts`). Tailwind's `motion-reduce:`
-and `motion-safe:` classes follow the device alone until the redesign pass, so
-None does not reach them yet.
+and `motion-safe:` classes follow the setting and the device alike
+(`src/app/globals.css`). A rise on hover is always `motion-safe:`: stilling
+its transition alone would leave a jump.
 
 Whatever lifts carries everything on it: a card's badges, its lock, its ⋯
 menu and its corner bubbles sit inside the element that moves, never as an

@@ -109,7 +109,7 @@ export const PokemonCard = ({
         (primaryType?.slug as PokemonTypeSlug | undefined) ?? null,
       )}
       className={cn(
-        "relative flex h-full min-w-0 flex-col items-center rounded-lg text-center transition-transform duration-150 hover:-translate-y-0.75",
+        "relative flex h-full min-w-0 flex-col items-center rounded-lg text-center transition-transform duration-150 motion-safe:hover:-translate-y-0.75",
         picked ? "sticker sticker-type-band" : "plain-card",
         paddingClassNames[size][picked ? "picked" : "plain"],
         className,

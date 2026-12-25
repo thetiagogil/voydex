@@ -43,7 +43,7 @@ const PickableStamp = ({
       onAnimationEnd={() => setIsPopping(false)}
       className={cn(
         /* A stamp keeps its size where its column is wider than it. */
-        "focus-ring ease-hop flex w-full flex-col transition-transform duration-200 hover:-translate-y-1",
+        "focus-ring ease-hop flex w-full flex-col transition-transform duration-200 motion-safe:hover:-translate-y-1",
         /*
          * Drawn a little inside its tap, so rims never touch. Each is a whole
          * tap: on a phone it reaches 3px round it, into the gap, so six across
