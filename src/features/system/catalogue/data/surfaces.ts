@@ -185,7 +185,12 @@ export const surfaces: CatalogueFamily = {
         "TableCell",
         "TableCaption",
       ],
-      options: ["Quiet heads, a hairline between rows"],
+      options: [
+        "Its titles on a 40px strip with round ends, a hairline between rows",
+        "A short value (a figure, an icon) centred under its title",
+        "`narrow` `hide` on a head and its cells: the column leaves under 380px",
+        "Inside a padded card, never edge to edge: the strip needs the white around it",
+      ],
       phone: "Scrolls sideways where it is too wide. Nothing else changes.",
       never: ["A raw `table`"],
     },
