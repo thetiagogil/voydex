@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, type ComponentProps } from "react";
+import { useEffect, useId, type ComponentProps } from "react";
 
 import { SegmentedControl } from "@/shared/components/choices/segmented-control";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
@@ -12,6 +12,7 @@ import { isMotionReduced } from "@/shared/utils/motion";
 import {
   useBattleReplay,
   type BattleReplayControls,
+  type ReplayButton,
   type ReplayPick,
 } from "../../client/use-battle-replay";
 import type { StoryFight } from "../../data/story-battle-reading";
@@ -20,7 +21,11 @@ import {
   getReplayEnding,
   getReplayNames,
 } from "../../data/story-battle-replay";
-import { StoryBattleField, StoryBattleFlow } from "./story-battle-stage";
+import {
+  StoryBattleField,
+  StoryBattleFlow,
+  StoryBattleStatus,
+} from "./story-battle-stage";
 
 /* Everyone, or one of yours against one of theirs. */
 const ReplayChoice = ({
@@ -133,45 +138,52 @@ export const BattleReplayBody = ({
     );
   }
 
-  if (index === 0 && pane === "battle") {
-    return (
-      <div className="grid gap-1 text-center text-balance">
-        {showsChance ? (
-          <p className="text-ink copy-strong">
-            {getReplayMeta(battle, opponentName)}
-          </p>
-        ) : null}
-        <p className="text-ink-2 copy-body">
-          Each battle has its own luck, like in the game. Watch it again and it
-          can go differently.
-        </p>
-      </div>
-    );
-  }
+  /* One on one each side already goes by its Pokémon's name. */
+  const loneOf = (side: "theirs" | "yours") =>
+    battle.pick ? null : replay.fighters[side][0].side.pokemon.label;
+  const ending = isAtEnd
+    ? getReplayEnding(replay.score, replay.steps[lastIndex], {
+        their: {
+          count: replay.fighters.theirs.length,
+          name: names.their,
+          pokemon: loneOf("theirs"),
+        },
+        your: {
+          count: replay.fighters.yours.length,
+          name: names.your,
+          pokemon: loneOf("yours"),
+        },
+      })
+    : null;
 
   return (
-    <StoryBattleFlow
-      /* The history opens at the step you were on. */
-      key={pane}
-      battle={battle}
-      ending={
-        isAtEnd
-          ? getReplayEnding(replay.score, replay.steps[lastIndex], {
-              theirCount: replay.fighters.theirs.length,
-              theirName: names.their,
-              yourCount: replay.fighters.yours.length,
-              yourName: names.your,
-            })
-          : null
-      }
-      replay={replay}
-      turnWord={getTurnWord(fight)}
-    />
+    <>
+      <StoryBattleStatus battle={battle} ending={ending} replay={replay} />
+      {index === 0 && pane === "battle" ? (
+        <div className="grid gap-1 text-center text-balance">
+          {showsChance ? (
+            <p className="text-ink copy-strong">
+              {getReplayMeta(battle, opponentName)}
+            </p>
+          ) : null}
+          <p className="text-ink-2 copy-body">
+            Each battle has its own luck, like in the game. Watch it again and
+            it can go differently.
+          </p>
+        </div>
+      ) : (
+        <StoryBattleFlow
+          /* The history opens at the step you were on. */
+          key={pane}
+          battle={battle}
+          ending={ending}
+          replay={replay}
+          turnWord={getTurnWord(fight)}
+        />
+      )}
+    </>
   );
 };
-
-/* The buttons the keyboard can be handed on to. */
-type ReplayButton = "back" | "main" | "next" | "start" | "turn";
 
 /*
  * For the foot of what holds the battle: the button that starts it, then
@@ -184,6 +196,7 @@ export const BattleReplayActions = ({
   battle: {
     fight,
     goTo,
+    handOn,
     index,
     isAtEnd,
     isPlaying,
@@ -194,20 +207,19 @@ export const BattleReplayActions = ({
     replay,
     showBattle,
     showHistory,
+    takeHandOn,
     watchAgain,
   },
 }: {
   battle: BattleReplayControls;
 }) => {
   const id = useId();
-  const focusTarget = useRef<ReplayButton | null>(null);
 
   useEffect(() => {
-    const target = focusTarget.current;
+    const button = takeHandOn();
 
-    if (target) {
-      focusTarget.current = null;
-      document.getElementById(`${id}-${target}`)?.focus();
+    if (button) {
+      document.getElementById(`${id}-${button}`)?.focus();
     }
   });
 
@@ -215,8 +227,8 @@ export const BattleReplayActions = ({
     return null;
   }
 
-  const handOn = (button: ReplayButton | null, act: () => void) => {
-    focusTarget.current = button;
+  const press = (button: ReplayButton | null, act: () => void) => {
+    handOn(button);
     act();
   };
   const isStill = isMotionReduced();
@@ -229,7 +241,10 @@ export const BattleReplayActions = ({
           className="flex-1"
           /* Where the page keeps still, you step through it. */
           onClick={() =>
-            isStill ? handOn("next", () => goTo(1)) : handOn("main", play)
+            isStill
+              ? /* A battle of one step ends on it, where only "Watch again" is left. */
+                press(lastIndex === 1 ? "main" : "next", () => goTo(1))
+              : press("main", play)
           }
         >
           <AppIcon icon={appIcons.actions.play} data-icon="inline-start" />
@@ -237,7 +252,7 @@ export const BattleReplayActions = ({
         </Button>
         <Button
           variant="secondary"
-          onClick={() => handOn("main", () => goTo(lastIndex))}
+          onClick={() => press("main", () => goTo(lastIndex))}
         >
           <AppIcon icon={appIcons.actions.skipToEnd} data-icon="inline-start" />
           Skip to the end
@@ -252,7 +267,7 @@ export const BattleReplayActions = ({
         id={`${id}-back`}
         variant="secondary"
         className="mr-auto"
-        onClick={() => handOn("turn", showBattle)}
+        onClick={() => press("turn", showBattle)}
       >
         <AppIcon icon={appIcons.actions.back} data-icon="inline-start" />
         Back to the battle
@@ -269,7 +284,7 @@ export const BattleReplayActions = ({
         variant="secondary"
         className="mr-auto tabular-nums"
         aria-label={`${turn}, see the full history`}
-        onClick={() => handOn("back", showHistory)}
+        onClick={() => press("back", showHistory)}
       >
         <AppIcon icon={appIcons.product.details} data-icon="inline-start" />
         {turn}
@@ -279,7 +294,7 @@ export const BattleReplayActions = ({
         size="icon"
         aria-label="Previous step"
         onClick={() =>
-          handOn(index === 1 ? "start" : null, () => goTo(index - 1))
+          press(index === 1 ? "start" : null, () => goTo(index - 1))
         }
       >
         <AppIcon icon={appIcons.actions.previous} />
@@ -290,7 +305,7 @@ export const BattleReplayActions = ({
           variant="secondary"
           size="icon"
           aria-label="Watch again"
-          onClick={() => handOn("start", watchAgain)}
+          onClick={() => press("start", watchAgain)}
         >
           <AppIcon icon={appIcons.actions.retry} />
         </Button>
@@ -314,7 +329,7 @@ export const BattleReplayActions = ({
         disabled={isAtEnd}
         /* At the end it switches off, so the keyboard moves to "Watch again". */
         onClick={() =>
-          handOn(index + 1 === lastIndex ? "main" : null, () => goTo(index + 1))
+          press(index + 1 === lastIndex ? "main" : null, () => goTo(index + 1))
         }
       >
         <AppIcon icon={appIcons.actions.next} />
@@ -324,7 +339,7 @@ export const BattleReplayActions = ({
         size="icon"
         aria-label="Skip to the end"
         disabled={isAtEnd}
-        onClick={() => handOn("main", () => goTo(lastIndex))}
+        onClick={() => press("main", () => goTo(lastIndex))}
       >
         <AppIcon icon={appIcons.actions.skipToEnd} />
       </Button>

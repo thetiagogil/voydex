@@ -319,8 +319,8 @@ rolls, critical hits, misses, whether paralysis holds), drawn when it opens, whe
 who fights and on "Watch again", so no two play out the same and an unlikely one
 can go against the win chance. The win chance stays the same: it comes from many battles, and
 stands under the title, or in the sheet before the battle starts, to the
-nearest 5% ("You win about 70% of the time"), or as "almost every time" and
-"almost never" at 95% and 5%. "One on one" plays any one of yours against any one of theirs from full HP instead, each picked by its picture in the row under its side. Once started it plays by itself, with
+nearest 5% ("You win about 70% of the time"), or as "nearly always" and
+"rarely" from 90% and 10%, where the estimate stops early and can't put a number on it. "One on one" plays any one of yours against any one of theirs from full HP instead, each picked by its picture in the row under its side. Once started it plays by itself, with
 pause, a step back and forward, skip and watch again. Where the page keeps
 still (Motion None, or the device's reduced motion) it doesn't, and you step
 through it. A status move says what it changed ("Comet's Attack rises

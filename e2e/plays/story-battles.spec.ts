@@ -336,7 +336,7 @@ test.describe("Story battles", () => {
       .filter({ has: page.getByRole("heading", { name: "Against Brock" }) });
 
     /* It opens with the win chance and waits for you to start it. */
-    await expect(replay).toContainText("You win almost every time");
+    await expect(replay).toContainText("You nearly always win");
     const start = replay.getByRole("button", { name: "Start the battle" });
     await expect(start).toBeVisible();
     await expect(replay).not.toContainText("Turn 1");
@@ -355,7 +355,14 @@ test.describe("Story battles", () => {
       /Squirtle uses Water move\s*4×\s*Onix\s*−\d+% HP/,
     );
     await expect(replay).toContainText("Onix faints.");
-    await expect(replay).toContainText(/You win with \d+% of its HP left\./);
+    await expect(replay).toContainText(
+      /You win\. Squirtle has \d+% of its HP left\./,
+    );
+    /* A screen reader hears the step you land on and the ending, not every step skipped. */
+    const heard = replay.locator('[role="status"].sr-only');
+    await expect(heard).toContainText("Onix faints.");
+    await expect(heard).toContainText(/You win\. Squirtle has/);
+    await expect(heard).not.toContainText("Geodude faints.");
     await expect(
       replay.getByRole("meter", { name: "Onix's HP" }),
     ).toHaveAttribute("aria-valuetext", "0%");
@@ -377,6 +384,10 @@ test.describe("Story battles", () => {
     ).toBeHidden();
     await expectAccessible(page);
     await replay.getByRole("button", { name: /Geodude faints/ }).click();
+    /* Back at the battle, the keyboard is on the turn that opens the history again. */
+    await expect(
+      replay.getByRole("button", { name: /see the full history$/ }),
+    ).toBeFocused();
     await expect(
       replay.getByRole("meter", { name: "Geodude's HP" }),
     ).toHaveAttribute("aria-valuetext", "0%");
@@ -407,7 +418,7 @@ test.describe("Story battles", () => {
     await expect(
       replay.getByRole("meter", { name: "Onix's HP" }),
     ).toHaveAttribute("aria-valuetext", "100%");
-    await expect(replay).toContainText("Squirtle wins almost every time");
+    await expect(replay).toContainText("Squirtle nearly always wins");
     await expectAccessible(page);
 
     /* The way out goes back to the report, on the button that opened it. */
@@ -493,6 +504,11 @@ test.describe("Story battles", () => {
     await expect(button("Watch again")).toBeFocused();
     await page.keyboard.press("Enter");
     await expect(button("Start the battle")).toBeFocused();
+
+    /* As it closes it still shows the battle, not a spinner in its place. */
+    await page.keyboard.press("Escape");
+    expect(await replay.locator('[data-slot="spinner"]').count()).toBe(0);
+    await expect(replay).toBeHidden();
   });
 
   test("switches between the teams a rival could bring while your starter isn't recorded", async ({
