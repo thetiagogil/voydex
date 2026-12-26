@@ -21,6 +21,8 @@ const stubPage = ({ placeTop = 3000, reduced = false, scrollTop = 0 } = {}) => {
     focus: vi.fn(() => {
       document_.activeElement = place;
     }),
+    id: "moves",
+    isConnected: true,
     parentElement: null,
     scrollIntoView: vi.fn(() => {
       page.scrollTop = place.top;
@@ -103,6 +105,16 @@ describe("glideTo", () => {
     expect(page.scrollTop).toBe(1400);
   });
 
+  it("goes on to the place the click drew in its stead", () => {
+    const { frameAt, page, place } = stubPage({ placeTop: 1000 });
+    const old = { ...place, isConnected: false, scrollIntoView: vi.fn() };
+
+    glideTo(old as unknown as HTMLElement);
+    frameAt(0);
+    frameAt(glideMs);
+    expect(page.scrollTop).toBe(1000);
+  });
+
   it("goes at once when motion is reduced", () => {
     const { frames, page, target } = stubPage({ reduced: true });
 
@@ -111,7 +123,7 @@ describe("glideTo", () => {
     expect(frames).toHaveLength(0);
   });
 
-  it("stops where it is when you scroll, but not when you type", () => {
+  it("arrives at once when you type, so it never fights the field", () => {
     const { frameAt, frames, listeners, page, target } = stubPage();
 
     glideTo(target);
@@ -119,6 +131,18 @@ describe("glideTo", () => {
     frameAt(glideMs / 2);
     listeners.get("keydown")?.({ key: "c" });
     expect(frames).toHaveLength(1);
+
+    listeners.get("input")?.({});
+    expect(frames).toHaveLength(0);
+    expect(page.scrollTop).toBe(3000);
+  });
+
+  it("stops where it is when you scroll", () => {
+    const { frameAt, frames, listeners, page, target } = stubPage();
+
+    glideTo(target);
+    frameAt(0);
+    frameAt(glideMs / 2);
 
     listeners.get("wheel")?.({});
     expect(frames).toHaveLength(0);

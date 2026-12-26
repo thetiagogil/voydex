@@ -40,14 +40,22 @@ const getScrollers = (target: Element): Element[] => {
  * you went, and goes at once when motion is reduced. It ends where
  * `scrollIntoView` ends, clear of the bars (the page's scroll padding), and
  * asks for that place again on every frame, so a row that opens on the way
- * doesn't throw it off. Your own scroll stops it. Arriving on a page is not a
+ * doesn't throw it off. Your own scroll stops it, and typing (⌘K, then a name)
+ * ends it there at once. Arriving on a page is not a
  * glide: that uses `scrollIntoView`.
  */
 export const glideTo = (
   target: Element,
   options: Pick<ScrollIntoViewOptions, "block"> = { block: "start" },
 ) => {
-  const land = () => target.scrollIntoView({ ...options, behavior: "instant" });
+  /* The click can redraw the place: its id then names the new one. */
+  const land = () => {
+    const place = target.isConnected
+      ? target
+      : document.getElementById(target.id);
+
+    place?.scrollIntoView({ ...options, behavior: "instant" });
+  };
 
   stopGlide?.();
 
@@ -69,22 +77,28 @@ export const glideTo = (
     window.removeEventListener("wheel", stop);
     window.removeEventListener("pointerdown", stop, true);
     window.removeEventListener("keydown", stopOnKey, true);
+    window.removeEventListener("input", arrive, true);
     stopGlide = undefined;
   };
   const stopOnKey = (event: KeyboardEvent) => {
     if (takeOverKeys.has(event.key)) stop();
+  };
+  /* The browser shows the field you type in, so there is no way left to show. */
+  const arrive = () => {
+    stop();
+    land();
   };
   const step = (now: number) => {
     startedAt ??= now;
 
     const time = Math.min((now - startedAt) / glideMs, 1);
 
-    land();
-
     if (time === 1) {
-      stop();
+      arrive();
       return;
     }
+
+    land();
 
     /* Slow, fast, slow: the share of the way covered so far. */
     const share = (1 - Math.cos(Math.PI * time)) / 2;
@@ -104,6 +118,7 @@ export const glideTo = (
   window.addEventListener("wheel", stop, { passive: true });
   window.addEventListener("pointerdown", stop, true);
   window.addEventListener("keydown", stopOnKey, true);
+  window.addEventListener("input", arrive, true);
   frame = requestAnimationFrame(step);
 };
 

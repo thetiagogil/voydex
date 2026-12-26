@@ -435,7 +435,8 @@ for reduced motion. Every move to a place on the page you are on glides
 there in 0.3 seconds, however far, so you see where you went: a link to a
 place (`#moves`) does it by itself, and a button calls `glideTo`
 (`src/shared/utils/glide.ts`). Your own scroll stops it, and it is instant
-when motion is reduced. Arriving on a page, or swapping what a page shows,
+when motion is reduced. The first tour goes to each step at once, because its
+card moves with what it points at. Arriving on a page, or swapping what a page shows,
 starts in place at once. A row that scrolls sideways asks
 `getScrollBehavior` (`src/shared/utils/motion.ts`). Tailwind's `motion-reduce:`
 and `motion-safe:` classes follow the device alone until the redesign pass, so
