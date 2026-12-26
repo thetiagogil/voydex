@@ -21,6 +21,8 @@ VALUES
   (141, 7, 12, 80, 100, 10, 0, 'physical', 'Restores the user''s HP by half of the damage dealt.'),
   -- Swagger Generation VII
   (207, 7, 1, NULL, 85, 15, 0, 'status', 'Confuses the target but raises its Attack by two stages.'),
+  -- Sheer Cold Generation VII
+  (329, 7, 6, NULL, 30, 5, 0, 'special', 'Knocks out the target in one hit if it lands. Fails on a higher-level target or an Ice type.'),
   -- Sucker Punch Generation VII
   (389, 7, 16, 70, 100, 5, 1, 'physical', 'Strikes first (+1 priority), but only if the target is about to attack.'),
   -- Dark Void Generation VII
@@ -33,6 +35,8 @@ VALUES
   (565, 7, 12, 50, 100, 25, 0, 'physical', 'Raises the user''s Attack by three stages if it knocks out the target.'),
   -- Parabolic Charge Generation VII
   (570, 7, 4, 65, 100, 20, 0, 'special', 'Restores the user''s HP by half of the damage dealt.'),
+  -- Diamond Storm Generation VII
+  (591, 7, 13, 100, 95, 5, 0, 'physical', 'May raise the user''s Defense by two stages (50% chance).'),
   -- Water Shuriken Generation VII
   (594, 7, 3, 15, 100, 20, 1, 'special', 'Strikes first (+1 priority) and hits two to five times in a row.'),
   -- Mystical Fire Generation VII

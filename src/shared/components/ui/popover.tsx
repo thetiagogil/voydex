@@ -18,11 +18,18 @@ const PopoverContent = ({
   alignOffset = 0,
   side = "bottom",
   sideOffset = 4,
+  anchor,
+  collisionPadding,
   ...props
 }: PopoverPrimitive.Popup.Props &
   Pick<
     PopoverPrimitive.Positioner.Props,
-    "align" | "alignOffset" | "side" | "sideOffset"
+    | "align"
+    | "alignOffset"
+    | "anchor"
+    | "collisionPadding"
+    | "side"
+    | "sideOffset"
   >) => {
   return (
     <PopoverPrimitive.Portal>
@@ -31,6 +38,9 @@ const PopoverContent = ({
         alignOffset={alignOffset}
         side={side}
         sideOffset={sideOffset}
+        /* What it sits by when nothing opened it (the tour). */
+        anchor={anchor}
+        collisionPadding={collisionPadding}
         className="isolate z-50"
       >
         <PopoverPrimitive.Popup
@@ -46,6 +56,10 @@ const PopoverContent = ({
   );
 };
 
+const PopoverClose = ({ ...props }: PopoverPrimitive.Close.Props) => {
+  return <PopoverPrimitive.Close data-slot="popover-close" {...props} />;
+};
+
 const PopoverTitle = ({
   className,
   ...props
@@ -59,4 +73,25 @@ const PopoverTitle = ({
   );
 };
 
-export { Popover, PopoverContent, PopoverTitle, PopoverTrigger };
+/* What the popover says under its title, read out with it. */
+const PopoverDescription = ({
+  className,
+  ...props
+}: PopoverPrimitive.Description.Props) => {
+  return (
+    <PopoverPrimitive.Description
+      data-slot="popover-description"
+      className={cn("text-ink-2 copy-note", className)}
+      {...props}
+    />
+  );
+};
+
+export {
+  Popover,
+  PopoverClose,
+  PopoverContent,
+  PopoverDescription,
+  PopoverTitle,
+  PopoverTrigger,
+};

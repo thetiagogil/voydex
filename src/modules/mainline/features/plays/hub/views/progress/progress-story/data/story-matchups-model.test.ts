@@ -1957,6 +1957,7 @@ describe("buildStoryMatchupsModel in Legends: Z-A", () => {
       return 1;
     },
     replayDuel: () => ({ log: [], score: 1 }),
+    replayTeam: () => ({ log: [], score: 1 }),
     team: (_yours: BattleSide[], theirs: BattleSide[]) => {
       faced.push(...theirs.map((side) => side.pokemon.label));
 
@@ -2050,6 +2051,12 @@ describe("buildStoryMatchupsModel in Legends: Z-A", () => {
     snapshotsByMilestoneId: new Map(),
     types,
   }).chapters.flatMap((chapter) => chapter.battles);
+
+  it("shows no accuracy for their moves, which Legends: Z-A doesn't have", () => {
+    expect(battles[2].party?.pokemon[0]?.moves).toMatchObject([
+      { name: "Power Gem", power: 80, showsAccuracy: false },
+    ]);
+  });
 
   it("plays a trainer battle out with the estimate", () => {
     expect(faced).toContain("Golem");

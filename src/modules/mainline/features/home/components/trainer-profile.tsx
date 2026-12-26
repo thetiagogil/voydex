@@ -67,7 +67,10 @@ export const TrainerProfileSections = ({
 }) => (
   <>
     <ProfileSection id="home-activity" title="Activity history">
-      <HomeActivityHistory activity={profile.activity} />
+      <HomeActivityHistory
+        contextByPlayId={profile.contextByPlayId}
+        moments={profile.activityMoments}
+      />
     </ProfileSection>
 
     {profile.covers.length ? (

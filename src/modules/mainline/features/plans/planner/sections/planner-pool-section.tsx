@@ -1,5 +1,6 @@
 "use client";
 
+import { tourTarget } from "@/config/tour";
 import { PoolTileMarks } from "@/modules/mainline/features/plans/planner/components/pool-tile-marks";
 import { useState } from "react";
 
@@ -307,7 +308,10 @@ export const PlannerPoolSection = ({
              * The Codex's card without its number (art, name, types): four
              * across on a phone, as many 104px tiles as fit from 640px.
              */}
-            <ul className="mt-3.5 grid grid-cols-4 gap-2 min-[480px]:grid-cols-5 sm:grid-cols-[repeat(auto-fill,minmax(104px,1fr))]">
+            <ul
+              className="mt-3.5 grid grid-cols-4 gap-2 min-[480px]:grid-cols-5 sm:grid-cols-[repeat(auto-fill,minmax(104px,1fr))]"
+              {...tourTarget("planner-pool")}
+            >
               {section.pokemon.map((pokemon) => {
                 const slot = slotByFormId.get(pokemon.formId);
                 const notes = getPoolTileNotes(pokemon, versionGroup, {

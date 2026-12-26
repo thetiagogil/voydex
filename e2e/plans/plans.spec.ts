@@ -251,6 +251,24 @@ test.describe("Team Planner", () => {
     ).toBeVisible();
   });
 
+  test("offers what a game gives outside its regional Pokédex", async ({
+    page,
+  }) => {
+    await page.goto("/app/planner?vg=platinum");
+    const picker = page.getByRole("region", { name: "Pick your Pokémon" });
+    const extras = picker.getByRole("region", { name: "Also in Platinum" });
+
+    /* Articuno roams Sinnoh, and only Platinum's National Pokédex has it. */
+    await openSearchBar(page);
+    await picker.getByRole("searchbox").fill("Articuno");
+    await extras.getByRole("button", { name: /^Articuno\b(?!:)/ }).click();
+    await expect(
+      page
+        .getByRole("region", { name: "Your team" })
+        .getByRole("button", { name: /^Articuno\b.*slot 1\. Edit$/ }),
+    ).toBeVisible();
+  });
+
   test("keeps the team in a docked bar while you scroll the list @phone", async ({
     page,
   }) => {

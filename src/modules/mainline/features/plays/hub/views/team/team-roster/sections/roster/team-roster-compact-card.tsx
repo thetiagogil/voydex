@@ -73,7 +73,7 @@ export const TeamRosterCompactCard = ({
           </ExplanatoryTip>
         ) : null
       }
-      moves={getTeamMoves(member.moves)}
+      moves={getTeamMoves(member.moves, mechanics.context.versionGroupId)}
       name={getPlayTeamMemberName(member)}
       nickname={member.nickname}
       onOpen={() => onSelect(member)}

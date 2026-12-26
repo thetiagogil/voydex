@@ -15,6 +15,7 @@
 -- Fishing names the rod it takes: Old, Good and Super Rod where a game has
 -- them (Black / White and Black 2 / White 2 have only the Super Rod), and
 -- one Fishing Rod for Sun / Moon to Sword / Shield, which have a single rod.
+-- Roaming is a Pokémon that moves around a whole region once you set it free.
 -- ============================================================================
 INSERT INTO reference.encounter_ways (id, slug, name, sort_order)
 VALUES
@@ -72,19 +73,21 @@ VALUES
   (23, 'raid', 'Raid dens', 26),
   -- Space-time distortions
   (24, 'distortion', 'Space-time distortions', 27),
+  -- Roaming
+  (36, 'roaming', 'Roaming', 28),
   -- Special encounter
-  (25, 'special', 'Special encounter', 28),
+  (25, 'special', 'Special encounter', 29),
   -- First partner
-  (26, 'starter', 'First partner', 29),
+  (26, 'starter', 'First partner', 30),
   -- Gift
-  (27, 'gift', 'Gift', 30),
+  (27, 'gift', 'Gift', 31),
   -- In-game trade
-  (28, 'trade', 'In-game trade', 31),
+  (28, 'trade', 'In-game trade', 32),
   -- Fossil
-  (29, 'fossil', 'Fossil', 32),
+  (29, 'fossil', 'Fossil', 33),
   -- Egg
-  (30, 'egg', 'Egg', 33),
+  (30, 'egg', 'Egg', 34),
   -- Prize
-  (34, 'prize', 'Prize', 34),
+  (34, 'prize', 'Prize', 35),
   -- Bought
-  (35, 'bought', 'Bought', 35);
+  (35, 'bought', 'Bought', 36);

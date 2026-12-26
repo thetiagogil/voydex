@@ -275,6 +275,28 @@ describe("getTeamMemberFacts", () => {
 });
 
 describe("getTeamMoves", () => {
+  it("carries no accuracy or PP in Legends: Z-A, which has neither", () => {
+    const [move] = getTeamMoves(
+      [
+        {
+          attributes: {
+            accuracy: 100,
+            damage_class: "special",
+            power: 90,
+            pp: 15,
+          },
+          name: "Thunderbolt",
+          slot: 1,
+        } as MainlinePlayTeamMove,
+      ],
+      26,
+    );
+
+    expect(move).toMatchObject({ power: 90 });
+    expect(move).not.toHaveProperty("accuracy");
+    expect(move).not.toHaveProperty("pp");
+  });
+
   it("lists only recorded moves, in the order the Pokémon knows them", () => {
     const electricType = {
       id: 13,
@@ -283,25 +305,28 @@ describe("getTeamMoves", () => {
     } as MainlinePlayTeamMove["type"];
 
     expect(
-      getTeamMoves([
-        {
-          attributes: { damage_class: "status" },
-          name: "Thunder Wave",
-          slot: 3,
-          type: electricType,
-        } as MainlinePlayTeamMove,
-        {
-          attributes: {
-            accuracy: 100,
-            damage_class: "special",
-            power: 95,
-            pp: 15,
-          },
-          name: "Thunderbolt",
-          slot: 1,
-          type: electricType,
-        } as MainlinePlayTeamMove,
-      ]),
+      getTeamMoves(
+        [
+          {
+            attributes: { damage_class: "status" },
+            name: "Thunder Wave",
+            slot: 3,
+            type: electricType,
+          } as MainlinePlayTeamMove,
+          {
+            attributes: {
+              accuracy: 100,
+              damage_class: "special",
+              power: 95,
+              pp: 15,
+            },
+            name: "Thunderbolt",
+            slot: 1,
+            type: electricType,
+          } as MainlinePlayTeamMove,
+        ],
+        23,
+      ),
     ).toEqual([
       {
         accuracy: 100,

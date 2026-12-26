@@ -801,6 +801,13 @@ test.describe("The Codex and lists on a phone", () => {
     );
     await expect(ways.getByRole("button").last()).toContainText("All");
 
+    /* A move is one line, and its name opens what it does. */
+    await learnset.getByRole("button", { name: "Flamethrower" }).click();
+    await expect(
+      page.getByText("May burn the target (10% chance)."),
+    ).toBeVisible();
+    await page.keyboard.press("Escape");
+
     /* A search starts on every move, and a tab picked after it narrows it. */
     await learnset.getByRole("searchbox", { name: "Search moves" }).fill("fl");
     await expect(ways.getByRole("button").last()).toHaveAttribute(
@@ -829,6 +836,58 @@ test.describe("The Codex and lists on a phone", () => {
       "aria-pressed",
       "true",
     );
+  });
+
+  test("a learnset's words stay in their column down to 320px @phone", async ({
+    page,
+  }) => {
+    /* Long names, long ways to learn ("Move Reminder") and DLC names. */
+    await page.goto("/app/codex/pokemon/blaziken?game=sv", {
+      waitUntil: "networkidle",
+    });
+
+    const { row: learnset, trigger } = entryRow(page, "learnset");
+
+    await trigger.click();
+    await learnset
+      .getByRole("group", { name: /learn/i })
+      .getByRole("button", { name: /^All/ })
+      .click();
+    await expect(learnset.getByText("Move Reminder").first()).toBeAttached();
+
+    for (const width of [390, 380, 360, 320]) {
+      await page.setViewportSize({ height: 800, width });
+
+      expect(
+        await learnset.locator("tbody td").evaluateAll((cells) =>
+          cells.flatMap((cell) => {
+            const edge = cell.getBoundingClientRect().right;
+            const words = [...cell.querySelectorAll("*"), cell].filter(
+              (part) => !part.closest(".sr-only, .max-md\\:sr-only"),
+            );
+            const right = Math.max(
+              ...words.flatMap((part) =>
+                [...part.childNodes]
+                  .filter((node) => node.nodeType === Node.TEXT_NODE)
+                  .flatMap((node) => {
+                    const range = document.createRange();
+
+                    range.selectNodeContents(node);
+
+                    return [...range.getClientRects()].map(
+                      (rect) => rect.right,
+                    );
+                  }),
+              ),
+            );
+
+            return right > edge + 0.5 ? [cell.textContent] : [];
+          }),
+        ),
+        `at ${width}px`,
+      ).toEqual([]);
+      expect(await findSidewaysScrollers(page)).toEqual([]);
+    }
   });
 
   test("a game's page switches between its two versions' exclusives @phone", async ({

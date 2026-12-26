@@ -246,6 +246,7 @@ export const TeamMemberSheet = ({
           savesAtOnce={savesAtOnce}
           supports={supports}
           values={edit.values}
+          versionGroupId={mechanics.context.versionGroupId}
         >
           {savesAtOnce ? (
             <>

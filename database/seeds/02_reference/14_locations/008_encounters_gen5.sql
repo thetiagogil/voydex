@@ -10,6 +10,9 @@
 -- read through PKHeX and PokeAPI, which agree on every place, Pokémon and
 -- level, and PKHeX's set encounter lists (#575). Rippling water counts
 -- under the way it takes: Surfing or the Super Rod.
+-- Roaming Pokémon (#580): the level and the game come from the games' own
+-- roamer set-up and set encounter lists. What sets each one free comes from
+-- a second source alone, not from the games' files.
 -- ============================================================================
 -- File Scope
 -- ============================================================================
@@ -1906,4 +1909,7 @@ VALUES
   (508, 50800, 370, 12, NULL, 10, 59, 59, NULL),
   (531, 53100, 370, 12, NULL, 10, 56, 59, NULL),
   (601, 60100, 370, 12, NULL, 10, 59, 59, NULL),
-  (457, 45700, 370, 12, NULL, 33, 35, 70, 'In rippling water');
+  (457, 45700, 370, 12, NULL, 33, 35, 70, 'In rippling water'),
+  -- Unova in bw
+  (641, 64100, 1043, 11, 17, 36, 40, 40, 'After the Legend Badge, once you step into the house on Route 7 during the storm'),
+  (642, 64200, 1043, 11, 18, 36, 40, 40, 'After the Legend Badge, once you step into the house on Route 7 during the storm');
