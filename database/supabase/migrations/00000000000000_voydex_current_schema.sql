@@ -9167,7 +9167,10 @@ SELECT
     placed.roadmap_step_id,
     placed.step_location_id AS location_id,
     COALESCE(placed.step_game_id, own_milestones.game_id, placed.opponent_game_id) AS game_id,
-    ROW_NUMBER() OVER (PARTITION BY COALESCE(placed.own_milestone_id, placed.toward_milestone_id) ORDER BY placed.own_milestone_id IS NOT NULL,
+    -- A milestone and its battles share one version group, so dividing by it
+    -- changes no number, and lets a reader that names the version group read
+    -- that group's battles only instead of every game's.
+    ROW_NUMBER() OVER (PARTITION BY placed.version_group_id, COALESCE(placed.own_milestone_id, placed.toward_milestone_id) ORDER BY placed.own_milestone_id IS NOT NULL,
         placed.step_sort_order,
         placed.own_sort_order,
         placed.battle_id)::integer AS sort_order,
@@ -9333,7 +9336,10 @@ WHERE
             JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_story_battles.opponent_id
             LEFT JOIN reference.locations AS battle_locations ON battle_locations.id = mainline_story_battles.location_id
         WHERE
-            mainline_story_battles.milestone_id = mainline_milestones.id
+            -- Named so only this version group's battles are worked out for
+            -- each milestone, not every game's.
+            mainline_story_battles.version_group_id = mainline_milestones.version_group_id
+            AND mainline_story_battles.milestone_id = mainline_milestones.id
             AND (mainline_story_battles.game_id IS NULL
                 OR mainline_story_battles.game_id = mainline_plays.game_id)) AS opponent_refs ON TRUE
     LEFT JOIN LATERAL (
