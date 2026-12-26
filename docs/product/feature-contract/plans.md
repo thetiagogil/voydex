@@ -36,7 +36,8 @@ As built (v3):
   expansions it includes) with no Play: each Pokémon joins at the first place
   the roadmap reaches where you can get it, once the game lets you (Surf, a
   rod, a swarm, a raid den's stars, the badge to catch that level, luck and
-  waiting aside), evolves and learns as the level
+  waiting aside; a legendary from the stop where Story has you battle it, or
+  the one set for it), evolves and learns as the level
   allows, uses the Plan's moves once it can know them, and fights at their
   team's average level, or 2 or 5 above. It is never below the level you catch
   it at, and one caught more than 15 levels above the highest your team has
