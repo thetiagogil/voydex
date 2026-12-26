@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
-  getPokemonDetailCompactWhereToFindRows,
+  getPokemonDetailSharedWhereToFindRows,
   getPokemonDetailWhereToFindSummary,
   getPokemonDetailWhereToFindRows,
   type PokemonDetailWhereToFindRow,
@@ -212,7 +212,7 @@ describe("getPokemonDetailWhereToFindRows ways", () => {
       versionGroup: scope,
     })[0]?.ways[0];
 
-  it("keeps a game's own note for a phone to show beside the places", () => {
+  it("keeps a game's own note apart from a general description", () => {
     expect(
       getWay(
         found(
@@ -224,7 +224,7 @@ describe("getPokemonDetailWhereToFindRows ways", () => {
       detail: "Received after becoming Champion.",
       key: "Gift:Received after becoming Champion.",
       label: "Gift",
-      noteBesidePlaces: "Received after becoming Champion.",
+      note: "Received after becoming Champion.",
       saidByPlaces: false,
     });
   });
@@ -234,20 +234,17 @@ describe("getPokemonDetailWhereToFindRows ways", () => {
       detail: "How this way works.",
       key: "Gift:How this way works.",
       label: "Gift",
-      noteBesidePlaces: null,
+      note: null,
       saidByPlaces: false,
     });
   });
 
-  it("keeps no note for a way met in the wild or in dens, whose places say it", () => {
+  it("says the places cover a way met in the wild or in dens", () => {
     for (const method of [
       { name: "Native Encounter", slug: "native_encounter" },
       { name: "Raid or Special Encounter", slug: "raid_or_special" },
     ]) {
-      const way = getWay(found(method, "Wild in the Isle of Armor."));
-
-      expect(way?.noteBesidePlaces).toBeNull();
-      expect(way?.saidByPlaces).toBe(true);
+      expect(getWay(found(method, null))?.saidByPlaces).toBe(true);
     }
   });
 
@@ -284,7 +281,7 @@ describe("getPokemonDetailWhereToFindRows ways", () => {
         detail: null,
         key: "Roaming Encounter:",
         label: "Roaming Encounter",
-        noteBesidePlaces: null,
+        note: null,
         saidByPlaces: true,
       },
     ]);
@@ -314,14 +311,14 @@ describe("getPokemonDetailWhereToFindRows ways", () => {
         detail: note,
         key: `Roaming Encounter:${note}`,
         label: "Roaming Encounter",
-        noteBesidePlaces: note,
+        note,
         saidByPlaces: false,
       },
     ]);
   });
 });
 
-describe("getPokemonDetailCompactWhereToFindRows", () => {
+describe("getPokemonDetailSharedWhereToFindRows", () => {
   const row = (
     label: string,
     options: Partial<PokemonDetailWhereToFindRow> = {},
@@ -342,7 +339,7 @@ describe("getPokemonDetailCompactWhereToFindRows", () => {
   const wild = {
     detail: null,
     key: "Wild:",
-    noteBesidePlaces: null,
+    note: null,
     label: "Wild",
     saidByPlaces: true,
   };
@@ -352,12 +349,12 @@ describe("getPokemonDetailCompactWhereToFindRows", () => {
     ways: ["Tall grass, Lv 2–5"],
   };
   const names = (rows: PokemonDetailWhereToFindRow[]) =>
-    getPokemonDetailCompactWhereToFindRows(rows).map((compact) =>
-      compact.names.map((name) => name.label),
+    getPokemonDetailSharedWhereToFindRows(rows).map((shared) =>
+      shared.names.map((name) => name.label),
     );
 
   it("names the two versions on one row when they read the same", () => {
-    const rows = getPokemonDetailCompactWhereToFindRows([
+    const rows = getPokemonDetailSharedWhereToFindRows([
       row("Sword", { places: [route1], ways: [wild] }),
       row("Shield", { places: [route1], ways: [wild] }),
     ]);
@@ -421,7 +418,7 @@ describe("getPokemonDetailCompactWhereToFindRows", () => {
               detail: null,
               key: "Gift:",
               label: "Gift",
-              noteBesidePlaces: null,
+              note: null,
               saidByPlaces: false,
             },
           ],
@@ -451,14 +448,14 @@ describe("getPokemonDetailCompactWhereToFindRows", () => {
   it("says a closed row's answer for the game the entry is read in", () => {
     const summary = (rows: PokemonDetailWhereToFindRow[]) =>
       getPokemonDetailWhereToFindSummary(
-        getPokemonDetailCompactWhereToFindRows(rows),
+        getPokemonDetailSharedWhereToFindRows(rows),
       );
     const route2 = { ...route1, key: "place-2", label: "Route 2" };
     const gift = {
       detail: null,
       key: "Gift:",
       label: "Gift",
-      noteBesidePlaces: null,
+      note: null,
       saidByPlaces: false,
     };
 

@@ -70,16 +70,21 @@ Important rules:
   name themselves on hover (Your Plays, Favourite as a heart, the shiny
   toggle), a description (pending data), and the one sentence read from
   the data. Signed in, the Your Plays icon ("Your Plays (N)", or "Add to a
-  Play" with none) jumps to In your Plays at the page's end, which shows
-  where the Pokémon already is before its Add to a Play picker. The game page
-  head works the same way: the version switch with the Your Plays icon
-  beside it. The Pokédex's entries live per game in Pokédex numbers, not in
-  the hero.
-- **Sections:** Abilities, Training and Breeding in one row from `xl`, then
-  Base stats beside Type matchups (side by side from `lg`; every
-  card keeps its place in every game), then one section a row: Evolution,
-  Pokédex numbers (each Pokédex's number, with its entry text pending), Where
-  to find (each game with its box), Learnset, and In your Plays last.
+  Play" with none) jumps to In your Plays, which shows where the Pokémon
+  already is before its Add to a Play picker. The game page head works the
+  same way: the version switch with the Your Plays icon beside it. The
+  Pokémon's regional Pokédex numbers live per game in Details, not in the
+  hero.
+- **Sections:** Base stats beside Type matchups (side by side from `lg`),
+  then one section a row: Details, Evolution, Where to find (each game with
+  its box), the Learnset, and In your Plays last.
+
+- **A phone's closed rows** say their answer without opening, and never a bare
+  word: Details says "(abilities)" after its title, Base stats lists every
+  stat under three letters with the best one bold, Evolution shows the family as
+  small bare pictures, no names, and Learnset says the ways
+  it learns moves in the generation, not a count for one game. A long answer
+  wraps.
 
 ## Forms And Shiny
 
@@ -117,24 +122,22 @@ colour only.
 - Type matchups: Weak to, Resists, Immune to (always shown, "None" when
   empty) as type marks with their multiplier (the type's name on hover and
   read out), then how many other types hit normally as one quiet line.
-- Abilities, Training and Breeding share one row on wide screens (`xl`),
-  Abilities taking more of it the more abilities there are; tablets put
-  Abilities on its own row above the other two, phones stack all three.
-- Abilities: one mini card per ability (slot, name, effect) side by side, each
-  as tall as the card. In a game without abilities the note fills the card
-  ("Abilities arrive in:" over "Generation III →", or "No abilities in
-  Legends: Arceus", naming the game the page reads); when the Pokémon is in that generation the whole note is the
-  link there, its arrow saying so.
-- Training (EV yield, catch rate, friendship, base experience, growth rate)
-  in two columns; Breeding (egg groups, egg cycles, gender) in one. A game
-  without eggs shows the note in Breeding, filling it unless Gender stays
-  (Let's Go).
-- The note (`PokemonDetailMechanicNoteCard`, an hourglass on the card's
-  inset fill, no colour of its own) is a fact about the game, read from the
-  reference's `getGameMechanicAbsence`; never the dashed pending marker,
-  which means data Voydex doesn't have yet.
-- Pokédex numbers: the generation's Pokédexes and the Pokémon's number in
-  each.
+- Details: one card with four rows, each named at its left (over its facts
+  on a small screen) with a thin line between: Abilities (slot, name and
+  what it does), Training (EV yield, catch rate, friendship, base experience,
+  growth rate), Breeding (gender, egg groups, egg cycles) and Pokédex
+  numbers. The facts are plain labels over values on the same six columns,
+  never tiles, so the card reads down its left side. Three abilities stand
+  side by side.
+- A row keeps its place in every game. What the game doesn't have is one
+  line in it: "Start in Generation III", the generation a link when the
+  Pokémon is there, or "No abilities in Legends: Arceus". It is a fact about
+  the game, read from the reference's `getGameMechanicAbsence`, never the
+  dashed pending marker, which means data Voydex doesn't have yet. Let's Go
+  keeps its gender and says "None in this game" for eggs.
+- Pokédex numbers: the Pokémon's number in each regional Pokédex of the
+  generation (the National one is beside its name). When two games number
+  one Pokédex differently (Alola, Unova), each game has its own line.
 - Learnset: searchable, filterable moves with method, type, category, power,
   accuracy and PP for the group picked in its game switch, and what each move
   does last (from 1024px; below it the move's name opens its tip). A fact the
@@ -142,9 +145,15 @@ colour only.
   accuracy or PP. What a move does is said for the game shown, never "In Gen 1
   it...", and both Legends games have their own words for every move.
 - Where to find: one row per game of each of the generation's groups, then
-  that group's expansions; a game without the Pokémon says "Not in this game"
-  (once the generation records it somewhere, so a data gap never reads as
-  the game lacking it).
+  that group's expansions. Games that read the same share a row. A row lists
+  its first eight places, two across, with "Show all N places" (nine show
+  whole). A way keeps only the game's own note, never a general description,
+  and a wild encounter is left to its places. The games without the Pokémon
+  are one last line, "Not in Sword or Shield" (once the generation records it
+  somewhere, so a data gap never reads as the game lacking it). When only an
+  expansion has it, its games stay over it with "Not in the base game".
+- In your Plays: with none, the title says so beside its Start a Play or Add
+  to a Play, with no empty card.
 
 On narrow screens, wide data rows become labelled stacked rows inside the same
 section, and the Learnset stays a table, one line a move under short titles. They must not widen the document or require page-level horizontal

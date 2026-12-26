@@ -3,6 +3,7 @@ import type { ComponentProps } from "react";
 import {
   PokemonPicture,
   PokemonPictureSlot,
+  type PokemonPictureGround,
   type PokemonPictureShape,
 } from "@/modules/reference/features/pokemon/components/pokemon-picture";
 import { PokemonTip } from "@/modules/reference/features/pokemon/components/pokemon-tip";
@@ -22,7 +23,8 @@ import { cn } from "@/shared/utils/cn";
  * portrait instead: it fills the disc, cut at the bottom, where a Pokémon
  * floats inside it, and a person has no Pokémon tip. `shape="square"` is a
  * slot on a board (a Plan's six on its card): a soft square, as its open
- * slot is.
+ * slot is. `ground="none"` leaves the disc out: a mark in a line of words, as
+ * a type's is (a closed row's evolution line).
  */
 export const PokemonAvatar = ({
   art = "pokemon",
@@ -30,6 +32,7 @@ export const PokemonAvatar = ({
   decorative = false,
   detail,
   eager,
+  ground,
   imageUrl,
   letters,
   name,
@@ -46,6 +49,7 @@ export const PokemonAvatar = ({
   detail?: string | null;
   /* Loads at once, for a picture in view when the page opens. */
   eager?: boolean;
+  ground?: Exclude<PokemonPictureGround, "white">;
   imageUrl: string | null;
   /* What its stand-in shows instead of the first letter (a trainer's initials). */
   letters?: string;
@@ -77,6 +81,7 @@ export const PokemonAvatar = ({
       art={art}
       className={className}
       eager={eager}
+      ground={ground}
       imageUrl={imageUrl}
       letters={letters}
       name={name}

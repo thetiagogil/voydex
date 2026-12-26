@@ -121,8 +121,8 @@ type CodexYourPlaysLinkProps = {
 };
 
 /*
- * A Codex head's Your Plays icon: it jumps to the page's own Plays section at
- * the end (`#in-your-plays` on an entry, `#your-plays` on a game), which
+ * A Codex head's Your Plays icon: it jumps to the page's own Plays section
+ * (`#in-your-plays` on an entry, `#your-plays` on a game), which
  * shows what's there before offering to add or start, so nobody adds a
  * Pokémon twice by accident. Its tip names the count.
  */
@@ -252,6 +252,7 @@ type CodexInYourPlaysProps = {
  * "In your Plays" on a Pokémon's entry: every one of this species on your
  * Plays' rosters, each opening on its Play's roster, and Add to a Play (Add
  * Pokémon over the entry) or Start a Play always in line with the title.
+ * With none, the head says so and there is no card.
  */
 export const CodexInYourPlays = onDevice(
   ({ formSlug = null, speciesSlug }: CodexInYourPlaysProps) => {
@@ -293,6 +294,8 @@ export const CodexInYourPlays = onDevice(
             ? `${members.length} on your rosters`
             : "Not in any Play yet"
         }
+        /* With no card, the head is all that says so. */
+        asideStays={!members.length}
         action={addAction}
       >
         {members.length ? (
@@ -330,11 +333,7 @@ export const CodexInYourPlays = onDevice(
               );
             })}
           </ul>
-        ) : (
-          <p className="text-ink-2 copy-body">
-            It hasn&apos;t joined one of your teams yet.
-          </p>
-        )}
+        ) : null}
       </DetailSectionCard>
     );
   },

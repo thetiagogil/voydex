@@ -69,9 +69,10 @@ export const surfaces: CatalogueFamily = {
       names: ["DetailSectionCard", "DetailSectionRows"],
       options: [
         "`layout` `card`, or `row` inside `DetailSectionRows`: the title is a row that opens in place",
+        "With no children, the title alone and no empty card",
       ],
       phone:
-        "The title's `aside` hides under 560px. `layout=\"row\"` is the phone's version: the section is a row that opens in place.",
+        "The title's `aside` hides under 560px unless `asideStays`. A closed row's `summary` is its answer, and `summaryLabel` says what that is after the title. `layout=\"row\"` is the phone's version: the section is a row that opens in place.",
       never: ["A hand-built accordion of cards"],
     },
     {
@@ -126,6 +127,18 @@ export const surfaces: CatalogueFamily = {
       options: ["`space` or `line`"],
       phone: "Same on a phone.",
       never: ["Dots or bars typed between facts"],
+    },
+    {
+      id: "labelled-fact",
+      job: "One fact, its label over its value",
+      names: ["LabelledFact"],
+      options: [
+        "`detail` for what the value means, `detailOneLine` to cut it to a line",
+        "`empty` for nothing recorded",
+        "goes in a `dl` that lays the facts out. A Pokémon of yours has `PokemonFactList`",
+      ],
+      phone: "Same on a phone.",
+      never: ["A label over a value typed by hand", "A tile round each fact"],
     },
     {
       id: "alert",

@@ -19,6 +19,7 @@ import { EmptyState } from "@/shared/components/surfaces/empty-state";
 import { FilterBarControls } from "@/shared/components/rows/filter-bar-controls";
 import { SearchControl } from "@/shared/components/fields/search-control";
 import { SegmentedControl } from "@/shared/components/choices/segmented-control";
+import { FactRow } from "@/shared/components/surfaces/fact-row";
 import { SelectControl } from "@/shared/components/fields/select-control";
 
 /* One base group's learnset: the moves differ between a generation's games. */
@@ -75,6 +76,16 @@ export const PokemonDetailLearnsetsCard = ({
       allLast: opensOnLevelUp,
     });
   }, [learnsets, opensOnLevelUp]);
+  /* A phone's closed row: the ways it learns moves in any of the games. */
+  const ways = useMemo(
+    () =>
+      getPokemonDetailLearnsetMethodOptions(
+        groups.flatMap((candidate) => candidate.learnsets),
+      )
+        .filter(({ value }) => value !== POKEMON_DETAIL_LEARNSET_ALL_METHODS)
+        .map(({ label }) => label),
+    [groups],
+  );
   const method =
     pickedMethod ??
     (opensOnLevelUp
@@ -106,9 +117,11 @@ export const PokemonDetailLearnsetsCard = ({
       headerClassName="flex-wrap [&>div:last-child]:max-w-full [&>div:last-child]:shrink"
       layout={layout}
       summary={
-        learnsets.length
-          ? `${learnsets.length} moves in ${scopeName}`
-          : "Not recorded yet"
+        ways.length ? (
+          <FactRow divide="line" facts={ways} />
+        ) : (
+          "Not recorded yet"
+        )
       }
       action={
         groups.length < 2 ? null : isRow ? (
