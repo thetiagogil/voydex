@@ -66,6 +66,12 @@ export type SharedTeamMoveOverride = Pick<
   | "version_group_id"
 >;
 
+/* What a move does in one version group, in place of its generation's words. */
+export type SharedTeamMoveEffect = Pick<
+  ReferenceRow<"move_version_group_effects">,
+  "effect_summary" | "move_id" | "version_group_id"
+>;
+
 export type SharedTeamAbilityEffect = Pick<
   ReferenceRow<"ability_attributes">,
   "ability_id" | "effect_summary" | "version_group_start_id"
@@ -90,6 +96,7 @@ export type SharedTeamData = {
   /* What became of ids a release removed, in order, so older links open. */
   idMoves: IdMove[];
   items: SharedTeamItem[];
+  moveEffects: SharedTeamMoveEffect[];
   moveFigures: SharedTeamMoveFigures[];
   moveOverrides: SharedTeamMoveOverride[];
   moves: { id: number; name: string }[];

@@ -131,15 +131,21 @@ describe("pickMoveFacts", () => {
     type_id: 12,
     version_group_id: 19,
   };
+  const noOverrides = { attributes: [], effects: [] };
+  const letsGo = { attributes: [letsGoAbsorb], effects: [] };
 
   it("takes each move's newest row up to the generation", () => {
-    const picked = pickMoveFacts([facts(71, 1, 20), facts(71, 4, 20)], [], 8);
+    const picked = pickMoveFacts(
+      [facts(71, 1, 20), facts(71, 4, 20)],
+      noOverrides,
+      8,
+    );
 
     expect(picked.get(71)?.generation_start_id).toBe(4);
   });
 
   it("lays the game's own override over the generation's figures", () => {
-    const picked = pickMoveFacts([facts(71, 7, 20)], [letsGoAbsorb], 19);
+    const picked = pickMoveFacts([facts(71, 7, 20)], letsGo, 19);
 
     expect(picked.get(71)).toMatchObject({
       effect_summary: "Effect as of generation 7.",
@@ -148,15 +154,37 @@ describe("pickMoveFacts", () => {
     });
   });
 
+  it("says what the move does in the game's own words", () => {
+    const words = {
+      attributes: [],
+      effects: [
+        {
+          created_at: "2026-01-01T00:00:00Z",
+          effect_summary: "Heals half the damage.",
+          move_id: 71,
+          version_group_id: 26,
+        },
+      ],
+    };
+    const generation = [facts(71, 9, 20)];
+
+    expect(pickMoveFacts(generation, words, 26).get(71)?.effect_summary).toBe(
+      "Heals half the damage.",
+    );
+    expect(pickMoveFacts(generation, words, 23).get(71)?.effect_summary).toBe(
+      "Effect as of generation 9.",
+    );
+  });
+
   it("leaves another game's override out", () => {
     /* Ultra Sun (version group 18) shares the generation, not Let's Go's figures. */
-    const picked = pickMoveFacts([facts(71, 7, 20)], [letsGoAbsorb], 18);
+    const picked = pickMoveFacts([facts(71, 7, 20)], letsGo, 18);
 
     expect(picked.get(71)).toMatchObject({ power: 20, pp: 25 });
   });
 
   it("reads the generation's figures alone without a version group", () => {
-    const picked = pickMoveFacts([facts(71, 7, 20)], [letsGoAbsorb], null);
+    const picked = pickMoveFacts([facts(71, 7, 20)], letsGo, null);
 
     expect(picked.get(71)?.power).toBe(20);
   });
@@ -164,7 +192,10 @@ describe("pickMoveFacts", () => {
   it("ignores an override for a move that wasn't asked for", () => {
     const picked = pickMoveFacts(
       [facts(71, 7, 20)],
-      [{ ...letsGoAbsorb, move_id: 99, power: null }],
+      {
+        attributes: [{ ...letsGoAbsorb, move_id: 99, power: null }],
+        effects: [],
+      },
       19,
     );
 

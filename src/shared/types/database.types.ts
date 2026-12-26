@@ -2874,6 +2874,43 @@ export type Database = {
           },
         ];
       };
+      move_version_group_effects: {
+        Row: {
+          created_at: string;
+          effect_summary: string;
+          move_id: number;
+          version_group_id: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          effect_summary: string;
+          move_id: number;
+          version_group_id: number;
+        };
+        Update: {
+          created_at?: string;
+          effect_summary?: string;
+          move_id?: number;
+          version_group_id?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "move_version_group_effects_move_id_fkey";
+            columns: ["move_id"];
+            isOneToOne: false;
+            referencedRelation: "moves";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "move_version_group_effects_version_group_id_fkey";
+            columns: ["version_group_id"];
+            isOneToOne: false;
+            referencedRelation: "version_groups";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       moves: {
         Row: {
           created_at: string;
