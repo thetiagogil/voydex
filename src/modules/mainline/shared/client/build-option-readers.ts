@@ -13,6 +13,7 @@ import type {
   BuildMoveOption,
   MoveLearnMethod,
 } from "@/modules/mainline/shared/types";
+import { getShownMoveFigures } from "@/modules/reference/features/moves/domain/move-facts";
 import type { MoveVersionGroupEffect } from "@/modules/reference/types";
 import type { ServerSupabaseClient } from "@/platform/supabase/server-client";
 
@@ -481,14 +482,12 @@ export const readMoveOptions = async (
       const type = attributes ? typeById.get(attributes.type_id) : undefined;
 
       return {
-        accuracy: attributes?.accuracy ?? null,
+        ...getShownMoveFigures(versionGroupId, attributes),
         damageClass: attributes?.damage_class ?? null,
         effect: attributes?.effect_summary ?? null,
         id: move.id,
         learn: learnMethods?.get(move.id) ?? null,
         name: move.name,
-        power: attributes?.power ?? null,
-        pp: attributes?.pp ?? null,
         slug: move.slug,
         typeId: type?.id ?? null,
         typeName: type?.name ?? null,

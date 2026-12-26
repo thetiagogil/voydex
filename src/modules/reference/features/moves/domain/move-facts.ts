@@ -19,3 +19,27 @@ export const getMoveFactSupport = (
     pp: hasTurnFigures,
   };
 };
+
+type MoveFigures = {
+  accuracy: number | null;
+  power: number | null;
+  pp: number | null;
+};
+
+/*
+ * A move's figures as its tip shows them: null for one the move doesn't have
+ * (a status move's power), which reads as a dash, and nothing at all for one
+ * the game doesn't have.
+ */
+export const getShownMoveFigures = (
+  versionGroupId: number | null,
+  figures: MoveFigures | null | undefined,
+): Partial<MoveFigures> => {
+  const support = getMoveFactSupport(versionGroupId);
+
+  return {
+    power: figures?.power ?? null,
+    ...(support.accuracy ? { accuracy: figures?.accuracy ?? null } : {}),
+    ...(support.pp ? { pp: figures?.pp ?? null } : {}),
+  };
+};
