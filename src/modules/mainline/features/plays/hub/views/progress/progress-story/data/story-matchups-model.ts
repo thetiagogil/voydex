@@ -1140,6 +1140,7 @@ function* storyMatchupsSteps({
           partyLevels: partyRange ? formatLevelRange(partyRange) : null,
           reading: reading
             ? {
+                fight: reading.fight,
                 levels: reading.levels,
                 missing: reading.missing,
                 picked: reading.picked,

@@ -21,11 +21,14 @@ import {
 import type { LegendaryRarity } from "@/modules/reference/features/pokemon/types";
 import type {
   BattleBoss,
+  BattleGame,
+  BattleSide,
   MovePicker,
 } from "@/modules/reference/features/battle-estimate/types";
 import type { Type } from "@/modules/reference/types";
 
 import { getDamagingMoveTypeSlug } from "@/modules/mainline/features/plays/hub/data/team-battlers";
+import { getPlayTeamMemberImageUrl } from "@/modules/mainline/features/plays/shared/utils/play-team-member-display";
 import {
   battleCostLimits,
   getAnswerCost,
@@ -211,7 +214,28 @@ export type StoryLevelsReading = {
 /* What your team doesn't record, which makes the verdict a rough read. */
 export type StoryReadingGap = "levels" | "moves";
 
+/* One Pokémon in a battle the estimate plays, with its picture to show it. */
+export type StoryFighter = { imageUrl: string | null; side: BattleSide };
+
+/*
+ * The battle as the estimate plays it, to show it turn by turn: the same
+ * sides the verdict and the roles come from.
+ */
+export type StoryFight = {
+  /* Your win chance with `team` against `theirs`: 0 to 1. */
+  chance: number;
+  game: BattleGame;
+  /* Who you send in: your team or its pick, your lead first, then any ally's Pokémon that help. */
+  team: StoryFighter[];
+  /* Their Pokémon, in the order they come out. */
+  theirs: StoryFighter[];
+  /* Your whole team in its order, for a fight one on one. */
+  yours: StoryFighter[];
+};
+
 export type StoryBattleReading = {
+  /* Null while the team is empty or the estimate doesn't play the battle. */
+  fight: StoryFight | null;
   /* Null while the team is empty, so nothing is read. */
   state: MatchupState | null;
   /* What the verdict had to assume; empty when your team records it all. */
@@ -877,6 +901,7 @@ const readSide = ({
 
   if (!members.length || !their.length) {
     return {
+      fight: null,
       levels,
       members: memberReadings,
       missing: [],
@@ -904,6 +929,7 @@ const readSide = ({
   const getVerdict = (): {
     /* A likely win that costs too much of the team to read as Strong. */
     costly: { count: number; fainted: number } | null;
+    fight: StoryFight | null;
     share: number;
     state: MatchupState;
   } => {
@@ -915,20 +941,39 @@ const readSide = ({
             sides.their,
           )
         : null;
-      const { chance, count, fainted } =
-        together && together.chance > alone.chance
-          ? { ...together, count: members.length + allies.length }
-          : { ...alone, count: members.length };
+      const isBeside = together !== null && together.chance > alone.chance;
+      const { chance, fainted } = isBeside ? together : alone;
+      const count = members.length + (isBeside ? allies.length : 0);
       const state = toChanceState(chance);
+      const isCostly =
+        state === "strong" && fainted > Math.max(1, count * strongFaintedShare);
+      const yours = members.map((member, index): StoryFighter => ({
+        imageUrl: getPlayTeamMemberImageUrl(member),
+        side: sides.yours[index],
+      }));
+      const toFighter =
+        (fighters: BattleSide[]) =>
+        (pokemon: StoryOpponentPokemon, index: number): StoryFighter => ({
+          imageUrl: pokemon.imageUrl,
+          side: fighters[index],
+        });
 
-      return state === "strong" &&
-        fainted > Math.max(1, count * strongFaintedShare)
-        ? {
-            costly: { count, fainted: Math.min(count, Math.round(fainted)) },
-            share: 1 - chance,
-            state: "balanced",
-          }
-        : { costly: null, share: 1 - chance, state };
+      return {
+        costly: isCostly
+          ? { count, fainted: Math.min(count, Math.round(fainted)) }
+          : null,
+        fight: {
+          chance,
+          game: estimate.game,
+          team: isBeside
+            ? [...yours, ...allies.map(toFighter(sides.allies))]
+            : yours,
+          theirs: their.map(toFighter(sides.their)),
+          yours,
+        },
+        share: 1 - chance,
+        state: isCostly ? "balanced" : state,
+      };
     }
 
     const theirBattlers = their.map((pokemon) =>
@@ -974,12 +1019,13 @@ const readSide = ({
         )
       : shareAlone;
 
-    return { costly: null, share, state: toBattleState(share) };
+    return { costly: null, fight: null, share, state: toBattleState(share) };
   };
 
-  const { costly, share, state } = getVerdict();
+  const { costly, fight, share, state } = getVerdict();
 
   return {
+    fight,
     levels,
     members: memberReadings,
     missing,
@@ -1193,9 +1239,12 @@ export const readStoryBattle = ({
     }
   }
 
-  const { levels, state, summary, uncoveredTypes } = best?.reading ?? whole;
+  const { fight, levels, state, summary, uncoveredTypes } =
+    best?.reading ?? whole;
 
   return {
+    /* A pick plays the battle, but any of yours can meet theirs one on one. */
+    fight: fight && { ...fight, yours: whole.fight?.yours ?? fight.yours },
     levels,
     members: whole.members,
     missing: whole.missing,

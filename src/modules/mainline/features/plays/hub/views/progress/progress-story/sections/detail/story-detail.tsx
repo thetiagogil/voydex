@@ -13,7 +13,17 @@ import { Card } from "@/shared/components/ui/card";
 import type { StoryMatchupBattle } from "../../data/story-matchups-model";
 import { getStoryMilestoneHandovers } from "../../data/story-place-pokemon";
 import type { StoryMilestone, StoryPlace, StoryScope } from "../../types";
-import { StoryBattleReport } from "../battles/story-battle-report";
+import { useBattleReplay } from "../../client/use-battle-replay";
+import type { StoryFight } from "../../data/story-battle-reading";
+import {
+  BattleReplayActions,
+  BattleReplayBody,
+  BattleReplaySides,
+} from "../battles/story-battle-replay";
+import {
+  getWatchButtonId,
+  StoryBattleReport,
+} from "../battles/story-battle-report";
 import {
   getStoryRoutePlaceId,
   getStoryRouteStopId,
@@ -96,9 +106,13 @@ export const StoryDetail = ({
         ? `milestone-${target.milestone.id}`
         : null;
   const reportTitleId = `story-battle-report-title-${layout}`;
+  const replayTitleId = `story-battle-replay-title-${layout}`;
   const isOpen = open && Boolean(target);
   /* The battle whose report is open; none shows the milestone or place. */
   const [openBattleId, setOpenBattleId] = useState<string | null>(null);
+  /* The battle a sheet is playing turn by turn, in the report's place. */
+  const [watched, setWatched] = useState<StoryFight | null>(null);
+  const replay = useBattleReplay(watched);
   /* Each opening, of whatever it shows, starts on it, not on a report. */
   const [seenKey, setSeenKey] = useState(targetKey);
   const [seenOpen, setSeenOpen] = useState(isOpen);
@@ -107,6 +121,7 @@ export const StoryDetail = ({
     setSeenKey(targetKey);
     setSeenOpen(isOpen);
     setOpenBattleId(null);
+    setWatched(null);
   }
 
   const openBattle =
@@ -151,6 +166,18 @@ export const StoryDetail = ({
     setOpenBattleId(battle.id);
   };
 
+  const watchBattle = (fight: StoryFight) => {
+    focusTarget.current = replayTitleId;
+    setWatched(fight);
+    replay.changeOpen(true);
+  };
+
+  const showReport = () => {
+    focusTarget.current = openBattle ? getWatchButtonId(openBattle.id) : null;
+    setWatched(null);
+    replay.changeOpen(false);
+  };
+
   const showTarget = () => {
     focusTarget.current = openBattle
       ? getStoryBattleRowId(openBattle.id)
@@ -161,10 +188,30 @@ export const StoryDetail = ({
   /* Beside the route a battle opens in a sheet of its own; in a sheet, in place. */
   const reportInPlace = layout === "sheet" && openBattle;
   const shownBattle = openBattle ?? lastBattle;
+  const watching = reportInPlace && watched ? openBattle : null;
   const report = shownBattle ? (
-    <section aria-labelledby={reportTitleId}>
-      <StoryBattleReport battle={shownBattle} titleId={reportTitleId} />
-    </section>
+    <>
+      {/* Kept while its battle plays, so the way back finds it as it was. */}
+      <section aria-labelledby={reportTitleId} hidden={Boolean(watching)}>
+        <StoryBattleReport
+          battle={shownBattle}
+          onWatch={layout === "sheet" ? watchBattle : undefined}
+          titleId={reportTitleId}
+        />
+      </section>
+      {watching ? (
+        <section aria-labelledby={replayTitleId}>
+          <h2 id={replayTitleId} tabIndex={-1} className="sr-only outline-none">
+            Against {watching.name}
+          </h2>
+          <BattleReplayBody
+            battle={replay}
+            opponentName={watching.name}
+            showsChance
+          />
+        </section>
+      ) : null}
+    </>
   ) : null;
   const back = reportInPlace ? (
     /* Clear of the corner close, a long name cut short. */
@@ -173,10 +220,12 @@ export const StoryDetail = ({
         type="button"
         variant="secondary"
         className="max-w-full min-w-0"
-        onClick={showTarget}
+        onClick={watching ? showReport : showTarget}
       >
         <AppIcon icon={appIcons.actions.back} inline="start" />
-        <span className="truncate">Back to {name}</span>
+        <span className="truncate">
+          Back to {watching ? watching.name : name}
+        </span>
       </Button>
     </div>
   ) : null;
@@ -311,7 +360,17 @@ export const StoryDetail = ({
           </div>
         )
       }
-      footer={actions(false)}
+      /* Both sides stay put over the battle's flow. */
+      toolbar={
+        watching && replay.pane === "battle" ? (
+          <BattleReplaySides battle={replay} />
+        ) : undefined
+      }
+      /* As tall while a battle plays, whoever is out. */
+      tall={Boolean(watching)}
+      footer={
+        watching ? <BattleReplayActions battle={replay} /> : actions(false)
+      }
     >
       {body}
     </OverlaySheet>
