@@ -39,6 +39,7 @@ const data = {
   ],
   idMoves: [],
   items: [],
+  moveEffects: [],
   moveFigures: [],
   moveOverrides: [],
   moves: [

@@ -113,8 +113,14 @@ const toMoveRow = (
   return {
     accuracy: figures?.accuracy ?? null,
     category: figures?.damage_class ?? null,
-    /* What a move does is written by generation. */
-    effect: generationFigures?.effect_summary ?? null,
+    effect:
+      data.moveEffects.find(
+        (effect) =>
+          effect.move_id === moveId &&
+          effect.version_group_id === game.versionGroupId,
+      )?.effect_summary ??
+      generationFigures?.effect_summary ??
+      null,
     name: move.name,
     position,
     power: figures?.power ?? null,

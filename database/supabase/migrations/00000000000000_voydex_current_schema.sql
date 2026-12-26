@@ -2312,6 +2312,26 @@ COMMENT ON TABLE reference.pokemon_version_group_attributes IS 'A form''s base s
 COMMENT ON COLUMN reference.pokemon_version_group_attributes.version_group_id IS 'The game''s own version group. An expansion reads its base game''s row.';
 
 -- ============================================================================
+-- Source: database/schema/02_reference/01_tables/060_move_version_group_effects.sql
+-- ============================================================================
+-- ============================================================================
+-- Table: reference.move_version_group_effects
+-- What a move does in a game where it works its own way.
+-- ============================================================================
+CREATE TABLE reference.move_version_group_effects (
+    move_id integer NOT NULL REFERENCES reference.moves (id) ON UPDATE CASCADE ON DELETE CASCADE,
+    version_group_id integer NOT NULL REFERENCES reference.version_groups (id) ON UPDATE CASCADE ON DELETE RESTRICT,
+    effect_summary text NOT NULL,
+    created_at timestamptz NOT NULL DEFAULT NOW(),
+    CONSTRAINT move_version_group_effects_primary_key PRIMARY KEY (move_id, version_group_id),
+    CONSTRAINT move_version_group_effects_effect_summary_length_check CHECK (CHAR_LENGTH(BTRIM(effect_summary)) BETWEEN 1 AND 500)
+);
+
+CREATE INDEX move_version_group_effects_version_group_idx ON reference.move_version_group_effects (version_group_id);
+
+COMMENT ON TABLE reference.move_version_group_effects IS 'What a move does in one version group, in our own words, where it differs from its generation row: every move of Legends: Arceus and Legends: Z-A, whose battles have their own rules, and single moves elsewhere (Teleport in Let''s Go). It replaces the generation row''s effect text for that version group only.';
+
+-- ============================================================================
 -- Source: database/schema/02_reference/02_policies/001_read_policies.sql
 -- ============================================================================
 -- ============================================================================
@@ -2658,6 +2678,8 @@ ALTER TABLE reference.move_real_time_attributes ENABLE ROW LEVEL SECURITY;
 
 ALTER TABLE reference.move_boss_attributes ENABLE ROW LEVEL SECURITY;
 
+ALTER TABLE reference.move_version_group_effects ENABLE ROW LEVEL SECURITY;
+
 ALTER TABLE reference.move_machines ENABLE ROW LEVEL SECURITY;
 
 ALTER TABLE reference.z_move_sources ENABLE ROW LEVEL SECURITY;
@@ -2687,6 +2709,8 @@ REVOKE ALL ON TABLE reference.move_style_attributes FROM anon, authenticated;
 REVOKE ALL ON TABLE reference.move_real_time_attributes FROM anon, authenticated;
 
 REVOKE ALL ON TABLE reference.move_boss_attributes FROM anon, authenticated;
+
+REVOKE ALL ON TABLE reference.move_version_group_effects FROM anon, authenticated;
 
 REVOKE ALL ON TABLE reference.move_machines FROM anon, authenticated;
 
@@ -2718,6 +2742,8 @@ GRANT SELECT ON TABLE reference.move_real_time_attributes TO anon, authenticated
 
 GRANT SELECT ON TABLE reference.move_boss_attributes TO anon, authenticated;
 
+GRANT SELECT ON TABLE reference.move_version_group_effects TO anon, authenticated;
+
 GRANT SELECT ON TABLE reference.move_machines TO anon, authenticated;
 
 GRANT SELECT ON TABLE reference.z_move_sources TO anon, authenticated;
@@ -2747,6 +2773,8 @@ GRANT ALL ON TABLE reference.move_style_attributes TO service_role;
 GRANT ALL ON TABLE reference.move_real_time_attributes TO service_role;
 
 GRANT ALL ON TABLE reference.move_boss_attributes TO service_role;
+
+GRANT ALL ON TABLE reference.move_version_group_effects TO service_role;
 
 GRANT ALL ON TABLE reference.move_machines TO service_role;
 
@@ -2789,6 +2817,10 @@ CREATE POLICY move_real_time_attributes_read_all ON reference.move_real_time_att
     USING (TRUE);
 
 CREATE POLICY move_boss_attributes_read_all ON reference.move_boss_attributes
+    FOR SELECT TO anon, authenticated
+    USING (TRUE);
+
+CREATE POLICY move_version_group_effects_read_all ON reference.move_version_group_effects
     FOR SELECT TO anon, authenticated
     USING (TRUE);
 

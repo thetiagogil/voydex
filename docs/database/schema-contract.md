@@ -27,7 +27,8 @@ columns, foreign keys, constraints, grants, and policies are authoritative in
   Pokedex definitions.
 - Generation-aware attributes preserve mechanics that changed over time. A
   single game that differs from its generation has a version-group row over it:
-  `reference.move_version_group_attributes` for moves and
+  `reference.move_version_group_attributes` for a move's figures,
+  `reference.move_version_group_effects` for the words on what it does and
   `reference.pokemon_version_group_attributes` for base stats.
 - `reference.items.effect_summary` is a short "what it does" sentence, set for
   every held item and empty for items that are never held.

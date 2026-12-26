@@ -7,7 +7,7 @@ import type {
   LearnMethod,
   Move,
   MoveAttribute,
-  MoveVersionGroupAttribute,
+  MoveVersionGroupOverrides,
   PokemonDetailData,
   ResolvedPokemonLearnset,
   Type,
@@ -20,7 +20,7 @@ type PokemonLearnsetSummariesParams = {
   learnMethods: LearnMethod[];
   learnsetRows: ResolvedPokemonLearnset[];
   moveAttributes: MoveAttribute[];
-  moveOverrides: MoveVersionGroupAttribute[];
+  moveOverrides: MoveVersionGroupOverrides;
   moves: Move[];
   typeById: Map<number, Type>;
   versionGroups: VersionGroup[];
@@ -121,12 +121,19 @@ export const buildPokemonLearnsetSummaries = ({
       moveAttributesByMoveId,
       versionGroupById,
     });
+    const versionGroupId =
+      learnsetRow.target_version_group_id ??
+      learnsetRow.source_version_group_id;
+    /* An expansion plays its moves as the game it belongs to. */
+    const playedVersionGroupId =
+      (versionGroupId &&
+        versionGroupById.get(versionGroupId)?.parent_version_group_id) ||
+      versionGroupId;
     const [attributes = null] = generationAttributes
       ? applyMoveVersionGroupOverrides(
           [generationAttributes],
           moveOverrides,
-          learnsetRow.target_version_group_id ??
-            learnsetRow.source_version_group_id,
+          playedVersionGroupId,
         )
       : [];
 
