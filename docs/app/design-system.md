@@ -1278,7 +1278,9 @@ layout. The look is the same Center look.
   between blocks of games, on every screen. A
   way the places already say (a wild encounter) isn't named again over
   them. The Learnset opens on Level up, its game a menu and its ways
-  pills that wrap, All last. Starting a search moves to All, so it looks
+  pills that wrap, All last. Each move is one line under short titles
+  (under 380px how it is learned moves under its name), and its name opens
+  what it does, in a game that has words for it. Starting a search moves to All, so it looks
   through every move, a way picked after it narrows it, and another game
   keeps the search on All.
 - **An evolution line is a chart**: each stage's card, then an arrow,
