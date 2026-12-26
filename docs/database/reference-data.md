@@ -1090,18 +1090,26 @@ sources remain authoritative for game-specific mechanics and availability.
   or mechanics, such as balls, evolution/form items, fossils, berries, Mega
   Stones, and Z-Crystals.
 - Every held item has a `reference.items.effect_summary`: one short sentence in
-  our own words on what it does in recent games, with an "In Gen X-Y" note only
-  when an older behaviour matters. Items that are never held (Poké Balls,
-  evolution stones, fossils) leave it empty. An older behaviour matters when a
-  game we list the item for gives a clearly different number or effect (type
+  our own words on what it does in the newest games that have it. Items that are
+  never held (Poké Balls, evolution stones, fossils) leave it empty. It never
+  names a generation: a game that has the item and gives a clearly different
+  number or effect has its own text in
+  `reference.item_version_group_effects`, which replaces the item's for that
+  version group only (the seed audit and pgTAP 997 check both). That covers (type
   boosters at 10% in Generations II and III, Power items at 4 EVs through
   Generation VI, the Figy family's smaller heal). The small odds changes of
   Generation II (Quick Claw, Focus Band, King's Rock, Bright Powder) and the
   finer battle rules are left out.
 - Every `reference.move_attributes` row has an `effect_summary`: one short
   sentence in our own words on what the move does from that row's generation,
-  worded the same way for the same effect. When behaviour changed inside a
-  row's range without a numeric change, the row adds an "In Gen X" note.
+  worded the same way for the same effect. It never names another generation:
+  when behaviour changes without a numeric change, the move gets a new row from
+  that generation on (the seed audit and pgTAP 996 reject a "Gen X" note).
+- A game whose moves work differently from its generation has its own texts in
+  `reference.move_version_group_effects`, which replace the generation's for
+  that version group only: every move of Legends: Arceus and Legends: Z-A, and
+  Let's Go's Teleport. They are our own words for the game's own move
+  descriptions, with the chances, turns, seconds and hits from its data.
 - A Poké Ball is available in a game when that game's item data has it, so
   event-only balls (the Cherish Ball) and balls that only arrive on transferred
   or traded Pokémon count; their rows say so in `notes`. Park Ball and Strange

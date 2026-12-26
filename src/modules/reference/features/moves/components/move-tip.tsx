@@ -11,7 +11,11 @@ import {
 } from "@/shared/components/tips/tip-parts";
 import { FactRow } from "@/shared/components/surfaces/fact-row";
 
-/* What a move's tip shows, as the game it is in plays it. */
+/*
+ * What a move's tip shows, as the game it is in plays it. A figure is null
+ * when the move doesn't have it, and left out when its game doesn't
+ * (`getShownMoveFigures`).
+ */
 export type MoveTipMove = {
   accuracy?: number | null;
   /* Physical, Special or Status. */
@@ -25,7 +29,14 @@ export type MoveTipMove = {
 };
 
 /* A figure a move doesn't have (a status move's power) is a dash. */
-const formatMoveFigure = (value: number | null | undefined) => value ?? "–";
+const getTipFigures = ({ accuracy, power, pp }: MoveTipMove) =>
+  [
+    { label: "Power", value: power },
+    { label: "Accuracy", value: accuracy },
+    { label: "PP", value: pp },
+  ].flatMap(({ label, value }) =>
+    value === undefined ? [] : [{ label, value: value ?? "–" }],
+  );
 
 /*
  * The one tip of a move, wherever a move shows (a roster's rows, the move
@@ -77,15 +88,7 @@ export const MoveTip = ({ move }: { move: MoveTipMove }) => {
       />
       {hasFigures || move.effect ? (
         <TipBody>
-          {hasFigures ? (
-            <TipFigures
-              figures={[
-                { label: "Power", value: formatMoveFigure(move.power) },
-                { label: "Accuracy", value: formatMoveFigure(move.accuracy) },
-                { label: "PP", value: formatMoveFigure(move.pp) },
-              ]}
-            />
-          ) : null}
+          {hasFigures ? <TipFigures figures={getTipFigures(move)} /> : null}
           {move.effect ? <TipText>{move.effect}</TipText> : null}
         </TipBody>
       ) : null}

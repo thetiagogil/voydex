@@ -29,7 +29,8 @@ export const LoneMoves = ({ pokemon }: { pokemon: StoryOpponentPokemon }) => {
         <MoveRows
           labelledBy={labelId}
           moves={pokemon.moves.map((move, position) => ({
-            accuracy: move.accuracy,
+            /* Nothing at all where the game has none, not a dash. */
+            accuracy: move.showsAccuracy ? move.accuracy : undefined,
             category: move.damageClass,
             effect: null,
             name: move.name,

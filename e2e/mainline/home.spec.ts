@@ -1,8 +1,13 @@
-import { expect, test } from "../support/test";
+import { expect, test, type Locator } from "../support/test";
 
 import { expectAccessible } from "../support/accessibility";
 import { waitForAction } from "../support/actions";
-import { getContinueCard, startPlay, uniquePlayName } from "../support/plays";
+import {
+  getContinueCard,
+  recordShownObjective,
+  startPlay,
+  uniquePlayName,
+} from "../support/plays";
 
 /*
  * Home is the computer's page (from 768px). A phone opens on its Plays tab
@@ -235,6 +240,59 @@ test.describe("Home", () => {
     /* `?play=` puts another Play on the Continue card. */
     await page.goto(`/app?play=${otherId}`, { waitUntil: "networkidle" });
     await expect(getContinueCard(page)).toContainText(otherName);
+  });
+
+  test("each latest moment looks as it does in its Play's History", async ({
+    page,
+  }) => {
+    const playId = await startPlay(page, {
+      game: "Pokémon Red, 1996",
+      name: uniquePlayName("Home icons"),
+      partner: "Bulbasaur",
+    });
+
+    await page.goto(`/app/plays/play?id=${playId}`, {
+      waitUntil: "networkidle",
+    });
+    await recordShownObjective(page);
+    await recordShownObjective(page);
+
+    /* A card's medallion (its ring's colours and picture) and its title. */
+    const readLook = async (card: Locator) => {
+      const medallion = card.locator(".moment-ring");
+      const picture = medallion.locator("img, svg");
+
+      return {
+        colours: await medallion.getAttribute("style"),
+        picture:
+          (await picture.getAttribute("src")) ??
+          (await picture.getAttribute("class")),
+        title: await card.locator("p").first().innerText(),
+      };
+    };
+
+    await page.goto("/app", { waitUntil: "networkidle" });
+    const cards = page
+      .getByRole("region", { name: "Latest moments" })
+      .getByRole("link");
+
+    await expect(cards).toHaveCount(3);
+    const home = [];
+
+    for (const card of await cards.all()) {
+      home.push({
+        id: (await card.getAttribute("href"))?.split("#")[1] ?? "",
+        look: await readLook(card),
+      });
+    }
+
+    await page.goto(`/app/plays/play/history?id=${playId}`, {
+      waitUntil: "networkidle",
+    });
+
+    for (const { id, look } of home) {
+      expect(await readLook(page.locator(`[id="${id}"]`))).toEqual(look);
+    }
   });
 
   test("a game you've played opens its sheet in place, as in the Collection", async ({

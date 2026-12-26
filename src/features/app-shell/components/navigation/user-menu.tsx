@@ -3,6 +3,7 @@
 import { Link } from "@/shared/components/actions/link";
 import { usePathname } from "next/navigation";
 
+import { tourTarget } from "@/config/tour";
 import { useAppAccount } from "@/features/app-shell/components/app-account-provider";
 import { useWayOut } from "@/features/app-shell/client/sign-out";
 import { AccountAvatar } from "@/features/app-shell/components/navigation/account-avatar";
@@ -40,7 +41,13 @@ export const UserMenu = () => {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        render={<PlainButton variant="picture" aria-label="You" />}
+        render={
+          <PlainButton
+            variant="picture"
+            aria-label="You"
+            {...tourTarget("nav-you")}
+          />
+        }
       >
         {/*
          * Your Pokémon (or your initial in your trainer colour) in a white

@@ -17,8 +17,12 @@ VALUES
   (14, 6, 1, NULL, NULL, 20, 0, 'status', 'Raises the user''s Attack by two stages.'),
   -- Whirlwind Generation VI
   (18, 6, 1, NULL, NULL, 20, -6, 'status', 'Moves last and forces the target to switch out, or ends a wild battle.'),
+  -- Bind Generation VI
+  (20, 6, 1, 15, 85, 20, 0, 'physical', 'Traps the target for four to five turns, dealing 1/8 of its max HP each turn.'),
   -- Vine Whip Generation VI
   (22, 6, 5, 45, 100, 25, 0, 'physical', 'A plain attack with no added effect.'),
+  -- Wrap Generation VI
+  (35, 6, 1, 15, 90, 20, 0, 'physical', 'Traps the target for four to five turns, dealing 1/8 of its max HP each turn.'),
   -- Pin Missile Generation VI
   (42, 6, 12, 25, 95, 20, 0, 'physical', 'Hits two to five times in a row.'),
   -- Roar Generation VI
@@ -28,15 +32,19 @@ VALUES
   -- Hydro Pump Generation VI
   (56, 6, 3, 110, 80, 5, 0, 'special', 'A plain attack with no added effect.'),
   -- Surf Generation VI
-  (57, 6, 3, 90, 100, 15, 0, 'special', 'A plain attack with no added effect.'),
+  (57, 6, 3, 90, 100, 15, 0, 'special', 'Hits a target underwater from Dive for double damage.'),
   -- Ice Beam Generation VI
   (58, 6, 6, 90, 100, 10, 0, 'special', 'May freeze the target (10% chance).'),
   -- Blizzard Generation VI
-  (59, 6, 6, 110, 70, 5, 0, 'special', 'May freeze the target (10% chance). Never misses in hail or snow.'),
+  (59, 6, 6, 110, 70, 5, 0, 'special', 'May freeze the target (10% chance). Never misses in hail.'),
   -- Submission Generation VI
   (66, 6, 7, 80, 80, 20, 0, 'physical', 'The user takes 1/4 of the damage dealt as recoil.'),
   -- Growth Generation VI
   (74, 6, 1, NULL, NULL, 20, 0, 'status', 'Raises the user''s Attack and Sp. Atk by one stage, or by two in harsh sunlight.'),
+  -- String Shot Generation VI
+  (81, 6, 12, NULL, 95, 40, 0, 'status', 'Lowers the target''s Speed by two stages.'),
+  -- Fire Spin Generation VI
+  (83, 6, 2, 35, 85, 15, 0, 'special', 'Traps the target for four to five turns, dealing 1/8 of its max HP each turn.'),
   -- Thunderbolt Generation VI
   (85, 6, 4, 90, 100, 15, 0, 'special', 'May paralyze the target (10% chance).'),
   -- Thunder Generation VI
@@ -51,6 +59,8 @@ VALUES
   (123, 6, 8, 30, 70, 20, 0, 'special', 'May poison the target (40% chance).'),
   -- Fire Blast Generation VI
   (126, 6, 2, 110, 85, 5, 0, 'special', 'May burn the target (10% chance).'),
+  -- Clamp Generation VI
+  (128, 6, 3, 35, 85, 15, 0, 'physical', 'Traps the target for four to five turns, dealing 1/8 of its max HP each turn.'),
   -- Skull Bash Generation VI
   (130, 6, 1, 130, 100, 10, 0, 'physical', 'Raises the user''s Defense by one stage on the first turn and strikes on the second.'),
   -- Glare Generation VI
@@ -65,6 +75,8 @@ VALUES
   (151, 6, 8, NULL, NULL, 20, 0, 'status', 'Raises the user''s Defense by two stages.'),
   -- Crabhammer Generation VI
   (152, 6, 3, 100, 90, 10, 0, 'physical', 'Has a high critical-hit ratio.'),
+  -- Conversion Generation VI
+  (160, 6, 1, NULL, NULL, 30, 0, 'status', 'Changes the user''s type to match its first move.'),
   -- Thief Generation VI
   (168, 6, 16, 60, 100, 25, 0, 'physical', 'Steals the target''s held item if the user holds none.'),
   -- Snore Generation VI
@@ -75,12 +87,16 @@ VALUES
   (204, 6, 18, NULL, 100, 20, 0, 'status', 'Lowers the target''s Attack by two stages.'),
   -- Fury Cutter Generation VI
   (210, 6, 12, 40, 95, 20, 0, 'physical', 'Doubles in power each time it hits in a row.'),
+  -- Sweet Scent Generation VI
+  (230, 6, 1, NULL, 100, 20, 0, 'status', 'Lowers the target''s evasion by two stages.'),
   -- Moonlight Generation VI
   (236, 6, 18, NULL, NULL, 5, 0, 'status', 'Restores the user''s HP, healing more in harsh sunlight and less in rain or sand.'),
   -- Hidden Power Generation VI
   (237, 6, 1, 60, 100, 15, 0, 'special', 'Its type depends on the user''s individual values. Power is fixed at 60.'),
   -- Future Sight Generation VI
   (248, 6, 11, 120, 100, 10, 0, 'special', 'Strikes the target two turns after it is used.'),
+  -- Whirlpool Generation VI
+  (250, 6, 3, 35, 85, 15, 0, 'special', 'Traps the target for four to five turns, dealing 1/8 of its max HP each turn.'),
   -- Heat Wave Generation VI
   (257, 6, 2, 95, 90, 10, 0, 'special', 'May burn the target (10% chance).'),
   -- Will-O-Wisp Generation VI
@@ -91,6 +107,10 @@ VALUES
   (266, 6, 1, NULL, NULL, 20, 2, 'status', 'Draws the foes'' attacks to the user this turn.'),
   -- Knock Off Generation VI
   (282, 6, 16, 65, 100, 20, 0, 'physical', 'Knocks off the target''s held item, dealing 50% more damage when it has one.'),
+  -- Mud Sport Generation VI
+  (300, 6, 9, NULL, NULL, 15, 0, 'status', 'Weakens Electric moves for five turns.'),
+  -- Poison Fang Generation VI
+  (305, 6, 8, 50, 100, 15, 0, 'physical', 'May badly poison the target (50% chance).'),
   -- Meteor Mash Generation VI
   (309, 6, 17, 90, 90, 10, 0, 'physical', 'May raise the user''s Attack by one stage (20% chance).'),
   -- Air Cutter Generation VI
@@ -101,10 +121,14 @@ VALUES
   (317, 6, 13, 60, 95, 15, 0, 'physical', 'Lowers the target''s Speed by one stage.'),
   -- Extrasensory Generation VI
   (326, 6, 11, 80, 100, 20, 0, 'special', 'May make the target flinch (10% chance).'),
+  -- Sand Tomb Generation VI
+  (328, 6, 9, 35, 85, 15, 0, 'physical', 'Traps the target for four to five turns, dealing 1/8 of its max HP each turn.'),
   -- Muddy Water Generation VI
   (330, 6, 3, 90, 85, 10, 0, 'special', 'May lower the target''s accuracy by one stage (30% chance).'),
   -- Covet Generation VI
   (343, 6, 1, 60, 100, 25, 0, 'physical', 'Steals the target''s held item if the user holds none.'),
+  -- Water Sport Generation VI
+  (346, 6, 3, NULL, NULL, 15, 0, 'status', 'Weakens Fire moves for five turns.'),
   -- Wake-Up Slap Generation VI
   (358, 6, 7, 70, 100, 10, 0, 'physical', 'Doubles in power against a sleeping target, then wakes it up.'),
   -- Tailwind Generation VI
@@ -123,6 +147,8 @@ VALUES
   (408, 6, 13, 80, 100, 20, 0, 'special', 'A plain attack with no added effect.'),
   -- Energy Ball Generation VI
   (412, 6, 5, 90, 100, 10, 0, 'special', 'May lower the target''s Sp. Def by one stage (10% chance).'),
+  -- Defog Generation VI
+  (432, 6, 10, NULL, NULL, 15, 0, 'status', 'Lowers the target''s evasion by one stage, clears hazards on both sides and screens on the target''s side.'),
   -- Draco Meteor Generation VI
   (434, 6, 15, 130, 90, 5, 0, 'special', 'Lowers the user''s Sp. Atk by two stages.'),
   -- Leaf Storm Generation VI

@@ -16,6 +16,8 @@ ALTER TABLE reference.move_real_time_attributes ENABLE ROW LEVEL SECURITY;
 
 ALTER TABLE reference.move_boss_attributes ENABLE ROW LEVEL SECURITY;
 
+ALTER TABLE reference.move_version_group_effects ENABLE ROW LEVEL SECURITY;
+
 ALTER TABLE reference.move_machines ENABLE ROW LEVEL SECURITY;
 
 ALTER TABLE reference.z_move_sources ENABLE ROW LEVEL SECURITY;
@@ -27,6 +29,8 @@ ALTER TABLE reference.item_categories ENABLE ROW LEVEL SECURITY;
 ALTER TABLE reference.items ENABLE ROW LEVEL SECURITY;
 
 ALTER TABLE reference.item_category_memberships ENABLE ROW LEVEL SECURITY;
+
+ALTER TABLE reference.item_version_group_effects ENABLE ROW LEVEL SECURITY;
 
 ALTER TABLE reference.evolution_methods ENABLE ROW LEVEL SECURITY;
 
@@ -46,6 +50,8 @@ REVOKE ALL ON TABLE reference.move_real_time_attributes FROM anon, authenticated
 
 REVOKE ALL ON TABLE reference.move_boss_attributes FROM anon, authenticated;
 
+REVOKE ALL ON TABLE reference.move_version_group_effects FROM anon, authenticated;
+
 REVOKE ALL ON TABLE reference.move_machines FROM anon, authenticated;
 
 REVOKE ALL ON TABLE reference.z_move_sources FROM anon, authenticated;
@@ -57,6 +63,8 @@ REVOKE ALL ON TABLE reference.item_categories FROM anon, authenticated;
 REVOKE ALL ON TABLE reference.items FROM anon, authenticated;
 
 REVOKE ALL ON TABLE reference.item_category_memberships FROM anon, authenticated;
+
+REVOKE ALL ON TABLE reference.item_version_group_effects FROM anon, authenticated;
 
 REVOKE ALL ON TABLE reference.evolution_methods FROM anon, authenticated;
 
@@ -76,6 +84,8 @@ GRANT SELECT ON TABLE reference.move_real_time_attributes TO anon, authenticated
 
 GRANT SELECT ON TABLE reference.move_boss_attributes TO anon, authenticated;
 
+GRANT SELECT ON TABLE reference.move_version_group_effects TO anon, authenticated;
+
 GRANT SELECT ON TABLE reference.move_machines TO anon, authenticated;
 
 GRANT SELECT ON TABLE reference.z_move_sources TO anon, authenticated;
@@ -87,6 +97,8 @@ GRANT SELECT ON TABLE reference.item_categories TO anon, authenticated;
 GRANT SELECT ON TABLE reference.items TO anon, authenticated;
 
 GRANT SELECT ON TABLE reference.item_category_memberships TO anon, authenticated;
+
+GRANT SELECT ON TABLE reference.item_version_group_effects TO anon, authenticated;
 
 GRANT SELECT ON TABLE reference.evolution_methods TO anon, authenticated;
 
@@ -106,6 +118,8 @@ GRANT ALL ON TABLE reference.move_real_time_attributes TO service_role;
 
 GRANT ALL ON TABLE reference.move_boss_attributes TO service_role;
 
+GRANT ALL ON TABLE reference.move_version_group_effects TO service_role;
+
 GRANT ALL ON TABLE reference.move_machines TO service_role;
 
 GRANT ALL ON TABLE reference.z_move_sources TO service_role;
@@ -117,6 +131,8 @@ GRANT ALL ON TABLE reference.item_categories TO service_role;
 GRANT ALL ON TABLE reference.items TO service_role;
 
 GRANT ALL ON TABLE reference.item_category_memberships TO service_role;
+
+GRANT ALL ON TABLE reference.item_version_group_effects TO service_role;
 
 GRANT ALL ON TABLE reference.evolution_methods TO service_role;
 
@@ -150,6 +166,10 @@ CREATE POLICY move_boss_attributes_read_all ON reference.move_boss_attributes
     FOR SELECT TO anon, authenticated
     USING (TRUE);
 
+CREATE POLICY move_version_group_effects_read_all ON reference.move_version_group_effects
+    FOR SELECT TO anon, authenticated
+    USING (TRUE);
+
 CREATE POLICY move_machines_read_all ON reference.move_machines
     FOR SELECT TO anon, authenticated
     USING (TRUE);
@@ -171,6 +191,10 @@ CREATE POLICY items_read_all ON reference.items
     USING (TRUE);
 
 CREATE POLICY item_category_memberships_read_all ON reference.item_category_memberships
+    FOR SELECT TO anon, authenticated
+    USING (TRUE);
+
+CREATE POLICY item_version_group_effects_read_all ON reference.item_version_group_effects
     FOR SELECT TO anon, authenticated
     USING (TRUE);
 

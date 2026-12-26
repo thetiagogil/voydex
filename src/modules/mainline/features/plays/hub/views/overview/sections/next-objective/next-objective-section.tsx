@@ -1,5 +1,6 @@
 "use client";
 
+import { tourTarget } from "@/config/tour";
 import { ButtonLink } from "@/shared/components/actions/button-link";
 import { useRouter } from "next/navigation";
 import {
@@ -260,7 +261,7 @@ export const OverviewStampCard = ({
           }
           titleId="overview-stamps"
         />
-        <Card size="sm">
+        <Card size="sm" {...tourTarget("play-stamps")}>
           {/*
            * Six across, each stamp a whole tap, and room between the rows.
            * The row takes 6px of the card's room each side, so six 44px
@@ -277,6 +278,7 @@ export const OverviewStampCard = ({
     <section
       aria-labelledby="overview-stamps"
       className="tile flex flex-col gap-1 p-0"
+      {...tourTarget("play-stamps")}
     >
       <p id="overview-stamps" className="text-ink-2 copy-label px-4 pt-3">
         Stamp card{" "}
@@ -336,6 +338,7 @@ export const NextObjectiveSection = ({
 
   return (
     <ObjectiveCard
+      {...tourTarget("play-objective")}
       titleId={titleId}
       /* Two halves from 1024px: the objective, and the stamp card beside it. */
       className="lg:grid lg:grid-cols-[minmax(0,1fr)_23rem] lg:items-center"

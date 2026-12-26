@@ -139,8 +139,8 @@ colour only.
   accuracy and PP for the group picked in its game switch, and what each move
   does last (from 1024px; below it the move's name opens its tip). A fact the
   game doesn't have has no column (`getMoveFactSupport`): Legends: Z-A has no
-  accuracy or PP, and neither Legends game has words of its own yet for what a
-  move does.
+  accuracy or PP. What a move does is said for the game shown, never "In Gen 1
+  it...", and both Legends games have their own words for every move.
 - Where to find: one row per game of each of the generation's groups, then
   that group's expansions; a game without the Pokémon says "Not in this game"
   (once the generation records it somewhere, so a data gap never reads as

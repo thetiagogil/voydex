@@ -2303,6 +2303,43 @@ export type Database = {
           },
         ];
       };
+      item_version_group_effects: {
+        Row: {
+          created_at: string;
+          effect_summary: string;
+          item_id: number;
+          version_group_id: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          effect_summary: string;
+          item_id: number;
+          version_group_id: number;
+        };
+        Update: {
+          created_at?: string;
+          effect_summary?: string;
+          item_id?: number;
+          version_group_id?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "item_version_group_effects_item_id_fkey";
+            columns: ["item_id"];
+            isOneToOne: false;
+            referencedRelation: "items";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "item_version_group_effects_version_group_id_fkey";
+            columns: ["version_group_id"];
+            isOneToOne: false;
+            referencedRelation: "version_groups";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       items: {
         Row: {
           created_at: string;
@@ -2867,6 +2904,43 @@ export type Database = {
           },
           {
             foreignKeyName: "move_version_group_attributes_version_group_id_fkey";
+            columns: ["version_group_id"];
+            isOneToOne: false;
+            referencedRelation: "version_groups";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      move_version_group_effects: {
+        Row: {
+          created_at: string;
+          effect_summary: string;
+          move_id: number;
+          version_group_id: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          effect_summary: string;
+          move_id: number;
+          version_group_id: number;
+        };
+        Update: {
+          created_at?: string;
+          effect_summary?: string;
+          move_id?: number;
+          version_group_id?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "move_version_group_effects_move_id_fkey";
+            columns: ["move_id"];
+            isOneToOne: false;
+            referencedRelation: "moves";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "move_version_group_effects_version_group_id_fkey";
             columns: ["version_group_id"];
             isOneToOne: false;
             referencedRelation: "version_groups";

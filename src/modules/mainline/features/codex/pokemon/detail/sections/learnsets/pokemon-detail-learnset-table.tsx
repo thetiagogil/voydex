@@ -78,7 +78,7 @@ const LearnsetRow = ({
     learnset.type && isPokemonTypeSlug(learnset.type.slug)
       ? learnset.type.slug
       : null;
-  const effect = facts.effect ? attributes?.effect_summary : null;
+  const effect = attributes?.effect_summary;
 
   return (
     <TableRow>
@@ -196,10 +196,10 @@ export const PokemonDetailLearnsetTable = ({
 }) => {
   const facts = getMoveFactSupport(versionGroupId);
   const isPhone = useIsMobile();
-  const showsEffect = !useBottomSheetLayout() && facts.effect;
+  const showsEffect = !useBottomSheetLayout();
   /*
-   * With no words last, the room left stays at the end, so the figures keep
-   * their place beside the name in every game.
+   * A tablet has no words last: the room left stays at the end, so the
+   * figures keep their place beside the name.
    */
   const endsInSpace = !isPhone && !showsEffect;
 

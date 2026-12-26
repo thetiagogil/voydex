@@ -1,5 +1,6 @@
 "use client";
 
+import { tourTarget } from "@/config/tour";
 import { Link } from "@/shared/components/actions/link";
 import { usePathname } from "next/navigation";
 import { useState, type MouseEvent } from "react";
@@ -171,6 +172,7 @@ export const MainlinePlayNavigation = ({
           active={state.activeSection === "overview"}
           render={<Link {...tabTo(appRoutes.mainlinePlay(playId))} />}
           className="justify-center px-4"
+          {...tourTarget("play-overview")}
         >
           Overview
         </NavigationMenuControlLink>
@@ -180,6 +182,7 @@ export const MainlinePlayNavigation = ({
         <NavigationMenuControlTrigger
           active={state.activeSection === "team"}
           className="px-4"
+          {...tourTarget("play-team", "team-views")}
         >
           {teamLabel}
         </NavigationMenuControlTrigger>
@@ -201,6 +204,7 @@ export const MainlinePlayNavigation = ({
         <NavigationMenuControlTrigger
           active={state.activeSection === "progress"}
           className="px-4"
+          {...tourTarget("play-progress", "progress-views")}
         >
           {progressLabel}
         </NavigationMenuControlTrigger>
@@ -223,6 +227,7 @@ export const MainlinePlayNavigation = ({
           active={state.activeSection === "history"}
           render={<Link {...tabTo(appRoutes.mainlinePlayHistory(playId))} />}
           className="justify-center px-4"
+          {...tourTarget("play-history")}
         >
           History
         </NavigationMenuControlLink>

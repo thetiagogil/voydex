@@ -10,6 +10,7 @@ import {
   resolveLatestAttributesByMove,
 } from "@/modules/mainline/features/plays/hub/data/team-member-mappers";
 import type { MainlinePlaySummary } from "@/modules/mainline/features/plays/shared/types";
+import { readItemVersionGroupEffects } from "@/modules/reference/features/items/server/item-effect-reader";
 import { isBattleFormMechanic } from "@/modules/reference/features/pokemon/data/battle-mechanics";
 import { readZMoveSources } from "@/modules/reference/features/pokemon/server/battle-form-reader";
 import { toBaseStats } from "@/modules/reference/features/pokemon/domain/battle-math";
@@ -277,6 +278,7 @@ export const readOpponentTeams = async (
     legendaryBySpecies,
     movesByMember,
     baseStatOverrides,
+    itemEffects,
   ] = await Promise.all([
     supabase
       .schema("reference")
@@ -347,6 +349,10 @@ export const readOpponentTeams = async (
     readLegendarySpecies(supabase),
     movesByMemberPromise,
     readBaseStatOverrides(supabase, { versionGroupId }),
+    readItemVersionGroupEffects(
+      supabase,
+      heldItemIds.length && versionGroupId ? [versionGroupId] : [],
+    ),
   ]);
 
   if (
@@ -415,7 +421,7 @@ export const readOpponentTeams = async (
     (itemsResult?.data ?? []).map((item) => [
       item.id,
       {
-        effect: item.effect_summary,
+        effect: itemEffects.get(item.id) ?? item.effect_summary,
         isZCrystal: item.primary_category_id === zCrystalCategoryId,
         name: item.name,
         slug: item.slug,
