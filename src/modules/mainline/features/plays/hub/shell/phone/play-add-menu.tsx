@@ -2,6 +2,7 @@
 
 import { Suspense, useState } from "react";
 
+import { tourTarget } from "@/config/tour";
 import type { PokedexMode } from "@/config/play-tracking";
 import { appRoutes } from "@/config/routes";
 import { playPageReads } from "@/modules/mainline/features/plays/hub/client/play-page-reads";
@@ -178,7 +179,13 @@ export const PlayAddMenu = ({
         }}
       >
         <DropdownMenuTrigger
-          render={<Button size="icon-lg" aria-label="Add to this Play" />}
+          render={
+            <Button
+              size="icon-lg"
+              aria-label="Add to this Play"
+              {...tourTarget("play-record")}
+            />
+          }
         >
           <AppIcon icon={appIcons.actions.create} size="xl" strokeWidth={2.5} />
         </DropdownMenuTrigger>

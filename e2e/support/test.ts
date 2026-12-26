@@ -17,10 +17,35 @@ export const passTrainerStep = (page: Page) =>
     },
   );
 
-export const test = base.extend<{ trainerStep: "pass" | "stop" }>({
+/*
+ * The trainer step ends by offering the tour. Only the tour's own test
+ * takes it (`test.use({ tourOffer: "stop" })`): everywhere else the browser
+ * has already answered, so it is never asked. The note is the one
+ * `src/config/tour.ts` keeps.
+ */
+export const passTourOffer = (page: Page) =>
+  page.addInitScript(() => {
+    try {
+      if (!window.localStorage.getItem("voydex-tour")) {
+        window.localStorage.setItem(
+          "voydex-tour",
+          JSON.stringify({ seen: [], status: "off" }),
+        );
+      }
+    } catch {
+      /* A blank page has no storage. */
+    }
+  });
+
+export const test = base.extend<{
+  tourOffer: "pass" | "stop";
+  trainerStep: "pass" | "stop";
+}>({
+  tourOffer: ["pass", { option: true }],
   trainerStep: ["pass", { option: true }],
-  page: async ({ page, trainerStep }, provide) => {
+  page: async ({ page, tourOffer, trainerStep }, provide) => {
     if (trainerStep === "pass") await passTrainerStep(page);
+    if (tourOffer === "pass") await passTourOffer(page);
 
     await provide(page);
   },

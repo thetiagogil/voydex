@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { tourTarget } from "@/config/tour";
 import { appRoutes } from "@/config/routes";
 import type { CodexGameDetailData } from "@/modules/mainline/features/codex/games/detail/types";
 import {
@@ -77,6 +78,7 @@ export const GameDetailHeaderSection = ({
             {versions.length > 1 ? (
               <SegmentedControl
                 ariaLabel="Version"
+                {...tourTarget("codex-game-version")}
                 size="sm"
                 variant="segment"
                 value={version.game.slug}
@@ -107,6 +109,7 @@ export const GameDetailHeaderSection = ({
             <SegmentedControl
               ariaLabel={`Pokédexes in ${getVersionGroupTitle(versionGroup.name)}`}
               className="flex-wrap"
+              {...tourTarget("codex-game-pokedexes")}
               value={null}
               options={data.pokedexes.map(({ pokedex, pokemonCount }) => ({
                 count: pokemonCount,

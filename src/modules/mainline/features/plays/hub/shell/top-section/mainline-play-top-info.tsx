@@ -1,3 +1,4 @@
+import { tourTarget } from "@/config/tour";
 import { formatPlayMinutes } from "@/modules/mainline/features/plays/shared/utils/play-formatters";
 import { StatusBadge } from "@/shared/components/labels/status-badge";
 import type {
@@ -57,7 +58,10 @@ export const MainlinePlayTopInfo = ({
       <h1 id={titleId} className="title-hero mt-1 mb-2.5 max-md:hidden">
         {getPlayTitle(data)}
       </h1>
-      <dl className="text-ink-tint copy-meta flex flex-wrap items-center gap-x-4 gap-y-0.5 max-md:mt-1 md:gap-y-2">
+      <dl
+        className="text-ink-tint copy-meta flex flex-wrap items-center gap-x-4 gap-y-0.5 max-md:mt-1 md:gap-y-2"
+        {...tourTarget("play-facts")}
+      >
         <div className="contents">
           <dt className="sr-only">Status</dt>
           <dd>

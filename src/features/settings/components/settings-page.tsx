@@ -1,3 +1,4 @@
+import { tourTarget } from "@/config/tour";
 import type { PlayTracking } from "@/config/play-tracking";
 import type { LookAndFeel } from "@/features/settings/client/preferences-actions";
 import type { ProfileIconChoice } from "@/features/settings/types";
@@ -53,7 +54,7 @@ const sectionRows: Record<
   }
 > = {
   about: {
-    description: () => "How it works, Privacy and Terms",
+    description: () => "The tour, How it works, Privacy and Terms",
     icon: appIcons.status.info,
   },
   account: {
@@ -79,6 +80,16 @@ const sectionRows: Record<
     description: () => "Your icon and names",
     icon: appIcons.product.trainer,
   },
+};
+
+/* The rows the tour points at: a phone lists the sections. */
+const settingsTour: Partial<
+  Record<SettingsSectionKey, ReturnType<typeof tourTarget>>
+> = {
+  about: tourTarget("settings-tour"),
+  data: tourTarget("settings-data"),
+  defaults: tourTarget("settings-defaults"),
+  profile: tourTarget("settings-profile"),
 };
 
 /*
@@ -125,7 +136,11 @@ export const SettingsPage = ({
             quietOnPhones
             description="How Voydex looks and behaves for you"
           />
-          <div id="profile" className="mt-5 max-md:mt-0">
+          <div
+            id="profile"
+            className="mt-5 max-md:mt-0"
+            {...tourTarget("settings-profile")}
+          >
             <SettingsProfileSection
               choices={choices}
               defaultTrainerName={defaultTrainerName}
@@ -149,6 +164,7 @@ export const SettingsPage = ({
                 icon={sectionRows[row.key].icon}
                 title={row.title}
                 description={sectionRows[row.key].description({ email })}
+                {...settingsTour[row.key]}
               />
             ))}
           </PageRows>
@@ -158,7 +174,10 @@ export const SettingsPage = ({
         <div className={onPhone("look")}>
           <SettingsLookSection lookAndFeel={lookAndFeel} />
         </div>
-        <div className={onPhone("defaults")}>
+        <div
+          className={onPhone("defaults")}
+          {...tourTarget("settings-defaults")}
+        >
           <SettingsNewPlayDefaultsSection defaults={newPlayDefaults} />
         </div>
         <div id="account" className={onPhone("account")}>

@@ -1,5 +1,6 @@
 "use client";
 
+import { tourTarget } from "@/config/tour";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { Button } from "@/shared/components/ui/button";
 import { ButtonGroup } from "@/shared/components/ui/button-group";
@@ -57,6 +58,7 @@ export const StoryMilestoneActions = ({
     return (
       <ButtonGroup
         aria-label={`Record ${milestone.name}`}
+        {...(inHead ? tourTarget("story-record") : null)}
         className={cn(inHead ? "shrink-0" : "w-full min-w-0", className)}
       >
         <RecordMilestoneButton

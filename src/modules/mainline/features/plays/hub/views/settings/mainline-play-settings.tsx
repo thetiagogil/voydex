@@ -2,6 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 
+import { tourTarget } from "@/config/tour";
 import { appRoutes } from "@/config/routes";
 import {
   appIcons,
@@ -152,6 +153,8 @@ export const MainlinePlaySettings = ({
               icon={row.icon}
               title={row.label}
               description={row.description}
+              /* A phone's list is as tall as the screen: its first row stands for it. */
+              {...(row.key === "general" ? tourTarget("play-settings") : null)}
             />
           ))}
         </PageRows>
@@ -164,7 +167,8 @@ export const MainlinePlaySettings = ({
           }))}
         />
         <div className="grid min-w-0 gap-6 [&>div>section]:scroll-mt-[calc(var(--play-dock-offset,0px)+1rem)]">
-          <div className={onPhone("general")}>
+          {/* A tablet has no list of the sections: the first stands for them. */}
+          <div className={onPhone("general")} {...tourTarget("play-settings")}>
             <PlaySettingsGeneralSection
               key={`general:${JSON.stringify(data.general)}`}
               data={data}
