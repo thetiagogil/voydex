@@ -36,4 +36,8 @@ INSERT INTO tracking.mainline_encounter_unlocks (
   -- Mt. Coronet, step 89: its north side, on the way to Route 216
   (9, NULL, 277, NULL, 30, 89),
   -- Mt. Coronet, step 98: its upper floors, on the climb to the Spear Pillar
-  (9, NULL, 277, NULL, 36, 98);
+  (9, NULL, 277, NULL, 36, 98),
+  -- Uxie, Lake Acuity, step 104: once Professor Rowan says the lake Pokemon are home
+  (9, NULL, 272, 480, 1, 104),
+  -- Azelf, Lake Valor, step 104: once Professor Rowan says the lake Pokemon are home
+  (9, NULL, 273, 482, 1, 104);

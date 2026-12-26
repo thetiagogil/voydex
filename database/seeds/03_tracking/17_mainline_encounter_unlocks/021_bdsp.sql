@@ -36,4 +36,8 @@ INSERT INTO tracking.mainline_encounter_unlocks (
   -- Mt. Coronet, step 86: its north side, on the way to Route 216
   (21, NULL, 277, NULL, 30, 86),
   -- Mt. Coronet, step 95: its upper floors, on the climb to the Spear Pillar
-  (21, NULL, 277, NULL, 36, 95);
+  (21, NULL, 277, NULL, 36, 95),
+  -- Uxie, Lake Acuity, step 97: back at its lake after the Spear Pillar
+  (21, NULL, 272, 480, 1, 97),
+  -- Azelf, Lake Valor, step 97: back at its lake after the Spear Pillar
+  (21, NULL, 273, 482, 1, 97);

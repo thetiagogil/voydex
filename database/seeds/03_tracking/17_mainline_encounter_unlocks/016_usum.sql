@@ -20,4 +20,6 @@ INSERT INTO tracking.mainline_encounter_unlocks (
   -- Surfing, step 35: Lapras from Lana
   (16, 6, NULL, NULL, 1, 35),
   -- Fishing Rod, step 35: from Lana
-  (16, 7, NULL, NULL, 1, 35);
+  (16, 7, NULL, NULL, 1, 35),
+  -- Necrozma, Mount Lanakila, step 94: in the crater, past Gladion on the climb to the League
+  (16, NULL, 531, 800, 1, 94);
