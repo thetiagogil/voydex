@@ -14,6 +14,7 @@ const step = (overrides: Partial<GameStoryStep>): GameStoryStep => ({
   milestoneId: null,
   unlocks: [],
   versionGroupId: 1,
+  wild: [],
   ...overrides,
 });
 
@@ -98,6 +99,41 @@ describe("createPlanBattleRoute", () => {
       2.5,
     );
     expect(getUnlock(met("raid", { locationId: 13 }))).toBe(0.5);
+  });
+
+  it("has a legendary from the stop you battle it at, not the first visit", () => {
+    const dialga = { level: 70, speciesId: 483 };
+    const steps = [
+      step({ locationId: 10 }),
+      step({ unlocks: [unlock({ locationId: 10 })] }),
+      step({ milestoneId: 9, wild: [dialga] }),
+    ];
+    const at70 = { minimumLevel: 70, speciesId: 483 };
+
+    expect(createPlanBattleRoute(steps, 1).unlock(met("special", at70))).toBe(
+      2.5,
+    );
+    /* The same species met another way, or at another level, isn't that one. */
+    expect(createPlanBattleRoute(steps, 1).unlock(met("raid", at70))).toBe(1.5);
+    expect(
+      createPlanBattleRoute(steps, 1).unlock(
+        met("special", { ...at70, minimumLevel: 45 }),
+      ),
+    ).toBe(1.5);
+  });
+
+  it("has a legendary sooner than its stop where the game data says so", () => {
+    const { unlock: getUnlock } = createPlanBattleRoute(
+      [
+        step({ unlocks: [unlock({ locationId: 10, speciesId: 480 })] }),
+        step({ wild: [{ level: 50, speciesId: 480 }] }),
+      ],
+      1,
+    );
+
+    expect(
+      getUnlock(met("special", { minimumLevel: 50, speciesId: 480 })),
+    ).toBe(0.5);
   });
 
   it("ends the story at the game's own last milestone, not an expansion's", () => {

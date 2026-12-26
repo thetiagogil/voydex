@@ -24,7 +24,9 @@ export type PlanBattleRoute = {
   /*
    * When the game lets you have an encounter (you can Surf, a den shows that
    * many stars, a badge lets you catch that level): after the last of the
-   * stops it waits for. Null for one that needs nothing but being there.
+   * stops it waits for. A legendary waits for the stop you battle it at too,
+   * unless one is set for its species. Null for one that needs nothing but
+   * being there.
    */
   unlock: (encounter: PlanUnlockedEncounter) => number | null;
 };
@@ -37,6 +39,9 @@ export const createPlanBattleRoute = (
   const visits = new Map<number, number[]>();
   const milestones = new Map<number, number>();
   const battles = new Map<number, number>();
+  const wild = steps.flatMap((step, index) =>
+    step.wild.map((pokemon) => ({ ...pokemon, at: index + 0.5 })),
+  );
   const unlocks = steps.flatMap((step, index) =>
     step.unlocks.map((unlock) => ({ ...unlock, at: index + 0.5 })),
   );
@@ -76,18 +81,26 @@ export const createPlanBattleRoute = (
     milestone: (milestoneId) => milestones.get(milestoneId) ?? null,
     place: (battle) => steps[getBattleStop(battle)]?.locationId ?? null,
     storyEnd: lastStoryStep + 0.5,
-    unlock: ({ locationId, minimumLevel, speciesId, waySlug }) =>
-      unlocks
-        .filter(
-          (unlock) =>
-            (unlock.waySlug === null || unlock.waySlug === waySlug) &&
-            (unlock.locationId === null || unlock.locationId === locationId) &&
-            (unlock.speciesId === null || unlock.speciesId === speciesId) &&
-            unlock.minimumLevel <= minimumLevel,
-        )
-        .reduce<number | null>(
-          (last, { at }) => (last === null ? at : Math.max(last, at)),
-          null,
-        ),
+    unlock: ({ locationId, minimumLevel, speciesId, waySlug }) => {
+      const opened = unlocks.filter(
+        (unlock) =>
+          (unlock.waySlug === null || unlock.waySlug === waySlug) &&
+          (unlock.locationId === null || unlock.locationId === locationId) &&
+          (unlock.speciesId === null || unlock.speciesId === speciesId) &&
+          unlock.minimumLevel <= minimumLevel,
+      );
+      const battled =
+        waySlug === "special" &&
+        !opened.some((unlock) => unlock.speciesId !== null)
+          ? wild.find(
+              (pokemon) =>
+                pokemon.speciesId === speciesId &&
+                pokemon.level === minimumLevel,
+            )
+          : undefined;
+      const stops = [...opened, ...(battled ? [battled] : [])];
+
+      return stops.length ? Math.max(...stops.map(({ at }) => at)) : null;
+    },
   };
 };

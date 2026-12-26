@@ -26,6 +26,9 @@ export type GameStoryUnlock = {
   waySlug: string | null;
 };
 
+/* A Pokémon you battle at a stop where you can also catch it: a legendary, a Titan. */
+export type GameStoryWildPokemon = { level: number; speciesId: number };
+
 /* A stop on the game's roadmap, in the order you reach it. */
 export type GameStoryStep = {
   /* The battle fought at the stop; null where there is none of its own. */
@@ -38,6 +41,7 @@ export type GameStoryStep = {
   /* The wild Pokémon you can meet or catch once it is done. */
   unlocks: GameStoryUnlock[];
   versionGroupId: number;
+  wild: GameStoryWildPokemon[];
 };
 
 /* A Pokémon the story hands over at a milestone: one side of a choice, or a gift. */
@@ -74,6 +78,9 @@ const byMilestone = <Row extends { milestone_id: number | null }>(
 
   return grouped;
 };
+
+/* Who a wild Pokémon's battle is listed under. */
+const wildOpponentRoles = new Set(["boss", "noble", "titan"]);
 
 const loadError = "Unable to load the game's Story battles.";
 
@@ -213,49 +220,66 @@ export const readGameStoryBattles = async (
       )
       .map((milestone) => milestone.id),
   );
-  const battles = (battlesResult.data ?? []).filter(
+  const gameBattles = (battlesResult.data ?? []).filter(inGame);
+  const battles = gameBattles.filter(
     (battle) =>
-      inGame(battle) &&
       battle.milestone_id !== null &&
       storyMilestoneIds.has(battle.milestone_id),
   );
   const milestoneIds = milestones.map((milestone) => milestone.id);
-  const [opponentsResult, teams, optionsResult, handoversResult, waysResult] =
-    await Promise.all([
-      tracking
-        .from("mainline_opponents")
-        .select(
-          "id, game_id, name, opponent_role, primary_type_id, secondary_type_id, sprite_slug",
-        )
-        .in("id", uniqueNumberIds(battles.map((battle) => battle.opponent_id))),
-      readOpponentTeams(supabase, {
-        battleIds: battles.map((battle) => battle.battle_id),
-        generationId,
-        playId: null,
-        versionGroupId,
-      }),
-      tracking
-        .from("mainline_milestone_decision_options")
-        .select("milestone_id, slug, pokemon_species_id, pokemon_form_id")
-        .in("milestone_id", milestoneIds),
-      tracking
-        .from("mainline_milestone_pokemon_refs")
-        .select("milestone_id, species_id, form_id")
-        .in("milestone_id", milestoneIds),
-      supabase
-        .schema("reference")
-        .from("encounter_ways")
-        .select("id, slug")
-        .in(
-          "id",
-          uniqueNumberIds(
-            (unlocksResult.data ?? []).map((unlock) => unlock.encounter_way_id),
-          ),
+  const [
+    opponentsResult,
+    teams,
+    membersResult,
+    optionsResult,
+    handoversResult,
+    waysResult,
+  ] = await Promise.all([
+    tracking
+      .from("mainline_opponents")
+      .select(
+        "id, game_id, name, opponent_role, primary_type_id, secondary_type_id, sprite_slug",
+      )
+      .in(
+        "id",
+        uniqueNumberIds(gameBattles.map((battle) => battle.opponent_id)),
+      ),
+    readOpponentTeams(supabase, {
+      battleIds: battles.map((battle) => battle.battle_id),
+      generationId,
+      playId: null,
+      versionGroupId,
+    }),
+    tracking
+      .from("mainline_opponent_team_members")
+      .select("ally_opponent_id, battle_id, game_id, level, species_id")
+      .in(
+        "battle_id",
+        gameBattles.map((battle) => battle.battle_id),
+      ),
+    tracking
+      .from("mainline_milestone_decision_options")
+      .select("milestone_id, slug, pokemon_species_id, pokemon_form_id")
+      .in("milestone_id", milestoneIds),
+    tracking
+      .from("mainline_milestone_pokemon_refs")
+      .select("milestone_id, species_id, form_id")
+      .in("milestone_id", milestoneIds),
+    supabase
+      .schema("reference")
+      .from("encounter_ways")
+      .select("id, slug")
+      .in(
+        "id",
+        uniqueNumberIds(
+          (unlocksResult.data ?? []).map((unlock) => unlock.encounter_way_id),
         ),
-    ]);
+      ),
+  ]);
 
   if (
     opponentsResult.error ||
+    membersResult.error ||
     optionsResult.error ||
     handoversResult.error ||
     waysResult.error
@@ -317,6 +341,22 @@ export const readGameStoryBattles = async (
       ];
     },
   );
+  const wildByBattle = new Map<number, GameStoryWildPokemon[]>();
+
+  for (const member of (membersResult.data ?? []).filter(inGame)) {
+    const opponentId = gameBattles.find(
+      (battle) => battle.battle_id === member.battle_id,
+    )?.opponent_id;
+    const role = opponentById.get(opponentId ?? 0)?.opponent_role;
+
+    if (member.ally_opponent_id === null && wildOpponentRoles.has(role ?? "")) {
+      wildByBattle.set(member.battle_id, [
+        ...(wildByBattle.get(member.battle_id) ?? []),
+        { level: member.level, speciesId: member.species_id },
+      ]);
+    }
+  }
+
   const waySlugById = new Map(
     (waysResult.data ?? []).map((way) => [way.id, way.slug]),
   );
@@ -403,6 +443,14 @@ export const readGameStoryBattles = async (
                   : (waySlugById.get(unlock.encounter_way_id) ?? null),
             })),
           versionGroupId: step.version_group_id,
+          wild: gameBattles
+            .filter((battle) =>
+              step.battle_id === null
+                ? step.milestone_id !== null &&
+                  battle.milestone_id === step.milestone_id
+                : battle.battle_id === step.battle_id,
+            )
+            .flatMap((battle) => wildByBattle.get(battle.battle_id) ?? []),
         };
       }),
   };
