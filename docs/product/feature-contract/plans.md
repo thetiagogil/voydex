@@ -41,7 +41,10 @@ As built (v3):
   allows, uses the Plan's moves once it can know them, and fights at their
   team's average level, or 2 or 5 above. It is never below the level you catch
   it at, and one caught more than 15 levels above the highest your team has
-  been waits until your team is that close. It lists the battles as
+  been waits until your team is that close. A Plan's slots are no battle
+  order, so where the first one there doesn't make a battle Strong, it tries
+  each of the others first and keeps the one that clearly does better, named
+  in the report ("Best with Kirlia first"). A Play keeps its own order. It lists the battles as
   Strong, Balanced or Challenging, as Story does. It opens each one's report, and "Who does best where" shows how
   many battles each Pokémon fights, in how many it is the best pick, and in how
   many it is Strong, Even or At risk (each count opens who those battles are

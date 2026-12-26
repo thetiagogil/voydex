@@ -1114,4 +1114,91 @@ describe("readStoryBattle with the battle estimate", () => {
     );
     expect(readStoryBattle(input(2)).state).toBe("strong");
   });
+
+  describe("a Plan's lead", () => {
+    /* The battle's win chance and how many faint, by who goes in first. */
+    const readWith = (
+      byLead: Record<string, { chance: number; fainted?: number }>,
+      { isPlan = true, teamSizeLimit = null as number | null } = {},
+    ) =>
+      readStoryBattle({
+        estimate: createStoryEstimate(
+          {
+            ...createBattleEstimator(game),
+            team: ([lead]) => ({
+              fainted: 0,
+              ...byLead[lead.pokemon.label ?? ""],
+            }),
+          },
+          game,
+        ),
+        generationOrder: 3,
+        isPlan,
+        members: ["Marshtomp", "Kirlia", "Aron"].map((name) => ({
+          ...yours(22),
+          play_pokemon_id: name,
+          species_name: name,
+        })),
+        opponentName: "Wattson",
+        teamSizeLimit,
+        their: [theirs(22)],
+        types,
+      });
+    const wattson = {
+      Aron: { chance: 0.3 },
+      Kirlia: { chance: 0.81 },
+      Marshtomp: { chance: 0.31 },
+    };
+
+    it("sends in the one that does best first, and names it", () => {
+      const reading = readWith(wattson);
+
+      expect(reading.state).toBe("strong");
+      expect(reading.lead).toBe(1);
+      expect(reading.fight?.team.map(({ side }) => side.pokemon.label)).toEqual(
+        ["Kirlia", "Marshtomp", "Aron"],
+      );
+      expect(
+        reading.fight?.yours.map(({ side }) => side.pokemon.label),
+      ).toEqual(["Marshtomp", "Kirlia", "Aron"]);
+    });
+
+    it("keeps a Play's own order", () => {
+      const reading = readWith(wattson, { isPlan: false });
+
+      expect(reading.state).toBe("challenging");
+      expect(reading.lead).toBeNull();
+    });
+
+    it("keeps the first where another is barely better, or it is Strong already", () => {
+      expect(
+        readWith({ ...wattson, Kirlia: { chance: 0.49 } }).lead,
+      ).toBeNull();
+      expect(
+        readWith({ ...wattson, Marshtomp: { chance: 0.7 } }).lead,
+      ).toBeNull();
+    });
+
+    it("picks a lead that keeps the team standing over a costly win", () => {
+      const reading = readWith({
+        Aron: { chance: 0.96 },
+        Kirlia: { chance: 1, fainted: 3 },
+        Marshtomp: { chance: 0.95, fainted: 3 },
+      });
+
+      expect(reading.state).toBe("strong");
+      expect(reading.lead).toBe(2);
+    });
+
+    it("never names a lead that wins less often", () => {
+      const reading = readWith({
+        Aron: { chance: 0.72 },
+        Kirlia: { chance: 0.9, fainted: 3 },
+        Marshtomp: { chance: 0.91, fainted: 3 },
+      });
+
+      expect(reading.state).toBe("balanced");
+      expect(reading.lead).toBeNull();
+    });
+  });
 });

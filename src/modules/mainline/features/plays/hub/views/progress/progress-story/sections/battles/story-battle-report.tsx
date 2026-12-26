@@ -265,6 +265,10 @@ export const StoryBattleReport = ({
   const hasMoves = party ? countOpponentsWithMoves(party.pokemon) > 0 : false;
   /* Where you bring only some of your team: the pick the verdict reads first, then the rest. */
   const picked = reading?.picked ?? null;
+  const bestLead =
+    reading && reading.lead !== null
+      ? (battle.members[reading.lead]?.member.species_name ?? null)
+      : null;
   const limitWords =
     battle.teamSizeLimit && picked
       ? getTeamLimitWords(battle.teamSizeLimit)
@@ -324,6 +328,7 @@ export const StoryBattleReport = ({
           </AlertTitle>
           <AlertDescription className="text-ink-2 copy-note">
             {reading.summary}
+            {bestLead ? ` Best with ${bestLead} first.` : null}
             {/* A phone keeps the verdict to its one sentence. */}
             {reading.missing.length && !isPlan ? (
               <span className="max-md:hidden">

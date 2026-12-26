@@ -246,6 +246,11 @@ export type StoryBattleReading = {
   /* Null while your team's levels aren't recorded. */
   levels: StoryLevelsReading | null;
   members: StoryMemberReading[];
+  /*
+   * A Plan's better lead, as an index into the team, where sending it in
+   * first beats sending in the team's own first; null where it doesn't.
+   */
+  lead: number | null;
   /* Types that hit one of them for 2× that none of your recorded moves has. */
   uncoveredTypes: Type[];
   /*
@@ -609,7 +614,8 @@ type StoryBattleInput = {
   allies?: StoryOpponentPokemon[];
   /*
    * A Plan reads every battle at their levels, so their strongest being
-   * above you goes without saying.
+   * above you goes without saying, and its team has no order yet, so it
+   * may send in any of them first.
    */
   isPlan?: boolean;
   /*
@@ -638,6 +644,12 @@ const toChanceState = (chance: number): MatchupState =>
     : chance <= estimateLimits.challenging
       ? "challenging"
       : "balanced";
+
+/*
+ * How much more win chance another lead must give a Plan's battle to be the
+ * one to send in first: two equal leads can come out 0.1 apart by luck.
+ */
+const leadEdge = 0.2;
 
 const chanceOutcomes: Record<MatchupState, StoryDuelOutcome> = {
   balanced: "close",
@@ -904,6 +916,7 @@ const readSide = ({
   if (!members.length || !their.length) {
     return {
       fight: null,
+      lead: null,
       levels,
       members: memberReadings,
       missing: [],
@@ -932,23 +945,65 @@ const readSide = ({
     /* A likely win that costs too much of the team to read as Strong. */
     costly: { count: number; fainted: number } | null;
     fight: StoryFight | null;
+    lead: number | null;
     share: number;
     state: MatchupState;
   } => {
     if (estimate && sides) {
-      const alone = estimate.estimator.team(sides.yours, sides.their);
-      const together = allies.length
-        ? estimate.estimator.team(
-            [...sides.yours, ...sides.allies],
-            sides.their,
-          )
-        : null;
-      const isBeside = together !== null && together.chance > alone.chance;
-      const { chance, fainted } = isBeside ? together : alone;
-      const count = members.length + (isBeside ? allies.length : 0);
-      const state = toChanceState(chance);
-      const isCostly =
-        state === "strong" && fainted > Math.max(1, count * strongFaintedShare);
+      /* The battle with one of yours sent in first and the others in order. */
+      const playWithLead = (lead: number) => {
+        const order = [
+          lead,
+          ...members.flatMap((_, index) => (index === lead ? [] : [index])),
+        ];
+        const yours = order.map((index) => sides.yours[index]);
+        const alone = estimate.estimator.team(yours, sides.their);
+        const together = allies.length
+          ? estimate.estimator.team([...yours, ...sides.allies], sides.their)
+          : null;
+        const isBeside = together !== null && together.chance > alone.chance;
+        const { chance, fainted } = isBeside ? together : alone;
+        const count = members.length + (isBeside ? allies.length : 0);
+        const state = toChanceState(chance);
+
+        return {
+          chance,
+          count,
+          fainted,
+          isBeside,
+          isCostly:
+            state === "strong" &&
+            fainted > Math.max(1, count * strongFaintedShare),
+          lead,
+          order,
+          state,
+        };
+      };
+      const first = playWithLead(0);
+      const isStrong = ({ isCostly, state }: typeof first) =>
+        state === "strong" && !isCostly;
+      let best = first;
+
+      if (isPlan && !isStrong(first)) {
+        for (let lead = 1; lead < members.length; lead += 1) {
+          const next = playWithLead(lead);
+          const isBetter =
+            isStrong(next) === isStrong(best)
+              ? next.chance > best.chance
+              : isStrong(next);
+
+          if (
+            isBetter &&
+            (next.chance >= first.chance + leadEdge ||
+              (first.isCostly && isStrong(next) && next.chance >= first.chance))
+          ) {
+            best = next;
+          }
+        }
+      }
+
+      const { chance, count, fainted, isBeside, isCostly, lead, order, state } =
+        best;
       const yours = members.map((member, index): StoryFighter => ({
         imageUrl: getPlayTeamMemberImageUrl(member),
         side: sides.yours[index],
@@ -967,12 +1022,14 @@ const readSide = ({
         fight: {
           chance,
           game: estimate.game,
-          team: isBeside
-            ? [...yours, ...allies.map(toFighter(sides.allies))]
-            : yours,
+          team: [
+            ...order.map((index) => yours[index]),
+            ...(isBeside ? allies.map(toFighter(sides.allies)) : []),
+          ],
           theirs: their.map(toFighter(sides.their)),
           yours,
         },
+        lead: lead === 0 ? null : lead,
         share: 1 - chance,
         state: isCostly ? "balanced" : state,
       };
@@ -1021,13 +1078,20 @@ const readSide = ({
         )
       : shareAlone;
 
-    return { costly: null, fight: null, share, state: toBattleState(share) };
+    return {
+      costly: null,
+      fight: null,
+      lead: null,
+      share,
+      state: toBattleState(share),
+    };
   };
 
-  const { costly, fight, share, state } = getVerdict();
+  const { costly, fight, lead, share, state } = getVerdict();
 
   return {
     fight,
+    lead,
     levels,
     members: memberReadings,
     missing,
@@ -1241,12 +1305,13 @@ export const readStoryBattle = ({
     }
   }
 
-  const { fight, levels, state, summary, uncoveredTypes } =
+  const { fight, lead, levels, state, summary, uncoveredTypes } =
     best?.reading ?? whole;
 
   return {
     /* A pick plays the battle, but any of yours can meet theirs one on one. */
     fight: fight && { ...fight, yours: whole.fight?.yours ?? fight.yours },
+    lead: lead === null ? null : (best?.indexes[lead] ?? lead),
     levels,
     members: whole.members,
     missing: whole.missing,

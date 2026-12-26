@@ -1146,6 +1146,7 @@ function* storyMatchupsSteps({
           reading: reading
             ? {
                 fight: reading.fight,
+                lead: reading.lead,
                 levels: reading.levels,
                 missing: reading.missing,
                 picked: reading.picked,
