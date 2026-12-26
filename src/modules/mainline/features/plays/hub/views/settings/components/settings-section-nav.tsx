@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type MouseEvent } from "react";
 
+import { tourTarget } from "@/config/tour";
 import { SideNavLink } from "@/shared/components/page/side-nav-link";
 import { getScrollBehavior } from "@/shared/utils/motion";
 
@@ -91,6 +92,7 @@ export const SettingsSectionNav = ({
   return (
     <nav
       aria-label="Settings sections"
+      {...tourTarget("play-settings")}
       className="sticky-column hidden lg:block"
     >
       <ul className="grid gap-1">

@@ -4,6 +4,8 @@ import { Suspense } from "react";
 
 import { usePathname, useSearchParams } from "next/navigation";
 
+import { appRoutes } from "@/config/routes";
+import { tourTarget } from "@/config/tour";
 import {
   appBarItems,
   isCurrentBarItem,
@@ -26,6 +28,18 @@ const viewIcons = {
   plans: appIcons.views.mainline.plans,
   pokemon: appIcons.views.codex.pokemon,
 } satisfies Record<BarMenuView["icon"], unknown>;
+
+/* The tour's name for each section it shows. */
+const sectionTargets: Record<string, ReturnType<typeof tourTarget>> = {
+  [appRoutes.mainlinePlays]: tourTarget("nav-plays"),
+  [appRoutes.mainlinePlans]: tourTarget("nav-planner"),
+  [appRoutes.mainlinePlanNew()]: tourTarget("nav-planner"),
+  [appRoutes.mainlineCollection]: tourTarget(
+    "nav-collection",
+    "collection-views",
+  ),
+  [appRoutes.codexPokemon]: tourTarget("nav-codex"),
+};
 
 type MenuOptionsProps = {
   pathname: string;
@@ -63,7 +77,9 @@ const BarMenu = ({
   views: readonly BarMenuView[];
 }) => (
   <NavigationMenuItem>
-    <BarMenuTrigger current={isCurrent}>{item.label}</BarMenuTrigger>
+    <BarMenuTrigger current={isCurrent} {...sectionTargets[item.href]}>
+      {item.label}
+    </BarMenuTrigger>
     <NavigationMenuOptionsPanel>
       {/* The address's query isn't known when the page is built. */}
       <Suspense
@@ -100,7 +116,11 @@ export const AppBarSections = ({ className }: { className?: string }) => {
           />
         ) : (
           <NavigationMenuItem key={item.href}>
-            <BarLink href={item.href} current={isCurrent}>
+            <BarLink
+              href={item.href}
+              current={isCurrent}
+              {...sectionTargets[item.href]}
+            >
               {item.label}
             </BarLink>
           </NavigationMenuItem>

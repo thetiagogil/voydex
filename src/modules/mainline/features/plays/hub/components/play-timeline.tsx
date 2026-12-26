@@ -132,10 +132,13 @@ export const PlayTimelineMonth = ({
 export const PlayTimelineMoment = ({
   children,
   className,
+  "data-tour": tour,
   id,
 }: {
   children: ReactNode;
   className?: string;
+  /* The name the tour points at it by. */
+  "data-tour"?: string;
   /*
    * A moment's anchor, so a link to it (Home's moments, a day's moments, a
    * Collection "Before" row) lands here and marks it (`useLanding`).
@@ -144,6 +147,7 @@ export const PlayTimelineMoment = ({
 }) => (
   <li
     {...landingProps(id)}
+    data-tour={tour}
     className={cn(
       "landed-ring min-w-0",
       /*
