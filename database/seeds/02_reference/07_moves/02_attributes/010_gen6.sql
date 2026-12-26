@@ -70,13 +70,13 @@ VALUES
   -- Fairy Lock Generation VI
   (587, 6, 18, NULL, NULL, 10, 0, 'status', 'Stops every Pokémon from fleeing or switching out during the next turn.'),
   -- King's Shield Generation VI
-  (588, 6, 17, NULL, NULL, 10, 4, 'status', 'Blocks damaging moves this turn and lowers a contact attacker''s Attack by one stage. In Gen 6-7 it was two stages.'),
+  (588, 6, 17, NULL, NULL, 10, 4, 'status', 'Blocks damaging moves this turn and lowers a contact attacker''s Attack by two stages.'),
   -- Play Nice Generation VI
   (589, 6, 1, NULL, NULL, 20, 0, 'status', 'Lowers the target''s Attack by one stage. Never misses.'),
   -- Confide Generation VI
   (590, 6, 1, NULL, NULL, 20, 0, 'status', 'Lowers the target''s Sp. Atk by one stage. Never misses.'),
   -- Diamond Storm Generation VI
-  (591, 6, 13, 100, 95, 5, 0, 'physical', 'May raise the user''s Defense by two stages (50% chance). In Gen 6 it was one stage.'),
+  (591, 6, 13, 100, 95, 5, 0, 'physical', 'May raise the user''s Defense by one stage (50% chance).'),
   -- Steam Eruption Generation VI
   (592, 6, 3, 110, 95, 5, 0, 'special', 'May burn the target (30% chance).'),
   -- Hyperspace Hole Generation VI

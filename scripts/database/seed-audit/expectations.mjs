@@ -421,6 +421,7 @@ export const customAuditTables = new Set([
   "reference.items",
   "reference.move_attributes",
   "reference.move_machines",
+  "reference.move_version_group_effects",
   "reference.moves",
   "reference.pokemon_learnsets",
   "reference.pokemon_availability",

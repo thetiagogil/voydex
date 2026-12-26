@@ -57,6 +57,7 @@ import { assertLocationRows } from "./rules/locations.mjs";
 import {
   assertBattleMoveSourceRows,
   assertMoveAttributeRows,
+  assertMoveVersionGroupEffectRows,
   assertMoveRows,
   assertTypeMatchupRows,
 } from "./rules/mechanics.mjs";
@@ -224,6 +225,7 @@ export function runSeedAudit() {
     assertMoveAvailabilityRows(context, tableRows);
     assertMoveMachineRows(context, tableRows);
     assertMoveAttributeRows(context, tableRows);
+    assertMoveVersionGroupEffectRows(context, tableRows);
     assertBattleMoveSourceRows(context, tableRows);
     assertPokemonEvolutionEdgeRows(context, tableRows);
     assertPokemonAvailabilityRows(context, tableRows);

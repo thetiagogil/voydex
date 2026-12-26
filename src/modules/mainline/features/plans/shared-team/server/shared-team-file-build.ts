@@ -5,6 +5,7 @@ import {
   type SharedTeamData,
   type SharedTeamFormTypes,
   type SharedTeamItem,
+  type SharedTeamMoveEffect,
   type SharedTeamMoveFigures,
   type SharedTeamMoveOverride,
   type SharedTeamNature,
@@ -30,6 +31,7 @@ const readRows = async (supabase: ServerSupabaseClient) => {
     moves,
     moveFigures,
     moveOverrides,
+    moveEffects,
     types,
     abilities,
     abilityEffects,
@@ -137,6 +139,16 @@ const readRows = async (supabase: ServerSupabaseClient) => {
           .range(from, to),
       readFailure,
     ),
+    loadPagedReferenceRows<SharedTeamMoveEffect>(
+      (from, to) =>
+        reference
+          .from("move_version_group_effects")
+          .select("effect_summary, move_id, version_group_id")
+          .order("move_id")
+          .order("version_group_id")
+          .range(from, to),
+      readFailure,
+    ),
     loadPagedReferenceRows<Pick<ReferenceRow<"types">, "id" | "name" | "slug">>(
       (from, to) =>
         reference
@@ -202,6 +214,7 @@ const readRows = async (supabase: ServerSupabaseClient) => {
     formTypes,
     games,
     items,
+    moveEffects,
     moveFigures,
     moveOverrides,
     moves,
@@ -277,6 +290,7 @@ export const toSharedTeamData = (
         : [],
     ),
     items: rows.items,
+    moveEffects: rows.moveEffects,
     moveFigures: rows.moveFigures,
     moveOverrides: rows.moveOverrides,
     moves: rows.moves,

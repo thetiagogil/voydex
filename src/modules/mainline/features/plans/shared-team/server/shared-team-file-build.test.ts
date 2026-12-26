@@ -40,6 +40,7 @@ describe("toSharedTeamData", () => {
           { id: 90, name: "Isle", slug: "isle", version_group_id: 21 },
         ],
         items: [],
+        moveEffects: [],
         moveFigures: [],
         moveOverrides: [],
         moves: [],

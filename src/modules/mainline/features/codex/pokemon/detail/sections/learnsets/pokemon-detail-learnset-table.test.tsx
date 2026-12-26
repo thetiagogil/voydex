@@ -64,17 +64,22 @@ describe("PokemonDetailLearnsetTable", () => {
     expect(markup).toContain("May burn the target (10% chance).");
   });
 
-  it("leaves out the main series' words in Legends: Arceus", () => {
-    const { markup, titles } = readTable(legendsArceus);
+  it("shows the same in Legends: Arceus", () => {
+    const { titles } = readTable(legendsArceus);
 
-    expect(titles).toEqual(["Category", "Power", "Accuracy", "PP"]);
-    expect(markup).not.toContain("May burn the target");
+    expect(titles).toEqual([
+      "Category",
+      "Power",
+      "Accuracy",
+      "PP",
+      "What it does",
+    ]);
   });
 
   it("leaves out accuracy and PP in Legends: Z-A, which has neither", () => {
     const { markup, titles } = readTable(legendsZa);
 
-    expect(titles).toEqual(["Category", "Power"]);
+    expect(titles).toEqual(["Category", "Power", "What it does"]);
     expect(markup).toContain("90");
     expect(markup).not.toContain("100");
   });

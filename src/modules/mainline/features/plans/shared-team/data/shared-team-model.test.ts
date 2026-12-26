@@ -97,6 +97,13 @@ const data: SharedTeamData = {
       slug: "leftovers",
     },
   ],
+  moveEffects: [
+    {
+      effect_summary: "Burns the target for a few seconds.",
+      move_id: 53,
+      version_group_id: 20,
+    },
+  ],
   moveFigures: [
     { ...figures, generation_start_id: 1, move_id: 53, power: 95, type_id: 10 },
     { ...figures, generation_start_id: 6, move_id: 53, power: 90, type_id: 10 },
@@ -191,7 +198,14 @@ describe("buildSharedTeam", () => {
 
     /* Fairy from X, and Sword's own figures for the move. */
     expect(sword?.members[0]).toMatchObject({
-      moves: [{ accuracy: 80, effect: "May burn.", power: 40, pp: 5 }],
+      moves: [
+        {
+          accuracy: 80,
+          effect: "Burns the target for a few seconds.",
+          power: 40,
+          pp: 5,
+        },
+      ],
       types: [{ slug: "fairy" }],
     });
   });
