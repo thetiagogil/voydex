@@ -1,7 +1,6 @@
 import { buildCollectionGames } from "@/modules/mainline/shared/data/collection-games-model";
 import { getHomeActivityStart } from "@/modules/mainline/features/home/data/home-activity-model";
 import type {
-  HomeActivity,
   HomeMoment,
   HomePageData,
   HomeProfile,
@@ -34,20 +33,15 @@ const HOME_COVER_COUNT = 5;
 const HOME_FAVOURITE_COUNT = 4;
 
 /*
- * The activity history's moments across every Play, and for each Play with
- * one what its medallions draw (its badges, its team's types), read side by
- * side.
+ * What each Play with a moment here knows about it (its badges, who its
+ * milestones were about, its team's types), read side by side, so a moment
+ * on Home is drawn and worded as its Play's History has it.
  */
-const readHomeActivity = async (
+const readHomeMomentContexts = async (
   supabase: ServerSupabaseClient,
   plays: PlayBrowseItem[],
-  toHomeMoment: (event: MainlinePlayTimelineEvent) => HomeMoment,
-): Promise<HomeActivity> => {
-  const events = await readMainlineMomentsSince(
-    supabase,
-    plays.flatMap((play) => (play.play_id ? [play.play_id] : [])),
-    getHomeActivityStart(),
-  );
+  events: MainlinePlayTimelineEvent[],
+): Promise<HomeProfile["contextByPlayId"]> => {
   const contexts = await Promise.all(
     plays.flatMap((play) => {
       const playEvents = events.filter(
@@ -66,9 +60,31 @@ const readHomeActivity = async (
     }),
   );
 
+  return Object.fromEntries(contexts);
+};
+
+/*
+ * The latest moments and the activity history's, across every Play, with
+ * what their Plays know. The latest can be older than the history's weeks,
+ * so both go into the one read of each Play.
+ */
+const readHomeMoments = async (
+  supabase: ServerSupabaseClient,
+  plays: PlayBrowseItem[],
+) => {
+  const playIds = plays.flatMap((play) => (play.play_id ? [play.play_id] : []));
+  const [latest, activity] = await Promise.all([
+    readMainlineTimelineAcrossPlays(supabase, playIds, HOME_MOMENT_COUNT),
+    readMainlineMomentsSince(supabase, playIds, getHomeActivityStart()),
+  ]);
+
   return {
-    contextByPlayId: Object.fromEntries(contexts),
-    moments: events.map(toHomeMoment),
+    activity,
+    contextByPlayId: await readHomeMomentContexts(supabase, plays, [
+      ...latest,
+      ...activity,
+    ]),
+    latest,
   };
 };
 
@@ -81,7 +97,6 @@ const readHomeProfile = async (
   userId: string,
   plays: PlayBrowseItem[],
 ): Promise<HomeProfile> => {
-  const playIds = plays.flatMap((play) => (play.play_id ? [play.play_id] : []));
   const playById = new Map(plays.map((play) => [play.play_id, play]));
   /* A moment with the Play it was recorded in. */
   const toHomeMoment = (event: MainlinePlayTimelineEvent): HomeMoment => {
@@ -95,14 +110,12 @@ const readHomeProfile = async (
       playName: play?.play_name ?? "Untitled Play",
     };
   };
-  const [trainerRows, favouriteRows, events, activity, catalogue] =
-    await Promise.all([
-      readTrainerPokemonRows(supabase, userId),
-      readFavouritePokemonRows(supabase, userId),
-      readMainlineTimelineAcrossPlays(supabase, playIds, HOME_MOMENT_COUNT),
-      readHomeActivity(supabase, plays, toHomeMoment),
-      fetchGameCatalogue(),
-    ]);
+  const [trainerRows, favouriteRows, moments, catalogue] = await Promise.all([
+    readTrainerPokemonRows(supabase, userId),
+    readFavouritePokemonRows(supabase, userId),
+    readHomeMoments(supabase, plays),
+    fetchGameCatalogue(),
+  ]);
   const entries = buildTrainerPokemonEntries(trainerRows);
   const stats = buildStatsModel(trainerRows, entries);
   /* A cover opens its game's sheet, as the Collection's Games do. */
@@ -112,7 +125,8 @@ const readHomeProfile = async (
     ),
   );
   return {
-    activity,
+    activityMoments: moments.activity.map(toHomeMoment),
+    contextByPlayId: moments.contextByPlayId,
     covers: stats.playCovers.slice(0, HOME_COVER_COUNT).map((cover) => ({
       ...cover,
       entry: (cover.gameSlug && gameBySlug.get(cover.gameSlug)) || null,
@@ -132,7 +146,7 @@ const readHomeProfile = async (
         (region) => region.playLabels.length,
       ).length,
     },
-    moments: events.map(toHomeMoment),
+    moments: moments.latest.map(toHomeMoment),
     title: stats.title.title,
   };
 };
