@@ -418,6 +418,7 @@ export const customAuditTables = new Set([
   "reference.item_availability",
   "reference.item_category_memberships",
   "reference.move_availability",
+  "reference.item_version_group_effects",
   "reference.items",
   "reference.move_attributes",
   "reference.move_machines",

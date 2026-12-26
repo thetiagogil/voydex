@@ -190,7 +190,12 @@ const readBuild = (
     },
     heldItem && {
       detail: null,
-      info: heldItem.effect_summary,
+      info:
+        data.itemEffects.find(
+          (effect) =>
+            effect.item_id === heldItem.id &&
+            effect.version_group_id === game.versionGroupId,
+        )?.effect_summary ?? heldItem.effect_summary,
       item: { kind: "held", slug: heldItem.slug },
       label: "Held item",
       value: heldItem.name,

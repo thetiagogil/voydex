@@ -1,3 +1,4 @@
+import { readItemVersionGroupEffects } from "@/modules/reference/features/items/server/item-effect-reader";
 import {
   formatLearnMethodDetail,
   getLearnMethodLabel,
@@ -126,7 +127,7 @@ const readGameItemOptions = async (
     versionGroupIds: number[];
   },
 ): Promise<BuildItemOption[]> => {
-  const [availabilityRows, categoriesResult] = await Promise.all([
+  const [availabilityRows, categoriesResult, gameEffects] = await Promise.all([
     loadPagedReferenceRows<ItemAvailabilityRow>(
       (from, to) =>
         supabase
@@ -142,6 +143,7 @@ const readGameItemOptions = async (
       .schema("reference")
       .from("item_categories")
       .select("id, slug, name, sort_order"),
+    readItemVersionGroupEffects(supabase, versionGroupIds),
   ]);
 
   if (categoriesResult.error) {
@@ -198,7 +200,7 @@ const readGameItemOptions = async (
       return {
         category: category?.name ?? "Other",
         categoryOrder: category?.sort_order ?? Number.MAX_SAFE_INTEGER,
-        effect: item.effect_summary,
+        effect: gameEffects.get(item.id) ?? item.effect_summary,
         id: item.id,
         name: item.name,
         slug: item.slug,

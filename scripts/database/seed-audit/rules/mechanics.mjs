@@ -2,6 +2,7 @@ import {
   addCompositeDuplicateErrors,
   assertContiguousSortOrder,
   mapRowsByColumn,
+  namesAGeneration,
   relative,
 } from "../core.mjs";
 import {
@@ -134,9 +135,6 @@ export function assertMoveRows(context, tableRows) {
     }
   }
 }
-
-/* A text belongs to the games of its row, so it never says "In Gen 1 it...". */
-const namesAGeneration = (text) => /\bGen(eration)?s? (\d|[IVX]+\b)/.test(text);
 
 /* The Legends games battle by their own rules: every move there has its own text. */
 const versionGroupsWithOwnMoveTexts = [22, 26];
