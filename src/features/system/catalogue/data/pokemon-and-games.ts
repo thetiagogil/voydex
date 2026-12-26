@@ -119,6 +119,7 @@ export const pokemonAndGames: CatalogueFamily = {
         "Art on a round pale tint of its first type",
         "`PokemonAvatarTile` is a button that opens it over the page",
         "an open slot is a dashed ring of the same size",
+        '`ground="none"` for the bare art, a mark in a line',
       ],
       phone:
         "`PokemonAvatarTile` gets a tap 4px past its edge below 768px, so six across still reach 44px.",

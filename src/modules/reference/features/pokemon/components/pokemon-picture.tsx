@@ -9,7 +9,8 @@ import { cn } from "@/shared/utils/cn";
 /*
  * The small round picture itself, with nothing round it: art on a pale tint
  * of `tintSlug` (neutral when it isn't a type), or on white inside a tip's
- * card, where the card carries the colour. `PokemonAvatar` and the Pokémon
+ * card, where the card carries the colour, or with no ground at all, the art
+ * filling its box (a stand-in keeps a quiet disc). `PokemonAvatar` and the Pokémon
  * tip both draw it, so the two are one picture. It passes a tip trigger's
  * props on to its disc. `shape="square"` is a slot on a board (a Plan's
  * six): the same picture on a soft square.
@@ -20,6 +21,14 @@ const pokemonPictureShapeClassNames = {
   round: "rounded-full",
   square: "rounded-sm",
 } as const satisfies Record<PokemonPictureShape, string>;
+
+export type PokemonPictureGround = "none" | "tint" | "white";
+
+const pokemonPictureGroundClassNames = {
+  none: null,
+  tint: "type-tint",
+  white: "bg-surface",
+} as const satisfies Record<PokemonPictureGround, string | null>;
 
 export const PokemonPicture = ({
   alt,
@@ -39,7 +48,7 @@ export const PokemonPicture = ({
   className?: string;
   /* Loads at once and ahead of the rest, for a picture in view when the page opens. */
   eager?: boolean;
-  ground?: "tint" | "white";
+  ground?: PokemonPictureGround;
   imageUrl: string | null;
   letters?: string;
   name: string;
@@ -52,9 +61,12 @@ export const PokemonPicture = ({
       tintSlug && isPokemonTypeSlug(tintSlug) ? tintSlug : null,
     )}
     className={cn(
-      "grid aspect-square place-items-center overflow-hidden",
-      pokemonPictureShapeClassNames[shape],
-      ground === "tint" ? "type-tint" : "bg-surface",
+      "grid aspect-square place-items-center",
+      ground !== "none" && [
+        "overflow-hidden",
+        pokemonPictureShapeClassNames[shape],
+      ],
+      pokemonPictureGroundClassNames[ground],
       className,
     )}
   >
@@ -68,7 +80,10 @@ export const PokemonPicture = ({
       className={
         art === "portrait"
           ? "size-full object-cover object-top"
-          : "size-[88%] object-contain"
+          : cn("object-contain", ground === "none" ? "size-full" : "size-[88%]")
+      }
+      fallbackClassName={
+        ground === "none" ? "bg-surface-2 rounded-full" : undefined
       }
     />
   </span>

@@ -318,6 +318,18 @@ const PokemonAvatarSample = () => (
       ))}
       <PokemonAvatarSlot className="size-14" label="Open slot" shape="square" />
     </Specimen>
+    <Specimen label="No ground" note="A mark in a line, as a type's is">
+      {team.map(({ imageUrl, name, typeSlugs }) => (
+        <PokemonAvatar
+          key={name}
+          className="size-6"
+          ground="none"
+          imageUrl={imageUrl}
+          name={name}
+          typeSlugs={typeSlugs}
+        />
+      ))}
+    </Specimen>
     <Specimen label="PokemonAvatarTile" note="One you can open, with its level">
       {[corviknight, toxtricity, flapple].map(
         ({ imageUrl, name, typeSlugs }, index) => (

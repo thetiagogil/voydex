@@ -11,11 +11,6 @@ type DetailSectionRowsProps = {
   /* The rows open the first time, by their ids. */
   defaultOpen: readonly string[];
   /*
-   * A quiet line after the last card, such as the sections this game
-   * doesn't have yet.
-   */
-  note?: ReactNode;
-  /*
    * Where the open rows are remembered on this device, so the next page of
    * the same kind opens on what you were reading (the moves of one Pokémon,
    * then the next one's). Left out, every page starts from `defaultOpen`.
@@ -53,7 +48,6 @@ const readStoredRows = (storageKey: string | undefined) => {
 export const DetailSectionRows = ({
   children,
   defaultOpen,
-  note,
   storageKey,
 }: DetailSectionRowsProps) => {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -102,7 +96,7 @@ export const DetailSectionRows = ({
   };
 
   return (
-    <div ref={rootRef} className="flex flex-col gap-3">
+    <div ref={rootRef}>
       <Accordion
         multiple
         headingLevel={2}
@@ -112,7 +106,6 @@ export const DetailSectionRows = ({
       >
         {children}
       </Accordion>
-      {note ? <p className="copy-meta text-ink-2">{note}</p> : null}
     </div>
   );
 };
