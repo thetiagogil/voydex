@@ -16,6 +16,7 @@ import { Button } from "@/shared/components/ui/button";
 import { IconTip } from "@/shared/components/tips/icon-tip";
 import { useQuickKey } from "@/shared/hooks/use-quick-key";
 import { cn } from "@/shared/utils/cn";
+import { glideTo } from "@/shared/utils/glide";
 
 /* How long the fold takes, so it stops clipping once it has opened. */
 const FOLD_MS = 300;
@@ -170,7 +171,7 @@ export const FoldToggle = ({
     }
 
     event.preventDefault();
-    place.scrollIntoView({ block: "nearest" });
+    glideTo(place, { block: "nearest" });
 
     /* Opening moves focus to the search by itself (`FoldPanel`). */
     if (open) {
