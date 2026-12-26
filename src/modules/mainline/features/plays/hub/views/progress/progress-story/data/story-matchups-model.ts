@@ -161,6 +161,29 @@ export type StoryOpponentPartyRow = {
   variantLabel: string | null;
 };
 
+/* A choice still open, in words: "a choice {which}", "and {that}"; `moves` names yours. */
+type OpenChoiceWords = {
+  moves: "moves" | "recorded moves";
+  pick: string;
+  that: string;
+  which: string;
+};
+
+const openChoiceWords = {
+  plan: {
+    moves: "moves",
+    pick: "Pick what you'd choose",
+    that: "your Plan leaves that choice open",
+    which: "your Plan leaves open",
+  },
+  play: {
+    moves: "recorded moves",
+    pick: "Pick what you chose",
+    that: "this Play hasn't recorded that choice",
+    which: "this Play hasn't recorded",
+  },
+} as const satisfies Record<string, OpenChoiceWords>;
+
 /* The key a Play's recorded choice and a team that follows it share. */
 export const getStoryChoiceKey = (milestoneId: number, optionSlug: string) =>
   `${milestoneId}/${optionSlug}`;
@@ -636,8 +659,13 @@ const resolveParty = (
   chosenChoiceKeys: ReadonlySet<string>,
   {
     allyName = null,
+    openChoice = openChoiceWords.play,
     preferredVariantKey = null,
-  }: { allyName?: string | null; preferredVariantKey?: string | null } = {},
+  }: {
+    allyName?: string | null;
+    openChoice?: OpenChoiceWords;
+    preferredVariantKey?: string | null;
+  } = {},
 ):
   | (StoryMatchupParty & {
       /* The choice the team read follows; null when it follows none. */
@@ -727,8 +755,8 @@ const resolveParty = (
       : !party.choiceKey || chosenParties.length > 1
         ? `${teamWords} on something Voydex doesn't record, so this reads one way it can go: ${party.label}.`
         : parties.length === 1
-          ? `${onlyIf} only if you chose ${party.label}, and this Play hasn't recorded that choice.`
-          : `${teamWords} on a choice this Play hasn't recorded, so this reads the one for ${party.choiceLabel ?? party.label}.`;
+          ? `${onlyIf} only if you chose ${party.label}, and ${openChoice.that}.`
+          : `${teamWords} on a choice ${openChoice.which}, so this reads the one for ${party.choiceLabel ?? party.label}.`;
 
   return {
     choiceKey: party.choiceKey,
@@ -804,7 +832,10 @@ type EitherOrBattle = {
  * team depends on the choice already reads. Once the choice is recorded only
  * the chosen opponent is left, so nothing folds.
  */
-const foldEitherOrBattles = (entries: EitherOrBattle[]) => {
+const foldEitherOrBattles = (
+  entries: EitherOrBattle[],
+  openChoice: OpenChoiceWords,
+) => {
   const folded: StoryMatchupBattle[] = [];
   const groupKeyOf = ({ battle, onlyIf }: EitherOrBattle) =>
     onlyIf
@@ -855,7 +886,7 @@ const foldEitherOrBattles = (entries: EitherOrBattle[]) => {
       versionsNote:
         first.state === "won"
           ? null
-          : "It depends on a choice this Play hasn't recorded. Pick what you chose to see who you'd face.",
+          : `It depends on a choice ${openChoice.which}. ${openChoice.pick} to see who you'd face.`,
       /* Each option's own note ("for the Iceroot Carrot") would be wrong for the others. */
       where: group.every(({ battle }) => battle.where === first.where)
         ? first.where
@@ -866,14 +897,31 @@ const foldEitherOrBattles = (entries: EitherOrBattle[]) => {
   return folded;
 };
 
+/* The battle a team is asked for: where it is and who you face there. */
+export type StoryTeamBattle = {
+  battleId: number;
+  milestoneId: number;
+  their: StoryOpponentPokemon[];
+};
+
 type StoryMatchupsInput = {
   chosenChoiceKeys: ReadonlySet<string>;
+  /* A Plan's battles, read at their levels: a win that costs most of the team isn't Strong. */
+  isPlan?: boolean;
   /* The battle estimate for the Play's game; null reads by levels and types alone. */
   estimate?: StoryEstimate | null;
   generationOrder: number;
   /* The Play's game: their mechanics and held items show only where it has them. */
   mechanics: GameMechanicsProfile;
-  members: MainlinePlayTeamMember[];
+  /*
+   * Your team: the same one in every battle (a Play's active team), or the
+   * one you'd have by each battle (a Plan's, as its Pokémon join and grow).
+   */
+  members:
+    | MainlinePlayTeamMember[]
+    | ((battle: StoryTeamBattle) => MainlinePlayTeamMember[]);
+  /* How a choice nobody made yet is said: a Play records it, a Plan leaves it open. */
+  openChoice?: OpenChoiceWords;
   /* In Story's order. */
   orderedMilestones: StoryMatchupMilestone[];
   opponentGameIdById: ReadonlyMap<number, number | null>;
@@ -901,10 +949,12 @@ export const buildStoryMatchupsModel = (input: StoryMatchupsInput) =>
 /* The same, a battle at a time: each battle the estimate plays out is a step. */
 function* storyMatchupsSteps({
   chosenChoiceKeys,
+  isPlan = false,
   estimate = null,
   generationOrder,
   mechanics,
-  members,
+  members: team,
+  openChoice = openChoiceWords.play,
   orderedMilestones,
   partyRows,
   playGameId,
@@ -924,7 +974,9 @@ function* storyMatchupsSteps({
   );
 
   for (const milestone of orderedMilestones) {
-    if (milestone.milestone_id === null) {
+    const milestoneId = milestone.milestone_id;
+
+    if (milestoneId === null) {
       continue;
     }
 
@@ -956,6 +1008,7 @@ function* storyMatchupsSteps({
         ref.opponent_role,
         partiesByBattleOpponent,
         chosenChoiceKeys,
+        { openChoice },
       );
 
       if (resolved === "skip") {
@@ -981,6 +1034,7 @@ function* storyMatchupsSteps({
             choiceKeys,
             {
               allyName: ally.name,
+              openChoice,
               preferredVariantKey:
                 side && side !== "skip" ? side.variantKey : null,
             },
@@ -996,6 +1050,14 @@ function* storyMatchupsSteps({
               ]
             : [];
         });
+        const members =
+          typeof team === "function"
+            ? team({
+                battleId: ref.battle_id,
+                milestoneId,
+                their: party?.pokemon ?? [],
+              })
+            : team;
         const legendary = getLegendaryRarity(ref.opponent_role, party?.pokemon);
         const opponentKind: StoryOpponentKind = legendary
           ? "legendary"
@@ -1015,9 +1077,11 @@ function* storyMatchupsSteps({
           party && !isWon && ref.player_side === "own-team"
             ? readStoryBattle({
                 allies: allies.flatMap((ally) => ally.pokemon),
+                isPlan,
                 estimate: battleEstimate,
                 generationOrder,
                 members,
+                movesName: openChoice.moves,
                 opponentKind,
                 opponentName: ref.name,
                 teamSizeLimit: ref.team_size_limit,
@@ -1082,6 +1146,7 @@ function* storyMatchupsSteps({
           reading: reading
             ? {
                 fight: reading.fight,
+                lead: reading.lead,
                 levels: reading.levels,
                 missing: reading.missing,
                 picked: reading.picked,
@@ -1117,7 +1182,7 @@ function* storyMatchupsSteps({
               ref.opponent_role,
               partiesByBattleOpponent,
               choiceKeys,
-              { preferredVariantKey: open.variantKey },
+              { openChoice, preferredVariantKey: open.variantKey },
             ),
             choiceKeys,
           );
@@ -1150,7 +1215,7 @@ function* storyMatchupsSteps({
       const openChoiceKey = openParties[0]?.choiceKey ?? null;
       const versionsNote = versions.length
         ? openChoiceKey !== null && !chosenChoiceKeys.has(openChoiceKey)
-          ? "It depends on a choice this Play hasn't recorded. Pick what you chose to see the team you'd face."
+          ? `It depends on a choice ${openChoice.which}. ${openChoice.pick} to see the team you'd face.`
           : "It depends on something Voydex doesn't record. Pick how it went to see the team you'd face."
         : null;
 
@@ -1215,7 +1280,7 @@ function* storyMatchupsSteps({
       }
     }
 
-    battles.push(...foldEitherOrBattles(milestoneBattles));
+    battles.push(...foldEitherOrBattles(milestoneBattles, openChoice));
   }
 
   /* An optional legendary is a side catch, so the next objective is a real battle when one is left. */
@@ -1423,6 +1488,55 @@ export const buildPlayStoryMatchups = async ({
       members: buildMainlinePlayTeamPreview(teamRows),
       playGameId: play.game_id,
       types: teamRows.types,
+    }),
+  );
+};
+
+/*
+ * A game's Story battles read for a team no Play has: the Team Planner's
+ * check, which says who is on the team by each battle and how strong they
+ * are. The choices the Plan settles count as made, the rest stay open.
+ */
+export const buildPlanStoryMatchups = ({
+  chosenChoiceKeys,
+  createEstimator,
+  gameId,
+  generationId,
+  generationOrder,
+  storyRows,
+  team,
+  types,
+  versionGroupId,
+}: {
+  chosenChoiceKeys: ReadonlySet<string>;
+  createEstimator: (game: BattleGame) => BattleEstimator;
+  gameId: number;
+  generationId: number;
+  generationOrder: number;
+  storyRows: StoryMatchupsRows;
+  team: (battle: StoryTeamBattle) => MainlinePlayTeamMember[];
+  types: Type[];
+  versionGroupId: number;
+}): Promise<StoryMatchupsModel> => {
+  const mechanics = resolveGameMechanics({
+    gameId,
+    generationId,
+    versionGroupId,
+  });
+  const game = toBattleGame(mechanics, generationOrder);
+
+  return runStepsPaced(
+    storyMatchupsSteps({
+      ...storyRows,
+      chosenChoiceKeys,
+      isPlan: true,
+      estimate: createStoryEstimate(createEstimator(game), game, storyRows),
+      generationOrder,
+      mechanics,
+      members: team,
+      openChoice: openChoiceWords.plan,
+      playGameId: gameId,
+      types,
     }),
   );
 };

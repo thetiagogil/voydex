@@ -619,6 +619,14 @@ export const PlannerWorkspace = ({
       />
 
       <PlannerTeamCheckSheet
+        battles={{
+          expansionIds: expansions,
+          gameId: versionGame.id,
+          generationOrder: context.versionGroup.generationOrder,
+          members,
+          versionGroupId: context.versionGroup.id,
+          versionGroupSlug: context.versionGroup.slug,
+        }}
         coverage={coverage}
         issues={issues}
         matchups={matchups}
