@@ -247,6 +247,16 @@ describe("createBattleEstimator", () => {
     const burned = estimator.duel(player(twin([hit])), boss(twin([hit, burn])));
 
     expect(burned).toBeLessThan(even - 0.2);
+
+    /* One against one, whoever loses is the one that fainted. */
+    const { chance, fainted } = estimator.team(
+      [player(twin([hit]))],
+      [boss(twin([hit]))],
+    );
+
+    expect(chance).toBeGreaterThan(0.2);
+    expect(chance + fainted).toBeGreaterThan(0.9);
+    expect(fainted).toBeLessThan(0.8);
   });
 
   describe("your status moves", () => {
@@ -313,9 +323,9 @@ describe("createBattleEstimator", () => {
         attacking + 0.2,
       );
       expect(
-        estimator.team([player(twin([hit, burn]))], [boss(twin([hit]))]),
+        estimator.team([player(twin([hit, burn]))], [boss(twin([hit]))]).chance,
       ).toBeGreaterThan(
-        estimator.team([player(twin([hit]))], [boss(twin([hit]))]) + 0.2,
+        estimator.team([player(twin([hit]))], [boss(twin([hit]))]).chance + 0.2,
       );
     });
 
@@ -327,8 +337,8 @@ describe("createBattleEstimator", () => {
       const sleeper = player(twin([hit, sleep]));
 
       expect(estimator.duel(player(twin([hit])), foes[0])).toBeGreaterThan(0.9);
-      expect(estimator.team([sleeper], foes)).toBeGreaterThan(
-        estimator.team([player(twin([hit]))], foes) + 0.3,
+      expect(estimator.team([sleeper], foes).chance).toBeGreaterThan(
+        estimator.team([player(twin([hit]))], foes).chance + 0.3,
       );
     });
 
@@ -370,7 +380,7 @@ describe("createBattleEstimator", () => {
     it("lets both sides use theirs where two players meet", () => {
       const setUp = player(twin([hit, swordsDance]));
       const chance = estimator.duel(setUp, setUp);
-      const team = estimator.team([setUp], [setUp]);
+      const team = estimator.team([setUp], [setUp]).chance;
 
       expect(Math.abs(chance - 0.5)).toBeLessThan(0.2);
       expect(Math.abs(team - 0.5)).toBeLessThan(0.2);
@@ -483,9 +493,9 @@ describe("createBattleEstimator", () => {
 
         expect(rate).toBeGreaterThan(0.2);
         expect(rate).toBeLessThan(0.8);
-        expect(Math.abs(rate - estimator.team(yours, theirs))).toBeLessThan(
-          0.15,
-        );
+        expect(
+          Math.abs(rate - estimator.team(yours, theirs).chance),
+        ).toBeLessThan(0.15);
 
         for (const { log, score } of battles) {
           const faints = (side: "their" | "your") =>

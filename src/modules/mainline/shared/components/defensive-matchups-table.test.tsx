@@ -65,4 +65,18 @@ describe("DefensiveMatchupsTable", () => {
       members.length * 2,
     );
   });
+
+  it("leaves the counts out in a sheet too narrow for them", () => {
+    const narrow = renderToStaticMarkup(
+      <DefensiveMatchupsTable
+        caption="Matchups"
+        counts={false}
+        members={members}
+        rows={rows}
+      />,
+    );
+
+    expect(markup).toContain("Resist");
+    expect(narrow).not.toContain("Resist");
+  });
 });
