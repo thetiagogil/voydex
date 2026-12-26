@@ -21,6 +21,7 @@ import {
   supportsGameMechanic,
   type GameMechanic,
 } from "@/modules/reference/features/games/domain/game-mechanics";
+import { getShownMoveFigures } from "@/modules/reference/features/moves/domain/move-facts";
 import type { MoveRowMove } from "@/modules/reference/features/moves/components/move-rows";
 import { resolveAbilityEffects } from "@/modules/reference/features/pokemon/data/ability-effects";
 import {
@@ -111,7 +112,7 @@ const toMoveRow = (
   );
 
   return {
-    accuracy: figures?.accuracy ?? null,
+    ...getShownMoveFigures(game.versionGroupId, figures),
     category: figures?.damage_class ?? null,
     effect:
       data.moveEffects.find(
@@ -123,8 +124,6 @@ const toMoveRow = (
       null,
     name: move.name,
     position,
-    power: figures?.power ?? null,
-    pp: figures?.pp ?? null,
     type: type ? { name: type.name, slug: type.slug } : null,
   };
 };

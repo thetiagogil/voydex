@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 
-import { getMoveFactSupport } from "@/modules/reference/features/moves/domain/move-facts";
+import {
+  getMoveFactSupport,
+  getShownMoveFigures,
+} from "@/modules/reference/features/moves/domain/move-facts";
 
 /* Seeded version group ids. */
 const redBlue = 1;
@@ -30,4 +33,28 @@ describe("getMoveFactSupport", () => {
       });
     },
   );
+});
+
+describe("getShownMoveFigures", () => {
+  const thunderbolt = { accuracy: 100, power: 90, pp: 15 };
+
+  it("keeps every figure where the game has them, null for one the move lacks", () => {
+    expect(getShownMoveFigures(scarletViolet, thunderbolt)).toEqual(
+      thunderbolt,
+    );
+    expect(
+      getShownMoveFigures(scarletViolet, {
+        accuracy: null,
+        power: null,
+        pp: 20,
+      }),
+    ).toEqual({ accuracy: null, power: null, pp: 20 });
+  });
+
+  it("leaves out accuracy and PP in Legends: Z-A", () => {
+    const shown = getShownMoveFigures(legendsZa, thunderbolt);
+
+    expect(shown).toEqual({ power: 90 });
+    expect(Object.keys(shown)).toEqual(["power"]);
+  });
 });
