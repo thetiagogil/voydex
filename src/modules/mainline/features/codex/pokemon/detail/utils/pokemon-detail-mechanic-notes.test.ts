@@ -10,7 +10,7 @@ describe("getPokemonDetailMechanicNote", () => {
         "abilities",
         "Ruby and Sapphire",
       ),
-    ).toEqual({ arrivesIn: 3, text: "Abilities arrive in" });
+    ).toEqual({ arrivesIn: 3, text: "Start in" });
   });
 
   it("names the game that leaves it out", () => {
