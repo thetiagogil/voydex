@@ -842,7 +842,7 @@ COMMENT ON COLUMN reference.items.primary_category_id IS 'Default UI grouping. F
 
 COMMENT ON COLUMN reference.items.external_id IS 'Optional source-specific item ID for audit cross-reference.';
 
-COMMENT ON COLUMN reference.items.effect_summary IS 'Short plain-words summary of what the item does when a Pokémon holds it in recent games. Seeded for every held item; NULL for items that are never held.';
+COMMENT ON COLUMN reference.items.effect_summary IS 'What the item does when a Pokémon holds it, in short plain words, as in the newest games that have it. Older games where it differs are in reference.item_version_group_effects. Seeded for every held item; NULL for items that are never held.';
 
 -- ============================================================================
 -- Source: database/schema/02_reference/01_tables/020_item_category_memberships.sql
@@ -2332,6 +2332,26 @@ CREATE INDEX move_version_group_effects_version_group_idx ON reference.move_vers
 COMMENT ON TABLE reference.move_version_group_effects IS 'What a move does in one version group, in our own words, where it differs from its generation row: every move of Legends: Arceus and Legends: Z-A, whose battles have their own rules, and single moves elsewhere (Teleport in Let''s Go). It replaces the generation row''s effect text for that version group only.';
 
 -- ============================================================================
+-- Source: database/schema/02_reference/01_tables/061_item_version_group_effects.sql
+-- ============================================================================
+-- ============================================================================
+-- Table: reference.item_version_group_effects
+-- What a held item does in a game where it works its own way.
+-- ============================================================================
+CREATE TABLE reference.item_version_group_effects (
+    item_id integer NOT NULL REFERENCES reference.items (id) ON UPDATE CASCADE ON DELETE CASCADE,
+    version_group_id integer NOT NULL REFERENCES reference.version_groups (id) ON UPDATE CASCADE ON DELETE RESTRICT,
+    effect_summary text NOT NULL,
+    created_at timestamptz NOT NULL DEFAULT NOW(),
+    CONSTRAINT item_version_group_effects_primary_key PRIMARY KEY (item_id, version_group_id),
+    CONSTRAINT item_version_group_effects_effect_summary_length_check CHECK (CHAR_LENGTH(BTRIM(effect_summary)) BETWEEN 1 AND 500)
+);
+
+CREATE INDEX item_version_group_effects_version_group_idx ON reference.item_version_group_effects (version_group_id);
+
+COMMENT ON TABLE reference.item_version_group_effects IS 'What a held item does in one version group, in our own words, where it isn''t what the item''s own row says: Charcoal gives 10% in Gold and Silver, 20% later. Only games that have the item are listed. It replaces the item''s effect text for that version group only.';
+
+-- ============================================================================
 -- Source: database/schema/02_reference/02_policies/001_read_policies.sql
 -- ============================================================================
 -- ============================================================================
@@ -2692,6 +2712,8 @@ ALTER TABLE reference.items ENABLE ROW LEVEL SECURITY;
 
 ALTER TABLE reference.item_category_memberships ENABLE ROW LEVEL SECURITY;
 
+ALTER TABLE reference.item_version_group_effects ENABLE ROW LEVEL SECURITY;
+
 ALTER TABLE reference.evolution_methods ENABLE ROW LEVEL SECURITY;
 
 ALTER TABLE reference.pokemon_evolution_edges ENABLE ROW LEVEL SECURITY;
@@ -2723,6 +2745,8 @@ REVOKE ALL ON TABLE reference.item_categories FROM anon, authenticated;
 REVOKE ALL ON TABLE reference.items FROM anon, authenticated;
 
 REVOKE ALL ON TABLE reference.item_category_memberships FROM anon, authenticated;
+
+REVOKE ALL ON TABLE reference.item_version_group_effects FROM anon, authenticated;
 
 REVOKE ALL ON TABLE reference.evolution_methods FROM anon, authenticated;
 
@@ -2756,6 +2780,8 @@ GRANT SELECT ON TABLE reference.items TO anon, authenticated;
 
 GRANT SELECT ON TABLE reference.item_category_memberships TO anon, authenticated;
 
+GRANT SELECT ON TABLE reference.item_version_group_effects TO anon, authenticated;
+
 GRANT SELECT ON TABLE reference.evolution_methods TO anon, authenticated;
 
 GRANT SELECT ON TABLE reference.pokemon_evolution_edges TO anon, authenticated;
@@ -2787,6 +2813,8 @@ GRANT ALL ON TABLE reference.item_categories TO service_role;
 GRANT ALL ON TABLE reference.items TO service_role;
 
 GRANT ALL ON TABLE reference.item_category_memberships TO service_role;
+
+GRANT ALL ON TABLE reference.item_version_group_effects TO service_role;
 
 GRANT ALL ON TABLE reference.evolution_methods TO service_role;
 
@@ -2845,6 +2873,10 @@ CREATE POLICY items_read_all ON reference.items
     USING (TRUE);
 
 CREATE POLICY item_category_memberships_read_all ON reference.item_category_memberships
+    FOR SELECT TO anon, authenticated
+    USING (TRUE);
+
+CREATE POLICY item_version_group_effects_read_all ON reference.item_version_group_effects
     FOR SELECT TO anon, authenticated
     USING (TRUE);
 

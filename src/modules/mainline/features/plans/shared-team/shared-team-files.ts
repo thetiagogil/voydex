@@ -82,6 +82,12 @@ export type SharedTeamItem = Pick<
   "effect_summary" | "id" | "name" | "slug"
 >;
 
+/* What an item does in one version group, in place of its own row's words. */
+export type SharedTeamItemEffect = Pick<
+  ReferenceRow<"item_version_group_effects">,
+  "effect_summary" | "item_id" | "version_group_id"
+>;
+
 export type SharedTeamNature = Pick<
   ReferenceRow<"natures">,
   "decreased_stat" | "id" | "increased_stat" | "name"
@@ -95,6 +101,7 @@ export type SharedTeamData = {
   games: SharedTeamGame[];
   /* What became of ids a release removed, in order, so older links open. */
   idMoves: IdMove[];
+  itemEffects: SharedTeamItemEffect[];
   items: SharedTeamItem[];
   moveEffects: SharedTeamMoveEffect[];
   moveFigures: SharedTeamMoveFigures[];

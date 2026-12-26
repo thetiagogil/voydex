@@ -9,7 +9,7 @@ CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 BEGIN;
 SET LOCAL search_path = extensions, public;
 SELECT
-    plan (12);
+    plan (11);
 CREATE TEMP VIEW game_items AS
 SELECT
     items.slug AS item,
@@ -167,15 +167,6 @@ SELECT
                     AND scoped.to_form_id = edges.to_form_id
                     AND scoped.held_item_id IS NULL
                     AND scoped.item_id IS NOT NULL) $$, 'No Legends: Arceus evolution asks for a held item');
--- A held item that worked differently in an older game we list it for says so:
--- type boosters gave 10% in Generations II and III, the Power items 4 EVs through Generation VI.
-SELECT
-    is_empty ($$
-        SELECT
-            slug FROM reference.items
-            WHERE
-                slug IN ('black-belt', 'black-glasses', 'charcoal', 'dragon-fang', 'hard-stone', 'magnet', 'metal-coat', 'miracle-seed', 'mystic-water', 'never-melt-ice', 'poison-barb', 'sharp-beak', 'silk-scarf', 'silver-powder', 'soft-sand', 'spell-tag', 'twisted-spoon', 'sea-incense', 'lax-incense', 'figy-berry', 'wiki-berry', 'mago-berry', 'aguav-berry', 'iapapa-berry', 'light-ball', 'metal-powder', 'grip-claw', 'mental-herb', 'binding-band', 'power-weight', 'power-bracer', 'power-belt', 'power-lens', 'power-band', 'power-anklet')
-                AND effect_summary NOT LIKE '%In Gen %' $$, 'A held item that worked differently in an older game says so');
 SELECT
     *
 FROM

@@ -1082,10 +1082,12 @@ sources remain authoritative for game-specific mechanics and availability.
   or mechanics, such as balls, evolution/form items, fossils, berries, Mega
   Stones, and Z-Crystals.
 - Every held item has a `reference.items.effect_summary`: one short sentence in
-  our own words on what it does in recent games, with an "In Gen X-Y" note only
-  when an older behaviour matters. Items that are never held (Poké Balls,
-  evolution stones, fossils) leave it empty. An older behaviour matters when a
-  game we list the item for gives a clearly different number or effect (type
+  our own words on what it does in the newest games that have it. Items that are
+  never held (Poké Balls, evolution stones, fossils) leave it empty. It never
+  names a generation: a game that has the item and gives a clearly different
+  number or effect has its own text in
+  `reference.item_version_group_effects`, which replaces the item's for that
+  version group only (the seed audit and pgTAP 997 check both). That covers (type
   boosters at 10% in Generations II and III, Power items at 4 EVs through
   Generation VI, the Figy family's smaller heal). The small odds changes of
   Generation II (Quick Claw, Focus Band, King's Rock, Bright Powder) and the

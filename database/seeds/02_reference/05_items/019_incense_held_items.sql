@@ -14,9 +14,9 @@
 INSERT INTO reference.items (id, slug, name, primary_category_id, introduced_generation_id, external_id, sort_order, effect_summary)
 VALUES
   -- Sea Incense
-  (347, 'sea-incense', 'Sea Incense', 17, 3, 231, 347, 'Raises the power of Water-type moves by 20%. In Gen 3 the boost was 5%. A Marill or Azumarill parent holding it lays an Azurill Egg.'),
+  (347, 'sea-incense', 'Sea Incense', 17, 3, 231, 347, 'Raises the power of Water-type moves by 20%. A Marill or Azumarill parent holding it lays an Azurill Egg.'),
   -- Lax Incense
-  (348, 'lax-incense', 'Lax Incense', 17, 3, 232, 348, 'Lowers the accuracy of moves used on the holder by 10%. In Gen 3 it was 5%. A Wobbuffet parent holding it lays a Wynaut Egg.'),
+  (348, 'lax-incense', 'Lax Incense', 17, 3, 232, 348, 'Lowers the accuracy of moves used on the holder by 10%. A Wobbuffet parent holding it lays a Wynaut Egg.'),
   -- Rose Incense
   (349, 'rose-incense', 'Rose Incense', 17, 4, 295, 349, 'Raises the power of Grass-type moves by 20%. A Roselia or Roserade parent holding it lays a Budew Egg.'),
   -- Pure Incense

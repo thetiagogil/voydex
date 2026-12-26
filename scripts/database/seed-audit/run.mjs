@@ -52,7 +52,10 @@ import {
   assertGameRows,
   assertVersionGroupRows,
 } from "./rules/games.mjs";
-import { assertItemRows } from "./rules/items.mjs";
+import {
+  assertItemRows,
+  assertItemVersionGroupEffectRows,
+} from "./rules/items.mjs";
 import { assertLocationRows } from "./rules/locations.mjs";
 import {
   assertBattleMoveSourceRows,
@@ -219,6 +222,7 @@ export function runSeedAudit() {
     assertAbilityAttributeRows(context, tableRows);
     assertPokemonIdentityRows(context, tableRows);
     assertItemRows(context, tableRows);
+    assertItemVersionGroupEffectRows(context, tableRows);
     assertNoSourceNotesColumns(context, tableRows);
     assertItemAvailabilityRows(context, tableRows);
     assertMoveRows(context, tableRows);
