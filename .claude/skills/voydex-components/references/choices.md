@@ -31,10 +31,10 @@ Jobs any screen can have.
 
 Only when the job is exactly this one.
 
-| Job                                        | Component       | Variants and sizes                                              | On a phone       | Never                        |
-| ------------------------------------------ | --------------- | --------------------------------------------------------------- | ---------------- | ---------------------------- |
-| A team slot, 1 to 6                        | `SlotPicker`    | Sprite and number per slot, a pill 60px tall, six to a row      | Same on a phone. | Another slot row             |
-| One picture from a row of them (your icon) | `PictureChoice` | 48px disc, `tint` on a type's wash, the pick ringed in the blue | Same on a phone. | A raw `<button>` with a ring |
+| Job                                        | Component       | Variants and sizes                                                                                                                                                                                             | On a phone                        | Never                        |
+| ------------------------------------------ | --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- | ---------------------------- |
+| A team slot, 1 to 6                        | `SlotPicker`    | Sprite and number per slot, a pill 60px tall, six to a row                                                                                                                                                     | Same on a phone.                  | Another slot row             |
+| One picture from a row of them (your icon) | `PictureChoice` | 48px disc, `tint` on a type's wash, the pick ringed in the blue; `sm` 32px, for a row beside other things (who fights, one on one); `still` the same disc with nothing to pick (who is out, in a whole battle) | `sm` gets a 44px tap below 768px. | A raw `<button>` with a ring |
 
 ## Inside parts
 
