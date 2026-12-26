@@ -12,7 +12,7 @@ SELECT
                 COUNT(*)::integer
             FROM
                 reference.locations),
-            1034,
+            1042,
             'every place is seeded');
 SELECT
     IS ((
@@ -20,7 +20,7 @@ SELECT
                 COUNT(*)::integer
             FROM
                 reference.pokemon_encounters),
-            29517,
+            29547,
             'every encounter row is seeded');
 SELECT
     is_empty ($$

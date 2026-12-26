@@ -381,7 +381,7 @@ const baseStats = [
 const TableSample = () => (
   <Specimen
     label="Table"
-    note="Quiet heads, the data keeps its colour"
+    note="Titles on a strip, the data keeps its colour"
     className={column}
   >
     <Table>
@@ -389,7 +389,7 @@ const TableSample = () => (
         <TableRow>
           <TableHead>Level</TableHead>
           <TableHead>Move</TableHead>
-          <TableHead>Power</TableHead>
+          <TableHead className="text-center">Power</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -397,7 +397,7 @@ const TableSample = () => (
           <TableRow key={name}>
             <TableCell className="tabular-nums">{level}</TableCell>
             <TableCell className="font-extrabold">{name}</TableCell>
-            <TableCell className="tabular-nums">{power}</TableCell>
+            <TableCell className="text-center tabular-nums">{power}</TableCell>
           </TableRow>
         ))}
       </TableBody>
