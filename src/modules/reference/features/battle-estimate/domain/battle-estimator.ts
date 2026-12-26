@@ -76,18 +76,28 @@ const getScore = (your: Fighter | null, their: Fighter | null) =>
 export type BattleReplay = { log: BattleEvent[]; score: number };
 
 /*
- * A fight one on one, over all its fights: your win chance, and the share of
- * their HP yours takes off, which tells two that would both lose apart.
+ * A fight one on one, over all its fights: your win chance, the share of
+ * their HP yours takes off, which tells two that would both lose apart, and
+ * the share of its own it has left for whoever comes next.
  */
-type DuelAnswer = { chance: number; damage: number };
+type DuelAnswer = { chance: number; damage: number; hpLeft: number };
 
 /* Whether each side's Pokémon uses its status moves, where a player picks them. */
 type StatusUse = Record<Fighter["side"], boolean>;
 
 const bothAttack: StatusUse = { their: false, your: false };
 
-/* A fight with both sides at their best, and with both only attacking. */
-type Duel = DuelAnswer & { attacking: DuelAnswer; statusUse: StatusUse };
+type DuelChoice = DuelAnswer & { statusUse: StatusUse };
+
+/*
+ * A fight with both only attacking, and with status moves where they help:
+ * to win it one on one, or in a team battle to come out of it with more HP.
+ */
+type Duel = {
+  alone: DuelChoice;
+  attacking: DuelAnswer;
+  inTeam: DuelChoice;
+};
 
 /*
  * How much better status moves must do than attacking alone to be used: less
@@ -183,6 +193,7 @@ export const createBattleEstimator = (
 
     return {
       damage: 1 - getHpShare(theirFighter),
+      hpLeft: getHpShare(yourFighter),
       score: getScore(yourFighter, theirFighter),
     };
   };
@@ -193,7 +204,7 @@ export const createBattleEstimator = (
    * best chance against theirs, or among equals the one that takes the most
    * off it, so one that can't touch it waits. HP and status carry over.
    * With `usesStatus`, a player's Pokémon uses its status moves against each
-   * foe they help it beat one on one.
+   * foe they leave it with more HP after.
    */
   const playTeam = (
     yours: BattleSide[],
@@ -220,7 +231,10 @@ export const createBattleEstimator = (
 
     for (;;) {
       if (usesStatus) {
-        const { statusUse } = getDuel(yours[yourIndex], theirs[theirIndex]);
+        const { statusUse } = getDuel(
+          yours[yourIndex],
+          theirs[theirIndex],
+        ).inTeam;
 
         your.usesStatusMoves = statusUse.your;
         their.usesStatusMoves = statusUse.their;
@@ -308,6 +322,7 @@ export const createBattleEstimator = (
     statusUse: StatusUse,
   ): DuelAnswer => {
     let damage = 0;
+    let hpLeft = 0;
     let runs = 0;
     const chance = estimate(
       getDuelKey(your, their),
@@ -316,13 +331,14 @@ export const createBattleEstimator = (
         const fight = playDuel(your, their, statusUse, run, random);
 
         damage += fight.damage;
+        hpLeft += fight.hpLeft;
         runs += 1;
 
         return fight.score;
       },
     );
 
-    return { chance, damage: damage / runs };
+    return { chance, damage: damage / runs, hpLeft: hpLeft / runs };
   };
 
   /* A player's Pokémon with a status move to use; a trainer picks turn by turn. */
@@ -343,26 +359,34 @@ export const createBattleEstimator = (
 
     const attacking = playDuels(your, their, bothAttack);
     const yourTry =
-      mayUseStatus(your) && attacking.chance <= 1 - STATUS_MARGIN
+      mayUseStatus(your) && attacking.hpLeft <= 1 - STATUS_MARGIN
         ? playDuels(your, their, { their: false, your: true })
         : attacking;
     const theirTry =
-      mayUseStatus(their) && attacking.chance >= STATUS_MARGIN
+      mayUseStatus(their) && attacking.damage >= STATUS_MARGIN
         ? playDuels(your, their, { their: true, your: false })
         : attacking;
-    const statusUse = {
-      their: theirTry.chance <= attacking.chance - STATUS_MARGIN,
-      your: yourTry.chance >= attacking.chance + STATUS_MARGIN,
-    };
-    const answer =
-      statusUse.your && statusUse.their
+    const choose = (statusUse: StatusUse): DuelChoice => ({
+      ...(statusUse.your && statusUse.their
         ? playDuels(your, their, statusUse)
         : statusUse.your
           ? yourTry
           : statusUse.their
             ? theirTry
-            : attacking;
-    const duel = { ...answer, attacking, statusUse };
+            : attacking),
+      statusUse,
+    });
+    const duel = {
+      alone: choose({
+        their: theirTry.chance <= attacking.chance - STATUS_MARGIN,
+        your: yourTry.chance >= attacking.chance + STATUS_MARGIN,
+      }),
+      attacking,
+      inTeam: choose({
+        their: theirTry.damage <= attacking.damage - STATUS_MARGIN,
+        your: yourTry.hpLeft >= attacking.hpLeft + STATUS_MARGIN,
+      }),
+    };
 
     duelByKey.set(key, duel);
 
@@ -376,12 +400,12 @@ export const createBattleEstimator = (
   ): DuelAnswer => {
     const duel = getDuel(your, their);
 
-    return usesStatus ? duel : duel.attacking;
+    return usesStatus ? duel.inTeam : duel.attacking;
   };
 
   /* Your win chance one on one, from full HP: 0 to 1. */
   const duel = (your: BattleSide, their: BattleSide) =>
-    getDuel(your, their).chance;
+    getDuel(your, their).alone.chance;
 
   const teamByKey = new Map<string, { chance: number; usesStatus: boolean }>();
 
@@ -451,8 +475,14 @@ export const createBattleEstimator = (
       seed,
       duelRuns,
       (run, random, log) =>
-        playDuel(your, their, getDuel(your, their).statusUse, run, random, log)
-          .score,
+        playDuel(
+          your,
+          their,
+          getDuel(your, their).alone.statusUse,
+          run,
+          random,
+          log,
+        ).score,
     );
 
   /* Both sides need a Pokémon. */

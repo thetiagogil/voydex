@@ -285,8 +285,10 @@ sure knockout, else the strongest hit, status moves when they help); a wild
 legendary, Titan or Totem picks at random; you take the sure knockout, else
 the strongest hit. Your status moves (conditions, confusion, stat changes and
 healing) are tried too: each fight is played attacking only and again with
-them, and they are used where they win clearly more often (0.1 or more), so
-a recorded status move doesn't count against you. With them, yours heals
+them. One on one they are used where they win clearly more often (0.1 or
+more), and in the team battle against each foe they leave yours with clearly
+more HP after; the better way is the one that counts, so a recorded status
+move doesn't count against you. With them, yours heals
 under half its HP, gives a condition as soon as it can take hold, and changes
 stats up to two stages, then attacks. A status move whose effect the estimate
 doesn't know (Leech Seed, Reflect, Substitute, weather) is never used by

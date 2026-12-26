@@ -319,6 +319,19 @@ describe("createBattleEstimator", () => {
       );
     });
 
+    it("uses one to have HP left for the next foe, where it would win the first anyway", () => {
+      const sleep = status("Spore", "grass");
+      const foes = Array.from({ length: 3 }, () =>
+        boss(twin([hit], { level: 40 })),
+      );
+      const sleeper = player(twin([hit, sleep]));
+
+      expect(estimator.duel(player(twin([hit])), foes[0])).toBeGreaterThan(0.9);
+      expect(estimator.team([sleeper], foes)).toBeGreaterThan(
+        estimator.team([player(twin([hit]))], foes) + 0.3,
+      );
+    });
+
     it("keeps attacking where one doesn't help", () => {
       /* It wins by hitting: a turn spent on Leer is a turn lost. */
       const strong = twin([hit, leer], { level: 60 });
