@@ -23,7 +23,10 @@ type DetailSectionCardProps = {
    * section is read at. Hidden on narrow screens.
    */
   aside?: ReactNode;
-  children: ReactNode;
+  /* Keep the aside on narrow screens, where nothing else says it. */
+  asideStays?: boolean;
+  /* Left out, a card section is its head alone, such as an empty list whose head says so. */
+  children?: ReactNode;
   className?: string;
   contentClassName?: string;
   /* The name the tour points at it by (the `card` layout). */
@@ -47,6 +50,8 @@ type DetailSectionCardProps = {
   style?: CSSProperties;
   /* A row's answer in one line, shown while it is closed. */
   summary?: ReactNode;
+  /* What the `summary` is, in brackets after the title while the row is closed. */
+  summaryLabel?: string;
   title: ReactNode;
   titleClassName?: string;
 };
@@ -60,6 +65,7 @@ type DetailSectionCardProps = {
 export const DetailSectionCard = ({
   action,
   aside,
+  asideStays,
   children,
   className,
   contentClassName,
@@ -73,6 +79,7 @@ export const DetailSectionCard = ({
   more,
   style,
   summary,
+  summaryLabel,
   title,
   titleClassName,
 }: DetailSectionCardProps) => {
@@ -94,7 +101,15 @@ export const DetailSectionCard = ({
             className="focus-ring-inset min-h-16 min-w-0 rounded-2xl px-5 py-3.5 aria-expanded:rounded-b-none"
           >
             <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-              <span>{title}</span>
+              <span>
+                {title}
+                {summaryLabel ? (
+                  <span className="copy-note text-ink-2 group-aria-expanded/accordion-trigger:hidden">
+                    {" "}
+                    ({summaryLabel})
+                  </span>
+                ) : null}
+              </span>
               {summary ? (
                 <span className="copy-note text-ink-2 truncate group-aria-expanded/accordion-trigger:hidden">
                   {summary}
@@ -133,15 +148,18 @@ export const DetailSectionCard = ({
         headingLevel={headingLevel ?? 2}
         icon={icon}
         aside={aside}
+        asideStays={asideStays}
         description={description}
         more={more}
         action={action}
         className={headerClassName}
       />
 
-      <Card className={cn("block min-w-0 flex-1", contentClassName)}>
-        {children}
-      </Card>
+      {children ? (
+        <Card className={cn("block min-w-0 flex-1", contentClassName)}>
+          {children}
+        </Card>
+      ) : null}
     </section>
   );
 };

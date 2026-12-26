@@ -12,7 +12,7 @@ type VersionGroupOrderRow = Pick<
 /* An EV yield as "2 Sp. Atk": each stat the yield raises, with its points. */
 export type PokemonDetailEvYield = { points: number; stat: string }[];
 
-/* What the Training card reads for one form in one game. */
+/* What the Training row reads for one form in one game. */
 export type PokemonDetailTraining = {
   baseExperience: number;
   /* Null in Generation I, which has no friendship. */
@@ -122,7 +122,7 @@ export const getPokemonDetailTrainingArrival = ({
   return starts[0]?.[0] ?? null;
 };
 
-/* The Training card's values from a row, with the growth rate named. */
+/* The Training row's values from a row, with the growth rate named. */
 export const toPokemonDetailTraining = (
   row: PokemonTrainingAttributes,
   growthRates: readonly GrowthRate[],
