@@ -1,5 +1,6 @@
 "use client";
 
+import { tourTarget } from "@/config/tour";
 import { BackLink } from "@/shared/components/actions/back-link";
 import { ButtonLink } from "@/shared/components/actions/button-link";
 import { useState } from "react";
@@ -95,6 +96,7 @@ export const MainlineMyPlansPage = ({
       type="button"
       className={className}
       onClick={() => setIsNewPlanOpen(true)}
+      {...tourTarget("plans-new")}
     >
       <AppIcon icon={appIcons.actions.create} inline="start" />
       New Plan
@@ -108,6 +110,7 @@ export const MainlineMyPlansPage = ({
           label="New Plan"
           icon={appIcons.actions.create}
           onClick={() => setIsNewPlanOpen(true)}
+          {...tourTarget("plans-new")}
         />
       </PhoneBarTools>
       <PageHeader

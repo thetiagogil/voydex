@@ -35,6 +35,7 @@ export const TeamMemberEditForm = ({
   savesAtOnce,
   supports,
   values,
+  versionGroupId,
 }: Pick<ComponentProps<typeof PokemonFields>, "afterMoves"> & {
   change: <TField extends TeamMemberEditorField>(
     field: TField,
@@ -54,6 +55,8 @@ export const TeamMemberEditForm = ({
   savesAtOnce: boolean;
   supports: TeamMemberEditorSupport;
   values: TeamMemberEditorValues;
+  /* The Play's game, whose figures its moves show. */
+  versionGroupId: number | null;
 }) => (
   <form
     id={formId}
@@ -104,7 +107,10 @@ export const TeamMemberEditForm = ({
       state={
         optionsState.status === "ready"
           ? {
-              choices: toPokemonFieldChoices(optionsState.options, member),
+              choices: toPokemonFieldChoices(optionsState.options, {
+                member,
+                versionGroupId,
+              }),
               status: "ready",
             }
           : { ...optionsState, choices: {} }

@@ -1,5 +1,6 @@
 import { getMainlinePlayTeamMoveIds } from "@/modules/mainline/features/plays/hub/data/team-member-mappers";
 import type { MainlinePlayTeamRows } from "@/modules/mainline/features/plays/hub/types";
+import { readItemVersionGroupEffects } from "@/modules/reference/features/items/server/item-effect-reader";
 import { applyBaseStatOverrides } from "@/modules/reference/features/pokemon/data/base-stat-overrides";
 import { applyMoveVersionGroupOverrides } from "@/modules/reference/features/pokemon/data/move-attribute-overrides";
 import { readBaseStatOverrides } from "@/modules/reference/features/pokemon/server/base-stat-override-reader";
@@ -80,6 +81,7 @@ export const readMainlinePlayTeamRows = async (
     versionGroupsResult,
     moveOverrides,
     baseStatOverrides,
+    itemEffects,
   ] = await Promise.all([
     abilityAttributesQuery
       .order("ability_id", { ascending: true })
@@ -126,6 +128,10 @@ export const readMainlinePlayTeamRows = async (
     supabase.schema("reference").from("version_groups").select("*"),
     readMoveVersionGroupOverrides(supabase, { moveIds, versionGroupId }),
     readBaseStatOverrides(supabase, { versionGroupId }),
+    readItemVersionGroupEffects(
+      supabase,
+      versionGroupId ? [versionGroupId] : [],
+    ),
   ]);
 
   if (
@@ -176,9 +182,11 @@ export const readMainlinePlayTeamRows = async (
     attributes,
     evolutionEdges: evolutionEdgesResult.data ?? [],
     heldItemEffects: Object.fromEntries(
-      (heldItemsResult.data ?? []).flatMap((item) =>
-        item.effect_summary ? [[item.id, item.effect_summary]] : [],
-      ),
+      (heldItemsResult.data ?? []).flatMap((item) => {
+        const effect = itemEffects.get(item.id) ?? item.effect_summary;
+
+        return effect ? [[item.id, effect]] : [];
+      }),
     ),
     itemSlugs: Object.fromEntries(
       [...(ballItemsResult.data ?? []), ...(heldItemsResult.data ?? [])].map(

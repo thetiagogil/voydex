@@ -9,7 +9,7 @@ import {
   groupHomeActivityDay,
   type HomeActivityDay,
 } from "@/modules/mainline/features/home/data/home-activity-model";
-import type { HomeActivity } from "@/modules/mainline/features/home/types";
+import type { HomeProfile } from "@/modules/mainline/features/home/types";
 import { MomentList } from "@/modules/mainline/features/plays/shared/components/moment-card";
 import { PlayMomentCard } from "@/modules/mainline/features/plays/shared/components/play-moment-card";
 import { PlayMomentTime } from "@/modules/mainline/features/plays/shared/components/play-moment-time";
@@ -31,7 +31,7 @@ export const HomeActivityDayMoments = ({
   contextByPlayId,
   day,
 }: {
-  contextByPlayId: HomeActivity["contextByPlayId"];
+  contextByPlayId: HomeProfile["contextByPlayId"];
   day: HomeActivityDay;
 }) => (
   <div className="flex flex-col gap-6">
@@ -109,7 +109,7 @@ export const HomeActivityDaySheet = ({
   onOpenChange,
   open,
 }: {
-  contextByPlayId: HomeActivity["contextByPlayId"];
+  contextByPlayId: HomeProfile["contextByPlayId"];
   /* The day that opened it: focus goes back there as it closes. */
   finalFocus: RefObject<HTMLButtonElement | null>;
   /* The day it shows, kept while it closes so its words never blank. */

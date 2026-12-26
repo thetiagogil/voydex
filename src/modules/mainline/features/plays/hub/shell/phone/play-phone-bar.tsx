@@ -1,5 +1,6 @@
 "use client";
 
+import { tourTarget } from "@/config/tour";
 import { appRoutes } from "@/config/routes";
 import { usePlayPhoneHead } from "@/modules/mainline/features/plays/hub/shell/phone/play-phone-head";
 import { GameCover } from "@/modules/reference/features/games/components/game-cover";
@@ -47,6 +48,7 @@ export const PlayPhoneBar = ({
             aria-controls={head.headId}
             aria-expanded={head.open}
             onClick={head.toggle}
+            {...tourTarget("play-name")}
           >
             <GameCover
               alt=""

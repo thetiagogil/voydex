@@ -8,7 +8,7 @@ import { buttonVariants } from "@/shared/components/ui/button";
  * the Codex, Open in Codex, Archived). It takes a `Button`'s variants and
  * sizes and stays a link to a screen reader and a middle click. `className`
  * only places it. A place on the same page (`#your-plays`) is a plain anchor,
- * so the page jumps there without fading.
+ * so the page glides there (`glideOnLinkClick`) without fading.
  */
 export const ButtonLink = ({
   className,

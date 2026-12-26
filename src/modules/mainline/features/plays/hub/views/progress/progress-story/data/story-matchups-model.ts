@@ -18,6 +18,7 @@ import {
   supportsGameMechanic,
   type GameMechanicsProfile,
 } from "@/modules/reference/features/games/domain/game-mechanics";
+import { getMoveFactSupport } from "@/modules/reference/features/moves/domain/move-facts";
 import {
   battleFormMechanicLabels,
   battleFormMechanics,
@@ -520,6 +521,9 @@ const groupParties = (
   const hasHeldItems = supportsGameMechanic(mechanics, gameMechanics.heldItems);
   const hasZMoves = supportsGameMechanic(mechanics, gameMechanics.zMoves);
   const hasAbilities = supportsGameMechanic(mechanics, gameMechanics.abilities);
+  const showsAccuracy = getMoveFactSupport(
+    mechanics.context.versionGroupId,
+  ).accuracy;
 
   const partiesByBattleOpponent = new Map<
     string,
@@ -597,6 +601,7 @@ const groupParties = (
         name: move.name,
         power: move.power,
         priority: move.priority,
+        showsAccuracy,
         slug: move.slug,
         type: typeOf(move.typeId),
         zMoveName: hasZMoves ? move.zMoveName : null,

@@ -13,19 +13,15 @@ import type {
 } from "@/modules/reference/types";
 
 export type PokemonDetailWhereToFindWay = {
+  /* This game's own note on the way, or its general description. */
   detail: string | null;
-  /*
-   * What a phone keeps of the detail beside a row's places: this game's own
-   * note on a way the places don't cover (a gift, a trade, an evolution).
-   * Null for a way met in the wild, in dens or roaming, whose places say it,
-   * and for a way with its general description alone.
-   */
-  noteBesidePlaces: string | null;
   key: string;
   label: string;
+  /* This game's own note alone, such as "Gift north of Route 24.". */
+  note: string | null;
   /*
    * A way met in the wild, in dens or roaming: once its places are listed
-   * they say it, how and at what level, so a phone leaves the way's name out.
+   * they say it, how and at what level, so the way's name is left out.
    */
   saidByPlaces: boolean;
 };
@@ -81,22 +77,20 @@ const getWay = (
   roamsAPlace: boolean,
 ): PokemonDetailWhereToFindWay => {
   const label = availability.method?.name ?? "Available";
-  const note = availability.availability.notes;
   const method = availability.method?.slug;
+  const isRoamingSaid = method === "roaming_encounter" && roamsAPlace;
   const saidByPlaces =
-    method !== undefined &&
-    (METHODS_PLACES_COVER.has(method) ||
-      (method === "roaming_encounter" && roamsAPlace));
-  const detail =
-    method === "roaming_encounter" && roamsAPlace
-      ? null
-      : (note ?? availability.method?.description ?? null);
+    method !== undefined && (METHODS_PLACES_COVER.has(method) || isRoamingSaid);
+  const note = isRoamingSaid ? null : availability.availability.notes;
+  const detail = isRoamingSaid
+    ? null
+    : (note ?? availability.method?.description ?? null);
 
   return {
     detail,
-    noteBesidePlaces: saidByPlaces ? null : note,
     key: `${label}:${detail ?? ""}`,
     label,
+    note,
     saidByPlaces,
   };
 };
@@ -282,10 +276,10 @@ export const getPokemonDetailWhereToFindRows = ({
 };
 
 /*
- * A phone's row: one game or expansion, or the group's versions as one when
+ * A row as the page draws it: one game or expansion, or the group's versions as one when
  * they read the same ("Sword and Shield"), which most Pokémon's do.
  */
-export type PokemonDetailWhereToFindCompactRow = Pick<
+export type PokemonDetailWhereToFindSharedRow = Pick<
   PokemonDetailWhereToFindRow,
   "key" | "missingLabel" | "places" | "ways"
 > & {
@@ -321,17 +315,17 @@ const isSameWhereToFind = (
   );
 
 /*
- * One group's rows for a phone: its games that read the same become one row
+ * One group's rows as the page draws them: games that read the same become one row
  * named for both, so the card is as short as what it has to say. Expansions
  * keep their own rows.
  */
-export const getPokemonDetailCompactWhereToFindRows = (
+export const getPokemonDetailSharedWhereToFindRows = (
   rows: PokemonDetailWhereToFindRow[],
-): PokemonDetailWhereToFindCompactRow[] => {
-  const compactRows: PokemonDetailWhereToFindCompactRow[] = [];
+): PokemonDetailWhereToFindSharedRow[] => {
+  const sharedRows: PokemonDetailWhereToFindSharedRow[] = [];
 
   for (const { cover, href, label, ...row } of rows) {
-    const last = compactRows.at(-1);
+    const last = sharedRows.at(-1);
 
     if (
       cover &&
@@ -342,10 +336,10 @@ export const getPokemonDetailCompactWhereToFindRows = (
       continue;
     }
 
-    compactRows.push({ ...row, names: [{ cover, href, label }] });
+    sharedRows.push({ ...row, names: [{ cover, href, label }] });
   }
 
-  return compactRows;
+  return sharedRows;
 };
 
 /*
@@ -357,7 +351,7 @@ export const getPokemonDetailCompactWhereToFindRows = (
  * expansion only when no game of the base does ("The Crown Tundra").
  */
 export const getPokemonDetailWhereToFindSummary = (
-  rows: PokemonDetailWhereToFindCompactRow[],
+  rows: PokemonDetailWhereToFindSharedRow[],
 ): [string, string] | null => {
   const [first] = rows;
 
@@ -365,7 +359,7 @@ export const getPokemonDetailWhereToFindSummary = (
     return null;
   }
 
-  const hasIt = (row: PokemonDetailWhereToFindCompactRow) =>
+  const hasIt = (row: PokemonDetailWhereToFindSharedRow) =>
     row.places.length > 0 || row.ways.length > 0;
   const found = rows.filter(hasIt);
   const games = found.filter((row) =>
