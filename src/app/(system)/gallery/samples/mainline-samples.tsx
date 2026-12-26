@@ -361,6 +361,19 @@ const DefensiveMatchupsSample = () => (
       />
     </Specimen>
     <Specimen
+      label="DefensiveMatchupsTable, no counts"
+      note="In a sheet 640px wide"
+      className={column}
+    >
+      <DefensiveMatchupsTable
+        caption="Matchups without counts"
+        className="relative"
+        counts={false}
+        members={matchupMembers}
+        rows={matchupRows}
+      />
+    </Specimen>
+    <Specimen
       label="DefensiveMatchupsList"
       note="Phones: the types to watch, each opening in place"
       className={column}
@@ -425,6 +438,14 @@ const TypeCoverageChipSample = () => (
         covered={false}
         spoken="not covered"
         type={findType("ice")}
+      />
+    </Specimen>
+    <Specimen label="a counted gap" note="How many battles it would help in">
+      <TypeCoverageChip
+        covered={false}
+        count={4}
+        spoken="would help in 4 battles"
+        type={findType("grass")}
       />
     </Specimen>
   </>
