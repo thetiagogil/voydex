@@ -61,6 +61,18 @@ describe("PokemonAvatar", () => {
     expect(markup).not.toContain("tooltip-trigger");
     expect(markup).toContain('data-no-pokemon-tip="covered"');
   });
+
+  it("leaves its disc out with no ground, but keeps one for a stand-in", () => {
+    expect(render({})).toContain("type-tint");
+
+    const bare = render({ ground: "none", noTip: "covered" });
+
+    expect(bare).not.toContain("type-tint");
+    expect(bare).not.toContain("rounded-full");
+    expect(
+      render({ ground: "none", imageUrl: null, noTip: "covered" }),
+    ).toContain("rounded-full");
+  });
 });
 
 describe("PokemonAvatarTile", () => {

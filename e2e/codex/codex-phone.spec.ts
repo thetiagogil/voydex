@@ -272,17 +272,14 @@ test.describe("The Codex and lists on a phone", () => {
       page.getByRole("heading", { level: 1, name: "Charizard" }),
     ).toBeVisible(forTheAnswer);
 
-    /* What you look up mid game, in order, then the facts you rarely need. */
+    /* What you look up mid game, in order, then its stats and its words. */
     const order = [
       "where-to-find",
       "evolution",
       "type-matchups",
-      "abilities",
+      "details",
       "learnset",
       "base-stats",
-      "training",
-      "breeding",
-      "pokedex-numbers",
       "pokedex-entry",
     ];
     const tops = await Promise.all(order.map((id) => topOf(page, id)));
@@ -313,19 +310,19 @@ test.describe("The Codex and lists on a phone", () => {
     }
 
     await expect(entryRow(page, "evolution").trigger).toContainText(
-      "Charmander → Charmeleon → Charizard",
+      /Charmander.*Charmeleon.*Charizard/,
     );
     await expect(entryRow(page, "type-matchups").trigger).toContainText(
       /Weak to.*Rock/,
     );
-    await expect(entryRow(page, "abilities").trigger).toContainText(
-      "Blaze, Solar Power",
+    await expect(entryRow(page, "details").trigger).toContainText(
+      /\(abilities\).*Blaze, Solar Power/,
     );
     await expect(entryRow(page, "learnset").trigger).toContainText(
-      /\d+ moves in Sword and Shield/,
+      "Level up, TM",
     );
     await expect(entryRow(page, "base-stats").trigger).toContainText(
-      "Total 534",
+      /Atk.*84.*SpA.*109.*Spe.*100/,
     );
 
     /* The band keeps to the Pokémon: its Pokédex words wait in their row. */
@@ -420,12 +417,9 @@ test.describe("The Codex and lists on a phone", () => {
     for (const id of [
       "evolution",
       "type-matchups",
-      "abilities",
+      "details",
       "learnset",
       "base-stats",
-      "training",
-      "breeding",
-      "pokedex-numbers",
       "pokedex-entry",
     ]) {
       await entryRow(page, id).trigger.click();
@@ -560,7 +554,7 @@ test.describe("The Codex and lists on a phone", () => {
 
     const evolution = entryRow(page, "evolution");
 
-    await expect(evolution.trigger).toContainText("Eevee and 8 evolutions");
+    await expect(evolution.trigger).toContainText(/Eevee.*Vaporeon.*Umbreon/);
     await evolution.trigger.click();
 
     /*

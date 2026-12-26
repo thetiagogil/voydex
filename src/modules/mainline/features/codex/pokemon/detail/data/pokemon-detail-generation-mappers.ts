@@ -54,6 +54,7 @@ const getEffectiveAttributes = (
   );
 };
 
+/* Each game keeps its own entry, also where two number a Pokédex the same. */
 const dedupePokedexEntries = (
   entries: PokemonPokedexSummary[],
 ): PokemonPokedexSummary[] => {
@@ -61,6 +62,7 @@ const dedupePokedexEntries = (
 
   return entries.filter(({ entry, pokedex }) => {
     const entryKey = [
+      pokedex?.version_group_id ?? "",
       pokedex?.name ?? entry.pokedex_id,
       entry.pokedex_number,
     ].join(":");
