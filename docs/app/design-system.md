@@ -573,7 +573,8 @@ additions:
 
 - **`Meter`** (`ui/meter.tsx`): a measurement on a known scale (role `meter`),
   such as a base stat, drawn as a flat track with a fill in the given
-  colour (a type, for example). Use `Progress` for how far along something is.
+  colour (a type, for example). `glides` slides the fill to a new value, for
+  HP that changes while you watch. Use `Progress` for how far along something is.
   A grade (Strong, Moderate, Weak) is neither: it takes a `GradeScale`, steps
   lit up to the grade, whatever is counted behind it.
 - **`Toaster`** (`ui/sonner.tsx`): mounted once in the app shell. A toast

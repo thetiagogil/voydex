@@ -190,11 +190,11 @@ export const HitCell = ({
   </Tooltip>
 );
 
-/* "Hits two of theirs hard", or "Hits Rayquaza hard" where you face one. */
+/* "Strong against two of theirs", or "Strong against Rayquaza" where you face one. */
 export const getLandsHead = (count: number, onlyName: string | null) =>
   onlyName
-    ? `Hits ${onlyName} hard`
-    : `Hits ${countWord(count)} of theirs hard`;
+    ? `Strong against ${onlyName}`
+    : `Strong against ${countWord(count)} of theirs`;
 
 /* "Weak to two of theirs", or "Weak to Rayquaza" where you face one. */
 export const getTakesHead = (count: number, onlyName: string | null) =>
