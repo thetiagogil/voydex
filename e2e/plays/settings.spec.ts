@@ -48,19 +48,34 @@ test.describe("Play settings", () => {
     ).toBeVisible();
   });
 
-  test("archives the Play out of the Plays list", async ({ page }) => {
-    /* The message comes with the save and may be gone once Plays loads. */
+  test("archives the Play and stays, with Undo and Restore", async ({
+    page,
+  }) => {
+    const settings = page.url();
+    const section = page.getByRole("region", { name: "Archive or delete" });
+    const archive = section.getByRole("button", { name: "Archive" });
+    const restore = section.getByRole("button", { name: /^Restore/ });
+
+    /* The row turns into Restore, with the focus, and Undo turns it back. */
     const saved = waitForAction(page);
-    await page
-      .getByRole("region", { name: "Archive or delete" })
-      .getByRole("button", { name: "Archive" })
-      .click();
+    await archive.click();
     await saved;
     await expect(page.getByText(`${playName} archived`)).toBeVisible(
       forTheAnswer,
     );
+    await expect(restore).toBeFocused(forTheAnswer);
+    expect(page.url()).toBe(settings);
+    const undone = waitForAction(page);
+    await page.getByRole("button", { name: "Undo" }).click();
+    await undone;
+    await expect(archive).toBeVisible(forTheAnswer);
 
-    await page.waitForURL("**/app/plays");
+    /* Archived, it is out of the Plays list. */
+    const again = waitForAction(page);
+    await archive.click();
+    await again;
+    await expect(restore).toBeVisible(forTheAnswer);
+    await page.goto("/app/plays", { waitUntil: "networkidle" });
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Plays");
     await expect(
       page.getByRole("link", { name: new RegExp(playName) }),

@@ -150,20 +150,7 @@ export const appRoutes = {
   mainlinePlaySettings: (playId: string, section?: string) =>
     playHref("/settings", playId, section ? { section } : {}),
   mainlinePlayTeam: (playId: string) => playHref("/team", playId),
-  /*
-   * The Roster with the Add Pokémon sheet open, optionally on one species
-   * (and form) already picked.
-   */
-  mainlinePlayTeamAdd: (
-    playId: string,
-    speciesSlug?: string,
-    formSlug?: string,
-  ) =>
-    playHref("/team", playId, {
-      add: speciesSlug ?? "",
-      ...(formSlug ? { form: formSlug } : {}),
-    }),
-  /* The Roster with one Pokémon selected, as an Overview team card opens it. */
+  /* The Roster with one Pokémon selected, as a row of the Collection opens it. */
   mainlinePlayTeamPokemon: (playId: string, playPokemonId: string) =>
     playHref("/team", playId, { pokemon: playPokemonId }),
   mainlinePlayTeamAnalysis: (playId: string) =>

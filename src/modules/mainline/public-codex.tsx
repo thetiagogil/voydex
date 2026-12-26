@@ -124,34 +124,36 @@ type CodexYourPlaysLinkProps = {
  * A Codex head's Your Plays icon: it jumps to the page's own Plays section at
  * the end (`#in-your-plays` on an entry, `#your-plays` on a game), which
  * shows what's there before offering to add or start, so nobody adds a
- * Pokémon twice by accident. Its tip names the count.
+ * Pokémon twice by accident. Its tip names where it goes, never an action:
+ * "Your Plays (N)", or "Your Plays" with none.
  */
 const CodexPlaysJumpIcon = ({
   href,
-  label,
+  playCount,
 }: {
   href: string;
-  label: string;
-}) => (
-  <IconTip
-    label={label}
-    trigger={
-      <ButtonLink
-        href={href}
-        aria-label={label}
-        size="icon"
-        variant="secondary"
-      >
-        <AppIcon icon={appIcons.product.play} />
-      </ButtonLink>
-    }
-  />
-);
+  playCount: number;
+}) => {
+  const label = playCount ? `Your Plays (${playCount})` : "Your Plays";
 
-/*
- * The entry head's Your Plays icon: "Your Plays (N)", N the Plays this
- * species is on, or "Add to a Play" with none.
- */
+  return (
+    <IconTip
+      label={label}
+      trigger={
+        <ButtonLink
+          href={href}
+          aria-label={label}
+          size="icon"
+          variant="secondary"
+        >
+          <AppIcon icon={appIcons.product.play} />
+        </ButtonLink>
+      }
+    />
+  );
+};
+
+/* The entry head's Your Plays icon, counting the Plays this species is on. */
 export const CodexYourPlaysLink = onDevice(
   ({ speciesSlug }: CodexYourPlaysLinkProps) => {
     const read = usePieceRead(`codex-species:${speciesSlug}`, () =>
@@ -165,19 +167,11 @@ export const CodexYourPlaysLink = onDevice(
     const playCount = new Set(read.members.map((member) => member.play_id))
       .size;
 
-    return (
-      <CodexPlaysJumpIcon
-        href="#in-your-plays"
-        label={playCount ? `Your Plays (${playCount})` : "Add to a Play"}
-      />
-    );
+    return <CodexPlaysJumpIcon href="#in-your-plays" playCount={playCount} />;
   },
 );
 
-/*
- * The game head's Your Plays icon: "Your Plays (N)", N your Plays of these
- * games, or "Start a Play" with none.
- */
+/* The game head's Your Plays icon, counting your Plays of these games. */
 export const CodexGameYourPlaysLink = onDevice(
   ({ versionGroupSlug }: { versionGroupSlug: string }) => {
     const library = usePieceRead("codex-plays", () => readCodexPlays());
@@ -190,12 +184,7 @@ export const CodexGameYourPlaysLink = onDevice(
       (play) => play.versionGroupSlug === versionGroupSlug,
     ).length;
 
-    return (
-      <CodexPlaysJumpIcon
-        href="#your-plays"
-        label={playCount ? `Your Plays (${playCount})` : "Start a Play"}
-      />
-    );
+    return <CodexPlaysJumpIcon href="#your-plays" playCount={playCount} />;
   },
 );
 

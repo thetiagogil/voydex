@@ -264,7 +264,7 @@ const PokemonEmptySlotSample = () => (
       <div className="w-36 self-stretch">
         <PokemonEmptySlot
           ring
-          href={toPieceHref("pokemon-empty-slot")}
+          onClick={() => {}}
           label="Add a Pokémon"
           text="Add a Pokémon"
         />
@@ -282,7 +282,7 @@ const PokemonEmptySlotSample = () => (
       className="flex-col flex-nowrap items-stretch"
     >
       <PokemonEmptySlot
-        href={toPieceHref("pokemon-empty-slot")}
+        onClick={() => {}}
         label="Add to reserve"
         size="wide"
         text="Add to reserve"
@@ -323,10 +323,10 @@ const PokemonAvatarSample = () => (
         ({ imageUrl, name, typeSlugs }, index) => (
           <div key={name} className="w-14">
             <PokemonAvatarTile
-              href={toPieceHref("pokemon-avatar")}
               imageUrl={imageUrl}
               level={62 - index}
               name={name}
+              onClick={() => {}}
               typeSlugs={typeSlugs}
             />
           </div>

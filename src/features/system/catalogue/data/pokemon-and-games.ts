@@ -105,7 +105,7 @@ export const pokemonAndGames: CatalogueFamily = {
       options: [
         "Dashed tile, as tall as a collector card",
         "`size` `wide` beside a `PokemonWideCard`",
-        "a link or a button",
+        "a button when it adds one",
       ],
       phone:
         "As tall as the collector cards beside it, so it follows their size.",
@@ -117,6 +117,7 @@ export const pokemonAndGames: CatalogueFamily = {
       names: ["PokemonAvatar", "PokemonAvatarTile", "PokemonAvatarSlot"],
       options: [
         "Art on a round pale tint of its first type",
+        "`PokemonAvatarTile` is a button that opens it over the page",
         "an open slot is a dashed ring of the same size",
       ],
       phone:
