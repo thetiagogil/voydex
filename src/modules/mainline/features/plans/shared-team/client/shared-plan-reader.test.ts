@@ -38,6 +38,7 @@ const data = {
     },
   ],
   idMoves: [],
+  itemEffects: [],
   items: [],
   moveEffects: [],
   moveFigures: [],

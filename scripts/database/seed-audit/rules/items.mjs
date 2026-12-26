@@ -1,7 +1,9 @@
 import {
+  addCompositeDuplicateErrors,
   assertSourceVerifiedRowsetFingerprint,
   compareRowsByColumns,
   mapRowsByColumn,
+  namesAGeneration,
   relative,
 } from "../core.mjs";
 import {
@@ -84,6 +86,11 @@ export function assertItemRows(context, tableRows) {
     );
   }
   for (const { row, filePath } of itemRows) {
+    if (row.effect_summary !== null && namesAGeneration(row.effect_summary)) {
+      context.errors.push(
+        `${relative(filePath)}: item ${row.slug} names a generation in effect_summary. Say what it does in the newest games that have it, and add a reference.item_version_group_effects row for each game where it differs.`,
+      );
+    }
     if (!generationIds.has(row.introduced_generation_id)) {
       context.errors.push(
         `${relative(filePath)}: item ${row.slug} references unseeded introduced_generation_id ${row.introduced_generation_id}.`,
@@ -254,6 +261,48 @@ export function assertItemRows(context, tableRows) {
           `reference.item_category_memberships: held item ${slug} must belong to expected categories ${expectedCategoryIds.join("/")} .`,
         );
       }
+    }
+  }
+}
+
+export function assertItemVersionGroupEffectRows(context, tableRows) {
+  const table = "reference.item_version_group_effects";
+  const effectRows = tableRows.get(table) ?? [];
+  const itemsById = mapRowsByColumn(
+    tableRows.get("reference.items") ?? [],
+    "id",
+  );
+  const toKey = (row) => `${row.item_id}/${row.version_group_id}`;
+  const available = new Set(
+    (tableRows.get("reference.item_availability") ?? []).map(({ row }) =>
+      toKey(row),
+    ),
+  );
+
+  addCompositeDuplicateErrors(
+    context,
+    table,
+    effectRows,
+    "item_id/version_group_id",
+    toKey,
+  );
+  for (const { row, filePath } of effectRows) {
+    const item = itemsById.get(row.item_id);
+    const slug = item?.slug ?? `item ${row.item_id}`;
+    if (!available.has(toKey(row))) {
+      context.errors.push(
+        `${relative(filePath)}: ${table} describes ${slug}, which version_group_id ${row.version_group_id} does not have.`,
+      );
+    }
+    if (row.effect_summary === item?.effect_summary) {
+      context.errors.push(
+        `${relative(filePath)}: ${table} repeats the item's own text for ${slug} in version_group_id ${row.version_group_id}.`,
+      );
+    }
+    if (namesAGeneration(row.effect_summary)) {
+      context.errors.push(
+        `${relative(filePath)}: ${table} names a generation in the text of ${slug}.`,
+      );
     }
   }
 }
