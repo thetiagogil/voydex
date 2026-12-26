@@ -513,7 +513,7 @@ export const buildPlanBattleCheck = async (
   /* The battle estimate's damage calculator loads with the check alone. */
   const { createBattleEstimator } =
     await import("@/modules/reference/features/battle-estimate/domain/battle-estimator");
-  const { getTeam, joinedAs } = createPlanTeam({
+  const { getTeam, joinedAs, tooStrongAt } = createPlanTeam({
     facts: data.facts,
     gap,
     route: data.route,
@@ -543,6 +543,7 @@ export const buildPlanBattleCheck = async (
         return {
           join: formId === undefined ? null : data.getJoin(formId),
           slot: member.slot,
+          tooStrongAt: tooStrongAt.get(member.slot) ?? null,
           unplaced,
         };
       }),

@@ -8,6 +8,7 @@ import type { PlanBattleCheckState } from "@/modules/mainline/features/plans/pla
 import type { PlannerPokemon } from "@/modules/mainline/features/plans/types";
 import {
   matchupStates,
+  MatchupStateLabel,
   StoryBattleList,
   type MatchupState,
   type StoryMatchupBattle,
@@ -20,9 +21,18 @@ import { StatusBadge } from "@/shared/components/labels/status-badge";
 import { SheetSection } from "@/shared/components/overlays/sheet-section";
 import { InternetNote } from "@/shared/components/page/needs-internet";
 import { EmptyState } from "@/shared/components/surfaces/empty-state";
+import { ExplanatoryTip } from "@/shared/components/tips/explanatory-tip";
+import {
+  TipBody,
+  TipCard,
+  TipHead,
+  TipRow,
+  TipRows,
+  TipScroll,
+  type TipTone,
+} from "@/shared/components/tips/tip-parts";
 import { Button } from "@/shared/components/ui/button";
 import { Spinner } from "@/shared/components/ui/spinner";
-import { cn } from "@/shared/utils/cn";
 
 /* How far your levels can be from the average of the team you face. */
 const levelGaps = [
@@ -36,51 +46,115 @@ type BattleFilter = MatchupState | "all";
 const plural = (count: number, word: string) =>
   `${count} ${word}${count === 1 ? "" : "s"}`;
 
-/* As many of those you face as fit in one line on a phone; wider shows all. */
-const phoneFaces = 5;
-
 /*
  * What to know about when you get it, where Voydex can tell: too late for
- * the whole story, or for half of it.
+ * the whole story, or for half of it, or too strong for the first battles.
  */
 const getLateWords = (
-  { fights, join, unplaced }: PlanBattleMember,
+  { fights, join, tooStrongAt, unplaced }: PlanBattleMember,
   battleCount: number,
-) => {
+): { badge: string | null; note: string | null } => {
   if (!join || (!fights && unplaced)) {
     return { badge: null, note: "Voydex can't tell when you get it." };
+  }
+
+  const badge =
+    join.isSure && !unplaced && fights * 2 <= battleCount ? "Late" : null;
+
+  if (tooStrongAt !== null) {
+    return fights
+      ? {
+          badge,
+          note: `You catch it at Lv. ${tooStrongAt}, so it waits until your team is close to that.`,
+        }
+      : {
+          badge: null,
+          note: `You catch it at Lv. ${tooStrongAt}, too far above every battle.`,
+        };
   }
 
   if (!fights) {
     return { badge: "Only after the Story", note: "It misses every battle." };
   }
 
-  if (!join.isSure) {
-    return { badge: null, note: "You may get it later than this counts." };
-  }
-
-  return !unplaced && fights * 2 <= battleCount
-    ? {
-        badge: "Late",
-        note: `There for the last ${fights} of ${battleCount} battles.`,
-      }
-    : null;
+  return join.isSure
+    ? { badge, note: null }
+    : { badge: null, note: "You may get it later than this counts." };
 };
 
-/* One planned Pokémon: who it does best against, and whether you get it too late. */
+/* How it can do in a battle, best first, and the tone of its tip. */
+const roles: { state: MatchupState; tone?: TipTone }[] = [
+  { state: "strong", tone: "ok" },
+  { state: "balanced" },
+  { state: "challenging", tone: "danger" },
+];
+
+/* The battles behind a count: who you face, where, and if it's your best there. */
+const RoleTip = ({
+  battles,
+  best,
+  places,
+  state,
+  tone,
+}: {
+  battles: StoryMatchupBattle[];
+  best: StoryMatchupBattle[];
+  places: PlanBattleCheck["places"];
+  state: MatchupState;
+  tone?: TipTone;
+}) => (
+  <TipCard tone={tone} width="lg">
+    <TipHead
+      name={`${matchupStates[state].role} in ${plural(battles.length, "battle")}`}
+    />
+    <TipBody>
+      <TipScroll>
+        <TipRows>
+          {battles.map((battle) => (
+            <TipRow
+              key={battle.id}
+              leading={
+                <OpponentAvatar
+                  ace={null}
+                  className="size-7"
+                  isTrainer={battle.isTrainer}
+                  name={battle.name}
+                  portraitUrl={battle.portraitUrl}
+                  typeSlug={
+                    battle.specialtyTypes[0]?.slug ??
+                    battle.party?.pokemon.at(-1)?.types[0]?.slug ??
+                    null
+                  }
+                />
+              }
+              name={battle.name}
+              detail={places.get(battle.id) ?? battle.kind}
+              chip={best.includes(battle) ? "Best pick" : undefined}
+              tone="plain"
+            />
+          ))}
+        </TipRows>
+      </TipScroll>
+    </TipBody>
+  </TipCard>
+);
+
+/* One planned Pokémon: how many battles it fights and how it does in them. */
 const MemberRow = ({
   battleCount,
   best,
   member,
+  places,
   pokemon,
 }: {
   battleCount: number;
   best: StoryMatchupBattle[];
   member: PlanBattleMember;
+  places: PlanBattleCheck["places"];
   pokemon: PlannerPokemon;
 }) => {
-  const late = getLateWords(member, battleCount);
-  const more = best.length - phoneFaces;
+  const { byRole, fights } = member;
+  const { badge, note } = getLateWords(member, battleCount);
 
   return (
     <li className="flex items-center gap-3 py-3">
@@ -93,42 +167,47 @@ const MemberRow = ({
       <div className="grid min-w-0 flex-1 gap-1">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
           <b className="text-ink copy-strong">{pokemon.name}</b>
-          {late?.badge ? (
+          {badge ? (
             <StatusBadge tone="warn" dot={false}>
-              {late.badge}
+              {badge}
             </StatusBadge>
           ) : null}
         </div>
-        {best.length ? (
-          <div className="flex flex-wrap items-center gap-1">
-            <span className="sr-only">
-              Best against {best.map((battle) => battle.name).join(", ")}
-            </span>
-            {best.map((battle, index) => (
-              <OpponentAvatar
-                key={battle.id}
-                ace={null}
-                className={cn("size-7", index >= phoneFaces && "max-sm:hidden")}
-                isTrainer={battle.isTrainer}
-                name={battle.name}
-                portraitUrl={battle.portraitUrl}
-                typeSlug={
-                  battle.specialtyTypes[0]?.slug ??
-                  battle.party?.pokemon.at(-1)?.types[0]?.slug ??
-                  null
-                }
-              />
-            ))}
-            {more > 0 ? (
-              <span aria-hidden className="text-ink-2 copy-meta sm:hidden">
-                {more} more
-              </span>
-            ) : null}
-          </div>
-        ) : member.fights ? (
-          <p className="text-ink-2 copy-meta">Never the best pick</p>
+        {fights ? (
+          <>
+            <p className="text-ink-2 copy-meta">
+              {fights === battleCount
+                ? `Fights all ${battleCount} battles`
+                : `Fights ${fights} of ${battleCount} battles`}
+              {best.length
+                ? `, best pick in ${best.length}`
+                : ", never the best pick"}
+            </p>
+            <div className="copy-note flex flex-wrap items-center gap-x-4 gap-y-1">
+              {roles
+                .filter(({ state }) => byRole[state].length > 0)
+                .map(({ state, tone }) => (
+                  <MatchupStateLabel key={state} state={state}>
+                    <ExplanatoryTip
+                      align="start"
+                      content={
+                        <RoleTip
+                          battles={byRole[state]}
+                          best={best}
+                          places={places}
+                          state={state}
+                          tone={tone}
+                        />
+                      }
+                    >
+                      {byRole[state].length} {matchupStates[state].role}
+                    </ExplanatoryTip>
+                  </MatchupStateLabel>
+                ))}
+            </div>
+          </>
         ) : null}
-        {late ? <p className="text-ink-3 copy-meta">{late.note}</p> : null}
+        {note ? <p className="text-ink-3 copy-meta">{note}</p> : null}
       </div>
     </li>
   );
@@ -168,6 +247,7 @@ const CheckResult = ({
     }))
     .toSorted(
       (left, right) =>
+        right.member.byRole.strong.length - left.member.byRole.strong.length ||
         right.best.length - left.best.length ||
         right.member.fights - left.member.fights ||
         left.member.slot - right.member.slot,
@@ -229,6 +309,7 @@ const CheckResult = ({
                 battleCount={battles.length}
                 best={best}
                 member={member}
+                places={check.places}
                 pokemon={pokemon}
               />
             ) : null;

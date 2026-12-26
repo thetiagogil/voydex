@@ -72,6 +72,29 @@ export const getPlanLevel = (
   );
 
 /*
+ * How far above your team one you catch can be. Past this it is too strong to
+ * catch yet, or the game keeps it from you in a way Voydex can't tell, so it
+ * isn't counted until your team gets there.
+ */
+const mostLevelsAbove = 15;
+
+/*
+ * The level a planned Pokémon is at in a battle: the battle's, or the one you
+ * catch it at where that is higher. Null while it is still far too strong.
+ */
+const getMemberLevel = ({
+  caught,
+  level,
+  reached,
+}: {
+  caught: number;
+  level: number;
+  /* The highest your team has been, as a story's levels can go back down. */
+  reached: number;
+}) =>
+  caught <= level ? level : caught > reached + mostLevelsAbove ? null : caught;
+
+/*
  * The ability it has at a stage: the planned one, or the one in the same
  * place (first, second or hidden) before it evolved.
  */
@@ -206,9 +229,10 @@ const toTeamMember = ({
 
 /*
  * The planned team as it stands in each battle: only who has joined by
- * then, each at the battle's level, as evolved as that level allows, with
- * the moves it would know. The same Pokémon at the same level is the same
- * object, so the estimate prepares it once.
+ * then, each at the battle's level (or the one you catch it at, where that
+ * is higher), as evolved as that level allows, with the moves it would know.
+ * The same Pokémon at the same level is the same object, so the estimate
+ * prepares it once.
  */
 export const createPlanTeam = ({
   facts,
@@ -222,12 +246,19 @@ export const createPlanTeam = ({
   team: readonly PlannedPokemon[];
 }) => {
   const made = new Map<string, MainlinePlayTeamMember>();
+  /* The highest the team has been: battles are asked for in Story's order. */
+  let reached = 0;
   /* The form each joined as, in the first battle it is there for, by slot. */
   const joinedAs = new Map<number, { at: number; formId: number }>();
+  /* The level you catch it at, for one left out of a battle for being too strong. */
+  const tooStrongAt = new Map<number, number>();
 
   const getTeam = ({ battleId, milestoneId, their }: StoryTeamBattle) => {
     const at = route.battle({ battleId, milestoneId });
-    const level = getPlanLevel(their, gap);
+    const battleLevel = getPlanLevel(their, gap);
+
+    reached = Math.max(reached, battleLevel);
+
     const theirSlugs = new Set(their.map((pokemon) => pokemon.formSlug));
 
     return team.flatMap((planned) => {
@@ -238,6 +269,15 @@ export const createPlanTeam = ({
         join?.at === at &&
         theirSlugs.has(facts.formById.get(join.formId)?.slug ?? "")
       ) {
+        return [];
+      }
+
+      const caught = planned.line.getCaughtLevel(at) ?? 1;
+      const level = getMemberLevel({ caught, level: battleLevel, reached });
+
+      if (level === null) {
+        tooStrongAt.set(planned.member.slot, caught);
+
         return [];
       }
 
@@ -265,5 +305,5 @@ export const createPlanTeam = ({
     });
   };
 
-  return { getTeam, joinedAs };
+  return { getTeam, joinedAs, tooStrongAt };
 };

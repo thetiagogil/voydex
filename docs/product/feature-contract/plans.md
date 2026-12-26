@@ -38,10 +38,13 @@ As built (v3):
   rod, a swarm, a raid den's stars, the badge to catch that level, luck and
   waiting aside), evolves and learns as the level
   allows, uses the Plan's moves once it can know them, and fights at their
-  team's average level, or 2 or 5 above. It lists the battles as
-  Strong, Balanced or Challenging, as Story does. It opens each one's report, and "Who does best where" shows who each
-  Pokémon does best against (all of them from 640px, the first five and how
-  many more on a phone), which ones you only get after the Story ("Only
+  team's average level, or 2 or 5 above. It is never below the level you catch
+  it at, and one caught more than 15 levels above the highest your team has
+  been waits until your team is that close. It lists the battles as
+  Strong, Balanced or Challenging, as Story does. It opens each one's report, and "Who does best where" shows how
+  many battles each Pokémon fights, in how many it is the best pick, and in how
+  many it is Strong, Even or At risk (each count opens who those battles are
+  against, and where), which ones you only get after the Story ("Only
   after the Story") or for its last half ("Late", only where Voydex is sure
   when you get it), and the five
   attacks nobody has that would help most.

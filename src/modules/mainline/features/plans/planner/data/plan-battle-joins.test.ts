@@ -83,6 +83,10 @@ describe("createPlanJoins", () => {
       at: 5,
       formId: 1,
       isSure: true,
+      ways: [
+        { at: 5, level: 5 },
+        { at: 20, level: 5 },
+      ],
     });
   });
 
@@ -195,6 +199,17 @@ describe("createPlanLine", () => {
 
     expect(line.getStage(1, 10)).toBeNull();
     expect(line.getStage(1, 16)).toEqual([{ formId: 2, fromLevel: 1 }]);
+  });
+
+  it("knows the lowest level its line comes at by a stop", () => {
+    const line = lineOf([
+      encounter(2, 5, { minimumLevel: 30 }),
+      encounter(1, 20, { minimumLevel: 12 }),
+    ]);
+
+    expect(line.getCaughtLevel(4)).toBeNull();
+    expect(line.getCaughtLevel(5)).toBe(30);
+    expect(line.getCaughtLevel(20)).toBe(12);
   });
 
   it("has one only ever caught evolved from the start", () => {

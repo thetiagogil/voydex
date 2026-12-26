@@ -63,6 +63,7 @@ const member = {
 /* Joins at stop 5 and evolves at level 20. */
 const line: PlanLine = {
   formIds: [2, 1],
+  getCaughtLevel: (at) => (at < 5 ? null : 5),
   getStage: (at, level): PlanStage[] | null =>
     at < 5
       ? null
@@ -72,7 +73,7 @@ const line: PlanLine = {
             { formId: 1, fromLevel: 1 },
             { formId: 2, fromLevel: 20 },
           ],
-  join: { at: 5, formId: 1, isSure: true },
+  join: { at: 5, formId: 1, isSure: true, ways: [{ at: 5, level: 5 }] },
 };
 
 const battle = (battleId: number, level: number, formSlug = "onix") =>
@@ -123,6 +124,36 @@ describe("createPlanTeam", () => {
     expect(getTeam(battle(6, 17))).toMatchObject([
       { form_slug: "gyarados", level: 21 },
     ]);
+  });
+
+  it("never has one below the level you catch it at", () => {
+    const { getTeam, tooStrongAt } = createPlanTeam({
+      facts,
+      gap: 0,
+      route,
+      team: [{ line: { ...line, getCaughtLevel: () => 25 }, member }],
+    });
+
+    expect(getTeam(battle(6, 14))).toMatchObject([
+      { form_slug: "gyarados", level: 25 },
+    ]);
+    expect(getTeam(battle(7, 31))).toMatchObject([{ level: 30 }]);
+    expect(tooStrongAt.size).toBe(0);
+  });
+
+  it("waits for one far too strong until the team has been close to it", () => {
+    const { getTeam, tooStrongAt } = createPlanTeam({
+      facts,
+      gap: 0,
+      route,
+      team: [{ line: { ...line, getCaughtLevel: () => 50 }, member }],
+    });
+
+    expect(getTeam(battle(6, 35))).toEqual([]);
+    expect(tooStrongAt.get(1)).toBe(50);
+    expect(getTeam(battle(7, 36))).toMatchObject([{ level: 50 }]);
+    /* An expansion's levels start low again: the team is still that far. */
+    expect(getTeam(battle(8, 12))).toMatchObject([{ level: 50 }]);
   });
 
   it("doesn't bring the Pokémon you face there", () => {

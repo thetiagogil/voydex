@@ -158,22 +158,20 @@ test.describe("Team Planner", () => {
     await expect(sheet.getByText(/Voydex can't tell/)).toHaveCount(0);
     await expect(sheet.getByText(/no set order/)).toHaveCount(0);
 
-    /* Every opponent where there is room, five and how many more on a phone. */
-    const rows = await sheet.getByText(/^Best against /).evaluateAll((names) =>
-      names.map((name) => {
-        const others = [...(name.parentElement?.children ?? [])].filter(
-          (child) => child !== name && child.getClientRects().length > 0,
-        );
-        const more = others.filter((child) => / more$/.test(child.textContent));
-
-        return { faces: others.length - more.length, more: more.length };
-      }),
-    );
-    const isPhone = testInfo.project.name === "phone";
-    const mostFaces = Math.max(...rows.map((row) => row.faces));
-    expect(rows.some((row) => row.more > 0)).toBe(isPhone);
-    if (isPhone) expect(mostFaces).toBe(5);
-    else expect(mostFaces).toBeGreaterThan(5);
+    /* How many battles each fights and how it does; a count opens who they are. */
+    const charizard = sheet
+      .getByRole("listitem")
+      .filter({ hasText: "Fights all 23 battles" });
+    await expect(charizard).toContainText("Charizard");
+    const strongIn = charizard.getByRole("button", { name: /^\d+ Strong$/ });
+    const strongCount = Number.parseInt(await strongIn.innerText(), 10);
+    expect(strongCount).toBeGreaterThan(0);
+    await strongIn.click();
+    const who = page.getByRole("dialog").filter({ hasText: "Strong in " });
+    await expect(who.last().getByRole("listitem")).toHaveCount(strongCount);
+    await page.keyboard.press("Escape");
+    await expect(page.getByText(/^Strong in \d+ battles?$/)).toHaveCount(0);
+    await expect(sheet).toBeVisible();
     await expectAccessible(page);
     if (testInfo.project.name === "phone") {
       /* "See more" behind the sheet is only heard here: phones tap its card. */

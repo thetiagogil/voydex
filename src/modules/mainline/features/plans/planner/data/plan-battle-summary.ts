@@ -9,10 +9,17 @@ import type { PlanJoin } from "./plan-battle-joins";
 
 /* How one planned Pokémon does over the whole story. */
 export type PlanBattleMember = {
+  /* The battles it is there for, by how it does in each. */
+  byRole: Record<MatchupState, StoryMatchupBattle[]>;
   /* How many battles it is there for. */
   fights: number;
   join: PlanJoin | null;
   slot: number;
+  /*
+   * The level you catch it at, where that is too far above some battles for
+   * it to be there; null when it never waits for your team.
+   */
+  tooStrongAt: number | null;
   /* A place to catch it that Story's roadmap leaves out, so it may join sooner. */
   unplaced: string | null;
 };
@@ -87,7 +94,7 @@ export const summarizePlanBattles = ({
 }: {
   /* Every battle, in Story order. */
   battles: readonly StoryMatchupBattle[];
-  joins: readonly Omit<PlanBattleMember, "fights">[];
+  joins: readonly Omit<PlanBattleMember, "byRole" | "fights">[];
 }): PlanBattleSummary => {
   const fought = battles
     .filter((battle) => battle.playerSide === "own-team" && battle.party)
@@ -147,14 +154,23 @@ export const summarizePlanBattles = ({
       .slice(0, gapsShown),
     members: joins.map((member) => {
       const key = getPlanMemberKey(member.slot);
-      const present = fought.filter(({ members }) =>
-        members.some((reading) => reading.member.play_pokemon_id === key),
-      );
-
-      return {
-        ...member,
-        fights: present.length,
+      const byRole: PlanBattleMember["byRole"] = {
+        balanced: [],
+        challenging: [],
+        strong: [],
       };
+      let fights = 0;
+
+      for (const { battle, members } of fought) {
+        const own = members.find(
+          (reading) => reading.member.play_pokemon_id === key,
+        );
+
+        if (own) fights += 1;
+        if (own?.role) byRole[own.role].push(battle);
+      }
+
+      return { ...member, byRole, fights };
     }),
   };
 };

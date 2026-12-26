@@ -35,6 +35,9 @@ export type PlanHandover = {
   speciesId: number;
 };
 
+/* One way to get a Pokémon: from when, and the lowest level it comes at. */
+export type PlanWay = { at: number; level: number };
+
 /* Where and when you first get a Pokémon. */
 export type PlanJoin = {
   /* Its place on the roadmap: a battle at or after it can have the Pokémon. */
@@ -45,6 +48,8 @@ export type PlanJoin = {
    * join later than this.
    */
   isSure: boolean;
+  /* Every way to get it, this one included. */
+  ways: PlanWay[];
 };
 
 type EncounterTiming = "after-story" | "extra" | "never" | "ordinary";
@@ -111,7 +116,7 @@ export const createPlanJoins = ({
 
   const toJoin = (
     encounter: PlanEncounter,
-  ): (PlanJoin & { visit: number }) | null => {
+  ): (Omit<PlanJoin, "ways"> & PlanWay & { visit: number }) | null => {
     const timing = getEncounterTiming(encounter);
     const handover = getHandoverStop(encounter);
     const visit =
@@ -125,6 +130,7 @@ export const createPlanJoins = ({
       at: timing === "after-story" ? Math.max(start, route.storyEnd) : start,
       formId: encounter.formId,
       isSure: timing !== "extra",
+      level: encounter.minimumLevel,
       visit,
     };
   };
@@ -143,6 +149,7 @@ export const createPlanJoins = ({
           at: pick.at,
           formId: pick.formId,
           isSure: pick.isSure,
+          ways: joins.map(({ at, level }) => ({ at, level })),
         }
       : null;
   };
@@ -306,7 +313,20 @@ export const createPlanLine = ({
     return null;
   };
 
+  const ways = stages.flatMap((stage) => getJoin(stage.formId)?.ways ?? []);
+
   return {
+    /*
+     * The lowest level its line comes at by a stop: you never have it below
+     * that. Null while there's no way to get it.
+     */
+    getCaughtLevel: (at: number): number | null => {
+      const levels = ways
+        .filter((way) => way.at <= at)
+        .map(({ level }) => level);
+
+      return levels.length ? Math.min(...levels) : null;
+    },
     /* The first of its line you get, wherever that is; null when Voydex can't tell. */
     join: stages
       .flatMap((stage) => getJoin(stage.formId) ?? [])

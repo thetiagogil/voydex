@@ -23,7 +23,10 @@ export type {
   StoryMemberReading,
 } from "@/modules/mainline/features/plays/hub/views/progress/progress-story/data/story-battle-reading";
 export { StoryBattleReport } from "@/modules/mainline/features/plays/hub/views/progress/progress-story/sections/battles/story-battle-report";
-export { matchupStates } from "@/modules/mainline/features/plays/hub/views/progress/progress-story/sections/battles/story-matchup-state";
+export {
+  matchupStates,
+  MatchupStateLabel,
+} from "@/modules/mainline/features/plays/hub/views/progress/progress-story/sections/battles/story-matchup-state";
 export {
   getStoryBattleRowId,
   StoryBattleList,

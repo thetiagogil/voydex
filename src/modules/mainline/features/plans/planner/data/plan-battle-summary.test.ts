@@ -31,10 +31,11 @@ const battle = (
     ...overrides,
   }) as unknown as StoryMatchupBattle;
 
-const join = { at: 1, formId: 1, isSure: true };
+const join = { at: 1, formId: 1, isSure: true, ways: [] };
 const joins = [1, 2].map((slot) => ({
   join,
   slot,
+  tooStrongAt: null,
   unplaced: null,
 }));
 
@@ -66,6 +67,16 @@ describe("summarizePlanBattles", () => {
     /* Nobody does best where the only one there is At risk. */
     expect(summary.battles.map(({ best }) => best)).toEqual([null, null, 2, 1]);
     expect(summary.members.map(({ fights }) => fights)).toEqual([3, 2]);
+    expect(
+      summary.members.map(({ byRole }) =>
+        [byRole.strong, byRole.balanced, byRole.challenging].map((there) =>
+          there.map(({ id }) => id),
+        ),
+      ),
+    ).toEqual([
+      [["4"], ["3"], ["2"]],
+      [[], ["3", "4"], []],
+    ]);
   });
 
   it("asks for a type only in the battles that aren't Strong", () => {
