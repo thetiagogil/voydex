@@ -7,7 +7,10 @@ import { expect, test } from "../support/test";
  * you see where you went. It ends where the browser's own jump would.
  */
 
-/* Every place the page is drawn at, from now on. */
+/*
+ * Every place the page is drawn at from the next click on. Not from now:
+ * Playwright scrolls about by itself until it can press.
+ */
 const watchScroll = (page: Page) =>
   page.evaluate(() => {
     const seen: { at: number; y: number }[] = [];
@@ -19,7 +22,7 @@ const watchScroll = (page: Page) =>
     };
 
     Object.assign(window, { seenPlaces: seen });
-    read();
+    window.addEventListener("click", read, { capture: true, once: true });
   });
 
 const readScroll = (page: Page) =>
@@ -54,8 +57,21 @@ const missedBy = (page: Page, id: string) =>
     return Math.abs(window.scrollY - before);
   }, id);
 
+/*
+ * Opens a page past the trainer step. The step draws the page anew as it
+ * closes, which puts it back at its top, so it is over before anything moves.
+ */
+const openPage = async (page: Page, address: string) => {
+  await page.goto(address);
+
+  const step = page.getByRole("form", { name: "Your trainer" });
+
+  await step.getByRole("button", { name: "Continue" }).click();
+  await expect(step).toHaveCount(0);
+};
+
 const openCharmander = async (page: Page) => {
-  await page.goto("/app/codex/pokemon/charmander?game=rb");
+  await openPage(page, "/app/codex/pokemon/charmander?game=rb");
 
   const icon = page.getByRole("link", { name: "Add to a Play" });
 
@@ -66,11 +82,15 @@ const openCharmander = async (page: Page) => {
 };
 
 test.describe("A place on the same page", () => {
+  test.use({ trainerStep: "stop" });
+
   test("glides from the head's Plays icon, focus with it @phone", async ({
     page,
   }) => {
     const icon = await openCharmander(page);
 
+    /* A little down the page, so Back has a place to return to. */
+    await page.evaluate(() => window.scrollTo(0, 100));
     await watchScroll(page);
     await icon.click();
     await expect(page).toHaveURL(/#in-your-plays$/);
@@ -86,10 +106,12 @@ test.describe("A place on the same page", () => {
     await expect(page.locator("#in-your-plays")).toBeFocused();
     expect(await missedBy(page, "in-your-plays")).toBeLessThan(2);
 
-    /* Back returns to the top. */
+    /* Back returns to where the click was. */
     await page.goBack();
     await expect(page).not.toHaveURL(/#/);
-    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+    await expect
+      .poll(() => page.evaluate(() => window.scrollY))
+      .toBe(places[0].y);
   });
 
   for (const [asked, still] of [
@@ -137,7 +159,7 @@ test.describe("A place on the same page", () => {
   test("goes to a full team that asks which to replace @phone", async ({
     page,
   }) => {
-    await page.goto("/app/planner?vg=rb", { waitUntil: "networkidle" });
+    await openPage(page, "/app/planner?vg=rb");
 
     const team = page.getByRole("region", { name: "Your team" });
 
@@ -147,10 +169,10 @@ test.describe("A place on the same page", () => {
 
     await page.evaluate(() => window.scrollTo(0, 2000));
 
-    /* The first card whole on the screen, clear of the bars. */
+    /* The first card not on the team, whole on the screen, clear of the bars. */
     const cards = page
       .getByRole("region", { name: "Pick your Pokémon" })
-      .getByRole("button", { name: /^[A-Z][a-z]+/ });
+      .getByRole("button", { name: /^[A-Z][a-z]+/, pressed: false });
     const onScreen = () =>
       cards.evaluateAll((all) =>
         all.findIndex((card) => {
