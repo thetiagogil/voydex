@@ -11,6 +11,9 @@
 -- pokegold and pokecrystal wild tables, each map's fishing group, the tree
 -- tables, the map scripts and the map tiles (#575). Route 45's Good and
 -- Super Rod give Lv 10, as its map's fishing group says.
+-- Roaming Pokémon (#580): the level and the game come from the games' own
+-- roamer set-up and set encounter lists. What sets each one free comes from
+-- the map scripts.
 -- ============================================================================
 -- File Scope
 -- ============================================================================
@@ -2342,4 +2345,11 @@ VALUES
   (19, 1900, 81, 4, NULL, 4, 20, 24, NULL),
   (92, 9200, 81, 4, NULL, 4, 20, 22, 'Night'),
   (245, 24500, 81, 4, NULL, 25, 40, 40, NULL),
-  (250, 25000, 81, 4, NULL, 25, 60, 60, NULL);
+  (250, 25000, 81, 4, NULL, 25, 60, 60, NULL),
+  -- Johto in gs
+  (243, 24300, 1040, 3, NULL, 36, 40, 40, 'Once you wake it in the Burned Tower'),
+  (244, 24400, 1040, 3, NULL, 36, 40, 40, 'Once you wake it in the Burned Tower'),
+  (245, 24500, 1040, 3, NULL, 36, 40, 40, 'Once you wake it in the Burned Tower'),
+  -- Johto in crystal
+  (243, 24300, 1040, 4, NULL, 36, 40, 40, 'Once you wake it in the Burned Tower'),
+  (244, 24400, 1040, 4, NULL, 36, 40, 40, 'Once you wake it in the Burned Tower');

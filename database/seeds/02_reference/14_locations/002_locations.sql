@@ -40,6 +40,8 @@
 -- the Stone Portal and the Ancient Retreat for Legends: Arceus, and
 -- Paldea's Gyms, the towns without wild Pokémon and Team Star's five bases
 -- for Scarlet / Violet).
+-- The last rows are whole regions and areas (Johto, the Wild Area), which only
+-- a roaming Pokémon uses.
 -- ============================================================================
 INSERT INTO reference.locations (id, region_id, slug, name)
 VALUES
@@ -2110,4 +2112,20 @@ VALUES
   -- Dreaded Den
   (1037, 10, 'paldea-dreaded-den', 'Dreaded Den'),
   -- Great Crater of Paldea
-  (1038, 10, 'paldea-great-crater-of-paldea', 'Great Crater of Paldea');
+  (1038, 10, 'paldea-great-crater-of-paldea', 'Great Crater of Paldea'),
+  -- Kanto
+  (1039, 1, 'kanto-region', 'Kanto'),
+  -- Johto
+  (1040, 2, 'johto-region', 'Johto'),
+  -- Hoenn
+  (1041, 3, 'hoenn-region', 'Hoenn'),
+  -- Sinnoh
+  (1042, 4, 'sinnoh-region', 'Sinnoh'),
+  -- Unova
+  (1043, 5, 'unova-region', 'Unova'),
+  -- Crown Tundra
+  (1044, 8, 'galar-crown-tundra', 'Crown Tundra'),
+  -- Wild Area
+  (1045, 8, 'galar-wild-area', 'Wild Area'),
+  -- Isle of Armor
+  (1046, 8, 'galar-isle-of-armor', 'Isle of Armor');
