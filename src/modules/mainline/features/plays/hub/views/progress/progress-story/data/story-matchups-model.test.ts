@@ -2052,6 +2052,12 @@ describe("buildStoryMatchupsModel in Legends: Z-A", () => {
     types,
   }).chapters.flatMap((chapter) => chapter.battles);
 
+  it("shows no accuracy for their moves, which Legends: Z-A doesn't have", () => {
+    expect(battles[2].party?.pokemon[0]?.moves).toMatchObject([
+      { name: "Power Gem", power: 80, showsAccuracy: false },
+    ]);
+  });
+
   it("plays a trainer battle out with the estimate", () => {
     expect(faced).toContain("Golem");
     expect(battles[0].members[0].duels[0].outcome).toBe("wins");

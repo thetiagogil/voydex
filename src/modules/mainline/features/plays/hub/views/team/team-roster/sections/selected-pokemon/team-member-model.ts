@@ -8,6 +8,7 @@ import {
   supportsGameMechanic,
   type GameMechanicsProfile,
 } from "@/modules/reference/features/games/domain/game-mechanics";
+import { getShownMoveFigures } from "@/modules/reference/features/moves/domain/move-facts";
 import type { MemberBattleForm } from "@/modules/reference/features/pokemon/data/battle-mechanics";
 
 import type { PokemonFact } from "@/modules/mainline/shared/components/pokemon-fact-list";
@@ -212,18 +213,19 @@ export const getCompactTeamMemberFacts = (
 };
 
 /* The recorded moves, in the order the Pokémon knows them. */
-export const getTeamMoves = (moves: MainlinePlayTeamMove[]): TeamMove[] => {
+export const getTeamMoves = (
+  moves: MainlinePlayTeamMove[],
+  versionGroupId: number | null,
+): TeamMove[] => {
   return moves
     .filter((move) => move.name)
     .toSorted((left, right) => left.slot - right.slot)
     .map((move) => ({
-      accuracy: move.attributes?.accuracy ?? null,
+      ...getShownMoveFigures(versionGroupId, move.attributes),
       category: move.attributes?.damage_class ?? null,
       effect: move.attributes?.effect_summary ?? null,
       name: move.name,
       position: move.slot,
-      power: move.attributes?.power ?? null,
-      pp: move.attributes?.pp ?? null,
       type: move.type,
     }));
 };

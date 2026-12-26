@@ -84,6 +84,8 @@ export type StoryOpponentMove = {
   power: number | null;
   /* Which goes first: Quick Attack +1, Counter -5. */
   priority: number;
+  /* False in a game whose moves have no accuracy to show (Legends: Z-A). */
+  showsAccuracy: boolean;
   slug: string;
   type: Type | null;
   /* The Z-Move its held Z-Crystal turns it into; null when it turns into none. */

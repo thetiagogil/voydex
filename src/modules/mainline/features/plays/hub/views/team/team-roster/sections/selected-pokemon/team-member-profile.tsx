@@ -50,7 +50,7 @@ export const TeamMemberProfile = ({
 }) => {
   const movesId = useId();
   const facts = getTeamMemberFacts(member, mechanics);
-  const moves = getTeamMoves(member.moves);
+  const moves = getTeamMoves(member.moves, mechanics.context.versionGroupId);
 
   return (
     <div className="grid min-w-0 gap-6">
