@@ -174,6 +174,7 @@ export const createBattleEstimator = (
    * with your lead, and when one of yours faints you send the one with the
    * best chance against theirs, or among equals the one that takes the most
    * off it, so one that can't touch it waits. HP and status carry over.
+   * Gives your side's score, and how many of yours fainted.
    */
   const playTeam = (
     yours: BattleSide[],
@@ -181,7 +182,7 @@ export const createBattleEstimator = (
     runIndex: number,
     random: Random,
     log: BattleEvent[] | null = null,
-  ) => {
+  ): { fainted: number; score: number } => {
     const context = {
       field: newField(),
       log,
@@ -193,6 +194,10 @@ export const createBattleEstimator = (
     let yourIndex = 0;
     let your = toFighter(yours[0], runIndex, "your");
     let their = toFighter(theirs[0], runIndex, "their");
+    const end = (score: number) => ({
+      fainted: yours.length - waiting.length - (your.hp > 0 ? 1 : 0),
+      score,
+    });
 
     sendIn(their, theirIndex, your, context);
     sendIn(your, yourIndex, their, context);
@@ -202,7 +207,7 @@ export const createBattleEstimator = (
 
       if (your.hp > 0 && their.hp > 0) {
         /* Neither could finish the other: a draw. */
-        return 0.5;
+        return end(0.5);
       }
 
       const theirFainted = their.hp <= 0;
@@ -213,11 +218,11 @@ export const createBattleEstimator = (
       }
 
       if (theirFainted && theirIndex >= theirs.length) {
-        return yourFainted && !waiting.length ? 0.5 : 1;
+        return end(yourFainted && !waiting.length ? 0.5 : 1);
       }
 
       if (yourFainted && !waiting.length) {
-        return 0;
+        return end(0);
       }
 
       if (theirFainted) {
@@ -300,15 +305,35 @@ export const createBattleEstimator = (
   const duel = (your: BattleSide, their: BattleSide) =>
     getDuel(your, their).chance;
 
-  /* Your win chance in a team battle: 0 to 1. */
-  const team = (yours: BattleSide[], theirs: BattleSide[]) =>
-    !yours.length || !theirs.length
-      ? yours.length
-        ? 1
-        : 0
-      : estimate(getTeamKey(yours, theirs), teamRuns, (run, random) =>
-          playTeam(yours, theirs, run, random),
-        );
+  /*
+   * Your win chance in a team battle, 0 to 1, and how many of yours faint in
+   * it on average.
+   */
+  const team = (
+    yours: BattleSide[],
+    theirs: BattleSide[],
+  ): { chance: number; fainted: number } => {
+    if (!yours.length || !theirs.length) {
+      return { chance: yours.length ? 1 : 0, fainted: 0 };
+    }
+
+    let fainted = 0;
+    let runs = 0;
+    const chance = estimate(
+      getTeamKey(yours, theirs),
+      teamRuns,
+      (run, random) => {
+        const fight = playTeam(yours, theirs, run, random);
+
+        fainted += fight.fainted;
+        runs += 1;
+
+        return fight.score;
+      },
+    );
+
+    return { chance, fainted: fainted / runs };
+  };
 
   /*
    * One battle played by the same rules as the win chance, with the luck its
@@ -340,8 +365,10 @@ export const createBattleEstimator = (
     theirs: BattleSide[],
     seed: number,
   ) =>
-    replay(seed, teamRuns, (run, random, log) =>
-      playTeam(yours, theirs, run, random, log),
+    replay(
+      seed,
+      teamRuns,
+      (run, random, log) => playTeam(yours, theirs, run, random, log).score,
     );
 
   return { duel, replayDuel, replayTeam, team };

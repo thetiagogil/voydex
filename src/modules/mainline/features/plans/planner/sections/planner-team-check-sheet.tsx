@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
+
 import { DefensiveMatchupsList } from "@/modules/mainline/shared/components/defensive-matchups-list";
 import { DefensiveMatchupsTable } from "@/modules/mainline/shared/components/defensive-matchups-table";
 import { TypeCoverageChip } from "@/modules/mainline/shared/components/type-coverage-chip";
@@ -16,8 +18,17 @@ import {
   type PlanCoverage,
   type PlanMatchupRow,
 } from "@/modules/mainline/features/plans/planner/data/plan-team-analysis";
+import type { PlanBattleCheckInput } from "@/modules/mainline/features/plans/planner/client/plan-battle-check-query";
+import { usePlanBattleCheck } from "@/modules/mainline/features/plans/planner/client/use-plan-battle-check";
+import { PlannerStoryBattles } from "@/modules/mainline/features/plans/planner/sections/planner-story-battles";
+import {
+  getStoryBattleRowId,
+  StoryBattleReport,
+  type StoryMatchupBattle,
+} from "@/modules/mainline/public-story-battles";
 import type { PlannerPokemon } from "@/modules/mainline/features/plans/types";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { SegmentedControl } from "@/shared/components/choices/segmented-control";
 import { FallbackImage } from "@/shared/components/labels/fallback-image";
 import { OverlaySheet } from "@/shared/components/overlays/overlay-sheet";
 import { SheetSection } from "@/shared/components/overlays/sheet-section";
@@ -38,6 +49,8 @@ type PlannerTeamCheckProps = {
 };
 
 type PlannerTeamCheckSheetProps = PlannerTeamCheckProps & {
+  /* What the Story battles are read for. */
+  battles: PlanBattleCheckInput;
   onOpenChange: (open: boolean) => void;
   open: boolean;
   planName: string;
@@ -207,6 +220,7 @@ export const PlannerTeamCheck = ({
         <DefensiveMatchupsTable
           caption="How much damage each attacking type does to each Pokémon"
           className="hidden md:block"
+          counts={false}
           members={matchupMembers}
           rows={matchups}
         />
@@ -241,29 +255,124 @@ export const PlannerTeamCheck = ({
   );
 };
 
-export const PlannerTeamCheckSheet = ({
+type CheckView = "battles" | "team";
+
+const viewDescriptions: Record<CheckView, string> = {
+  battles: "An estimate of every battle in the main story.",
+  team: "Whether it can be built, and how it holds up. Moves aren't planned yet, so coverage uses each Pokémon's own types.",
+};
+
+const reportTitleId = "planner-battle-report-title";
+
+/*
+ * Team check's sheet, in two views: the team on its own (can you build it,
+ * how it holds up), and the team against its game's Story battles, read the
+ * first time that view opens. A battle opens its report in the same sheet,
+ * with a way back to the battle's row.
+ */
+const OpenTeamCheckSheet = ({
+  battles: battleInput,
   coverage,
   issues,
   matchups,
   onIncludeExpansion,
   onOpenChange,
-  open,
   planName,
   team,
-}: PlannerTeamCheckSheetProps) => {
-  if (!open) return null;
+}: Omit<PlannerTeamCheckSheetProps, "open">) => {
+  const [view, setView] = useState<CheckView>("team");
+  const [gap, setGap] = useState(0);
+  const [openBattle, setOpenBattle] = useState<StoryMatchupBattle | null>(null);
+  const { retry, state } = usePlanBattleCheck({
+    enabled: view === "battles" && team.length > 0,
+    gap,
+    input: battleInput,
+  });
+  /* Where focus goes once the sheet has swapped its body. */
+  const focusTarget = useRef<string | null>(null);
+
+  useEffect(() => {
+    const id = focusTarget.current;
+
+    if (id) {
+      focusTarget.current = null;
+      document.getElementById(id)?.focus();
+    }
+  });
+
+  const showReport = (battle: StoryMatchupBattle) => {
+    focusTarget.current = reportTitleId;
+    setOpenBattle(battle);
+  };
+
+  const showBattles = () => {
+    focusTarget.current = openBattle
+      ? getStoryBattleRowId(openBattle.id)
+      : null;
+    setOpenBattle(null);
+  };
+
+  const teamBySlot = battleInput.members.flatMap((member) => {
+    const pokemon = team.find((entry) => entry.formId === member.formId);
+
+    return pokemon ? [{ pokemon, slot: member.slot }] : [];
+  });
 
   return (
     <OverlaySheet
       open
-      size="xl"
+      tall
+      size="lg"
       onOpenChange={onOpenChange}
-      title="Team check"
-      meta={planName}
-      description="Whether it can be built, and how it holds up. Moves aren't planned yet, so coverage uses each Pokémon's own types."
+      title={openBattle?.name ?? "Team check"}
+      /* The report carries the visible title; the sheet is named all the same. */
+      titleHidden={Boolean(openBattle)}
+      meta={openBattle ? undefined : planName}
+      description={openBattle ? undefined : viewDescriptions[view]}
+      headPinned
+      head={
+        openBattle
+          ? () => (
+              /* Clear of the corner close. */
+              <div className="flex min-w-0 pr-14">
+                <Button type="button" variant="secondary" onClick={showBattles}>
+                  <AppIcon icon={appIcons.actions.back} inline="start" />
+                  Back to the battles
+                </Button>
+              </div>
+            )
+          : undefined
+      }
+      toolbar={
+        openBattle || !team.length ? undefined : (
+          <SegmentedControl<CheckView>
+            ariaLabel="What to check"
+            variant="segment"
+            size="sm"
+            options={[
+              { label: "The team", value: "team" },
+              { label: "Story battles", value: "battles" },
+            ]}
+            value={view}
+            onValueChange={setView}
+          />
+        )
+      }
       bodyClassName="grid content-start gap-6"
     >
-      {team.length ? (
+      {!team.length ? (
+        <p className="text-ink-2 copy-body">
+          Add Pokémon to see how they match up.
+        </p>
+      ) : openBattle ? (
+        <section aria-labelledby={reportTitleId}>
+          <StoryBattleReport
+            battle={openBattle}
+            isPlan
+            titleId={reportTitleId}
+          />
+        </section>
+      ) : view === "team" ? (
         <PlannerTeamCheck
           coverage={coverage}
           issues={issues}
@@ -272,10 +381,22 @@ export const PlannerTeamCheckSheet = ({
           team={team}
         />
       ) : (
-        <p className="text-ink-2 copy-body">
-          Add Pokémon to see how they match up.
-        </p>
+        <PlannerStoryBattles
+          gap={gap}
+          onGapChange={setGap}
+          onRetry={retry}
+          onSelect={showReport}
+          state={state}
+          team={teamBySlot}
+        />
       )}
     </OverlaySheet>
   );
 };
+
+/* Each opening starts on the team, so the sheet is made anew. */
+export const PlannerTeamCheckSheet = ({
+  open,
+  ...sheet
+}: PlannerTeamCheckSheetProps) =>
+  open ? <OpenTeamCheckSheet {...sheet} /> : null;
