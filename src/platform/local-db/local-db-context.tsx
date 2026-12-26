@@ -98,6 +98,12 @@ const keepSave = async (counted: boolean) => {
   }
 };
 
+const tellScreens = () => {
+  movePageReadRevision();
+
+  for (const listener of saveListeners) listener();
+};
+
 /*
  * Tells the screens a save landed, so every read on screen runs again: the
  * device's stand-in for revalidating a page after a Server Action. The
@@ -110,9 +116,19 @@ const keepSave = async (counted: boolean) => {
 export const notifyLocalSave = ({ background = false } = {}) => {
   if (typeof window !== "undefined") void keepSave(!background);
 
-  movePageReadRevision();
+  tellScreens();
+};
 
-  for (const listener of saveListeners) listener();
+/*
+ * For a save the page says is kept (a milestone's "Recorded"): waits for
+ * the write to IndexedDB, then tells the screens, so nothing on screen
+ * shows it before a reload would. A write that fails is logged and the
+ * screens are still told, as the database this page reads holds the save.
+ */
+export const notifyWrittenSave = async () => {
+  if (typeof window !== "undefined") await keepSave(true);
+
+  tellScreens();
 };
 
 /* Runs `listener` after every save; returns the way to stop. */
