@@ -1,39 +1,25 @@
 "use client";
 
-import { Badge } from "@/shared/components/ui/badge";
 import { useMemo, useState } from "react";
 
 import {
-  formatPokemonDetailLearnsetValue,
   getFilteredPokemonDetailLearnsets,
-  getPokemonDetailLearnsetAddedContentName,
-  getPokemonDetailLearnsetMethodDetail,
   getPokemonDetailLearnsetMethodOptions,
   getPokemonDetailLearnsetOpeningMethod,
   POKEMON_DETAIL_LEARNSET_ALL_METHODS,
   type PokemonDetailLearnsetMethodFilter,
 } from "@/modules/mainline/features/codex/pokemon/detail/sections/learnsets/pokemon-detail-learnset-table-model";
+import { PokemonDetailLearnsetTable } from "@/modules/mainline/features/codex/pokemon/detail/sections/learnsets/pokemon-detail-learnset-table";
 import {
   DetailSectionCard,
   type DetailSectionLayout,
 } from "@/shared/components/surfaces/detail-section-card";
-import { MoveCategoryIcon } from "@/modules/reference/features/moves/components/move-category-icon";
-import { PokemonTypeBadge } from "@/modules/reference/features/pokemon/components/pokemon-type-icon";
-import { isPokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
 import type { PokemonLearnsetSummary } from "@/modules/reference/types";
 import { EmptyState } from "@/shared/components/surfaces/empty-state";
 import { FilterBarControls } from "@/shared/components/rows/filter-bar-controls";
 import { SearchControl } from "@/shared/components/fields/search-control";
 import { SegmentedControl } from "@/shared/components/choices/segmented-control";
 import { SelectControl } from "@/shared/components/fields/select-control";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/shared/components/ui/table";
 
 /* One base group's learnset: the moves differ between a generation's games. */
 export type PokemonDetailLearnsetGroup = {
@@ -42,6 +28,7 @@ export type PokemonDetailLearnsetGroup = {
   label: string;
   learnsets: PokemonLearnsetSummary[];
   slug: string;
+  versionGroupId: number;
 };
 
 type PokemonDetailLearnsetsCardProps = {
@@ -60,78 +47,6 @@ type PokemonDetailLearnsetsCardProps = {
    * a tab away, instead of every move at once. All stays the last tab.
    */
   opensOnLevelUp?: boolean;
-};
-
-/* On phones a row folds into v3's card: how on the left, the figures labelled. */
-const figureCellClassName =
-  "text-right font-bold tabular-nums max-md:p-0 max-md:text-left max-md:text-13 max-md:text-ink-2 max-md:before:mr-1 max-md:before:font-semibold max-md:before:text-ink-3 max-md:before:content-[attr(data-label)]";
-
-/* What a cell shows when the move has no such value. */
-const MissingValue = () => {
-  return (
-    <>
-      <span aria-hidden>-</span>
-      <span className="sr-only">None</span>
-    </>
-  );
-};
-
-const LearnsetRow = ({ learnset }: { learnset: PokemonLearnsetSummary }) => {
-  const addedContentName = getPokemonDetailLearnsetAddedContentName(learnset);
-
-  return (
-    <TableRow className="max-md:relative max-md:flex max-md:flex-wrap max-md:items-center max-md:gap-x-3 max-md:gap-y-1.5 max-md:py-2.5 max-md:pl-16.5 max-md:hover:bg-transparent">
-      <TableCell className="text-ink-2 font-extrabold tabular-nums max-md:absolute max-md:top-3 max-md:left-0 max-md:w-15 max-md:p-0 max-md:leading-tight max-md:wrap-break-word max-md:whitespace-normal">
-        {getPokemonDetailLearnsetMethodDetail(learnset)}
-      </TableCell>
-      <TableCell className="whitespace-normal max-md:basis-full max-md:p-0">
-        <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-          <span className="inline-flex items-center gap-2 font-extrabold">
-            {learnset.type && isPokemonTypeSlug(learnset.type.slug) ? (
-              <PokemonTypeBadge
-                type={learnset.type.slug}
-                label={learnset.type.name}
-                display="icon"
-                size="md"
-              />
-            ) : null}
-            {learnset.move.name}
-          </span>
-          {addedContentName ? (
-            <Badge>
-              {learnset.game ? null : (
-                <span className="sr-only">Added in </span>
-              )}
-              {addedContentName}
-            </Badge>
-          ) : null}
-        </span>
-      </TableCell>
-      <TableCell className="max-md:p-0">
-        {learnset.attributes?.damage_class ? (
-          <MoveCategoryIcon damageClass={learnset.attributes.damage_class} />
-        ) : (
-          <MissingValue />
-        )}
-      </TableCell>
-      <TableCell data-label="Power" className={figureCellClassName}>
-        {formatPokemonDetailLearnsetValue(learnset.attributes?.power) ?? (
-          <MissingValue />
-        )}
-      </TableCell>
-      <TableCell data-label="Acc." className={figureCellClassName}>
-        {formatPokemonDetailLearnsetValue(
-          learnset.attributes?.accuracy,
-          "%",
-        ) ?? <MissingValue />}
-      </TableCell>
-      <TableCell data-label="PP" className={figureCellClassName}>
-        {formatPokemonDetailLearnsetValue(learnset.attributes?.pp) ?? (
-          <MissingValue />
-        )}
-      </TableCell>
-    </TableRow>
-  );
 };
 
 /*
@@ -233,7 +148,7 @@ export const PokemonDetailLearnsetsCard = ({
         <>
           {/* The list's filter bar: its search and switch are 36px. */}
           <FilterBarControls>
-            <div className="mb-2.5 flex flex-wrap items-center gap-3">
+            <div className="mb-4 flex flex-wrap items-center gap-3">
               <SearchControl
                 value={query}
                 onValueChange={(nextQuery) => {
@@ -281,35 +196,10 @@ export const PokemonDetailLearnsetsCard = ({
           ) : null}
 
           {filteredLearnsets.length ? (
-            /*
-             * Fixed columns from 768px: only the move's name varies, so it
-             * takes the room left and every game's table lines up the same.
-             */
-            <Table className="max-md:block md:min-w-155 md:table-fixed">
-              <TableHeader className="max-md:hidden">
-                <TableRow>
-                  <TableHead className="md:w-24">How</TableHead>
-                  <TableHead>Move</TableHead>
-                  <TableHead className="md:w-28">Category</TableHead>
-                  <TableHead className="text-right md:w-24">Power</TableHead>
-                  <TableHead className="text-right md:w-28">Accuracy</TableHead>
-                  <TableHead className="text-right md:w-20">PP</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody className="max-md:block">
-                {filteredLearnsets.map((learnset) => (
-                  <LearnsetRow
-                    key={[
-                      learnset.learnset.id,
-                      learnset.learnset.move_id,
-                      learnset.learnset.learn_method_id,
-                      learnset.learnset.target_version_group_id,
-                    ].join("-")}
-                    learnset={learnset}
-                  />
-                ))}
-              </TableBody>
-            </Table>
+            <PokemonDetailLearnsetTable
+              learnsets={filteredLearnsets}
+              versionGroupId={group?.versionGroupId ?? null}
+            />
           ) : (
             <EmptyState variant="no-match" title="No moves match." />
           )}

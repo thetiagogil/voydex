@@ -332,6 +332,7 @@ export const PokemonDetailShell = ({
           label: getVersionGroupShortName(versionGroup.versionGroup.name),
           learnsets,
           slug: versionGroup.versionGroup.slug,
+          versionGroupId: versionGroup.versionGroup.id,
         }),
       )}
       initialSlug={activeVersionGroup.slug}

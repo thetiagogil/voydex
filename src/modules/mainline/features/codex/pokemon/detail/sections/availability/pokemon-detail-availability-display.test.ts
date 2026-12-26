@@ -250,6 +250,75 @@ describe("getPokemonDetailWhereToFindRows ways", () => {
       expect(way?.saidByPlaces).toBe(true);
     }
   });
+
+  it("lets the region a Pokémon roams say its level and what sets it free", () => {
+    const [row] = getPokemonDetailWhereToFindRows({
+      availability: [
+        found(
+          { name: "Roaming Encounter", slug: "roaming_encounter" },
+          "Roams after the Burned Tower.",
+        ),
+      ],
+      encounters: [
+        met(
+          1,
+          place(1040, "Johto"),
+          way(36, "roaming", "Roaming"),
+          113,
+          [40, 40],
+          { condition: "Once you wake it in the Burned Tower" },
+        ),
+      ],
+      versionGroup: scope,
+    });
+
+    expect(row?.places).toEqual([
+      {
+        key: "place-1040",
+        label: "Johto",
+        ways: ["Roaming, Lv 40 (once you wake it in the Burned Tower)"],
+      },
+    ]);
+    expect(row?.ways).toEqual([
+      {
+        detail: null,
+        key: "Roaming Encounter:",
+        label: "Roaming Encounter",
+        noteBesidePlaces: null,
+        saidByPlaces: true,
+      },
+    ]);
+  });
+
+  it("keeps the note of a Pokémon that roams and is only caught where it settles", () => {
+    const note = "Roams Kalos, then settles at Sea Spirit's Den.";
+    const [row] = getPokemonDetailWhereToFindRows({
+      availability: [
+        found({ name: "Roaming Encounter", slug: "roaming_encounter" }, note),
+      ],
+      encounters: [
+        met(
+          1,
+          place(700, "Sea Spirit's Den"),
+          way(29, "special", "Special encounter"),
+          90,
+          [70, 70],
+        ),
+      ],
+      versionGroup: scope,
+    });
+
+    expect(row?.places).toHaveLength(1);
+    expect(row?.ways).toEqual([
+      {
+        detail: note,
+        key: `Roaming Encounter:${note}`,
+        label: "Roaming Encounter",
+        noteBesidePlaces: note,
+        saidByPlaces: false,
+      },
+    ]);
+  });
 });
 
 describe("getPokemonDetailCompactWhereToFindRows", () => {
