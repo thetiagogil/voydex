@@ -12,6 +12,10 @@ import {
   type PokemonDetailWhereToFindRow,
   type PokemonDetailWhereToFindWay,
 } from "@/modules/mainline/features/codex/pokemon/detail/sections/availability/pokemon-detail-availability-display";
+import {
+  type PokemonDetailWhereMapPokemon,
+  PokemonDetailWhereMapSheet,
+} from "@/modules/mainline/features/codex/pokemon/detail/sections/availability/pokemon-detail-where-map-sheet";
 import { GameCover } from "@/modules/reference/features/games/components/game-cover";
 import {
   DetailSectionCard,
@@ -47,6 +51,8 @@ type PokemonDetailAvailabilityCardProps = {
   }[];
   /* `row` on a phone, where the entry lists its sections as rows that open. */
   layout?: DetailSectionLayout;
+  /* Whose places a game's map shows, with its small picture. */
+  pokemon: PokemonDetailWhereMapPokemon;
   /* What it is read in, as in "Generation VIII". */
   scopeName: string;
 };
@@ -105,6 +111,23 @@ const ShowAllPlaces = ({
     </span>
   </TextLink>
 );
+
+/* A row's See on the map, when its games' map is drawn and a place of its is on it. */
+const WhereToFindMap = ({
+  pokemon,
+  row,
+}: {
+  pokemon: PokemonDetailWhereMapPokemon;
+  row: PokemonDetailWhereToFindSharedRow;
+}) =>
+  row.map ? (
+    <PokemonDetailWhereMapSheet
+      gameName={row.names.map((name) => name.label).join(" and ")}
+      map={row.map}
+      places={row.places}
+      pokemon={pokemon}
+    />
+  ) : null;
 
 /* How a Pokémon is met at a place, each way with its icon on its first line. */
 const PlaceWays = ({
@@ -219,8 +242,10 @@ const RowMissing = ({ row }: { row: PokemonDetailWhereToFindSharedRow }) => (
  * two across. A way keeps only this game's own note: its name says the rest.
  */
 const WideWhereToFindRow = ({
+  pokemon,
   row,
 }: {
+  pokemon: PokemonDetailWhereMapPokemon;
   row: PokemonDetailWhereToFindSharedRow;
 }) => {
   const { getPlaceProps, isCut, showAll, shown } = useShownPlaces(
@@ -260,6 +285,7 @@ const WideWhereToFindRow = ({
           </ul>
         ) : null}
         {isCut ? <ShowAllPlaces row={row} onShowAll={showAll} /> : null}
+        <WhereToFindMap pokemon={pokemon} row={row} />
       </dd>
     </div>
   );
@@ -270,8 +296,10 @@ const WideWhereToFindRow = ({
  * and the places across the card, so a place keeps to one line.
  */
 const CompactWhereToFindRow = ({
+  pokemon,
   row,
 }: {
+  pokemon: PokemonDetailWhereMapPokemon;
   row: PokemonDetailWhereToFindSharedRow;
 }) => {
   const { getPlaceProps, isCut, showAll, shown } = useShownPlaces(
@@ -322,6 +350,7 @@ const CompactWhereToFindRow = ({
           </ul>
         ) : null}
         {isCut ? <ShowAllPlaces row={row} onShowAll={showAll} /> : null}
+        <WhereToFindMap pokemon={pokemon} row={row} />
       </dd>
     </div>
   );
@@ -330,14 +359,15 @@ const CompactWhereToFindRow = ({
 /*
  * v3's Where to find, for the whole generation: one row per game of each
  * group with its box, or one for both when they read the same, then that
- * group's expansions. A computer names the games without it in one last
- * line. A phone (`compact`) leads with the group the entry is read in and
+ * group's expansions. A row whose games' map is drawn ends in See on the
+ * map. A computer names the games without it in one last line. A phone (`compact`) leads with the group the entry is read in and
  * folds the others.
  */
 export const PokemonDetailAvailabilityCard = ({
   compact = false,
   groups,
   layout,
+  pokemon,
   scopeName,
 }: PokemonDetailAvailabilityCardProps) => {
   const sharedGroups = groups
@@ -377,7 +407,7 @@ export const PokemonDetailAvailabilityCard = ({
             groups={foundGroups.map((rows) => ({
               key: rows[0]!.key,
               rows: rows.map((row) => (
-                <WideWhereToFindRow key={row.key} row={row} />
+                <WideWhereToFindRow key={row.key} pokemon={pokemon} row={row} />
               )),
             }))}
           />
@@ -405,7 +435,7 @@ export const PokemonDetailAvailabilityCard = ({
     list.map((group) => ({
       key: group.rows[0]!.key,
       rows: group.rows.map((row) => (
-        <CompactWhereToFindRow key={row.key} row={row} />
+        <CompactWhereToFindRow key={row.key} pokemon={pokemon} row={row} />
       )),
     }));
 

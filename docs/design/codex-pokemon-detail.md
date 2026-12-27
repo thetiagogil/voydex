@@ -152,7 +152,15 @@ colour only.
   icon before its words (`getWayIcon`). The games without the Pokémon
   are one last line, "Not in Sword or Shield" (once the generation records it
   somewhere, so a data gap never reads as the game lacking it). When only an
-  expansion has it, its games stay over it with "Not in the base game".
+  expansion has it, its games stay over it with "Not in the base game". A row
+  whose games' map is drawn ends in See on the map: a sheet headed by the
+  Pokémon's small picture and "Abra in Yellow" ("Abra in Red and Blue" for a
+  shared row), with the map, the Pokémon's places lit, and under it the
+  places by how it is met: each way once, in the ways' own order (walking,
+  water with its rods together, special ways, then what is given or bought),
+  with its icon, then its places as choice chips with the level and the
+  price (no count, the chips are the count). Picking a chip shows its place
+  in red and moves the map to it, and picking a lit place marks its chips.
 - In your Plays: with none, the title says so beside its Start a Play or Add
   to a Play, with no empty card.
 
