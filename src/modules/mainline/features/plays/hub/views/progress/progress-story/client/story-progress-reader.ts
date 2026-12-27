@@ -293,12 +293,13 @@ export const readMainlinePlayStoryProgress = async (
     ...milestones.map((milestone) => milestone.location_id),
   ]);
   const [locationsResult, placePokemon, subjects] = await Promise.all([
-    locationIds.length
+    /* A milestone's place too: its slug puts it on the map. */
+    pokemonLocationIds.length
       ? supabase
           .schema("reference")
           .from("locations")
-          .select("id, name")
-          .in("id", locationIds)
+          .select("id, name, slug")
+          .in("id", pokemonLocationIds)
       : { data: [], error: null },
     readStoryPlacePokemon(
       supabase,
@@ -335,6 +336,10 @@ export const readMainlinePlayStoryProgress = async (
     formTypeSlugs,
     milestones,
     placePokemon,
+    placeSlugs: (locationsResult.data ?? []).map((location) => [
+      location.id,
+      location.slug,
+    ]),
     snapshotEvents,
     steps: steps.map((step) => ({
       ...step,

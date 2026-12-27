@@ -14,6 +14,8 @@ const listWidths = {
    * stand exactly as wide as Overview's six across (a gap of 1rem).
    */
   half: "lg:grid-cols-[calc(50%-0.5rem)_minmax(0,1fr)]",
+  /* A map: it takes the room, beside a panel of a fixed width. */
+  map: "lg:grid-cols-[minmax(0,1fr)_22rem] xl:grid-cols-[minmax(0,1fr)_26rem]",
   /* A route of rows: a fixed width, the panel takes the rest. */
   route:
     "lg:grid-cols-[26rem_minmax(0,1fr)] xl:grid-cols-[30rem_minmax(0,1fr)]",

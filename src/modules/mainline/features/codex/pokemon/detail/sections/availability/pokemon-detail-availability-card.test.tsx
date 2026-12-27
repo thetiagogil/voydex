@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
+import { kantoMap } from "@/modules/reference/features/maps/data/kanto-map";
 import { Accordion } from "@/shared/components/ui/accordion";
 
 import { PokemonDetailAvailabilityCard } from "./pokemon-detail-availability-card";
@@ -16,8 +17,18 @@ const wild = {
 
 const places = (count: number) =>
   Array.from({ length: count }, (_, index) => ({
+    finds: [
+      {
+        facts: [`Lv ${index + 2}`],
+        key: "tall-grass:all",
+        name: "Tall grass",
+        order: 1,
+        slug: "tall-grass",
+      },
+    ],
     key: `place-${index + 1}`,
     label: `Route ${index + 1}`,
+    slug: `kanto-route-${index + 1}`,
     ways: [{ label: `Tall grass, Lv ${index + 2}`, slug: "tall-grass" }],
   }));
 
@@ -33,6 +44,7 @@ const row = (
   href: `/games/${label.toLowerCase().replaceAll(" ", "-")}`,
   key: `game-${label}`,
   label,
+  map: null,
   missingLabel: "Not in this game",
   places: [],
   ways: [wild],
@@ -61,6 +73,7 @@ const render = (
   renderToStaticMarkup(
     <PokemonDetailAvailabilityCard
       groups={[swsh, bdsp]}
+      pokemon={{ imageUrl: null, name: "Abra", typeSlug: "psychic" }}
       scopeName="Generation VIII"
       {...props}
     />,
@@ -168,6 +181,28 @@ describe("PokemonDetailAvailabilityCard", () => {
     );
   });
 
+  it("offers a game's map where it has one, named for a screen reader", () => {
+    for (const compact of [false, true]) {
+      const markup = render({
+        compact,
+        groups: [
+          {
+            isOpen: true,
+            rows: [
+              row("Yellow", { map: kantoMap, places: places(2) }),
+              row("Sword", { places: places(3) }),
+            ],
+          },
+        ],
+      });
+
+      expect(markup.match(/See on the map/g)).toHaveLength(1);
+      expect(markup.replace(/<[^>]+>/g, "")).toContain(
+        "See on the map where it is found in Yellow",
+      );
+    }
+  });
+
   it("says so when nothing is recorded", () => {
     for (const compact of [false, true]) {
       expect(
@@ -200,6 +235,7 @@ describe("PokemonDetailAvailabilityCard on a phone", () => {
     expect(shown).toContain('<span class="font-bold">Route 1</span>');
     expect(shown).toContain('<div class="divide-line divide-y"><dl');
     /* No line between Sword and Shield and The Isle of Armor: one block. */
+    expect(shown.match(/<dl /g)).toHaveLength(1);
     expect(shown).toMatch(
       /<dl class="py-4[^"]*">(?:(?!<\/dl>).)*>Shield<(?:(?!<\/dl>).)*>The Isle of Armor</,
     );
@@ -212,6 +248,7 @@ describe("PokemonDetailAvailabilityCard on a phone", () => {
           compact
           layout="row"
           groups={[swsh, bdsp]}
+          pokemon={{ imageUrl: null, name: "Abra", typeSlug: "psychic" }}
           scopeName="Generation VIII"
         />
       </Accordion>,

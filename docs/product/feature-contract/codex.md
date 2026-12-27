@@ -67,7 +67,15 @@ introduced in (a later `?form=` opens where that form can be found). It must:
   Gigantamax) join it only in the games that have their mechanic, reading
   where to find and learnsets from the form that reaches them; Where to find
   lists each game's places in story order under its ways, with how the
-  Pokémon is met there and at what level;
+  Pokémon is met there, at what level and for what price; a game whose
+  map is drawn (Red, Blue, Yellow and the Let's Go games on Kanto's, the
+  Johto games on Johto's with Kanto beside it, Ruby, Sapphire and Emerald on
+  Hoenn's) offers See on the map, which opens that map in a sheet with the
+  Pokémon's places lit and listed under it by how it is met, each one
+  showing its place on the map when picked (the map's switch between two
+  regions counts the lit places of each, and a place picked in the list
+  slides the map to its region); a place's tip on that map says how the
+  Pokémon is met there;
 - organize reference content as identity/context, overview, evolution/forms,
   selected-game availability, type matchups, learnset, and Pokédex placement;
 - show the evolution methods the open game has and no other: a method a
@@ -126,7 +134,9 @@ step (Pokémon / Pikachu / Generation VIII), a menu with each generation's
 games. Where to find leads with the game the entry is read in (its
 versions as one row when they read the same, each row's first two places
 with Show all), an expansion in the same block as its games and a thin
-line between blocks, and folds the generation's other games. Evolution
+line between blocks, and folds the generation's other games. A row whose
+games have a map ends in See on the map,
+which opens the map in a sheet from the bottom. Evolution
 reads across for two stages and down for three, past three branches the
 stage over all of them in one row on a wide screen, and on a narrow one
 a group for each generation they arrived in, each led by the stage again,
