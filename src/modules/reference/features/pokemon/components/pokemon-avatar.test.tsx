@@ -29,6 +29,13 @@ describe("PokemonAvatar", () => {
     expect(markup).toContain('alt=""');
   });
 
+  it("wears a colour given to it in place of its type's", () => {
+    expect(render({})).not.toContain("--side-yours");
+    expect(render({ colour: "var(--side-yours)" })).toContain(
+      "--t:var(--side-yours)",
+    );
+  });
+
   it("has no tip without a name: there is nothing to say", () => {
     expect(render({ name: "" })).not.toContain("tooltip-trigger");
   });
@@ -93,5 +100,22 @@ describe("PokemonAvatarTile", () => {
     expect(markup.match(/data-slot="tooltip-trigger"/g)).toHaveLength(1);
     expect(markup).toContain('<span class="sr-only">Comet </span>');
     expect(markup).toContain("Lv. 48");
+  });
+
+  it("can be switched off where a press does nothing", () => {
+    const render = (disabled?: boolean) =>
+      renderToStaticMarkup(
+        <PokemonAvatarTile
+          disabled={disabled}
+          imageUrl={null}
+          level={5}
+          name="Add Quaxly"
+          onClick={() => {}}
+          typeSlugs={["water"]}
+        />,
+      );
+
+    expect(render(true)).toMatch(/<button [^>]*disabled=""/);
+    expect(render()).not.toContain('disabled=""');
   });
 });

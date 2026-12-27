@@ -115,9 +115,25 @@ const waitsBeforeShowing = (page: Page, href: string) =>
     href,
   );
 
-/* Goes through every tab from the bar; none may have to wait. */
+/*
+ * Goes through every tab from the bar; none may have to wait. A computer
+ * opens Plans from the Planner menu, whose page file is fetched as the menu
+ * opens: the moment a person takes to pick.
+ */
 const switchTabsWithoutWaiting = async (page: Page) => {
   for (const tab of tabs) {
+    const menu = page
+      .getByRole("navigation", { name: "Main" })
+      .getByRole("button", { name: "Planner" });
+
+    if (tab === "/app/plans" && (await menu.isVisible())) {
+      await menu.click();
+      await expect(
+        page.getByRole("link", { name: /^Plans The teams/ }),
+      ).toBeVisible();
+      await page.waitForTimeout(500);
+    }
+
     expect(
       await waitsBeforeShowing(page, tab),
       `${tab} waited on the device`,

@@ -37,6 +37,7 @@ export const labels: CatalogueFamily = {
         "`neutral` white with a thin line",
         "meaning fills `ok`, `warn`, `calm`, `danger`, `gold`",
         "`tint` (a type's tint), `paper`. `sm` 24px, `md` 28px",
+        "`cell` 28px and as wide as its cell, for a figure in a grid",
         '`fill="white"` keeps a meaning\'s ink on a white pill',
       ],
       phone: "Same on a phone.",
@@ -111,7 +112,7 @@ export const labels: CatalogueFamily = {
       job: "An icon or letter on a round tile beside words",
       names: ["IconDisc"],
       options: [
-        "`quiet`, `band`, `count` (the inset grey with the counting blue, beside a figure) or `letter` (a letter in place of an icon)",
+        "`quiet`, `band`, `count` (the inset grey with the counting blue, beside a figure), `letter` (a letter in place of an icon) or `paper` (a short word on white, on the page's wall: the VS between two teams)",
         "`xs` 24, `sm` 32, `md` 36, `lg` 44, `xl` 48px",
       ],
       phone: "Same on a phone.",
@@ -149,6 +150,7 @@ export const labels: CatalogueFamily = {
       names: ["Meter"],
       options: [
         "Flat track, the fill in the given colour",
+        "`rest` the other end in a colour of its own, where two sides share the bar (a battle's chance)",
         "`glides` slides the fill to a new value (HP in a battle)",
       ],
       phone: "Same on a phone.",

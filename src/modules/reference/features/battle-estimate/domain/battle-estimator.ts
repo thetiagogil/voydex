@@ -55,6 +55,9 @@ const getPokemonKey = (pokemon: BattlePokemon) =>
     pokemon.moves
       .map((move) => `${move.slug ?? move.typeSlug}:${move.power}`)
       .join(","),
+    /* Only where they are set, so every other fight keeps its seed. */
+    ...(pokemon.ivs ? [`ivs:${JSON.stringify(pokemon.ivs)}`] : []),
+    ...(pokemon.evs ? [`evs:${JSON.stringify(pokemon.evs)}`] : []),
   ].join("/");
 
 const getSideKey = (side: BattleSide) =>
@@ -107,6 +110,13 @@ const STATUS_MARGIN = 0.1;
 
 /* A team battle over all its fights: your win chance and how many of yours faint. */
 type TeamAnswer = { chance: number; fainted: number; usesStatus: boolean };
+
+/*
+ * Who a side sends in as one of its own faints: a trainer of the game keeps
+ * its order, as the games' trainers do, and a player picks the best against
+ * what it faces, so two teams of players meet on even terms.
+ */
+export type NextPick = "best" | "order";
 
 /* It clearly wins more often, or at least as often without costing more Pokémon. */
 const isBetterTeam = (one: TeamAnswer, other: TeamAnswer) =>
@@ -210,7 +220,8 @@ export const createBattleEstimator = (
    * One team battle: their Pokémon come out in their order, yours starts
    * with your lead, and when one of yours faints you send the one with the
    * best chance against theirs, or among equals the one that takes the most
-   * off it, so one that can't touch it waits. HP and status carry over.
+   * off it, so one that can't touch it waits. With `theirsPick` "best" theirs
+   * chooses the same way against yours. HP and status carry over.
    * With `usesStatus`, a player's Pokémon uses its status moves against each
    * foe they leave it with more HP after.
    * Gives your side's score, and how many of yours fainted.
@@ -218,7 +229,7 @@ export const createBattleEstimator = (
   const playTeam = (
     yours: BattleSide[],
     theirs: BattleSide[],
-    usesStatus: boolean,
+    { theirsPick, usesStatus }: { theirsPick: NextPick; usesStatus: boolean },
     runIndex: number,
     random: Random,
     log: BattleEvent[] | null = null,
@@ -230,6 +241,7 @@ export const createBattleEstimator = (
       rules: getRules(runIndex),
     };
     const waiting = yours.map((_, index) => index).slice(1);
+    const theirWaiting = theirs.map((_, index) => index).slice(1);
     let theirIndex = 0;
     let yourIndex = 0;
     let your = toFighter(yours[0], runIndex, "your");
@@ -266,11 +278,7 @@ export const createBattleEstimator = (
       const theirFainted = their.hp <= 0;
       const yourFainted = your.hp <= 0;
 
-      if (theirFainted) {
-        theirIndex += 1;
-      }
-
-      if (theirFainted && theirIndex >= theirs.length) {
+      if (theirFainted && !theirWaiting.length) {
         return end(yourFainted && !waiting.length ? 0.5 : 1);
       }
 
@@ -279,21 +287,41 @@ export const createBattleEstimator = (
       }
 
       if (theirFainted) {
+        /* Against one of yours still standing, a player's side picks its answer too. */
+        const facing = yours[yourIndex];
+
+        theirIndex =
+          theirsPick === "best" && !yourFainted
+            ? theirWaiting.reduce((best, index) => {
+                const next = getAnswer(facing, theirs[index], usesStatus);
+                const kept = getAnswer(facing, theirs[best], usesStatus);
+
+                return next.chance < kept.chance ||
+                  (next.chance === kept.chance && next.hpLeft < kept.hpLeft)
+                  ? index
+                  : best;
+              })
+            : theirWaiting[0];
+        theirWaiting.splice(theirWaiting.indexOf(theirIndex), 1);
         their = toFighter(theirs[theirIndex], runIndex, "their");
       }
 
       if (yourFainted) {
         const facing = theirs[theirIndex];
 
-        yourIndex = waiting.reduce((best, index) => {
-          const next = getAnswer(yours[index], facing, usesStatus);
-          const kept = getAnswer(yours[best], facing, usesStatus);
+        /* When both fall at once and both may pick, neither sees the other's pick. */
+        yourIndex =
+          theirsPick === "best" && theirFainted
+            ? waiting[0]
+            : waiting.reduce((best, index) => {
+                const next = getAnswer(yours[index], facing, usesStatus);
+                const kept = getAnswer(yours[best], facing, usesStatus);
 
-          return next.chance > kept.chance ||
-            (next.chance === kept.chance && next.damage > kept.damage)
-            ? index
-            : best;
-        });
+                return next.chance > kept.chance ||
+                  (next.chance === kept.chance && next.damage > kept.damage)
+                  ? index
+                  : best;
+              });
         waiting.splice(waiting.indexOf(yourIndex), 1);
         your = toFighter(yours[yourIndex], runIndex, "your");
       }
@@ -427,9 +455,14 @@ export const createBattleEstimator = (
    * better one for you. Where their side is a player's too, both sides use
    * theirs, as neither gets to choose for the other.
    */
-  const getTeam = (yours: BattleSide[], theirs: BattleSide[]): TeamAnswer => {
+  const getTeam = (
+    yours: BattleSide[],
+    theirs: BattleSide[],
+    theirsPick: NextPick,
+  ): TeamAnswer => {
     const key = getTeamKey(yours, theirs);
-    const kept = teamByKey.get(key);
+    const keptKey = `${theirsPick}:${key}`;
+    const kept = teamByKey.get(keptKey);
 
     if (kept) {
       return kept;
@@ -439,7 +472,13 @@ export const createBattleEstimator = (
       let fainted = 0;
       let runs = 0;
       const chance = estimate(key, teamRuns, (run, random) => {
-        const fight = playTeam(yours, theirs, usesStatus, run, random);
+        const fight = playTeam(
+          yours,
+          theirs,
+          { theirsPick, usesStatus },
+          run,
+          random,
+        );
 
         fainted += fight.fainted;
         runs += 1;
@@ -461,7 +500,7 @@ export const createBattleEstimator = (
       best = isBetterTeam(withStatus, best) ? withStatus : best;
     }
 
-    teamByKey.set(key, best);
+    teamByKey.set(keptKey, best);
 
     return best;
   };
@@ -473,12 +512,13 @@ export const createBattleEstimator = (
   const team = (
     yours: BattleSide[],
     theirs: BattleSide[],
+    { theirsPick = "order" }: { theirsPick?: NextPick } = {},
   ): { chance: number; fainted: number } => {
     if (!yours.length || !theirs.length) {
       return { chance: yours.length ? 1 : 0, fainted: 0 };
     }
 
-    const { chance, fainted } = getTeam(yours, theirs);
+    const { chance, fainted } = getTeam(yours, theirs, theirsPick);
 
     return { chance, fainted };
   };
@@ -520,6 +560,7 @@ export const createBattleEstimator = (
     yours: BattleSide[],
     theirs: BattleSide[],
     seed: number,
+    { theirsPick = "order" }: { theirsPick?: NextPick } = {},
   ) =>
     replay(
       seed,
@@ -528,7 +569,10 @@ export const createBattleEstimator = (
         playTeam(
           yours,
           theirs,
-          getTeam(yours, theirs).usesStatus,
+          {
+            theirsPick,
+            usesStatus: getTeam(yours, theirs, theirsPick).usesStatus,
+          },
           run,
           random,
           log,

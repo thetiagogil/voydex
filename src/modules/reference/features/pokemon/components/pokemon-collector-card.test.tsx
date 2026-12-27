@@ -38,6 +38,13 @@ describe("PokemonCollectorCard", () => {
     expect(render()).toMatch(/^<article /);
   });
 
+  it("wears a colour given to it in place of its type's, its badges aside", () => {
+    const markup = render({ colour: "var(--side-theirs)" });
+
+    expect(markup).toMatch(/^<article [^>]*style="--t:var\(--side-theirs\)"/);
+    expect(readOf(markup)).toContain("Dragon");
+  });
+
   it("is a link with `href`", () => {
     expect(render({ href: "/app/plays/play?id=1" })).toMatch(
       /^<a [^>]*href="\/app\/plays\/play\?id=1"/,

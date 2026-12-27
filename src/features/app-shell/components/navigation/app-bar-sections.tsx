@@ -27,6 +27,7 @@ const viewIcons = {
   planner: appIcons.views.mainline.planner,
   plans: appIcons.views.mainline.plans,
   pokemon: appIcons.views.codex.pokemon,
+  simulator: appIcons.product.battle,
 } satisfies Record<BarMenuView["icon"], unknown>;
 
 /* The tour's name for each section it shows. */
@@ -93,7 +94,7 @@ const BarMenu = ({
 
 /*
  * The app bar's sections (v3 `.links`), inside the top bar's pill: Home,
- * Plays, Planner and Statistics are links; Collection and the Codex
+ * Plays and Statistics are links; Planner, Collection and the Codex
  * open a menu of their pages, so each of those is one step away. The current
  * one is a plain white pill in the selected ink; it swaps at once, never
  * fades.

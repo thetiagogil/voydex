@@ -909,6 +909,108 @@ describe("createBattleEstimator", () => {
       expect(uses.slice(1).every(({ failed }) => failed)).toBe(true);
     });
   });
+
+  it("counts the training someone sets, and the usual one where it's left out", () => {
+    const even = (training: Pick<BattlePokemon, "evs" | "ivs">) =>
+      pokemon({
+        baseStats: {
+          attack: 100,
+          defense: 100,
+          hp: 100,
+          specialAttack: 100,
+          specialDefense: 100,
+          speed: 100,
+        },
+        formSlug: "mew",
+        level: 50,
+        moves: [
+          move("Strength", {
+            category: "physical",
+            power: 80,
+            typeSlug: "normal",
+          }),
+        ],
+        types: ["psychic"],
+        ...training,
+      });
+    const estimator = createBattleEstimator(gameOf(4));
+    const plain = estimator.duel(player(even({})), boss(even({})));
+    const trained = estimator.duel(
+      player(even({ evs: { atk: 252, spe: 252 } })),
+      boss(even({})),
+    );
+    const poor = estimator.duel(
+      player(even({ ivs: { atk: 0, def: 0, hp: 0, spe: 0 } })),
+      boss(even({})),
+    );
+
+    expect(trained).toBeGreaterThan(plain + 0.2);
+    expect(poor).toBeLessThan(plain - 0.2);
+  });
+
+  it("meets two teams of players on even terms once both may pick their next", () => {
+    const one = (typeSlug: BattleMove["typeSlug"], speed: number) =>
+      player(
+        pokemon({
+          baseStats: {
+            attack: 80,
+            defense: 80,
+            hp: 80,
+            specialAttack: 80,
+            specialDefense: 80,
+            speed,
+          },
+          formSlug: typeSlug,
+          level: 50,
+          moves: [
+            move(`${typeSlug} hit`, {
+              category: "special",
+              power: 90,
+              typeSlug,
+            }),
+          ],
+          types: [typeSlug],
+        }),
+      );
+    const six = [
+      one("fire", 81),
+      one("water", 82),
+      one("grass", 83),
+      one("electric", 84),
+      one("rock", 85),
+      one("ice", 86),
+    ];
+    const turned = six.toReversed();
+    const estimator = createBattleEstimator(gameOf(4));
+    const bothPick = { theirsPick: "best" } as const;
+
+    /* Theirs in its order hands every later matchup to yours: a team beats itself. */
+    expect(estimator.team(six, six).chance).toBeGreaterThan(0.8);
+
+    const mirror = estimator.team(six, six, bothPick).chance;
+    /* Whichever side a team is on, the two answers are two halves of one. */
+    const swapped =
+      estimator.team(six, turned, bothPick).chance +
+      estimator.team(turned, six, bothPick).chance;
+
+    expect(mirror).toBeGreaterThan(0.25);
+    expect(mirror).toBeLessThan(0.75);
+    expect(swapped).toBeGreaterThan(0.8);
+    expect(swapped).toBeLessThan(1.2);
+
+    /* A battle to watch goes the way its chance says. */
+    const seeds = Array.from({ length: 60 }, (_, seed) => seed);
+    const watched =
+      seeds.reduce(
+        (total, seed) =>
+          total + estimator.replayTeam(six, turned, seed, bothPick).score,
+        0,
+      ) / seeds.length;
+
+    expect(
+      Math.abs(watched - estimator.team(six, turned, bothPick).chance),
+    ).toBeLessThan(0.25);
+  });
 });
 
 /*

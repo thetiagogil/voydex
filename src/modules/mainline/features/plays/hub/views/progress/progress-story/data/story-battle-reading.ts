@@ -18,6 +18,7 @@ import {
   isPokemonTypeSlug,
   type PokemonTypeSlug,
 } from "@/modules/reference/features/pokemon/domain/type-slugs";
+import type { NextPick } from "@/modules/reference/features/battle-estimate/domain/battle-estimator";
 import type { LegendaryRarity } from "@/modules/reference/features/pokemon/types";
 import type {
   BattleBoss,
@@ -231,6 +232,8 @@ export type StoryFight = {
   team: StoryFighter[];
   /* Their Pokémon, in the order they come out. */
   theirs: StoryFighter[];
+  /* "best" where their side picks its next as yours does (the Simulator). */
+  theirsPick?: NextPick;
   /* Your whole team in its order, for a fight one on one. */
   yours: StoryFighter[];
 };

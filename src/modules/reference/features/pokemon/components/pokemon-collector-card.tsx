@@ -9,7 +9,10 @@ import { PokemonShownName } from "@/modules/reference/features/pokemon/component
 import { PokemonTip } from "@/modules/reference/features/pokemon/components/pokemon-tip";
 import type { PokemonCardTip } from "@/modules/reference/features/pokemon/data/pokemon-tip-facts";
 import { PokemonTypeList } from "@/modules/reference/features/pokemon/components/pokemon-type-list";
-import { getPokemonTypeCssVariables } from "@/modules/reference/features/pokemon/components/pokemon-type-styles";
+import {
+  getPokemonTypeCssVariables,
+  type PokemonTypeCssVariables,
+} from "@/modules/reference/features/pokemon/components/pokemon-type-styles";
 import {
   isPokemonTypeSlug,
   type PokemonTypeSlug,
@@ -40,6 +43,11 @@ type PokemonCollectorCardProps = {
    */
   absent?: "missing" | "past" | "pending" | "unowned";
   className?: string;
+  /*
+   * A colour the whole card wears in place of its type's: its side's in a
+   * battle (`var(--side-theirs)`). Its type badges keep their own colours.
+   */
+  colour?: string;
   /*
    * In a Play's Pokédex: caught is the card of yours with the Poké Ball,
    * seen the same shape in white with the eye and nothing behind the art,
@@ -153,6 +161,7 @@ export const collectorCardGridClassName =
 export const PokemonCollectorCard = ({
   absent,
   className,
+  colour,
   count,
   detail,
   dexState,
@@ -175,9 +184,11 @@ export const PokemonCollectorCard = ({
   warning,
 }: PokemonCollectorCardProps) => {
   const primaryType = types.find((type) => isPokemonTypeSlug(type.slug));
-  const style = getPokemonTypeCssVariables(
-    (primaryType?.slug as PokemonTypeSlug | undefined) ?? null,
-  );
+  const style = colour
+    ? ({ "--t": colour } satisfies PokemonTypeCssVariables)
+    : getPokemonTypeCssVariables(
+        (primaryType?.slug as PokemonTypeSlug | undefined) ?? null,
+      );
   /* The top line's right end: the count, else the level (a team card). */
   const topRight = count || (level ? `Lv. ${level}` : null);
   /*
