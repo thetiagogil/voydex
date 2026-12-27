@@ -30,7 +30,7 @@ import {
 import { ListBand } from "@/shared/components/rows/list-filters";
 import { ResetListButton } from "@/shared/components/actions/reset-list-button";
 import { SearchControl } from "@/shared/components/fields/search-control";
-import { SegmentedControl } from "@/shared/components/choices/segmented-control";
+import { PageTabs } from "@/shared/components/page/page-tabs";
 import { SelectControl } from "@/shared/components/fields/select-control";
 
 /*
@@ -193,12 +193,10 @@ export const LibraryBrowser = ({
          * among the band's children can reach React unchecked and warn about
          * a missing key.
          */}
-        <SegmentedControl
+        <PageTabs
           ariaLabel="Library sections"
           {...tourTarget("library-tabs")}
           className="mt-5 max-md:mt-3"
-          phoneFit
-          variant="tabs"
           value={tab}
           options={[
             {

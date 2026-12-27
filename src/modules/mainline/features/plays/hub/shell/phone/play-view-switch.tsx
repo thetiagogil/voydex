@@ -10,7 +10,7 @@ import {
   getMainlinePlayProgressViews,
   getMainlinePlayTeamViews,
 } from "@/modules/mainline/features/plays/hub/shell/mainline-play-navigation-model";
-import { SegmentedControl } from "@/shared/components/choices/segmented-control";
+import { PageTabs } from "@/shared/components/page/page-tabs";
 
 type PlayViewSwitchProps = {
   collectiblesAvailable: boolean;
@@ -50,8 +50,7 @@ export const PlayViewTool = ({ children }: { children: ReactNode }) => {
 /*
  * Phones: Team and Progress each hold their views, switched at the top of
  * the page (the bottom bar has one tab for each), in the order their tabs'
- * menus list them from 768px: a quiet row of words on the band, so it takes
- * little of the screen, with room at its end for the open view's one tool
+ * menus list them from 768px: the same tabs, on the band, with room at its end for the open view's one tool
  * (`PlayViewTool`). Nothing on the other sections.
  */
 export const PlayViewSwitch = ({
@@ -82,23 +81,22 @@ export const PlayViewSwitch = ({
      * below (`PhonePinnedBar` `joined`), so the two read as one block.
      */
     <div className="bg-band -mx-(--page-gutter) -mt-4 flex min-w-0 items-center gap-2 px-(--page-gutter) py-2 md:hidden">
-      <SegmentedControl
+      <PageTabs
         ariaLabel={
           state.activeSection === "team" ? "Team views" : "Progress views"
         }
-        className="min-w-0"
+        className="flex-1"
         options={views}
         value={
-          (state.activeSection === "team"
+          state.activeSection === "team"
             ? state.activeTeamView
-            : state.activeProgressView) ?? ""
+            : state.activeProgressView
         }
-        variant="quiet-tabs"
         {...(state.activeSection === "progress"
           ? tourTarget("progress-views")
           : tourTarget("team-views"))}
       />
-      <div ref={slot?.setElement} className="ml-auto flex shrink-0" />
+      <div ref={slot?.setElement} className="flex shrink-0 empty:hidden" />
     </div>
   );
 };

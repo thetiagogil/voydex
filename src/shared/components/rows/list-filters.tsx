@@ -31,7 +31,7 @@ type ListFiltersProps = {
   phone: boolean;
   /*
    * Phones: what the pinned bar sits flush under. `band`: the page's band,
-   * which ends square for it (`PageBand` `pinnedBarBelow`), on a page whose
+   * which ends close above it (`PageBand` `pinnedBarBelow`), on a page whose
    * column steps 16px between its parts, as every list page's does. `joined`: a
    * Play's row of views, or its title bar. `page-top`: the red title bar,
    * on a page whose band has nothing to show. `section`: the same row under
@@ -118,7 +118,7 @@ type ListBandProps = {
 /*
  * A list page's band: its head, what switches its views, then its search
  * and filters (`ListFilters`). From 768px the round filter button in the
- * head folds them. On a phone the band holds the head alone and ends square,
+ * head folds them. On a phone the band holds the head alone and ends close,
  * so the pinned row under it reads as the same band and stays as the page
  * scrolls.
  */

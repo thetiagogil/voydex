@@ -15,7 +15,7 @@ describe("searchCatalogue", () => {
     ["a list's search", "search-control"],
     ["a text field", "input"],
     ["empty list", "empty-state"],
-    ["tabs", "segmented-control"],
+    ["tabs", "page-tabs"],
     ["toggle", "switch"],
     ["modal", "overlay-dialog"],
     ["a toast notification", "toaster"],
@@ -38,7 +38,7 @@ describe("searchCatalogue", () => {
 
   it("finds a component by an option", () => {
     expect(find("aria-pressed")).toContain("button");
-    expect(find("quiet-tabs")).toContain("segmented-control");
+    expect(find("phoneScroll")).toContain("segmented-control");
   });
 
   it("puts a part after the piece that draws it", () => {

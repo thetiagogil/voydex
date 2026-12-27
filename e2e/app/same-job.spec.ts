@@ -8,7 +8,7 @@ import { openAddPokemon, startPlay, uniquePlayName } from "../support/plays";
  * and label, found by its `data-control` (a trigger wrapping it renames its
  * `data-slot`), is measured as drawn and must stand
  * at its size's height and be a pill. Buttons are 28, 36 or 48px by their
- * size, chips and fields 36 or 48px, tags 28 or 36px, badges 24 or 28px,
+ * size, a page's tabs 36px, chips and fields 36 or 48px, tags 28 or 36px, badges 24 or 28px,
  * a link on its own line 36px;
  * the same on a phone, where a tap reaches past what is drawn. The
  * voydex-components skill lists the sizes. Any miss fails: there is no
@@ -40,6 +40,7 @@ const heights: Record<string, Record<string, number[]>> = {
   },
   "choice-chip": { lg: [48], md: [36] },
   "input-group": { default: [48], sm: [36], "sm-phone": [36, 48] },
+  "page-tab": { "": [36] },
   "select-trigger": { default: [48], sm: [36] },
   "tag-label": { lg: [36], md: [28] },
   "text-link": { inline: [], standalone: [36] },
@@ -412,6 +413,7 @@ const appPages = [
   "/app/plays",
   "/app/plans",
   "/app/planner?vg=rb",
+  "/app/simulator?version=red",
   "/app/library",
   "/app/library?tab=tags",
   "/app/library?tab=rules",

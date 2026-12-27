@@ -207,6 +207,15 @@ test.describe("The phone's frame", () => {
             width: 36,
           });
           expect(await findSmallTaps(page)).toEqual([]);
+          /* On the narrowest phone too, no tab runs into that button. */
+          const { height, width } = page.viewportSize()!;
+
+          await page.setViewportSize({ height, width: 320 });
+          const lastTab = (await tabs.getByRole("link").last().boundingBox())!;
+          const button = (await options.boundingBox())!;
+
+          expect(lastTab.x + lastTab.width).toBeLessThanOrEqual(button.x - 4);
+          await page.setViewportSize({ height, width });
         } else {
           await expect(options).toHaveCount(0);
         }

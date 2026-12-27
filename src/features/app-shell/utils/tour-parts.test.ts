@@ -46,6 +46,7 @@ const pageNotes: Record<string, readonly string[]> = {
   "/app/plays/play/team/analysis": ["play", "team-analysis"],
   "/app/plays/play/team/plan": ["play", "team-plan"],
   "/app/settings": ["settings"],
+  "/app/simulator": ["simulator"],
   "/app/statistics": ["statistics"],
   /* A list of links to pages that have their own. */
   "/app/you": [],

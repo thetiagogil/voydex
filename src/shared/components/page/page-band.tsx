@@ -18,7 +18,7 @@ type PageBandProps = {
   mark?: ReactNode;
   /*
    * The page's pinned row follows (`ListFilters`, on a phone), so the band
-   * ends square and close above it and the two read as one band.
+   * ends close above it and the two read as one band.
    */
   pinnedBarBelow?: boolean;
 };
@@ -27,8 +27,7 @@ type PageBandProps = {
  * The band that opens every page: the page's head and, on a list, its
  * toolbar, or a subject's hero, on the band's flat blue, edge to edge under
  * the red top bar. The site's pages open on the same band as the app's.
- * Its bottom corners are round, like everything else: a soft panel hanging
- * from the bar. It is a clear step deeper than the wall and has no dots, so
+ * It ends on a straight edge, as every full-width bar does. It is a clear step deeper than the wall and has no dots, so
  * the two read as two layers: the band on top, the dotted wall under it.
  * The band stays neutral so what the page shows (type-coloured cards,
  * covers) brings the colour. What follows the band sits on the wall.
@@ -58,12 +57,7 @@ export const PageBand = ({
       exit="band-carry"
       share="band-carry"
     >
-      <span
-        className={cn(
-          "bg-band pointer-events-none absolute inset-0 -z-1",
-          !pinnedBarBelow && "rounded-b-2xl",
-        )}
-      />
+      <span className="bg-band pointer-events-none absolute inset-0 -z-1" />
     </ViewTransition>
     {/*
      * The page's mark, if it has one: quiet enough to sit under anything.
@@ -80,10 +74,7 @@ export const PageBand = ({
       >
         <span
           aria-hidden
-          className={cn(
-            "pointer-events-none absolute inset-0 -z-1 overflow-hidden",
-            !pinnedBarBelow && "rounded-b-2xl",
-          )}
+          className="pointer-events-none absolute inset-0 -z-1 overflow-hidden"
         >
           <span className="text-calm absolute -top-24 -right-16 flex size-96 -rotate-12 opacity-6 max-sm:-top-16 max-sm:size-64">
             {mark}

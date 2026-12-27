@@ -9,7 +9,8 @@ import { cn } from "@/shared/utils/cn";
  * `quiet` is the inset grey, for cards and rows; `band` is white with the
  * calm blue, for a tile on the page's band; `count` is the inset grey with
  * the blue of every count, beside a figure (`StatTile`); `letter` holds
- * a letter in place of an icon. Sizes follow the row it sits in.
+ * a letter in place of an icon; `paper` a short word on white, standing on
+ * the page's wall. Sizes follow the row it sits in.
  */
 export const iconDiscVariants = cva(
   "grid shrink-0 place-items-center rounded-full",
@@ -28,6 +29,8 @@ export const iconDiscVariants = cva(
         quiet: "bg-surface-2 text-ink-2",
         /* A letter in place of an icon, such as a test account's initial. */
         letter: "bg-surface-2 text-ink-2 copy-strong",
+        /* A word on white where it stands on the page's wall: the VS between two teams. */
+        paper: "bg-surface text-ink copy-label bubble",
       },
     },
     defaultVariants: {

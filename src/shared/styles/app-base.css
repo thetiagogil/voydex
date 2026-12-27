@@ -283,7 +283,7 @@
    * pictures of it fill its box as it grows, so no gap opens while the two
    * blues blend. A band with no partner (the new page has none, as a Play's
    * Overview on a phone, or the old page had none) tucks back under the bar
-   * or drops from it, round corners kept.
+   * or drops from it.
    */
   ::view-transition-group(page-band) {
     z-index: 2;

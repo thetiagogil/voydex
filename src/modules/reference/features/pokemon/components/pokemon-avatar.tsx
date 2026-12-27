@@ -28,6 +28,7 @@ import { cn } from "@/shared/utils/cn";
 export const PokemonAvatar = ({
   art = "pokemon",
   className,
+  colour,
   decorative = false,
   detail,
   eager,
@@ -43,6 +44,11 @@ export const PokemonAvatar = ({
 }: {
   art?: "pokemon" | "portrait";
   className?: string;
+  /*
+   * A colour its disc wears in place of its type's: its side's in a battle
+   * (`var(--side-yours)`), where which team it is on matters more.
+   */
+  colour?: string;
   decorative?: boolean;
   /* The quiet words beside its name in the tip: "Lv. 48", "#006". */
   detail?: string | null;
@@ -80,6 +86,7 @@ export const PokemonAvatar = ({
       data-no-pokemon-tip={art === "portrait" ? "trainer" : noTip}
       art={art}
       className={className}
+      colour={colour}
       eager={eager}
       ground={ground}
       imageUrl={imageUrl}
@@ -104,12 +111,14 @@ export const PokemonAvatar = ({
  * A small Pokémon you can open, its level under it: a team at a glance on a
  * phone (Overview's team). Six across a 320px phone it is 42px wide: its tap
  * reaches 4px round it, into the gap, so it is at least 44px. The button
- * opens the Pokémon's tip, so a keyboard gets it too.
+ * opens the Pokémon's tip, so a keyboard gets it too. `disabled` fades it
+ * where a press can't do anything (a team that is full).
  */
 const avatarReachClassName =
   "relative max-md:after:absolute max-md:after:-inset-1 max-md:after:content-['']";
 
 export const PokemonAvatarTile = ({
+  disabled = false,
   imageUrl,
   level,
   name,
@@ -117,6 +126,7 @@ export const PokemonAvatarTile = ({
   tipName,
   typeSlugs,
 }: {
+  disabled?: boolean;
   imageUrl: string | null;
   level: number | null;
   /* What the button is read as: on a team, its nickname. */
@@ -135,9 +145,10 @@ export const PokemonAvatarTile = ({
       trigger={
         <button
           type="button"
+          disabled={disabled}
           onClick={onClick}
           className={cn(
-            "focus-ring flex w-full min-w-0 flex-col items-center gap-1 rounded-2xl",
+            "focus-ring flex w-full min-w-0 flex-col items-center gap-1 rounded-2xl disabled:opacity-50",
             avatarReachClassName,
           )}
         >
