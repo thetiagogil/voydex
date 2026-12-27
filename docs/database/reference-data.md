@@ -659,9 +659,11 @@ sources remain authoritative for game-specific mechanics and availability.
   tool, or on the badge where the move needs one. Swarms, the radio and the
   like count from when they can first happen. A row can also name a place, a
   species or a lowest level: a place across water, the upper floors of
-  Mt. Coronet, and in Sword / Shield each raid star, the highest level each
-  badge lets you catch, and the Pokémon only in dens on the water. Raid stars
-  are read from the encounter's lowest level (15, 25, 35, 45 and 55).
+  Mt. Coronet, each roaming Pokémon on the step that sets it free (its place
+  is a whole region, so an expansion's has its own row), and in Sword / Shield
+  each raid star, the highest level each badge lets you catch, and the Pokémon
+  only in dens on the water. Raid stars are read from the encounter's lowest
+  level (15, 25, 35, 45 and 55).
 - The Story pattern, for every game as its review reaches it (Red / Blue
   first, then Yellow; `610_story_pattern.sql` holds every game with a roadmap
   to it):

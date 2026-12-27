@@ -40,4 +40,8 @@ INSERT INTO tracking.mainline_encounter_unlocks (
   -- Uxie, Lake Acuity, step 97: back at its lake after the Spear Pillar
   (21, NULL, 272, 480, 1, 97),
   -- Azelf, Lake Valor, step 97: back at its lake after the Spear Pillar
-  (21, NULL, 273, 482, 1, 97);
+  (21, NULL, 273, 482, 1, 97),
+  -- Roaming Mesprit, step 97: home in Verity Cavern after the Spear Pillar
+  (21, 36, NULL, 481, 1, 97),
+  -- Roaming Cresselia, step 106: Fullmoon Island, with the National Pokedex
+  (21, 36, NULL, 488, 1, 106);

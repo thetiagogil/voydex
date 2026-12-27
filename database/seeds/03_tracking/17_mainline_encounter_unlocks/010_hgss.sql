@@ -34,4 +34,12 @@ INSERT INTO tracking.mainline_encounter_unlocks (
   -- Super Rod, step 127: Route 12
   (10, 33, NULL, NULL, 1, 127),
   -- National Park, step 94: the Bug-Catching Contest's later bugs, with the National Pokedex
-  (10, NULL, 100, NULL, 26, 94);
+  (10, NULL, 100, NULL, 26, 94),
+  -- Roaming Raikou, step 38: it wakes in the Burned Tower
+  (10, 36, NULL, 243, 1, 38),
+  -- Roaming Entei, step 38: it wakes in the Burned Tower
+  (10, 36, NULL, 244, 1, 38),
+  -- Roaming Latias, step 115: Steven stops you in Vermilion City
+  (10, 36, NULL, 380, 1, 115),
+  -- Roaming Latios, step 115: Steven stops you in Vermilion City
+  (10, 36, NULL, 381, 1, 115);
