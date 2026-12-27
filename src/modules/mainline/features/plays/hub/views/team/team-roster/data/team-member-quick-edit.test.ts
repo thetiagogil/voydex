@@ -9,7 +9,7 @@ import {
   describeQuickEdit,
   getQuickEditBase,
   isQuickEditChange,
-  isTypedQuickEditField,
+  isTypedQuickEdit,
   withQuickEdit,
   type QuickEditValue,
 } from "./team-member-quick-edit";
@@ -23,7 +23,7 @@ const saved: TeamMemberEditorValues = {
   isShiny: false,
   level: "48",
   metLevel: "",
-  metLocation: "",
+  metLocation: ["", ""],
   moveIds: ["1", "2", "", ""],
   natureId: "",
   nickname: "Buddy",
@@ -106,16 +106,40 @@ describe("isQuickEditChange", () => {
     expect(isQuickEditChange(saved, "nickname", " Buddy ")).toBe(false);
     expect(isQuickEditChange(saved, "nickname", "Bud")).toBe(true);
   });
+
+  it("reads a met place by its place and its typed name", () => {
+    const typed = {
+      ...saved,
+      metLocation: ["", "Route 1"] as [string, string],
+    };
+
+    expect(isQuickEditChange(typed, "metLocation", ["", " Route 1 "])).toBe(
+      false,
+    );
+    expect(isQuickEditChange(typed, "metLocation", ["", "Route 2"])).toBe(true);
+    expect(isQuickEditChange(typed, "metLocation", ["88", ""])).toBe(true);
+  });
 });
 
-describe("isTypedQuickEditField", () => {
+describe("isTypedQuickEdit", () => {
   it("waits for typed fields and saves picks at once", () => {
-    expect(isTypedQuickEditField("nickname")).toBe(true);
-    expect(isTypedQuickEditField("level")).toBe(true);
-    expect(isTypedQuickEditField("notes")).toBe(true);
-    expect(isTypedQuickEditField("heldItemId")).toBe(false);
-    expect(isTypedQuickEditField("isShiny")).toBe(false);
-    expect(isTypedQuickEditField("moveIds")).toBe(false);
+    expect(isTypedQuickEdit("nickname", "", "B")).toBe(true);
+    expect(isTypedQuickEdit("level", "4", "40")).toBe(true);
+    expect(isTypedQuickEdit("notes", "", "Fast")).toBe(true);
+    expect(isTypedQuickEdit("heldItemId", "", "249")).toBe(false);
+    expect(isTypedQuickEdit("isShiny", false, true)).toBe(false);
+    expect(
+      isTypedQuickEdit("moveIds", ["", "", "", ""], ["52", "", "", ""]),
+    ).toBe(false);
+  });
+
+  it("waits while a met place is typed, and saves one picked or taken off at once", () => {
+    expect(isTypedQuickEdit("metLocation", ["", ""], ["", "Pok"])).toBe(true);
+    expect(isTypedQuickEdit("metLocation", ["", "Pok"], ["", ""])).toBe(true);
+    expect(isTypedQuickEdit("metLocation", ["", "Pok"], ["88", ""])).toBe(
+      false,
+    );
+    expect(isTypedQuickEdit("metLocation", ["88", ""], ["", ""])).toBe(false);
   });
 });
 

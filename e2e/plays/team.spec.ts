@@ -174,10 +174,19 @@ test.describe("Team", () => {
     ).toBeVisible();
     await expectAccessible(page);
 
-    /* What Edit records can be recorded as you add it. */
-    await details
-      .getByRole("textbox", { name: "Met location" })
-      .fill("Route 1");
+    /*
+     * What Edit records can be recorded as you add it. Where it was met is
+     * picked from Red's places, the ones that have Pidgey first.
+     */
+    const met = details.getByRole("combobox", { name: "Met location" });
+
+    await met.click();
+    await expect(
+      page.getByRole("option", { name: /^Route 1(?!\d)/ }),
+    ).toContainText(/Tall grass, Lv\. \d/);
+    await page.getByRole("combobox", { name: "Search places" }).fill("route 1");
+    await page.getByRole("option", { name: /^Route 1(?!\d)/ }).click();
+    await expect(met).toContainText("Route 1");
     await details.getByRole("textbox", { name: "Notes" }).fill("First catch");
     await expect(nickname).toHaveValue("Gale");
 
@@ -192,8 +201,8 @@ test.describe("Team", () => {
       page.getByRole("combobox", { name: "Move 1: Gust" }),
     ).toBeVisible();
     await expect(
-      page.getByRole("textbox", { name: "Met location" }),
-    ).toHaveValue("Route 1");
+      page.getByRole("combobox", { name: "Met location" }),
+    ).toContainText("Route 1");
     await expect(page.getByRole("textbox", { name: "Notes" })).toHaveValue(
       "First catch",
     );
@@ -444,7 +453,7 @@ test.describe("Team", () => {
     await expect(save).toBeEnabled();
     /* The details sit together: build, items and where it was met. */
     await expect(
-      editor.getByRole("textbox", { name: "Met location" }),
+      editor.getByRole("combobox", { name: "Met location" }),
     ).toBeVisible();
     await expect(
       editor.getByRole("combobox", { name: "Poké Ball" }),
@@ -465,6 +474,41 @@ test.describe("Team", () => {
     await expect(
       page.getByRole("button", { name: "Edit Squirty" }),
     ).toBeFocused();
+  });
+
+  test("types where it was met when the game's places don't have it", async ({
+    page,
+  }) => {
+    await openEditor(page, "Squirtle");
+    let editor = page.getByRole("dialog", { name: "Squirtle" });
+    const met = () => editor.getByRole("combobox", { name: "Met location" });
+    const typed = () => editor.getByRole("textbox", { name: "Place name" });
+
+    /* A place typed by hand has a field of its own, only once it is asked for. */
+    await expect(typed()).toHaveCount(0);
+    await met().click();
+    await page.getByRole("option", { name: /^Somewhere else/ }).click();
+    await typed().fill("Poké Transfer");
+    await expectAccessible(page);
+
+    const saved = waitForAction(page);
+    await editor.getByRole("button", { name: "Save", exact: true }).click();
+    await saved;
+    await expect(page.getByText("Squirtle saved")).toBeVisible(forTheAnswer);
+
+    await openEditor(page, "Squirtle");
+    editor = page.getByRole("dialog", { name: "Squirtle" });
+    await expect(met()).toContainText("Somewhere else");
+    await expect(typed()).toHaveValue("Poké Transfer");
+
+    /* A place picked from the list takes the typed one's place. */
+    await met().click();
+    await page.getByRole("combobox", { name: "Search places" }).fill("pallet");
+    await page.getByRole("option", { name: /^Pallet Town/ }).click();
+    await expect(typed()).toHaveCount(0);
+    await editor.getByRole("button", { name: "Review 1 change" }).click();
+    await expect(editor.getByText("Poké Transfer")).toBeVisible();
+    await expect(editor.getByText("Pallet Town").last()).toBeVisible();
   });
 
   test("shows the reserve as its Pokémon and one add card, which a drag can land on", async ({

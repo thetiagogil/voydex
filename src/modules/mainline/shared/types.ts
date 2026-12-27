@@ -1,4 +1,5 @@
 import type { TeamStripMember } from "@/modules/mainline/shared/components/team-strip";
+import type { MetLocationValue } from "@/modules/mainline/shared/utils/met-place";
 import type { MemberBattleForm } from "@/modules/reference/features/pokemon/data/battle-mechanics";
 
 /*
@@ -82,7 +83,7 @@ export type PokemonFieldValues = {
   isShiny: boolean;
   level: string;
   metLevel: string;
-  metLocation: string;
+  metLocation: MetLocationValue;
   /* Always four slots; an empty slot is "". */
   moveIds: [string, string, string, string];
   natureId: string;

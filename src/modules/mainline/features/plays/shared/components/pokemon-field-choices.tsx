@@ -2,6 +2,7 @@ import type { MainlinePlayTeamMember } from "@/modules/mainline/features/plays/s
 import type { TeamMemberEditorOptions } from "@/modules/mainline/features/plays/shared/utils/team-member-editor-model";
 import { toItemOptions } from "@/modules/mainline/shared/components/item-options";
 import { toMoveSlotOptions } from "@/modules/mainline/shared/components/move-slot-select";
+import { toMetPlaceOptions } from "@/modules/mainline/shared/utils/met-place";
 import type { PokemonFieldChoices } from "@/modules/mainline/shared/components/pokemon-fields";
 import { getItemImageUrl } from "@/modules/reference/features/items/data/item-images";
 import { getShownMoveFigures } from "@/modules/reference/features/moves/domain/move-facts";
@@ -37,7 +38,7 @@ const keptItem = (
 /*
  * What a Play's game offers a Pokémon, as its sheet's lists: for one you
  * add, and for one of yours (`member`, in the game `versionGroupId`), whose own
- * item, ball and moves stay in them.
+ * item, ball, moves and met place stay in them.
  */
 export const toPokemonFieldChoices = (
   options: TeamMemberEditorOptions,
@@ -87,6 +88,10 @@ export const toPokemonFieldChoices = (
   ],
   movesOnDevice: options.movesOnDevice,
   natures: toNatureOptions(options.natures),
+  metPlaces: toMetPlaceOptions(
+    options.places,
+    member && { id: member.met_location_id, name: member.met_location_name },
+  ),
   teraTypes: options.teraTypes.map((teraType) => ({
     label: teraType.name,
     value: String(teraType.id),
