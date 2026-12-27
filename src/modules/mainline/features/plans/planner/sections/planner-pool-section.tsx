@@ -328,7 +328,7 @@ export const PlannerPoolSection = ({
                 return (
                   <li
                     key={pokemon.formId}
-                    className="relative h-full min-w-0 transition-transform duration-150 hover:-translate-y-0.75 motion-reduce:transition-none"
+                    className="relative h-full min-w-0 transition-transform duration-150 motion-safe:hover:-translate-y-0.75 motion-reduce:transition-none"
                   >
                     <PokemonTip
                       pokemon={
@@ -363,7 +363,7 @@ export const PlannerPoolSection = ({
                             picked={slot !== undefined}
                             className={cn(
                               /* The whole tile lifts, carrying its marks. */
-                              "hover:translate-y-0",
+                              "motion-safe:hover:translate-y-0",
                               replacingId === pokemon.formId &&
                                 "outline-action outline-3 outline-offset-2 outline-solid",
                             )}
