@@ -243,6 +243,35 @@ describe("RegionMap", () => {
     });
   });
 
+  it("gives a short road between two towns a spot of its own to tap", () => {
+    const close: RegionMapData = {
+      ...map,
+      places: {
+        east: { at: [5.9, 5], kind: "town", name: "East" },
+        lane: {
+          kind: "route",
+          name: "Lane",
+          roads: [
+            [
+              [5, 5],
+              [5.9, 5],
+            ],
+          ],
+        },
+        "route-1": map.places["route-1"],
+        town: map.places.town,
+        west: { at: [5, 5], kind: "town", name: "West" },
+      },
+    };
+    const html = render({ map: close }, [
+      { name: "Lane", slug: "lane", walked: false },
+      { name: "Route 1", slug: "route-1", walked: false },
+    ]);
+
+    expect(html).toContain('data-map-road-spot="lane"');
+    expect(html).not.toContain('data-map-road-spot="route-1"');
+  });
+
   it("keeps a place with a tip a button", () => {
     const markup = render({}, [
       { ...places[0], tip: <b>About the town</b> },
