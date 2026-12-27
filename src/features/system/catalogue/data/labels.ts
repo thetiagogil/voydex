@@ -101,7 +101,7 @@ export const labels: CatalogueFamily = {
       names: ["AppIcon"],
       options: [
         "`sm` 14, `md` 16, `lg` 20, `xl` 24",
-        "icons only from `appIcons`, Voydex's own shapes for game ideas (`game-icons.tsx`)",
+        "icons only from `appIcons`, Voydex's own shapes for game ideas (`game-icons.tsx`) and ways of catching (`way-icons.tsx`)",
       ],
       phone: "Same on a phone.",
       never: ["An icon imported straight from the icon set"],

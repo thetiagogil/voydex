@@ -18,6 +18,7 @@ import {
   type DetailSectionLayout,
 } from "@/shared/components/surfaces/detail-section-card";
 import { FoldSection } from "@/shared/components/surfaces/fold";
+import { AppIcon, getWayIcon } from "@/shared/components/labels/app-icon";
 import { TextLink } from "@/shared/components/actions/text-link";
 import { cn } from "@/shared/utils/cn";
 import { FactRow } from "@/shared/components/surfaces/fact-row";
@@ -103,6 +104,26 @@ const ShowAllPlaces = ({
       in {row.names.map((name) => name.label).join(" and ")}
     </span>
   </TextLink>
+);
+
+/* How a Pokémon is met at a place, each way with its icon on its first line. */
+const PlaceWays = ({
+  ways,
+}: {
+  ways: PokemonDetailWhereToFindPlace["ways"];
+}) => (
+  <FactRow
+    divide="line"
+    className="text-ink-2"
+    facts={ways.map((way) => (
+      <span key={way.label} className="flex items-start gap-1.5 leading-5">
+        <span className="flex h-lh shrink-0 items-center">
+          <AppIcon icon={getWayIcon(way.slug)} size="sm" />
+        </span>
+        {way.label}
+      </span>
+    ))}
+  />
 );
 
 /* The boxes of the games a row speaks for; an expansion has none. */
@@ -232,11 +253,7 @@ const WideWhereToFindRow = ({
                   className={cn("text-13 min-w-0 leading-snug", className)}
                 >
                   <span className="block font-bold">{place.label}</span>
-                  <FactRow
-                    divide="line"
-                    className="text-ink-2"
-                    facts={place.ways}
-                  />
+                  <PlaceWays ways={place.ways} />
                 </li>
               );
             })}
@@ -296,12 +313,7 @@ const CompactWhereToFindRow = ({
                       <span key="place" className="font-bold">
                         {place.label}
                       </span>,
-                      <FactRow
-                        key="ways"
-                        divide="line"
-                        className="text-ink-2"
-                        facts={place.ways}
-                      />,
+                      <PlaceWays key="ways" ways={place.ways} />,
                     ]}
                   />
                 </li>
