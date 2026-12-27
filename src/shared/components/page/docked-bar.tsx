@@ -34,7 +34,8 @@ const DOCKED_BAR_HEIGHT = "76px";
 /*
  * A page's band, condensed: once the band scrolls away, a slim bar slides
  * down and docks to the top edge, full width on the band's colour, with the
- * picture, the page's name and its own controls in the page column. A
+ * picture, the page's name and its own controls in the page column. A thin
+ * line marks its foot, from edge to edge. A
  * Play's head, a Pokémon's entry and the Team Planner use it.
  */
 export const DockedBar = ({
@@ -122,7 +123,7 @@ export const DockedBar = ({
             : "invisible -translate-y-[calc(100%+16px)] opacity-0",
         )}
       >
-        <div className="bg-band shadow-float">
+        <div className="bg-band border-dash border-b">
           <div className="page-column flex min-h-16 min-w-0 items-center gap-3 py-2">
             {picture ? (
               <span className="flex shrink-0 max-sm:hidden">{picture}</span>

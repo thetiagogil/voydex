@@ -22,10 +22,11 @@ export const page: CatalogueFamily = {
       names: ["PageBand"],
       options: [
         "`fill` for a whole-page band",
+        "a straight foot, from edge to edge",
         "a faint mark at its right edge where it says something",
       ],
       phone:
-        "Less room under the head, and a smaller mark, below 640px. `pinnedBarBelow` ends it square and close above a phone's pinned row.",
+        "Less room under the head, and a smaller mark, below 640px. `pinnedBarBelow` ends it close above a phone's pinned row.",
       never: ["A coloured strip typed by hand"],
     },
     {
@@ -102,15 +103,32 @@ export const page: CatalogueFamily = {
       never: ["A hand-built bar link"],
     },
     {
+      id: "page-tabs",
+      job: "A page's tabs, in every place they show",
+      also: ["tabs", "switch views", "section index"],
+      names: ["PageTabs", "PageTab", "PageTabMenu"],
+      options: [
+        "`PageTabs` a row of links that switches what the whole page shows (Library, Collection, a Play's views on a phone), each with a `count` if it has one",
+        "`PageTab` one tab in a row its part draws: a page, or a part of this page (`#moves`, a Pokémon entry's index). `inMenuBar` in a `NavigationMenuBar`",
+        "`PageTabMenu` a tab that opens a menu of its views (a Play's Team)",
+        "36px white pills, the current one solid blue",
+      ],
+      phone:
+        "The same pill, its tap reaching 44px. `PageTabs` shares the row below 768px and drops the counts at 380px and under.",
+      never: [
+        "A `SegmentedControl`, a `BarLink` or a look of their own for a page's tabs",
+      ],
+    },
+    {
       id: "bar-link",
       level: "special",
-      job: "A link in a bar of sections (top bar, Codex menu trigger, a Pokémon entry's index)",
+      job: "A section in the red top bar (a link, the Codex menu's trigger)",
       names: ["BarLink", "BarMenuTrigger"],
       use: "`BarLink`, `BarMenuTrigger` (`bar-link.tsx`)",
       options: ["36px, the current one a white pill"],
       phone:
         "Computers and tablets only, tighter between 768px and 1024px. The phone's bars have their own pieces.",
-      never: ["A link drawn on a bar by hand"],
+      never: ["A link drawn on a bar by hand", "a page's tabs (`PageTabs`)"],
     },
     {
       id: "bottom-tab-bar",
@@ -157,7 +175,11 @@ export const page: CatalogueFamily = {
       level: "special",
       job: "A bar that docks when the band scrolls away",
       names: ["DockedBar"],
-      options: ["Holds its room in a CSS property"],
+      options: [
+        "The band's blue, a thin line at its foot from edge to edge",
+        "Holds its room in a CSS property",
+        "Its tabs are `PageTab`",
+      ],
       phone:
         "Docks under the red title bar below 768px, or not at all with `onPhones={false}`. The picture and the name hide below 640px, leaving the controls.",
       never: ["A sticky bar by hand"],

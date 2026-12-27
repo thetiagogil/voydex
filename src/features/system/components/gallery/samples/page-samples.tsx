@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+import { Link } from "@/shared/components/actions/link";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { SelectControl } from "@/shared/components/fields/select-control";
 import { BarLink, BarMenuTrigger } from "@/shared/components/page/bar-link";
@@ -17,6 +18,11 @@ import {
 } from "@/shared/components/page/needs-internet";
 import { PageHeadToolProvider } from "@/shared/components/page/page-head-tool";
 import { PageHeader } from "@/shared/components/page/page-header";
+import {
+  PageTab,
+  PageTabMenu,
+  PageTabs,
+} from "@/shared/components/page/page-tabs";
 import { PageTrail } from "@/shared/components/page/page-trail";
 import { SectionHead } from "@/shared/components/page/section-head";
 import { SideNavLink } from "@/shared/components/page/side-nav-link";
@@ -169,6 +175,55 @@ const PageTrailSample = () => {
     </>
   );
 };
+
+const tabHref = toPieceHref("page-tabs");
+
+const PageTabsSample = () => (
+  <>
+    <Specimen
+      label="PageTabs"
+      note="Under a page's title, or at the top of a phone's page"
+      ground="band"
+    >
+      <PageTabs
+        ariaLabel="Library sections"
+        options={[
+          { count: 24, href: tabHref, label: "Rules", value: "rules" },
+          { count: 6, href: tabHref, label: "Presets", value: "presets" },
+          { count: 3, href: tabHref, label: "Tags", value: "tags" },
+        ]}
+        value="rules"
+      />
+    </Specimen>
+    <Specimen
+      label="PageTab and PageTabMenu"
+      note="A Play's tabs, some with a menu of their views"
+      ground="band"
+    >
+      <NavigationMenuBar aria-label="Play sections" className="flex-none">
+        <NavigationMenuItem>
+          <PageTab inMenuBar current href={tabHref}>
+            Overview
+          </PageTab>
+        </NavigationMenuItem>
+        <NavigationMenuItem>
+          <PageTabMenu current={false}>Team</PageTabMenu>
+          <NavigationMenuOptionsPanel>
+            <NavigationMenuOption
+              active={false}
+              description="Manage the team recorded in this Play."
+              leading={
+                <AppIcon icon={appIcons.views.mainline.team} size="md" />
+              }
+              render={<Link href={tabHref} />}
+              title="Roster"
+            />
+          </NavigationMenuOptionsPanel>
+        </NavigationMenuItem>
+      </NavigationMenuBar>
+    </Specimen>
+  </>
+);
 
 const NavigationMenuSample = () => (
   <Specimen
@@ -357,6 +412,7 @@ export const pageSamples: GallerySamples = {
   "needs-internet": { phoneHeight: 320, Sample: NeedsInternetSample },
   "page-head-tool": { Sample: PageHeadToolSample },
   "page-header": { Sample: PageHeaderSample },
+  "page-tabs": { phoneHeight: 480, Sample: PageTabsSample },
   "page-trail": { phoneHeight: 480, Sample: PageTrailSample },
   "section-head": { Sample: SectionHeadSample },
   "side-nav-link": { Cover: SideNavLinkCover, Sample: SideNavLinkSample },

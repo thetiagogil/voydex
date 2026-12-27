@@ -4,7 +4,6 @@ import type { ReactNode } from "react";
 
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { LogoMark } from "@/shared/components/labels/logo-mark";
-import { BarLink } from "@/shared/components/page/bar-link";
 import {
   BottomTab,
   BottomTabBar,
@@ -14,6 +13,7 @@ import { LoadingBandRoom } from "@/shared/components/page/loading-band-room";
 import { PageBand } from "@/shared/components/page/page-band";
 import { PageHeader } from "@/shared/components/page/page-header";
 import { PageLoadingState } from "@/shared/components/page/page-loading-state";
+import { PageTab } from "@/shared/components/page/page-tabs";
 import { PhonePinnedBar } from "@/shared/components/page/phone-pinned-bar";
 import {
   PhoneBarButton,
@@ -60,7 +60,7 @@ const PageCover = ({
 
 const PageBandCover = () => (
   <PageCover>
-    <div className="bg-band rounded-b-2xl px-4 pb-6">
+    <div className="bg-band px-4 pb-6">
       <PageHeader
         title="Plays"
         description="Every playthrough you keep here."
@@ -98,7 +98,7 @@ const PageBandSample = () => (
 const PageLoadingStateCover = () => (
   <Specimen label="Cover" className="items-stretch p-0">
     <div className="bg-bg flex h-50 w-full flex-col">
-      <div className="bg-band h-20 rounded-b-2xl" />
+      <div className="bg-band h-20" />
       <div className="grid grow place-items-center">
         <Spinner aria-label="Loading" className="text-progress size-7" />
       </div>
@@ -122,7 +122,7 @@ const PageLoadingStateSample = () => (
 
 const LoadingBandRoomCover = () => (
   <PageCover>
-    <div className="bg-band h-20 rounded-b-2xl" />
+    <div className="bg-band h-20" />
   </PageCover>
 );
 
@@ -135,14 +135,14 @@ const LoadingBandRoomSample = () => (
 );
 
 const dockLinks = ["Stats", "Moves", "Evolutions"].map((name, index) => (
-  <BarLink key={name} current={index === 1} href={toPieceHref("docked-bar")}>
+  <PageTab key={name} current={index === 1} href={toPieceHref("docked-bar")}>
     {name}
-  </BarLink>
+  </PageTab>
 ));
 
 const DockedBarCover = () => (
   <PageCover>
-    <div className="bg-band shadow-float flex items-center justify-between gap-3 px-4 py-3">
+    <div className="bg-band border-dash flex items-center justify-between gap-3 border-b px-4 py-3">
       <p className="font-display text-17 font-semibold">Corviknight</p>
       <div className="flex gap-2">{dockLinks.slice(0, 2)}</div>
     </div>

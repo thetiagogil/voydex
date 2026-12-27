@@ -4,6 +4,18 @@ import { describe, expect, it } from "vitest";
 import { PageBand } from "./page-band";
 
 describe("PageBand", () => {
+  it("ends on a straight edge, with a mark or without", () => {
+    for (const mark of [undefined, <span key="mark" />]) {
+      expect(
+        renderToStaticMarkup(
+          <PageBand mark={mark}>
+            <h1>Plays</h1>
+          </PageBand>,
+        ),
+      ).not.toContain("rounded");
+    }
+  });
+
   it("carries no faint mark unless the page gives one", () => {
     const html = renderToStaticMarkup(
       <PageBand>

@@ -91,7 +91,7 @@ test("switches a piece's look, on a desktop and in a phone's window", async ({
   page,
 }) => {
   await page.goto("/gallery?piece=segmented-control");
-  await expect(page.getByRole("figure")).toContainText("Under a page's title");
+  await expect(page.getByRole("figure")).toContainText("Picks a scope");
 
   await page
     .getByRole("group", { name: "Look" })
