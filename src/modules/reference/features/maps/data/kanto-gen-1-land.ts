@@ -1,9 +1,9 @@
 import type { MapRoad } from "../types";
 
 /*
- * Kanto's coast, point by point, in the squares its towns stand on. Land
- * that leaves the picture runs on past it. It stands in until the coast is
- * traced from a Generation I map of the region.
+ * Kanto's coast, traced point by point from a painted map of the region,
+ * in the squares its towns stand on. Land that leaves the picture runs on
+ * past it. Route 12 is a boardwalk over the sea, so the coast runs west of it.
  */
 export const kantoGen1Land: readonly MapRoad[] = [
   [
@@ -47,22 +47,14 @@ export const kantoGen1Land: readonly MapRoad[] = [
     [18.41, 2.92],
     [18.58, 3.07],
     [18.64, 3.37],
-    [18.47, 3.69],
-    [18.04, 3.86],
-    [18.02, 4.12],
-    [18.13, 4.33],
-    [18.02, 4.5],
-    [18, 4.91],
-    [17.85, 5.12],
-    [17.85, 5.85],
-    [17.98, 6.06],
-    [18.04, 6.85],
-    [17.81, 7.19],
-    [17.94, 7.47],
-    [17.81, 7.84],
-    [17.85, 8.07],
+    [18.43, 3.69],
+    [16.93, 3.69],
+    [16.76, 3.93],
+    [16.8, 7.58],
+    [16.72, 7.75],
+    [16.85, 7.96],
+    [17.72, 7.99],
     [18.04, 8.2],
-    [18.11, 8.39],
     [18.04, 9.1],
     [17.4, 9.2],
     [17.19, 9.48],
@@ -86,14 +78,13 @@ export const kantoGen1Land: readonly MapRoad[] = [
     [10.74, 10.74],
     [10.59, 10.83],
     [10.5, 11.06],
-    [10.18, 11.1],
-    [9.67, 10.76],
+    [10.16, 11.08],
+    [9.8, 10.78],
     [9.11, 10.72],
     [8.41, 9.91],
-    [8.17, 9.87],
-    [7.87, 9.59],
-    [7.89, 9.03],
-    [7.98, 8.9],
+    [8, 9.72],
+    [7.85, 9.52],
+    [7.92, 8.97],
     [8.62, 8.41],
     [8.92, 8.35],
     [9.22, 7.99],
