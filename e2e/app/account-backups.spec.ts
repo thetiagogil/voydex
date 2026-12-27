@@ -601,12 +601,14 @@ test.describe("Account backups: your Plays on every device, never merged", () =>
 
     try {
       await passTrainerStep(second);
+      await passTourOffer(second);
       await startPlay(second, {
         game: "Pokémon Red, 1996",
         name: own,
         partner: null,
       });
       await passTrainerStep(third);
+      await passTourOffer(third);
 
       for (const device of [second, third]) {
         await logIn(device, email);
