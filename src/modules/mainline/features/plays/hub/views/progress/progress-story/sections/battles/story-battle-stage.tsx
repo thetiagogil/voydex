@@ -42,16 +42,17 @@ import {
   type ReplayStep,
 } from "../../data/story-battle-replay";
 
+/* A status as the games' HP boxes shorten it, and its word for screen readers. */
 const statusBadges: Record<
   StatusSlug,
-  { label: string; tone: StatusBadgeTone }
+  { label: string; short: string; tone: StatusBadgeTone }
 > = {
-  brn: { label: "Burned", tone: "danger" },
-  frz: { label: "Frozen", tone: "calm" },
-  par: { label: "Paralyzed", tone: "warn" },
-  psn: { label: "Poisoned", tone: "danger" },
-  slp: { label: "Asleep", tone: "neutral" },
-  tox: { label: "Poisoned", tone: "danger" },
+  brn: { label: "Burned", short: "BRN", tone: "danger" },
+  frz: { label: "Frozen", short: "FRZ", tone: "calm" },
+  par: { label: "Paralyzed", short: "PAR", tone: "warn" },
+  psn: { label: "Poisoned", short: "PSN", tone: "danger" },
+  slp: { label: "Asleep", short: "SLP", tone: "neutral" },
+  tox: { label: "Badly poisoned", short: "PSN", tone: "danger" },
 };
 
 /* Green above half, amber to a fifth, then red, as the games' HP bars are. */
@@ -218,7 +219,7 @@ const ReplayCorner = ({
       </p>
       {/* As tall with a status as without one, so nothing below moves. */}
       <div className="flex h-6 items-center justify-center gap-1.5">
-        <p className="text-ink-3 copy-label mr-0.5 tabular-nums">
+        <p className="text-ink-3 copy-label mr-0.5 whitespace-nowrap tabular-nums">
           Lv. {pokemon.level}
         </p>
         {pokemon.types.map((type) => (
@@ -226,7 +227,8 @@ const ReplayCorner = ({
         ))}
         {state.status ? (
           <StatusBadge tone={statusBadges[state.status].tone}>
-            {statusBadges[state.status].label}
+            <span aria-hidden>{statusBadges[state.status].short}</span>
+            <span className="sr-only">{statusBadges[state.status].label}</span>
           </StatusBadge>
         ) : null}
       </div>

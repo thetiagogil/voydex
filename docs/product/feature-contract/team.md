@@ -311,7 +311,7 @@ battle ahead that has an estimate, plays a battle by the estimate's rules,
 step by step: in a dialog beside Story's route, and on phones and
 tablets in the report's own sheet, with a button back to the report. It waits
 until you start it, and again each time you pick who fights. Both sides stay
-put on top: who is out with their level, types, status and HP bar, and small
+put on top: who is out with their level, types, status (PSN, PAR, SLP, BRN or FRZ, as in the games) and HP bar, and small
 pictures of everyone they brought, those that fainted faded. A Pokémon's
 picture opens its moves, under the pointer or on a press. Under them only the
 battle scrolls, turn by turn with the newest last: each move beside the
