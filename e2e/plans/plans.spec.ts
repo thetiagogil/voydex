@@ -202,6 +202,36 @@ test.describe("Team Planner", () => {
     await expect.poll(strong, { timeout: 30_000 }).toBeGreaterThan(before);
   });
 
+  test("tells when a roaming Pokémon can join", async ({ page }) => {
+    await page.goto("/app/planner?vg=platinum");
+    const picker = page.getByRole("region", { name: "Pick your Pokémon" });
+    await openSearchBar(page);
+    for (const name of ["Mesprit", "Cresselia"]) {
+      await picker.getByRole("searchbox").fill(name);
+      await picker
+        .getByRole("button", { name: new RegExp(`^${name}\\b(?!:)`) })
+        .click();
+    }
+    await page
+      .getByRole("button", { name: /^(Team check\b|See more$)/ })
+      .first()
+      .click();
+
+    const sheet = page.getByRole("dialog", { name: "Team check" });
+    await sheet.getByRole("button", { name: "Story battles" }).click();
+    await expect(
+      sheet.getByRole("group", { name: "Which battles to show" }),
+    ).toBeVisible(forTheAnswer);
+
+    /* Mesprit is home before the last Gym, Cresselia waits for the League. */
+    const mesprit = sheet.getByRole("listitem").filter({ hasText: "Mesprit" });
+    await expect(mesprit).toContainText(/Fights \d+ of/);
+    await expect(
+      sheet.getByRole("listitem").filter({ hasText: "Cresselia" }),
+    ).toContainText("Only after the Story");
+    await expect(sheet.getByText(/Voydex can't tell/)).toHaveCount(0);
+  });
+
   test("says an open game's order is only Voydex's, and may be beaten", async ({
     page,
   }) => {

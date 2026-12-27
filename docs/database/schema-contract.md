@@ -87,10 +87,10 @@ columns, foreign keys, constraints, grants, and policies are authoritative in
   readable signed out too, for the Codex game page's leaders.
 - `tracking.mainline_encounter_unlocks` holds the roadmap step after which a
   version group lets you meet or catch some of its wild Pokémon (Surf with its
-  badge, a rod, swarms, a raid den's stars, a place across water), so the Team
-  Planner knows when a planned Pokémon can join. A row covers every encounter
-  that fits its way, place, species and lowest level (null names no limit),
-  and an encounter waits for the last of the rows that cover it. One with none
+  badge, a rod, swarms, a raid den's stars, a place across water, what sets a
+  roaming Pokémon free), so the Team Planner knows when a planned Pokémon can
+  join. A row covers every encounter that fits its way, place, species and
+  lowest level (null names no limit), and an encounter waits for the last of the rows that cover it. One with none
   needs nothing but being there, and an expansion follows its base game's rows
   too. `998_encounter_unlocks.sql` holds every game to it.
 - A Play is one game, so its Story never names the other game of its pair

@@ -21,7 +21,9 @@ const route: PlanBattleRoute = {
   place: ({ battleId }) => battleId,
   storyEnd: 50.5,
   unlock: ({ waySlug }) =>
-    ({ "super-rod": 60.5, surfing: 12.5, swarm: 20.5 })[waySlug] ?? null,
+    ({ roaming: 30.5, "super-rod": 60.5, surfing: 12.5, swarm: 20.5 })[
+      waySlug
+    ] ?? null,
 };
 
 const encounter = (
@@ -103,6 +105,32 @@ describe("createPlanJoins", () => {
       at: 20.5,
       isSure: true,
     });
+  });
+
+  it("counts a roaming Pokémon from what sets it free, with no place to go to", () => {
+    const roaming = {
+      condition: "Once you wake it in the Burned Tower",
+      minimumLevel: 40,
+      waySlug: "roaming",
+    };
+
+    expect(getJoin([encounter(1, 90, roaming)])(1)).toEqual({
+      at: 30.5,
+      formId: 1,
+      isSure: true,
+      ways: [{ at: 30.5, level: 40 }],
+    });
+  });
+
+  it("keeps one that roams after the Hall of Fame out of the story", () => {
+    const join = getJoin([
+      encounter(1, 90, {
+        condition: "After the Hall of Fame, once you watch the news",
+        waySlug: "roaming",
+      }),
+    ])(1);
+
+    expect(join).toMatchObject({ at: route.storyEnd, isSure: true });
   });
 
   it("only joins after the story by a rod you get after it", () => {

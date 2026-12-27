@@ -26,4 +26,8 @@ INSERT INTO tracking.mainline_encounter_unlocks (
   -- Route 1, step 49: its west side, across the water
   (11, NULL, 375, NULL, 32, 49),
   -- Relic Castle, step 76: its lowest floors, after the credits
-  (11, NULL, 372, NULL, 47, 76);
+  (11, NULL, 372, NULL, 47, 76),
+  -- Roaming Tornadus, step 70: the storm on Route 7, after the Legend Badge
+  (11, 36, NULL, 641, 1, 70),
+  -- Roaming Thundurus, step 70: the storm on Route 7, after the Legend Badge
+  (11, 36, NULL, 642, 1, 70);
