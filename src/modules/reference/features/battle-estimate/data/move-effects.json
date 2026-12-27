@@ -50,7 +50,6 @@
   ],
   "armorcannon": [[9, { "selfBoosts": { "def": -1, "spd": -1 } }]],
   "armthrust": [[3, { "multihit": [2, 5] }]],
-  "aromaticmist": [[6, { "boosts": { "spd": 1 } }]],
   "astonish": [
     [3, { "secondaries": [{ "chance": 30, "volatile": "flinch" }] }]
   ],
@@ -138,8 +137,7 @@
   "bulletseed": [[3, { "multihit": [2, 5] }]],
   "buzzybuzz": [[7, { "secondaries": [{ "chance": 100, "status": "par" }] }]],
   "calmmind": [[3, { "boosts": { "spa": 1, "spd": 1 }, "boostsSelf": true }]],
-  "captivate": [[4, { "boosts": { "spa": -2 } }]],
-  "charge": [[3, { "boosts": { "spd": 1 }, "boostsSelf": true }]],
+  "charge": [[4, { "boosts": { "spd": 1 }, "boostsSelf": true }]],
   "chargebeam": [
     [
       4,
@@ -163,12 +161,12 @@
       8,
       {
         "boosts": { "atk": 1, "def": 1, "spa": 1, "spd": 1, "spe": 1 },
-        "boostsSelf": true
+        "boostsSelf": true,
+        "hpCost": 0.333
       }
     ]
   ],
   "closecombat": [[4, { "selfBoosts": { "def": -1, "spd": -1 } }]],
-  "coaching": [[8, { "boosts": { "atk": 1, "def": 1 } }]],
   "coil": [
     [5, { "boosts": { "atk": 1, "def": 1, "accuracy": 1 }, "boostsSelf": true }]
   ],
@@ -316,7 +314,14 @@
     [8, { "secondaries": [{ "chance": 20, "volatile": "flinch" }] }]
   ],
   "filletaway": [
-    [9, { "boosts": { "atk": 2, "spa": 2, "spe": 2 }, "boostsSelf": true }]
+    [
+      9,
+      {
+        "boosts": { "atk": 2, "spa": 2, "spe": 2 },
+        "boostsSelf": true,
+        "hpCost": 0.5
+      }
+    ]
   ],
   "fireblast": [
     [1, { "secondaries": [{ "chance": 30, "status": "brn" }] }],
@@ -524,7 +529,9 @@
   ],
   "meditate": [[1, { "boosts": { "atk": 1 }, "boostsSelf": true }]],
   "megadrain": [[1, { "drain": 0.5 }]],
-  "memento": [[3, { "boosts": { "atk": -2, "spa": -2 } }]],
+  "memento": [
+    [3, { "boosts": { "atk": -2, "spa": -2 }, "selfDestruct": true }]
+  ],
   "metalclaw": [
     [
       2,
