@@ -65,6 +65,7 @@ const scope = buildStoryProgressModel({
     },
   ],
   placePokemon: [],
+  placeSlugs: [],
   steps: [],
   decisionForms: [],
   formTypeSlugs: {},
