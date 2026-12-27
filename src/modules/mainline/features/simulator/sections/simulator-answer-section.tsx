@@ -138,7 +138,10 @@ export const SimulatorVerdictSection = ({
               {answer ? (
                 <>
                   <VerdictEnd side="yours" chance={answer.team} />
-                  <VerdictEnd side="theirs" chance={getTheirChance(answer.team)} />
+                  <VerdictEnd
+                    side="theirs"
+                    chance={getTheirChance(answer.team)}
+                  />
                   <Meter
                     aria-label="Your team's chance to win"
                     className="col-span-3"

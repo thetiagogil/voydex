@@ -5,20 +5,12 @@ import { startPlay, uniquePlayName } from "../support/plays";
 const dir = "/Users/tiago/Dev/library/voydex/simulator-scratch/round3";
 
 const pairs: [string | null, string][] = [
-  [null, "Nemona"],
   ["Bug Badge", "Grass Badge"],
-  ["Grass Badge", "Electric Badge"],
-  ["Electric Badge", "Water Badge"],
-  ["Water Badge", "Normal Badge"],
-  ["Ghost Badge", "Psychic Badge"],
-  ["Psychic Badge", "Ice Badge"],
   ["Ice Badge", "Psychic Badge"],
   ["Rika", "Poppy"],
   ["Poppy", "Rika"],
-  ["Poppy", "Hassel"],
   ["Hassel", "Geeta"],
   ["Geeta", "Hassel"],
-  ["Geeta", "Geeta"],
 ];
 
 test("zz chance cases", async ({ page }) => {
@@ -28,6 +20,7 @@ test("zz chance cases", async ({ page }) => {
     name: uniquePlayName("My run"),
     partner: "Sprigatito",
   });
+  await page.setViewportSize({ width: 1280, height: 1060 });
   await page.goto("/app/simulator");
 
   const verdict = page.getByRole("region", { name: "Who wins" });
@@ -79,6 +72,8 @@ test("zz chance cases", async ({ page }) => {
       await settle(),
     );
     await page.evaluate(() => window.scrollTo(0, 0));
+    /* The Undo notice covers a card. */
+    await page.waitForTimeout(8000);
     await page.screenshot({ path: `${dir}/chance-${index}-1280.png` });
   }
 });

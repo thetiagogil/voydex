@@ -158,14 +158,8 @@ const TeamRow = ({
 }) => {
   const look = getRowsLook();
   const face = picked.face;
-  const levels = picked.members.flatMap(({ pokemon }) => pokemon.level ?? []);
-  const levelWords = levels.length
-    ? Math.min(...levels) === Math.max(...levels)
-      ? `Lv. ${levels[0]}`
-      : `Lv. ${Math.min(...levels)} to ${Math.max(...levels)}`
-    : null;
   const discs = (
-    <ul className="flex flex-wrap gap-x-3 gap-y-2">
+    <ul className="grid grid-cols-6 gap-2 sm:flex sm:gap-3">
       {picked.members.map(({ imageUrl, name, pokemon }, index) => (
         <li key={index}>
           <button
@@ -173,7 +167,7 @@ const TeamRow = ({
             disabled={isFull}
             aria-label={`Add ${name}${pokemon.level ? `, Lv. ${pokemon.level}` : ""}`}
             onClick={() => onAdd(picked, index)}
-            className="focus-ring grid w-14 justify-items-center gap-1 rounded-2xl transition-transform hover:-translate-y-0.5 disabled:opacity-50"
+            className="focus-ring grid w-full justify-items-center gap-1 rounded-2xl transition-transform hover:-translate-y-0.5 disabled:opacity-50 sm:w-14"
           >
             <PokemonAvatar
               decorative
@@ -262,11 +256,7 @@ const TeamRow = ({
         ) : null}
         <div className="min-w-0 flex-1">
           <h3 className="copy-strong text-ink wrap-anywhere">{picked.name}</h3>
-          <p className="text-ink-2 copy-note">
-            {look === "C" && levelWords && face
-              ? `${picked.detail}, ${levelWords}`
-              : picked.detail}
-          </p>
+          <p className="text-ink-2 copy-note">{picked.detail}</p>
         </div>
         <Button
           type="button"

@@ -24,7 +24,7 @@ test("zz team rows pictures @phone", async ({ isMobile, page }) => {
     await page.waitForTimeout(2500);
     await page.screenshot({ path: `${dir}/chooser-${width}.png` });
 
-    for (const look of ["A", "B", "C"]) {
+    for (const look of ["now", "A", "B", "C"]) {
       await page.goto("/app/simulator");
       await page.evaluate((value) => {
         if (value === "now") window.localStorage.removeItem("zz-rows");
@@ -33,11 +33,16 @@ test("zz team rows pictures @phone", async ({ isMobile, page }) => {
 
       const theirs = page.getByRole("region", { name: "Their team" });
 
-      await theirs.getByRole("button", { name: "Choose their team" }).click();
+      await theirs
+        .getByRole("button", { name: /^(Choose|Change) their team/ })
+        .click();
 
       const sheet = page.getByRole("dialog", { name: "Choose their team" });
 
-      await sheet.getByRole("button", { name: /^Use team/ }).first().waitFor();
+      await sheet
+        .getByRole("button", { name: /^Use team/ })
+        .first()
+        .waitFor();
       await page.waitForTimeout(2500);
       await page.screenshot({ path: `${dir}/rows-${look}-top-${width}.png` });
       await sheet.getByRole("searchbox").fill("Champion");
@@ -70,7 +75,10 @@ test("zz team rows pictures @phone", async ({ isMobile, page }) => {
 
     await sheet.getByRole("searchbox").fill("Champion");
     await page.waitForTimeout(1500);
-    await sheet.getByRole("button", { name: /^Use team/ }).first().click();
+    await sheet
+      .getByRole("button", { name: /^Use team/ })
+      .first()
+      .click();
     await sheet.waitFor({ state: "hidden" });
     await page.getByRole("button", { name: "Watch the battle" }).waitFor();
     await page.waitForTimeout(3000);
