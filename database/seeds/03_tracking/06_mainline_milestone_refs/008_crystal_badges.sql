@@ -3,50 +3,55 @@
 -- ============================================================================
 -- Primary: Bulbapedia Badge page.
 -- Cross-check: Pokémon Crystal source page.
--- Scope: Pokémon Crystal milestone-to-badge references.
+-- Scope: Pokémon Crystal Johto and Kanto badge data.
 -- ============================================================================
 -- File Scope
 -- ============================================================================
--- Links Crystal Gym milestones to their badge rewards.
+-- Version-group-wide badge definitions for Crystal.
+-- Badge order follows Johto badges first, then Kanto badge display order.
+-- Each names the milestone that hands it out (milestone_id).
 -- ============================================================================
 
-INSERT INTO tracking.mainline_milestone_badge_refs (
-  milestone_id,
-  badge_id,
+INSERT INTO tracking.mainline_badges (
+  id,
   version_group_id,
-  relation_kind,
-  sort_order,
-  notes
+  milestone_id,
+  game_id,
+  slug,
+  name,
+  type_id,
+  sprite_slug,
+  sort_order
 ) VALUES
-  -- Zephyr Badge milestone -> Zephyr Badge
-  (40003, 4001, 4, 'reward', 1, NULL),
-  -- Hive Badge milestone -> Hive Badge
-  (40004, 4002, 4, 'reward', 1, NULL),
-  -- Plain Badge milestone -> Plain Badge
-  (40005, 4003, 4, 'reward', 1, NULL),
-  -- Fog Badge milestone -> Fog Badge
-  (40006, 4004, 4, 'reward', 1, NULL),
-  -- Storm Badge milestone -> Storm Badge
-  (40007, 4005, 4, 'reward', 1, NULL),
-  -- Mineral Badge milestone -> Mineral Badge
-  (40008, 4006, 4, 'reward', 1, NULL),
-  -- Glacier Badge milestone -> Glacier Badge
-  (40009, 4007, 4, 'reward', 1, NULL),
-  -- Rising Badge milestone -> Rising Badge
-  (40010, 4008, 4, 'reward', 1, NULL),
-  -- Boulder Badge milestone -> Boulder Badge
-  (40017, 4009, 4, 'reward', 1, NULL),
-  -- Cascade Badge milestone -> Cascade Badge
-  (40018, 4010, 4, 'reward', 1, NULL),
-  -- Thunder Badge milestone -> Thunder Badge
-  (40019, 4011, 4, 'reward', 1, NULL),
-  -- Rainbow Badge milestone -> Rainbow Badge
-  (40020, 4012, 4, 'reward', 1, NULL),
-  -- Soul Badge milestone -> Soul Badge
-  (40021, 4013, 4, 'reward', 1, NULL),
-  -- Marsh Badge milestone -> Marsh Badge
-  (40022, 4014, 4, 'reward', 1, NULL),
-  -- Volcano Badge milestone -> Volcano Badge
-  (40023, 4015, 4, 'reward', 1, NULL),
-  -- Earth Badge milestone -> Earth Badge
-  (40024, 4016, 4, 'reward', 1, NULL);
+  -- Zephyr Badge
+  (4001, 4, 40003, NULL, 'zephyr-badge', 'Zephyr Badge', 10, 'zephyr-badge', 1),
+  -- Hive Badge
+  (4002, 4, 40004, NULL, 'hive-badge', 'Hive Badge', 12, 'hive-badge', 2),
+  -- Plain Badge
+  (4003, 4, 40005, NULL, 'plain-badge', 'Plain Badge', 1, 'plain-badge', 3),
+  -- Fog Badge
+  (4004, 4, 40006, NULL, 'fog-badge', 'Fog Badge', 14, 'fog-badge', 4),
+  -- Storm Badge
+  (4005, 4, 40007, NULL, 'storm-badge', 'Storm Badge', 7, 'storm-badge', 5),
+  -- Mineral Badge
+  (4006, 4, 40008, NULL, 'mineral-badge', 'Mineral Badge', 17, 'mineral-badge', 6),
+  -- Glacier Badge
+  (4007, 4, 40009, NULL, 'glacier-badge', 'Glacier Badge', 6, 'glacier-badge', 7),
+  -- Rising Badge
+  (4008, 4, 40010, NULL, 'rising-badge', 'Rising Badge', 15, 'rising-badge', 8),
+  -- Boulder Badge
+  (4009, 4, 40017, NULL, 'boulder-badge', 'Boulder Badge', 13, 'boulder-badge', 9),
+  -- Cascade Badge
+  (4010, 4, 40018, NULL, 'cascade-badge', 'Cascade Badge', 3, 'cascade-badge', 10),
+  -- Thunder Badge
+  (4011, 4, 40019, NULL, 'thunder-badge', 'Thunder Badge', 4, 'thunder-badge', 11),
+  -- Rainbow Badge
+  (4012, 4, 40020, NULL, 'rainbow-badge', 'Rainbow Badge', 5, 'rainbow-badge', 12),
+  -- Soul Badge
+  (4013, 4, 40021, NULL, 'soul-badge', 'Soul Badge', 8, 'soul-badge', 13),
+  -- Marsh Badge
+  (4014, 4, 40022, NULL, 'marsh-badge', 'Marsh Badge', 11, 'marsh-badge', 14),
+  -- Volcano Badge
+  (4015, 4, 40023, NULL, 'volcano-badge', 'Volcano Badge', 2, 'volcano-badge', 15),
+  -- Earth Badge
+  (4016, 4, 40024, NULL, 'earth-badge', 'Earth Badge', 9, 'earth-badge', 16);

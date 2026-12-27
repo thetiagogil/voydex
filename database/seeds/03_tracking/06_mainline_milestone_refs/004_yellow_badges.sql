@@ -3,34 +3,38 @@
 -- ============================================================================
 -- Primary: Bulbapedia Badge page.
 -- Cross-check: Red / Blue tracking seed structure.
--- Scope: Pokémon Yellow milestone-to-badge references.
+-- Scope: Pokémon Yellow Kanto badge data.
 -- ============================================================================
 -- File Scope
 -- ============================================================================
--- Links required Yellow Gym milestones to their badge rewards.
+-- Version-group-wide badge definitions for Yellow.
+-- Each names the milestone that hands it out (milestone_id).
 -- ============================================================================
 
-INSERT INTO tracking.mainline_milestone_badge_refs (
-  milestone_id,
-  badge_id,
+INSERT INTO tracking.mainline_badges (
+  id,
   version_group_id,
-  relation_kind,
-  sort_order,
-  notes
+  milestone_id,
+  game_id,
+  slug,
+  name,
+  type_id,
+  sprite_slug,
+  sort_order
 ) VALUES
-  -- Boulder Badge milestone -> Boulder Badge
-  (20003, 2001, 2, 'reward', 1, NULL),
-  -- Cascade Badge milestone -> Cascade Badge
-  (20005, 2002, 2, 'reward', 1, NULL),
-  -- Thunder Badge milestone -> Thunder Badge
-  (20006, 2003, 2, 'reward', 1, NULL),
-  -- Rainbow Badge milestone -> Rainbow Badge
-  (20007, 2004, 2, 'reward', 1, NULL),
-  -- Soul Badge milestone -> Soul Badge
-  (20008, 2005, 2, 'reward', 1, NULL),
-  -- Marsh Badge milestone -> Marsh Badge
-  (20009, 2006, 2, 'reward', 1, NULL),
-  -- Volcano Badge milestone -> Volcano Badge
-  (20011, 2007, 2, 'reward', 1, NULL),
-  -- Earth Badge milestone -> Earth Badge
-  (20012, 2008, 2, 'reward', 1, NULL);
+  -- Boulder Badge
+  (2001, 2, 20003, NULL, 'boulder-badge', 'Boulder Badge', 13, 'boulder-badge', 1),
+  -- Cascade Badge
+  (2002, 2, 20005, NULL, 'cascade-badge', 'Cascade Badge', 3, 'cascade-badge', 2),
+  -- Thunder Badge
+  (2003, 2, 20006, NULL, 'thunder-badge', 'Thunder Badge', 4, 'thunder-badge', 3),
+  -- Rainbow Badge
+  (2004, 2, 20007, NULL, 'rainbow-badge', 'Rainbow Badge', 5, 'rainbow-badge', 4),
+  -- Soul Badge
+  (2005, 2, 20008, NULL, 'soul-badge', 'Soul Badge', 8, 'soul-badge', 5),
+  -- Marsh Badge
+  (2006, 2, 20009, NULL, 'marsh-badge', 'Marsh Badge', 11, 'marsh-badge', 6),
+  -- Volcano Badge
+  (2007, 2, 20011, NULL, 'volcano-badge', 'Volcano Badge', 2, 'volcano-badge', 7),
+  -- Earth Badge
+  (2008, 2, 20012, NULL, 'earth-badge', 'Earth Badge', 9, 'earth-badge', 8);

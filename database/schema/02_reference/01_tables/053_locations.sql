@@ -15,8 +15,6 @@ CREATE TABLE reference.locations (
     CONSTRAINT locations_region_name_unique UNIQUE (region_id, name)
 );
 
-CREATE INDEX locations_region_idx ON reference.locations (region_id);
-
 COMMENT ON TABLE reference.locations IS 'The places Pokémon are found in, one row per place across the games that share it; the name is what the game calls it (Route 1, not Kanto Route 1).';
 
 COMMENT ON COLUMN reference.locations.region_id IS 'The region the place is in; an island group or an expansion''s land belongs to its game''s region.';

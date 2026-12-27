@@ -1,4 +1,6 @@
 import type { TeamStripMember } from "@/modules/mainline/shared/components/team-strip";
+import type { MetLocationValue } from "@/modules/mainline/shared/utils/met-place";
+import type { MemberBattleForm } from "@/modules/reference/features/pokemon/data/battle-mechanics";
 
 /*
  * A rule or tag by name, as pickers and Library cards list it. A picker's
@@ -41,15 +43,17 @@ export type BuildItemOption = BuildOption & {
 };
 
 export type BuildMoveOption = BuildOption & {
-  /* Its figures as this game plays them; null where it has none. */
-  accuracy: number | null;
-  power: number | null;
-  pp: number | null;
+  /* Its figures as this game plays them (`getShownMoveFigures`). */
+  accuracy?: number | null;
+  power?: number | null;
+  pp?: number | null;
   damageClass: string | null;
   /* What the move does, as of the generation. */
   effect: string | null;
   /* How it learns it here, for grouping the picker; null when unknown. */
   learn: MoveLearnMethod | null;
+  slug: string;
+  typeId: number | null;
   typeName: string | null;
   typeSlug: string | null;
 };
@@ -64,4 +68,38 @@ export type MoveLearnMethod = {
   label: string;
   methodOrder: number;
   order: number;
+};
+
+/*
+ * Every fact of a Pokémon its sheet can hold, as typed and picked: ids as
+ * text, "" for an empty one. A Play keeps them all, a Plan some of them.
+ */
+export type PokemonFieldValues = {
+  abilityId: string;
+  ballItemId: string;
+  gender: "female" | "genderless" | "male" | "unknown";
+  hasGigantamaxFactor: boolean;
+  heldItemId: string;
+  isShiny: boolean;
+  level: string;
+  metLevel: string;
+  metLocation: MetLocationValue;
+  /* Always four slots; an empty slot is "". */
+  moveIds: [string, string, string, string];
+  natureId: string;
+  nickname: string;
+  notes: string;
+  teraTypeId: string;
+};
+
+export type PokemonField = keyof PokemonFieldValues;
+
+/* The Pokémon as it is out of battle, and how it looks in a form. */
+export type BattleFormPokemon = {
+  getFormImageUrl: (form: MemberBattleForm) => string | null;
+  imageUrl: string | null;
+  /* Whose pick it is: another Pokémon shows its own form again. */
+  key: string;
+  name: string;
+  typeSlugs: readonly (string | null | undefined)[];
 };

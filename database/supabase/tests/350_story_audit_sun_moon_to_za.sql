@@ -15,7 +15,7 @@ FROM
 GRANT SELECT ON story_team_members TO anon, authenticated;
 SET LOCAL search_path = extensions, public;
 SELECT
-    plan (14);
+    plan (15);
 -- Every Alola trial is fought against its totem, an opponent of its own.
 SELECT
     results_eq ($$
@@ -72,6 +72,22 @@ SELECT
             WHERE
                 mainline_opponent_team_members.milestone_id = 160025 $$, $$
             VALUES ('ultranecrozium-z'::text) $$, 'Necrozma at the Mount Lanakila crater holds an Ultranecrozium Z');
+-- Necrozma waits on the climb to the League, past Gladion, once Hapu opens the way up.
+SELECT
+    results_eq ($$
+        SELECT
+            opened_by.slug, steps_before.battle_id, league.slug FROM tracking.mainline_roadmap_steps AS steps
+            JOIN tracking.mainline_milestone_prerequisites AS prerequisites ON prerequisites.milestone_id = steps.milestone_id
+            JOIN tracking.mainline_milestones AS opened_by ON opened_by.id = prerequisites.prerequisite_milestone_id
+            JOIN tracking.mainline_roadmap_steps AS steps_before ON steps_before.version_group_id = steps.version_group_id
+                AND steps_before.sort_order = steps.sort_order - 1
+            JOIN tracking.mainline_roadmap_steps AS league_steps ON league_steps.version_group_id = steps.version_group_id
+                AND league_steps.sort_order > steps.sort_order
+            JOIN tracking.mainline_milestones AS league ON league.id = league_steps.milestone_id
+                AND league.slug = 'pokemon-league'
+            WHERE
+                steps.milestone_id = 160025 $$, $$
+            VALUES ('hapu-grand-trial'::text, 16050, 'pokemon-league'::text) $$, 'Necrozma is met after Gladion on Mount Lanakila, before the Pokémon League');
 -- The Champion Cup finals: Nessa, Bea or Allister, then Raihan.
 SELECT
     results_eq ($$

@@ -19,7 +19,7 @@ type WriteAnswer = { error?: string; id: string; type: "written" };
  * started, and resolves at once when nothing changed since the last write.
  * Otherwise it queues the next write. Either way the returned promise
  * resolves once everything saved before the call is written. A failed write
- * is tried once more (a file the database dropped mid-write fails it).
+ * is tried once more.
  */
 export const createWriteQueue = (
   write: () => Promise<void>,
@@ -62,6 +62,27 @@ export const createWriteQueue = (
     last = next.catch(() => undefined);
 
     return next;
+  };
+};
+
+/*
+ * Holds a write nobody waits for until `gapMs` after the last one began.
+ * A write lists every file first, which takes a few milliseconds: one after
+ * each query made downloading every game take 19 seconds instead of 12.
+ * A write a page waits for (`waitForWrites`) doesn't go through this.
+ */
+export const spaceWrites = (write: () => Promise<void>, gapMs: number) => {
+  let last = -Infinity;
+
+  return async () => {
+    /* Never longer than the gap, whatever the device's clock was set to. */
+    const wait = Math.min(last + gapMs - Date.now(), gapMs);
+
+    if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
+
+    last = Date.now();
+
+    return write();
   };
 };
 

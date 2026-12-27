@@ -19,7 +19,7 @@ const cardVariants = cva(
       /*
        * Two paddings, set here and never on a screen: a section card is
        * 20px on phones and 24px from 640px; a card in a list or a grid of
-       * many is 16px. Content that pads itself (a table, a list of rows)
+       * many is 16px. Content that pads itself (a list of rows)
        * takes \`p-0\`.
        */
       size: {
@@ -38,7 +38,7 @@ const cardVariants = cva(
          * beside others such as a ⋯. Everything on the card lifts along.
          */
         interactive:
-          "bg-surface shadow-open transition-[translate,background-color] duration-150 hover:-translate-y-0.5 focus-visible:-translate-y-0.5 group-hover/card-link:-translate-y-0.5 group-focus-visible/card-link:-translate-y-0.5 group-focus-visible/card-link:outline-3 group-focus-visible/card-link:outline-offset-2 group-focus-visible/card-link:outline-(--focus) has-[[data-slot=card-open]:focus-visible]:-translate-y-0.5 has-[[data-slot=card-open]:focus-visible]:outline-3 has-[[data-slot=card-open]:focus-visible]:outline-offset-2 has-[[data-slot=card-open]:focus-visible]:outline-(--focus)",
+          "bg-surface shadow-open transition-[translate,background-color] duration-150 motion-safe:hover:-translate-y-0.5 motion-safe:focus-visible:-translate-y-0.5 motion-safe:group-hover/card-link:-translate-y-0.5 motion-safe:group-focus-visible/card-link:-translate-y-0.5 group-focus-visible/card-link:outline-3 group-focus-visible/card-link:outline-offset-2 group-focus-visible/card-link:outline-(--focus) motion-safe:has-[[data-slot=card-open]:focus-visible]:-translate-y-0.5 has-[[data-slot=card-open]:focus-visible]:outline-3 has-[[data-slot=card-open]:focus-visible]:outline-offset-2 has-[[data-slot=card-open]:focus-visible]:outline-(--focus)",
       },
     },
     defaultVariants: {

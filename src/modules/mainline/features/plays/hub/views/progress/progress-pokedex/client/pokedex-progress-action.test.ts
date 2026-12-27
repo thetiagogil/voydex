@@ -9,7 +9,6 @@ const state = {
 const caughtRecord = (seenAt: string) => ({
   caught_at: "2026-10-20T10:00:00.000Z",
   is_caught: true,
-  is_seen: true,
   seen_at: seenAt,
   species_id: 1,
 });
@@ -135,7 +134,6 @@ describe("updatePokedexSpeciesProgress clearing a Pokémon", () => {
       "upsert mainline_play_pokedex_species_progress",
     );
     expect(writes[0]).toContain('"is_caught":true');
-    expect(writes[0]).toContain('"is_seen":true');
   });
 
   it("keeps the date you first saw a Pokémon when you catch it", async () => {
@@ -143,7 +141,6 @@ describe("updatePokedexSpeciesProgress clearing a Pokémon", () => {
       {
         caught_at: null,
         is_caught: false,
-        is_seen: true,
         seen_at: "2026-10-18T09:00:00.000Z",
         species_id: 1,
       },

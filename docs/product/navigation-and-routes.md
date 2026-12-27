@@ -52,8 +52,8 @@ only for backups. Mainline, Settings, You and the Codex take this frame.
   Collection, Library and Settings back to You), the page's name, and the
   V with the name on Home, which leads out to the front page. Inside a
   Play the bar is the Play's: back to Plays, its cover and name (which
-  opens the Play's head with its facts and quick edits), a search that
-  opens the Codex on the Play's game, and a gear for Play settings.
+  opens the Play's head with its facts and quick edits), the Codex's book,
+  which opens the Codex on the Play's game, and a gear for Play settings.
 - **Bottom bar (phones, below 768px):** Plays, Planner, Codex and You on a
   fixed bar along the bottom edge. Plays stays current on `/app`, which is
   still where the app opens: on a phone `/app` and `/app/plays` are the one
@@ -206,6 +206,7 @@ reference/filter context; they are not currently a required top-level view.
 ```txt
 /                       the front page: #how-it-works, #install
 /privacy, /terms
+/team                   #code: a shared team, open to anyone
 
 /login                  ?next= (Log in only; there is no Sign up for now)
 /forgot-password        ?sent=
@@ -229,6 +230,7 @@ reference/filter context; they are not currently a required top-level view.
   /planner              the Team Planner on a blank Plan: ?vg=
   /plans                Plans
     /plan               ?id= names the Plan, ?vg=
+    /import             #code: saves a shared team as a new Plan, then opens it
   /statistics
   /collection           ?species=
   /library              ?tab=rules|tags
@@ -320,6 +322,8 @@ Team Planner (/app/planner) -> Save -> /app/plans/plan?id=
 Plans -> a Plan -> Team Planner
 A Play's Team -> Plan -> Follow a Plan, or Plan a team (the Planner on the
   Play's version group)
+A team link (/team#code) -> Import as a Plan -> /app/plans/import#code ->
+  /app/plans/plan?id= (Back returns to the shared team)
 ```
 
 Creating a Play from a Plan is not built. A Play follows at most one Plan; its
@@ -385,9 +389,10 @@ recommendation and target concepts remain in the [Backlog](./backlog.md).
   Plan and Analysis are route-backed child views selected from the attached
   Team menu while the shared Play shell remains visible. The Roster takes
   `?pokemon=[playPokemonId]` (`appRoutes.mainlinePlayTeamPokemon`) to open with
-  that Pokémon selected, as an Overview team card links; on phones and tablets
-  its detail sheet opens straight away. `?add=` opens Add Pokémon, on one
-  species (and `?form=`) when given (`appRoutes.mainlinePlayTeamAdd`).
+  that Pokémon selected, as a Play's row on a Codex entry links; on phones and
+  tablets its detail sheet opens straight away. `?add=` opens Add Pokémon, on
+  one species (and `?form=`) when given. Inside the app Add Pokémon opens over
+  the page you are on instead.
 - Team Analysis reads the team as a whole; how it fares in each Story battle
   lives in Story, in the battle's milestone sheet.
 - Progress owns only Story, Pokédex, and Collectibles. Its parent route opens

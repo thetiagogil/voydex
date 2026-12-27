@@ -3,34 +3,38 @@
 -- ============================================================================
 -- Primary: Bulbapedia Badge and Platinum pages.
 -- Cross-check: Pokémon Platinum source page.
--- Scope: Pokémon Platinum milestone-to-badge references.
+-- Scope: Pokémon Platinum Sinnoh badge data.
 -- ============================================================================
 -- File Scope
 -- ============================================================================
--- Links Platinum Gym milestones to their badge rewards.
+-- Version-group-wide badge definitions for Platinum.
+-- Each names the milestone that hands it out (milestone_id).
 -- ============================================================================
 
-INSERT INTO tracking.mainline_milestone_badge_refs (
-  milestone_id,
-  badge_id,
+INSERT INTO tracking.mainline_badges (
+  id,
   version_group_id,
-  relation_kind,
-  sort_order,
-  notes
+  milestone_id,
+  game_id,
+  slug,
+  name,
+  type_id,
+  sprite_slug,
+  sort_order
 ) VALUES
-  -- Coal Badge milestone -> Coal Badge
-  (90003, 9001, 9, 'reward', 1, NULL),
-  -- Forest Badge milestone -> Forest Badge
-  (90004, 9002, 9, 'reward', 1, NULL),
-  -- Relic Badge milestone -> Relic Badge
-  (90005, 9003, 9, 'reward', 1, NULL),
-  -- Cobble Badge milestone -> Cobble Badge
-  (90006, 9004, 9, 'reward', 1, NULL),
-  -- Fen Badge milestone -> Fen Badge
-  (90007, 9005, 9, 'reward', 1, NULL),
-  -- Mine Badge milestone -> Mine Badge
-  (90008, 9006, 9, 'reward', 1, NULL),
-  -- Icicle Badge milestone -> Icicle Badge
-  (90009, 9007, 9, 'reward', 1, NULL),
-  -- Beacon Badge milestone -> Beacon Badge
-  (90010, 9008, 9, 'reward', 1, NULL);
+  -- Coal Badge
+  (9001, 9, 90003, NULL, 'coal-badge', 'Coal Badge', 13, 'coal-badge', 1),
+  -- Forest Badge
+  (9002, 9, 90004, NULL, 'forest-badge', 'Forest Badge', 5, 'forest-badge', 2),
+  -- Relic Badge
+  (9003, 9, 90005, NULL, 'relic-badge', 'Relic Badge', 14, 'relic-badge', 3),
+  -- Cobble Badge
+  (9004, 9, 90006, NULL, 'cobble-badge', 'Cobble Badge', 7, 'cobble-badge', 4),
+  -- Fen Badge
+  (9005, 9, 90007, NULL, 'fen-badge', 'Fen Badge', 3, 'fen-badge', 5),
+  -- Mine Badge
+  (9006, 9, 90008, NULL, 'mine-badge', 'Mine Badge', 17, 'mine-badge', 6),
+  -- Icicle Badge
+  (9007, 9, 90009, NULL, 'icicle-badge', 'Icicle Badge', 6, 'icicle-badge', 7),
+  -- Beacon Badge
+  (9008, 9, 90010, NULL, 'beacon-badge', 'Beacon Badge', 4, 'beacon-badge', 8);

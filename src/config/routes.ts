@@ -120,6 +120,12 @@ export const appRoutes = {
     versionGroupSlug
       ? `/app/planner?vg=${encodeURIComponent(versionGroupSlug)}${versionGameSlug ? `&version=${encodeURIComponent(versionGameSlug)}` : ""}`
       : "/app/planner",
+  /*
+   * Saves a shared team as a new Plan and opens it. The team's code stays
+   * after the "#", as it does on the page it was shared to.
+   */
+  mainlinePlanImport: (code?: string) =>
+    code ? `/app/plans/import#${code}` : "/app/plans/import",
   mainlinePlans: "/app/plans",
   mainlinePlansArchived: "/app/plans?view=archived",
   /*
@@ -144,20 +150,7 @@ export const appRoutes = {
   mainlinePlaySettings: (playId: string, section?: string) =>
     playHref("/settings", playId, section ? { section } : {}),
   mainlinePlayTeam: (playId: string) => playHref("/team", playId),
-  /*
-   * The Roster with the Add Pokémon sheet open, optionally on one species
-   * (and form) already picked.
-   */
-  mainlinePlayTeamAdd: (
-    playId: string,
-    speciesSlug?: string,
-    formSlug?: string,
-  ) =>
-    playHref("/team", playId, {
-      add: speciesSlug ?? "",
-      ...(formSlug ? { form: formSlug } : {}),
-    }),
-  /* The Roster with one Pokémon selected, as an Overview team card opens it. */
+  /* The Roster with one Pokémon selected, as a row of the Collection opens it. */
   mainlinePlayTeamPokemon: (playId: string, playPokemonId: string) =>
     playHref("/team", playId, { pokemon: playPokemonId }),
   mainlinePlayTeamAnalysis: (playId: string) =>
@@ -177,6 +170,11 @@ export const appRoutes = {
    */
   settingsSection: (key: SettingsSectionKey) =>
     `/app/settings?section=${key}#${findSettingsSection(key)!.anchor}`,
+  /*
+   * A team someone shared, open to anyone with the link. The team is in the
+   * code after the "#", which never reaches a server.
+   */
+  sharedTeam: (code?: string) => (code ? `/team#${code}` : "/team"),
   terms: "/terms",
   /* The You page on phones: trainer card, Statistics, Collection, Settings. */
   you: "/app/you",

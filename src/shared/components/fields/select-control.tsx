@@ -65,6 +65,8 @@ export type SelectControlOption = {
 type SelectControlProps = {
   ariaLabel: string;
   className?: string;
+  /* The name the tour points at it by. */
+  "data-tour"?: string;
   defaultValue?: string;
   disabled?: boolean;
   id?: string;
@@ -216,6 +218,7 @@ const getOptionCard = (option?: SelectControlOption) =>
 const SelectControlField = ({
   ariaLabel,
   className,
+  "data-tour": tour,
   defaultValue,
   disabled = false,
   id,
@@ -298,6 +301,7 @@ const SelectControlField = ({
           aria-description={triggerDescription}
           data-changed={isChanged || undefined}
           data-size={size}
+          data-tour={tour}
           className={cn(selectTriggerVariants({ variant }), className)}
         >
           {triggerContent ?? (
@@ -409,6 +413,7 @@ const SelectControlField = ({
         aria-description={triggerDescription}
         className={className}
         data-changed={isChanged || undefined}
+        data-tour={tour}
         size={size}
         variant={variant}
       >

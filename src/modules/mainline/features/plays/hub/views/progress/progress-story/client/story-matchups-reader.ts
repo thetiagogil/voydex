@@ -10,6 +10,7 @@ import {
   resolveLatestAttributesByMove,
 } from "@/modules/mainline/features/plays/hub/data/team-member-mappers";
 import type { MainlinePlaySummary } from "@/modules/mainline/features/plays/shared/types";
+import { readItemVersionGroupEffects } from "@/modules/reference/features/items/server/item-effect-reader";
 import { isBattleFormMechanic } from "@/modules/reference/features/pokemon/data/battle-mechanics";
 import { readZMoveSources } from "@/modules/reference/features/pokemon/server/battle-form-reader";
 import { toBaseStats } from "@/modules/reference/features/pokemon/domain/battle-math";
@@ -39,7 +40,7 @@ import {
 } from "../data/story-matchups-model";
 
 /* Each Story battle's id, or each opponent's, from the milestones' battles. */
-const readRefIds = (
+export const readRefIds = (
   milestones: StoryMatchupMilestone[],
   field: "battle_id" | "opponent_id",
 ) => [
@@ -198,7 +199,7 @@ export const readAbilityNames = async (
  * them, and the choices (such as the starter) the Play has recorded, so a
  * team that depends on one can be picked.
  */
-const readOpponentTeams = async (
+export const readOpponentTeams = async (
   supabase: ServerSupabaseClient,
   {
     battleIds,
@@ -208,7 +209,8 @@ const readOpponentTeams = async (
   }: {
     battleIds: number[];
     generationId: number | null;
-    playId: string;
+    /* The Play whose choices pick between teams; null for none (a Plan). */
+    playId: string | null;
     versionGroupId: number | null;
   },
 ): Promise<Pick<StoryMatchupsRows, "chosenChoiceKeys" | "partyRows">> => {
@@ -221,14 +223,16 @@ const readOpponentTeams = async (
       )
       .in("battle_id", battleIds)
       .order("id", { ascending: true }),
-    supabase
-      .schema("gameplay")
-      .from("mainline_play_milestone_decisions")
-      .select("milestone_id, decision_option_id")
-      .eq("play_id", playId),
+    playId === null
+      ? null
+      : supabase
+          .schema("gameplay")
+          .from("mainline_play_milestone_decisions")
+          .select("milestone_id, decision_option_id")
+          .eq("play_id", playId),
   ]);
 
-  if (membersResult.error || decisionsResult.error) {
+  if (membersResult.error || decisionsResult?.error) {
     throw new Error("Unable to load the Play's Story opponents' teams.");
   }
 
@@ -274,6 +278,7 @@ const readOpponentTeams = async (
     legendaryBySpecies,
     movesByMember,
     baseStatOverrides,
+    itemEffects,
   ] = await Promise.all([
     supabase
       .schema("reference")
@@ -344,6 +349,10 @@ const readOpponentTeams = async (
     readLegendarySpecies(supabase),
     movesByMemberPromise,
     readBaseStatOverrides(supabase, { versionGroupId }),
+    readItemVersionGroupEffects(
+      supabase,
+      heldItemIds.length && versionGroupId ? [versionGroupId] : [],
+    ),
   ]);
 
   if (
@@ -412,7 +421,7 @@ const readOpponentTeams = async (
     (itemsResult?.data ?? []).map((item) => [
       item.id,
       {
-        effect: item.effect_summary,
+        effect: itemEffects.get(item.id) ?? item.effect_summary,
         isZCrystal: item.primary_category_id === zCrystalCategoryId,
         name: item.name,
         slug: item.slug,
@@ -473,7 +482,7 @@ const readOpponentTeams = async (
 
   return {
     chosenChoiceKeys: new Set(
-      (decisionsResult.data ?? []).flatMap(
+      (decisionsResult?.data ?? []).flatMap(
         (decision) => optionKeyById.get(decision.decision_option_id) ?? [],
       ),
     ),

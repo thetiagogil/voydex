@@ -1,16 +1,21 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useState, useTransition } from "react";
 
 import {
   decodePlanShare,
   type PlanShare,
 } from "@/modules/mainline/features/plans/planner/utils/plan-share-code";
 import {
+  readSharedPlan,
+  type SharedPlan,
+} from "@/modules/mainline/features/plans/shared-team/client/shared-plan-reader";
+import {
   canShareNatively,
-  copyPlanLink,
-  sendPlanLink,
-} from "@/modules/mainline/features/plans/planner/client/send-plan-link";
+  copyTeamLink,
+  sendTeamLink,
+} from "@/modules/mainline/shared/client/send-team-link";
+import { findTeamShareCode } from "@/modules/mainline/shared/utils/team-share-code";
 import { Button } from "@/shared/components/ui/button";
 import { OverlayDialog } from "@/shared/components/overlays/overlay-dialog";
 import { Input } from "@/shared/components/ui/input";
@@ -18,8 +23,12 @@ import { FieldError, FieldLabel } from "@/shared/components/ui/field";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
 
 type PlannerShareDialogProps = {
+  /* Empty while the team is. */
   link: string;
+  /* An older Plan link's team. */
   onImport: (share: PlanShare) => void;
+  /* A team link's, read and fitted to its game. */
+  onImportTeam: (plan: SharedPlan) => void;
   onOpenChange: (open: boolean) => void;
   open: boolean;
 };
@@ -28,18 +37,20 @@ type PlannerShareDialogProps = {
 const actionWidth = "w-32 shrink-0";
 
 /*
- * v3's Share or import a Plan: the link carries the six Pokémon in its
- * hash, so it never changes a saved Plan; importing one opens it as a new,
- * unsaved Plan.
+ * v3's Share or import a Plan: the link carries the team as it is now, so
+ * it never changes a saved Plan; importing one (a Play's or a Plan's, or an
+ * older Plan link) opens it as a new, unsaved Plan.
  */
 export const PlannerShareDialog = ({
   link,
   onImport,
+  onImportTeam,
   onOpenChange,
   open,
 }: PlannerShareDialogProps) => {
   const [pasted, setPasted] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [isReading, startReading] = useTransition();
   const exportId = useId();
   const importId = useId();
   const errorId = useId();
@@ -49,10 +60,28 @@ export const PlannerShareDialog = ({
   const sharesNatively = isPhone && canShareNatively();
 
   const importPlan = () => {
-    const share = decodePlanShare(pasted);
+    const code = findTeamShareCode(pasted);
+    const share = code ? null : decodePlanShare(pasted);
+
+    if (code) {
+      setError(null);
+      startReading(async () => {
+        const read = await readSharedPlan(code);
+
+        if (read.status === "error") {
+          setError(`${read.title}. ${read.message}`);
+          return;
+        }
+
+        setPasted("");
+        onOpenChange(false);
+        onImportTeam(read.plan);
+      });
+      return;
+    }
 
     if (!share) {
-      setError("That isn't a Voydex Plan link.");
+      setError("That isn't a Voydex team link.");
       return;
     }
 
@@ -67,7 +96,7 @@ export const PlannerShareDialog = ({
       onOpenChange={onOpenChange}
       size="lg"
       title="Share or import a Plan"
-      description="A link carries the six Pokémon. It never changes the Plan you've saved."
+      description="A link carries the Pokémon and their moves. It never changes the Plan you've saved."
     >
       <div className="grid gap-4">
         <div className="flex flex-col gap-2">
@@ -77,6 +106,7 @@ export const PlannerShareDialog = ({
               id={exportId}
               readOnly
               value={link}
+              placeholder="Pick a Pokémon first"
               onFocus={(event) => event.currentTarget.select()}
               className="min-w-0 flex-1"
             />
@@ -84,8 +114,9 @@ export const PlannerShareDialog = ({
               type="button"
               size="lg"
               variant="secondary"
+              disabled={!link}
               onClick={() =>
-                sharesNatively ? sendPlanLink(link) : copyPlanLink(link)
+                sharesNatively ? sendTeamLink(link) : copyTeamLink(link)
               }
               className={actionWidth}
             >
@@ -105,7 +136,7 @@ export const PlannerShareDialog = ({
             <Input
               id={importId}
               value={pasted}
-              placeholder="Paste a Voydex Plan link"
+              placeholder="Paste a Voydex team link"
               aria-invalid={error ? true : undefined}
               aria-describedby={error ? errorId : undefined}
               onChange={(event) => setPasted(event.currentTarget.value)}
@@ -116,6 +147,7 @@ export const PlannerShareDialog = ({
               size="lg"
               variant="secondary"
               disabled={!pasted.trim()}
+              pending={isReading}
               className={actionWidth}
             >
               Import

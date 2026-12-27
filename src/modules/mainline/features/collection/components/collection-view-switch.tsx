@@ -1,3 +1,4 @@
+import { tourTarget } from "@/config/tour";
 import { appRoutes } from "@/config/routes";
 import type { CollectionView } from "@/modules/mainline/features/collection/types";
 import { SegmentedControl } from "@/shared/components/choices/segmented-control";
@@ -28,6 +29,7 @@ export const CollectionViewSwitch = ({
 }: CollectionViewSwitchProps) => (
   <SegmentedControl
     ariaLabel="Collection views"
+    {...tourTarget("collection-views")}
     className="mt-5 max-md:mt-0 md:hidden"
     phoneFit
     variant="tabs"

@@ -8,7 +8,7 @@ import type { PokemonDetailWhereToFindRow } from "./pokemon-detail-availability-
 
 const wild = {
   detail: "Found in the wild in this game.",
-  noteBesidePlaces: null,
+  note: null,
   key: "Wild",
   label: "Native Encounter",
   saidByPlaces: true,
@@ -18,7 +18,7 @@ const places = (count: number) =>
   Array.from({ length: count }, (_, index) => ({
     key: `place-${index + 1}`,
     label: `Route ${index + 1}`,
-    ways: [`Tall grass, Lv ${index + 2}`],
+    ways: [{ label: `Tall grass, Lv ${index + 2}`, slug: "tall-grass" }],
   }));
 
 const row = (
@@ -71,24 +71,101 @@ const beforeFold = (markup: string) =>
   markup.slice(0, markup.indexOf('id="where-to-find-other-games"'));
 
 describe("PokemonDetailAvailabilityCard", () => {
-  it("from 768px lists every game of the generation, each on its own row, with every place", () => {
+  it("puts each way's icon beside its words, silent for a screen reader", () => {
+    expect(render()).toMatch(
+      /<svg[^>]*data-drawn-icon="TallGrassWayIcon"[^>]*aria-hidden="true"[^>]*>.*?<\/svg><\/span>Tall grass, Lv 2/,
+    );
+  });
+
+  it("from 768px gives games that read the same one row, and names the games without it last", () => {
     const markup = render();
+    const text = markup.replace(/<[^>]+>/g, "");
 
-    for (const game of [
-      "Sword",
-      "Shield",
-      "The Isle of Armor",
-      "Brilliant Diamond",
-      "Shining Pearl",
-    ]) {
-      expect(markup).toContain(`>${game}<`);
-    }
-
-    expect(markup.match(/Route 7/g)).toHaveLength(2);
-    expect(markup).toContain("Found in the wild in this game.");
-    expect(markup).not.toContain("Show all");
+    expect(markup).toContain(">Sword</a> and <a");
+    expect(markup).toContain(">The Isle of Armor<");
+    expect(markup.match(/Route 7/g)).toHaveLength(1);
+    expect(text).toContain("Not in Brilliant Diamond or Shining Pearl");
     expect(markup).not.toContain("Other Generation VIII games");
     expect(markup).not.toContain("inert");
+  });
+
+  it("from 768px leaves a wild encounter to its places, and never explains a way in general", () => {
+    const markup = render();
+
+    expect(markup).not.toContain("Native Encounter");
+    expect(markup).not.toContain("Found in the wild in this game.");
+
+    const noPlaces = render({
+      groups: [{ isOpen: true, rows: [row("Sword")] }],
+    });
+
+    expect(noPlaces).toContain("Native Encounter");
+    expect(noPlaces).not.toContain("Found in the wild in this game.");
+  });
+
+  it("from 768px keeps a game's own note on a way its places don't cover", () => {
+    const gift = {
+      detail: "Received after becoming Champion.",
+      key: "Gift",
+      label: "Gift",
+      note: "Received after becoming Champion.",
+      saidByPlaces: false,
+    };
+
+    for (const count of [0, 1]) {
+      expect(
+        render({
+          groups: [
+            {
+              isOpen: true,
+              rows: [row("Sword", { places: places(count), ways: [gift] })],
+            },
+          ],
+        }),
+      ).toContain("Received after becoming Champion.");
+    }
+  });
+
+  it("from 768px keeps the games over an expansion that alone has it", () => {
+    const text = render({
+      groups: [
+        {
+          isOpen: true,
+          rows: [
+            row("Sword", { missingLabel: "Not in the base game", ways: [] }),
+            row("Shield", { missingLabel: "Not in the base game", ways: [] }),
+            row("The Isle of Armor", {
+              cover: null,
+              href: null,
+              places: places(1),
+            }),
+          ],
+        },
+        bdsp,
+      ],
+    }).replace(/<[^>]+>/g, "");
+
+    expect(text).toContain("Sword and ShieldNot in the base game");
+    expect(text).toContain("The Isle of Armor");
+    expect(text).toContain("Not in Brilliant Diamond or Shining Pearl");
+    expect(text).not.toContain("Not in Sword");
+  });
+
+  it("from 768px lists a row's first eight places with Show all, and a row of nine whole", () => {
+    const withPlaces = (count: number) =>
+      render({
+        groups: [
+          { isOpen: true, rows: [row("Sword", { places: places(count) })] },
+        ],
+      });
+
+    expect(withPlaces(9)).toContain("Route 9<");
+    expect(withPlaces(9)).not.toContain("Show all");
+    expect(withPlaces(10)).toContain("Route 8<");
+    expect(withPlaces(10)).not.toContain("Route 9<");
+    expect(withPlaces(10)).toContain(
+      'Show all 10 places<span class="sr-only"> in Sword</span>',
+    );
   });
 
   it("says so when nothing is recorded", () => {
@@ -189,7 +266,7 @@ describe("PokemonDetailAvailabilityCard on a phone", () => {
                 ways: [
                   {
                     detail: "Trade it from Sword.",
-                    noteBesidePlaces: null,
+                    note: null,
                     key: "Trade",
                     label: "Trade",
                     saidByPlaces: false,
@@ -218,7 +295,7 @@ describe("PokemonDetailAvailabilityCard on a phone", () => {
               ways: [
                 {
                   detail: "Received after becoming Champion.",
-                  noteBesidePlaces: "Received after becoming Champion.",
+                  note: "Received after becoming Champion.",
                   key: "Gift",
                   label: "Gift",
                   saidByPlaces: false,

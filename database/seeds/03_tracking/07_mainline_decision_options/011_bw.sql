@@ -10,6 +10,7 @@
 -- ============================================================================
 
 INSERT INTO tracking.mainline_milestone_decision_options (
+  id,
   milestone_id,
   slug,
   label,
@@ -20,8 +21,8 @@ INSERT INTO tracking.mainline_milestone_decision_options (
   sort_order
 ) VALUES
   -- Choose Starter -> Snivy
-  (110001, 'snivy', 'Snivy', 'Choose Snivy as the first partner Pokémon.', 495, 49500, NULL, 1),
+  (11000101, 110001, 'snivy', 'Snivy', 'Choose Snivy as the first partner Pokémon.', 495, 49500, NULL, 1),
   -- Choose Starter -> Tepig
-  (110001, 'tepig', 'Tepig', 'Choose Tepig as the first partner Pokémon.', 498, 49800, NULL, 2),
+  (11000102, 110001, 'tepig', 'Tepig', 'Choose Tepig as the first partner Pokémon.', 498, 49800, NULL, 2),
   -- Choose Starter -> Oshawott
-  (110001, 'oshawott', 'Oshawott', 'Choose Oshawott as the first partner Pokémon.', 501, 50100, NULL, 3);
+  (11000103, 110001, 'oshawott', 'Oshawott', 'Choose Oshawott as the first partner Pokémon.', 501, 50100, NULL, 3);

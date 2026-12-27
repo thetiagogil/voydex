@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
-  getPokemonDetailCompactWhereToFindRows,
+  getPokemonDetailSharedWhereToFindRows,
   getPokemonDetailWhereToFindSummary,
   getPokemonDetailWhereToFindRows,
   type PokemonDetailWhereToFindRow,
@@ -111,11 +111,18 @@ describe("getPokemonDetailWhereToFindRows places", () => {
     });
 
     expect(rows[0]?.places).toEqual([
-      { key: "place-1", label: "Route 1", ways: ["Walking, Lv 2–5 (night)"] },
+      {
+        key: "place-1",
+        label: "Route 1",
+        ways: [{ label: "Walking, Lv 2–5 (night)", slug: "walking" }],
+      },
       {
         key: "place-4",
         label: "Route 4",
-        ways: ["Walking, Lv 10–14", "Fishing Rod, Lv 20"],
+        ways: [
+          { label: "Walking, Lv 10–14", slug: "walking" },
+          { label: "Fishing Rod, Lv 20", slug: "fishing-rod" },
+        ],
       },
     ]);
     /* Shield's own row shows only in Shield. */
@@ -124,7 +131,9 @@ describe("getPokemonDetailWhereToFindRows places", () => {
       "Slumbering Weald",
       "Route 4",
     ]);
-    expect(rows[1]?.places[1]?.ways).toEqual(["Raid dens, Lv 15–65"]);
+    expect(rows[1]?.places[1]?.ways).toEqual([
+      { label: "Raid dens, Lv 15–65", slug: "raid" },
+    ]);
   });
 
   it("names the rod each line takes, with a rod's own condition", () => {
@@ -144,9 +153,9 @@ describe("getPokemonDetailWhereToFindRows places", () => {
     });
 
     expect(rows[0]?.places[0]?.ways).toEqual([
-      "Old Rod, Lv 10 (during a swarm)",
-      "Good Rod, Lv 20 (night)",
-      "Super Rod, Lv 40",
+      { label: "Old Rod, Lv 10 (during a swarm)", slug: "old-rod" },
+      { label: "Good Rod, Lv 20 (night)", slug: "good-rod" },
+      { label: "Super Rod, Lv 40", slug: "super-rod" },
     ]);
   });
 
@@ -174,7 +183,10 @@ describe("getPokemonDetailWhereToFindRows places", () => {
       {
         key: "place-40",
         label: "Fields of Honor",
-        ways: ["In-game trade", "Raid dens, Lv 15–20, Sword only"],
+        ways: [
+          { label: "In-game trade", slug: "trade" },
+          { label: "Raid dens, Lv 15–20, Sword only", slug: "raid" },
+        ],
       },
     ]);
     expect(rows[2]?.ways).toEqual([]);
@@ -212,7 +224,7 @@ describe("getPokemonDetailWhereToFindRows ways", () => {
       versionGroup: scope,
     })[0]?.ways[0];
 
-  it("keeps a game's own note for a phone to show beside the places", () => {
+  it("keeps a game's own note apart from a general description", () => {
     expect(
       getWay(
         found(
@@ -224,7 +236,7 @@ describe("getPokemonDetailWhereToFindRows ways", () => {
       detail: "Received after becoming Champion.",
       key: "Gift:Received after becoming Champion.",
       label: "Gift",
-      noteBesidePlaces: "Received after becoming Champion.",
+      note: "Received after becoming Champion.",
       saidByPlaces: false,
     });
   });
@@ -234,25 +246,96 @@ describe("getPokemonDetailWhereToFindRows ways", () => {
       detail: "How this way works.",
       key: "Gift:How this way works.",
       label: "Gift",
-      noteBesidePlaces: null,
+      note: null,
       saidByPlaces: false,
     });
   });
 
-  it("keeps no note for a way met in the wild or in dens, whose places say it", () => {
+  it("says the places cover a way met in the wild or in dens", () => {
     for (const method of [
       { name: "Native Encounter", slug: "native_encounter" },
       { name: "Raid or Special Encounter", slug: "raid_or_special" },
     ]) {
-      const way = getWay(found(method, "Wild in the Isle of Armor."));
-
-      expect(way?.noteBesidePlaces).toBeNull();
-      expect(way?.saidByPlaces).toBe(true);
+      expect(getWay(found(method, null))?.saidByPlaces).toBe(true);
     }
+  });
+
+  it("lets the region a Pokémon roams say its level and what sets it free", () => {
+    const [row] = getPokemonDetailWhereToFindRows({
+      availability: [
+        found(
+          { name: "Roaming Encounter", slug: "roaming_encounter" },
+          "Roams after the Burned Tower.",
+        ),
+      ],
+      encounters: [
+        met(
+          1,
+          place(1040, "Johto"),
+          way(36, "roaming", "Roaming"),
+          113,
+          [40, 40],
+          { condition: "Once you wake it in the Burned Tower" },
+        ),
+      ],
+      versionGroup: scope,
+    });
+
+    expect(row?.places).toEqual([
+      {
+        key: "place-1040",
+        label: "Johto",
+        ways: [
+          {
+            label: "Roaming, Lv 40 (once you wake it in the Burned Tower)",
+            slug: "roaming",
+          },
+        ],
+      },
+    ]);
+    expect(row?.ways).toEqual([
+      {
+        detail: null,
+        key: "Roaming Encounter:",
+        label: "Roaming Encounter",
+        note: null,
+        saidByPlaces: true,
+      },
+    ]);
+  });
+
+  it("keeps the note of a Pokémon that roams and is only caught where it settles", () => {
+    const note = "Roams Kalos, then settles at Sea Spirit's Den.";
+    const [row] = getPokemonDetailWhereToFindRows({
+      availability: [
+        found({ name: "Roaming Encounter", slug: "roaming_encounter" }, note),
+      ],
+      encounters: [
+        met(
+          1,
+          place(700, "Sea Spirit's Den"),
+          way(29, "special", "Special encounter"),
+          90,
+          [70, 70],
+        ),
+      ],
+      versionGroup: scope,
+    });
+
+    expect(row?.places).toHaveLength(1);
+    expect(row?.ways).toEqual([
+      {
+        detail: note,
+        key: `Roaming Encounter:${note}`,
+        label: "Roaming Encounter",
+        note,
+        saidByPlaces: false,
+      },
+    ]);
   });
 });
 
-describe("getPokemonDetailCompactWhereToFindRows", () => {
+describe("getPokemonDetailSharedWhereToFindRows", () => {
   const row = (
     label: string,
     options: Partial<PokemonDetailWhereToFindRow> = {},
@@ -273,22 +356,22 @@ describe("getPokemonDetailCompactWhereToFindRows", () => {
   const wild = {
     detail: null,
     key: "Wild:",
-    noteBesidePlaces: null,
+    note: null,
     label: "Wild",
     saidByPlaces: true,
   };
   const route1 = {
     key: "place-1",
     label: "Route 1",
-    ways: ["Tall grass, Lv 2–5"],
+    ways: [{ label: "Tall grass, Lv 2–5", slug: "tall-grass" }],
   };
   const names = (rows: PokemonDetailWhereToFindRow[]) =>
-    getPokemonDetailCompactWhereToFindRows(rows).map((compact) =>
-      compact.names.map((name) => name.label),
+    getPokemonDetailSharedWhereToFindRows(rows).map((shared) =>
+      shared.names.map((name) => name.label),
     );
 
   it("names the two versions on one row when they read the same", () => {
-    const rows = getPokemonDetailCompactWhereToFindRows([
+    const rows = getPokemonDetailSharedWhereToFindRows([
       row("Sword", { places: [route1], ways: [wild] }),
       row("Shield", { places: [route1], ways: [wild] }),
     ]);
@@ -328,7 +411,12 @@ describe("getPokemonDetailCompactWhereToFindRows", () => {
       names([
         sword,
         row("Shield", {
-          places: [{ ...route1, ways: ["Tall grass, Lv 3–6"] }],
+          places: [
+            {
+              ...route1,
+              ways: [{ label: "Tall grass, Lv 3–6", slug: "tall-grass" }],
+            },
+          ],
           ways: [wild],
         }),
       ]),
@@ -352,7 +440,7 @@ describe("getPokemonDetailCompactWhereToFindRows", () => {
               detail: null,
               key: "Gift:",
               label: "Gift",
-              noteBesidePlaces: null,
+              note: null,
               saidByPlaces: false,
             },
           ],
@@ -382,14 +470,14 @@ describe("getPokemonDetailCompactWhereToFindRows", () => {
   it("says a closed row's answer for the game the entry is read in", () => {
     const summary = (rows: PokemonDetailWhereToFindRow[]) =>
       getPokemonDetailWhereToFindSummary(
-        getPokemonDetailCompactWhereToFindRows(rows),
+        getPokemonDetailSharedWhereToFindRows(rows),
       );
     const route2 = { ...route1, key: "place-2", label: "Route 2" };
     const gift = {
       detail: null,
       key: "Gift:",
       label: "Gift",
-      noteBesidePlaces: null,
+      note: null,
       saidByPlaces: false,
     };
 

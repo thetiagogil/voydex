@@ -23,8 +23,8 @@ vi.mock(
 /* Moves 33 and 45 in every game of the group. */
 const readLearnset = vi.hoisted(() =>
   vi.fn().mockResolvedValue([
-    { game_id: null, move_id: 33, scope_operation: "add" },
-    { game_id: null, move_id: 45, scope_operation: "add" },
+    { game_id: null, move_id: 33 },
+    { game_id: null, move_id: 45 },
   ]),
 );
 

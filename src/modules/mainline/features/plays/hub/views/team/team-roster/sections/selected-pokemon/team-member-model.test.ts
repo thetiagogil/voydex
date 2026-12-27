@@ -10,10 +10,13 @@ import type { MemberBattleForm } from "@/modules/reference/features/pokemon/data
 import {
   canEditTeamMember,
   getCompactTeamMemberFacts,
+  getShownTeamMember,
   getTeamMemberFacts,
   getTeamMemberGender,
   getTeamMemberMeta,
   getTeamMemberPosition,
+  getTeamMemberProfileData,
+  getTeamMemberSheetState,
   getTeamMoves,
 } from "./team-member-model";
 
@@ -21,11 +24,6 @@ const modernGame = resolveGameMechanics({
   gameId: 1,
   generationId: 8,
   versionGroupId: 1,
-});
-const xy = resolveGameMechanics({
-  gameId: 24,
-  generationId: 6,
-  versionGroupId: 13,
 });
 const letsGo = resolveGameMechanics({
   gameId: 29,
@@ -72,6 +70,25 @@ describe("getTeamMemberMeta", () => {
         slot: 8,
       }),
     ).toEqual(["Lv. 48"]);
+  });
+});
+
+describe("getShownTeamMember", () => {
+  it("reads as its battle form while one is picked, and as itself otherwise", () => {
+    const mega = {
+      name: "Mega Rillaboom",
+      slug: "mega-rillaboom",
+    } as MemberBattleForm;
+
+    /* One name for both, never "Rillaboom (Mega Rillaboom)". */
+    for (const member of [buddy, { ...buddy, nickname: null }]) {
+      expect(getTeamMemberMeta(member, mega)).toEqual([
+        "Mega Rillaboom",
+        "Lv. 48",
+      ]);
+      expect(getShownTeamMember(member, null)).toBe(member);
+      expect(getShownTeamMember(member, mega).form_slug).toBe("mega-rillaboom");
+    }
   });
 });
 
@@ -131,15 +148,15 @@ describe("getTeamMemberFacts", () => {
   it("lists the facts the game supports, in the edit sheet's order", () => {
     expect(getTeamMemberFacts(buddy, modernGame)).toEqual([
       {
+        detail: "Powers up Grass-type moves when HP is low.",
+        label: "Ability",
+        value: "Overgrow",
+      },
+      {
         detail: null,
         label: "Nature",
         nature: { decreased: "special_attack", increased: "attack" },
         value: "Adamant",
-      },
-      {
-        detail: "Powers up Grass-type moves when HP is low.",
-        label: "Ability",
-        value: "Overgrow",
       },
       {
         detail: null,
@@ -157,7 +174,6 @@ describe("getTeamMemberFacts", () => {
       {
         detail: null,
         label: "Met location",
-        section: "met",
         value: "Slumbering Weald at Lv. 5",
       },
     ]);
@@ -180,6 +196,24 @@ describe("getTeamMemberFacts", () => {
     ).not.toContain("Can Gigantamax");
   });
 
+  it("names a met place picked from the game's list", () => {
+    expect(
+      getTeamMemberFacts(
+        {
+          ...buddy,
+          met_location_id: 88,
+          met_location_label: null,
+          met_location_name: "Viridian Forest",
+        },
+        firstGenerationGame,
+      ).at(-1),
+    ).toEqual({
+      detail: null,
+      label: "Met location",
+      value: "Viridian Forest at Lv. 5",
+    });
+  });
+
   it("keeps the met level when the location is missing", () => {
     expect(
       getTeamMemberFacts(
@@ -193,53 +227,18 @@ describe("getTeamMemberFacts", () => {
         modernGame,
       ).map(({ label, value }) => [label, value]),
     ).toEqual([
-      ["Nature", "Not recorded"],
       ["Ability", "Not recorded"],
+      ["Nature", "Not recorded"],
       ["Held item", "None"],
       ["Poké Ball", "Poké Ball"],
       ["Met location", "At Lv. 5"],
     ]);
   });
 
-  describe("in a battle form", () => {
-    const megaForm = {
-      abilityName: "Tough Claws",
-      formId: 601,
-      label: "Mega X",
-      maxMoves: null,
-      mechanic: "mega-evolution",
-      name: "Mega Charizard X",
-      primaryType: null,
-      secondaryType: null,
-      slug: "mega-charizard-x",
-      statChanges: [
-        { change: 46, key: "attack" },
-        { change: 21, key: "specialAttack" },
-      ],
-      warning: null,
-    } satisfies MemberBattleForm;
-
-    it("shows the form's ability and what it changes", () => {
-      expect(
-        getTeamMemberFacts(buddy, xy, megaForm).map(({ label, value }) => [
-          label,
-          value,
-        ]),
-      ).toEqual([
-        ["Nature", "Adamant"],
-        ["Ability", "Tough Claws"],
-        ["Held item", "Miracle Seed"],
-        ["Poké Ball", "Poké Ball"],
-        ["Stat changes", "Atk +46, Sp. Atk +21"],
-        ["Met location", "Slumbering Weald at Lv. 5"],
-      ]);
-    });
-
-    it("shows no ability in a game without abilities (Let's Go)", () => {
-      expect(
-        getTeamMemberFacts(buddy, letsGo, megaForm).map(({ label }) => label),
-      ).not.toContain("Ability");
-    });
+  it("shows no ability in a game without abilities (Let's Go)", () => {
+    expect(
+      getTeamMemberFacts(buddy, letsGo).map(({ label }) => label),
+    ).not.toContain("Ability");
   });
 
   it("adds the Tera Type in Scarlet / Violet, recorded or not", () => {
@@ -286,8 +285,8 @@ describe("getTeamMemberFacts", () => {
         modernGame,
       ).map(({ label, value }) => [label, value]),
     ).toEqual([
-      ["Nature", "Not recorded"],
       ["Ability", "Not recorded"],
+      ["Nature", "Not recorded"],
       ["Held item", "None"],
       ["Poké Ball", "Not recorded"],
       ["Met location", "Not recorded"],
@@ -296,6 +295,28 @@ describe("getTeamMemberFacts", () => {
 });
 
 describe("getTeamMoves", () => {
+  it("carries no accuracy or PP in Legends: Z-A, which has neither", () => {
+    const [move] = getTeamMoves(
+      [
+        {
+          attributes: {
+            accuracy: 100,
+            damage_class: "special",
+            power: 90,
+            pp: 15,
+          },
+          name: "Thunderbolt",
+          slot: 1,
+        } as MainlinePlayTeamMove,
+      ],
+      26,
+    );
+
+    expect(move).toMatchObject({ power: 90 });
+    expect(move).not.toHaveProperty("accuracy");
+    expect(move).not.toHaveProperty("pp");
+  });
+
   it("lists only recorded moves, in the order the Pokémon knows them", () => {
     const electricType = {
       id: 13,
@@ -304,25 +325,28 @@ describe("getTeamMoves", () => {
     } as MainlinePlayTeamMove["type"];
 
     expect(
-      getTeamMoves([
-        {
-          attributes: { damage_class: "status" },
-          name: "Thunder Wave",
-          slot: 3,
-          type: electricType,
-        } as MainlinePlayTeamMove,
-        {
-          attributes: {
-            accuracy: 100,
-            damage_class: "special",
-            power: 95,
-            pp: 15,
-          },
-          name: "Thunderbolt",
-          slot: 1,
-          type: electricType,
-        } as MainlinePlayTeamMove,
-      ]),
+      getTeamMoves(
+        [
+          {
+            attributes: { damage_class: "status" },
+            name: "Thunder Wave",
+            slot: 3,
+            type: electricType,
+          } as MainlinePlayTeamMove,
+          {
+            attributes: {
+              accuracy: 100,
+              damage_class: "special",
+              power: 95,
+              pp: 15,
+            },
+            name: "Thunderbolt",
+            slot: 1,
+            type: electricType,
+          } as MainlinePlayTeamMove,
+        ],
+        23,
+      ),
     ).toEqual([
       {
         accuracy: 100,
@@ -398,5 +422,64 @@ describe("getCompactTeamMemberFacts", () => {
       ["Ability", "Not recorded"],
       ["Held item", "None"],
     ]);
+  });
+});
+
+describe("getTeamMemberSheetState", () => {
+  it("opens to edit on a phone and to view on anything wider", () => {
+    expect(getTeamMemberSheetState(buddy, { asked: null, isPhone: true })).toBe(
+      "edit",
+    );
+    expect(
+      getTeamMemberSheetState(buddy, { asked: null, isPhone: false }),
+    ).toBe("view");
+  });
+
+  it("goes by what was asked for", () => {
+    expect(
+      getTeamMemberSheetState(buddy, { asked: "view", isPhone: true }),
+    ).toBe("view");
+    expect(
+      getTeamMemberSheetState(buddy, { asked: "edit", isPhone: false }),
+    ).toBe("edit");
+  });
+
+  it("only views one that has left, and none at all", () => {
+    const left = { ...buddy, roster_state_slug: "retired" };
+
+    expect(
+      getTeamMemberSheetState(left, { asked: "edit", isPhone: true }),
+    ).toBe("view");
+    expect(getTeamMemberSheetState(null, { asked: null, isPhone: true })).toBe(
+      "view",
+    );
+  });
+});
+
+describe("getTeamMemberProfileData", () => {
+  const data = {
+    battles: { buddy: { id: "battle" } },
+    moments: {
+      byPokemonId: { buddy: [{ event_id: "one" }] },
+      context: { badges: [], trophyMilestoneIds: [], typeSlugsByFormId: [] },
+    },
+    ruleChecks: [],
+  } as unknown as Parameters<typeof getTeamMemberProfileData>[0];
+
+  it("is that Pokémon's own battle forms and moments", () => {
+    const profile = getTeamMemberProfileData(data, {
+      ...buddy,
+      play_pokemon_id: "buddy",
+    });
+
+    expect(profile.battle).toEqual({ id: "battle" });
+    expect(profile.moments?.events).toEqual([{ event_id: "one" }]);
+    expect(profile.warnings).toEqual([]);
+  });
+
+  it("has none of either for a Pokémon the read has nothing for", () => {
+    expect(
+      getTeamMemberProfileData(data, { ...buddy, play_pokemon_id: "other" }),
+    ).toMatchObject({ battle: null, moments: null });
   });
 });

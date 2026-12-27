@@ -4,13 +4,13 @@ import { isNumber } from "@/modules/reference/reference-data";
 import type {
   Move,
   MoveAttribute,
-  MoveVersionGroupAttribute,
+  MoveVersionGroupOverrides,
   ResolvedPokemonLearnset,
 } from "@/modules/reference/types";
 
 export type PokemonDetailLearnsetMoveRows = {
   moveAttributes: MoveAttribute[];
-  moveOverrides: MoveVersionGroupAttribute[];
+  moveOverrides: MoveVersionGroupOverrides;
   moves: Move[];
 };
 
@@ -25,7 +25,7 @@ export const loadPokemonDetailLearnsetMoveRows = async (
   if (!moveIds.length) {
     return {
       moveAttributes: [],
-      moveOverrides: [],
+      moveOverrides: { attributes: [], effects: [] },
       moves: [],
     };
   }

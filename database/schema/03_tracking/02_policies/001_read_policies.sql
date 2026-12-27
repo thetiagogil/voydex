@@ -27,10 +27,6 @@ ALTER TABLE tracking.mainline_milestone_pokemon_refs ENABLE ROW LEVEL SECURITY;
 
 ALTER TABLE tracking.mainline_battles ENABLE ROW LEVEL SECURITY;
 
-ALTER TABLE tracking.mainline_milestone_badge_refs ENABLE ROW LEVEL SECURITY;
-
-ALTER TABLE tracking.mainline_milestone_collectible_refs ENABLE ROW LEVEL SECURITY;
-
 ALTER TABLE tracking.mainline_milestone_decision_options ENABLE ROW LEVEL SECURITY;
 
 ALTER TABLE tracking.mainline_opponent_team_members ENABLE ROW LEVEL SECURITY;
@@ -44,6 +40,8 @@ ALTER TABLE tracking.mainline_roadmap_steps ENABLE ROW LEVEL SECURITY;
 ALTER TABLE tracking.mainline_milestone_game_texts ENABLE ROW LEVEL SECURITY;
 
 ALTER TABLE tracking.mainline_roadmap_step_game_notes ENABLE ROW LEVEL SECURITY;
+
+ALTER TABLE tracking.mainline_encounter_unlocks ENABLE ROW LEVEL SECURITY;
 
 REVOKE ALL ON TABLE tracking.mainline_snapshot_policies FROM anon, authenticated;
 
@@ -71,10 +69,6 @@ REVOKE ALL ON TABLE tracking.mainline_milestone_pokemon_refs FROM anon, authenti
 
 REVOKE ALL ON TABLE tracking.mainline_battles FROM anon, authenticated;
 
-REVOKE ALL ON TABLE tracking.mainline_milestone_badge_refs FROM anon, authenticated;
-
-REVOKE ALL ON TABLE tracking.mainline_milestone_collectible_refs FROM anon, authenticated;
-
 REVOKE ALL ON TABLE tracking.mainline_milestone_decision_options FROM anon, authenticated;
 
 REVOKE ALL ON TABLE tracking.mainline_opponent_team_members FROM anon, authenticated;
@@ -88,6 +82,8 @@ REVOKE ALL ON TABLE tracking.mainline_roadmap_steps FROM anon, authenticated;
 REVOKE ALL ON TABLE tracking.mainline_milestone_game_texts FROM anon, authenticated;
 
 REVOKE ALL ON TABLE tracking.mainline_roadmap_step_game_notes FROM anon, authenticated;
+
+REVOKE ALL ON TABLE tracking.mainline_encounter_unlocks FROM anon, authenticated;
 
 GRANT SELECT ON TABLE tracking.mainline_snapshot_policies TO authenticated;
 
@@ -115,10 +111,6 @@ GRANT SELECT ON TABLE tracking.mainline_milestone_pokemon_refs TO authenticated;
 
 GRANT SELECT ON TABLE tracking.mainline_battles TO anon, authenticated;
 
-GRANT SELECT ON TABLE tracking.mainline_milestone_badge_refs TO authenticated;
-
-GRANT SELECT ON TABLE tracking.mainline_milestone_collectible_refs TO authenticated;
-
 GRANT SELECT ON TABLE tracking.mainline_milestone_decision_options TO authenticated;
 
 GRANT SELECT ON TABLE tracking.mainline_opponent_team_members TO anon, authenticated;
@@ -132,6 +124,8 @@ GRANT SELECT ON TABLE tracking.mainline_roadmap_steps TO authenticated;
 GRANT SELECT ON TABLE tracking.mainline_milestone_game_texts TO authenticated;
 
 GRANT SELECT ON TABLE tracking.mainline_roadmap_step_game_notes TO authenticated;
+
+GRANT SELECT ON TABLE tracking.mainline_encounter_unlocks TO authenticated;
 
 GRANT ALL ON TABLE tracking.mainline_snapshot_policies TO service_role;
 
@@ -159,10 +153,6 @@ GRANT ALL ON TABLE tracking.mainline_milestone_pokemon_refs TO service_role;
 
 GRANT ALL ON TABLE tracking.mainline_battles TO service_role;
 
-GRANT ALL ON TABLE tracking.mainline_milestone_badge_refs TO service_role;
-
-GRANT ALL ON TABLE tracking.mainline_milestone_collectible_refs TO service_role;
-
 GRANT ALL ON TABLE tracking.mainline_milestone_decision_options TO service_role;
 
 GRANT ALL ON TABLE tracking.mainline_opponent_team_members TO service_role;
@@ -176,6 +166,8 @@ GRANT ALL ON TABLE tracking.mainline_roadmap_steps TO service_role;
 GRANT ALL ON TABLE tracking.mainline_milestone_game_texts TO service_role;
 
 GRANT ALL ON TABLE tracking.mainline_roadmap_step_game_notes TO service_role;
+
+GRANT ALL ON TABLE tracking.mainline_encounter_unlocks TO service_role;
 
 CREATE POLICY mainline_snapshot_policies_read_all ON tracking.mainline_snapshot_policies
     FOR SELECT TO authenticated
@@ -229,14 +221,6 @@ CREATE POLICY mainline_battles_read_all ON tracking.mainline_battles
     FOR SELECT TO anon, authenticated
     USING (TRUE);
 
-CREATE POLICY mainline_milestone_badge_refs_read_all ON tracking.mainline_milestone_badge_refs
-    FOR SELECT TO authenticated
-    USING (TRUE);
-
-CREATE POLICY mainline_milestone_collectible_refs_read_all ON tracking.mainline_milestone_collectible_refs
-    FOR SELECT TO authenticated
-    USING (TRUE);
-
 CREATE POLICY mainline_milestone_decision_options_read_all ON tracking.mainline_milestone_decision_options
     FOR SELECT TO authenticated
     USING (TRUE);
@@ -262,5 +246,9 @@ CREATE POLICY mainline_milestone_game_texts_read_all ON tracking.mainline_milest
     USING (TRUE);
 
 CREATE POLICY mainline_roadmap_step_game_notes_read_all ON tracking.mainline_roadmap_step_game_notes
+    FOR SELECT TO authenticated
+    USING (TRUE);
+
+CREATE POLICY mainline_encounter_unlocks_read_all ON tracking.mainline_encounter_unlocks
     FOR SELECT TO authenticated
     USING (TRUE);

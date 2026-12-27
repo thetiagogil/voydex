@@ -1,6 +1,7 @@
-import { ButtonLink } from "@/shared/components/actions/button-link";
+import type { ReactNode } from "react";
 
 import { appRoutes } from "@/config/routes";
+import { ButtonLink } from "@/shared/components/actions/button-link";
 import { CollectionViewSwitch } from "@/modules/mainline/features/collection/components/collection-view-switch";
 import { CollectionBrowser } from "@/modules/mainline/features/collection/sections/collection-browser";
 import { CollectionFavourites } from "@/modules/mainline/features/collection/sections/collection-favourites";
@@ -16,9 +17,13 @@ import { EmptyState } from "@/shared/components/surfaces/empty-state";
 import { PageBand } from "@/shared/components/page/page-band";
 import { PageHeader } from "@/shared/components/page/page-header";
 
+/* What the route hands an empty Collection: Add Pokémon for a Play, over the page. */
+export type CollectionAddRender = (playId: string) => ReactNode;
+
 type MainlineCollectionPageProps = {
   data: CollectionPageData;
   initialSpeciesSlug?: string | null;
+  renderAddToTeam: CollectionAddRender;
   view: CollectionView;
 };
 
@@ -67,6 +72,7 @@ const getDescription = (data: CollectionPageData) => {
 export const MainlineCollectionPage = ({
   data,
   initialSpeciesSlug,
+  renderAddToTeam,
   view,
 }: MainlineCollectionPageProps) => {
   const viewSwitch = (
@@ -198,12 +204,7 @@ export const MainlineCollectionPage = ({
             description="Every Pokémon that joins one of your teams gets a place here, with the Plays it was part of."
             action={
               data.latestPlayId ? (
-                <ButtonLink
-                  href={appRoutes.mainlinePlayTeamAdd(data.latestPlayId)}
-                >
-                  <AppIcon icon={appIcons.actions.create} inline="start" />
-                  Add to your team
-                </ButtonLink>
+                renderAddToTeam(data.latestPlayId)
               ) : (
                 <NewPlayTrigger>
                   <AppIcon icon={appIcons.actions.create} inline="start" />

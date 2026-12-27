@@ -1,7 +1,10 @@
 "use client";
 
 import { addBackup, type AddedCounts } from "@/platform/local-db/add-backup";
-import { withBackupsPaused } from "@/platform/local-db/account-runner";
+import {
+  deleteDeviceData,
+  withBackupsPaused,
+} from "@/platform/local-db/account-runner";
 import {
   BackupFileError,
   readBackupFile,
@@ -15,31 +18,16 @@ import {
 import { ensureVersionGroupData } from "@/platform/local-db/game-downloads";
 import { LocalDbError, type LocalDb } from "@/platform/local-db/local-db";
 import { notifyLocalSave } from "@/platform/local-db/local-db-context";
+import { offerFile } from "@/platform/local-db/offer-file";
 
 /*
- * Settings' Export and Import: save every row of yours as a file, and
- * bring one in, in place of this device's data or added to it.
+ * Settings' Export, Import and Delete your data: save every row of yours as
+ * a file, bring one in (in place of this device's data or added to it), and
+ * delete them all.
  */
 
 export type BackupResult =
   { message: string; status: "error" } | { status: "success" };
-
-/* Hands the browser a file to save, the way a download link does. */
-const offerFile = (bytes: Uint8Array, fileName: string) => {
-  const url = URL.createObjectURL(
-    new Blob([bytes as BlobPart], { type: "application/gzip" }),
-  );
-  const link = document.createElement("a");
-
-  link.href = url;
-  link.download = fileName;
-  link.rel = "noopener";
-  document.body.append(link);
-  link.click();
-  link.remove();
-  /* Safari reads the file after the click returns; let it finish first. */
-  window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
-};
 
 const toMessage = (error: unknown, fallback: string) =>
   error instanceof BackupFileError || error instanceof LocalDbError
@@ -129,6 +117,20 @@ export const addBackupFile = async (
         error,
         "The file's Plays weren't added, so nothing changed. Try again.",
       ),
+      status: "error",
+    };
+  }
+};
+
+/* Deletes everything you saved on this device; without an account only. */
+export const deleteYourData = async (): Promise<BackupResult> => {
+  try {
+    await deleteDeviceData();
+
+    return { status: "success" };
+  } catch (error) {
+    return {
+      message: toMessage(error, "Your data wasn't all deleted. Try again."),
       status: "error",
     };
   }

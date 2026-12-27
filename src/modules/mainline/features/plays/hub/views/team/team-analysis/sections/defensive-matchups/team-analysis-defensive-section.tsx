@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+import { tourTarget } from "@/config/tour";
 import { DetailSectionCard } from "@/shared/components/surfaces/detail-section-card";
 import type { MainlinePlayTeamMember } from "@/modules/mainline/features/plays/shared/types";
 import {
@@ -45,6 +46,7 @@ export const TeamAnalysisDefensiveSection = ({
   return (
     <DetailSectionCard
       title="Defensive matchups"
+      {...tourTarget("analysis-defence")}
       headingLevel={3}
       aside={`How each attacking type lands on your ${lineupLabel.toLowerCase()}`}
       /* Desktop keeps the key beside the title, as v3's section head does. */

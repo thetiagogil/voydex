@@ -14,6 +14,8 @@ export type PokemonDetailStatDefinition = {
   label: string;
   /* The full name a sentence uses. */
   name: string;
+  /* Three letters at most, where all of them share a line. */
+  short: string;
 };
 
 export type PokemonDetailStat = PokemonDetailStatDefinition & {
@@ -33,20 +35,35 @@ export const POKEMON_DETAIL_STAT_BAR_FULL_AT = 160;
 export const POKEMON_DETAIL_STAT_TOTAL_FULL_AT_EACH = 120;
 
 const modernStatDefinitions = [
-  { key: "base_hp", label: "HP", name: "HP" },
-  { key: "base_attack", label: "Attack", name: "Attack" },
-  { key: "base_defense", label: "Defense", name: "Defense" },
-  { key: "base_special_attack", label: "Sp. Atk", name: "Special Attack" },
-  { key: "base_special_defense", label: "Sp. Def", name: "Special Defense" },
-  { key: "base_speed", label: "Speed", name: "Speed" },
+  { key: "base_hp", label: "HP", name: "HP", short: "HP" },
+  { key: "base_attack", label: "Attack", name: "Attack", short: "Atk" },
+  { key: "base_defense", label: "Defense", name: "Defense", short: "Def" },
+  {
+    key: "base_special_attack",
+    label: "Sp. Atk",
+    name: "Special Attack",
+    short: "SpA",
+  },
+  {
+    key: "base_special_defense",
+    label: "Sp. Def",
+    name: "Special Defense",
+    short: "SpD",
+  },
+  { key: "base_speed", label: "Speed", name: "Speed", short: "Spe" },
 ] satisfies PokemonDetailStatDefinition[];
 
 const generationOneStatDefinitions = [
-  { key: "base_hp", label: "HP", name: "HP" },
-  { key: "base_attack", label: "Attack", name: "Attack" },
-  { key: "base_defense", label: "Defense", name: "Defense" },
-  { key: "base_special_attack", label: "Special", name: "Special" },
-  { key: "base_speed", label: "Speed", name: "Speed" },
+  { key: "base_hp", label: "HP", name: "HP", short: "HP" },
+  { key: "base_attack", label: "Attack", name: "Attack", short: "Atk" },
+  { key: "base_defense", label: "Defense", name: "Defense", short: "Def" },
+  {
+    key: "base_special_attack",
+    label: "Special",
+    name: "Special",
+    short: "Spc",
+  },
+  { key: "base_speed", label: "Speed", name: "Speed", short: "Spe" },
 ] satisfies PokemonDetailStatDefinition[];
 
 /* Generation I has one Special stat in place of Special Attack and Defense. */

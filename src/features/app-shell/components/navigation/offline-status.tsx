@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+import { tourTarget } from "@/config/tour";
 import { useOfflineData } from "@/platform/offline/use-offline-data";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import {
@@ -88,6 +89,10 @@ export const OfflineStatus = () => {
             busy ? `${labels.downloading}, ${percent}%` : labels[state]
           }
           data-offline-status={state}
+          /* Waiting for Wi-Fi, nothing downloads: its note would be wrong. */
+          {...(busy && !data.waitingForWifi
+            ? tourTarget("nav-download")
+            : null)}
         >
           <StatusMark percent={percent} state={state} />
           {busy ? (
@@ -108,7 +113,7 @@ export const OfflineStatus = () => {
  */
 export const useOfflineTabStatus = () => {
   const online = useOnline();
-  const { percent, state } = useOfflineData(online, false);
+  const { percent, state, waitingForWifi } = useOfflineData(online, false);
 
   if (state === "ready" || state === "checking") return null;
 
@@ -119,6 +124,7 @@ export const useOfflineTabStatus = () => {
         : labels[state],
     percent,
     state,
+    waitingForWifi,
   };
 };
 

@@ -2,34 +2,38 @@
 -- Source
 -- ============================================================================
 -- Primary: Bulbapedia Badge, Elite Four, Black 2 / White 2, and First partner Pokémon pages.
--- Scope: Pokémon Black 2 / White 2 milestone-to-badge references.
+-- Scope: Pokémon Black 2 / White 2 badge data.
 -- ============================================================================
 -- File Scope
 -- ============================================================================
--- Links Black 2 / White 2 Gym milestones to their badge rewards.
+-- Version-group-wide badge definitions for Black 2 / White 2. Game-specific rows are scoped where the source game changes the badge.
+-- Each names the milestone that hands it out (milestone_id).
 -- ============================================================================
 
-INSERT INTO tracking.mainline_milestone_badge_refs (
-  milestone_id,
-  badge_id,
+INSERT INTO tracking.mainline_badges (
+  id,
   version_group_id,
-  relation_kind,
-  sort_order,
-  notes
+  milestone_id,
+  game_id,
+  slug,
+  name,
+  type_id,
+  sprite_slug,
+  sort_order
 ) VALUES
-  -- Basic Badge milestone -> Basic Badge
-  (120003, 12001, 12, 'reward', 1, NULL),
-  -- Toxic Badge milestone -> Toxic Badge
-  (120004, 12002, 12, 'reward', 1, NULL),
-  -- Insect Badge milestone -> Insect Badge
-  (120005, 12003, 12, 'reward', 1, NULL),
-  -- Bolt Badge milestone -> Bolt Badge
-  (120006, 12004, 12, 'reward', 1, NULL),
-  -- Quake Badge milestone -> Quake Badge
-  (120007, 12005, 12, 'reward', 1, NULL),
-  -- Jet Badge milestone -> Jet Badge
-  (120008, 12006, 12, 'reward', 1, NULL),
-  -- Legend Badge milestone -> Legend Badge
-  (120009, 12007, 12, 'reward', 1, NULL),
-  -- Wave Badge milestone -> Wave Badge
-  (120010, 12008, 12, 'reward', 1, NULL);
+  -- Basic Badge
+  (12001, 12, 120003, NULL, 'basic-badge', 'Basic Badge', 1, 'basic-badge', 1),
+  -- Toxic Badge
+  (12002, 12, 120004, NULL, 'toxic-badge', 'Toxic Badge', 8, 'toxic-badge', 2),
+  -- Insect Badge
+  (12003, 12, 120005, NULL, 'insect-badge', 'Insect Badge', 12, 'insect-badge', 3),
+  -- Bolt Badge
+  (12004, 12, 120006, NULL, 'bolt-badge', 'Bolt Badge', 4, 'bolt-badge', 4),
+  -- Quake Badge
+  (12005, 12, 120007, NULL, 'quake-badge', 'Quake Badge', 9, 'quake-badge', 5),
+  -- Jet Badge
+  (12006, 12, 120008, NULL, 'jet-badge', 'Jet Badge', 10, 'jet-badge', 6),
+  -- Legend Badge
+  (12007, 12, 120009, NULL, 'legend-badge', 'Legend Badge', 15, 'legend-badge', 7),
+  -- Wave Badge
+  (12008, 12, 120010, NULL, 'wave-badge', 'Wave Badge', 3, 'wave-badge', 8);

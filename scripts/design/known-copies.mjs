@@ -14,7 +14,7 @@ export const alike = [
       "CollectibleAreaMenu",
       "PokedexProgressEntrySection",
       "StoryMilestoneActions",
-      "TeamMemberQuickSheet",
+      "TeamMemberQuickActions",
     ],
   },
   {
