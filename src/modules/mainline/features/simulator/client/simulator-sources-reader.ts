@@ -9,10 +9,16 @@ import type {
 } from "@/modules/mainline/features/simulator/types";
 import {
   getStoryChoiceKey,
+  resolveLatestAttributesByForm,
   toPlanMoveSlots,
 } from "@/modules/mainline/public-simulator-sources";
 import { getPokemonFormImageUrl } from "@/modules/reference/features/pokemon/data/pokemon-images";
+import {
+  isPokemonTypeSlug,
+  type PokemonTypeSlug,
+} from "@/modules/reference/features/pokemon/domain/type-slugs";
 import { readLegendarySpecies } from "@/modules/reference/features/pokemon/server/legendary-species-reader";
+import { getTrainerPortraitUrl } from "@/modules/reference/features/trainers/data/trainer-portraits";
 import {
   loadChunkedReferenceRows,
   loadPagedReferenceRows,
@@ -43,6 +49,10 @@ type BossRow = Pick<
   TrackingRow<"mainline_opponent_boss_strengths">,
   "team_member_id"
 >;
+
+type FormAttributesRow =
+  Database["reference"]["Tables"]["pokemon_attributes"]["Row"];
+type TypeSlugById = ReadonlyMap<number, PokemonTypeSlug>;
 
 const formatCount = (count: number) => `${count} Pokémon`;
 
@@ -221,8 +231,14 @@ const readOpponentTeams = async (
   {
     gameId,
     isRealTime,
+    typeSlugById,
     versionGroupIds,
-  }: { gameId: number; isRealTime: boolean; versionGroupIds: number[] },
+  }: {
+    gameId: number;
+    isRealTime: boolean;
+    typeSlugById: TypeSlugById;
+    versionGroupIds: number[];
+  },
 ): Promise<SimulatorSourceTeam[]> => {
   const reference = supabase.schema("reference");
   const tracking = supabase.schema("tracking");
@@ -237,7 +253,9 @@ const readOpponentTeams = async (
         .in("version_group_id", versionGroupIds),
       tracking
         .from("mainline_opponents")
-        .select("game_id, id, name, opponent_role")
+        .select(
+          "game_id, id, name, opponent_role, primary_type_id, sprite_slug",
+        )
         .in("version_group_id", versionGroupIds),
       tracking
         .from("mainline_milestones")
@@ -293,7 +311,9 @@ const readOpponentTeams = async (
                 milestone.sort_order,
                 battle.sort_order ?? 0,
               ],
+              portraitUrl: getTrainerPortraitUrl(opponent.sprite_slug),
               role: opponent.opponent_role,
+              typeSlug: typeSlugById.get(opponent.primary_type_id ?? 0) ?? null,
             },
           ]
         : [];
@@ -442,16 +462,71 @@ const readOpponentTeams = async (
   });
 };
 
+const readTypeSlugs = async (
+  supabase: ServerSupabaseClient,
+): Promise<TypeSlugById> => {
+  const { data, error } = await supabase
+    .schema("reference")
+    .from("types")
+    .select("id, slug");
+
+  if (error) {
+    throw new Error("Unable to load the types.");
+  }
+
+  return new Map(
+    data.flatMap((type): [number, PokemonTypeSlug][] =>
+      isPokemonTypeSlug(type.slug) ? [[type.id, type.slug]] : [],
+    ),
+  );
+};
+
+/* Each form's types as the game's generation has them, its first type first. */
+const readTypeSlugsByForm = async (
+  supabase: ServerSupabaseClient,
+  {
+    formIds,
+    generationId,
+    typeSlugById,
+  }: { formIds: number[]; generationId: number; typeSlugById: TypeSlugById },
+): Promise<SimulatorSources["typeSlugsByForm"]> => {
+  const attributes = await loadChunkedReferenceRows<FormAttributesRow>(
+    formIds,
+    (chunk, from, to) =>
+      supabase
+        .schema("reference")
+        .from("pokemon_attributes")
+        .select("*")
+        .in("form_id", chunk)
+        .lte("generation_start_id", generationId)
+        .order("form_id")
+        .order("generation_start_id")
+        .range(from, to),
+    "Unable to load those Pokémon's types.",
+  );
+
+  return new Map(
+    [...resolveLatestAttributesByForm(attributes)].map(([formId, latest]) => [
+      formId,
+      [latest.primary_type_id, latest.secondary_type_id].flatMap(
+        (typeId) => typeSlugById.get(typeId ?? 0) ?? [],
+      ),
+    ]),
+  );
+};
+
 /* Every team a setup of this game can be filled from. */
 export const readSimulatorSources = async (
   supabase: ServerSupabaseClient,
   {
     gameId,
+    generationId,
     isRealTime,
     userId,
     versionGroupIds,
   }: {
     gameId: number;
+    generationId: number;
     /* Legends: Z-A, whose bosses need their own numbers. */
     isRealTime: boolean;
     userId: string;
@@ -459,11 +534,30 @@ export const readSimulatorSources = async (
     versionGroupIds: number[];
   },
 ): Promise<SimulatorSources> => {
+  const typeSlugById = await readTypeSlugs(supabase);
   const [plays, plans, opponents] = await Promise.all([
     readPlayTeams(supabase, { userId, versionGroupId: versionGroupIds[0] }),
     readPlanTeams(supabase, { userId, versionGroupId: versionGroupIds[0] }),
-    readOpponentTeams(supabase, { gameId, isRealTime, versionGroupIds }),
+    readOpponentTeams(supabase, {
+      gameId,
+      isRealTime,
+      typeSlugById,
+      versionGroupIds,
+    }),
   ]);
 
-  return { opponents, plans, plays };
+  return {
+    opponents,
+    plans,
+    plays,
+    typeSlugsByForm: await readTypeSlugsByForm(supabase, {
+      formIds: uniqueNumberIds(
+        [...plays, ...plans, ...opponents].flatMap((team) =>
+          team.members.map(({ pokemon }) => pokemon.formId),
+        ),
+      ),
+      generationId,
+      typeSlugById,
+    }),
+  };
 };

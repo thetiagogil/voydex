@@ -119,6 +119,7 @@ export const getSimulatorPageData = async (
 
   const sources = await readSimulatorSources(supabase, {
     gameId: game.id,
+    generationId: versionGroup.generationOrder,
     isRealTime: getGameBattleStyle(versionGroup.id) === "legends-za",
     userId: trainerId,
     versionGroupIds: [

@@ -249,10 +249,11 @@ const pokemonOpponentRoles = new Set(["noble", "titan", "totem"]);
  * and not a lone Pokémon the opponent is named after (Rogue Mega Absol,
  * Bloodmoon Ursaluna).
  */
-const isTrainerOpponent = (
+export const isTrainerOpponent = (
   role: string,
   name: string,
-  pokemon: StoryOpponentPokemon[] | undefined,
+  /* `legendary` is null for a Pokémon that isn't one. */
+  pokemon: readonly { legendary: unknown; name: string }[] | undefined,
 ) => {
   if (pokemonOpponentRoles.has(role)) return false;
 

@@ -8,7 +8,8 @@ import { cn } from "@/shared/utils/cn";
  * A section card: white on the wall with a thin line, flat. Inside another
  * card, a sheet or a dialog it loses the line and takes the inset fill
  * (`inset` is that inner tile on purpose), and on a tile it is white again
- * (the front page's moments). `interactive` is a card that opens something: it alone has the
+ * (the front page's moments). `lined` keeps its line there: one of a list of
+ * cards in a sheet. `interactive` is a card that opens something: it alone has the
  * small solid edge, and it rises a little under the pointer, with
  * everything on it.
  */
@@ -31,6 +32,7 @@ const cardVariants = cva(
         default:
           "bg-surface shadow-card in-data-[slot=card]:bg-surface-2 in-[.tile]:bg-surface in-data-[slot=card]:shadow-none in-data-[slot=dialog-content]:shadow-none in-data-[slot=alert-dialog-content]:shadow-none in-data-[slot=sheet-content]:shadow-none",
         inset: "bg-surface-2",
+        lined: "bg-surface shadow-card",
         /*
          * The card takes the focus ring for what opens it, so the ring lifts
          * with it: a link around it (`group/card-link`, its own outline

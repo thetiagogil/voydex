@@ -119,7 +119,7 @@ export const pokemonAndGames: CatalogueFamily = {
       options: [
         "Art on a round pale tint of its first type",
         "`colour` the tint in another colour, its side's in a battle",
-        "`PokemonAvatarTile` is a button that opens it over the page",
+        "`PokemonAvatarTile` is a button that opens it over the page, or adds it to a team (`disabled` while it can't)",
         "an open slot is a dashed ring of the same size",
         '`ground="none"` for the bare art, a mark in a line',
       ],

@@ -17,6 +17,7 @@ export type { StoryFight } from "@/modules/mainline/features/plays/hub/views/pro
 export {
   battleKinds,
   getStoryChoiceKey,
+  isTrainerOpponent,
 } from "@/modules/mainline/features/plays/hub/views/progress/progress-story/data/story-matchups-model";
 export { StoryBattleReplay } from "@/modules/mainline/features/plays/hub/views/progress/progress-story/sections/battles/story-battle-replay";
 export { withZMoveNames } from "@/modules/mainline/features/plays/hub/views/progress/progress-story/data/story-opponent-z-moves";

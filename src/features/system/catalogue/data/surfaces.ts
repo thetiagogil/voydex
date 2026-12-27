@@ -44,6 +44,7 @@ export const surfaces: CatalogueFamily = {
         "`default` white, 32px corners",
         '`size="sm"` 24px corners for a card in a list',
         "`inset` the inset fill",
+        "`lined` white with its line, in a sheet's list of cards",
         "`interactive` a card you open (the solid edge, rises under the pointer). Pads itself",
       ],
       phone: '20px of padding below 640px, 24px above. `size="sm"` keeps 16px.',

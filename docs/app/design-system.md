@@ -563,7 +563,7 @@ with nothing else to press. `icon` (36px) and `icon-xs` (28px) are round, each t
 is paler, `disabled` or `aria-disabled` alike. A quiet button and a field share one surface: white with a thin outline,
 the same on the wall and inside a card. Words that go
 somewhere are a `TextLink`, never a button), `Card` (`default`, `inset`,
-`interactive`), `Badge` (`neutral` the plain label, white with a thin line
+`lined` for a list of cards in a sheet, `interactive`), `Badge` (`neutral` the plain label, white with a thin line
 on any ground, the one look for a label that only names something; the soft
 meaning fills `ok`, `warn`, `calm`, `danger`, `gold`; `tint`; `paper`; sizes
 `sm` 24px and `md` 28px),

@@ -16,9 +16,10 @@ estimate Story uses.
   small pictures and its end of the answer's bar, with VS between the two. A
   team takes a whole team or single Pokémon from your Plays and Plans in that
   game, its opponents, or any Pokémon the game has, all from one button
-  (Choose, then Change). Each battle is one row with its Pokémon and their
-  levels. Where its team depends on something you did (your starter), the row
-  asks which, and your answer carries to every battle that asks the same. The page opens on the setup you left, or with your last
+  (Choose, then Change). Each battle is one card with the opponent's face,
+  its Pokémon and their levels. Where its team depends on something you did
+  (your starter), the card asks which, and your answer carries to every battle
+  that asks the same. The page opens on the setup you left, or with your last
   Play's team as yours. Taking something away offers Undo.
 - **Build details.** Level, ability, nature, held item, four moves, IVs and
   EVs, and the order they come out in, as far as the game has them. Generations

@@ -364,11 +364,15 @@ const PokemonAvatarSample = () => (
         />
       ))}
     </Specimen>
-    <Specimen label="PokemonAvatarTile" note="One you can open, with its level">
+    <Specimen
+      label="PokemonAvatarTile"
+      note="One you can open, with its level, the last one off"
+    >
       {[corviknight, toxtricity, flapple].map(
         ({ imageUrl, name, typeSlugs }, index) => (
           <div key={name} className="w-14">
             <PokemonAvatarTile
+              disabled={index === 2}
               imageUrl={imageUrl}
               level={62 - index}
               name={name}

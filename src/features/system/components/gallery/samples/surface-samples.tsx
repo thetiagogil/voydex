@@ -78,6 +78,15 @@ const CardSample = () => (
       </Card>
     </Specimen>
     <Specimen
+      label="lined"
+      note="One of a list of cards in a sheet, where a card has no line"
+      className="items-stretch"
+    >
+      <Card size="sm" variant="lined" className="w-full">
+        <p className="copy-strong">A card in a sheet</p>
+      </Card>
+    </Specimen>
+    <Specimen
       label='size="sm" and inset'
       ground="ground"
       className="items-stretch"

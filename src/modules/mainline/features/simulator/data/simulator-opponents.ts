@@ -1,7 +1,10 @@
 import {
   battleKinds,
   getTheirPicker,
+  isTrainerOpponent,
 } from "@/modules/mainline/public-simulator-sources";
+
+import type { PokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
 
 import type { SimulatorPokemon, SimulatorSourceTeam } from "../types";
 import { newSimulatorPokemon } from "./simulator-setup";
@@ -13,7 +16,10 @@ export type OpponentBattleRow = {
   gameId: number | null;
   milestoneName: string;
   opponentName: string;
+  portraitUrl: string | null;
   role: string;
+  /* The type they are known for. */
+  typeSlug: PokemonTypeSlug | null;
 };
 
 /* One Pokémon of a team in a battle, in its slot. */
@@ -142,6 +148,18 @@ export const toOpponentTeams = ({
           ]
             .filter(Boolean)
             .join(", "),
+          face: {
+            isTrainer: isTrainerOpponent(
+              battle.role,
+              battle.opponentName,
+              team.map((member) => ({
+                legendary: member.isLegendary || null,
+                name: member.formName,
+              })),
+            ),
+            portraitUrl: battle.portraitUrl,
+            typeSlug: battle.typeSlug,
+          },
           key: `${battle.battleId}:${teamKey}`,
           members: team.map((member) => ({
             imageUrl: member.imageUrl,

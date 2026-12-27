@@ -50,14 +50,24 @@ test.describe("Simulator", () => {
 
     const source = page.getByRole("dialog", { name: "Choose their team" });
 
-    /* A rival's battle is one row, which asks what you chose as your starter. */
+    /* A rival's battle is one card, which asks what you chose as your starter. */
     await expect(
       source.getByRole("group", { name: /^Which team of/ }).first(),
     ).toBeVisible();
     await source.getByRole("searchbox").fill("brock");
     await expectAccessible(page);
     if (isMobile) expect(await findSmallTaps(page)).toEqual([]);
-    await source.getByRole("button", { name: /^Use team: Brock/ }).click();
+
+    /* One Pokémon adds alone and the sheet stays, the button takes them all. */
+    await source
+      .getByRole("button", { name: /^Add Geodude/ })
+      .first()
+      .click();
+    await expect(source.getByRole("status")).toHaveText("1 of 6 on their team");
+    await source
+      .getByRole("button", { name: /^Use team: Brock/ })
+      .first()
+      .click();
     await expect(source).toBeHidden();
     await expect(theirs.getByRole("button", { name: /^Onix/ })).toBeVisible();
     await expect(verdict).toContainText(/Your team wins/);

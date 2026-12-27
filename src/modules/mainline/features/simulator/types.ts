@@ -124,6 +124,15 @@ export type SimulatorSourcePokemon = {
   pokemon: SimulatorPokemon;
 };
 
+/* What an opponent's picture needs. */
+export type SimulatorOpponentFace = {
+  /* False for a Pokémon you meet alone, whose own art is the picture. */
+  isTrainer: boolean;
+  portraitUrl: string | null;
+  /* The type they are known for. */
+  typeSlug: PokemonTypeSlug | null;
+};
+
 /* A team you can put on a side: a Play's, a Plan's or an opponent's. */
 export type SimulatorSourceTeam = {
   /*
@@ -133,6 +142,8 @@ export type SimulatorSourceTeam = {
   choice?: { battle: string; label: string };
   /* "Gym Leader, Boulder Badge", or how many Pokémon it has. */
   detail: string;
+  /* An opponent's face; a Play and a Plan have none. */
+  face?: SimulatorOpponentFace;
   key: string;
   members: SimulatorSourcePokemon[];
   name: string;
@@ -142,6 +153,8 @@ export type SimulatorSources = {
   opponents: SimulatorSourceTeam[];
   plans: SimulatorSourceTeam[];
   plays: SimulatorSourceTeam[];
+  /* The types of every Pokémon on these teams, as the setup's game has them. */
+  typeSlugsByForm: ReadonlyMap<number, PokemonTypeSlug[]>;
 };
 
 export type SimulatorPageData = {

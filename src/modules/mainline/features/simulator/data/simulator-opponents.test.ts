@@ -17,7 +17,9 @@ const battle = (
   gameId: null,
   milestoneName: "Boulder Badge",
   opponentName: "Brock",
+  portraitUrl: "/brock.webp",
   role: "gym_leader",
+  typeSlug: "rock",
   ...fields,
 });
 
@@ -61,6 +63,25 @@ describe("toOpponentTeams", () => {
     expect(brock.detail).toContain("Boulder Badge");
     expect(brock.members.map(({ pokemon }) => pokemon.level)).toEqual([11, 12]);
     expect(brock.members[0].pokemon.opponent).toMatchObject({ memberId: 11 });
+  });
+
+  it("shows a trainer's portrait, and a Pokémon you meet alone as itself", () => {
+    const [brock, titan, lone] = toTeams(
+      [
+        battle(1),
+        battle(2, { opponentName: "Klawf the Titan", role: "titan" }),
+        battle(3, { opponentName: "Snorlax", role: "boss" }),
+      ],
+      [member(1, 1), member(2, 1), member(3, 1, { formName: "Snorlax" })],
+    );
+
+    expect(brock.face).toEqual({
+      isTrainer: true,
+      portraitUrl: "/brock.webp",
+      typeSlug: "rock",
+    });
+    expect(titan.face?.isTrainer).toBe(false);
+    expect(lone.face?.isTrainer).toBe(false);
   });
 
   it("keeps a rival's team for each starter apart, and says which", () => {

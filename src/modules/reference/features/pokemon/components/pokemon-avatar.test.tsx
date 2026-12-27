@@ -101,4 +101,21 @@ describe("PokemonAvatarTile", () => {
     expect(markup).toContain('<span class="sr-only">Comet </span>');
     expect(markup).toContain("Lv. 48");
   });
+
+  it("can be switched off where a press does nothing", () => {
+    const render = (disabled?: boolean) =>
+      renderToStaticMarkup(
+        <PokemonAvatarTile
+          disabled={disabled}
+          imageUrl={null}
+          level={5}
+          name="Add Quaxly"
+          onClick={() => {}}
+          typeSlugs={["water"]}
+        />,
+      );
+
+    expect(render(true)).toMatch(/<button [^>]*disabled=""/);
+    expect(render()).not.toContain('disabled=""');
+  });
 });
