@@ -1,5 +1,6 @@
 import { Fragment } from "react";
 
+import { tourTarget } from "@/config/tour";
 import type { MainlinePlayTeamMember } from "@/modules/mainline/features/plays/shared/types";
 import type {
   TeamAnalysisHealthLinePart,
@@ -333,7 +334,10 @@ export const TeamAnalysisHealthSection = ({
        * four across. The cards' lines share the grid's rows, so the space
        * between the two rows of cards is the second row's own.
        */}
-      <div className="grid gap-2 md:grid-cols-2 md:gap-x-4 md:gap-y-0 lg:grid-cols-4">
+      <div
+        className="grid gap-2 md:grid-cols-2 md:gap-x-4 md:gap-y-0 lg:grid-cols-4"
+        {...tourTarget("analysis-health")}
+      >
         {metrics.map((metric, index) => (
           <TeamAnalysisHealthCard
             key={metric.id}

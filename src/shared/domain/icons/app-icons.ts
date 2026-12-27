@@ -23,7 +23,6 @@ import {
   Castle,
   Check,
   CheckCircle2,
-  Cherry,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -38,27 +37,22 @@ import {
   Cloud,
   CloudSun,
   Cog,
-  Coins,
   Compass,
   Cookie,
-  CookingPot,
   Crown,
   Dices,
   Dna,
-  DoorOpen,
   Download,
   Drama,
-  Droplet,
   Droplets,
-  Egg,
   EllipsisVertical,
   Eraser,
   Eye,
   EyeOff,
   Factory,
-  Fish,
   Flag,
   Flame,
+  FlaskConical,
   Footprints,
   Gamepad2,
   Gauge,
@@ -73,6 +67,7 @@ import {
   Hotel,
   Hourglass,
   House,
+  Houses,
   Info,
   Landmark,
   Layers3,
@@ -89,8 +84,8 @@ import {
   Map,
   Mars,
   Medal,
-  Megaphone,
   Menu,
+  Milestone,
   Minus,
   Monitor,
   Moon,
@@ -99,12 +94,12 @@ import {
   Orbit,
   Package,
   PartyPopper,
-  PawPrint,
+  Pause,
   Pencil,
   Pickaxe,
+  Play,
   Plus,
   Puzzle,
-  Radar,
   Radio,
   RotateCcw,
   Route,
@@ -119,15 +114,13 @@ import {
   ShieldAlert,
   ShieldCheck,
   Ship,
-  ShoppingBag,
   Signpost,
   Siren,
+  SkipForward,
   SlidersHorizontal,
   Smartphone,
   Snowflake,
   Sparkles,
-  Sprout,
-  Star,
   Sun,
   Sunset,
   Swords,
@@ -136,17 +129,15 @@ import {
   Tent,
   Timer,
   Trash2,
-  TreeDeciduous,
   Trees,
-  Trophy,
   Upload,
   UserRound,
   UserRoundPlus,
-  Users,
   UsersRound,
   Venus,
   Warehouse,
   Waves,
+  Wheat,
   WifiOff,
   Wind,
   X,
@@ -166,6 +157,7 @@ import {
   StatusMoveIcon,
 } from "@/shared/domain/icons/game-icons";
 import { PokeballIcon } from "@/shared/domain/icons/pokeball-icon";
+import { wayIcons } from "@/shared/domain/icons/way-icons";
 
 export type AppIconComponent = LucideIcon;
 
@@ -200,7 +192,12 @@ export const appIcons = {
     /* A row you drag between lists. */
     dragHandle: GripVertical,
     next: ChevronRight,
+    /* Stop something that plays by itself, and start it again. */
+    pause: Pause,
+    play: Play,
     previous: ChevronLeft,
+    /* Jump to the end of something that plays. */
+    skipToEnd: SkipForward,
     random: Dices,
     /* Bring a map back to where you are. */
     recenter: LocateFixed,
@@ -253,6 +250,8 @@ export const appIcons = {
     hotel: Hotel,
     house: House,
     ice: Snowflake,
+    /* A professor's laboratory. */
+    lab: FlaskConical,
     lake: Waves,
     lighthouse: Lighthouse,
     machine: Cog,
@@ -266,6 +265,8 @@ export const appIcons = {
     quest: Tent,
     radio: Radio,
     roaming: Route,
+    /* A numbered route, a road or a path between two places. */
+    route: Milestone,
     ruins: Landmark,
     safari: Footprints,
     scan: ScanLine,
@@ -274,12 +275,15 @@ export const appIcons = {
     stage: Drama,
     timed: Timer,
     tournament: Medal,
+    town: Houses,
     training: Swords,
     treats: Cookie,
     tunnel: Pickaxe,
     volcano: Flame,
     weather: CloudSun,
     well: Droplets,
+    /* Open land where Pokémon roam: fields, plains, a wild area. */
+    wilds: Wheat,
     wind: Wind,
   },
   /* A move's kind, in the colours players know (`MoveCategoryIcon`). */
@@ -384,43 +388,7 @@ export const appIcons = {
    * How you meet a Pokémon at a place, by its way's slug: in the tall
    * grass, by fishing, as a gift (#538).
    */
-  ways: {
-    bought: ShoppingBag,
-    "berry-tree": Cherry,
-    cave: Mountain,
-    curry: CookingPot,
-    distortion: Orbit,
-    diving: Anchor,
-    "dual-slot": Gamepad2,
-    egg: Egg,
-    "fishing-rod": Fish,
-    fossil: Bone,
-    gift: GiftIcon,
-    "good-rod": Fish,
-    ground: Footprints,
-    headbutt: TreeDeciduous,
-    "hidden-grotto": DoorOpen,
-    "honey-tree": Droplet,
-    horde: Users,
-    indoors: House,
-    "old-rod": Fish,
-    overworld: PawPrint,
-    "poke-radar": Radar,
-    prize: Coins,
-    radio: Radio,
-    raid: Swords,
-    "rock-smash": Pickaxe,
-    shaking: Wind,
-    sky: Cloud,
-    special: Star,
-    starter: GiftIcon,
-    "super-rod": Fish,
-    surfing: Waves,
-    swarm: Megaphone,
-    "tall-grass": Sprout,
-    trade: ArrowLeftRight,
-    "trophy-garden": Trophy,
-  },
+  ways: wayIcons,
   views: {
     codex: {
       games: Gamepad2,
@@ -454,10 +422,7 @@ export const appIcons = {
   },
 } as const;
 
-/*
- * How a Pokémon is met (tall grass, a rod, a gift), by the way's slug: its
- * own icon, or a place's pin for a way without one.
- */
+/* A way's icon by its slug, the place's pin for a way without one. */
 export const getWayIcon = (waySlug: string): AppIconComponent =>
   (appIcons.ways as Record<string, AppIconComponent>)[waySlug] ??
   appIcons.product.location;

@@ -10,6 +10,7 @@
 -- ============================================================================
 
 INSERT INTO tracking.mainline_milestone_decision_options (
+  id,
   milestone_id,
   slug,
   label,
@@ -20,10 +21,10 @@ INSERT INTO tracking.mainline_milestone_decision_options (
   sort_order
 ) VALUES
   -- Choose Dojo Starter -> Bulbasaur
-  (190003, 'bulbasaur', 'Bulbasaur', 'Choose Bulbasaur at the Master Dojo.', 1, 100, NULL, 1),
+  (19000301, 190003, 'bulbasaur', 'Bulbasaur', 'Choose Bulbasaur at the Master Dojo.', 1, 100, NULL, 1),
   -- Choose Dojo Starter -> Squirtle
-  (190003, 'squirtle', 'Squirtle', 'Choose Squirtle at the Master Dojo.', 7, 700, NULL, 2),
+  (19000302, 190003, 'squirtle', 'Squirtle', 'Choose Squirtle at the Master Dojo.', 7, 700, NULL, 2),
   -- Tower Choice -> Tower of Darkness (Single Strike)
-  (190005, 'tower-of-darkness', 'Tower of Darkness (Single Strike)', 'Choose the Tower of Darkness and evolve Kubfu into Single Strike Style Urshifu.', 892, 89200, NULL, 1),
+  (19000501, 190005, 'tower-of-darkness', 'Tower of Darkness (Single Strike)', 'Choose the Tower of Darkness and evolve Kubfu into Single Strike Style Urshifu.', 892, 89200, NULL, 1),
   -- Tower Choice -> Tower of Waters (Rapid Strike)
-  (190005, 'tower-of-waters', 'Tower of Waters (Rapid Strike)', 'Choose the Tower of Waters and evolve Kubfu into Rapid Strike Style Urshifu.', 892, 89201, NULL, 2);
+  (19000502, 190005, 'tower-of-waters', 'Tower of Waters (Rapid Strike)', 'Choose the Tower of Waters and evolve Kubfu into Rapid Strike Style Urshifu.', 892, 89201, NULL, 2);

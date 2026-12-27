@@ -12,8 +12,6 @@ CREATE TABLE reference.location_version_groups (
     CONSTRAINT location_version_groups_sort_order_unique UNIQUE (version_group_id, sort_order)
 );
 
-CREATE INDEX location_version_groups_version_group_idx ON reference.location_version_groups (version_group_id, sort_order);
-
 COMMENT ON TABLE reference.location_version_groups IS 'Which places each version group has, in the order the story reaches them; an expansion orders its own places.';
 
 COMMENT ON COLUMN reference.location_version_groups.sort_order IS 'Story order within the version group: the first place the game opens is 1.';

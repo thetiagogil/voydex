@@ -1,3 +1,4 @@
+import { tourTarget } from "@/config/tour";
 import type { MainlinePlayTeamPlanMemberComparison } from "@/modules/mainline/features/plays/hub/types";
 import type { GameMechanicsProfile } from "@/modules/reference/features/games/domain/game-mechanics";
 import { SectionHead } from "@/shared/components/page/section-head";
@@ -40,7 +41,11 @@ export const TeamPlanTargetsSection = ({
         /* A target's card is the size of a team's. */
         <TeamPlanCardGrid compact={compact}>
           {comparisons.map((comparison) => (
-            <li key={comparison.planMemberId} className="min-w-0">
+            <li
+              key={comparison.planMemberId}
+              className="min-w-0"
+              {...tourTarget("team-plan-card")}
+            >
               <TeamPlanTargetCard
                 comparison={comparison}
                 mechanics={mechanics}

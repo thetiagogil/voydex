@@ -213,7 +213,6 @@ export type MainlinePlayTeamPlanSummary = {
    */
   otherVersionExclusives: Record<number, string>;
   planName: string;
-  statusName: string;
   targetCount: number;
 };
 

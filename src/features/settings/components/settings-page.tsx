@@ -1,3 +1,4 @@
+import { tourTarget } from "@/config/tour";
 import type { PlayTracking } from "@/config/play-tracking";
 import type { LookAndFeel } from "@/features/settings/client/preferences-actions";
 import type { ProfileIconChoice } from "@/features/settings/types";
@@ -34,6 +35,8 @@ type SettingsPageProps = {
   lookAndFeel: LookAndFeel;
   /* What a new Play starts tracking. */
   newPlayDefaults: PlayTracking;
+  /* Where the app goes once your account, or this device's data, is deleted. */
+  onDeleted: () => Promise<void>;
   /* The section a phone opens as its own page; null lists them all. */
   section: SettingsSectionKey | null;
   /* The route's log out action, shared with the app shell's account menu. */
@@ -51,7 +54,7 @@ const sectionRows: Record<
   }
 > = {
   about: {
-    description: () => "How it works, Privacy and Terms",
+    description: () => "The tour, How it works, Privacy and Terms",
     icon: appIcons.status.info,
   },
   account: {
@@ -79,6 +82,16 @@ const sectionRows: Record<
   },
 };
 
+/* The rows the tour points at: a phone lists the sections. */
+const settingsTour: Partial<
+  Record<SettingsSectionKey, ReturnType<typeof tourTarget>>
+> = {
+  about: tourTarget("settings-tour"),
+  data: tourTarget("settings-data"),
+  defaults: tourTarget("settings-defaults"),
+  profile: tourTarget("settings-profile"),
+};
+
 /*
  * Settings: one column, the trainer card on the band (it is the profile
  * form), then quiet sections: Look and feel, New Play defaults, Account,
@@ -94,6 +107,7 @@ export const SettingsPage = ({
   iconFormId,
   lookAndFeel,
   newPlayDefaults,
+  onDeleted,
   section,
   signOutAction,
   trainerSince,
@@ -122,7 +136,11 @@ export const SettingsPage = ({
             quietOnPhones
             description="How Voydex looks and behaves for you"
           />
-          <div id="profile" className="mt-5 max-md:mt-0">
+          <div
+            id="profile"
+            className="mt-5 max-md:mt-0"
+            {...tourTarget("settings-profile")}
+          >
             <SettingsProfileSection
               choices={choices}
               defaultTrainerName={defaultTrainerName}
@@ -146,6 +164,7 @@ export const SettingsPage = ({
                 icon={sectionRows[row.key].icon}
                 title={row.title}
                 description={sectionRows[row.key].description({ email })}
+                {...settingsTour[row.key]}
               />
             ))}
           </PageRows>
@@ -155,14 +174,20 @@ export const SettingsPage = ({
         <div className={onPhone("look")}>
           <SettingsLookSection lookAndFeel={lookAndFeel} />
         </div>
-        <div className={onPhone("defaults")}>
+        <div
+          className={onPhone("defaults")}
+          {...tourTarget("settings-defaults")}
+        >
           <SettingsNewPlayDefaultsSection defaults={newPlayDefaults} />
         </div>
         <div id="account" className={onPhone("account")}>
           <SettingsAccountSection email={email} signOutAction={signOutAction} />
         </div>
         <div className={cn(onPhone("data"), "max-md:order-first")}>
-          <SettingsDataSection signedIn={email !== null} />
+          <SettingsDataSection
+            onDeleted={onDeleted}
+            signedIn={email !== null}
+          />
         </div>
         <div id="about" className={onPhone("about")}>
           <SettingsAboutSection />

@@ -21,11 +21,14 @@ import {
 import type { LegendaryRarity } from "@/modules/reference/features/pokemon/types";
 import type {
   BattleBoss,
+  BattleGame,
+  BattleSide,
   MovePicker,
 } from "@/modules/reference/features/battle-estimate/types";
 import type { Type } from "@/modules/reference/types";
 
 import { getDamagingMoveTypeSlug } from "@/modules/mainline/features/plays/hub/data/team-battlers";
+import { getPlayTeamMemberImageUrl } from "@/modules/mainline/features/plays/shared/utils/play-team-member-display";
 import {
   battleCostLimits,
   getAnswerCost,
@@ -37,7 +40,11 @@ import {
   toYourBattler,
 } from "@/modules/mainline/features/plays/hub/data/team-battlers";
 
-import { estimateLimits, type StoryEstimate } from "./story-battle-estimate";
+import {
+  estimateLimits,
+  strongFaintedShare,
+  type StoryEstimate,
+} from "./story-battle-estimate";
 
 /* The three readings a battle, one of your Pokémon or the levels can take. */
 export type MatchupState = "balanced" | "challenging" | "strong";
@@ -81,6 +88,8 @@ export type StoryOpponentMove = {
   power: number | null;
   /* Which goes first: Quick Attack +1, Counter -5. */
   priority: number;
+  /* False in a game whose moves have no accuracy to show (Legends: Z-A). */
+  showsAccuracy: boolean;
   slug: string;
   type: Type | null;
   /* The Z-Move its held Z-Crystal turns it into; null when it turns into none. */
@@ -207,7 +216,28 @@ export type StoryLevelsReading = {
 /* What your team doesn't record, which makes the verdict a rough read. */
 export type StoryReadingGap = "levels" | "moves";
 
+/* One Pokémon in a battle the estimate plays, with its picture to show it. */
+export type StoryFighter = { imageUrl: string | null; side: BattleSide };
+
+/*
+ * The battle as the estimate plays it, to show it turn by turn: the same
+ * sides the verdict and the roles come from.
+ */
+export type StoryFight = {
+  /* Your win chance with `team` against `theirs`: 0 to 1. */
+  chance: number;
+  game: BattleGame;
+  /* Who you send in: your team or its pick, your lead first, then any ally's Pokémon that help. */
+  team: StoryFighter[];
+  /* Their Pokémon, in the order they come out. */
+  theirs: StoryFighter[];
+  /* Your whole team in its order, for a fight one on one. */
+  yours: StoryFighter[];
+};
+
 export type StoryBattleReading = {
+  /* Null while the team is empty or the estimate doesn't play the battle. */
+  fight: StoryFight | null;
   /* Null while the team is empty, so nothing is read. */
   state: MatchupState | null;
   /* What the verdict had to assume; empty when your team records it all. */
@@ -216,6 +246,11 @@ export type StoryBattleReading = {
   /* Null while your team's levels aren't recorded. */
   levels: StoryLevelsReading | null;
   members: StoryMemberReading[];
+  /*
+   * A Plan's better lead, as an index into the team, where sending it in
+   * first beats sending in the team's own first; null where it doesn't.
+   */
+  lead: number | null;
   /* Types that hit one of them for 2× that none of your recorded moves has. */
   uncoveredTypes: Type[];
   /*
@@ -578,6 +613,12 @@ type StoryBattleInput = {
   /* The Pokémon of anyone fighting beside you, read as theirs are. */
   allies?: StoryOpponentPokemon[];
   /*
+   * A Plan reads every battle at their levels, so their strongest being
+   * above you goes without saying, and its team has no order yet, so it
+   * may send in any of them first.
+   */
+  isPlan?: boolean;
+  /*
    * The battle estimate, which plays the battle out where the game's battles
    * can be: each duel and the verdict then come from your win chance. Null
    * reads by levels and types alone.
@@ -588,6 +629,8 @@ type StoryBattleInput = {
   opponentKind?: StoryOpponentKind;
   /* "Leon", or null when the battle has more than one opponent. */
   opponentName: string | null;
+  /* What your moves are called: a Play records them, a Plan's are just its moves. */
+  movesName?: "moves" | "recorded moves";
   their: StoryOpponentPokemon[];
   /* How their side picks its moves in the estimate: with thought unless they're wild. */
   theirPicker?: MovePicker;
@@ -601,6 +644,12 @@ const toChanceState = (chance: number): MatchupState =>
     : chance <= estimateLimits.challenging
       ? "challenging"
       : "balanced";
+
+/*
+ * How much more win chance another lead must give a Plan's battle to be the
+ * one to send in first: two equal leads can come out 0.1 apart by luck.
+ */
+const leadEdge = 0.2;
 
 const chanceOutcomes: Record<MatchupState, StoryDuelOutcome> = {
   balanced: "close",
@@ -619,9 +668,11 @@ type SideReading = Omit<StoryBattleReading, "picked" | "realTime"> & {
  */
 const readSide = ({
   allies = [],
+  isPlan = false,
   estimate = null,
   generationOrder,
   members,
+  movesName = "recorded moves",
   opponentKind = "trainer",
   opponentName,
   their,
@@ -864,6 +915,8 @@ const readSide = ({
 
   if (!members.length || !their.length) {
     return {
+      fight: null,
+      lead: null,
       levels,
       members: memberReadings,
       missing: [],
@@ -888,20 +941,98 @@ const readSide = ({
    * The verdict and the share of the battle you lose: what's left of your win
    * chance with the estimate, else what beating theirs costs your HP.
    */
-  const getVerdict = (): { share: number; state: MatchupState } => {
+  const getVerdict = (): {
+    /* A likely win that costs too much of the team to read as Strong. */
+    costly: { count: number; fainted: number } | null;
+    fight: StoryFight | null;
+    lead: number | null;
+    share: number;
+    state: MatchupState;
+  } => {
     if (estimate && sides) {
-      const chanceAlone = estimate.estimator.team(sides.yours, sides.their);
-      const chance = allies.length
-        ? Math.max(
-            chanceAlone,
-            estimate.estimator.team(
-              [...sides.yours, ...sides.allies],
-              sides.their,
-            ),
-          )
-        : chanceAlone;
+      /* The battle with one of yours sent in first and the others in order. */
+      const playWithLead = (lead: number) => {
+        const order = [
+          lead,
+          ...members.flatMap((_, index) => (index === lead ? [] : [index])),
+        ];
+        const yours = order.map((index) => sides.yours[index]);
+        const alone = estimate.estimator.team(yours, sides.their);
+        const together = allies.length
+          ? estimate.estimator.team([...yours, ...sides.allies], sides.their)
+          : null;
+        const isBeside = together !== null && together.chance > alone.chance;
+        const { chance, fainted } = isBeside ? together : alone;
+        const count = members.length + (isBeside ? allies.length : 0);
+        const state = toChanceState(chance);
 
-      return { share: 1 - chance, state: toChanceState(chance) };
+        return {
+          chance,
+          count,
+          fainted,
+          isBeside,
+          isCostly:
+            state === "strong" &&
+            fainted > Math.max(1, count * strongFaintedShare),
+          lead,
+          order,
+          state,
+        };
+      };
+      const first = playWithLead(0);
+      const isStrong = ({ isCostly, state }: typeof first) =>
+        state === "strong" && !isCostly;
+      let best = first;
+
+      if (isPlan && !isStrong(first)) {
+        for (let lead = 1; lead < members.length; lead += 1) {
+          const next = playWithLead(lead);
+          const isBetter =
+            isStrong(next) === isStrong(best)
+              ? next.chance > best.chance
+              : isStrong(next);
+
+          if (
+            isBetter &&
+            (next.chance >= first.chance + leadEdge ||
+              (first.isCostly && isStrong(next) && next.chance >= first.chance))
+          ) {
+            best = next;
+          }
+        }
+      }
+
+      const { chance, count, fainted, isBeside, isCostly, lead, order, state } =
+        best;
+      const yours = members.map((member, index): StoryFighter => ({
+        imageUrl: getPlayTeamMemberImageUrl(member),
+        side: sides.yours[index],
+      }));
+      const toFighter =
+        (fighters: BattleSide[]) =>
+        (pokemon: StoryOpponentPokemon, index: number): StoryFighter => ({
+          imageUrl: pokemon.imageUrl,
+          side: fighters[index],
+        });
+
+      return {
+        costly: isCostly
+          ? { count, fainted: Math.min(count, Math.round(fainted)) }
+          : null,
+        fight: {
+          chance,
+          game: estimate.game,
+          team: [
+            ...order.map((index) => yours[index]),
+            ...(isBeside ? allies.map(toFighter(sides.allies)) : []),
+          ],
+          theirs: their.map(toFighter(sides.their)),
+          yours,
+        },
+        lead: lead === 0 ? null : lead,
+        share: 1 - chance,
+        state: isCostly ? "balanced" : state,
+      };
     }
 
     const theirBattlers = their.map((pokemon) =>
@@ -947,24 +1078,39 @@ const readSide = ({
         )
       : shareAlone;
 
-    return { share, state: toBattleState(share) };
+    return {
+      costly: null,
+      fight: null,
+      lead: null,
+      share,
+      state: toBattleState(share),
+    };
   };
 
+  const { costly, fight, lead, share, state } = getVerdict();
+
   return {
-    ...getVerdict(),
+    fight,
+    lead,
     levels,
     members: memberReadings,
     missing,
-    summary: getSummary({
-      answeredCount,
-      exposedCount,
-      gap: levels?.gap ?? null,
-      hasRecordedMoves: recordedSlugs.size > 0,
-      opponentKind,
-      opponentName,
-      teamCount: members.length,
-      theirCount: their.length,
-    }),
+    share,
+    state,
+    summary: costly
+      ? `You'd likely win, but about ${costly.fainted} of ${costly.count === members.length ? "your" : "the"} ${costly.count} would faint.`
+      : getSummary({
+          answeredCount,
+          exposedCount,
+          gap:
+            isPlan && levels && levels.gap < 0 ? null : (levels?.gap ?? null),
+          hasRecordedMoves: recordedSlugs.size > 0,
+          movesName,
+          opponentKind,
+          opponentName,
+          teamCount: members.length,
+          theirCount: their.length,
+        }),
     uncoveredTypes,
     weaknesses,
   };
@@ -1159,9 +1305,13 @@ export const readStoryBattle = ({
     }
   }
 
-  const { levels, state, summary, uncoveredTypes } = best?.reading ?? whole;
+  const { fight, lead, levels, state, summary, uncoveredTypes } =
+    best?.reading ?? whole;
 
   return {
+    /* A pick plays the battle, but any of yours can meet theirs one on one. */
+    fight: fight && { ...fight, yours: whole.fight?.yours ?? fight.yours },
+    lead: lead === null ? null : (best?.indexes[lead] ?? lead),
     levels,
     members: whole.members,
     missing: whole.missing,
@@ -1258,6 +1408,7 @@ const getSummary = ({
   exposedCount,
   gap,
   hasRecordedMoves,
+  movesName,
   opponentKind,
   opponentName,
   teamCount,
@@ -1267,6 +1418,7 @@ const getSummary = ({
   exposedCount: number;
   gap: number | null;
   hasRecordedMoves: boolean;
+  movesName: string;
   opponentKind: StoryOpponentKind;
   opponentName: string | null;
   teamCount: number;
@@ -1281,7 +1433,7 @@ const getSummary = ({
   /* Without recorded moves, your Pokémon are read by their types. */
   const lead = hasRecordedMoves ? "" : isLevelFirst ? "by type " : "by type, ";
   const noneHits = hasRecordedMoves
-    ? "none of your recorded moves hits"
+    ? `none of your ${movesName} hits`
     : "none of yours hits";
   const answers = subject
     ? answersAll

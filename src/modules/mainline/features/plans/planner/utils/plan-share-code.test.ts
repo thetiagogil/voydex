@@ -4,8 +4,6 @@ import {
   decodePlanShare,
   getPlanSharePath,
   toPlannerSlugIndex,
-  toPlanShare,
-  toSavedPlanShare,
   type PlanShare,
 } from "./plan-share-code";
 
@@ -88,32 +86,6 @@ describe("plan share code", () => {
   });
 });
 
-describe("toPlanShare", () => {
-  it("shares each slot's Pokémon by its form's slug", () => {
-    const slugs = new Map([
-      [82300, { formSlug: "corviknight" }],
-      [14401, { formSlug: "galarian-articuno" }],
-    ]);
-
-    expect(
-      toPlanShare(
-        [{ formId: 82300 }, null, { formId: 14401 }, { formId: 1 }],
-        slugs,
-        { versionGameSlug: "shield", versionGroupSlug: "sword-shield" },
-      ),
-    ).toEqual({
-      slots: [
-        { slug: "corviknight" },
-        null,
-        { slug: "galarian-articuno" },
-        null,
-      ],
-      versionGameSlug: "shield",
-      versionGroupSlug: "sword-shield",
-    });
-  });
-});
-
 describe("toPlannerSlugIndex", () => {
   const rotom = { formSlug: "rotom", speciesSlug: "rotom" };
   const articuno = { formSlug: "articuno", speciesSlug: "articuno" };
@@ -139,30 +111,6 @@ describe("toPlannerSlugIndex", () => {
   it("never lets a species slug override a form slug", () => {
     expect(toPlannerSlugIndex([galarian, articuno]).get("articuno")).toBe(
       articuno,
-    );
-  });
-});
-
-describe("toSavedPlanShare", () => {
-  it("puts each saved member in its slot and shares them in order", () => {
-    const share = toSavedPlanShare(
-      [
-        { formSlug: "pikachu", slot: 2 },
-        { formSlug: "galarian-articuno", slot: 6 },
-      ],
-      { versionGameSlug: "blue", versionGroupSlug: "rb" },
-    );
-
-    expect(share.slots).toEqual([
-      null,
-      { slug: "pikachu" },
-      null,
-      null,
-      null,
-      { slug: "galarian-articuno" },
-    ]);
-    expect(getPlanSharePath(share)).toBe(
-      "/app/planner?version=blue&team=pikachu,galarian-articuno",
     );
   });
 });

@@ -272,17 +272,14 @@ test.describe("The Codex and lists on a phone", () => {
       page.getByRole("heading", { level: 1, name: "Charizard" }),
     ).toBeVisible(forTheAnswer);
 
-    /* What you look up mid game, in order, then the facts you rarely need. */
+    /* What you look up mid game, in order, then its stats and its words. */
     const order = [
       "where-to-find",
       "evolution",
       "type-matchups",
-      "abilities",
+      "details",
       "learnset",
       "base-stats",
-      "training",
-      "breeding",
-      "pokedex-numbers",
       "pokedex-entry",
     ];
     const tops = await Promise.all(order.map((id) => topOf(page, id)));
@@ -313,19 +310,19 @@ test.describe("The Codex and lists on a phone", () => {
     }
 
     await expect(entryRow(page, "evolution").trigger).toContainText(
-      "Charmander → Charmeleon → Charizard",
+      /Charmander.*Charmeleon.*Charizard/,
     );
     await expect(entryRow(page, "type-matchups").trigger).toContainText(
       /Weak to.*Rock/,
     );
-    await expect(entryRow(page, "abilities").trigger).toContainText(
-      "Blaze, Solar Power",
+    await expect(entryRow(page, "details").trigger).toContainText(
+      /\(abilities\).*Blaze, Solar Power/,
     );
     await expect(entryRow(page, "learnset").trigger).toContainText(
-      /\d+ moves in Sword and Shield/,
+      "Level up, TM",
     );
     await expect(entryRow(page, "base-stats").trigger).toContainText(
-      "Total 534",
+      /Atk.*84.*SpA.*109.*Spe.*100/,
     );
 
     /* The band keeps to the Pokémon: its Pokédex words wait in their row. */
@@ -420,12 +417,9 @@ test.describe("The Codex and lists on a phone", () => {
     for (const id of [
       "evolution",
       "type-matchups",
-      "abilities",
+      "details",
       "learnset",
       "base-stats",
-      "training",
-      "breeding",
-      "pokedex-numbers",
       "pokedex-entry",
     ]) {
       await entryRow(page, id).trigger.click();
@@ -560,7 +554,7 @@ test.describe("The Codex and lists on a phone", () => {
 
     const evolution = entryRow(page, "evolution");
 
-    await expect(evolution.trigger).toContainText("Eevee and 8 evolutions");
+    await expect(evolution.trigger).toContainText(/Eevee.*Vaporeon.*Umbreon/);
     await evolution.trigger.click();
 
     /*
@@ -801,6 +795,13 @@ test.describe("The Codex and lists on a phone", () => {
     );
     await expect(ways.getByRole("button").last()).toContainText("All");
 
+    /* A move is one line, and its name opens what it does. */
+    await learnset.getByRole("button", { name: "Flamethrower" }).click();
+    await expect(
+      page.getByText("May burn the target (10% chance)."),
+    ).toBeVisible();
+    await page.keyboard.press("Escape");
+
     /* A search starts on every move, and a tab picked after it narrows it. */
     await learnset.getByRole("searchbox", { name: "Search moves" }).fill("fl");
     await expect(ways.getByRole("button").last()).toHaveAttribute(
@@ -829,6 +830,58 @@ test.describe("The Codex and lists on a phone", () => {
       "aria-pressed",
       "true",
     );
+  });
+
+  test("a learnset's words stay in their column down to 320px @phone", async ({
+    page,
+  }) => {
+    /* Long names, long ways to learn ("Move Reminder") and DLC names. */
+    await page.goto("/app/codex/pokemon/blaziken?game=sv", {
+      waitUntil: "networkidle",
+    });
+
+    const { row: learnset, trigger } = entryRow(page, "learnset");
+
+    await trigger.click();
+    await learnset
+      .getByRole("group", { name: /learn/i })
+      .getByRole("button", { name: /^All/ })
+      .click();
+    await expect(learnset.getByText("Move Reminder").first()).toBeAttached();
+
+    for (const width of [390, 380, 360, 320]) {
+      await page.setViewportSize({ height: 800, width });
+
+      expect(
+        await learnset.locator("tbody td").evaluateAll((cells) =>
+          cells.flatMap((cell) => {
+            const edge = cell.getBoundingClientRect().right;
+            const words = [...cell.querySelectorAll("*"), cell].filter(
+              (part) => !part.closest(".sr-only, .max-md\\:sr-only"),
+            );
+            const right = Math.max(
+              ...words.flatMap((part) =>
+                [...part.childNodes]
+                  .filter((node) => node.nodeType === Node.TEXT_NODE)
+                  .flatMap((node) => {
+                    const range = document.createRange();
+
+                    range.selectNodeContents(node);
+
+                    return [...range.getClientRects()].map(
+                      (rect) => rect.right,
+                    );
+                  }),
+              ),
+            );
+
+            return right > edge + 0.5 ? [cell.textContent] : [];
+          }),
+        ),
+        `at ${width}px`,
+      ).toEqual([]);
+      expect(await findSidewaysScrollers(page)).toEqual([]);
+    }
   });
 
   test("a game's page switches between its two versions' exclusives @phone", async ({

@@ -23,6 +23,7 @@ import {
   getPlanSharePath,
   type PlanShare,
 } from "@/modules/mainline/features/plans/planner/utils/plan-share-code";
+import type { SharedPlan } from "@/modules/mainline/features/plans/shared-team/client/shared-plan-reader";
 import type {
   PlannerEmbedding,
   PlanMember,
@@ -33,6 +34,10 @@ import type {
 
 /* The address mark that opens the unsaved Plan on arrival. */
 const continueDraftHash = "draft";
+
+const anotherGameMessage =
+  "That link is for another game. Switch to its game first, then import it.";
+const importedMessage = "Plan imported as a new, unsaved Plan";
 
 const clearAddressHash = () =>
   window.history.replaceState(
@@ -83,7 +88,7 @@ export const usePlannerImports = ({
   fitToVersionGroup: (members: PlanMember[]) => PlanMember[];
   hasSavedPlan: boolean;
   onDraftContinued: (draft: PlanDraft) => void;
-  onShareImported: (share: PlanShare) => void;
+  onShareImported: (share: Pick<PlanShare, "versionGameSlug">) => void;
   setSlots: (slots: PlannerSlots) => void;
   trainerId: string;
   versionGroup: PlannerVersionGroup;
@@ -166,9 +171,7 @@ export const usePlannerImports = ({
     /* A shared Plan always opens as a new one, never over a saved Plan. */
     if (hasSavedPlan || shareGroupSlug !== versionGroup.slug) {
       if (embedding) {
-        toast.error(
-          "That link is for another game. Switch to its game first, then import it.",
-        );
+        toast.error(anotherGameMessage);
         return;
       }
 
@@ -190,8 +193,37 @@ export const usePlannerImports = ({
     toast.success(
       missing
         ? `Plan imported. ${missing} Pokémon aren't in ${versionGroup.name}.`
-        : "Plan imported as a new, unsaved Plan",
+        : importedMessage,
     );
+  };
+
+  /*
+   * A pasted team link: its team, moves included, as a new unsaved Plan.
+   * One for another game, or pasted over a saved Plan, opens on a page of
+   * its own.
+   */
+  const applySharedPlan = ({ game, loss, members, name }: SharedPlan) => {
+    const opensElsewhere =
+      hasSavedPlan || game.versionGroupSlug !== versionGroup.slug;
+
+    if (opensElsewhere && embedding) {
+      toast.error(anotherGameMessage);
+      return;
+    }
+
+    if (opensElsewhere) {
+      writePlanSwitchHandoff(null, game.versionGroupSlug, {
+        members,
+        name,
+        versionGameSlug: game.slug,
+      });
+      router.push(appRoutes.mainlinePlanNew(game.versionGroupSlug, game.slug));
+    } else {
+      setSlots(toPlannerSlots(fitToVersionGroup(members)));
+      onShareImported({ versionGameSlug: game.slug });
+    }
+
+    toast.success(importedMessage, { description: loss ?? undefined });
   };
 
   /* A shared link's Plan, opened from the address once the page is ready. */
@@ -220,5 +252,12 @@ export const usePlannerImports = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  return { applyShare, continueDraft, dismissOffer, offered, origin };
+  return {
+    applyShare,
+    applySharedPlan,
+    continueDraft,
+    dismissOffer,
+    offered,
+    origin,
+  };
 };

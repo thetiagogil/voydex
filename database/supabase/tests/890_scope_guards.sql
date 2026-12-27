@@ -18,8 +18,8 @@ INSERT INTO gameplay.mainline_plays (id, user_id, game_id, version_group_id, sta
 VALUES
     ('89000000-0000-0000-0000-0000000000e1', '00000000-0000-0000-0000-0000000000f1', 31, 18, 2, 'Sword run'),
     ('89000000-0000-0000-0000-0000000000e2', '00000000-0000-0000-0000-0000000000f1', 1, 1, 2, 'Red run');
-INSERT INTO planning.mainline_team_plans (id, user_id, game_id, version_group_id, status_id, name)
-    VALUES ('89000000-0000-0000-0000-0000000000a1', '00000000-0000-0000-0000-0000000000f1', 31, 18, 1, 'Sword plan');
+INSERT INTO planning.mainline_team_plans (id, user_id, game_id, version_group_id, name)
+    VALUES ('89000000-0000-0000-0000-0000000000a1', '00000000-0000-0000-0000-0000000000f1', 31, 18, 'Sword plan');
 INSERT INTO gameplay.mainline_challenge_rules (id, user_id, rule_type_id, slug, name)
 VALUES
     ('89000000-0000-0000-0000-0000000000c1', '00000000-0000-0000-0000-0000000000f1', 5, 'mine', 'Mine'),
@@ -100,8 +100,12 @@ SELECT
     throws_ok ($$ INSERT INTO tracking.mainline_milestone_prerequisites (milestone_id, prerequisite_milestone_id, version_group_id, prerequisite_kind_id, sort_order)
             VALUES (183206, 183106, 18, 1, 9) $$, 'P0001', 'Cannot link game-specific mainline_milestones from different games: milestone 183206 game 32, prerequisite 183106 game 31', 'Shield''s Ghost Badge cannot wait for Sword''s Fighting Badge');
 SELECT
-    throws_ok ($$ INSERT INTO tracking.mainline_milestone_badge_refs (milestone_id, badge_id, version_group_id, relation_kind, sort_order)
-            VALUES (183106, 18005, 18, 'reward', 9) $$, '23514', 'Milestone 183106 and badge 18005 belong to different games', 'Sword''s gym cannot award Shield''s Ghost Badge');
+    throws_ok ($$ UPDATE
+            tracking.mainline_badges
+        SET
+            milestone_id = 183106
+            WHERE
+                id = 18005 $$, '23514', 'Milestone 183106 and badge 18005 belong to different games', 'Sword''s gym cannot award Shield''s Ghost Badge');
 -- A game's content scopes: its base is its own version group, an expansion a child of it.
 SELECT
     throws_ok ($$ INSERT INTO reference.game_content_scopes (game_id, version_group_id, is_base_scope, sort_order)

@@ -15,7 +15,6 @@ DECLARE
     v_version_group reference.version_groups%ROWTYPE;
     v_existing_plan planning.mainline_team_plans%ROWTYPE;
     v_game_id integer;
-    v_status_id integer;
     v_plan_id uuid;
     v_created boolean;
     v_expansion_ids integer[];
@@ -175,20 +174,8 @@ WHERE
             USING ERRCODE = '23514';
     END IF;
     IF v_existing_plan.id IS NULL THEN
-        SELECT
-            mainline_team_plan_statuses.id
-        INTO
-            v_status_id
-        FROM
-            planning.mainline_team_plan_statuses
-        WHERE
-            mainline_team_plan_statuses.slug = 'active';
-        IF v_status_id IS NULL THEN
-            RAISE EXCEPTION 'Plan status active is not set up'
-                USING ERRCODE = '23503';
-        END IF;
-        INSERT INTO planning.mainline_team_plans (user_id, game_id, version_group_id, is_either_version, status_id, name)
-            VALUES (v_user_id, v_game_id, p_version_group_id, p_game_id IS NULL, v_status_id, p_name)
+        INSERT INTO planning.mainline_team_plans (user_id, game_id, version_group_id, is_either_version, name)
+            VALUES (v_user_id, v_game_id, p_version_group_id, p_game_id IS NULL, p_name)
         RETURNING
             id
         INTO

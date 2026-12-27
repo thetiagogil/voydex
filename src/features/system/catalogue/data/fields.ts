@@ -16,7 +16,7 @@ export const fields: CatalogueFamily = {
       ],
     },
   ],
-  seeAlso: ["pokemon-build-section", "move-slot-select", "nature-effect"],
+  seeAlso: ["pokemon-fields", "move-slot-select", "nature-effect"],
   entries: [
     {
       id: "field",

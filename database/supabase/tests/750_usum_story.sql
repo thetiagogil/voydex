@@ -37,7 +37,7 @@ SELECT
             WHERE
                 mainline_milestones.version_group_id = 16
                 AND mainline_categories.slug <> 'main-story' ORDER BY mainline_categories.sort_order, mainline_milestones.sort_order $$, $$
-            VALUES ('post-game'::text, 'team-rainbow-rocket'::text, 'Team Rocket''s Castle'::text), ('side-content', 'solgaleo-or-lunala', 'Mahalo Trail'), ('side-content', 'necrozma', 'Mount Lanakila'), ('side-content', 'tapu-koko', 'Ruins of Conflict'), ('side-content', 'tapu-lele', 'Ruins of Life'), ('side-content', 'tapu-bulu', 'Ruins of Abundance'), ('side-content', 'tapu-fini', 'Ruins of Hope'), ('side-content', 'zygarde', 'Resolution Cave'), ('side-content', 'blacephalon-or-stakataka', 'Poni Grove'), ('side-content', 'ilima-bonus-trial', 'Verdant Cavern'), ('side-content', 'ultra-space-wilds', 'Ultra Space Wilds') $$, 'Ultra Sun / Ultra Moon''s optional beats sit in their chapters, each at its place');
+            VALUES ('post-game'::text, 'team-rainbow-rocket'::text, 'Team Rocket''s Castle'::text), ('side-content', 'necrozma', 'Mount Lanakila'), ('side-content', 'solgaleo-or-lunala', 'Mahalo Trail'), ('side-content', 'tapu-koko', 'Ruins of Conflict'), ('side-content', 'tapu-lele', 'Ruins of Life'), ('side-content', 'tapu-bulu', 'Ruins of Abundance'), ('side-content', 'tapu-fini', 'Ruins of Hope'), ('side-content', 'zygarde', 'Resolution Cave'), ('side-content', 'blacephalon-or-stakataka', 'Poni Grove'), ('side-content', 'ilima-bonus-trial', 'Verdant Cavern'), ('side-content', 'ultra-space-wilds', 'Ultra Space Wilds') $$, 'Ultra Sun / Ultra Moon''s optional beats sit in their chapters, each at its place');
 SELECT
     results_eq ($$
         SELECT

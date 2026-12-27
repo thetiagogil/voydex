@@ -178,14 +178,14 @@ describe("getDefaultTeamMember", () => {
 });
 
 describe("getTeamRosterSheetKeys", () => {
-  it("keeps the editor and the replace picker apart for the same Pokémon", () => {
+  it("keeps its sheet and the replace picker apart for the same Pokémon", () => {
     const id = "55375abb-2373-bb27-7797-ab75702b5364";
     const keys = getTeamRosterSheetKeys(id, {
       kind: "replace",
       playPokemonId: id,
     });
 
-    expect(keys.editor).not.toBe(keys.picker);
+    expect(keys.member).not.toBe(keys.picker);
   });
 
   it("gives the add picker one key whoever is selected", () => {

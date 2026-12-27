@@ -13,7 +13,13 @@ import {
   gameMechanics,
   resolveVersionGroupMechanics,
   supportsGameMechanic,
+  type GameMechanicsProfile,
 } from "@/modules/reference/features/games/domain/game-mechanics";
+import {
+  hasAnyBattleMechanic,
+  type BattleReference,
+} from "@/modules/reference/features/pokemon/data/battle-mechanics";
+import { readBattleReference } from "@/modules/reference/features/pokemon/server/battle-form-reader";
 import {
   ensureVersionGroupData,
   readGameMovesOnDevice,
@@ -27,6 +33,11 @@ import {
 } from "@/shared/utils/input-schemas";
 
 export type PlanMemberOptions = {
+  /* Its battle forms and Z-Moves here; null when the game has none. */
+  battle: {
+    mechanics: GameMechanicsProfile;
+    reference: BattleReference;
+  } | null;
   /* Empty when the version group has no held items. */
   heldItems: BuildItemOption[];
   /* What it can learn in every game of the version group. */
@@ -41,21 +52,23 @@ export type PlanMemberOptionsResult =
 
 const planMemberOptionsInputSchema = z.object({
   formId: positiveIntegerSchema("That Pokémon isn't one Voydex knows."),
+  speciesId: positiveIntegerSchema("That Pokémon isn't one Voydex knows."),
   versionGroupSlug: slugSchema("That Pokémon isn't one Voydex knows."),
 });
 
 /*
- * The slot sheet loads a planned Pokémon's held items and moves when its
- * build opens. A Plan is for a whole version group, so a move counts only
+ * The slot sheet loads a planned Pokémon's held items, moves and battle
+ * forms when it opens. A Plan is for a whole version group, so a move counts only
  * when every game in it teaches it, and held items only when the group's
  * capability profile has them.
  */
 export const loadPlanMemberOptionsAction = async (input: {
   formId: number;
+  speciesId: number;
   versionGroupSlug: string;
 }): Promise<PlanMemberOptionsResult> => {
   try {
-    const { formId, versionGroupSlug } = parseInput(
+    const { formId, speciesId, versionGroupSlug } = parseInput(
       planMemberOptionsInputSchema,
       input,
     );
@@ -94,7 +107,12 @@ export const loadPlanMemberOptionsAction = async (input: {
       }
 
       return {
-        options: { heldItems: [], moves: [], movesOnDevice: false },
+        options: {
+          battle: null,
+          heldItems: [],
+          moves: [],
+          movesOnDevice: false,
+        },
         status: "success",
       };
     }
@@ -134,7 +152,7 @@ export const loadPlanMemberOptionsAction = async (input: {
       generationId: group.generation_id,
       versionGroupId: group.id,
     });
-    const [heldItems, moves] = await Promise.all([
+    const [heldItems, moves, reference] = await Promise.all([
       supportsGameMechanic(mechanics, gameMechanics.heldItems)
         ? readHeldItemOptions(supabase, {
             gameIds,
@@ -147,10 +165,24 @@ export const loadPlanMemberOptionsAction = async (input: {
         moveIds: getLearnableMoveIds(learnsets, gameIds),
         versionGroupId: group.id,
       }),
+      hasAnyBattleMechanic(mechanics)
+        ? readBattleReference(supabase, {
+            formIds: [formId],
+            generationId: group.generation_id,
+            mechanics,
+            speciesIds: [speciesId],
+            versionGroupId: group.id,
+          })
+        : null,
     ]);
 
     return {
-      options: { heldItems, moves, movesOnDevice },
+      options: {
+        battle: reference ? { mechanics, reference } : null,
+        heldItems,
+        moves,
+        movesOnDevice,
+      },
       status: "success",
     };
   } catch (error) {

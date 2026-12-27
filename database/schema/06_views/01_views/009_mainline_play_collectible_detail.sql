@@ -16,16 +16,10 @@ SELECT
     mainline_collectible_types.slug AS collectible_type_slug,
     mainline_collectible_types.name AS collectible_type_name,
     mainline_collectibles.is_required_for_completion,
-    COALESCE(
-        mainline_play_settings.collectibles_tracking_enabled, TRUE
-) AS collectibles_tracking_enabled,
+    mainline_plays.collectibles_tracking_enabled,
     (
-        COALESCE(
-            mainline_play_settings.collectibles_tracking_enabled, TRUE
-)
-        AND COALESCE(
-            mainline_play_settings.include_collectibles_in_completion, TRUE
-)
+        mainline_plays.collectibles_tracking_enabled
+        AND mainline_plays.include_collectibles_in_completion
         AND mainline_collectibles.is_required_for_completion
 ) AS is_included_in_completion,
     mainline_collectible_entries.id AS collectible_entry_id,
@@ -41,7 +35,6 @@ SELECT
 mainline_play_collectible_entry_progress.collected_at
 FROM
     gameplay.mainline_plays
-    LEFT JOIN gameplay.mainline_play_settings ON mainline_play_settings.play_id = mainline_plays.id
     JOIN tracking.mainline_collectibles ON (mainline_collectibles.version_group_id = mainline_plays.version_group_id
             OR EXISTS (
                 SELECT

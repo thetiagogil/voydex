@@ -9,8 +9,7 @@ columns, foreign keys, constraints, grants, and policies are authoritative in
 - `public.profiles` is one-to-one with `auth.users`; the signup trigger also
   creates `public.user_preferences`. It holds the display name, the Pokémon
   icon (`icon_form_id`, a foreign key to `reference.pokemon_forms` added in the
-  reference tables, which load after it), the default trainer name and
-  `welcome_completed_at`.
+  reference tables, which load after it) and the default trainer name.
 - `public.tags` are user-owned, reusable, and attached through typed gameplay
   and planning join tables.
 - `public.user_preferences` holds global defaults that are not play-specific:
@@ -28,10 +27,13 @@ columns, foreign keys, constraints, grants, and policies are authoritative in
   Pokedex definitions.
 - Generation-aware attributes preserve mechanics that changed over time. A
   single game that differs from its generation has a version-group row over it:
-  `reference.move_version_group_attributes` for moves and
+  `reference.move_version_group_attributes` for a move's figures,
+  `reference.move_version_group_effects` for the words on what it does and
   `reference.pokemon_version_group_attributes` for base stats.
 - `reference.items.effect_summary` is a short "what it does" sentence, set for
   every held item and empty for items that are never held.
+  `reference.item_version_group_effects` replaces it for an older game where the
+  item worked differently.
 - `reference.tera_types` is the Tera Type lookup (the 18 types plus Stellar).
   `gameplay.mainline_play_pokemon.tera_type_id` points at it, and a form in
   `reference.pokemon_fixed_tera_types` accepts only its fixed Tera Type (or
@@ -55,7 +57,8 @@ columns, foreign keys, constraints, grants, and policies are authoritative in
   and pins it on the Story roadmap. `views.mainline_play_milestone_detail`
   exposes `location_id` and `location_name`, and each `badge_refs` entry its
   `badge_sort_order` (its place in the badge case, which can differ from
-  Story order).
+  Story order). A badge names the milestone that hands it out
+  (`tracking.mainline_badges.milestone_id`), one badge per milestone at most.
 - `tracking.mainline_battles` holds every Story battle once, with its own
   fixed id (`version_group_id` × 1000 + n). A battle that is a milestone (a
   Gym Leader, the League's Elite Four) names `milestone_id` and its
@@ -82,6 +85,14 @@ columns, foreign keys, constraints, grants, and policies are authoritative in
   step of the other game (Ho-Oh at the Bell Tower in HeartGold). Signed-in
   read only, like the other Story tables. Battles and opponent teams are
   readable signed out too, for the Codex game page's leaders.
+- `tracking.mainline_encounter_unlocks` holds the roadmap step after which a
+  version group lets you meet or catch some of its wild Pokémon (Surf with its
+  badge, a rod, swarms, a raid den's stars, a place across water, what sets a
+  roaming Pokémon free), so the Team Planner knows when a planned Pokémon can
+  join. A row covers every encounter that fits its way, place, species and
+  lowest level (null names no limit), and an encounter waits for the last of the rows that cover it. One with none
+  needs nothing but being there, and an expansion follows its base game's rows
+  too. `998_encounter_unlocks.sql` holds every game to it.
 - A Play is one game, so its Story never names the other game of its pair
   (#542). A milestone or place step both games share keeps one row and one
   ID, and where its words differ between the two games each game gets its
@@ -125,7 +136,7 @@ owner last opened the Play (Home's order); an update that sets only it
 leaves `updated_at` alone, so opening is never a change or a History moment. Completion is derived from settings,
 selected scopes, and sparse progress.
 
-`gameplay.mainline_play_settings` carries the Play's tracking switches:
+`gameplay.mainline_plays` carries the Play's own tracking switches:
 `story_tracking_enabled`, `pokedex_mode` (`caught_only` or `caught_and_seen`)
 and `collectibles_tracking_enabled`, beside the completion choices. Story off
 leaves milestones out of the completion counts and totals; collectibles off
@@ -160,7 +171,8 @@ row directly; no function is needed.
 
 - Milestone, collectible, and Pokedex progress is sparse; absence means the
   default incomplete state.
-- Pokedex progress is species-level and caught implies seen.
+- Pokedex progress is species-level: a row is a Pokémon seen, and `is_caught`
+  marks the ones caught too.
 - Timeline events are user-facing history, not a technical audit log.
 - Exact timestamps may be absent for imported historical plays; play-local
   ordering remains explicit.
@@ -176,8 +188,6 @@ row directly; no function is needed.
   ability, nature, held item, gender, and moves are optional.
 - Plan comparison is computed at read time. No per-member status or manual
   Plan-member-to-Play-member relationship is persisted.
-- `planning.clone_mainline_team_plan_for_play` copies a linked Plan and relinks
-  only the selected Play for future Play-scoped editing.
 
 ## App-Facing Mutations
 
@@ -223,7 +233,10 @@ Use reviewed security-invoker functions for atomic workflows:
 - `gameplay.add_mainline_play_pokemon` and related lifecycle functions.
 - `gameplay.update_mainline_play_pokemon` saves a Play Pokémon's editable
   details (every field is written) and replaces its current moves in slot
-  order, at most four, in one transaction. It is not a moment.
+  order, at most four, in one transaction. It is not a moment. Where it was
+  met is a place of the game (`met_location_id`) or a place typed by hand
+  (`met_location_label`): a picked place clears the typed one, and the table
+  never holds both.
 - `gameplay.move_mainline_play_pokemon` moves a team or reserve Pokémon to
   another slot (1–6 team, 7–12 reserve; the state follows the slot) and swaps
   it with the Pokémon already there, in one statement. It refuses to leave the
@@ -252,8 +265,6 @@ Use reviewed security-invoker functions for atomic workflows:
   progress, notes, decisions, milestone-linked History events, snapshots, and
   snapshot moves. Suggested and unrelated branches are not part of the
   correction.
-- `gameplay.set_mainline_play_collectible_entry_progress`.
-- `gameplay.set_mainline_play_pokedex_species_progress`.
 - `planning.link_mainline_team_plan_to_play` links a Play to a Plan of the
   same owner and version group (a Plan is for either game; the link keeps the
   Play's game), moving an existing link when asked; plus plan-member

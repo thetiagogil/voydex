@@ -327,13 +327,12 @@ export function assertCoreMechanicsRowsetFingerprints(context, tableRows) {
         "priority",
         "damage_class",
         "effect_summary",
-        "effect_detail",
       ],
       sortColumns: ["move_id", "generation_start_id"],
       expected: {
-        count: 1193,
+        count: 1279,
         sha256:
-          "644b176430160b752991c94a708f6e95ae0c9563f0835b3906d32fa0ad461a39",
+          "deec16611f9282fb6517eba55b51367bde86a755133d25b4159f79a2d2cfea82",
       },
     },
   ];

@@ -51,7 +51,7 @@ let versionGroupReads = 0;
 
 const readSwordShield = (table: string): Result => {
   if (table === "mainline_team_plan_summary") {
-    return { data: { status_slug: "active" }, error: null };
+    return { data: { archived_at: null }, error: null };
   }
 
   if (table === "games") {
@@ -155,7 +155,7 @@ describe("savePlan", () => {
     const { client, rpcCalls } = createFakeClient({
       read: (table) =>
         table === "mainline_team_plan_summary"
-          ? { data: { status_slug: "archived" }, error: null }
+          ? { data: { archived_at: "2026-11-01T10:00:00Z" }, error: null }
           : readSwordShield(table),
       rpc: () => ({ data: null, error: null }),
     });

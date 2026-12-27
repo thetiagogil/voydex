@@ -11,6 +11,7 @@
 -- ============================================================================
 
 INSERT INTO tracking.mainline_milestone_decision_options (
+  id,
   milestone_id,
   slug,
   label,
@@ -21,12 +22,12 @@ INSERT INTO tracking.mainline_milestone_decision_options (
   sort_order
 ) VALUES
   -- Choose Starter -> Treecko
-  (50001, 'treecko', 'Treecko', 'Choose Treecko as the first partner Pokémon.', 252, 25200, NULL, 1),
+  (5000101, 50001, 'treecko', 'Treecko', 'Choose Treecko as the first partner Pokémon.', 252, 25200, NULL, 1),
   -- Choose Starter -> Torchic
-  (50001, 'torchic', 'Torchic', 'Choose Torchic as the first partner Pokémon.', 255, 25500, NULL, 2),
+  (5000102, 50001, 'torchic', 'Torchic', 'Choose Torchic as the first partner Pokémon.', 255, 25500, NULL, 2),
   -- Choose Starter -> Mudkip
-  (50001, 'mudkip', 'Mudkip', 'Choose Mudkip as the first partner Pokémon.', 258, 25800, NULL, 3),
+  (5000103, 50001, 'mudkip', 'Mudkip', 'Choose Mudkip as the first partner Pokémon.', 258, 25800, NULL, 3),
   -- Fossil Choice -> Root Fossil
-  (50006, 'root-fossil', 'Root Fossil (Lileep)', 'Choose the Root Fossil, which restores into Lileep.', 345, 34500, 156, 1),
+  (5000601, 50006, 'root-fossil', 'Root Fossil (Lileep)', 'Choose the Root Fossil, which restores into Lileep.', 345, 34500, 156, 1),
   -- Fossil Choice -> Claw Fossil
-  (50006, 'claw-fossil', 'Claw Fossil (Anorith)', 'Choose the Claw Fossil, which restores into Anorith.', 347, 34700, 157, 2);
+  (5000602, 50006, 'claw-fossil', 'Claw Fossil (Anorith)', 'Choose the Claw Fossil, which restores into Anorith.', 347, 34700, 157, 2);
