@@ -38,7 +38,7 @@ const cardVariants = cva(
          * beside others such as a ⋯. Everything on the card lifts along.
          */
         interactive:
-          "bg-surface shadow-open transition-[translate,background-color] duration-150 hover:-translate-y-0.5 focus-visible:-translate-y-0.5 group-hover/card-link:-translate-y-0.5 group-focus-visible/card-link:-translate-y-0.5 group-focus-visible/card-link:outline-3 group-focus-visible/card-link:outline-offset-2 group-focus-visible/card-link:outline-(--focus) has-[[data-slot=card-open]:focus-visible]:-translate-y-0.5 has-[[data-slot=card-open]:focus-visible]:outline-3 has-[[data-slot=card-open]:focus-visible]:outline-offset-2 has-[[data-slot=card-open]:focus-visible]:outline-(--focus)",
+          "bg-surface shadow-open transition-[translate,background-color] duration-150 motion-safe:hover:-translate-y-0.5 motion-safe:focus-visible:-translate-y-0.5 motion-safe:group-hover/card-link:-translate-y-0.5 motion-safe:group-focus-visible/card-link:-translate-y-0.5 group-focus-visible/card-link:outline-3 group-focus-visible/card-link:outline-offset-2 group-focus-visible/card-link:outline-(--focus) motion-safe:has-[[data-slot=card-open]:focus-visible]:-translate-y-0.5 has-[[data-slot=card-open]:focus-visible]:outline-3 has-[[data-slot=card-open]:focus-visible]:outline-offset-2 has-[[data-slot=card-open]:focus-visible]:outline-(--focus)",
       },
     },
     defaultVariants: {

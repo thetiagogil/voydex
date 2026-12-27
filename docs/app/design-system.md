@@ -439,8 +439,9 @@ when motion is reduced. The first tour goes to each step at once, because its
 card moves with what it points at. Arriving on a page, or swapping what a page shows,
 starts in place at once. A row that scrolls sideways asks
 `getScrollBehavior` (`src/shared/utils/motion.ts`). Tailwind's `motion-reduce:`
-and `motion-safe:` classes follow the device alone until the redesign pass, so
-None does not reach them yet.
+and `motion-safe:` classes follow the setting and the device alike
+(`src/app/globals.css`). A rise on hover is always `motion-safe:`: stilling
+its transition alone would leave a jump.
 
 Whatever lifts carries everything on it: a card's badges, its lock, its ⋯
 menu and its corner bubbles sit inside the element that moves, never as an
