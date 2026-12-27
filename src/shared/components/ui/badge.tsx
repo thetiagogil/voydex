@@ -39,6 +39,8 @@ const badgeVariants = cva(
         sm: "h-6 px-2.5 text-12 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&>svg]:size-3.5",
         // 13px with a 14px mark, 28px tall; wraps when it must.
         md: "min-h-7 gap-1.5 px-2.75 py-0.5 copy-label [&>svg]:size-3.5",
+        // A figure in a grid: as wide as its cell, so a row reads as a scale.
+        cell: "h-7 w-full px-1 text-12 tabular-nums",
       },
     },
     defaultVariants: {

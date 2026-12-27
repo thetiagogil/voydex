@@ -365,10 +365,12 @@ export const StoryBattleReplay = ({
   className,
   fight,
   opponentName,
+  title = `Against ${opponentName}`,
 }: {
   className?: string;
   fight: StoryFight;
   opponentName: string;
+  title?: string;
 }) => {
   const battle = useBattleReplay(fight);
 
@@ -380,7 +382,7 @@ export const StoryBattleReplay = ({
       /* As tall whatever is on show, so it doesn't jump as the battle goes. */
       className="h-[min(85dvh,46rem)]"
       trigger={<WatchBattleButton className={className} />}
-      title={`Against ${opponentName}`}
+      title={title}
       meta={getReplayMeta(battle, opponentName)}
       toolbar={
         battle.pane === "battle" ? <BattleReplaySides battle={battle} /> : null

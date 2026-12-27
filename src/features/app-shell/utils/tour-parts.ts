@@ -363,6 +363,37 @@ export const tourParts: readonly TourPart[] = [
     ],
   },
   {
+    key: "simulator",
+    matches: on(appRoutes.mainlineSimulator),
+    steps: [
+      {
+        target: "simulator-game",
+        title: "The game",
+        text: "Both teams are from this game. Switch games here.",
+      },
+      {
+        target: "simulator-yours",
+        title: "Your team",
+        text: "Take it from a Play or a Plan, or pick any Pokémon. Open one to change its level and moves.",
+      },
+      {
+        target: "simulator-theirs",
+        title: "Their team",
+        text: "Pick anyone you battle in the game, or make up a team.",
+      },
+      {
+        target: "simulator-answer",
+        title: "Who wins",
+        text: "How often each team wins, and why. It changes as you change the teams.",
+      },
+      {
+        target: "simulator-saved",
+        title: "Keep it",
+        text: "Save both teams as they are, to open them again later.",
+      },
+    ],
+  },
+  {
     key: "codex-pokemon",
     matches: on(appRoutes.codexPokemon),
     steps: [

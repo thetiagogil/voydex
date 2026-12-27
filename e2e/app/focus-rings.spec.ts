@@ -22,6 +22,7 @@ const pages = [
   ["Plays", "/app/plays", false],
   ["Plans", "/app/plans", false],
   ["Team Planner", "/app/planner?vg=rb", false],
+  ["Simulator", "/app/simulator?version=red", false],
   ["Library", "/app/library", false],
   /* A collector card says its count in words; only a shiny one has a mark. */
   ["Collection", "/app/collection", false],

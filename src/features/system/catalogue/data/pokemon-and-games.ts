@@ -59,6 +59,7 @@ export const pokemonAndGames: CatalogueFamily = {
       names: ["PokemonCollectorCard"],
       options: [
         "All in its type's colour",
+        "`colour` the whole card in another colour, its side's in a battle (its type badges keep theirs)",
         "`missing`, `past` and pending states",
       ],
       phone:
@@ -117,7 +118,8 @@ export const pokemonAndGames: CatalogueFamily = {
       names: ["PokemonAvatar", "PokemonAvatarTile", "PokemonAvatarSlot"],
       options: [
         "Art on a round pale tint of its first type",
-        "`PokemonAvatarTile` is a button that opens it over the page",
+        "`colour` the tint in another colour, its side's in a battle",
+        "`PokemonAvatarTile` is a button that opens it over the page, or adds it to a team (`disabled` while it can't)",
         "an open slot is a dashed ring of the same size",
         '`ground="none"` for the bare art, a mark in a line',
       ],

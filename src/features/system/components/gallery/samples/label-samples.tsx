@@ -136,6 +136,11 @@ const BadgeSample = () => (
     <Specimen label="Badge sizes" note="sm 24px and md 28px">
       <Badge size="sm">sm</Badge>
       <Badge size="md">md</Badge>
+      <span className="w-20">
+        <Badge size="cell" variant="ok">
+          cell
+        </Badge>
+      </span>
       <Badge size="md" variant="ok">
         <AppIcon icon={appIcons.status.active} />
         With a mark
@@ -277,6 +282,15 @@ const IconDiscSample = () => (
         </IconDisc>
       ))}
     </Specimen>
+    <Specimen
+      label="IconDisc, paper"
+      note="A short word on the page's wall, between two teams"
+      ground="ground"
+    >
+      <IconDisc size="lg" tone="paper">
+        VS
+      </IconDisc>
+    </Specimen>
   </>
 );
 
@@ -322,6 +336,12 @@ const MeterSample = () => {
       >
         Change HP
       </Button>
+      <Meter
+        aria-label="Your team's chance to win"
+        value={35}
+        fill="var(--side-yours)"
+        rest="var(--side-theirs)"
+      />
     </Specimen>
   );
 };
