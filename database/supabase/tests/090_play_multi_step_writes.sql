@@ -5,7 +5,7 @@ SET LOCAL search_path = extensions, public;
 INSERT INTO auth.users (instance_id, id, aud, role, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data, created_at, updated_at)
     VALUES ('00000000-0000-0000-0000-000000000000', '00000000-0000-0000-0000-0000000000c1', 'authenticated', 'authenticated', 'multi-step-a@example.test', '', NOW(), '{"provider":"email","providers":["email"]}', '{}', NOW(), NOW()), ('00000000-0000-0000-0000-000000000000', '00000000-0000-0000-0000-0000000000d2', 'authenticated', 'authenticated', 'multi-step-b@example.test', '', NOW(), '{"provider":"email","providers":["email"]}', '{}', NOW(), NOW());
 SELECT
-    plan (39);
+    plan (44);
 SELECT
     set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000c1', TRUE);
 CREATE TEMPORARY TABLE alola ON COMMIT DROP AS
@@ -410,6 +410,76 @@ SELECT
                 ARRAY[3, 4, 1],
                 'moves replace the old ones in slot order');
 SELECT
+    lives_ok ($$
+        SELECT
+            gameplay.update_mainline_play_pokemon ((
+                SELECT
+                    play_pokemon_id
+                FROM owl), p_nickname => 'Hoot', p_level => 30, p_gender => 'female', p_is_shiny => TRUE, p_move_ids => ARRAY[3, 4, 1], p_met_location_label => '  Poké Transfer  ') $$, 'a met place the game''s list lacks is typed');
+SELECT
+    IS ((
+            SELECT
+                ROW (met_location_label,
+                    met_location_id,
+                    met_location_name)
+            FROM
+                views.mainline_play_team_detail
+            WHERE
+                play_pokemon_id = (
+                    SELECT
+                        play_pokemon_id
+                    FROM
+                        owl)),
+                ROW ('Poké Transfer'::text,
+                    NULL::integer,
+                    NULL::text),
+                'a typed met place is kept trimmed, with no place of the game');
+SELECT
+    lives_ok ($$
+        SELECT
+            gameplay.update_mainline_play_pokemon ((
+                SELECT
+                    play_pokemon_id
+                FROM owl), p_nickname => 'Hoot', p_level => 30, p_gender => 'female', p_is_shiny => TRUE, p_move_ids => ARRAY[3, 4, 1], p_met_location_label => 'Poké Transfer', p_met_location_id => (
+            SELECT
+                MIN(id)
+            FROM reference.locations)) $$, 'a met place is picked from the game''s places');
+SELECT
+    IS ((
+            SELECT
+                ROW (met_location_label,
+                    met_location_id,
+                    met_location_name)
+            FROM
+                views.mainline_play_team_detail
+            WHERE
+                play_pokemon_id = (
+                    SELECT
+                        play_pokemon_id
+                    FROM
+                        owl)),
+                (
+                    SELECT
+                        ROW (NULL::text,
+                            locations.id,
+                            locations.name)
+                    FROM
+                        reference.locations
+                    ORDER BY
+                        locations.id
+                    LIMIT 1),
+                'a picked met place stands in for the typed one and reads with its name');
+SELECT
+    throws_ok (FORMAT($$ UPDATE
+                gameplay.mainline_play_pokemon
+            SET
+                met_location_label = 'Somewhere'
+                WHERE
+                    id = %L $$, (
+                        SELECT
+                            play_pokemon_id
+                        FROM owl)), '23514', NULL, 'a Pokémon never keeps a picked and a typed met place together');
+SELECT
     throws_ok (FORMAT($$
             SELECT
                 gameplay.update_mainline_play_pokemon (%L, p_nickname => 'Broken', p_move_ids => ARRAY[1, 2, 3, 4, 5]) $$, (
@@ -632,7 +702,7 @@ SELECT
     ok (NOT has_function_privilege('anon', 'gameplay.choose_mainline_play_partner(uuid, integer)', 'EXECUTE')
         AND NOT has_function_privilege('anon', 'gameplay.undo_mainline_play_partner(uuid, uuid)', 'EXECUTE')
         AND NOT has_function_privilege('anon', 'gameplay.update_mainline_play_general_settings(uuid, text, integer, text, date, integer)', 'EXECUTE')
-        AND NOT has_function_privilege('anon', 'gameplay.update_mainline_play_pokemon(uuid, text, integer, text, boolean, integer, integer, integer, text, integer, integer, text, integer[], integer, boolean)', 'EXECUTE')
+        AND NOT has_function_privilege('anon', 'gameplay.update_mainline_play_pokemon(uuid, text, integer, text, boolean, integer, integer, integer, text, integer, integer, text, integer[], integer, boolean, integer)', 'EXECUTE')
         AND NOT has_function_privilege('anon', 'gameplay.remove_mainline_play_pokemon(uuid, boolean)', 'EXECUTE')
         AND NOT has_function_privilege('anon', 'gameplay.find_mainline_partner_milestone(integer)', 'EXECUTE'),
         'anonymous users cannot execute the multi-step write functions');

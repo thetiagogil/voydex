@@ -68,8 +68,8 @@ export const SimulatorAssumedSection = ({
     })}
     <p className="text-ink-2 copy-note md:col-span-2">
       The battle is played many times over with its own luck: damage rolls,
-      critical hits and misses. Your team always uses its strongest hit and
-      sends its best answer next.{" "}
+      critical hits and misses. Your team uses its strongest hit, or a status
+      move where that clearly helps, and sends its best answer next.{" "}
       {hasGameTrainer
         ? "Their team keeps its order and plays the way the game's trainers do."
         : "Their team plays the same way."}{" "}

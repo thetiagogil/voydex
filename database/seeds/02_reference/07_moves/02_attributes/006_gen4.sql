@@ -36,7 +36,7 @@ VALUES
   -- Pluck Generation IV
   (365, 4, 10, 60, 100, 20, 0, 'physical', 'Eats the target''s Berry and gains its effect.'),
   -- Tailwind Generation IV
-  (366, 4, 10, NULL, NULL, 30, 0, 'status', 'Doubles the Speed of the user''s side for four turns. In Gen 4 it lasted three.'),
+  (366, 4, 10, NULL, NULL, 30, 0, 'status', 'Doubles the Speed of the user''s side for three turns.'),
   -- Acupressure Generation IV
   (367, 4, 1, NULL, NULL, 30, 0, 'status', 'Raises a random stat of the user or an ally by two stages.'),
   -- Metal Burst Generation IV
@@ -168,7 +168,7 @@ VALUES
   -- Rock Climb Generation IV
   (431, 4, 1, 90, 85, 20, 0, 'physical', 'May confuse the target (20% chance).'),
   -- Defog Generation IV
-  (432, 4, 10, NULL, NULL, 15, 0, 'status', 'Lowers the target''s evasion by one stage and clears hazards and screens. In Gen 4-5 it cleared only the target''s side.'),
+  (432, 4, 10, NULL, NULL, 15, 0, 'status', 'Lowers the target''s evasion by one stage and clears hazards and screens on its side.'),
   -- Trick Room Generation IV
   (433, 4, 11, NULL, NULL, 5, -7, 'status', 'Makes slower Pokémon move first for five turns.'),
   -- Draco Meteor Generation IV
@@ -200,7 +200,7 @@ VALUES
   -- Grass Knot Generation IV
   (447, 4, 5, NULL, 100, 20, 0, 'special', 'Stronger against heavier targets (20 to 120 power).'),
   -- Chatter Generation IV
-  (448, 4, 10, 60, 100, 20, 0, 'special', 'May confuse the target. In Gen 4-5 the chance depends on the cry Chatot recorded.'),
+  (448, 4, 10, 60, 100, 20, 0, 'special', 'May confuse the target, with a chance that depends on the cry Chatot recorded.'),
   -- Judgment Generation IV
   (449, 4, 1, 100, 100, 10, 0, 'special', 'Its type matches the Plate the user holds.'),
   -- Bug Bite Generation IV

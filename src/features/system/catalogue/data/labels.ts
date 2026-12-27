@@ -92,7 +92,7 @@ export const labels: CatalogueFamily = {
       level: "special",
       job: "The one picked thing on a picture",
       names: ["PickedMark"],
-      options: ["Red disc in a white band, top right"],
+      options: ["Blue disc in a white band, top right"],
       phone: "Same on a phone.",
       never: ["A tick drawn by hand"],
     },
@@ -102,7 +102,7 @@ export const labels: CatalogueFamily = {
       names: ["AppIcon"],
       options: [
         "`sm` 14, `md` 16, `lg` 20, `xl` 24",
-        "icons only from `appIcons`, Voydex's own shapes for game ideas (`game-icons.tsx`)",
+        "icons only from `appIcons`, Voydex's own shapes for game ideas (`game-icons.tsx`) and ways of catching (`way-icons.tsx`)",
       ],
       phone: "Same on a phone.",
       never: ["An icon imported straight from the icon set"],
@@ -151,6 +151,7 @@ export const labels: CatalogueFamily = {
       options: [
         "Flat track, the fill in the given colour",
         "`rest` the other end in a colour of its own, where two sides share the bar (a battle's chance)",
+        "`glides` slides the fill to a new value (HP in a battle)",
       ],
       phone: "Same on a phone.",
       never: ["`Progress` for a stat"],

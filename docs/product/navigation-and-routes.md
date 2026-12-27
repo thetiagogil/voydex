@@ -54,8 +54,8 @@ only for backups. Mainline, Settings, You and the Codex take this frame.
   Collection, Library and Settings back to You), the page's name, and the
   V with the name on Home, which leads out to the front page. Inside a
   Play the bar is the Play's: back to Plays, its cover and name (which
-  opens the Play's head with its facts and quick edits), a search that
-  opens the Codex on the Play's game, and a gear for Play settings.
+  opens the Play's head with its facts and quick edits), the Codex's book,
+  which opens the Codex on the Play's game, and a gear for Play settings.
 - **Bottom bar (phones, below 768px):** Plays, Planner, Codex and You on a
   fixed bar along the bottom edge. Plays stays current on `/app`, which is
   still where the app opens: on a phone `/app` and `/app/plays` are the one
@@ -393,9 +393,10 @@ recommendation and target concepts remain in the [Backlog](./backlog.md).
   Plan and Analysis are route-backed child views selected from the attached
   Team menu while the shared Play shell remains visible. The Roster takes
   `?pokemon=[playPokemonId]` (`appRoutes.mainlinePlayTeamPokemon`) to open with
-  that Pokémon selected, as an Overview team card links; on phones and tablets
-  its detail sheet opens straight away. `?add=` opens Add Pokémon, on one
-  species (and `?form=`) when given (`appRoutes.mainlinePlayTeamAdd`).
+  that Pokémon selected, as a Play's row on a Codex entry links; on phones and
+  tablets its detail sheet opens straight away. `?add=` opens Add Pokémon, on
+  one species (and `?form=`) when given. Inside the app Add Pokémon opens over
+  the page you are on instead.
 - Team Analysis reads the team as a whole; how it fares in each Story battle
   lives in Story, in the battle's milestone sheet.
 - Progress owns only Story, Pokédex, and Collectibles. Its parent route opens

@@ -92,7 +92,7 @@ export const PlannerDockedBar = ({
                     <button
                       type="button"
                       onClick={() => onOpenSlot(index)}
-                      className="focus-ring block w-full rounded-full transition-transform duration-150 hover:-translate-y-0.5"
+                      className="focus-ring block w-full rounded-full transition-transform duration-150 motion-safe:hover:-translate-y-0.5"
                     >
                       <PokemonAvatar
                         decorative

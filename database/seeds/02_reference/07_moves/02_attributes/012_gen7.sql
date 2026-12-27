@@ -122,7 +122,7 @@ VALUES
   -- Brutal Swing Generation VII
   (693, 7, 16, 60, 100, 20, 0, 'physical', 'A plain attack with no added effect.'),
   -- Aurora Veil Generation VII
-  (694, 7, 6, NULL, NULL, 20, 0, 'status', 'Weakens physical and special attacks against the user''s side for five turns. Needs hail or snow.'),
+  (694, 7, 6, NULL, NULL, 20, 0, 'status', 'Weakens physical and special attacks against the user''s side for five turns. Needs hail.'),
   -- Sinister Arrow Raid Generation VII
   (695, 7, 14, 180, NULL, 1, 0, 'physical', 'Decidueye''s own Z-Move. A plain attack with no added effect.'),
   -- Malicious Moonsault Generation VII

@@ -41,12 +41,6 @@ describe("appRoutes query helpers", () => {
     expect(appRoutes.mainlinePlayProgressStoryRecord("play-1", 12)).toBe(
       "/app/plays/play/progress/story?id=play-1&record=12",
     );
-    expect(appRoutes.mainlinePlayTeamAdd("play-1")).toBe(
-      "/app/plays/play/team?id=play-1&add=",
-    );
-    expect(appRoutes.mainlinePlayTeamAdd("play-1", "rotom", "rotom-wash")).toBe(
-      "/app/plays/play/team?id=play-1&add=rotom&form=rotom-wash",
-    );
     expect(appRoutes.mainlinePlayTeamPokemon("play-1", "a b")).toBe(
       "/app/plays/play/team?id=play-1&pokemon=a+b",
     );

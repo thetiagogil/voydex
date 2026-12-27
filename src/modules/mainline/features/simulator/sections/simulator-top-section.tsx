@@ -1,6 +1,7 @@
 "use client";
 
 import { appRoutes } from "@/config/routes";
+import { tourTarget } from "@/config/tour";
 import type { PlannerVersionGroupOption } from "@/modules/mainline/public-simulator-sources";
 import { GameOptionCover } from "@/modules/reference/features/games/components/game-option-cover";
 import { getGameShortName } from "@/modules/reference/features/games/utils/game-display";
@@ -15,9 +16,10 @@ import {
 import { Button } from "@/shared/components/ui/button";
 
 /*
- * The head of the Simulator's band: the path back, the title with the
- * saved setups and Save (both move to the red bar on a phone), then the
- * game as a control of its own, since everything on the page follows it.
+ * The head of the Simulator's band: the path back, then the title with the
+ * page's controls in one row. The game comes first, as everything on the
+ * page follows it, then the saved setups and Save (both move to the red
+ * bar on a phone, where the game keeps the row to itself).
  */
 export const SimulatorTopSection = ({
   canSave,
@@ -58,27 +60,36 @@ export const SimulatorTopSection = ({
         quietOnPhones
         description="Put any two teams from one game against each other and see who wins"
         action={
-          <div className="flex flex-wrap gap-2 max-md:hidden">
-            <Button type="button" variant="secondary" onClick={onShowSaved}>
-              {savedLabel}
-            </Button>
-            <Button type="button" disabled={!canSave} onClick={onSave}>
-              Save setup
-            </Button>
-          </div>
+          <>
+            <SelectControl
+              ariaLabel="Game"
+              {...tourTarget("simulator-game")}
+              className="max-md:w-full"
+              options={options}
+              placeholder="Game"
+              prefix="Game"
+              searchPlaceholder="Search games"
+              size="sm"
+              value={versionGameSlug}
+              onValueChange={(slug) => {
+                if (slug !== versionGameSlug) onGameChange(slug);
+              }}
+            />
+            <div className="flex flex-wrap gap-2 max-md:hidden">
+              <Button type="button" variant="secondary" onClick={onShowSaved}>
+                {savedLabel}
+              </Button>
+              <Button
+                {...tourTarget("simulator-saved")}
+                type="button"
+                disabled={!canSave}
+                onClick={onSave}
+              >
+                Save setup
+              </Button>
+            </div>
+          </>
         }
-      />
-      <SelectControl
-        ariaLabel="Game"
-        className="mt-2 w-full sm:w-72"
-        options={options}
-        placeholder="Game"
-        prefix="Game"
-        searchPlaceholder="Search games"
-        value={versionGameSlug}
-        onValueChange={(slug) => {
-          if (slug !== versionGameSlug) onGameChange(slug);
-        }}
       />
       <PhoneBarTools>
         <PhoneBarButton
@@ -88,6 +99,7 @@ export const SimulatorTopSection = ({
         />
         <PhoneBarButton
           label="Save setup"
+          {...tourTarget("simulator-saved")}
           icon={appIcons.actions.save}
           disabled={!canSave}
           onClick={onSave}

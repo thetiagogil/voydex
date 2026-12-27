@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode, Ref } from "react";
+import type { CSSProperties, MouseEventHandler, ReactNode, Ref } from "react";
 
 import {
   ExplanatoryTip,
@@ -6,6 +6,7 @@ import {
 } from "@/shared/components/tips/explanatory-tip";
 import { FactRow } from "@/shared/components/surfaces/fact-row";
 import { Link } from "@/shared/components/actions/link";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { Card } from "@/shared/components/ui/card";
 import { cn } from "@/shared/utils/cn";
 
@@ -18,17 +19,19 @@ type MomentCardProps = {
    * The text that explains the moment (the player's note, or the game's own
    * words for a milestone). The card says its start, on one line, and what
    * happened opens all of it in a tip card (`MomentTip`), with the tip's
-   * dots under it. A card that opens a page (Home, a day's moments) has no
-   * tip, as its press opens the page, so it says two lines.
+   * dots under it. A card that opens something (Home, a day's moments) has
+   * no tip, as its press opens that, so it says two lines.
    */
   description?: string | null;
   /* What happened: two lines at most, then it is cut. */
   headline: ReactNode;
   /*
-   * The card opens this page (its moment in History, from Home and a day's
-   * moments): it takes the edge and the lift.
+   * The card goes to this page (its moment in History, from a day's
+   * moments): it takes the edge and the lift, and an arrow that says so.
    */
   href?: string;
+  /* The card opens something over the page (Home): the edge and the lift alone. */
+  onClick?: MouseEventHandler<HTMLButtonElement>;
   medallion: MedallionContent;
   /*
    * The tip what happened opens, where the moment has more to show than its
@@ -67,6 +70,7 @@ export const MomentCard = ({
   href,
   medallion,
   medallionFaded = false,
+  onClick,
   play,
   tip: tipContent,
   when,
@@ -76,6 +80,7 @@ export const MomentCard = ({
     (description ? (
       <MomentTip description={description} medallion={medallion} />
     ) : null);
+  const opens = Boolean(href || onClick);
   /* What happened never takes more than two lines, on the smallest phone too. */
   const words = <span className="line-clamp-2">{headline}</span>;
   /*
@@ -83,7 +88,7 @@ export const MomentCard = ({
    * themselves, so a phone's 44px reach round them stays whole.
    */
   const tip =
-    content && !href ? (
+    content && !opens ? (
       <ExplanatoryTip
         content={content}
         nativeButton={false}
@@ -92,15 +97,22 @@ export const MomentCard = ({
         {words}
       </ExplanatoryTip>
     ) : null;
-  /* A link card is the link alone: an article inside it hides its words. */
-  const Frame = href ? "div" : "article";
+  /* A card you press is that alone: an article inside it hides its words. */
+  const Frame = opens ? "div" : "article";
   const card = (
     <Card
       size="sm"
-      variant={href ? "interactive" : "default"}
+      variant={opens ? "interactive" : "default"}
       className={cn("h-full min-w-0 gap-0", className)}
     >
-      <Frame className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-center gap-4">
+      <Frame
+        className={cn(
+          "grid min-w-0 items-center gap-4",
+          href
+            ? "grid-cols-[auto_minmax(0,1fr)_auto]"
+            : "grid-cols-[auto_minmax(0,1fr)]",
+        )}
+      >
         <Medallion content={medallion} faded={medallionFaded} />
         {/*
          * On a phone what happened takes the whole width, and when drops to
@@ -120,7 +132,7 @@ export const MomentCard = ({
             <p
               className={cn(
                 "text-ink-2 copy-note col-start-1 row-start-2 min-w-0 md:col-span-2",
-                href ? "line-clamp-2" : "truncate",
+                opens ? "line-clamp-2" : "truncate",
               )}
             >
               {description}
@@ -133,25 +145,42 @@ export const MomentCard = ({
             wrap={false}
           />
         </div>
+        {href ? (
+          <AppIcon
+            icon={appIcons.actions.next}
+            size="md"
+            className="text-ink-3"
+          />
+        ) : null}
       </Frame>
     </Card>
   );
 
-  if (!href) {
-    return card;
-  }
-
   /*
-   * The moment's own tip stays off (its press opens the page), but a
+   * The moment's own tip stays off (its press opens something), but a
    * Pokémon medallion still opens the Pokémon's tip, as every Pokémon does.
    */
-  return (
-    <Link
-      href={href}
-      className="group/card-link block h-full rounded-lg outline-none"
+  if (href) {
+    return (
+      <Link
+        href={href}
+        className="group/card-link block h-full rounded-lg outline-none"
+      >
+        {card}
+      </Link>
+    );
+  }
+
+  return onClick ? (
+    <button
+      type="button"
+      onClick={onClick}
+      className="group/card-link block h-full w-full rounded-lg text-left outline-none"
     >
       {card}
-    </Link>
+    </button>
+  ) : (
+    card
   );
 };
 

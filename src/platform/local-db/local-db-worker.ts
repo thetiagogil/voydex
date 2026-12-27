@@ -4,8 +4,11 @@ import { worker } from "@electric-sql/pglite/worker";
 import {
   answerWriteRequests,
   createWriteQueue,
+  spaceWrites,
 } from "@/platform/local-db/durable-writes";
+import { createFileWriter } from "@/platform/local-db/file-writes";
 import { readFsBundle } from "@/platform/local-db/fs-bundle";
+import { idbfsFiles } from "@/platform/local-db/idbfs-files";
 import { localDbOptions } from "@/platform/local-db/local-db-options";
 import { answerWorkerQueries } from "@/platform/local-db/worker-queries";
 import { tellingFailure } from "@/platform/local-db/worker-start";
@@ -27,23 +30,48 @@ class CountedPGlite extends PGlite {
   }
 }
 
+const idbPrefix = "idb://";
+/* The folder the library keeps a database in; also its IndexedDB name. */
+const filesRoot = "/pglite";
+/* The least time between two writes nobody waits for (`spaceWrites`). */
+const quietWriteGapMs = 100;
+
 /*
  * IndexedDB storage whose writes go through one queue, so a page can wait
  * for everything saved so far to be written (`waitForWrites`), relaxed
- * durability or not.
+ * durability or not. Each write keeps the files of one moment
+ * (`file-writes.ts`); the library's own could keep a mix.
  */
 class QueuedIdbFs extends IdbFs {
+  #write: (() => Promise<void>) | null = null;
+
   readonly writeAll = createWriteQueue(
-    () => super.syncToFs(),
+    () => this.#writeFiles(),
     () => queries,
   );
 
-  override syncToFs() {
-    return this.writeAll();
+  #writeFiles() {
+    if (!this.#write) {
+      if (!this.pg) throw new Error("The device database hasn't started.");
+
+      const { files, store } = idbfsFiles(
+        this.pg.Module,
+        `${filesRoot}/${this.dataDir}`,
+      );
+
+      this.#write = createFileWriter(files, store);
+    }
+
+    return this.#write();
+  }
+
+  readonly #writeQuietly = spaceWrites(this.writeAll, quietWriteGapMs);
+
+  /* Relaxed, nothing waits for the write: the query was already answered. */
+  override syncToFs(relaxedDurability = false) {
+    return relaxedDurability ? this.#writeQuietly() : this.writeAll();
   }
 }
-
-const idbPrefix = "idb://";
 
 /* The database, once this worker leads it and it has started. */
 let started: (db: PGlite) => void = () => undefined;

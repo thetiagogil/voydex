@@ -28,9 +28,10 @@ type RecordOptions = {
  * v3's Record: one tap records the milestone where you are, without the
  * team; the toast says so with Undo and, where the milestone keeps
  * snapshots, "Add team" to save the team you have now with it. Undo marks
- * it incomplete again, taking its moment out of History too. `record` waits
- * for the save (a partner choice); `recordInstant` shows it at once and
- * saves in the background (Story, Overview's next objective).
+ * it incomplete again, taking its moment out of History too. Both ways show
+ * it recorded only once it is saved: `record` (a partner choice) and
+ * `recordInstant` (Story, Overview's next objective), which can also record
+ * the milestones before it and shows them through `onChange`.
  */
 export const useRecordMilestone = (playId: string) => {
   const [isPending, startTransition] = useTransition();
@@ -70,18 +71,28 @@ export const useRecordMilestone = (playId: string) => {
   const recordInstant = (
     milestone: RecordableMilestone,
     options: InstantRecordOptions,
-  ) =>
-    void recordMilestoneInstantly(
-      {
-        addTeam,
-        notify: toast,
-        record: recordMainlinePlayMilestoneAction,
-        undo: undoMainlinePlayMilestoneAction,
-      },
-      playId,
-      milestone,
-      options,
-    );
+  ) => {
+    /* One record at a time: a second tap while saving does nothing. */
+    if (isPending) {
+      return;
+    }
+
+    setPendingMilestoneId(milestone.id);
+    startTransition(async () => {
+      await recordMilestoneInstantly(
+        {
+          addTeam,
+          notify: toast,
+          record: recordMainlinePlayMilestoneAction,
+          undo: undoMainlinePlayMilestoneAction,
+        },
+        playId,
+        milestone,
+        options,
+      );
+      setPendingMilestoneId(null);
+    });
+  };
 
   const record = (
     milestone: RecordableMilestone,

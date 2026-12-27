@@ -106,7 +106,7 @@ export const pokemonAndGames: CatalogueFamily = {
       options: [
         "Dashed tile, as tall as a collector card",
         "`size` `wide` beside a `PokemonWideCard`",
-        "a link or a button",
+        "a button when it adds one",
       ],
       phone:
         "As tall as the collector cards beside it, so it follows their size.",
@@ -119,7 +119,9 @@ export const pokemonAndGames: CatalogueFamily = {
       options: [
         "Art on a round pale tint of its first type",
         "`colour` the tint in another colour, its side's in a battle",
+        "`PokemonAvatarTile` is a button that opens it over the page",
         "an open slot is a dashed ring of the same size",
+        '`ground="none"` for the bare art, a mark in a line',
       ],
       phone:
         "`PokemonAvatarTile` gets a tap 4px past its edge below 768px, so six across still reach 44px.",

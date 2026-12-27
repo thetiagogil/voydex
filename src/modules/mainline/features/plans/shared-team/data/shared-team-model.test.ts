@@ -88,6 +88,10 @@ const data: SharedTeamData = {
     /* Another table's id that happens to match says nothing here. */
     { becomes: null, id: "3500", table: "reference.moves" },
   ],
+  itemEffects: [
+    { effect_summary: "Heals once.", item_id: 234, version_group_id: 1 },
+    { effect_summary: "Heals a lot.", item_id: 234, version_group_id: 20 },
+  ],
   items: [
     { effect_summary: null, id: 4, name: "Poké Ball", slug: "poke-ball" },
     {
@@ -95,6 +99,13 @@ const data: SharedTeamData = {
       id: 234,
       name: "Leftovers",
       slug: "leftovers",
+    },
+  ],
+  moveEffects: [
+    {
+      effect_summary: "Burns the target for a few seconds.",
+      move_id: 53,
+      version_group_id: 20,
     },
   ],
   moveFigures: [
@@ -191,7 +202,14 @@ describe("buildSharedTeam", () => {
 
     /* Fairy from X, and Sword's own figures for the move. */
     expect(sword?.members[0]).toMatchObject({
-      moves: [{ accuracy: 80, effect: "May burn.", power: 40, pp: 5 }],
+      moves: [
+        {
+          accuracy: 80,
+          effect: "Burns the target for a few seconds.",
+          power: 40,
+          pp: 5,
+        },
+      ],
       types: [{ slug: "fairy" }],
     });
   });
@@ -215,12 +233,12 @@ describe("buildSharedTeam", () => {
       };
     };
 
-    /* Sword has all but Terastal, and the ability as it works there. */
+    /* Sword has all but Terastal, and the ability and item as they work there. */
     expect(show(30)).toEqual({
       facts: [
         ["Ability", "Levitate", "Floats."],
         ["Nature", "Modest", null],
-        ["Held item", "Leftovers", "Heals a little each turn."],
+        ["Held item", "Leftovers", "Heals a lot."],
         ["Poké Ball", "Poké Ball", null],
         ["Gigantamax", "Can Gigantamax", null],
       ],
@@ -233,6 +251,25 @@ describe("buildSharedTeam", () => {
       facts: [["Poké Ball", "Poké Ball", null]],
       gender: null,
     });
+  });
+
+  it("shows the item's own words in a game without its own", () => {
+    const team = buildSharedTeam(
+      {
+        ...data,
+        itemEffects: data.itemEffects.filter(
+          (effect) => effect.version_group_id !== 20,
+        ),
+      },
+      { gameId: 30, slots: [slot(3500, [], null, build)] },
+    );
+
+    expect(team?.members[0]?.facts).toContainEqual(
+      expect.objectContaining({
+        info: "Heals a little each turn.",
+        label: "Held item",
+      }),
+    );
   });
 
   it("follows ids a later release changed", () => {

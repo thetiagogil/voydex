@@ -96,9 +96,7 @@ export const readSimulatorFacts = async (
           .in("move_id", moveIds)
           .lte("generation_start_id", generationId)
       : noRows,
-    moveIds.length
-      ? readMoveVersionGroupOverrides(supabase, { moveIds, versionGroupId })
-      : [],
+    readMoveVersionGroupOverrides(supabase, { moveIds, versionGroupId }),
     itemIds.length
       ? reference
           .from("items")

@@ -16,7 +16,7 @@ VALUES
   -- Sketch Generation II
   (166, 2, 1, NULL, NULL, 1, 0, 'status', 'Permanently copies the target''s last move in place of Sketch.'),
   -- Triple Kick Generation II
-  (167, 2, 7, 10, 90, 10, 0, 'physical', 'Hits three times, each hit stronger than the last.'),
+  (167, 2, 7, 10, 90, 10, 0, 'physical', 'Hits up to three times, each hit stronger than the last.'),
   -- Thief Generation II
   (168, 2, 16, 40, 100, 10, 0, 'special', 'Steals the target''s held item if the user holds none.'),
   -- Spider Web Generation II
@@ -34,7 +34,7 @@ VALUES
   -- Flail Generation II
   (175, 2, 1, NULL, 100, 15, 0, 'physical', 'Stronger the less HP the user has left.'),
   -- Conversion 2 Generation II
-  (176, 2, 1, NULL, NULL, 30, 0, 'status', 'Changes the user''s type to one that resists the target''s last move. In Gen 2-4 it used the last move that hit the user.'),
+  (176, 2, 1, NULL, NULL, 30, 0, 'status', 'Changes the user''s type to one that resists the target''s last move.'),
   -- Aeroblast Generation II
   (177, 2, 10, 100, 95, 5, 0, 'physical', 'Has a high critical-hit ratio.'),
   -- Cotton Spore Generation II
@@ -42,7 +42,7 @@ VALUES
   -- Reversal Generation II
   (179, 2, 7, NULL, 100, 15, 0, 'physical', 'Stronger the less HP the user has left.'),
   -- Spite Generation II
-  (180, 2, 14, NULL, 100, 10, 0, 'status', 'Cuts the PP of the target''s last move by four. In Gen 2-3 it cut two to five.'),
+  (180, 2, 14, NULL, 100, 10, 0, 'status', 'Cuts the PP of the target''s last move by two to five.'),
   -- Powder Snow Generation II
   (181, 2, 6, 40, 100, 25, 0, 'special', 'May freeze the target (10% chance).'),
   -- Protect Generation II
@@ -64,7 +64,7 @@ VALUES
   -- Octazooka Generation II
   (190, 2, 3, 65, 85, 10, 0, 'special', 'May lower the target''s accuracy by one stage (50% chance).'),
   -- Spikes Generation II
-  (191, 2, 9, NULL, NULL, 20, 0, 'status', 'Lays spikes that hurt foes switching in, up to three layers. In Gen 2 only one layer could be laid.'),
+  (191, 2, 9, NULL, NULL, 20, 0, 'status', 'Lays spikes that hurt foes switching in.'),
   -- Zap Cannon Generation II
   (192, 2, 4, 100, 50, 5, 0, 'special', 'Paralyzes the target if it hits.'),
   -- Foresight Generation II
@@ -136,13 +136,13 @@ VALUES
   -- Baton Pass Generation II
   (226, 2, 1, NULL, NULL, 40, 0, 'status', 'Switches the user out and passes its stat changes to the incoming Pokémon.'),
   -- Encore Generation II
-  (227, 2, 1, NULL, 100, 5, 0, 'status', 'Makes the target repeat its last move for three turns. In Gen 2-4 it lasted longer.'),
+  (227, 2, 1, NULL, 100, 5, 0, 'status', 'Makes the target repeat its last move for three to six turns.'),
   -- Pursuit Generation II
   (228, 2, 16, 40, 100, 20, 0, 'special', 'Doubles in power and hits first against a target that is switching out.'),
   -- Rapid Spin Generation II
   (229, 2, 1, 20, 100, 40, 0, 'physical', 'Frees the user from Leech Seed, binding moves and entry hazards.'),
   -- Sweet Scent Generation II
-  (230, 2, 1, NULL, 100, 20, 0, 'status', 'Lowers the target''s evasion by two stages. In Gen 2-5 it was one stage.'),
+  (230, 2, 1, NULL, 100, 20, 0, 'status', 'Lowers the target''s evasion by one stage.'),
   -- Iron Tail Generation II
   (231, 2, 17, 100, 75, 15, 0, 'physical', 'May lower the target''s Defense by one stage (30% chance).'),
   -- Metal Claw Generation II

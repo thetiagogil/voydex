@@ -1,5 +1,6 @@
 "use client";
 
+import { tourTarget } from "@/config/tour";
 import type { SimulatorAnswerState } from "@/modules/mainline/features/simulator/client/use-simulator-answer";
 import {
   describeAnswer,
@@ -95,7 +96,10 @@ export const SimulatorVerdictSection = ({
     : null;
 
   return (
-    <section aria-labelledby="simulator-verdict">
+    <section
+      aria-labelledby="simulator-verdict"
+      {...tourTarget("simulator-answer")}
+    >
       <h2 id="simulator-verdict" className="sr-only">
         Who wins
       </h2>

@@ -19,6 +19,15 @@ export type Move = ReferenceRow<"moves">;
 export type MoveAttribute = ReferenceRow<"move_attributes">;
 export type MoveVersionGroupAttribute =
   ReferenceRow<"move_version_group_attributes">;
+export type MoveVersionGroupEffect = Pick<
+  ReferenceRow<"move_version_group_effects">,
+  "effect_summary" | "move_id" | "version_group_id"
+>;
+/* What games change about moves against their generation rows. */
+export type MoveVersionGroupOverrides = {
+  attributes: MoveVersionGroupAttribute[];
+  effects: MoveVersionGroupEffect[];
+};
 export type Nature = ReferenceRow<"natures">;
 export type Platform = ReferenceRow<"platforms">;
 export type Pokedex = ReferenceRow<"pokedex">;

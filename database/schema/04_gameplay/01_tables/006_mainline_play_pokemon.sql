@@ -19,6 +19,7 @@ CREATE TABLE gameplay.mainline_play_pokemon (
     tera_type_id integer REFERENCES reference.tera_types (id) ON UPDATE CASCADE ON DELETE RESTRICT,
     has_gigantamax_factor boolean NOT NULL DEFAULT FALSE,
     met_location_label text,
+    met_location_id integer REFERENCES reference.locations (id) ON UPDATE CASCADE ON DELETE RESTRICT,
     met_level integer,
     ball_item_id integer REFERENCES reference.items (id) ON UPDATE CASCADE ON DELETE RESTRICT,
     personal_notes text,
@@ -34,6 +35,7 @@ CREATE TABLE gameplay.mainline_play_pokemon (
     CONSTRAINT play_pokemon_gender_check CHECK (gender IN ('male', 'female', 'genderless', 'unknown')),
     CONSTRAINT play_pokemon_nickname_length_check CHECK (nickname IS NULL OR CHAR_LENGTH(BTRIM(nickname)) BETWEEN 1 AND 100),
     CONSTRAINT play_pokemon_met_location_length_check CHECK (met_location_label IS NULL OR CHAR_LENGTH(BTRIM(met_location_label)) BETWEEN 1 AND 200),
+    CONSTRAINT play_pokemon_met_location_one_check CHECK (met_location_id IS NULL OR met_location_label IS NULL),
     CONSTRAINT play_pokemon_personal_notes_length_check CHECK (personal_notes IS NULL OR CHAR_LENGTH(BTRIM(personal_notes)) BETWEEN 1 AND 5000)
 );
 
@@ -81,6 +83,10 @@ CREATE INDEX play_pokemon_ball_item_idx ON gameplay.mainline_play_pokemon (ball_
 WHERE
     ball_item_id IS NOT NULL;
 
+CREATE INDEX play_pokemon_met_location_idx ON gameplay.mainline_play_pokemon (met_location_id)
+WHERE
+    met_location_id IS NOT NULL;
+
 COMMENT ON TABLE gameplay.mainline_play_pokemon IS 'Pokémon recorded in a play. Current identity can change through recorded evolutions or form changes.';
 
 COMMENT ON COLUMN gameplay.mainline_play_pokemon.roster_state_id IS 'Stable lookup IDs: 1 active, 2 reserve, 3 retired, 4 replaced.';
@@ -88,6 +94,8 @@ COMMENT ON COLUMN gameplay.mainline_play_pokemon.roster_state_id IS 'Stable look
 COMMENT ON COLUMN gameplay.mainline_play_pokemon.tera_type_id IS 'The Tera Type it Terastallizes into (a type or Stellar), in games with Terastal. NULL means not recorded. A form with a fixed Tera Type (reference.pokemon_fixed_tera_types) accepts only that one.';
 
 COMMENT ON COLUMN gameplay.mainline_play_pokemon.has_gigantamax_factor IS 'Whether it can Gigantamax, in games with Dynamax. It keeps the Factor when it evolves.';
+
+COMMENT ON COLUMN gameplay.mainline_play_pokemon.met_location_id IS 'Where it was met, as a place of the game. A place the game''s list lacks is typed into met_location_label instead, and only one of the two is set.';
 
 COMMENT ON COLUMN gameplay.mainline_play_pokemon.slot IS 'Current roster slot. Active uses 1 to 6; reserve uses 7 to 12; retired/replaced rows have no slot.';
 

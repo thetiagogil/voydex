@@ -17,7 +17,7 @@ const record: TeamMemberEditorValues = {
   isShiny: false,
   level: "48",
   metLevel: "",
-  metLocation: "",
+  metLocation: ["", ""],
   moveIds: ["", "", "", ""],
   natureId: "",
   nickname: "",

@@ -148,7 +148,10 @@ WHERE
             JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_story_battles.opponent_id
             LEFT JOIN reference.locations AS battle_locations ON battle_locations.id = mainline_story_battles.location_id
         WHERE
-            mainline_story_battles.milestone_id = mainline_milestones.id
+            -- Named so only this version group's battles are worked out for
+            -- each milestone, not every game's.
+            mainline_story_battles.version_group_id = mainline_milestones.version_group_id
+            AND mainline_story_battles.milestone_id = mainline_milestones.id
             AND (mainline_story_battles.game_id IS NULL
                 OR mainline_story_battles.game_id = mainline_plays.game_id)) AS opponent_refs ON TRUE
     LEFT JOIN LATERAL (

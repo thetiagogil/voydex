@@ -147,6 +147,57 @@ export const curingBerries: Record<string, readonly string[]> = {
   "Rawst Berry": ["brn"],
 };
 
+/* Abilities that keep every status condition out, and those that keep out some. */
+export const statusImmuneAbilities: Record<string, readonly string[]> = {
+  Comatose: ["brn", "frz", "par", "psn", "slp", "tox"],
+  Immunity: ["psn", "tox"],
+  Insomnia: ["slp"],
+  Limber: ["par"],
+  "Magma Armor": ["frz"],
+  "Pastel Veil": ["psn", "tox"],
+  "Purifying Salt": ["brn", "frz", "par", "psn", "slp", "tox"],
+  "Sweet Veil": ["slp"],
+  "Thermal Exchange": ["brn"],
+  "Vital Spirit": ["slp"],
+  "Water Bubble": ["brn"],
+  "Water Veil": ["brn"],
+};
+
+/* Abilities no status move used on their Pokémon gets past. */
+export const statusMoveProofAbilities = new Set([
+  "Good as Gold",
+  "Magic Bounce",
+]);
+
+/* Status moves made of powder or spores, which Grass types shrug off from Generation 6. */
+export const powderMoves = new Set([
+  "cotton-spore",
+  "poison-powder",
+  "sleep-powder",
+  "spore",
+  "stun-spore",
+]);
+
+/* Status moves made of sound, which Soundproof keeps out. */
+export const soundMoves = new Set([
+  "confide",
+  "grass-whistle",
+  "growl",
+  "metal-sound",
+  "noble-roar",
+  "screech",
+  "sing",
+  "supersonic",
+]);
+
+/* Held items that keep their holder to attacks, or to the first move it uses. */
+export const attackOnlyItems = new Set([
+  "Assault Vest",
+  "Choice Band",
+  "Choice Scarf",
+  "Choice Specs",
+]);
+
 /* Types that weather doesn't hurt. */
 export const weatherImmuneTypes: Record<string, readonly string[]> = {
   Hail: ["ice"],

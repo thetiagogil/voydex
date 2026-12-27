@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 
+import { tourTarget } from "@/config/tour";
 import { getSimulatorName } from "@/modules/mainline/features/simulator/data/simulator-battle";
 import {
   sideColours,
@@ -52,7 +53,13 @@ export const SimulatorSideSection = ({
   const changeRef = useRef<HTMLButtonElement>(null);
 
   return (
-    <section aria-labelledby={id} className="flex min-w-0 flex-col gap-3">
+    <section
+      aria-labelledby={id}
+      className="flex min-w-0 flex-col gap-3"
+      {...(sideKey === "yours"
+        ? tourTarget("simulator-yours")
+        : tourTarget("simulator-theirs"))}
+    >
       <div className="flex min-h-9 items-center gap-3">
         <div className="flex min-w-0 flex-1 flex-col sm:flex-row sm:items-baseline sm:gap-2">
           <h2

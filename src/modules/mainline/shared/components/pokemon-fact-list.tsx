@@ -1,6 +1,7 @@
 import { getItemImageUrl } from "@/modules/reference/features/items/data/item-images";
 import { NatureEffect } from "@/modules/reference/features/pokemon/components/nature-effect";
 import { ItemIcon } from "@/shared/components/labels/item-icon";
+import { LabelledFact } from "@/shared/components/surfaces/labelled-fact";
 import {
   ExplanatoryTip,
   TipWords,
@@ -87,34 +88,25 @@ export const PokemonFactList = ({
 }) => (
   <dl className={cn("grid gap-4 sm:grid-cols-2", className)}>
     {facts.map((fact) => (
-      <div key={fact.label} className="min-w-0">
-        <dt className="text-ink-2 copy-label flex h-5 items-center gap-1.5">
-          {fact.label}
-        </dt>
-        <dd
-          className={cn(
-            "text-15 mt-0.5 flex min-h-6 items-center gap-2 wrap-break-word",
-            fact.empty ? "text-ink-3 font-semibold" : "font-extrabold",
-          )}
-        >
-          <PokemonFactValue fact={fact} />
-        </dd>
-        {fact.nature ? (
-          <dd className="mt-0.5">
+      <LabelledFact
+        key={fact.label}
+        label={fact.label}
+        empty={fact.empty}
+        /* One line, so a long effect never moves the rows below; the name opens it all. */
+        detail={fact.detail}
+        detailOneLine
+        extra={
+          fact.nature ? (
             <NatureEffect
               increased={fact.nature.increased}
               decreased={fact.nature.decreased}
               size="label"
             />
-          </dd>
-        ) : null}
-        {/* One line, so a long effect never moves the rows below; the name opens it all. */}
-        {fact.detail ? (
-          <dd className="text-ink-2 copy-meta h-5 truncate leading-5">
-            {fact.detail}
-          </dd>
-        ) : null}
-      </div>
+          ) : null
+        }
+      >
+        <PokemonFactValue fact={fact} />
+      </LabelledFact>
     ))}
   </dl>
 );

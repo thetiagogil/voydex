@@ -107,8 +107,9 @@ export const MainlinePlayProgressStory = ({
   recordMilestoneId?: number | null;
 }) => {
   /*
-   * Record and Undo show at once while they save (as the Pokédex marks):
-   * these milestones are shown recorded or not until fresh data agrees.
+   * Record and Undo show as soon as they are saved, ahead of the page's
+   * own read: these milestones are shown recorded or not until fresh data
+   * agrees.
    */
   const [overrides, setOverrides] =
     useState<StoryRecordingOverrides>(noOverrides);
@@ -387,7 +388,7 @@ export const MainlinePlayProgressStory = ({
     setFadingMilestoneIds(noFades);
   };
 
-  /* Shows milestones recorded or not at once, with the reward or the fade. */
+  /* Shows saved milestones recorded or not, with the reward or the fade. */
   const showRecording = (milestoneIds: number[], recorded: boolean) => {
     setOverriddenAt(new Date().toISOString());
     setOverrides((current) => {
@@ -572,6 +573,9 @@ export const MainlinePlayProgressStory = ({
               onAction={openEditor}
               open
               returnsFocus={!isEditorOpen}
+              savingMilestoneId={
+                recording.isPending ? recording.pendingMilestoneId : null
+              }
               scope={activeScope}
               target={panelTarget}
             />

@@ -26,7 +26,7 @@ const fighter = (
 describe("simulatorAnswerSteps", () => {
   it("fights every pair one on one, then the whole battle", () => {
     const duel = vi.fn(() => 0.5);
-    const team = vi.fn(() => 0.8);
+    const team = vi.fn(() => ({ chance: 0.8, fainted: 0 }));
     const answer = runSteps(
       simulatorAnswerSteps(
         { theirs: [fighter("c"), fighter("d")], yours: [fighter("a")] },
@@ -39,7 +39,10 @@ describe("simulatorAnswerSteps", () => {
   });
 
   it("lets their side pick its next too, unless it is one of the game's trainers", () => {
-    const team = vi.fn((...sides: unknown[]) => (sides.length ? 0.5 : 0));
+    const team = vi.fn((...sides: unknown[]) => ({
+      chance: sides.length ? 0.5 : 0,
+      fainted: 0,
+    }));
     const yours = [fighter("a"), fighter("b")];
     const players = [fighter("c"), fighter("d")];
     const leader = players.map((one) => ({
@@ -61,7 +64,7 @@ describe("simulatorAnswerSteps", () => {
   });
 
   it("answers one against one with its only fight", () => {
-    const team = vi.fn(() => 0.1);
+    const team = vi.fn(() => ({ chance: 0.1, fainted: 0 }));
 
     expect(
       runSteps(
@@ -79,7 +82,7 @@ describe("simulatorAnswerSteps", () => {
       runSteps(
         simulatorAnswerSteps(
           { theirs: [], yours: [fighter("a")] },
-          { duel: () => 1, team: () => 1 },
+          { duel: () => 1, team: () => ({ chance: 1, fainted: 0 }) },
         ),
       ),
     ).toBeNull();

@@ -66,6 +66,12 @@ export type SharedTeamMoveOverride = Pick<
   | "version_group_id"
 >;
 
+/* What a move does in one version group, in place of its generation's words. */
+export type SharedTeamMoveEffect = Pick<
+  ReferenceRow<"move_version_group_effects">,
+  "effect_summary" | "move_id" | "version_group_id"
+>;
+
 export type SharedTeamAbilityEffect = Pick<
   ReferenceRow<"ability_attributes">,
   "ability_id" | "effect_summary" | "version_group_start_id"
@@ -74,6 +80,12 @@ export type SharedTeamAbilityEffect = Pick<
 export type SharedTeamItem = Pick<
   ReferenceRow<"items">,
   "effect_summary" | "id" | "name" | "slug"
+>;
+
+/* What an item does in one version group, in place of its own row's words. */
+export type SharedTeamItemEffect = Pick<
+  ReferenceRow<"item_version_group_effects">,
+  "effect_summary" | "item_id" | "version_group_id"
 >;
 
 export type SharedTeamNature = Pick<
@@ -89,7 +101,9 @@ export type SharedTeamData = {
   games: SharedTeamGame[];
   /* What became of ids a release removed, in order, so older links open. */
   idMoves: IdMove[];
+  itemEffects: SharedTeamItemEffect[];
   items: SharedTeamItem[];
+  moveEffects: SharedTeamMoveEffect[];
   moveFigures: SharedTeamMoveFigures[];
   moveOverrides: SharedTeamMoveOverride[];
   moves: { id: number; name: string }[];

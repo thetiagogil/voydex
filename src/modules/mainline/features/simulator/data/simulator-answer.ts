@@ -57,7 +57,7 @@ export function* simulatorAnswerSteps(
           yours.map((fighter) => fighter.side),
           theirs.map((fighter) => fighter.side),
           { theirsPick: keepsItsOrder(theirs) ? "order" : "best" },
-        );
+        ).chance;
 
   return { duels, team };
 }
