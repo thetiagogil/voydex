@@ -10,6 +10,7 @@ import {
   describeReason,
   formatChance,
   getChanceTone,
+  getTheirChance,
   toSimulatorFight,
 } from "@/modules/mainline/features/simulator/data/simulator-answer";
 import type { SimulatorFighter } from "@/modules/mainline/features/simulator/data/simulator-battle";
@@ -137,7 +138,7 @@ export const SimulatorVerdictSection = ({
               {answer ? (
                 <>
                   <VerdictEnd side="yours" chance={answer.team} />
-                  <VerdictEnd side="theirs" chance={1 - answer.team} />
+                  <VerdictEnd side="theirs" chance={getTheirChance(answer.team)} />
                   <Meter
                     aria-label="Your team's chance to win"
                     className="col-span-3"
