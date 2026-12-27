@@ -2,6 +2,7 @@ import { ViewTransition } from "react";
 
 import { AppBarSections } from "@/features/app-shell/components/navigation/app-bar-sections";
 import { AppNavbar } from "@/features/app-shell/components/navigation/app-navbar";
+import { AppSearchButton } from "@/features/app-shell/components/navigation/app-search-button";
 import {
   AppPhoneBar,
   AppPhoneTitleProvider,
@@ -45,9 +46,10 @@ type AppShellProps = {
 /*
  * The two bars. The app's: the V tile and the name (to the front page),
  * Mainline's views and the Codex in the middle (Team Planner, Collection and
- * the Codex each open a menu of their pages), and your icon on the right,
- * from 768px. On phones the red bar is the page's title (or a Play's) and
- * the views, the Codex and You move to a bottom bar.
+ * the Codex each open a menu of their pages), and Search and your icon on
+ * the right, from 768px. On phones the red bar is the page's title (or a
+ * Play's) with the search's magnifier at its end, and the views, the Codex
+ * and You move to a bottom bar.
  * The site's: the V tile with the name, How it works and Install (parts of
  * the front page), and Log in (Open the app on a browser that is already
  * logged in); on phones only the V tile and that button. Both
@@ -81,6 +83,7 @@ export const AppShell = ({
           }
           end={
             <div className="flex items-center gap-2">
+              <AppSearchButton />
               {/* What's kept for offline, from 768px (phones show it on You). */}
               <OfflineStatus />
               <div className="hidden items-center md:flex">

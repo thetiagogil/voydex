@@ -7,6 +7,7 @@ import { GameCover } from "@/modules/reference/features/games/components/game-co
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import {
   PhoneBarLink,
+  PhoneBarSearch,
   PhoneBarTitleButton,
   PhoneTitleBar,
 } from "@/shared/components/page/phone-title-bar";
@@ -24,9 +25,9 @@ type PlayPhoneBarProps = {
 /*
  * Phones, inside a Play: the red bar is the Play's. Back to your Plays, the
  * cover and the Play's name (the page's heading, which opens the Play's
- * head with its facts and quick edits), the Codex's book, which opens it on this
- * Play's game, and a gear for the Play's settings. The name stays on
- * one line, a long one ending in "…".
+ * head with its facts and quick edits), the app's search, the Codex's book,
+ * which opens it on this Play's game, and a gear for the Play's settings.
+ * The name stays on one line, a long one ending in "…".
  */
 export const PlayPhoneBar = ({
   coverImageUrl,
@@ -69,6 +70,7 @@ export const PlayPhoneBar = ({
       }
       trailing={
         <>
+          <PhoneBarSearch />
           {versionGroupSlug ? (
             <PhoneBarLink
               href={appRoutes.codexVersionGroup(

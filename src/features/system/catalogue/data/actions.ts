@@ -91,6 +91,7 @@ export const actions: CatalogueFamily = {
       options: [
         "`tone` `action` or `quiet`",
         '`arrow="forward"` for onward',
+        "`arrow` `down` or `up` for words that show more in place and fold it again (All 11, Show fewer), the fold's small arrow, 44px tap below 768px",
         "`standalone` on its own line, 36px tall",
         '`size="sm"` 13px for a short link alone in a tight place (beside a field\'s label, in a tip)',
         '`tone="inherit"` takes the sentence\'s colour (a warning), underlined',

@@ -149,6 +149,7 @@ export const page: CatalogueFamily = {
         "PhoneBarLink",
         "PhoneBarButton",
         "PhoneBarTitleButton",
+        "PhoneBarSearch",
         "PhoneBarTools",
         "PhoneBarToolSlot",
         "PhoneBarToolsProvider",
@@ -156,6 +157,7 @@ export const page: CatalogueFamily = {
       options: [
         "The red bar with the page's name and its tools: `PhoneBarLink` (back, a section) and `PhoneBarButton` (a +, Save) are a white icon drawn 36px with a 44px tap",
         "`PhoneBarTitleButton` is the title that opens the page's head",
+        "`PhoneBarSearch` is the magnifier that opens the app's search, before the page's own tools",
       ],
       phone: "Phones only, below 768px.",
       never: ["A raw button drawn on the red bar"],

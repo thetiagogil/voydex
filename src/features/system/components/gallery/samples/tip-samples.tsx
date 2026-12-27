@@ -44,7 +44,7 @@ const IconTipSample = () => (
       }
     />
     <IconTip
-      keys={["⌘", "K"]}
+      keys={["/"]}
       label="Search and filter"
       trigger={
         <Button
@@ -52,7 +52,7 @@ const IconTipSample = () => (
           size="icon"
           aria-label="Search and filter, with its quick key"
         >
-          <AppIcon icon={appIcons.actions.search} />
+          <AppIcon icon={appIcons.actions.filter} />
         </Button>
       }
     />
