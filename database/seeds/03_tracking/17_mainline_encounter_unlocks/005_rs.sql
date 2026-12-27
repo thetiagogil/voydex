@@ -30,4 +30,8 @@ INSERT INTO tracking.mainline_encounter_unlocks (
   -- Good Rod, step 69: Route 118
   (5, 32, NULL, NULL, 1, 69),
   -- Super Rod, step 91: Mossdeep City
-  (5, 33, NULL, NULL, 1, 91);
+  (5, 33, NULL, NULL, 1, 91),
+  -- Roaming Latias, step 125: the news on TV after the Hall of Fame
+  (5, 36, NULL, 380, 1, 125),
+  -- Roaming Latios, step 125: the news on TV after the Hall of Fame
+  (5, 36, NULL, 381, 1, 125);

@@ -26,4 +26,10 @@ INSERT INTO tracking.mainline_encounter_unlocks (
   -- Good Rod, step 62: Fuchsia City
   (6, 32, NULL, NULL, 1, 62),
   -- Super Rod, step 69: Route 12
-  (6, 33, NULL, NULL, 1, 69);
+  (6, 33, NULL, NULL, 1, 69),
+  -- Roaming Raikou, step 123: the Sapphire from the Rocket Warehouse finishes the Network Machine
+  (6, 36, NULL, 243, 1, 123),
+  -- Roaming Entei, step 123: the Sapphire from the Rocket Warehouse finishes the Network Machine
+  (6, 36, NULL, 244, 1, 123),
+  -- Roaming Suicune, step 123: the Sapphire from the Rocket Warehouse finishes the Network Machine
+  (6, 36, NULL, 245, 1, 123);

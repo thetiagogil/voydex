@@ -40,4 +40,14 @@ INSERT INTO tracking.mainline_encounter_unlocks (
   -- Uxie, Lake Acuity, step 104: once Professor Rowan says the lake Pokemon are home
   (9, NULL, 272, 480, 1, 104),
   -- Azelf, Lake Valor, step 104: once Professor Rowan says the lake Pokemon are home
-  (9, NULL, 273, 482, 1, 104);
+  (9, NULL, 273, 482, 1, 104),
+  -- Roaming Mesprit, step 104: once Professor Rowan says the lake Pokemon are home
+  (9, 36, NULL, 481, 1, 104),
+  -- Roaming Cresselia, step 113: Fullmoon Island, with the National Pokedex
+  (9, 36, NULL, 488, 1, 113),
+  -- Roaming Articuno, step 113: Professor Oak in Eterna City, with the National Pokedex
+  (9, 36, NULL, 144, 1, 113),
+  -- Roaming Zapdos, step 113: Professor Oak in Eterna City, with the National Pokedex
+  (9, 36, NULL, 145, 1, 113),
+  -- Roaming Moltres, step 113: Professor Oak in Eterna City, with the National Pokedex
+  (9, 36, NULL, 146, 1, 113);

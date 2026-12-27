@@ -119,17 +119,22 @@ export const createPlanJoins = ({
   ): (Omit<PlanJoin, "ways"> & PlanWay & { visit: number }) | null => {
     const timing = getEncounterTiming(encounter);
     const handover = getHandoverStop(encounter);
+    const unlock = route.unlock(encounter);
+    /* It roams a whole region, so it is there once something sets it free. */
+    const freed = encounter.waySlug === "roaming" ? unlock : null;
     const visit =
-      route.firstVisit(encounter.locationId, handover ?? 0) ?? handover;
+      freed ??
+      route.firstVisit(encounter.locationId, handover ?? 0) ??
+      handover;
 
     if (timing === "never" || visit === null) return null;
 
-    const start = Math.max(visit, route.unlock(encounter) ?? 0);
+    const start = Math.max(visit, unlock ?? 0);
 
     return {
       at: timing === "after-story" ? Math.max(start, route.storyEnd) : start,
       formId: encounter.formId,
-      isSure: timing !== "extra",
+      isSure: timing !== "extra" || freed !== null,
       level: encounter.minimumLevel,
       visit,
     };

@@ -30,4 +30,8 @@ INSERT INTO tracking.mainline_encounter_unlocks (
   -- Good Rod, step 45: Olivine City
   (4, 32, NULL, NULL, 1, 45),
   -- Super Rod, step 124: Route 12
-  (4, 33, NULL, NULL, 1, 124);
+  (4, 33, NULL, NULL, 1, 124),
+  -- Roaming Raikou, step 39: it wakes in the Burned Tower
+  (4, 36, NULL, 243, 1, 39),
+  -- Roaming Entei, step 39: it wakes in the Burned Tower
+  (4, 36, NULL, 244, 1, 39);
