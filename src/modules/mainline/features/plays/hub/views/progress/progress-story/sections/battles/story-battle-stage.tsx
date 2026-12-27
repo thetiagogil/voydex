@@ -42,16 +42,17 @@ import {
   type ReplayStep,
 } from "../../data/story-battle-replay";
 
+/* A status as the games' HP boxes shorten it, and its word for screen readers. */
 const statusBadges: Record<
   StatusSlug,
-  { label: string; tone: StatusBadgeTone }
+  { label: string; short: string; tone: StatusBadgeTone }
 > = {
-  brn: { label: "Burned", tone: "danger" },
-  frz: { label: "Frozen", tone: "calm" },
-  par: { label: "Paralyzed", tone: "warn" },
-  psn: { label: "Poisoned", tone: "danger" },
-  slp: { label: "Asleep", tone: "neutral" },
-  tox: { label: "Poisoned", tone: "danger" },
+  brn: { label: "Burned", short: "BRN", tone: "danger" },
+  frz: { label: "Frozen", short: "FRZ", tone: "calm" },
+  par: { label: "Paralyzed", short: "PAR", tone: "warn" },
+  psn: { label: "Poisoned", short: "PSN", tone: "danger" },
+  slp: { label: "Asleep", short: "SLP", tone: "neutral" },
+  tox: { label: "Badly poisoned", short: "PSN", tone: "danger" },
 };
 
 /* Green above half, amber to a fifth, then red, as the games' HP bars are. */
@@ -118,8 +119,8 @@ const ReplayTeam = ({
 
 /* What it can use: each move with its type, power and category. */
 const FighterMovesTip = ({ pokemon }: { pokemon: BattlePokemon }) => {
-  /* Its moves aren't known, so ones of its types stand in for them. */
-  const isByType = pokemon.moves.every(({ slug }) => slug === null);
+  /* Its attacks aren't known, so ones of its types stand in for them. */
+  const isByType = pokemon.moves.some(({ slug }) => slug === null);
 
   return (
     <TipCard tint={getPokemonTypeColour(pokemon.types[0])} width="sm">
@@ -136,7 +137,7 @@ const FighterMovesTip = ({ pokemon }: { pokemon: BattlePokemon }) => {
                   size="md"
                 />
               }
-              name={isByType ? `${move.name} move` : move.name}
+              name={move.slug === null ? `${move.name} move` : move.name}
               detail={
                 move.category === "status"
                   ? "Status"
@@ -149,7 +150,7 @@ const FighterMovesTip = ({ pokemon }: { pokemon: BattlePokemon }) => {
         </TipRows>
         {isByType ? (
           <TipNote>
-            Voydex doesn&apos;t know its moves, so it uses its types.
+            Voydex doesn&apos;t know its attacks, so it uses its types.
           </TipNote>
         ) : null}
       </TipBody>
@@ -218,7 +219,7 @@ const ReplayCorner = ({
       </p>
       {/* As tall with a status as without one, so nothing below moves. */}
       <div className="flex h-6 items-center justify-center gap-1.5">
-        <p className="text-ink-3 copy-label mr-0.5 tabular-nums">
+        <p className="text-ink-3 copy-label mr-0.5 whitespace-nowrap tabular-nums">
           Lv. {pokemon.level}
         </p>
         {pokemon.types.map((type) => (
@@ -226,7 +227,8 @@ const ReplayCorner = ({
         ))}
         {state.status ? (
           <StatusBadge tone={statusBadges[state.status].tone}>
-            {statusBadges[state.status].label}
+            <span aria-hidden>{statusBadges[state.status].short}</span>
+            <span className="sr-only">{statusBadges[state.status].label}</span>
           </StatusBadge>
         ) : null}
       </div>

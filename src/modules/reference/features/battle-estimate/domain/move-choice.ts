@@ -1,13 +1,20 @@
-import type { BattleMove } from "../types";
+import type { BattleMove, BattlePokemon } from "../types";
 import {
   canTakeStatus,
+  hasType,
   type Fighter,
   type RuleBook,
   type Weather,
 } from "./battle-fighter";
 import { pickOne, type Random } from "./battle-random";
+import {
+  attackOnlyItems,
+  powderMoves,
+  soundMoves,
+  statusMoveProofAbilities,
+} from "./battle-rules";
 import type { MoveChoice } from "./battle-turns";
-import type { MoveEffect } from "./move-effects";
+import type { BattleStat, MoveEffect } from "./move-effects";
 import {
   getMoveUse,
   getStyleChoices,
@@ -16,7 +23,8 @@ import {
 } from "./move-styles";
 
 /*
- * How each side picks its move. The player plays their best hit. An in-game
+ * How each side picks its move. The player plays their best hit, and their
+ * status moves in a fight where those do better. An in-game
  * trainer plays as the games' trainers do: a boss (Gym Leader, Elite Four,
  * Champion, rival) goes for the knockout and its strongest hit, and uses a
  * status move when it helps. Other trainers pick at random among moves that
@@ -121,6 +129,43 @@ const firstTurnMoves = new Set(["fake-out", "first-impression"]);
 export const isPastFirstTurn = (move: BattleMove, turnsHad: number) =>
   turnsHad > 0 && move.slug !== null && firstTurnMoves.has(move.slug);
 
+/* Whether a status move is used on the foe, and not on its user. */
+export const isAimedAtFoe = (effect: MoveEffect) =>
+  Boolean(
+    effect.status ||
+    effect.yawn ||
+    effect.confuse ||
+    (effect.boosts && !effect.boostsSelf),
+  );
+
+/* Whether what the foe is keeps this status move from doing anything to it. */
+export const isStatusMoveBlocked = (
+  attacker: Fighter,
+  defender: Fighter,
+  move: BattleMove,
+  { game: { generation } }: RuleBook,
+) => {
+  const { ability, item } = defender;
+
+  return (
+    /* Thunder Wave alone goes by the type chart. */
+    (move.slug === "thunder-wave" && hasType(defender, "ground")) ||
+    (ability !== null && statusMoveProofAbilities.has(ability)) ||
+    (ability === "Soundproof" &&
+      move.slug !== null &&
+      soundMoves.has(move.slug)) ||
+    (generation >= 6 &&
+      move.slug !== null &&
+      powderMoves.has(move.slug) &&
+      (hasType(defender, "grass") ||
+        ability === "Overcoat" ||
+        item === "Safety Goggles")) ||
+    (generation >= 7 &&
+      attacker.ability === "Prankster" &&
+      hasType(defender, "dark"))
+  );
+};
+
 /*
  * Whether a status move would do anything now: a condition the target can
  * take, a stat stage that can still move, healing with HP to heal.
@@ -128,11 +173,19 @@ export const isPastFirstTurn = (move: BattleMove, turnsHad: number) =>
 const isUsefulStatusMove = (
   attacker: Fighter,
   defender: Fighter,
-  effect: MoveEffect,
+  { effect, move }: Pick<MoveUse, "effect" | "move">,
   rules: RuleBook,
 ) => {
   const { generation } = rules.game;
   const maxStage = rules.maxStage ?? 6;
+
+  if (
+    (isAimedAtFoe(effect) &&
+      isStatusMoveBlocked(attacker, defender, move, rules)) ||
+    (effect.hpCost && attacker.hp <= attacker.maxHp * effect.hpCost)
+  ) {
+    return false;
+  }
 
   if (effect.status) {
     return canTakeStatus(defender, effect.status, generation);
@@ -156,7 +209,10 @@ const isUsefulStatusMove = (
     return Object.entries(effect.boosts).some(([stat, change]) => {
       const stage = target.boosts[stat as keyof typeof target.boosts];
 
-      return change > 0 ? stage < maxStage : stage > -maxStage;
+      /* Raising the foe's stats is no use. */
+      return change > 0
+        ? Boolean(effect.boostsSelf) && stage < maxStage
+        : !effect.boostsSelf && stage > -maxStage;
     });
   }
 
@@ -173,6 +229,10 @@ const getStatusScore = (
   effect: MoveEffect,
 ) => {
   const hpShare = attacker.hp / attacker.maxHp;
+
+  if (effect.selfDestruct) {
+    return 0;
+  }
 
   if (effect.heal || effect.rest) {
     return hpShare < 0.5 ? 0.6 : 0;
@@ -195,6 +255,76 @@ const getStatusScore = (
 
   return 0.2;
 };
+
+/*
+ * How often a player's Pokémon turns to one move against one foe, so two
+ * that undo each other's work don't go on forever.
+ */
+const HEAL_USES = 3;
+const STAT_USES = 2;
+
+/*
+ * When a player's Pokémon uses a status move: healing under half its HP, a
+ * condition or confusion as soon as it can take hold, and stat changes until
+ * they reach two stages. Of several, the lowest goes first. Null when it's
+ * time to attack.
+ */
+const getStatusOrder = (
+  attacker: Fighter,
+  defender: Fighter,
+  effect: MoveEffect,
+  uses: number,
+) => {
+  if (effect.selfDestruct) {
+    return null;
+  }
+
+  if (effect.heal || effect.rest) {
+    return uses < HEAL_USES && attacker.hp * 2 < attacker.maxHp ? 0 : null;
+  }
+
+  if (effect.status || effect.yawn) {
+    return 1;
+  }
+
+  if (effect.confuse) {
+    return 2;
+  }
+
+  const target = effect.boostsSelf ? attacker : defender;
+  const direction = effect.boostsSelf ? 1 : -1;
+
+  return uses < STAT_USES &&
+    Object.entries(effect.boosts ?? {}).some(
+      ([stat, change]) =>
+        change * direction > 0 &&
+        target.boosts[stat as BattleStat] * direction < 2,
+    )
+    ? 3
+    : null;
+};
+
+/* Whether a Pokémon has a status move that could do something in a fight. */
+export const hasStatusMove = (
+  { item, moves }: BattlePokemon,
+  rules: RuleBook,
+) =>
+  !(rules.game.hasHeldItems && item && attackOnlyItems.has(item)) &&
+  moves.some((move) => {
+    const { effect } = getMoveUse(
+      rules,
+      move,
+      rules.useMoveStyle ? "standard" : null,
+    );
+
+    return (
+      move.category === "status" &&
+      !effect.selfDestruct &&
+      Boolean(
+        effect.heal || effect.rest || effect.boosts || isAimedAtFoe(effect),
+      )
+    );
+  });
 
 export const pickMove = ({
   attacker,
@@ -246,7 +376,8 @@ export const pickMove = ({
           rolls.length > 0 && !effect.ohko && Math.min(...rolls) >= defender.hp;
         const useful =
           move.category === "status"
-            ? isUsefulStatusMove(attacker, defender, effect, rules)
+            ? (attacker.picker !== "player" || attacker.usesStatusMoves) &&
+              isUsefulStatusMove(attacker, defender, use, rules)
             : share > 0;
         const actionTime = rules.getActionTime?.(attacker) ?? null;
         const cost =
@@ -317,6 +448,32 @@ export const pickMove = ({
     );
 
     return choose(best);
+  }
+
+  /* A player's Pokémon that uses its status moves, each when it's worth a turn. */
+  if (attacker.usesStatusMoves && attacker.dynamaxTurns === 0) {
+    const [first] = options
+      .flatMap((option) => {
+        const order =
+          option.useful &&
+          option.move.category === "status" &&
+          option.style !== "agile" &&
+          option.style !== "strong"
+            ? getStatusOrder(
+                attacker,
+                defender,
+                option.effect,
+                attacker.statusUses[option.index] ?? 0,
+              )
+            : null;
+
+        return order === null ? [] : [{ option, order }];
+      })
+      .toSorted((left, right) => left.order - right.order);
+
+    if (first) {
+      return choose(first.option);
+    }
   }
 
   const scored = options.map((option) => ({

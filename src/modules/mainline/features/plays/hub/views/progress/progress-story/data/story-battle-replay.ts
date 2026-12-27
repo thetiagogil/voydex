@@ -3,7 +3,11 @@ import type {
   BattleEvent,
   SkipReason,
 } from "@/modules/reference/features/battle-estimate/domain/battle-turns";
-import type { StatusSlug } from "@/modules/reference/features/battle-estimate/domain/move-effects";
+import type {
+  BattleStat,
+  StatBoosts,
+  StatusSlug,
+} from "@/modules/reference/features/battle-estimate/domain/move-effects";
 import type { BattleSide } from "@/modules/reference/features/battle-estimate/types";
 import type { PokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
 
@@ -81,6 +85,40 @@ const skipLines: Record<SkipReason, string> = {
   recharging: "has to rest this turn",
 };
 
+const statNames: Record<BattleStat, string> = {
+  accuracy: "accuracy",
+  atk: "Attack",
+  def: "Defense",
+  evasion: "evasion",
+  spa: "Sp. Atk",
+  spd: "Sp. Def",
+  spe: "Speed",
+};
+
+const listNames = new Intl.ListFormat("en-GB", { type: "conjunction" });
+
+/* How far stats go, as the games say it: one stage, two, or three and more. */
+const getStatVerb = (change: number, isOne: boolean) => {
+  const verb = `${change > 0 ? "rise" : "fall"}${isOne ? "s" : ""}`;
+  const size = Math.abs(change);
+
+  return size === 1
+    ? verb
+    : size === 2
+      ? `${verb} ${change > 0 ? "sharply" : "harshly"}`
+      : `${verb} ${change > 0 ? "drastically" : "severely"}`;
+};
+
+/* "Attack and Speed rise": one line for each different change. */
+const getStatLines = (changes: StatBoosts) =>
+  [...new Set(Object.values(changes))].map((change) => {
+    const names = Object.entries(changes).flatMap(([stat, value]) =>
+      value === change ? [statNames[stat as BattleStat]] : [],
+    );
+
+    return `${listNames.format(names)} ${getStatVerb(change, names.length === 1)}`;
+  });
+
 const weatherLines = {
   Hail: "It starts to hail.",
   Rain: "It starts to rain.",
@@ -110,11 +148,13 @@ const getMove = (
       ? "missed"
       : event.failed
         ? "failed"
-        : event.isStatus || event.damage > 0
-          ? null
-          : event.isStuck
-            ? "stuck"
-            : "no-effect",
+        : event.hasNoEffect
+          ? "no-effect"
+          : event.isStatus || event.damage > 0
+            ? null
+            : event.isStuck
+              ? "stuck"
+              : "no-effect",
   target,
   type: event.type,
   user,
@@ -262,6 +302,17 @@ export const getReplaySteps = (
         }
 
         note(event.side, statusLines[event.status]);
+        break;
+      case "boost":
+        for (const line of getStatLines(event.changes)) {
+          add({
+            hpChange: 0,
+            kind: "note",
+            side: event.side,
+            text: `${nameOf(event.side)}'s ${line}.`,
+          });
+        }
+
         break;
       case "berry": {
         if (event.hp === now[event.side].hp) {
