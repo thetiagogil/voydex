@@ -13,16 +13,13 @@ import { getPlayTeamMemberName } from "@/modules/mainline/features/plays/shared/
 import type { RuleWarning } from "@/modules/mainline/features/plays/shared/data/rule-checks";
 
 import { RuleWarningsNote } from "@/modules/mainline/features/plays/shared/components/rule-warnings-note";
+import { PokemonSheetHead } from "@/modules/mainline/shared/components/pokemon-sheet-head";
+import { useBattleFormPick } from "@/modules/mainline/shared/components/use-battle-form-pick";
+import { toBattleFormPokemon } from "../../utils/team-member-display";
 import { TeamMemberActions } from "./team-member-actions";
-import {
-  TeamMemberMoments,
-  type TeamMemberMomentsData,
-} from "./team-member-moments";
-import { useBattleFormPick } from "./use-battle-form-pick";
-import {
-  TeamMemberProfile,
-  teamMemberNameClassName,
-} from "./team-member-profile";
+import { getTeamMemberHead, TeamMemberHeadMeta } from "./team-member-head";
+import type { TeamMemberMomentsData } from "./team-member-moments";
+import { TeamMemberProfile } from "./team-member-profile";
 
 /*
  * A brand-new Play's empty roster (v3 `.ro-start`): the team starts with
@@ -80,15 +77,19 @@ export const TeamMemberDetail = ({
   warnings: (RuleWarning & { key: string })[];
 }) => {
   const titleId = useId();
-  const { battleForm, renderFormMenu } = useBattleFormPick(member, battle);
+  const { battleForm, formMenu } = useBattleFormPick(
+    member ? toBattleFormPokemon(member) : null,
+    battle,
+  );
 
   if (!member) {
     return <TeamRosterStart onAdd={onAdd} playId={playId} />;
   }
 
   return (
-    <Card role="region" aria-labelledby={titleId} className="gap-0">
-      <TeamMemberProfile
+    <Card role="region" aria-labelledby={titleId} className="gap-6">
+      <PokemonSheetHead
+        {...getTeamMemberHead(member, battleForm)}
         actions={
           <TeamMemberActions
             member={member}
@@ -96,25 +97,33 @@ export const TeamMemberDetail = ({
             versionGroupSlug={versionGroupSlug}
           />
         }
+        formMenu={formMenu}
+        layout="inset"
+      >
+        <div className="grid min-w-0 gap-1">
+          <h3 id={titleId} className="title-card text-ink wrap-break-word">
+            {getPlayTeamMemberName(member)}
+          </h3>
+          <TeamMemberHeadMeta
+            battleForm={battleForm}
+            mechanics={mechanics}
+            member={member}
+          />
+        </div>
+      </PokemonSheetHead>
+      <TeamMemberProfile
         battle={battle}
         battleForm={battleForm}
-        formMenu={renderFormMenu()}
         mechanics={mechanics}
         member={member}
+        moments={moments}
         notice={
           <RuleWarningsNote
             title="Breaks this Play's rules"
             warnings={warnings}
-            className="mt-4.5"
           />
         }
-        title={
-          <h3 id={titleId} className={teamMemberNameClassName}>
-            {getPlayTeamMemberName(member)}
-          </h3>
-        }
       />
-      {moments ? <TeamMemberMoments {...moments} member={member} /> : null}
     </Card>
   );
 };

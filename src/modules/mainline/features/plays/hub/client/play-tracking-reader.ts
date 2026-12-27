@@ -7,8 +7,8 @@ import type { ServerSupabaseClient } from "@/platform/supabase/server-client";
 
 /*
  * What this Play tracks (Play settings' Tracking): Story, the Pokédex mode
- * and Collectibles. A Play without a settings row tracks everything. A failed
- * read throws: the Play never hides an area on a guess.
+ * and Collectibles, kept on the Play itself. A failed read throws: the Play
+ * never hides an area on a guess.
  */
 export const readPlayTracking = async (
   supabase: ServerSupabaseClient,
@@ -16,11 +16,11 @@ export const readPlayTracking = async (
 ): Promise<PlayTracking> => {
   const { data, error } = await supabase
     .schema("gameplay")
-    .from("mainline_play_settings")
+    .from("mainline_plays")
     .select(
       "collectibles_tracking_enabled, pokedex_mode, story_tracking_enabled",
     )
-    .eq("play_id", playId)
+    .eq("id", playId)
     .maybeSingle();
 
   if (error) {

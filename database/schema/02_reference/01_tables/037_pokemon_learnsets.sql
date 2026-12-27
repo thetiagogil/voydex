@@ -14,7 +14,6 @@ CREATE TABLE reference.pokemon_learnsets (
     source_item_id integer REFERENCES reference.items (id) ON UPDATE CASCADE ON DELETE RESTRICT,
     move_machine_id integer REFERENCES reference.move_machines (id) ON UPDATE CASCADE ON DELETE RESTRICT,
     condition_summary text,
-    scope_operation text NOT NULL DEFAULT 'add',
     sort_order integer NOT NULL,
     created_at timestamptz NOT NULL DEFAULT NOW(),
     CONSTRAINT pokemon_learnsets_id_positive_check CHECK (id > 0),
@@ -24,7 +23,6 @@ CREATE TABLE reference.pokemon_learnsets (
     CONSTRAINT pokemon_learnsets_level_method_shape_check CHECK ((learn_method_id = 1 AND level_learned_at IS NOT NULL) OR (learn_method_id <> 1 AND level_learned_at IS NULL)),
     CONSTRAINT pokemon_learnsets_machine_method_shape_check CHECK ((learn_method_id IN (2, 3, 4) AND move_machine_id IS NOT NULL) OR (learn_method_id NOT IN (2, 3, 4) AND move_machine_id IS NULL)),
     CONSTRAINT pokemon_learnsets_condition_summary_length_check CHECK (condition_summary IS NULL OR CHAR_LENGTH(BTRIM(condition_summary)) BETWEEN 1 AND 500),
-    CONSTRAINT pokemon_learnsets_scope_operation_check CHECK (scope_operation IN ('add', 'override', 'remove')),
     CONSTRAINT pokemon_learnsets_sort_order_positive_check CHECK (sort_order > 0)
 );
 
@@ -61,5 +59,3 @@ COMMENT ON TABLE reference.pokemon_learnsets IS 'Source-preserving Pokémon/form
 COMMENT ON COLUMN reference.pokemon_learnsets.level_learned_at IS 'Level for level-up learn rows. Null for non-level methods such as egg, tutor, machine, event, or evolution.';
 
 COMMENT ON COLUMN reference.pokemon_learnsets.move_machine_id IS 'Required for TM/HM/TR learn methods and must reference the matching move machine in the same resolved content-scope closure.';
-
-COMMENT ON COLUMN reference.pokemon_learnsets.scope_operation IS 'Cumulative content-scope operation. add is the normal positive row; override/remove are reserved for source changes that supersede earlier scopes.';

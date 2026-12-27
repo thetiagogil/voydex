@@ -161,7 +161,7 @@ const readTime = async (label: string, sql: string) => {
 console.log("\nLearnset reads");
 await readTime(
   "own rows",
-  `SELECT move_id, game_id, scope_operation FROM reference.pokemon_learnsets
+  `SELECT move_id, game_id FROM reference.pokemon_learnsets
    WHERE form_id = ${sample.form_id} AND version_group_id = ${sample.version_group_id}
    ORDER BY id`,
 );

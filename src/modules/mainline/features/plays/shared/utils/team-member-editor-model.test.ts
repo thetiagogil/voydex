@@ -83,6 +83,64 @@ describe("Pokémon editor model", () => {
     ]);
   });
 
+  it("reads where it was met as a typed place or a place of the game", () => {
+    expect(getTeamMemberEditorValues(member).metLocation).toEqual([
+      "",
+      "Route 1",
+    ]);
+    expect(
+      getTeamMemberEditorValues({
+        ...member,
+        met_location_id: 88,
+        met_location_label: null,
+        met_location_name: "Viridian Forest",
+      }).metLocation,
+    ).toEqual(["88", ""]);
+  });
+
+  it("says a changed met place once, by the place's name or the typed one", () => {
+    const initial = getTeamMemberEditorValues(member);
+    const nameOf = (_field: string, value: string) =>
+      value === "88" ? "Viridian Forest" : value;
+
+    expect(
+      getTeamMemberEditorChanges(
+        initial,
+        { ...initial, metLocation: ["88", ""] },
+        nameOf,
+      ),
+    ).toEqual([
+      {
+        field: "metLocation",
+        label: "Met at",
+        next: "Viridian Forest",
+        previous: "Route 1",
+      },
+    ]);
+    expect(
+      getTeamMemberEditorChanges(
+        { ...initial, metLocation: ["88", ""] },
+        { ...initial, metLocation: ["", " "] },
+        nameOf,
+      )[0],
+    ).toMatchObject({ next: "Not recorded", previous: "Viridian Forest" });
+  });
+
+  it("saves a picked met place by its id and a typed one as text, never both", () => {
+    const values = getTeamMemberEditorValues(member);
+
+    expect(toUpdateTeamMemberInput(values, allSupported)).toMatchObject({
+      metLocation: "Route 1",
+      metLocationId: null,
+    });
+    expect(
+      toUpdateTeamMemberInput(
+        { ...values, metLocation: ["88", ""] },
+        allSupported,
+      ),
+    ).toMatchObject({ metLocation: null, metLocationId: 88 });
+  });
+
   it("lists a picked slot as a change in words, and leaves it out of the save input", () => {
     const initial = getTeamMemberEditorValues({ ...member, slot: 1 });
     const current = { ...initial, slot: "8" };

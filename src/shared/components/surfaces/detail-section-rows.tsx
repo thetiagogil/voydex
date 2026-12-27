@@ -3,17 +3,13 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { Accordion } from "@/shared/components/ui/accordion";
+import { glideTo } from "@/shared/utils/glide";
 
 type DetailSectionRowsProps = {
   /* The page's sections, each a `DetailSectionCard` with `layout="row"`. */
   children: ReactNode;
   /* The rows open the first time, by their ids. */
   defaultOpen: readonly string[];
-  /*
-   * A quiet line after the last card, such as the sections this game
-   * doesn't have yet.
-   */
-  note?: ReactNode;
   /*
    * Where the open rows are remembered on this device, so the next page of
    * the same kind opens on what you were reading (the moves of one Pokémon,
@@ -45,13 +41,13 @@ const readStoredRows = (storageKey: string | undefined) => {
  * A page's sections as a list of cards that open in place, one card each:
  * a long page on a phone becomes its own index, each card saying its answer
  * in a line until you open it. Several can be open at once. A link straight to a row
- * (`#learnset`) opens it and goes to it. It reads this device's memory as it mounts, so a
- * page mounts it on the device only, never in the build's markup.
+ * (`#learnset`) opens it and goes to it, at once as the page arrives and with
+ * a glide from the page itself. It reads this device's memory as it mounts,
+ * so a page mounts it on the device only, never in the build's markup.
  */
 export const DetailSectionRows = ({
   children,
   defaultOpen,
-  note,
   storageKey,
 }: DetailSectionRowsProps) => {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -60,7 +56,7 @@ export const DetailSectionRows = ({
   );
 
   useEffect(() => {
-    const openForHash = () => {
+    const openForHash = (goTo: (row: HTMLElement) => void) => {
       const id = window.location.hash.slice(1);
       const row = id ? document.getElementById(id) : null;
 
@@ -75,14 +71,16 @@ export const DetailSectionRows = ({
          * The page was drawn after the browser looked for the row, so go to
          * it once it is open (clear of the bar: the page's scroll padding).
          */
-        requestAnimationFrame(() => row.scrollIntoView({ block: "start" }));
+        requestAnimationFrame(() => goTo(row));
       }
     };
 
-    openForHash();
-    window.addEventListener("hashchange", openForHash);
+    const onHashChange = () => openForHash(glideTo);
 
-    return () => window.removeEventListener("hashchange", openForHash);
+    openForHash((row) => row.scrollIntoView({ block: "start" }));
+    window.addEventListener("hashchange", onHashChange);
+
+    return () => window.removeEventListener("hashchange", onHashChange);
   }, []);
 
   const onValueChange = (next: string[]) => {
@@ -98,7 +96,7 @@ export const DetailSectionRows = ({
   };
 
   return (
-    <div ref={rootRef} className="flex flex-col gap-3">
+    <div ref={rootRef}>
       <Accordion
         multiple
         headingLevel={2}
@@ -108,7 +106,6 @@ export const DetailSectionRows = ({
       >
         {children}
       </Accordion>
-      {note ? <p className="copy-meta text-ink-2">{note}</p> : null}
     </div>
   );
 };

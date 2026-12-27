@@ -1,3 +1,4 @@
+import { tourTarget } from "@/config/tour";
 import { PageHeader } from "@/shared/components/page/page-header";
 import { SegmentedControl } from "@/shared/components/choices/segmented-control";
 
@@ -82,6 +83,7 @@ export const PokedexScopeOverviewSection = ({
           scopes.length > 1 ? (
             <SegmentedControl
               ariaLabel="Pokédex"
+              {...tourTarget("pokedex-scopes")}
               selectedTone="strong"
               phoneScroll
               onValueChange={(value) => onScopeChange(Number(value))}

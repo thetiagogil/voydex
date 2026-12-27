@@ -1,13 +1,15 @@
 "use client";
 
 import { Link } from "@/shared/components/actions/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import type {
   MainlinePlayTeamPlanData,
   MainlinePlayTeamPlanMemberComparison,
 } from "@/modules/mainline/features/plays/hub/types";
 import { appRoutes } from "@/config/routes";
+import { useTeamMemberOpening } from "@/modules/mainline/features/plays/hub/components/team-member-opening";
+import { useFocusWhenLost } from "@/modules/mainline/features/plays/hub/client/use-focus-when-lost";
 import { usePlayId } from "@/modules/mainline/features/plays/hub/client/use-play-id";
 import { EmptyState } from "@/shared/components/surfaces/empty-state";
 import { PageHeader } from "@/shared/components/page/page-header";
@@ -42,6 +44,26 @@ export const MainlinePlayTeamPlan = ({ data }: MainlinePlayTeamPlanProps) => {
   const [selectedComparison, setSelectedComparison] =
     useState<MainlinePlayTeamPlanMemberComparison | null>(null);
   const [isCompareOpen, setIsCompareOpen] = useState(false);
+  /*
+   * Letting one go outside the Plan takes its card away, and the focus with
+   * it: that goes on to the last card left, there or among the targets.
+   */
+  const view = useRef<HTMLDivElement>(null);
+  const getLastCard = () =>
+    [...(view.current?.querySelectorAll<HTMLElement>("li button") ?? [])].at(
+      -1,
+    );
+  const teamMember = useTeamMemberOpening(playId, {
+    getFocusWhenGone: getLastCard,
+  });
+
+  useFocusWhenLost(
+    (plan?.offPlanMembers ?? [])
+      .map((member) => `${member.play_pokemon_id}:${member.roster_state_slug}`)
+      .join(" "),
+    getLastCard,
+  );
+
   /* A new Plan from here is for this Play's version. */
   const newPlanHref = appRoutes.mainlinePlanNew(
     data.versionGroupSlug ?? undefined,
@@ -148,7 +170,7 @@ export const MainlinePlayTeamPlan = ({ data }: MainlinePlayTeamPlanProps) => {
         <TeamPlanOffPlanSection
           compact={isPhone}
           members={plan.offPlanMembers}
-          playId={playId}
+          onOpen={teamMember.open}
         />
       ) : null}
 
@@ -164,12 +186,13 @@ export const MainlinePlayTeamPlan = ({ data }: MainlinePlayTeamPlanProps) => {
             : null
         }
       />
+      {teamMember.sheet}
     </>
   );
 
   if (isPhone) {
     return (
-      <div className="grid min-w-0 gap-4">
+      <div ref={view} className="grid min-w-0 gap-4">
         {/* The switch names the view: the Plan's name is in the row below. */}
         <h2 className="sr-only">{plan.planName}</h2>
         <PhonePinnedBar joined label="Plan">
@@ -204,7 +227,7 @@ export const MainlinePlayTeamPlan = ({ data }: MainlinePlayTeamPlanProps) => {
   }
 
   return (
-    <div className="grid min-w-0 gap-8 sm:gap-10">
+    <div ref={view} className="grid min-w-0 gap-8 sm:gap-10">
       <div className="grid gap-4">
         <PageHeader
           headingLevel="h2"

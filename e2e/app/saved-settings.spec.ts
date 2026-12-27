@@ -15,15 +15,6 @@ test.describe("Saved settings: look and feel, New Play defaults and tracking", (
     page,
   }) => {
     await logInToNewAccount(page, newTestEmail("motion"));
-    /* No row promises what Voydex can't do yet under Your data. */
-    await page.goto("/app/settings?section=data", { waitUntil: "networkidle" });
-    await expect(
-      page
-        .getByRole("region", { name: "Your data" })
-        .getByRole("button", { name: "Export" }),
-    ).toBeVisible();
-    await expect(page.getByText("Delete your account")).toHaveCount(0);
-
     /* Look and feel, a page of its own on a phone. */
     await page.goto("/app/settings?section=look", { waitUntil: "networkidle" });
 

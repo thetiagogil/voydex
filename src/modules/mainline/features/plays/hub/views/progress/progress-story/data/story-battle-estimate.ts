@@ -40,6 +40,12 @@ export type StoryEstimate = ReturnType<typeof createStoryEstimate>;
  */
 export const estimateLimits = { challenging: 0.35, strong: 0.65 } as const;
 
+/*
+ * The share of your team that may faint in a battle that still reads as
+ * Strong: a likely win that costs more is Balanced. One fainting never counts.
+ */
+export const strongFaintedShare = 0.4;
+
 /* Opponents who battle with their wits: the ones that only lash out are wild. */
 const wildRoles = new Set(["titan", "totem"]);
 
@@ -112,8 +118,8 @@ const toTypeMove = (
     : [];
 
 /*
- * One of yours as it enters a battle: its recorded damaging moves, or moves
- * of its own types without them, at its level or, while that isn't
+ * One of yours as it enters a battle: its recorded moves, with attacks of its
+ * own types while none is recorded, at its level or, while that isn't
  * recorded, at the level given.
  */
 const toYourSide = (
@@ -128,7 +134,10 @@ const toYourSide = (
     (type): type is Type => type !== null,
   );
   const moves = member.moves.flatMap((move): BattleMove[] => {
-    const category = toDamageClass(move.attributes?.damage_class);
+    const category =
+      move.attributes?.damage_class === "status"
+        ? "status"
+        : toDamageClass(move.attributes?.damage_class);
     const typeSlug =
       getDamagingMoveTypeSlug(move, member) ?? move.type?.slug ?? null;
 
@@ -149,6 +158,7 @@ const toYourSide = (
         ]
       : [];
   });
+  const canAttack = moves.some(({ category }) => category !== "status");
 
   return {
     picker: "player",
@@ -161,9 +171,14 @@ const toYourSide = (
       item: game.hasHeldItems ? member.held_item_name : null,
       label: member.nickname ?? member.species_name,
       level,
-      moves: moves.length
+      moves: canAttack
         ? moves
-        : types.flatMap((type) => toTypeMove(type, level, baseStats, game)),
+        : [
+            ...types.flatMap((type) =>
+              toTypeMove(type, level, baseStats, game),
+            ),
+            ...moves,
+          ],
       nature: game.hasNatures ? member.nature_name : null,
       teraType: null,
       types: toTypeSlugs(types),

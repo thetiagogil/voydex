@@ -1,7 +1,10 @@
 "use client";
 
+import { useState } from "react";
+
 import { CardMenuSlot } from "@/modules/mainline/shared/components/card-menu-slot";
 import { CodexEntryLink } from "@/modules/mainline/shared/components/codex-entry-link";
+import { CompactPokemonCard } from "@/modules/mainline/shared/components/compact-pokemon-card";
 import { DataNote } from "@/modules/mainline/shared/components/data-note";
 import { DefensiveMatchupsList } from "@/modules/mainline/shared/components/defensive-matchups-list";
 import { DefensiveMatchupsTable } from "@/modules/mainline/shared/components/defensive-matchups-table";
@@ -17,6 +20,11 @@ import {
   pokemonSheetHead,
 } from "@/modules/mainline/shared/components/pokemon-sheet-head";
 import { TeamStrip } from "@/modules/mainline/shared/components/team-strip";
+import {
+  TeamViewSwitch,
+  type TeamView,
+} from "@/modules/mainline/shared/components/team-view-switch";
+import { getCompactPokemonFacts } from "@/modules/mainline/shared/utils/compact-pokemon-facts";
 import { TypeCoverageChip } from "@/modules/mainline/shared/components/type-coverage-chip";
 import {
   TypeMatchupCell,
@@ -25,6 +33,10 @@ import {
 } from "@/modules/mainline/shared/components/type-matchup-cell";
 import { TypeName } from "@/modules/mainline/shared/components/type-name";
 import { TypeTallyStrip } from "@/modules/mainline/shared/components/type-tally-strip";
+import {
+  PokemonFactList,
+  type PokemonFact,
+} from "@/modules/mainline/shared/components/pokemon-fact-list";
 import type { FavouritePokemon } from "@/modules/mainline/shared/data/favourite-pokemon-model";
 import { buildTeamTypeMatchups } from "@/modules/mainline/shared/data/team-type-analysis";
 import {
@@ -349,6 +361,19 @@ const DefensiveMatchupsSample = () => (
       />
     </Specimen>
     <Specimen
+      label="DefensiveMatchupsTable, no counts"
+      note="In a sheet 640px wide"
+      className={column}
+    >
+      <DefensiveMatchupsTable
+        caption="Matchups without counts"
+        className="relative"
+        counts={false}
+        members={matchupMembers}
+        rows={matchupRows}
+      />
+    </Specimen>
+    <Specimen
       label="DefensiveMatchupsList"
       note="Phones: the types to watch, each opening in place"
       className={column}
@@ -415,6 +440,14 @@ const TypeCoverageChipSample = () => (
         type={findType("ice")}
       />
     </Specimen>
+    <Specimen label="a counted gap" note="How many battles it would help in">
+      <TypeCoverageChip
+        covered={false}
+        count={4}
+        spoken="would help in 4 battles"
+        type={findType("grass")}
+      />
+    </Specimen>
   </>
 );
 
@@ -478,6 +511,82 @@ const CodexEntryLinkSample = () => (
   </Specimen>
 );
 
+const pokemonFacts: PokemonFact[] = [
+  {
+    detail: null,
+    label: "Nature",
+    nature: { decreased: "special_attack", increased: "defense" },
+    value: "Impish",
+  },
+  {
+    detail: null,
+    info: "Bounces back moves and effects that would lower its stats.",
+    label: "Ability",
+    value: "Mirror Armor",
+  },
+  {
+    detail: null,
+    info: "Restores a little HP every turn.",
+    item: { kind: "held", slug: "leftovers" },
+    label: "Held item",
+    value: "Leftovers",
+  },
+  {
+    detail: null,
+    empty: true,
+    item: { kind: "ball", slug: null },
+    label: "Poké Ball",
+    value: "Not recorded",
+  },
+];
+
+const PokemonFactListSample = () => (
+  <Specimen
+    label="PokemonFactList"
+    note="One column on a phone"
+    className="w-full max-w-md"
+  >
+    <PokemonFactList facts={pokemonFacts} />
+  </Specimen>
+);
+
+const CompactPokemonCardSample = () => (
+  <Specimen
+    label="CompactPokemonCard"
+    note="The whole card opens its sheet"
+    className="w-full max-w-2xl"
+  >
+    <CompactPokemonCard
+      {...getCompactPokemonFacts(pokemonFacts)}
+      detail="Slot 1"
+      gender="male"
+      identity={null}
+      imageUrl={corviknight.imageUrl}
+      level={62}
+      moves={[]}
+      name={corviknight.name}
+      nickname={null}
+      onOpen={() => undefined}
+      shiny={false}
+      types={corviknight.types}
+    />
+  </Specimen>
+);
+
+const TeamViewSwitchSample = () => {
+  const [view, setView] = useState<TeamView>("comfortable");
+
+  return (
+    <Specimen label="TeamViewSwitch">
+      <TeamViewSwitch
+        ariaLabel="Team view"
+        view={view}
+        onViewChange={setView}
+      />
+    </Specimen>
+  );
+};
+
 export const mainlineSamples: GallerySamples = {
   ...mainlineFormSamples,
   ...mainlineOverlaySamples,
@@ -493,6 +602,9 @@ export const mainlineSamples: GallerySamples = {
   "play-row": { Sample: PlayRowSample },
   "play-row-more": { Sample: PlayRowMoreSample },
   "play-team-list": { Sample: PlayTeamListSample },
+  "compact-pokemon-card": { Sample: CompactPokemonCardSample },
+  "team-view-switch": { Sample: TeamViewSwitchSample },
+  "pokemon-fact-list": { Sample: PokemonFactListSample },
   "pokemon-sheet-art": { Sample: PokemonSheetHeadSample },
   "team-strip": { Sample: TeamStripSample },
   "type-coverage-chip": { Sample: TypeCoverageChipSample },

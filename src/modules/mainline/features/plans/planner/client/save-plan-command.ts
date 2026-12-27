@@ -2,7 +2,7 @@ import {
   readPlanGame,
   type PlanGame,
 } from "@/modules/mainline/features/plans/planner/client/plan-game-reader";
-import { readPlanStatusSlug } from "@/modules/mainline/features/plans/client/plan-status-reader";
+import { readPlanIsArchived } from "@/modules/mainline/features/plans/client/plan-archived-reader";
 import { readPlanMemberCheckRows } from "@/modules/mainline/features/plans/planner/client/plan-member-check-reader";
 import {
   clearUnsupportedBuildFields,
@@ -76,11 +76,11 @@ const assertPlanNotArchived = async (
   supabase: ServerSupabaseClient,
   planId: string,
 ) => {
-  const statusSlug = await readPlanStatusSlug(supabase, planId).catch(() => {
+  const isArchived = await readPlanIsArchived(supabase, planId).catch(() => {
     throw new Error(saveFailure);
   });
 
-  if (statusSlug === "archived") {
+  if (isArchived) {
     throw new PlanSaveInputError("Restore this Plan to change it.");
   }
 };

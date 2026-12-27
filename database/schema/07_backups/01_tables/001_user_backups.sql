@@ -21,7 +21,7 @@ CREATE TABLE public.user_backups (
 
 CREATE INDEX user_backups_user_created_at_idx ON public.user_backups (user_id, created_at DESC);
 
-COMMENT ON TABLE public.user_backups IS 'An account''s backups, newest by created_at; the app keeps the last three and an account holds at most five (private.cap_user_backups). Deleting the account deletes the rows (the files go with the account deletion operation).';
+COMMENT ON TABLE public.user_backups IS 'An account''s backups, newest by created_at; the app keeps the last three and an account holds at most five (private.cap_user_backups). Deleting the account deletes the rows (public.delete_account, once the files are gone).';
 
 COMMENT ON COLUMN public.user_backups.object_path IS 'The file in the private backups bucket, inside the owner''s folder: <user id>/<file>.json.gz.';
 

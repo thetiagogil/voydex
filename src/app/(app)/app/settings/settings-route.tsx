@@ -11,11 +11,14 @@ import { readProfileSettings } from "@/features/settings/client/profile-settings
 import { SettingsPage } from "@/features/settings/components/settings-page";
 import { useLocalPageRead } from "@/platform/local-db/local-db-context";
 
+import { useEndAfterDelete } from "../../use-end-after-delete";
+
 /* Settings, read on this device; the account part only when signed in. */
 export const SettingsRoute = () => {
   const section = findSettingsSection(useSearchParams().get("section"));
   const account = useAppAccount();
   const signOutAction = useAskLogOut();
+  const endAfterDelete = useEndAfterDelete();
   const [profile, preferences, choices] = useLocalPageRead(
     "settings",
     (client) =>
@@ -38,6 +41,7 @@ export const SettingsRoute = () => {
         searchFilters: preferences.searchFilters,
       }}
       newPlayDefaults={preferences.newPlayDefaults}
+      onDeleted={endAfterDelete}
       section={section?.key ?? null}
       signOutAction={signOutAction}
       trainerSince={account.trainerSince}

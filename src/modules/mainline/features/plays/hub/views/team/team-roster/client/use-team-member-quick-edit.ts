@@ -3,14 +3,13 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 import type { MainlinePlayTeamMember } from "@/modules/mainline/features/plays/shared/types";
-import type { GameMechanicsProfile } from "@/modules/reference/features/games/domain/game-mechanics";
 import {
   getTeamMemberEditorOptionName,
-  getTeamMemberEditorSupport,
   getTeamMemberEditorValues,
   toUpdateTeamMemberInput,
   type TeamMemberEditorField,
   type TeamMemberEditorOptions,
+  type TeamMemberEditorSupport,
   type TeamMemberEditorValues,
 } from "@/modules/mainline/features/plays/shared/utils/team-member-editor-model";
 import { validateUpdateMainlinePlayPokemon } from "@/modules/mainline/features/plays/shared/utils/team-member-validation";
@@ -19,7 +18,7 @@ import {
   describeQuickEdit,
   type ChangeReport,
   getQuickEditBase,
-  isTypedQuickEditField,
+  isTypedQuickEdit,
   withQuickEdit,
   type QuickEditValue,
 } from "../data/team-member-quick-edit";
@@ -32,6 +31,9 @@ import { updateMainlinePlayPokemonAction } from "./team-member-mutation-actions"
 /* How long a run of − and + taps waits before it saves, as one change. */
 const stepSaveDelayMs = 700;
 
+/* Nothing waits for a Save, so no field is marked as edited. */
+const notEdited = () => false;
+
 /*
  * The phone's Pokémon sheet saves each fact the moment it changes: a pick
  * at once, a typed field when it is left, a run of level taps once they
@@ -42,26 +44,20 @@ const stepSaveDelayMs = 700;
  * goes back.
  */
 export const useTeamMemberQuickEdit = ({
-  canGigantamax,
-  mechanics,
   member,
   options,
   playId,
   report,
+  supports,
 }: {
-  canGigantamax: boolean;
-  mechanics: GameMechanicsProfile;
   member: MainlinePlayTeamMember;
   options: TeamMemberEditorOptions | null;
   playId: string;
   report: ChangeReport;
+  supports: TeamMemberEditorSupport;
 }) => {
   const playPokemonId = member.play_pokemon_id ?? "";
   const saved = getTeamMemberEditorValues(member);
-  const supports = getTeamMemberEditorSupport(mechanics, {
-    canGigantamax,
-    hasGigantamaxFactor: member.has_gigantamax_factor === true,
-  });
   const [queue] = useState(() => createQuickEditQueue(saved));
   const pending = useSyncExternalStore(
     queue.subscribe,
@@ -136,6 +132,15 @@ export const useTeamMemberQuickEdit = ({
     [queue],
   );
 
+  const base = getQuickEditBase(
+    saved,
+    new Map(Object.entries(pending)) as Map<
+      TeamMemberEditorField,
+      QuickEditValue
+    >,
+  );
+  const values = { ...base, ...drafts } as TeamMemberEditorValues;
+
   const clearDraft = (field: TeamMemberEditorField) =>
     setDrafts((current) => {
       const rest = { ...current };
@@ -181,7 +186,7 @@ export const useTeamMemberQuickEdit = ({
     field: TField,
     value: TeamMemberEditorValues[TField],
   ) => {
-    if (isTypedQuickEditField(field)) {
+    if (isTypedQuickEdit(field, values[field], value)) {
       if (field === "level") {
         stopStepping();
       }
@@ -190,6 +195,8 @@ export const useTeamMemberQuickEdit = ({
       return;
     }
 
+    /* A pick takes the place of what was being typed in its field. */
+    clearDraft(field);
     queue.enqueue(field, value as QuickEditValue);
   };
 
@@ -208,14 +215,5 @@ export const useTeamMemberQuickEdit = ({
     };
   };
 
-  const base = getQuickEditBase(
-    saved,
-    new Map(Object.entries(pending)) as Map<
-      TeamMemberEditorField,
-      QuickEditValue
-    >,
-  );
-  const values = { ...base, ...drafts } as TeamMemberEditorValues;
-
-  return { change, commit, flush, stepLevel, supports, values };
+  return { change, commit, edited: notEdited, flush, stepLevel, values };
 };

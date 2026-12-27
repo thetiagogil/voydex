@@ -3,6 +3,8 @@
 import { useState } from "react";
 
 import { SystemState } from "@/features/system/components/system-state";
+import { offerFile } from "@/platform/local-db/offer-file";
+import { makeOlderBackupFile } from "@/platform/local-db/open-local-db";
 import type { DeviceProblem } from "@/platform/local-db/prepare-device";
 import { forgetReleaseCopy } from "@/platform/offline/release-copy";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
@@ -18,6 +20,11 @@ const problemCopy: Record<
       "A newer version already updated the data on this device. Reload to get it. Your Plays are safe.",
     title: "Voydex needs a reload",
   },
+  "carry-failed": {
+    description:
+      "This version of Voydex keeps your data in a new way, and it couldn't bring yours over. Everything is still here, as it was. Try again, or save a backup file.",
+    title: "Your Plays didn't move over",
+  },
   failed: {
     description:
       "Something stopped Voydex opening the data on this device. Try again.",
@@ -32,6 +39,11 @@ const problemCopy: Record<
     description:
       "Voydex needs the internet once to set up on this device. Connect, then try again.",
     title: "You're offline",
+  },
+  "other-tab": {
+    description:
+      "An older version of Voydex is open in another tab. Close it, then try again. Your Plays are safe.",
+    title: "Close your other Voydex tab",
   },
   "storage-full": {
     description:
@@ -74,8 +86,56 @@ const StartFreshButton = ({ onConfirm }: { onConfirm: () => void }) => {
 };
 
 /*
- * Why the device data didn't open: offline, full, an update, an older app, or a
- * fresh start.
+ * Your data as a file, when it couldn't move to the newer database. Once
+ * you have the file, starting fresh is safe: Import in Settings brings
+ * everything back.
+ */
+const SaveBackupActions = ({ onStartFresh }: { onStartFresh: () => void }) => {
+  const [status, setStatus] = useState<"failed" | "idle" | "saved" | "saving">(
+    "idle",
+  );
+
+  const save = async () => {
+    setStatus("saving");
+
+    try {
+      const { bytes, fileName } = await makeOlderBackupFile();
+
+      offerFile(bytes, fileName);
+      setStatus("saved");
+    } catch {
+      setStatus("failed");
+    }
+  };
+
+  return (
+    <>
+      <Button
+        type="button"
+        variant="secondary"
+        pending={status === "saving"}
+        onClick={() => void save()}
+      >
+        <AppIcon icon={appIcons.actions.download} inline="start" />
+        Save a backup file
+      </Button>
+      {status === "saved" ? (
+        <StartFreshButton onConfirm={onStartFresh} />
+      ) : null}
+      <p role="status" className="w-full text-center text-sm">
+        {status === "saved"
+          ? "Backup saved. If trying again doesn't work, start fresh, then import the file in Settings."
+          : status === "failed"
+            ? "The backup didn't save. Try again."
+            : null}
+      </p>
+    </>
+  );
+};
+
+/*
+ * Why the device data didn't open: offline, full, an update, an older app,
+ * another tab, or a fresh start.
  */
 export const DeviceProblemState = ({
   onRetry,
@@ -108,6 +168,11 @@ export const DeviceProblemState = ({
           <>
             <StartFreshButton onConfirm={onStartFresh} />
             {retry}
+          </>
+        ) : problem === "carry-failed" ? (
+          <>
+            {retry}
+            <SaveBackupActions onStartFresh={onStartFresh} />
           </>
         ) : (
           retry

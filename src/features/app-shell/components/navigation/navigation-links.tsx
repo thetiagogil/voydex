@@ -1,7 +1,5 @@
 "use client";
 
-import type { MouseEvent } from "react";
-
 import { usePathname } from "next/navigation";
 
 import {
@@ -15,34 +13,6 @@ type NavigationLinksProps = {
   ariaLabel: string;
   className?: string;
   links: readonly AppNavigationLink[];
-};
-
-/*
- * A link to a part of the page you are on (`/#install` on the front page):
- * the page glides down to it instead of jumping (it jumps for anyone who
- * asked for less motion). The address takes the part's name, and keyboard
- * focus moves there with it. Anything else is left to the link.
- */
-const glideToPart = (
-  event: MouseEvent<HTMLAnchorElement>,
-  pathname: string,
-  href: string,
-) => {
-  const [path, part] = href.split("#");
-  const target =
-    part && path === pathname ? document.getElementById(part) : null;
-
-  if (!target) return;
-
-  event.preventDefault();
-  target.scrollIntoView({
-    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      ? "auto"
-      : "smooth",
-    block: "start",
-  });
-  window.history.pushState(null, "", `#${part}`);
-  target.focus({ preventScroll: true });
 };
 
 /*
@@ -63,12 +33,7 @@ export const NavigationLinks = ({
         const isCurrent = isCurrentLink(pathname, link);
 
         return (
-          <BarLink
-            key={link.href}
-            href={link.href}
-            current={isCurrent}
-            onClick={(event) => glideToPart(event, pathname, link.href)}
-          >
+          <BarLink key={link.href} href={link.href} current={isCurrent}>
             {link.label}
           </BarLink>
         );

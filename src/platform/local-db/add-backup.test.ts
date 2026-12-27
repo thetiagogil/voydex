@@ -21,12 +21,6 @@ const newDevice = async () => {
   const db = await createTestDevice();
 
   await addTestGameData(db);
-  await db.exec(`
-    SET session_replication_role = replica;
-    INSERT INTO planning.mainline_team_plan_statuses (id, slug, name, sort_order)
-      VALUES (1, 'draft', 'Draft', 1);
-    SET session_replication_role = origin;
-  `);
 
   return db;
 };

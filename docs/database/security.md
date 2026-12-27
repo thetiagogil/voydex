@@ -42,8 +42,22 @@ and `tracking` rules below hold on the local stack:
   ones.
 - Never use user-editable metadata or `auth.role()` for authorization.
 
-Deleting an account deletes its backup rows (a foreign key to `auth.users`);
-the account deletion operation (#227) also removes its backup files.
+Deleting an account is one function, `public.delete_account()`, one
+of two `SECURITY DEFINER` functions a client may run: no client role may delete
+from `auth.users`. It takes no argument and acts only on `auth.uid()`. Every table
+that names an account cascades from `auth.users`, so its rows go with it. Files
+can only be deleted through the Storage API, so while the account's folder
+holds one the function deletes nothing and returns false: the app
+(`src/platform/local-db/account-deletion.ts`) asks it first, clears the folder,
+then asks again. Asking first means a function that can't answer costs you no
+backup. The login service's own sign-in records (`auth.audit_log_entries`) stay
+under its rules, as the Privacy page says.
+
+It notes the account's id in `private.deleted_accounts`, and nothing else about
+it. The other function, `public.was_account_deleted(id)`, says yes or no about one
+id, so a device whose login ended can tell a deleted account from an expired
+login and clear itself. It answers signed out (a deleted account can't log in),
+and nobody can list the ids.
 
 ## Views And Functions
 
@@ -53,7 +67,7 @@ the account deletion operation (#227) also removes its backup files.
   database owner.
 - `SECURITY DEFINER` is reserved for reviewed private helpers, with an empty
   search path, explicit schema qualification, and execute revoked from public
-  client roles unless specifically required.
+  client roles unless specifically required (only the two account deletion functions, above).
 - Neither API role can execute a gameplay or planning function.
 
 ## Index Ownership

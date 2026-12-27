@@ -48,43 +48,68 @@ export const readInstalledSchemaHash = async (db: LocalDb) => {
   return row.schema_hash;
 };
 
-/*
- * Puts the schema on a new device in one transaction, with the local user
- * (whose profile and preferences the signup trigger creates). On a device
- * that has it, only compares the installed schema's hash with the app's, so
- * a returning device never downloads the schema.
- */
-export const ensureDeviceSchema = async (
-  db: LocalDb,
-  schema: { hash: string; readSql: () => Promise<string> },
-): Promise<DeviceSchemaResult> => {
-  const installedHash = await readInstalledSchemaHash(db);
+/* The app's schema: its hash and, once read, its SQL. */
+export type DeviceSchemaSource = {
+  hash: string;
+  readSql: () => Promise<string>;
+};
+export type DeviceSchemaSql = { hash: string; sql: string };
 
-  if (installedHash !== null) {
-    return { status: installedHash === schema.hash ? "ready" : "outdated" };
-  }
+/* The schema's SQL, checked against its hash. */
+export const readDeviceSchema = async ({
+  hash,
+  readSql,
+}: DeviceSchemaSource): Promise<DeviceSchemaSql> => {
+  const sql = await readSql();
 
-  const schemaSql = await schema.readSql();
-
-  if ((await hashSchemaSql(schemaSql)) !== schema.hash) {
+  if ((await hashSchemaSql(sql)) !== hash) {
     throw new LocalDbError(
       "The schema doesn't match its hash. Reload the app and try again.",
     );
   }
 
+  return { hash, sql };
+};
+
+/*
+ * Puts the schema in an empty database, inside `tx`, with the local user
+ * (whose profile and preferences the signup trigger creates).
+ */
+export const installDeviceSchema = async (
+  tx: Pick<LocalDb, "exec" | "query">,
+  { hash, sql }: DeviceSchemaSql,
+) => {
+  await tx.exec(sql);
+  await tx.query("INSERT INTO auth.users (id) VALUES ($1)", [localUserId]);
+  /*
+   * The profile and settings a new device starts with aren't changes of
+   * yours: nothing new to back up until you change something.
+   */
+  await tx.exec("DELETE FROM device.changes");
+  await tx.query("INSERT INTO device.installs (schema_hash) VALUES ($1)", [
+    hash,
+  ]);
+};
+
+/*
+ * Puts the schema on a new device in one transaction. On a device that has
+ * it, only compares the installed schema's hash with the app's, so a
+ * returning device never downloads the schema.
+ */
+export const ensureDeviceSchema = async (
+  db: LocalDb,
+  source: DeviceSchemaSource,
+): Promise<DeviceSchemaResult> => {
+  const installedHash = await readInstalledSchemaHash(db);
+
+  if (installedHash !== null) {
+    return { status: installedHash === source.hash ? "ready" : "outdated" };
+  }
+
+  const schema = await readDeviceSchema(source);
+
   try {
-    await db.transaction(async (tx) => {
-      await tx.exec(schemaSql);
-      await tx.query("INSERT INTO auth.users (id) VALUES ($1)", [localUserId]);
-      /*
-       * The profile and settings a new device starts with aren't changes of
-       * yours: nothing new to back up until you change something.
-       */
-      await tx.exec("DELETE FROM device.changes");
-      await tx.query("INSERT INTO device.installs (schema_hash) VALUES ($1)", [
-        schema.hash,
-      ]);
-    });
+    await db.transaction((tx) => installDeviceSchema(tx, schema));
   } catch (error) {
     throw toLocalDbError(error);
   }

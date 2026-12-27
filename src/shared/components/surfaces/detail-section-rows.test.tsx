@@ -80,18 +80,24 @@ describe("DetailSectionCard as a row", () => {
   });
 });
 
-describe("DetailSectionRows", () => {
-  it("ends on its note, after the last card", () => {
-    const markup = rows({ note: "Abilities arrive in Generation III." });
+describe("DetailSectionCard with nothing in it", () => {
+  it("is its head alone, with no empty card, and says so on a phone too", () => {
+    const markup = renderToStaticMarkup(
+      <DetailSectionCard
+        title="In your Plays"
+        aside="Not in any Play yet"
+        asideStays
+      />,
+    );
 
-    expect(markup).toMatch(
-      /<p class="copy-meta text-ink-2">Abilities arrive in Generation III\.<\/p><\/div>$/,
-    );
-    expect(markup.indexOf("Abilities arrive")).toBeGreaterThan(
-      markup.lastIndexOf('data-slot="card"'),
-    );
+    expect(markup).toContain("In your Plays");
+    expect(markup).toContain("Not in any Play yet");
+    expect(markup).not.toContain("max-[559px]:hidden");
+    expect(markup).not.toContain('data-slot="card"');
   });
+});
 
+describe("DetailSectionRows", () => {
   it("opens on the rows the device remembers", () => {
     vi.stubGlobal("window", {
       localStorage: { getItem: () => JSON.stringify(["learnset"]) },

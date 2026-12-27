@@ -37,6 +37,8 @@ VALUES
   (50, 4, 1, NULL, 80, 20, 0, 'status', 'Stops the target from using its last move for four to seven turns.'),
   -- Acid Generation IV
   (51, 4, 8, 40, 100, 30, 0, 'special', 'May lower the target''s Sp. Def by one stage (10% chance).'),
+  -- Blizzard Generation IV
+  (59, 4, 6, 120, 70, 5, 0, 'special', 'May freeze the target (10% chance). Never misses in hail.'),
   -- Hyper Beam Generation IV
   (63, 4, 1, 150, 90, 5, 0, 'special', 'The user must recharge on the next turn.'),
   -- Absorb Generation IV
@@ -74,7 +76,7 @@ VALUES
   -- Tri Attack Generation IV
   (161, 4, 1, 80, 100, 10, 0, 'special', 'May burn, freeze or paralyze the target (20% chance).'),
   -- Struggle Generation IV
-  (165, 4, 1, 50, NULL, 1, 0, 'physical', 'Used only when no move has PP left. The user loses 1/4 of its max HP. In Gen 1-3 the recoil came from damage dealt.'),
+  (165, 4, 1, 50, NULL, 1, 0, 'physical', 'Used only when no move has PP left. The user loses 1/4 of its max HP.'),
   -- Thief Generation IV
   (168, 4, 16, 40, 100, 10, 0, 'physical', 'Steals the target''s held item if the user holds none.'),
   -- Mind Reader Generation IV
@@ -87,6 +89,8 @@ VALUES
   (173, 4, 1, 40, 100, 15, 0, 'special', 'Usable only while asleep. May make the target flinch (30% chance).'),
   -- Aeroblast Generation IV
   (177, 4, 10, 100, 95, 5, 0, 'special', 'Has a high critical-hit ratio.'),
+  -- Spite Generation IV
+  (180, 4, 14, NULL, 100, 10, 0, 'status', 'Cuts the PP of the target''s last move by four.'),
   -- Feint Attack Generation IV
   (185, 4, 16, 60, NULL, 20, 0, 'physical', 'A plain attack that never misses.'),
   -- Sludge Bomb Generation IV
@@ -107,6 +111,8 @@ VALUES
   (209, 4, 4, 65, 100, 20, 0, 'physical', 'May paralyze the target (30% chance).'),
   -- Sacred Fire Generation IV
   (221, 4, 2, 100, 95, 5, 0, 'physical', 'May burn the target (50% chance). Thaws the user if frozen.'),
+  -- Encore Generation IV
+  (227, 4, 1, NULL, 100, 5, 0, 'status', 'Makes the target repeat its last move for four to eight turns.'),
   -- Pursuit Generation IV
   (228, 4, 16, 40, 100, 20, 0, 'physical', 'Doubles in power and hits first against a target that is switching out.'),
   -- Hidden Power Generation IV
@@ -129,6 +135,8 @@ VALUES
   (255, 4, 1, NULL, 100, 10, 0, 'special', 'Releases stored power. Stronger the more times the user used Stockpile.'),
   -- Memento Generation IV
   (262, 4, 16, NULL, 100, 10, 0, 'status', 'The user faints to lower the target''s Attack and Sp. Atk by two stages.'),
+  -- Charge Generation IV
+  (268, 4, 4, NULL, NULL, 20, 0, 'status', 'Doubles the power of the user''s next Electric move and raises Sp. Def by one stage.'),
   -- Knock Off Generation IV
   (282, 4, 16, 20, 100, 20, 0, 'physical', 'Makes the target lose its held item for the rest of the battle.'),
   -- Dive Generation IV

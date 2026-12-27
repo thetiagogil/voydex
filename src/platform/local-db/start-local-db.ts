@@ -1,14 +1,26 @@
+import type { PGliteInterface } from "@electric-sql/pglite";
 import { PGliteWorker } from "@electric-sql/pglite/worker";
 
+import { databaseExists, deleteDatabase } from "@/platform/local-db/indexed-db";
 import type { LocalDb } from "@/platform/local-db/local-db";
+import {
+  deleteOlderLocalDb,
+  hasOlderLocalDb,
+} from "@/platform/local-db/older-local-db";
 import { connectWorkerQueries } from "@/platform/local-db/worker-queries";
+import { watchWorkerStart } from "@/platform/local-db/worker-start";
 
-/* The IndexedDB database PGlite keeps the device data in ("/pglite/voydex"). */
-const dataDir = "idb://voydex";
-const indexedDbName = "/pglite/voydex";
+/*
+ * The IndexedDB database PGlite keeps the device data in, named after its
+ * Postgres. Another Postgres can't open the same files, so a PGlite with a
+ * newer one gets a name of its own and carries the data over from this one
+ * (`carry-device.ts`). `local-db-engine.test.ts` fails when that is due.
+ */
+const dataDir = "idb://voydex-pg19";
+const indexedDbName = "/pglite/voydex-pg19";
 
 export type LocalDbHandle = {
-  db: PGliteWorker;
+  db: LocalDb & Pick<PGliteInterface, "dumpDataDir">;
   /* The database the app reads and saves through (`connectWorkerQueries`). */
   localDb: LocalDb;
   /* Closes the database and ends its worker, letting go of IndexedDB. */
@@ -35,14 +47,19 @@ export const startLocalDb = async ({
     type: "module",
   });
 
+  const started = watchWorkerStart(worker);
   const withWorkerQueries = connectWorkerQueries(worker);
 
   try {
-    const db = await PGliteWorker.create(worker, {
-      dataDir,
-      loadDataDir: restoreFrom,
-      relaxedDurability,
-    });
+    const db = await started(
+      PGliteWorker.create(worker, {
+        dataDir,
+        loadDataDir: restoreFrom,
+        relaxedDurability,
+      }),
+    );
+
+    await started(db.waitReady);
 
     return {
       db,
@@ -58,6 +75,8 @@ export const startLocalDb = async ({
   }
 };
 
+export const hasLocalDb = () => databaseExists(indexedDbName);
+
 /*
  * Whether this device holds no Voydex data at all: a first visit. Asked
  * before the database starts, which makes it. A browser that can't say
@@ -65,23 +84,26 @@ export const startLocalDb = async ({
  */
 export const isDeviceNew = async () => {
   try {
-    const databases = await indexedDB.databases();
+    const [current, older] = await Promise.all([
+      hasLocalDb(),
+      hasOlderLocalDb(),
+    ]);
 
-    return !databases.some(({ name }) => name === indexedDbName);
+    return !current && !older;
   } catch {
     return false;
   }
 };
 
+/* Deletes this database alone, closed first. */
+export const deleteCurrentLocalDb = () => deleteDatabase(indexedDbName);
+
 /*
- * Deletes every Voydex row on this device. The database must be closed
- * first; the caller confirms with the user.
+ * Deletes every Voydex row on this device, an older database's included
+ * (first, so it never comes back). The database must be closed first; the
+ * caller confirms with the user.
  */
-export const deleteLocalDb = () =>
-  new Promise<void>((resolve, reject) => {
-    const request = indexedDB.deleteDatabase(indexedDbName);
-    request.onsuccess = () => resolve();
-    request.onerror = () => reject(request.error);
-    request.onblocked = () =>
-      reject(new Error("Close Voydex in your other tabs first."));
-  });
+export const deleteLocalDb = async () => {
+  await deleteOlderLocalDb();
+  await deleteCurrentLocalDb();
+};

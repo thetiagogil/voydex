@@ -69,7 +69,6 @@ const pokedexProgressRestoreSchema = z.object({
     z.object({
       caught_at: recordDateSchema.nullable(),
       is_caught: z.boolean({ error: recordMessage }),
-      is_seen: z.boolean({ error: recordMessage }),
       seen_at: recordDateSchema.nullable(),
       species_id: positiveIntegerSchema(recordMessage),
     }),
@@ -146,7 +145,7 @@ const updatePokedexSpeciesProgressBatch = async (input: {
     );
     const { pokedexMode } = await readPlayTracking(supabase, playId);
     const recordsResult = await progressTable()
-      .select("caught_at, is_caught, is_seen, seen_at, species_id")
+      .select("caught_at, is_caught, seen_at, species_id")
       .eq("play_id", playId)
       .in("species_id", uniqueSpeciesIds);
 
@@ -191,7 +190,6 @@ const updatePokedexSpeciesProgressBatch = async (input: {
             caught_at:
               state === "caught" ? getKeptCaughtAt(record, recordedAt) : null,
             is_caught: state === "caught",
-            is_seen: true,
             play_id: playId,
             seen_at: getKeptSeenAt(record, recordedAt),
             species_id: speciesId,

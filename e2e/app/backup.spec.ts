@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 
-import { expect, test, passTrainerStep } from "../support/test";
+import { expect, test, passTourOffer, passTrainerStep } from "../support/test";
 
 import { expectAccessible } from "../support/accessibility";
 import { forTheAnswer, waitForAction } from "../support/actions";
@@ -47,6 +47,7 @@ test.describe("Export and Import: your data as a file", () => {
     const fresh = await other.newPage();
 
     await passTrainerStep(fresh);
+    await passTourOffer(fresh);
 
     try {
       await fresh.goto("/app/settings?section=data", {
@@ -113,6 +114,7 @@ test.describe("Export and Import: your data as a file", () => {
     const second = await other.newPage();
 
     await passTrainerStep(second);
+    await passTourOffer(second);
 
     try {
       await startPlay(second, {
