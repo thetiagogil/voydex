@@ -240,7 +240,7 @@ export const BattleTeam = ({
         {party.pokemon.map((pokemon) => (
           <li
             key={pokemon.key}
-            className="min-w-0 transition-transform duration-150 perspective-[60rem] hover:-translate-y-0.75 max-md:w-[30%] max-md:shrink-0 max-md:snap-start"
+            className="min-w-0 transition-transform duration-150 perspective-[60rem] motion-safe:hover:-translate-y-0.75 max-md:w-[30%] max-md:shrink-0 max-md:snap-start"
           >
             <div
               className={cn(
@@ -282,7 +282,7 @@ export const BattleTeam = ({
                           ) : null
                         }
                         /* The card's place lifts instead, carrying both faces. */
-                        className="hover:translate-y-0"
+                        className="motion-safe:hover:translate-y-0"
                       />
                     </div>
                   }
