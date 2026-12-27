@@ -62,6 +62,24 @@ copy, and move focus to the invalid field or summary. Pending state disables
 only the submitted action. An expired session explicitly asks the user to log
 in again, preserves safe read intent, and never silently replays a write.
 
+**The first tour** (2026-12-23): once the trainer step is saved, the app asks
+"Take the tour?". Not now turns it off. Taken, it shows one short part for
+each place the first time you get there: every page of the app, a Play's
+views and a game's Codex page and Pokédex among them. A part says how to use
+the page, one step for each thing you do on it and seven at most. On Home a
+last note says what the download's ring is: every game downloads in the
+background, Voydex works meanwhile while you're online, and offline once the
+ring is gone. Each step dims the page round the button it is about. Skip tour ends all of it, Escape ends only the part
+on screen, and Settings, About Voydex, starts it again. The answer and the
+parts seen are a note in this browser, not part of your data or its backups.
+A step points at its button by name (`tourTarget`), so a button that moves
+keeps its step, one this screen doesn't have is left out, and one that goes
+while its step is open takes the step with it. The parts and
+their words are in `src/features/app-shell/utils/tour-parts.ts`. Its test
+lists every page with the notes it shows, so a new page fails the checks until
+it has a part or a reason for none. A change to what a place does updates its
+words in the same pull request.
+
 ## Global Settings
 
 Global Settings is one `/app/settings` page outside product modules, open to
@@ -99,14 +117,23 @@ default, in one go; or Add its Plays and Plans, as copies beside yours; an
 older file is upgraded first, a broken or newer one is refused and nothing
 changes), whether this browser keeps the data (Install
 where the browser offers it, Share then Add to Home Screen on an iPhone, and
-a warning in an app's own browser), and Delete your account. On Home a quiet
+a warning in an app's own browser), and, last, a way to delete everything:
+Delete your account signed in, Delete your data without an account. On Home a quiet
 line under the moments says when the data needs a hand: an app's own
 browser, Safari on a phone without Voydex on the Home Screen, or 30 days
-without a backup. Account deletion requires recent-auth handling when
-necessary, a complete consequence summary, typed confirmation, one reviewed
-server-owned operation, and no partial success; it removes the Auth identity
-and dependent user-owned data, clears the session, and returns to the public
-entry. Until that operation exists the action is pending data.
+without a backup. Delete your data asks once, then the device is as
+a new one (its downloaded games stay) and the front page opens with "Your data
+is deleted". Delete your account opens a dialog that says that everything goes
+and asks for your password; Keep it, the corner
+button, Escape and a tap outside all mean no. One database function
+(`public.delete_account()`) removes the login and everything it owns, the
+backup files just before it; if it can't, the dialog says so and the device and
+account stay as they were. Then the account's data leaves the device, the
+device's own comes back, and the front page opens with "Your account is
+deleted". Another device holding the account's data asks, once its login ended
+or a backup failed, whether the account was deleted
+(`public.was_account_deleted()`); if so it clears itself the same way and opens
+the front page, saying why.
 
 Look and feel and New Play defaults are cards that save on their own from a
 footer that appears once they have unsaved changes. Motion (Full or None) is

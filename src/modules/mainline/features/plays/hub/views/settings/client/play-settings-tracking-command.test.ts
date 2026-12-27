@@ -7,27 +7,29 @@ import { updatePlayTracking } from "./play-settings-commands";
 const play = { game_id: 7, id: "play-1" };
 
 const createFakeClient = (error: unknown = null) => {
-  const upserts: { options: unknown; row: unknown; table: string }[] = [];
+  const updates: { id: unknown; row: unknown; table: string }[] = [];
 
   return {
     client: {
       schema: () => ({
         from: (table: string) => ({
-          upsert: (row: unknown, options: unknown) => {
-            upserts.push({ options, row, table });
+          update: (row: unknown) => ({
+            eq: (_column: string, id: unknown) => {
+              updates.push({ id, row, table });
 
-            return Promise.resolve({ error });
-          },
+              return Promise.resolve({ error });
+            },
+          }),
         }),
       }),
     } as unknown as ServerSupabaseClient,
-    upserts,
+    updates,
   };
 };
 
 describe("updatePlayTracking", () => {
-  it("saves the three switches on the Play's own settings row", async () => {
-    const { client, upserts } = createFakeClient();
+  it("saves the three switches on the Play itself", async () => {
+    const { client, updates } = createFakeClient();
 
     await updatePlayTracking(client, {
       play,
@@ -38,17 +40,16 @@ describe("updatePlayTracking", () => {
       },
     });
 
-    expect(upserts).toEqual([
+    expect(updates).toEqual([
       {
-        options: { onConflict: "play_id" },
+        id: "play-1",
         row: {
           collectibles_tracking_enabled: true,
           include_collectibles_in_completion: true,
-          play_id: "play-1",
           pokedex_mode: "caught_only",
           story_tracking_enabled: false,
         },
-        table: "mainline_play_settings",
+        table: "mainline_plays",
       },
     ]);
   });
@@ -68,18 +69,18 @@ describe("updatePlayTracking", () => {
       tracking: { ...tracking, collectibles: true },
     });
 
-    expect(off.upserts[0]?.row).toMatchObject({
+    expect(off.updates[0]?.row).toMatchObject({
       collectibles_tracking_enabled: false,
       include_collectibles_in_completion: false,
     });
-    expect(on.upserts[0]?.row).toMatchObject({
+    expect(on.updates[0]?.row).toMatchObject({
       collectibles_tracking_enabled: true,
       include_collectibles_in_completion: true,
     });
   });
 
-  it("never deletes what was recorded: it only writes the settings row", async () => {
-    const { client, upserts } = createFakeClient();
+  it("never deletes what was recorded: it only writes the Play's own row", async () => {
+    const { client, updates } = createFakeClient();
 
     await updatePlayTracking(client, {
       play,
@@ -90,9 +91,7 @@ describe("updatePlayTracking", () => {
       },
     });
 
-    expect(upserts.map((write) => write.table)).toEqual([
-      "mainline_play_settings",
-    ]);
+    expect(updates.map((write) => write.table)).toEqual(["mainline_plays"]);
   });
 
   it("says so when the save fails", async () => {

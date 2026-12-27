@@ -126,7 +126,7 @@ export const hasUnsavedChanges = async (db: Pick<LocalDb, "query">) => {
 /*
  * Whether this device holds anything of its own worth keeping aside when
  * an account logs in: a Play, a Plan, a favourite, a tag, a rule or a rule
- * set of yours, a game on your shelf, or a name or icon you chose.
+ * set of yours, or a name or icon you chose.
  * Settings alone aren't.
  */
 export const hasOwnData = async (db: Pick<LocalDb, "query">) => {
@@ -135,7 +135,6 @@ export const hasOwnData = async (db: Pick<LocalDb, "query">) => {
     `SELECT EXISTS (SELECT 1 FROM gameplay.mainline_plays)
        OR EXISTS (SELECT 1 FROM planning.mainline_team_plans)
        OR EXISTS (SELECT 1 FROM gameplay.user_favourite_pokemon)
-       OR EXISTS (SELECT 1 FROM gameplay.user_game_library_entries)
        OR EXISTS (SELECT 1 FROM public.tags)
        OR EXISTS (SELECT 1 FROM gameplay.mainline_challenge_rules
          WHERE user_id IS NOT NULL)

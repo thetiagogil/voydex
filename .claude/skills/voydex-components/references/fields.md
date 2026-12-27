@@ -10,7 +10,7 @@ Every field shares one surface (`ui/field-surface.ts`): white with a 1.5px outli
 - A list that opens: `SelectControl`
 - A long list you find by typing: `Combobox`
 
-See also, in another family: `PokemonBuildSection` (Mainline pieces), `MoveSlotSelect` (Mainline pieces), `NatureEffect` (Pokémon and games).
+See also, in another family: `PokemonFields` (Mainline pieces), `MoveSlotSelect` (Mainline pieces), `NatureEffect` (Pokémon and games).
 
 ## Use these first
 

@@ -72,7 +72,7 @@ phase 6; the New Plan cache fix is parked on the local branch
 - **Global features**: the front page (the whole website: how it works and
   how to install), the start screen, authentication with password reset and
   email change, You, Settings, Privacy and Terms, and the health surfaces. Voydex keeps no export or import of your data for now
-  (a Plan's share link is the one import).
+  (a team link is the one import).
 - **Foundation**: thin routes, product code under `src/modules` and
   `src/features`, Supabase adapters under `src/platform`. The internal
   `reference` module owns Pokémon and game contracts and the exact-game
@@ -120,8 +120,6 @@ confirm the linked Supabase migration list before any remote database write.
   failed new Plan is deleted, and a failed edit restores the previous Plan.
   Creating a Play and recording a History moment have the same shape. Phase 3
   moves each into one database function.
-- Secure account deletion has no reviewed server-owned operation proving Auth
-  identity removal, owned-data cascades, session invalidation and rollback.
 - Plan Detail, Create Play from a Plan, the shared-edit warning and the Game
   List are not built.
 - Pokémon Browse maps the latest available attributes to its cards, so a card
@@ -145,7 +143,6 @@ feature:
 - Settings' Mode and Colour theme, with the dark look
   (`public.user_preferences`, #38). Motion and the New Play defaults are
   saved (#33), and Search and filters (#65).
-- Settings' Delete your account, with a reviewed account deletion.
 - Add Pokémon's suggestions from the places around you (the places are
   seeded; which milestone opens each is next).
 - Legal text for Privacy and Terms, written and reviewed before launch.

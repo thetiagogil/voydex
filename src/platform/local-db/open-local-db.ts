@@ -1,5 +1,9 @@
+import { makeBackupFile } from "@/platform/local-db/backups";
+import { startCarriedDevice } from "@/platform/local-db/carry-device";
 import { saveDeviceCopy } from "@/platform/local-db/device-copy";
+import { readDeviceSchema } from "@/platform/local-db/device-schema";
 import { parseDeviceUpdates } from "@/platform/local-db/device-updates";
+import { waitForWrites } from "@/platform/local-db/durable-writes";
 import {
   fetchGameDataVersions,
   readReleaseGameDataVersions,
@@ -14,12 +18,21 @@ import {
   refuseNextGameData,
 } from "@/platform/local-db/next-game-data";
 import {
+  deleteOlderLocalDb,
+  hasOlderLocalDb,
+  isOlderLocalDbInUse,
+  startOlderLocalDb,
+} from "@/platform/local-db/older-local-db";
+import {
   DeviceProblemError,
   prepareDevice,
+  prepareSchema,
   type PrepareStep,
 } from "@/platform/local-db/prepare-device";
 import {
+  deleteCurrentLocalDb,
   deleteLocalDb,
+  hasLocalDb,
   startLocalDb,
   type LocalDbHandle,
 } from "@/platform/local-db/start-local-db";
@@ -50,8 +63,29 @@ const fetchOk = async (url: string) => {
   return response;
 };
 
+/* The device database, and the older library's, where the browser keeps them. */
+const current = {
+  exists: hasLocalDb,
+  remove: deleteCurrentLocalDb,
+  start: (restoreFrom?: Blob) =>
+    startLocalDb({ relaxedDurability: true, restoreFrom }),
+};
+const older = {
+  exists: hasOlderLocalDb,
+  isInUse: isOlderLocalDbInUse,
+  remove: deleteOlderLocalDb,
+  start: startOlderLocalDb,
+};
+
+/* The longest a phone may take to write a whole database at once. */
+const carriedWriteLimitMs = 180_000;
+
 /* A database the failed update left unreadable comes back from its copy. */
-const restoreIfDamaged = async (handle: LocalDbHandle, copy: Blob) => {
+const restoreIfDamaged = async (
+  handle: LocalDbHandle,
+  store: typeof current | typeof older,
+  copy: Blob,
+) => {
   const readable = await handle.db
     .query("SELECT schema_hash FROM device.installs")
     .then(
@@ -62,9 +96,39 @@ const restoreIfDamaged = async (handle: LocalDbHandle, copy: Blob) => {
   if (readable) return handle;
 
   await handle.stop();
-  await deleteLocalDb();
+  await store.remove();
 
-  return startLocalDb({ relaxedDurability: true, restoreFrom: copy });
+  return store.start(copy);
+};
+
+/*
+ * Runs `prepare` on a started database, with a way to keep a copy of it
+ * before a device update. When it fails, the database is put back if the
+ * update damaged it, and stopped.
+ */
+const withCopy = async <Result>(
+  started: LocalDbHandle,
+  store: typeof current | typeof older,
+  prepare: (saveCopy: () => Promise<void>) => Promise<Result>,
+) => {
+  let copy: Blob | null = null;
+
+  try {
+    return await prepare(async () => {
+      copy = await started.db.dumpDataDir("gzip");
+      await saveDeviceCopy(copy);
+    });
+  } catch (error) {
+    const restored =
+      error instanceof DeviceProblemError &&
+      error.problem === "update-failed" &&
+      copy
+        ? await restoreIfDamaged(started, store, copy).catch(() => started)
+        : started;
+
+    await restored.stop();
+    throw error;
+  }
 };
 
 let handle: LocalDbHandle | null = null;
@@ -85,48 +149,70 @@ const open = async (
     () => null,
   );
   const versions = readReleaseGameDataVersions().catch(() => null);
+  const schemaSources = {
+    fetchSchemaHash: () => schemaHash,
+    fetchUpdates: async () =>
+      parseDeviceUpdates(await (await fetchOk(updatesUrl)).json()),
+    readSchemaSql: async () =>
+      readMaybeGzippedText(
+        new Uint8Array(await (await fetchOk(schemaUrl)).arrayBuffer()),
+      ),
+  };
 
-  handle = await startLocalDb({ relaxedDurability: true });
+  const started = await startCarriedDevice({
+    current,
+    older: {
+      ...older,
+      prepare: (olderHandle) =>
+        withCopy(olderHandle, older, async (saveCopy) => {
+          await prepareSchema(
+            olderHandle.localDb,
+            { ...schemaSources, saveCopy },
+            onStep,
+          );
 
-  const started = handle;
-  let copy: Blob | null = null;
+          const hash = await schemaHash;
+
+          if (hash === null) {
+            throw new DeviceProblemError(
+              "offline",
+              "Voydex needs the internet to update the data on this device.",
+            );
+          }
+
+          return readDeviceSchema({
+            hash,
+            readSql: schemaSources.readSchemaSql,
+          });
+        }),
+    },
+    onStep,
+    waitForWrites: () => waitForWrites(carriedWriteLimitMs),
+  });
+
+  handle = started;
 
   try {
-    const prepared = await prepareDevice(
-      started.localDb,
-      {
-        fetchSchemaHash: () => schemaHash,
-        fetchUpdates: async () =>
-          parseDeviceUpdates(await (await fetchOk(updatesUrl)).json()),
-        fetchLatestVersions: () => fetchGameDataVersions().catch(() => null),
-        fetchVersions: () => versions,
-        nextGameData: {
-          forget: forgetNextGameData,
-          open: openNextGameData,
-          refuse: refuseNextGameData,
+    const prepared = await withCopy(started, current, (saveCopy) =>
+      prepareDevice(
+        started.localDb,
+        {
+          ...schemaSources,
+          fetchLatestVersions: () => fetchGameDataVersions().catch(() => null),
+          fetchVersions: () => versions,
+          nextGameData: {
+            forget: forgetNextGameData,
+            open: openNextGameData,
+            refuse: refuseNextGameData,
+          },
+          saveCopy,
         },
-        readSchemaSql: async () =>
-          readMaybeGzippedText(
-            new Uint8Array(await (await fetchOk(schemaUrl)).arrayBuffer()),
-          ),
-        saveCopy: async () => {
-          copy = await started.db.dumpDataDir("gzip");
-          await saveDeviceCopy(copy);
-        },
-      },
-      onStep,
+        onStep,
+      ),
     );
 
     return { db: started.localDb, versions: prepared };
   } catch (error) {
-    const restored =
-      error instanceof DeviceProblemError &&
-      error.problem === "update-failed" &&
-      copy
-        ? await restoreIfDamaged(started, copy).catch(() => started)
-        : started;
-
-    await restored.stop();
     handle = null;
     throw error;
   }
@@ -170,6 +256,20 @@ export const refreshGameDataVersions = async () => {
   if (versions) opened.versions = versions;
 
   return versions;
+};
+
+/*
+ * Your data as a backup file, straight from the older database, for when it
+ * couldn't be carried over.
+ */
+export const makeOlderBackupFile = async () => {
+  const started = await startOlderLocalDb();
+
+  try {
+    return await makeBackupFile(started.localDb);
+  } finally {
+    await started.stop();
+  }
 };
 
 /*

@@ -114,6 +114,7 @@ const theirMove = (
   name,
   power: damaging ? 80 : null,
   priority: 0,
+  showsAccuracy: true,
   slug: name.toLowerCase().replaceAll(" ", "-"),
   type: typeOf(slug),
   zMoveName: null,
@@ -820,6 +821,7 @@ describe("readStoryBattle by the battle math", () => {
           name: "Night Shade",
           power: null,
           priority: 0,
+          showsAccuracy: true,
           slug: "night-shade",
           type: typeOf("ghost"),
           zMoveName: null,
@@ -1083,5 +1085,142 @@ describe("readStoryBattle with the battle estimate", () => {
 
     expect(hard.state).toBe("challenging");
     expect(hard.members[0].duels[0].outcome).toBe("loses");
+  });
+
+  it("counts your recorded status moves, beside attacks of its types while none is recorded", () => {
+    const estimate = createStoryEstimate(createBattleEstimator(game), game);
+    const thunderWave = move("Thunder Wave", "electric", null);
+    const withMoves = (moves: MainlinePlayTeamMove[]) => ({
+      ...yours(30),
+      moves,
+    });
+    const getMoves = (moves: MainlinePlayTeamMove[]) =>
+      estimate
+        .yourSide(withMoves(moves), 30)
+        .pokemon.moves.map(({ category, name }) => [category, name]);
+
+    expect(getMoves([move("Surf", "water", 90), thunderWave])).toEqual([
+      ["physical", "Surf"],
+      ["status", "Thunder Wave"],
+    ]);
+    expect(getMoves([thunderWave])).toEqual([
+      ["special", "Water"],
+      ["status", "Thunder Wave"],
+    ]);
+  });
+
+  it("reads a win that costs most of the team as Balanced", () => {
+    const input = (fainted: number) => ({
+      estimate: createStoryEstimate(
+        {
+          ...createBattleEstimator(game),
+          team: () => ({ chance: 1, fainted }),
+        },
+        game,
+      ),
+      generationOrder: 3,
+      members: ["a", "b", "c", "d", "e"].map((id) => ({
+        ...yours(40),
+        play_pokemon_id: id,
+      })),
+      opponentName: "Brock",
+      their: [theirs(40)],
+      types,
+    });
+
+    const costly = readStoryBattle(input(4));
+
+    expect(costly.state).toBe("balanced");
+    expect(costly.summary).toBe(
+      "You'd likely win, but about 4 of your 5 would faint.",
+    );
+    expect(readStoryBattle(input(2)).state).toBe("strong");
+  });
+
+  describe("a Plan's lead", () => {
+    /* The battle's win chance and how many faint, by who goes in first. */
+    const readWith = (
+      byLead: Record<string, { chance: number; fainted?: number }>,
+      { isPlan = true, teamSizeLimit = null as number | null } = {},
+    ) =>
+      readStoryBattle({
+        estimate: createStoryEstimate(
+          {
+            ...createBattleEstimator(game),
+            team: ([lead]) => ({
+              fainted: 0,
+              ...byLead[lead.pokemon.label ?? ""],
+            }),
+          },
+          game,
+        ),
+        generationOrder: 3,
+        isPlan,
+        members: ["Marshtomp", "Kirlia", "Aron"].map((name) => ({
+          ...yours(22),
+          play_pokemon_id: name,
+          species_name: name,
+        })),
+        opponentName: "Wattson",
+        teamSizeLimit,
+        their: [theirs(22)],
+        types,
+      });
+    const wattson = {
+      Aron: { chance: 0.3 },
+      Kirlia: { chance: 0.81 },
+      Marshtomp: { chance: 0.31 },
+    };
+
+    it("sends in the one that does best first, and names it", () => {
+      const reading = readWith(wattson);
+
+      expect(reading.state).toBe("strong");
+      expect(reading.lead).toBe(1);
+      expect(reading.fight?.team.map(({ side }) => side.pokemon.label)).toEqual(
+        ["Kirlia", "Marshtomp", "Aron"],
+      );
+      expect(
+        reading.fight?.yours.map(({ side }) => side.pokemon.label),
+      ).toEqual(["Marshtomp", "Kirlia", "Aron"]);
+    });
+
+    it("keeps a Play's own order", () => {
+      const reading = readWith(wattson, { isPlan: false });
+
+      expect(reading.state).toBe("challenging");
+      expect(reading.lead).toBeNull();
+    });
+
+    it("keeps the first where another is barely better, or it is Strong already", () => {
+      expect(
+        readWith({ ...wattson, Kirlia: { chance: 0.49 } }).lead,
+      ).toBeNull();
+      expect(
+        readWith({ ...wattson, Marshtomp: { chance: 0.7 } }).lead,
+      ).toBeNull();
+    });
+
+    it("picks a lead that keeps the team standing over a costly win", () => {
+      const reading = readWith({
+        Aron: { chance: 0.96 },
+        Kirlia: { chance: 1, fainted: 3 },
+        Marshtomp: { chance: 0.95, fainted: 3 },
+      });
+
+      expect(reading.state).toBe("strong");
+      expect(reading.lead).toBe(2);
+    });
+
+    it("never names a lead that wins less often", () => {
+      const reading = readWith({
+        Aron: { chance: 0.72 },
+        Kirlia: { chance: 0.9, fainted: 3 },
+        Marshtomp: { chance: 0.91, fainted: 3 },
+      });
+
+      expect(reading.state).toBe("balanced");
+      expect(reading.lead).toBeNull();
+    });
   });
 });

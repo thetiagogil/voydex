@@ -94,27 +94,55 @@ const PictureChoiceSample = () => {
   const [picked, setPicked] = useState(umbreon.name);
 
   return (
-    <Specimen label="PictureChoice" note="A Pokémon for your icon">
-      {[umbreon, corviknight, toxtricity, flapple].map((pokemon, index) => (
-        <span
-          key={pokemon.name}
-          style={getPokemonTypeCssVariables(pokemon.typeSlugs[0] ?? null)}
-        >
-          <PictureChoice
-            label={pokemon.name}
-            picked={picked === pokemon.name}
-            tint={index < 2}
-            onClick={() => setPicked(pokemon.name)}
+    <>
+      <Specimen label="PictureChoice" note="A Pokémon for your icon">
+        {[umbreon, corviknight, toxtricity, flapple].map((pokemon, index) => (
+          <span
+            key={pokemon.name}
+            style={getPokemonTypeCssVariables(pokemon.typeSlugs[0] ?? null)}
           >
-            <FallbackImage
-              src={pokemon.imageUrl}
-              name={pokemon.name}
-              className="size-10 object-contain"
-            />
-          </PictureChoice>
-        </span>
+            <PictureChoice
+              label={pokemon.name}
+              picked={picked === pokemon.name}
+              tint={index < 2}
+              onClick={() => setPicked(pokemon.name)}
+            >
+              <FallbackImage
+                src={pokemon.imageUrl}
+                name={pokemon.name}
+                className="size-10 object-contain"
+              />
+            </PictureChoice>
+          </span>
+        ))}
+      </Specimen>
+      {[false, true].map((still) => (
+        <Specimen
+          key={String(still)}
+          label={still ? "sm, still" : "sm"}
+          note={
+            still ? "Only shows which one is out" : "Who fights, one on one"
+          }
+        >
+          {[umbreon, corviknight, toxtricity, flapple].map((pokemon) => (
+            <PictureChoice
+              key={pokemon.name}
+              size="sm"
+              still={still}
+              label={pokemon.name}
+              picked={picked === pokemon.name}
+              onClick={() => setPicked(pokemon.name)}
+            >
+              <FallbackImage
+                src={pokemon.imageUrl}
+                name={pokemon.name}
+                className="size-6 object-contain"
+              />
+            </PictureChoice>
+          ))}
+        </Specimen>
       ))}
-    </Specimen>
+    </>
   );
 };
 

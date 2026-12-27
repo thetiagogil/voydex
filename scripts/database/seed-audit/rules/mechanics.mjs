@@ -2,6 +2,7 @@ import {
   addCompositeDuplicateErrors,
   assertContiguousSortOrder,
   mapRowsByColumn,
+  namesAGeneration,
   relative,
 } from "../core.mjs";
 import {
@@ -135,6 +136,53 @@ export function assertMoveRows(context, tableRows) {
   }
 }
 
+/* The Legends games battle by their own rules: every move there has its own text. */
+const versionGroupsWithOwnMoveTexts = [22, 26];
+
+export function assertMoveVersionGroupEffectRows(context, tableRows) {
+  const table = "reference.move_version_group_effects";
+  const effectRows = tableRows.get(table) ?? [];
+  const availabilityRows = tableRows.get("reference.move_availability") ?? [];
+  const movesById = mapRowsByColumn(
+    tableRows.get("reference.moves") ?? [],
+    "id",
+  );
+  const toKey = (row) => `${row.move_id}/${row.version_group_id}`;
+  const available = new Set(availabilityRows.map(({ row }) => toKey(row)));
+  const described = new Set(effectRows.map(({ row }) => toKey(row)));
+
+  addCompositeDuplicateErrors(
+    context,
+    table,
+    effectRows,
+    "move_id/version_group_id",
+    toKey,
+  );
+  for (const { row, filePath } of effectRows) {
+    const slug = movesById.get(row.move_id)?.slug ?? `move ${row.move_id}`;
+    if (!available.has(toKey(row))) {
+      context.errors.push(
+        `${relative(filePath)}: ${table} describes ${slug}, which version_group_id ${row.version_group_id} does not have.`,
+      );
+    }
+    if (namesAGeneration(row.effect_summary)) {
+      context.errors.push(
+        `${relative(filePath)}: ${table} names a generation in the text of ${slug}.`,
+      );
+    }
+  }
+  for (const { row } of availabilityRows) {
+    if (
+      versionGroupsWithOwnMoveTexts.includes(row.version_group_id) &&
+      !described.has(toKey(row))
+    ) {
+      context.errors.push(
+        `${table}: ${movesById.get(row.move_id)?.slug} has no text for version_group_id ${row.version_group_id}.`,
+      );
+    }
+  }
+}
+
 export function assertMoveAttributeRows(context, tableRows) {
   const attributeRows = tableRows.get("reference.move_attributes") ?? [];
   const moveRows = tableRows.get("reference.moves") ?? [];
@@ -158,9 +206,9 @@ export function assertMoveAttributeRows(context, tableRows) {
     "g-max-hydrosnipe",
   ]);
   const rowsByMoveId = new Map();
-  if (attributeRows.length !== 1193) {
+  if (attributeRows.length !== 1279) {
     context.errors.push(
-      `reference.move_attributes: expected 1193 generation change-point rows, got ${attributeRows.length}.`,
+      `reference.move_attributes: expected 1279 generation change-point rows, got ${attributeRows.length}.`,
     );
   }
   addCompositeDuplicateErrors(
@@ -191,6 +239,11 @@ export function assertMoveAttributeRows(context, tableRows) {
     if (row.generation_start_id < move.introduced_generation_id) {
       context.errors.push(
         `${relative(filePath)}: move attribute for ${move.slug} starts before the move was introduced.`,
+      );
+    }
+    if (namesAGeneration(row.effect_summary)) {
+      context.errors.push(
+        `${relative(filePath)}: move attribute for ${move.slug} names a generation in effect_summary. Say only what the move does from generation ${row.generation_start_id} on, and add a row where it changes.`,
       );
     }
     if (!allowedDamageClasses.has(row.damage_class)) {

@@ -276,6 +276,8 @@ export const useTeamMemberActions = ({
   };
 };
 
+export type TeamMemberActionsState = ReturnType<typeof useTeamMemberActions>;
+
 /*
  * The editor's head actions (v3 `.sh-acts`, on the tinted head): Evolve,
  * Change form, Replace and Retire act straight away, each recorded in
@@ -283,20 +285,17 @@ export const useTeamMemberActions = ({
  * deletes the record, for mistakes, and asks first.
  */
 export const TeamMemberEditorActions = ({
+  actions,
   member,
-  onDone,
   onReplace,
   options,
-  playId,
 }: {
+  actions: TeamMemberActionsState;
   member: MainlinePlayTeamMember;
-  onDone: () => void;
   onReplace: () => void;
   /* Null while the editor's options load. */
   options: TeamMemberEditorOptions | null;
-  playId: string;
 }) => {
-  const actions = useTeamMemberActions({ member, onDone, playId });
   const species = member.species_name ?? "It";
   const evolutions = options?.evolutions ?? [];
 
@@ -351,7 +350,6 @@ export const TeamMemberEditorActions = ({
       {options && !evolutions.length ? (
         <EvolvesNoFurther species={species} />
       ) : null}
-      {actions.dialog}
     </div>
   );
 };

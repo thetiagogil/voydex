@@ -3,11 +3,11 @@ import type { ComponentProps } from "react";
 import {
   PokemonPicture,
   PokemonPictureSlot,
+  type PokemonPictureGround,
   type PokemonPictureShape,
 } from "@/modules/reference/features/pokemon/components/pokemon-picture";
 import { PokemonTip } from "@/modules/reference/features/pokemon/components/pokemon-tip";
 import type { PokemonTipFacts } from "@/modules/reference/features/pokemon/data/pokemon-tip-facts";
-import { Link } from "@/shared/components/actions/link";
 import { cn } from "@/shared/utils/cn";
 
 /*
@@ -22,7 +22,8 @@ import { cn } from "@/shared/utils/cn";
  * portrait instead: it fills the disc, cut at the bottom, where a Pokémon
  * floats inside it, and a person has no Pokémon tip. `shape="square"` is a
  * slot on a board (a Plan's six on its card): a soft square, as its open
- * slot is.
+ * slot is. `ground="none"` leaves the disc out: a mark in a line of words, as
+ * a type's is (a closed row's evolution line).
  */
 export const PokemonAvatar = ({
   art = "pokemon",
@@ -30,6 +31,7 @@ export const PokemonAvatar = ({
   decorative = false,
   detail,
   eager,
+  ground,
   imageUrl,
   letters,
   name,
@@ -46,6 +48,7 @@ export const PokemonAvatar = ({
   detail?: string | null;
   /* Loads at once, for a picture in view when the page opens. */
   eager?: boolean;
+  ground?: Exclude<PokemonPictureGround, "white">;
   imageUrl: string | null;
   /* What its stand-in shows instead of the first letter (a trainer's initials). */
   letters?: string;
@@ -78,6 +81,7 @@ export const PokemonAvatar = ({
       art={art}
       className={className}
       eager={eager}
+      ground={ground}
       imageUrl={imageUrl}
       letters={letters}
       name={name}
@@ -99,25 +103,26 @@ export const PokemonAvatar = ({
 /*
  * A small Pokémon you can open, its level under it: a team at a glance on a
  * phone (Overview's team). Six across a 320px phone it is 42px wide: its tap
- * reaches 4px round it, into the gap, so it is at least 44px. The link opens
- * the Pokémon's tip, so a keyboard gets it too.
+ * reaches 4px round it, into the gap, so it is at least 44px. The button
+ * opens the Pokémon's tip, so a keyboard gets it too.
  */
 const avatarReachClassName =
   "relative max-md:after:absolute max-md:after:-inset-1 max-md:after:content-['']";
 
 export const PokemonAvatarTile = ({
-  href,
   imageUrl,
   level,
   name,
+  onClick,
   tipName,
   typeSlugs,
 }: {
-  href: string;
   imageUrl: string | null;
   level: number | null;
-  /* What the link is read as: on a team, its nickname. */
+  /* What the button is read as: on a team, its nickname. */
   name: string;
+  /* Opens the Pokémon, over the page you are on. */
+  onClick: () => void;
   /* The name its tip gives, where that is another (the species). */
   tipName?: string | null;
   typeSlugs: readonly (string | null | undefined)[];
@@ -128,8 +133,9 @@ export const PokemonAvatarTile = ({
     <PokemonTip
       pokemon={{ detail, imageUrl, name: tipName ?? name, typeSlugs }}
       trigger={
-        <Link
-          href={href}
+        <button
+          type="button"
+          onClick={onClick}
           className={cn(
             "focus-ring flex w-full min-w-0 flex-col items-center gap-1 rounded-2xl",
             avatarReachClassName,
@@ -147,26 +153,26 @@ export const PokemonAvatarTile = ({
           {detail === null ? null : (
             <span className="text-ink-2 copy-mark tabular-nums">{detail}</span>
           )}
-        </Link>
+        </button>
       }
     />
   );
 };
 
 /*
- * An open slot beside avatars: a dashed ring of the same size. With `href`
+ * An open slot beside avatars: a dashed ring of the same size. With `onClick`
  * it is the way to fill it, a plus in the ring (`label` names it).
  */
 export const PokemonAvatarSlot = ({
   className,
-  href,
+  onClick,
   ...props
 }: Omit<ComponentProps<typeof PokemonPictureSlot>, "className"> & {
   className?: string;
 }) => (
   <PokemonPictureSlot
-    href={href}
-    className={cn(href && avatarReachClassName, className)}
+    onClick={onClick}
+    className={cn(onClick && avatarReachClassName, className)}
     {...props}
   />
 );

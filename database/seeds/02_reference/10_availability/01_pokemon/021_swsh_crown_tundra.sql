@@ -512,15 +512,15 @@ VALUES
   -- #0895 Regidrago - Static Encounter
   (895, 89500, 20, NULL, 2, 'Static Legendary Clue encounter in The Crown Tundra temple questline. Regieleki and Regidrago are mutually exclusive Split-Decision Ruins choices in one save.'),
   -- #0144 Galarian Articuno - Roaming Encounter
-  (144, 14401, 20, NULL, 9, 'Galarian Legendary bird unlocked by the Crown Tundra Legendary Tree event. Roaming encounter occurs across Galar after the Crown Tundra story trigger.'),
+  (144, 14401, 20, NULL, 9, 'Roams the Crown Tundra after the three birds scatter from the tree on Dyna Tree Hill.'),
   -- #0144 Articuno - Raid or Special Encounter
   (144, 14400, 20, NULL, 10, 'Kantonian Legendary bird source-visible through Crown Tundra Dynamax Adventures.'),
   -- #0145 Galarian Zapdos - Roaming Encounter
-  (145, 14501, 20, NULL, 9, 'Galarian Legendary bird unlocked by the Crown Tundra Legendary Tree event. Roaming encounter occurs across Galar after the Crown Tundra story trigger.'),
+  (145, 14501, 20, NULL, 9, 'Runs around the Wild Area after the three birds scatter from the tree on Dyna Tree Hill.'),
   -- #0145 Zapdos - Raid or Special Encounter
   (145, 14500, 20, NULL, 10, 'Kantonian Legendary bird source-visible through Crown Tundra Dynamax Adventures.'),
   -- #0146 Galarian Moltres - Roaming Encounter
-  (146, 14601, 20, NULL, 9, 'Galarian Legendary bird unlocked by the Crown Tundra Legendary Tree event. Roaming encounter occurs across Galar after the Crown Tundra story trigger.'),
+  (146, 14601, 20, NULL, 9, 'Flies around the Isle of Armor after the three birds scatter from the tree on Dyna Tree Hill.'),
   -- #0146 Moltres - Raid or Special Encounter
   (146, 14600, 20, NULL, 10, 'Kantonian Legendary bird source-visible through Crown Tundra Dynamax Adventures.'),
   -- #0638 Cobalion - Static Encounter

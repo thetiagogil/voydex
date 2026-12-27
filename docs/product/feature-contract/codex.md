@@ -67,9 +67,9 @@ introduced in (a later `?form=` opens where that form can be found). It must:
   Gigantamax) join it only in the games that have their mechanic, reading
   where to find and learnsets from the form that reaches them; Where to find
   lists each game's places in story order under its ways, with how the
-  Pokémon is met there, at what level and for what price, a thin line
-  between every game; a game whose map is drawn (Red, Blue, Yellow and the
-  Let's Go games on Kanto's, Ruby, Sapphire and Emerald on Hoenn's) offers
+  Pokémon is met there, at what level and for what price; a game whose
+  map is drawn (Red, Blue, Yellow and the Let's Go games on Kanto's, Ruby,
+  Sapphire and Emerald on Hoenn's) offers
   See on the map, which opens that map in
   a sheet with the Pokémon's places lit and listed under it by how it is
   met, each one showing its place on the map when picked;
@@ -96,11 +96,11 @@ Blue), one per version named by it when they differ (Sword, Shield); a form
 without words of its own reads its species' default form's. The hero's eyebrow reads the Pokédex category of the form shown
 (its own where it differs, as Hisuian Growlithe is the Scout Pokémon), and
 its sentence the form's height and weight, leaving out a size the games
-don't give. The entry's Training card reads what the open game gives for the form: the EV yield where the game counts one (not Let's Go, not Legends: Arceus, nor Generation I and II), the catch rate, base friendship (none in Generation I), base experience and the growth rate with what level 100 takes, each from that game's own data (Yellow's Pikachu is harder to catch; Sword / Shield lowered most base friendship to 50). The Breeding card shows egg groups and egg cycles where the game
-has breeding, and the gender ratio (the split over a bar of the male share,
+don't give. The entry's Details card has a row each for abilities, training, breeding and the regional Pokédex numbers. Training reads what the open game gives for the form: the EV yield where the game counts one (not Let's Go, not Legends: Arceus, nor Generation I and II), the catch rate, base friendship (none in Generation I), base experience and the growth rate with what level 100 takes, each from that game's own data (Yellow's Pikachu is harder to catch; Sword / Shield lowered most base friendship to 50). Breeding shows egg groups and egg cycles where the game
+has breeding, and the gender ratio (the split,
 or male only, female only or genderless; a form that is always one gender,
 such as Meowstic's female form, reads as that gender) where the game has gender. Pokédex numbers
-list each Pokédex and the number alone. The hero's heart saves the shown form as
+name each regional Pokédex, on a line for each game when two number one differently. The hero's heart saves the shown form as
 a favourite (Undo in the toast) and lists it in Collection's Favourites;
 signed out, it is a link to log in that returns to the entry. The accepted handoff below
 remains the target.
@@ -123,18 +123,16 @@ and failure return to the same Detail context without partial user data.
 
 On a phone (below 768px, #380) the entry is for looking something up mid
 game: rows that open, each a card of its own (Where to find, Evolution,
-Type matchups, Abilities, Learnset, Base stats, Training, Breeding,
-Pokédex numbers, Pokédex entry). A section the game doesn't have yet
-leaves the rows and one line after them says so ("Abilities arrive in
-Generation III."). A closed row
+Type matchups, Details, Learnset, Base stats, Pokédex entry). What the game
+doesn't have yet is one line in Details ("Start in Generation III"). A closed row
 shows its answer, Where to find is open the first time and the rows you
 open stay open on the next Pokémon. The generation is the path's last
 step (Pokémon / Pikachu / Generation VIII), a menu with each generation's
 games. Where to find leads with the game the entry is read in (its
 versions as one row when they read the same, each row's first two places
-with Show all), a thin line between every game (an expansion stays with
-its games), and folds
-the generation's other games. A game with a map ends in See on the map,
+with Show all), an expansion in the same block as its games and a thin
+line between blocks, and folds the generation's other games. A row whose
+games have a map ends in See on the map,
 which opens the map in a sheet from the bottom. Evolution
 reads across for two stages and down for three, past three branches the
 stage over all of them in one row on a wide screen, and on a narrow one

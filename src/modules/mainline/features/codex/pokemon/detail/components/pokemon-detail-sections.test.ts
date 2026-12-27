@@ -16,24 +16,19 @@ describe("getPokemonDetailSectionLinks", () => {
       getPokemonDetailSectionLinks([
         at(0, 0),
         at(0, 1),
-        at(0, 2),
-        at(400, 3),
-        at(400, 4),
-        at(800, 5),
+        at(400, 2),
+        at(800, 3),
       ]),
     ).toEqual([
-      {
-        ids: ["abilities", "training", "breeding"],
-        label: "Abilities, training & breeding",
-      },
       { ids: ["base-stats", "type-matchups"], label: "Base stats & matchups" },
+      { ids: ["details"], label: "Details" },
       { ids: ["evolution"], label: "Evolution" },
     ]);
   });
 
   it("keeps stacked sections apart", () => {
     expect(
-      getPokemonDetailSectionLinks([at(400, 3), at(800, 4)]).map(
+      getPokemonDetailSectionLinks([at(400, 0), at(800, 1)]).map(
         (link) => link.label,
       ),
     ).toEqual(["Base stats", "Matchups"]);

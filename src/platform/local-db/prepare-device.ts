@@ -31,6 +31,8 @@ import { ensureTableStats } from "@/platform/local-db/table-stats";
 export type PrepareStep =
   | { step: "checking" }
   | { step: "updating" }
+  /* The data moves to a newer database library (`carry-device.ts`). */
+  | { step: "carrying" }
   | { progress: GameDataProgress; step: "base" }
   | { progress: GameDataProgress; step: "game-data" };
 
@@ -44,6 +46,10 @@ export type DeviceProblem =
   | "app-outdated"
   /* A device update failed; the data was left, or put back, as it was. */
   | "update-failed"
+  /* The data didn't move to the newer database library; it is as it was. */
+  | "carry-failed"
+  /* An older version of the app has the data open in another tab. */
+  | "other-tab"
   /* The browser has no room left for the data. */
   | "storage-full";
 
@@ -57,11 +63,18 @@ export class DeviceProblemError extends LocalDbError {
   }
 }
 
-export type PrepareDeviceSources = {
-  download?: DownloadGameDataFile;
+/* What bringing a device to the app's schema needs. */
+export type PrepareSchemaSources = {
   /* The app's schema hash; null when it can't be fetched (offline). */
   fetchSchemaHash: () => Promise<string | null>;
   fetchUpdates: () => Promise<DeviceUpdate[]>;
+  readSchemaSql: () => Promise<string>;
+  /* Keeps a copy of the whole database before a device update. */
+  saveCopy: () => Promise<void>;
+};
+
+export type PrepareDeviceSources = PrepareSchemaSources & {
+  download?: DownloadGameDataFile;
   /* The game data list the server has now; null offline. */
   fetchLatestVersions: () => Promise<GameDataVersions | null>;
   /* The game data list the app came with; null when it can't be read. */
@@ -75,9 +88,6 @@ export type PrepareDeviceSources = {
     ) => Promise<DownloadGameDataFile | null>;
     refuse: (versions: GameDataVersions) => Promise<void>;
   };
-  readSchemaSql: () => Promise<string>;
-  /* Keeps a copy of the whole database before a device update. */
-  saveCopy: () => Promise<void>;
 };
 
 /* Quota errors differ by browser; this catches the ones they share. */
@@ -150,9 +160,9 @@ export const describeGameDataUpdateFailure = (
  * by device updates on an older one. Offline, a device that was set up keeps
  * working with what it has.
  */
-const prepareSchema = async (
+export const prepareSchema = async (
   db: LocalDb,
-  sources: PrepareDeviceSources,
+  sources: PrepareSchemaSources,
   onStep: (step: PrepareStep) => void,
 ) => {
   const [appHash, installedHash] = await Promise.all([

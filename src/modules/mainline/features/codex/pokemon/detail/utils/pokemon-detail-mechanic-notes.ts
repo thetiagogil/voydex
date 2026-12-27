@@ -1,9 +1,9 @@
 import type { GameMechanicAbsence } from "@/modules/reference/features/games/domain/game-mechanics";
 
 /*
- * A note in place of something the game doesn't have: its text ("Abilities
- * arrive in"), then the generation it arrives in on its own line, or null
- * for a game that leaves it out ("No abilities in Legends: Arceus").
+ * A note in place of something the game doesn't have, in its own row: its
+ * text ("Start in"), then the generation it arrives in, or null for a game
+ * that leaves it out ("No abilities in Legends: Arceus").
  */
 export type PokemonDetailMechanicNote = {
   arrivesIn: number | null;
@@ -13,11 +13,11 @@ export type PokemonDetailMechanicNote = {
 /* The game is named, since a generation holds several and the page may be reading only one. */
 const noteText = {
   abilities: {
-    laterGeneration: "Abilities arrive in",
+    laterGeneration: "Start in",
     notInGame: (game: string) => `No abilities in ${game}`,
   },
   breeding: {
-    laterGeneration: "Breeding arrives in",
+    laterGeneration: "Starts in",
     notInGame: (game: string) => `No eggs or Day Care in ${game}`,
   },
 } as const;

@@ -14,6 +14,12 @@ FROM
     tracking.mainline_opponent_team_members
     JOIN views.mainline_story_battles USING (battle_id);
 GRANT SELECT ON story_team_members TO anon, authenticated;
+-- The moves each game has, its expansions included.
+CREATE TEMP TABLE game_moves ON COMMIT DROP AS SELECT DISTINCT
+    content_scope_closure.target_version_group_id AS version_group_id, move_availability.move_id, move_availability.game_id
+FROM
+    views.reference_content_scope_closure AS content_scope_closure
+    JOIN reference.move_availability ON move_availability.version_group_id = content_scope_closure.included_version_group_id;
 SET LOCAL search_path = extensions, public;
 SELECT
     plan (18);
@@ -57,13 +63,13 @@ SELECT
                 NOT EXISTS (
                     SELECT
                         1
-                    FROM views.reference_resolved_move_availability
+                    FROM game_moves
                     WHERE
-                        reference_resolved_move_availability.target_version_group_id = mainline_opponent_team_members.version_group_id
-                        AND reference_resolved_move_availability.move_id = mainline_opponent_team_member_moves.move_id
-                        AND (reference_resolved_move_availability.game_id IS NULL
+                        game_moves.version_group_id = mainline_opponent_team_members.version_group_id
+                        AND game_moves.move_id = mainline_opponent_team_member_moves.move_id
+                        AND (game_moves.game_id IS NULL
                             OR mainline_opponent_team_members.game_id IS NULL
-                            OR reference_resolved_move_availability.game_id = mainline_opponent_team_members.game_id)) $$, 'every opponent move exists in that opponent''s game');
+                            OR game_moves.game_id = mainline_opponent_team_members.game_id)) $$, 'every opponent move exists in that opponent''s game');
 SELECT
     throws_ok ($$ INSERT INTO tracking.mainline_opponent_team_member_moves (team_member_id, slot, move_id)
         SELECT

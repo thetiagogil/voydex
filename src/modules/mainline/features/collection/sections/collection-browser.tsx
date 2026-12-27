@@ -1,5 +1,6 @@
 "use client";
 
+import { tourTarget } from "@/config/tour";
 import { formatPlayCount } from "@/modules/mainline/features/plays/shared/utils/play-browse-display";
 import { useMemo, useState, type ReactNode } from "react";
 
@@ -113,7 +114,10 @@ export const CollectionBrowser = ({
 
       <section aria-label="Your Pokémon" className="flex flex-col gap-4">
         {shown.length ? (
-          <ul className={collectorCardGridClassName}>
+          <ul
+            className={collectorCardGridClassName}
+            {...tourTarget("collection-card")}
+          >
             {shown.map((entry) => (
               <li key={entry.speciesId} className="min-w-0">
                 <PokemonCollectorCard

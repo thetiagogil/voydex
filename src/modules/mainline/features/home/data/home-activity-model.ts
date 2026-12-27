@@ -1,4 +1,5 @@
 import type { HomeMoment } from "@/modules/mainline/features/home/types";
+import type { MainlinePlayTimelineEvent } from "@/modules/mainline/features/plays/shared/types";
 import { getPlayMomentRecord } from "@/modules/mainline/features/plays/shared/data/play-moment-record";
 import {
   comparePlayMoments,
@@ -62,6 +63,78 @@ export const getHomeActivityStart = (
 ) => new Date(now.getTime() - (weeks * 7 + 1) * dayMs);
 
 /*
+ * Where that read starts so the whole day of each of the latest moments is
+ * in it too: further back when they are older than the grid (a trainer back
+ * after a long break), as a press on one opens its day. Two days back, as
+ * the day the clocks go back is longer than 24 hours.
+ */
+export const getHomeMomentsStart = (
+  latest: MainlinePlayTimelineEvent[],
+  now = new Date(),
+) =>
+  new Date(
+    Math.min(
+      getHomeActivityStart(now).getTime(),
+      ...latest.flatMap((event) => {
+        const time = Date.parse(getPlayMomentInstant(event) ?? "");
+
+        return Number.isNaN(time) ? [] : [time - 2 * dayMs];
+      }),
+    ),
+  );
+
+/* The day a moment happened on, "YYYY-MM-DD" in the viewer's time zone. */
+const getMomentDay = (moment: HomeMoment, timeZone: string) => {
+  const instant = getPlayMomentInstant(moment.event);
+  const date = instant ? new Date(instant) : null;
+
+  return date && !Number.isNaN(date.getTime())
+    ? getPlayCalendarDay(timeZone, date)
+    : null;
+};
+
+/* A day with its moments, newest first. */
+const toActivityDay = (
+  day: string,
+  today: string,
+  moments: HomeMoment[],
+): HomeActivityDay => ({
+  count: moments.length,
+  day,
+  future: day > today,
+  level: toLevel(moments.length),
+  moments: [...moments].sort((left, right) =>
+    comparePlayMoments(right.event, left.event),
+  ),
+});
+
+/*
+ * The whole day one moment happened on, for the sheet it opens: every
+ * moment recorded that day, not only the latest few Home lists. Gone from
+ * them (a backup replaced them), the moment alone, never a blank sheet.
+ */
+export const getHomeMomentDay = (
+  moment: HomeMoment,
+  moments: HomeMoment[],
+  timeZone: string,
+  now = new Date(),
+): HomeActivityDay | null => {
+  const day = getMomentDay(moment, timeZone);
+
+  if (!day) return null;
+
+  const dayMoments = moments.filter(
+    (other) => getMomentDay(other, timeZone) === day,
+  );
+
+  return toActivityDay(
+    day,
+    getPlayCalendarDay(timeZone, now),
+    dayMoments.length ? dayMoments : [moment],
+  );
+};
+
+/*
  * The last weeks as columns of seven days, Sunday at the top, the week with
  * today last: each day with the moments that happened on it, newest first,
  * counted in the viewer's time zone.
@@ -79,14 +152,9 @@ export const buildHomeActivityWeeks = (
   const byDay = new Map<string, HomeMoment[]>();
 
   for (const moment of moments) {
-    const instant = getPlayMomentInstant(moment.event);
-    const date = instant ? new Date(instant) : null;
+    const day = getMomentDay(moment, timeZone);
 
-    if (!date || Number.isNaN(date.getTime())) continue;
-
-    const day = getPlayCalendarDay(timeZone, date);
-
-    if (day >= firstDay && day <= today) {
+    if (day && day >= firstDay && day <= today) {
       const dayMoments = byDay.get(day);
 
       if (dayMoments) dayMoments.push(moment);
@@ -97,17 +165,8 @@ export const buildHomeActivityWeeks = (
   return Array.from({ length: weeks }, (_, week) =>
     Array.from({ length: 7 }, (_, offset) => {
       const day = shiftDay(firstDay, week * 7 + offset);
-      const dayMoments = (byDay.get(day) ?? []).sort((left, right) =>
-        comparePlayMoments(right.event, left.event),
-      );
 
-      return {
-        count: dayMoments.length,
-        day,
-        future: day > today,
-        level: toLevel(dayMoments.length),
-        moments: dayMoments,
-      };
+      return toActivityDay(day, today, byDay.get(day) ?? []);
     }),
   );
 };

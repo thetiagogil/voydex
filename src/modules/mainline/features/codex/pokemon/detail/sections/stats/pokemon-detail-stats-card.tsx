@@ -21,6 +21,41 @@ type PokemonDetailStatsCardProps = {
 };
 
 /*
+ * A phone's closed row: every stat on one line, three letters over its value
+ * (its name to a screen reader), the best one bold as in the open card.
+ */
+const StatsSummary = ({
+  best,
+  gameName,
+  stats,
+}: {
+  best: number;
+  gameName?: string;
+  stats: PokemonDetailStat[];
+}) => (
+  <>
+    <span className="grid auto-cols-fr grid-flow-col">
+      {stats.map((stat, index) => (
+        <span key={stat.key} className="flex flex-col">
+          {index ? <span className="sr-only">, </span> : null}
+          <span aria-hidden>{stat.short}</span>
+          <span className="sr-only">{stat.name} </span>
+          <span
+            className={cn(
+              "text-ink tabular-nums",
+              stat.value === best ? "font-extrabold" : "font-semibold",
+            )}
+          >
+            {stat.value}
+          </span>
+        </span>
+      ))}
+    </span>
+    {gameName ? <span className="mt-0.5 block"> In {gameName}</span> : null}
+  </>
+);
+
+/*
  * Base stats as v3's bars in the app's bar colour (the Poké Mart blue, as
  * every bar), in tight rows; the best stat reads bold. The total sits in the
  * same columns with its own bar in the blue's deep shade.
@@ -41,7 +76,7 @@ export const PokemonDetailStatsCard = ({
       aside={gameName ?? generationName}
       layout={layout}
       /* A phone's row has no aside: it names the game shut and open. */
-      summary={gameName ? `Total ${total} in ${gameName}` : `Total ${total}`}
+      summary={<StatsSummary best={best} gameName={gameName} stats={stats} />}
       description={layout === "row" && gameName ? `In ${gameName}` : undefined}
     >
       <div>

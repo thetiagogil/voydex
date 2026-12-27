@@ -1,5 +1,6 @@
 "use client";
 
+import { tourTarget } from "@/config/tour";
 import type {
   TeamAnalysisCoverageRow,
   TeamAnalysisCoverageHit,
@@ -125,6 +126,7 @@ export const TeamAnalysisMoveCoverageSection = ({
   return (
     <DetailSectionCard
       title="Move coverage"
+      {...tourTarget("analysis-coverage")}
       headingLevel={3}
       aside={
         <>

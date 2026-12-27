@@ -51,11 +51,9 @@ SELECT
 SELECT
     is_empty ($$
         SELECT
-            mainline_milestones.id FROM tracking.mainline_milestone_badge_refs
-            JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_milestone_badge_refs.milestone_id
+            mainline_milestones.id FROM tracking.mainline_badges
+            JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_badges.milestone_id
             JOIN tracking.mainline_milestone_types ON mainline_milestone_types.id = mainline_milestones.milestone_type_id
-            JOIN tracking.mainline_badges ON mainline_badges.id = mainline_milestone_badge_refs.badge_id
-                AND mainline_badges.version_group_id = mainline_milestone_badge_refs.version_group_id
             WHERE (mainline_milestone_types.slug = 'gym') <> (mainline_badges.kind = 'badge') $$, 'only a gym hands out a badge; a trial hands out a Z-Crystal');
 SELECT
     *

@@ -1,6 +1,6 @@
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 
--- The profile's Pokémon icon, default trainer name and Welcome flag.
+-- The profile's Pokémon icon and default trainer name.
 BEGIN;
 SET LOCAL search_path = extensions, public;
 INSERT INTO auth.users (instance_id, id, aud, role, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data, created_at, updated_at)
@@ -8,13 +8,7 @@ INSERT INTO auth.users (instance_id, id, aud, role, email, encrypted_password, e
 SELECT
     plan (7);
 SELECT
-    IS ((
-            SELECT
-                welcome_completed_at
-            FROM
-                public.profiles
-            WHERE
-                id = '00000000-0000-0000-0000-0000000000e1'), NULL, 'a new profile has not finished Welcome');
+    hasnt_column ('public', 'profiles', 'welcome_completed_at', 'the unused Welcome date is gone');
 SELECT
     hasnt_column ('public', 'profiles', 'avatar_url', 'the unused avatar URL is gone');
 SELECT
@@ -28,9 +22,9 @@ SELECT
                     id
                 FROM reference.pokemon_forms
                 WHERE
-                    slug = 'squirtle'), default_trainer_name = 'Red', welcome_completed_at = NOW()
-        WHERE
-            id = '00000000-0000-0000-0000-0000000000e1' $$, 'a trainer can pick their icon, default name and finish Welcome');
+                    slug = 'squirtle'), default_trainer_name = 'Red'
+            WHERE
+                id = '00000000-0000-0000-0000-0000000000e1' $$, 'a trainer can pick their icon and default name');
 SELECT
     IS ((
             SELECT

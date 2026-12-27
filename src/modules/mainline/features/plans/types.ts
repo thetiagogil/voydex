@@ -172,8 +172,8 @@ export type SavedPlan = {
   /* How many Plays follow this Plan. */
   linkedPlayCount: number;
   members: PlanMember[];
+  isArchived: boolean;
   name: string;
-  statusSlug: string | null;
   /* When it was last saved; a new save remounts the Planner on fresh ids. */
   updatedAt: string | null;
   /* The version it is for, by its game's slug. */

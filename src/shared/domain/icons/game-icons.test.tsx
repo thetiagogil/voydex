@@ -22,7 +22,6 @@ const gameIdeas = {
   ),
   "places.arrival": appIcons.places.arrival,
   "ways.gift": appIcons.ways.gift,
-  "ways.starter": appIcons.ways.starter,
 };
 
 describe("Voydex's own icons", () => {

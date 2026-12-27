@@ -33,8 +33,6 @@ REVOKE ALL ON TABLE views.mainline_collection_used_identities FROM PUBLIC, anon,
 
 REVOKE ALL ON TABLE views.mainline_collection_detail FROM PUBLIC, anon, authenticated;
 
-REVOKE ALL ON TABLE views.mainline_dashboard_summary FROM PUBLIC, anon, authenticated;
-
 REVOKE ALL ON TABLE views.mainline_stats_summary FROM PUBLIC, anon, authenticated;
 
 GRANT SELECT ON TABLE views.mainline_play_summary TO service_role;
@@ -66,7 +64,5 @@ GRANT SELECT ON TABLE views.mainline_play_team_plan_detail TO service_role;
 GRANT SELECT ON TABLE views.mainline_collection_used_identities TO service_role;
 
 GRANT SELECT ON TABLE views.mainline_collection_detail TO service_role;
-
-GRANT SELECT ON TABLE views.mainline_dashboard_summary TO service_role;
 
 GRANT SELECT ON TABLE views.mainline_stats_summary TO service_role;

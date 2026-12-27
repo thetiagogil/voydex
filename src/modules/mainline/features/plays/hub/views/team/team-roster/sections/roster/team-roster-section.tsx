@@ -1,7 +1,9 @@
 "use client";
 
+import { tourTarget } from "@/config/tour";
 import type { MainlinePlayTeamMember } from "@/modules/mainline/features/plays/shared/types";
 import { playTeamSize } from "@/modules/mainline/features/plays/shared/utils/play-team-slots";
+import type { TeamView } from "@/modules/mainline/shared/components/team-view-switch";
 import type { GameMechanicsProfile } from "@/modules/reference/features/games/domain/game-mechanics";
 import { PokemonEmptySlot } from "@/modules/reference/features/pokemon/components/pokemon-empty-slot";
 import {
@@ -15,11 +17,7 @@ import { getRosterMove } from "@/modules/mainline/features/plays/shared/utils/ro
 
 import { TeamRosterCard, TeamRosterGrid } from "./team-roster-card";
 import { TeamRosterCompactCard } from "./team-roster-compact-card";
-import {
-  getTeamRosterLayout,
-  type TeamRosterGroup,
-  type TeamRosterView,
-} from "./team-roster-model";
+import { getTeamRosterLayout, type TeamRosterGroup } from "./team-roster-model";
 
 /*
  * The active team's name and count come from the page's
@@ -45,7 +43,7 @@ type TeamRosterSectionProps = {
   roster: MainlinePlayTeamMember[];
   /* The Pokémon the panel beside the roster shows; null where none stands. */
   selectedMemberId: string | null;
-  view: TeamRosterView;
+  view: TeamView;
 };
 
 const groupTitles: Record<TeamRosterGroup, string> = {
@@ -76,6 +74,7 @@ const RosterPlace = ({
   <li
     {...(memberId ? drag.sourceProps(memberId, { disabled: !canDrag }) : {})}
     {...drag.targetProps(storedSlot, { item: memberId })}
+    {...(memberId ? tourTarget("team-card") : null)}
     className={cn(
       "min-w-0",
       slotDragSourceClassName,
@@ -98,10 +97,13 @@ const getGroupIds = (group: TeamRosterGroup) => ({
  * group still takes its name and count from it.
  */
 export const TeamRosterGroupHead = ({
+  action,
   className,
   count,
   group,
 }: {
+  /* What the whole group can do, such as Share. */
+  action?: React.ReactNode;
   className?: string;
   count: number;
   group: TeamRosterGroup;
@@ -115,6 +117,7 @@ export const TeamRosterGroupHead = ({
       title={groupTitles[group]}
       aside={`${count} / ${playTeamSize}`}
       asideId={countId}
+      action={action}
       className={className}
     />
   );
@@ -132,7 +135,7 @@ const RosterGroup = ({
   group: TeamRosterGroup;
   /* False when the page draws the head elsewhere (the active team's). */
   showsHead: boolean;
-  view: TeamRosterView;
+  view: TeamView;
 }) => {
   const { countId, headingId } = getGroupIds(group);
 
@@ -235,6 +238,8 @@ export const TeamRosterSection = ({
                 text="Add Pokémon"
                 ring
                 onClick={onAdd}
+                /* A phone has no Add button above the team: the slot is it. */
+                {...tourTarget("team-add")}
                 target={drag.isOver(position)}
               />
             ) : (

@@ -48,17 +48,14 @@ export const updatePlayTracking = async (
 ) => {
   const { error } = await supabase
     .schema("gameplay")
-    .from("mainline_play_settings")
-    .upsert(
-      {
-        collectibles_tracking_enabled: tracking.collectibles,
-        include_collectibles_in_completion: tracking.collectibles,
-        play_id: play.id,
-        pokedex_mode: tracking.pokedexMode,
-        story_tracking_enabled: tracking.story,
-      },
-      { onConflict: "play_id" },
-    );
+    .from("mainline_plays")
+    .update({
+      collectibles_tracking_enabled: tracking.collectibles,
+      include_collectibles_in_completion: tracking.collectibles,
+      pokedex_mode: tracking.pokedexMode,
+      story_tracking_enabled: tracking.story,
+    })
+    .eq("id", play.id);
 
   if (error) {
     throw new Error("Unable to save what this Play tracks.");
