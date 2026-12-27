@@ -14,6 +14,12 @@ const roadReach = 20;
 /* The least a tap takes: a square of 24 pixels. */
 export const mapTapSize = 24;
 
+/*
+ * What a road is given: a pixel more on each side, since a screen lays every
+ * box on whole pixels and can take one away.
+ */
+const tapRoom = mapTapSize + 2;
+
 /* How far a road's own spot stays from a town's picture or a cave's dot. */
 const dotGap = 2;
 
@@ -62,15 +68,22 @@ const longest = (spans: readonly Span[]): Span | null =>
     null,
   );
 
-/* What is left of a stretch once every box that lies on its line is cut out. */
-const getFreeSpans = (stretch: Stretch, boxes: readonly MapSheetBox[]) =>
+/*
+ * What is left of a stretch once every box that lies on its line is cut out,
+ * or within `beside` of it.
+ */
+const getFreeSpans = (
+  stretch: Stretch,
+  boxes: readonly MapSheetBox[],
+  beside = 0,
+) =>
   boxes.reduce<Span[]>(
     (spans, box) => {
       const [near, far, from, to] = stretch.across
         ? [box.top, box.bottom, box.left, box.right]
         : [box.left, box.right, box.top, box.bottom];
 
-      return stretch.line >= near && stretch.line <= far
+      return stretch.line + beside > near && stretch.line - beside < far
         ? cutOut(spans, [from, to])
         : spans;
     },
@@ -161,7 +174,7 @@ export const getRoadTapRoom = (
   const reaches = places.map((place) =>
     boxRound(place.at, place.half + placeReach * pixel),
   );
-  const spotHalf = (mapTapSize / 2) * pixel;
+  const spotHalf = (tapRoom / 2) * pixel;
 
   return new Map(
     roads
@@ -175,15 +188,16 @@ export const getRoadTapRoom = (
         const free = Math.max(
           0,
           ...road.stretches.map((stretch) => {
+            /* Free is where a whole square fits, not only the line. */
             const span = longest(
-              getFreeSpans(stretch, [...reaches, ...others]),
+              getFreeSpans(stretch, [...reaches, ...others], spotHalf),
             );
 
             return span ? span[1] - span[0] : 0;
           }),
         );
 
-        if (free >= mapTapSize * pixel) {
+        if (free >= tapRoom * pixel) {
           return [road.slug, { size: free / pixel, spot: null }];
         }
 

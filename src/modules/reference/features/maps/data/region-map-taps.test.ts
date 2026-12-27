@@ -56,8 +56,27 @@ describe("a road's room for a tap", () => {
     expect(room?.size).toBeCloseTo(27.6);
     expect(room?.spot?.left).toBeCloseTo(left + 15 * pixel);
     expect(room?.spot?.right).toBeCloseTo(right - 15 * pixel);
-    expect(room?.spot?.top).toBeCloseTo(line - 12 * pixel);
-    expect(room?.spot?.bottom).toBeCloseTo(line + 12 * pixel);
+    /* 26 pixels across the road: a tap's 24 and one to spare on each side. */
+    expect(room?.spot?.top).toBeCloseTo(line - 13 * pixel);
+    expect(room?.spot?.bottom).toBeCloseTo(line + 13 * pixel);
+  });
+
+  it("counts a cave's reach beside a road, not only on its line", () => {
+    const room = getRoadTapRoom(
+      map({
+        a: town(1, 5),
+        b: town(3, 5),
+        cave: { at: [2, 5.6], kind: "spot", name: "Cave" },
+        road: road([1, 5], [3, 5]),
+      }),
+    ).get("road");
+
+    /*
+     * The cave stands 31 pixels off the line and its reach stops 5 short of
+     * it, so no whole square is free beside it. Its dot lets a spot pass.
+     */
+    expect(room?.spot).not.toBeNull();
+    expect(room?.size).toBeCloseTo(98);
   });
 
   it("gives a road under a longer one's reach a spot along itself", () => {
