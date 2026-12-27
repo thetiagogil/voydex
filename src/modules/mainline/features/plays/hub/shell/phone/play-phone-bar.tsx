@@ -24,8 +24,8 @@ type PlayPhoneBarProps = {
 /*
  * Phones, inside a Play: the red bar is the Play's. Back to your Plays, the
  * cover and the Play's name (the page's heading, which opens the Play's
- * head with its facts and quick edits), a search that opens the Codex on
- * this Play's game, and a gear for the Play's settings. The name stays on
+ * head with its facts and quick edits), the Codex's book, which opens it on this
+ * Play's game, and a gear for the Play's settings. The name stays on
  * one line, a long one ending in "…".
  */
 export const PlayPhoneBar = ({
@@ -75,8 +75,8 @@ export const PlayPhoneBar = ({
                 versionGroupSlug,
                 gameSlug ?? undefined,
               )}
-              icon={appIcons.actions.search}
-              label={`Look up in the Codex for ${gameName}`}
+              icon={appIcons.modules.codex}
+              label={`Open ${gameName} in the Codex`}
             />
           ) : null}
           <PhoneBarLink

@@ -7,7 +7,8 @@ import { PlayTeamRosterRoute } from "@/modules/mainline/features/plays/hub/compo
 
 /*
  * `?pokemon=` opens the Roster on that Pokémon. `?add=` opens Add Pokémon
- * (`appRoutes.mainlinePlayTeamAdd`): empty for the picker, a species slug
+ * (an address only: the app opens it over the page you are on): empty for
+ * the picker, a species slug
  * (with an optional `&form=`) for that Pokémon.
  */
 export default function Page() {

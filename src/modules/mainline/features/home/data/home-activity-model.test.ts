@@ -11,6 +11,8 @@ import {
   formatHomeMomentAge,
   getHomeActivityMonthLabels,
   getHomeActivityStart,
+  getHomeMomentDay,
+  getHomeMomentsStart,
   groupHomeActivityDay,
   type HomeActivityDay,
 } from "./home-activity-model";
@@ -53,6 +55,79 @@ describe("getHomeActivityStart", () => {
     expect(Date.parse(`${firstWeek[0].day}T00:00:00+14:00`)).toBeGreaterThan(
       start.getTime(),
     );
+  });
+});
+
+describe("getHomeMomentsStart", () => {
+  const now = new Date("2026-11-20T10:00:00Z");
+
+  it("starts with the grid while the latest moments are inside it", () => {
+    expect(
+      getHomeMomentsStart([moment("2026-11-18T09:00:00Z").event], now),
+    ).toEqual(getHomeActivityStart(now));
+    expect(getHomeMomentsStart([], now)).toEqual(getHomeActivityStart(now));
+  });
+
+  it("reaches back past the day of an older latest moment, so its whole day is read", () => {
+    expect(
+      getHomeMomentsStart(
+        [
+          moment("2025-03-02T09:00:00Z").event,
+          moment("2025-03-01T09:00:00Z").event,
+        ],
+        now,
+      ).toISOString(),
+    ).toBe("2025-02-27T09:00:00.000Z");
+  });
+
+  it("goes by when the moment happened, not when it was recorded", () => {
+    expect(
+      getHomeMomentsStart(
+        [
+          moment("2026-11-18T09:00:00Z", { happenedAt: "2024-01-10T12:00:00Z" })
+            .event,
+        ],
+        now,
+      ).toISOString(),
+    ).toBe("2024-01-08T12:00:00.000Z");
+  });
+});
+
+describe("getHomeMomentDay", () => {
+  const now = new Date("2026-11-20T10:00:00Z");
+
+  it("is every moment of that day across the Plays, newest first", () => {
+    const opened = moment("2026-11-18T09:00:00Z");
+    const later = moment("2026-11-18T21:00:00Z", { playId: "blue" });
+    const day = getHomeMomentDay(
+      opened,
+      [moment("2026-11-17T09:00:00Z"), opened, later],
+      "UTC",
+      now,
+    );
+
+    expect(day).toMatchObject({ count: 2, day: "2026-11-18", future: false });
+    expect(day?.moments).toEqual([later, opened]);
+  });
+
+  it("splits days where the viewer's do", () => {
+    const opened = moment("2026-11-18T23:30:00Z");
+    const next = moment("2026-11-19T08:00:00Z");
+
+    expect(
+      getHomeMomentDay(opened, [opened, next], "Asia/Tokyo", now),
+    ).toMatchObject({ count: 2, day: "2026-11-19" });
+    expect(getHomeMomentDay(opened, [opened, next], "UTC", now)?.count).toBe(1);
+  });
+
+  it("is the moment alone once the rest is gone, never a blank day", () => {
+    const opened = moment("2026-11-18T09:00:00Z");
+
+    expect(getHomeMomentDay(opened, [], "UTC", now)?.moments).toEqual([opened]);
+  });
+
+  it("has no day for a moment with no time", () => {
+    expect(getHomeMomentDay(moment(""), [], "UTC", now)).toBeNull();
   });
 });
 

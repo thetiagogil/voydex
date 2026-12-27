@@ -24,8 +24,8 @@ import { plural } from "@/shared/utils/plural";
  * Every moment of a day, by Play: each Play with a moment that day (the Play
  * with the latest one first) under its game's cover and its name, then its
  * moments, newest first, each the moment card with its medallion inside and
- * the text cut short, at every size, with the time it happened, opening the
- * moment in the Play's History. Nothing is left out.
+ * the text cut short, at every size, with the time it happened, and an arrow
+ * as it goes to the moment in the Play's History. Nothing is left out.
  */
 export const HomeActivityDayMoments = ({
   contextByPlayId,
@@ -98,7 +98,8 @@ export const HomeActivityDayMoments = ({
 );
 
 /*
- * The whole of a day of the activity history, which pressing the day opens:
+ * The whole of a day, which pressing it in the activity history or pressing
+ * one of its moments under Latest moments opens:
  * the day and how many moments in the sheet's head, then its moments by
  * Play (`HomeActivityDayMoments`).
  */
@@ -110,7 +111,7 @@ export const HomeActivityDaySheet = ({
   open,
 }: {
   contextByPlayId: HomeProfile["contextByPlayId"];
-  /* The day that opened it: focus goes back there as it closes. */
+  /* The day or the moment that opened it: focus goes back there as it closes. */
   finalFocus: RefObject<HTMLButtonElement | null>;
   /* The day it shows, kept while it closes so its words never blank. */
   day: HomeActivityDay | null;

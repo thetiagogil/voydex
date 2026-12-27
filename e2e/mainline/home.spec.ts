@@ -40,7 +40,7 @@ test.describe("Home", () => {
 
     await expect(moments).toBeVisible();
     /* With one Play its name on every moment would say nothing. */
-    await expect(moments.getByRole("link").first()).toBeVisible();
+    await expect(moments.getByRole("button").first()).toBeVisible();
     await expect(moments).not.toContainText(name);
     await expect(
       page.getByRole("region", { name: "Activity history" }),
@@ -274,16 +274,26 @@ test.describe("Home", () => {
     await page.goto("/app", { waitUntil: "networkidle" });
     const cards = page
       .getByRole("region", { name: "Latest moments" })
-      .getByRole("link");
+      .getByRole("button");
 
     await expect(cards).toHaveCount(3);
     const home = [];
 
     for (const card of await cards.all()) {
+      const look = await readLook(card);
+
+      /* Its day opens over Home, and the moment there goes to History. */
+      await card.click();
+      const day = page.getByRole("dialog");
+      const link = day.getByRole("link").filter({ hasText: look.title });
+
+      await expect(link).toHaveCount(1);
       home.push({
-        id: (await card.getAttribute("href"))?.split("#")[1] ?? "",
-        look: await readLook(card),
+        id: (await link.getAttribute("href"))?.split("#")[1] ?? "",
+        look,
       });
+      await page.keyboard.press("Escape");
+      await expect(day).toBeHidden();
     }
 
     await page.goto(`/app/plays/play/history?id=${playId}`, {
