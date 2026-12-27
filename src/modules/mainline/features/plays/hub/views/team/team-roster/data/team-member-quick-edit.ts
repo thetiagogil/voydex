@@ -17,13 +17,23 @@ export type QuickEditValue = TeamMemberEditorValues[TeamMemberEditorField];
 const typedFields = new Set<TeamMemberEditorField>([
   "level",
   "metLevel",
-  "metLocation",
   "nickname",
   "notes",
 ]);
 
-export const isTypedQuickEditField = (field: TeamMemberEditorField) =>
-  typedFields.has(field);
+/*
+ * Whether a change is typed, so it waits for its field to be left. Where it
+ * was met is typed only while its place's name is: a place picked from the
+ * list, or taken off, saves at once like any other pick.
+ */
+export const isTypedQuickEdit = (
+  field: TeamMemberEditorField,
+  current: QuickEditValue,
+  next: QuickEditValue,
+) =>
+  field === "metLocation"
+    ? Array.isArray(current) && Array.isArray(next) && current[0] === next[0]
+    : typedFields.has(field);
 
 /* Whether two values of a field are the same (moves by their order). */
 export const sameQuickEditValue = (
@@ -65,8 +75,8 @@ export const withQuickEdit = (
 ): TeamMemberEditorValues => ({ ...base, [field]: value });
 
 /*
- * A typed field worth saving: it differs from what is saved (spaces round
- * it aside, as the save trims them).
+ * A change worth saving: it differs from what is saved (spaces round typed
+ * text aside, as the save trims them).
  */
 export const isQuickEditChange = (
   base: TeamMemberEditorValues,
@@ -75,7 +85,10 @@ export const isQuickEditChange = (
 ) =>
   typeof value === "string" && typeof base[field] === "string"
     ? value.trim() !== (base[field] as string).trim()
-    : !sameQuickEditValue(base[field], value);
+    : Array.isArray(value) && Array.isArray(base[field])
+      ? (base[field] as string[]).map((part) => part.trim()).join() !==
+        value.map((part) => part.trim()).join()
+      : !sameQuickEditValue(base[field], value);
 
 /*
  * The toast's words for one saved change, such as "Level 49", "Held item

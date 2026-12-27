@@ -125,10 +125,38 @@ describe("PokemonDetailEvolutionSection as a phone's row", () => {
     expect(markup.match(/rotate:90deg/g)).toHaveLength(2);
   });
 
-  it("says the line itself while closed", () => {
-    expect(row({ ...scope, activeSpeciesId: 1, family: line })).toContain(
-      "Bulbasaur → Ivysaur → Venusaur",
+  /* The closed row's answer: what the trigger holds. */
+  const closed = (activeSpeciesId: number, group: typeof line) => {
+    const markup = row({ ...scope, activeSpeciesId, family: group });
+    const trigger = markup.slice(
+      markup.indexOf("<button"),
+      markup.indexOf("</button>"),
     );
+
+    return {
+      arrows: trigger.match(/→/g)?.length ?? 0,
+      names: [...trigger.matchAll(/sr-only">(?:, )?([^<]+)</g)].map(
+        ([, name]) => name,
+      ),
+      pictures: trigger.match(/aspect-square/g)?.length ?? 0,
+    };
+  };
+
+  it("shows the line itself while closed, an arrow between its pictures", () => {
+    expect(closed(1, line)).toEqual({
+      arrows: 2,
+      names: ["Bulbasaur", "Ivysaur", "Venusaur"],
+      pictures: 3,
+    });
+  });
+
+  it("shows all a stage can become while closed, after one arrow", () => {
+    const { arrows, names, pictures } = closed(133, branching(8));
+
+    expect(names[0]).toBe("Eevee");
+    expect(names).toHaveLength(9);
+    expect(pictures).toBe(9);
+    expect(arrows).toBe(1);
   });
 
   it("puts branches of three stages side by side, each going down on its own", () => {
@@ -176,7 +204,6 @@ describe("PokemonDetailEvolutionSection as a phone's row", () => {
       fan.match(/rotate:\d+deg/g)?.map((angle) => angle.slice(7, -3)),
     ).toEqual(["110", "110", "110", "110", "70", "70", "70", "70"]);
     expect(fan.match(/>Eevee</g)).toHaveLength(1);
-    expect(markup).toContain("Eevee and 8 evolutions");
     expect(markup).toContain("Into Sylveon: Use stone 8");
   });
 

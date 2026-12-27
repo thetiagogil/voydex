@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 
+import { tourTarget } from "@/config/tour";
 import type { PokedexMode } from "@/config/play-tracking";
 import { appRoutes } from "@/config/routes";
 import {
@@ -49,12 +50,14 @@ export const PlayTabBar = ({
         icon={<AppIcon icon={appIcons.views.mainline.overview} size="xl" />}
         isCurrent={section === "overview"}
         label="Overview"
+        {...tourTarget("play-overview")}
       />
       <BottomTab
         {...tabTo(appRoutes.mainlinePlayTeam(playId))}
         icon={<AppIcon icon={appIcons.views.mainline.team} size="xl" />}
         isCurrent={section === "team"}
         label="Team"
+        {...tourTarget("play-team")}
       />
       <PlayAddMenu
         playId={playId}
@@ -70,12 +73,14 @@ export const PlayTabBar = ({
         icon={<AppIcon icon={appIcons.views.mainline.progress} size="xl" />}
         isCurrent={section === "progress"}
         label="Progress"
+        {...tourTarget("play-progress")}
       />
       <BottomTab
         {...tabTo(appRoutes.mainlinePlayHistory(playId))}
         icon={<AppIcon icon={appIcons.product.playtime} size="xl" />}
         isCurrent={section === "history"}
         label="History"
+        {...tourTarget("play-history")}
       />
     </BottomTabBar>
   );

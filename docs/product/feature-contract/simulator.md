@@ -8,8 +8,8 @@ estimate Story uses.
 
 - **One game.** Both teams use one version's Pokémon, moves, items and rules,
   picked in the Game control at the head of the page, before the Saved setups
-  and Save setup buttons (on a phone it has the row to itself). The other
-  version of the same games takes the setup along. Any other game starts over, and asks first
+  and Save setup buttons (on a phone it has the row to itself). The other version of the
+  same games takes the setup along. Any other game starts over, and asks first
   when that would lose something you made and didn't save.
 - **Two teams, one to six Pokémon each, yours in blue and theirs in red.**
   The colour is the team's, not the Pokémon's type: its title, its cards, its
@@ -27,14 +27,16 @@ estimate Story uses.
   one bar, who should win in words, and why in a sentence or two (who on your
   team does the most, and which of theirs nobody of yours beats one on one).
   Chances are to the nearest 5% and never a sure thing.
+- **Watch the battle** opens Story's turn-by-turn view of the same fight, the
+  whole battle or any two one on one, with new luck each time.
 - **More details** stay folded under one button in the middle, below the two
   teams: every pair one on one from full HP, and each thing a team leaves open
   with the value the battle takes for it and whose it is. What isn't set is
   assumed: the level of the strongest Pokémon across (else beside it, else
   50), one usual hit of each of its types, half the fights with each ability,
   a neutral nature, IVs of 15 and no EVs.
-- **How each team plays.** Yours uses its strongest hit and sends its best
-  answer next. A team of the game's own trainer keeps its order and picks
+- **How each team plays.** Yours uses its strongest hit, or a status move
+  where that clearly helps, and sends its best answer next. A team of the game's own trainer keeps its order and picks
   moves as its trainer does. Any other team across plays as yours does. Only
   the game's own opponents Mega Evolve, Terastallize, Dynamax or use Z-Moves.
 - **Left out.** A Legends: Z-A boss whose strength Voydex doesn't have, since

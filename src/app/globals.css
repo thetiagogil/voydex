@@ -7,3 +7,27 @@
 
 /* Light only for now. Dark mode will be a `.dark` set of token values. */
 @custom-variant dark (&:is(.dark *));
+
+/*
+ * What moves follows the Motion setting (Settings, `data-motion` on the root)
+ * as well as the device: `motion-safe:` when things may move, `motion-reduce:`
+ * when they keep still. A rise on hover is always `motion-safe:`, because
+ * without its transition it would still jump.
+ */
+@custom-variant motion-safe {
+  @media (prefers-reduced-motion: no-preference) {
+    :where(:root:not([data-motion="none"])) & {
+      @slot;
+    }
+  }
+}
+
+@custom-variant motion-reduce {
+  :where(:root[data-motion="none"]) & {
+    @slot;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    @slot;
+  }
+}

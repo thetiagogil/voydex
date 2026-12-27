@@ -27,10 +27,13 @@ columns, foreign keys, constraints, grants, and policies are authoritative in
   Pokedex definitions.
 - Generation-aware attributes preserve mechanics that changed over time. A
   single game that differs from its generation has a version-group row over it:
-  `reference.move_version_group_attributes` for moves and
+  `reference.move_version_group_attributes` for a move's figures,
+  `reference.move_version_group_effects` for the words on what it does and
   `reference.pokemon_version_group_attributes` for base stats.
 - `reference.items.effect_summary` is a short "what it does" sentence, set for
   every held item and empty for items that are never held.
+  `reference.item_version_group_effects` replaces it for an older game where the
+  item worked differently.
 - `reference.tera_types` is the Tera Type lookup (the 18 types plus Stellar).
   `gameplay.mainline_play_pokemon.tera_type_id` points at it, and a form in
   `reference.pokemon_fixed_tera_types` accepts only its fixed Tera Type (or
@@ -82,6 +85,14 @@ columns, foreign keys, constraints, grants, and policies are authoritative in
   step of the other game (Ho-Oh at the Bell Tower in HeartGold). Signed-in
   read only, like the other Story tables. Battles and opponent teams are
   readable signed out too, for the Codex game page's leaders.
+- `tracking.mainline_encounter_unlocks` holds the roadmap step after which a
+  version group lets you meet or catch some of its wild Pokémon (Surf with its
+  badge, a rod, swarms, a raid den's stars, a place across water, what sets a
+  roaming Pokémon free), so the Team Planner knows when a planned Pokémon can
+  join. A row covers every encounter that fits its way, place, species and
+  lowest level (null names no limit), and an encounter waits for the last of the rows that cover it. One with none
+  needs nothing but being there, and an expansion follows its base game's rows
+  too. `998_encounter_unlocks.sql` holds every game to it.
 - A Play is one game, so its Story never names the other game of its pair
   (#542). A milestone or place step both games share keeps one row and one
   ID, and where its words differ between the two games each game gets its
@@ -222,7 +233,10 @@ Use reviewed security-invoker functions for atomic workflows:
 - `gameplay.add_mainline_play_pokemon` and related lifecycle functions.
 - `gameplay.update_mainline_play_pokemon` saves a Play Pokémon's editable
   details (every field is written) and replaces its current moves in slot
-  order, at most four, in one transaction. It is not a moment.
+  order, at most four, in one transaction. It is not a moment. Where it was
+  met is a place of the game (`met_location_id`) or a place typed by hand
+  (`met_location_label`): a picked place clears the typed one, and the table
+  never holds both.
 - `gameplay.move_mainline_play_pokemon` moves a team or reserve Pokémon to
   another slot (1–6 team, 7–12 reserve; the state follows the slot) and swaps
   it with the Pokémon already there, in one statement. It refuses to leave the

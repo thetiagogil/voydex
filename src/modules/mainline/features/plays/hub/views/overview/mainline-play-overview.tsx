@@ -3,6 +3,8 @@
 import type { ReactNode } from "react";
 
 import { appRoutes } from "@/config/routes";
+import { useAddPokemonOpening } from "@/modules/mainline/features/plays/hub/components/add-pokemon-opening";
+import { useTeamMemberOpening } from "@/modules/mainline/features/plays/hub/components/team-member-opening";
 import { getPlayMomentTypeSlugsByFormId } from "@/modules/mainline/features/plays/shared/data/play-moment-record";
 import type { MainlinePlayOverviewData } from "@/modules/mainline/features/plays/hub/types";
 import type { MilestoneBadge } from "@/modules/mainline/features/plays/shared/data/play-stamps";
@@ -17,6 +19,7 @@ import {
 import { PokedexSummarySection } from "./sections/pokedex-summary/pokedex-summary-section";
 import { RecentHistorySection } from "./sections/recent-history/recent-history-section";
 import { StartHereSection } from "./sections/start-here/start-here-section";
+import { useTeamFocus } from "./client/use-team-focus";
 import { TeamSection } from "./sections/team/team-section";
 
 type MainlinePlayOverviewProps = {
@@ -39,6 +42,8 @@ type MainlinePlayOverviewProps = {
  * Phones open on what you do next: the broken rules when there are any, the
  * next objective with Record, "Start here", the team as one row, the stamp
  * card, the Pokédex, then the latest moments.
+ * A card, a stamp or an open slot opens its sheet over the page: only what
+ * names a page ("Open team") leaves it.
  */
 export const MainlinePlayOverview = ({
   data,
@@ -47,6 +52,11 @@ export const MainlinePlayOverview = ({
   ruleBreaks,
 }: MainlinePlayOverviewProps) => {
   const isPhone = useIsMobile();
+  const { getFocus, placesRef } = useTeamFocus(data.teamPreview);
+  const adding = useAddPokemonOpening({ getFocusWhenGone: getFocus });
+  const teamMember = useTeamMemberOpening(playId, {
+    getFocusWhenGone: getFocus,
+  });
   /* Story turned off: no journey card and no partner milestone. */
   const storyTracked = data.overview?.story_tracking_enabled ?? true;
   const recentMoments = (
@@ -67,13 +77,19 @@ export const MainlinePlayOverview = ({
   );
 
   const startHere = (
-    <StartHereSection playId={playId} steps={data.startSteps} />
+    <StartHereSection
+      onAddPokemon={() => adding.open(playId)}
+      playId={playId}
+      steps={data.startSteps}
+    />
   );
   const team = (
     <TeamSection
-      href={appRoutes.mainlinePlayTeam(playId)}
       layout={isPhone ? "row" : "cards"}
+      onAdd={() => adding.open(playId)}
+      onOpen={teamMember.open}
       partnerPending={data.partnerChoice !== null}
+      placesRef={placesRef}
       playId={playId}
       reserveCount={data.overview?.reserve_team_count ?? null}
       team={data.teamPreview}
@@ -128,6 +144,8 @@ export const MainlinePlayOverview = ({
           </div>
         </div>
       )}
+      {adding.sheet}
+      {teamMember.sheet}
     </NextObjectiveProvider>
   );
 };

@@ -1,5 +1,6 @@
 "use client";
 
+import { tourTarget } from "@/config/tour";
 import { TextLink } from "@/shared/components/actions/text-link";
 import { useState } from "react";
 
@@ -146,6 +147,7 @@ export const GameDetailExclusivesSection = ({
     <DetailSectionCard
       className="mt-8 sm:mt-10"
       title="Version exclusives"
+      {...tourTarget("codex-game-exclusives")}
       aside="Only catchable in one of the pair"
     >
       {isSwitching ? (

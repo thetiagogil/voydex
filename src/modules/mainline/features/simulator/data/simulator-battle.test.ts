@@ -192,7 +192,21 @@ describe("toSimulatorFighter", () => {
       "Screech",
     ]);
     expect(yours.picker).toBe("player");
-    expect(yours.pokemon.moves.map((one) => one.name)).toEqual(["Rock Throw"]);
+    expect(yours.pokemon.moves.map((one) => one.name)).toEqual([
+      "Rock Throw",
+      "Screech",
+    ]);
+  });
+
+  it("gives one with status moves alone a hit of each of its types", () => {
+    const { assumed, side } = enter({ moveIds: [2, null, null, null] });
+
+    expect(assumed).toContain("moves");
+    expect(side.pokemon.moves.map((one) => one.category)).toEqual([
+      "physical",
+      "physical",
+      "status",
+    ]);
   });
 
   it("Terastallizes only a Pokémon from one of the game's battles", () => {

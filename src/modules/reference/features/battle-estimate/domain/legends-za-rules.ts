@@ -300,6 +300,7 @@ export const createLegendsZaRules = (
     });
   },
   getStats: (pokemon) => getBossStats(pokemon, calc.getStats(pokemon)),
+  getTypeMultiplier,
   isContact: () => false,
   maxStage: 1,
   realTime: {

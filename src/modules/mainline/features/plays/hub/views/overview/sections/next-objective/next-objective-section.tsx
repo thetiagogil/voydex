@@ -1,7 +1,7 @@
 "use client";
 
+import { tourTarget } from "@/config/tour";
 import { ButtonLink } from "@/shared/components/actions/button-link";
-import { useRouter } from "next/navigation";
 import {
   createContext,
   Suspense,
@@ -49,7 +49,6 @@ import {
 } from "@/modules/mainline/features/plays/shared/components/objective-card";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { SectionHead } from "@/shared/components/page/section-head";
-import { useBottomSheetLayout } from "@/shared/hooks/use-bottom-sheet-layout";
 import { Card } from "@/shared/components/ui/card";
 import { cn } from "@/shared/utils/cn";
 
@@ -175,9 +174,8 @@ export const NextObjectiveProvider = ({
 
 /*
  * The game's stamp card as a small badge case. Each stamp opens its
- * milestone: below 1024px in Story's own sheet over this page, so closing
- * it leaves you on Overview, and from 1024px on Story's page, where the
- * milestone shows beside the route. `inset` sits in the objective's card
+ * milestone in Story's own sheet over this page, so closing it leaves you
+ * on Overview. `inset` sits in the objective's card
  * (tablets and the computer); `section` stands on its own under the team
  * (phones). Either way a stamp is a 44px place drawn a little inside it, so
  * neighbours' rims never touch.
@@ -189,8 +187,6 @@ export const OverviewStampCard = ({
   playId: string;
   variant: "inset" | "section";
 }) => {
-  const router = useRouter();
-  const opensSheet = useBottomSheetLayout();
   /* The stamp whose sheet is open, kept while the sheet closes. */
   const [sheetMilestoneId, setSheetMilestoneId] = useState<number | null>(null);
   const [isSheetOpen, setIsSheetOpen] = useState(false);
@@ -215,13 +211,6 @@ export const OverviewStampCard = ({
       earnedMilestoneId={isJustRecorded ? shownId : null}
       onSlapEnd={() => afterAnimation("slap")}
       onStampSelect={(milestoneId, stamp) => {
-        if (!opensSheet) {
-          router.push(
-            appRoutes.mainlinePlayProgressStoryRecord(playId, milestoneId),
-          );
-          return;
-        }
-
         openedBy.current = stamp;
         setSheetMilestoneId(milestoneId);
         setIsSheetOpen(true);
@@ -260,7 +249,7 @@ export const OverviewStampCard = ({
           }
           titleId="overview-stamps"
         />
-        <Card size="sm">
+        <Card size="sm" {...tourTarget("play-stamps")}>
           {/*
            * Six across, each stamp a whole tap, and room between the rows.
            * The row takes 6px of the card's room each side, so six 44px
@@ -277,6 +266,7 @@ export const OverviewStampCard = ({
     <section
       aria-labelledby="overview-stamps"
       className="tile flex flex-col gap-1 p-0"
+      {...tourTarget("play-stamps")}
     >
       <p id="overview-stamps" className="text-ink-2 copy-label px-4 pt-3">
         Stamp card{" "}
@@ -336,6 +326,7 @@ export const NextObjectiveSection = ({
 
   return (
     <ObjectiveCard
+      {...tourTarget("play-objective")}
       titleId={titleId}
       /* Two halves from 1024px: the objective, and the stamp card beside it. */
       className="lg:grid lg:grid-cols-[minmax(0,1fr)_23rem] lg:items-center"

@@ -51,6 +51,7 @@ const hasMoreDetails = (details: UpdateMainlinePlayPokemonInput) =>
   details.hasGigantamaxFactor ||
   details.metLevel !== null ||
   details.metLocation !== null ||
+  details.metLocationId !== null ||
   details.notes !== null ||
   details.teraTypeId !== null;
 

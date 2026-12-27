@@ -20,6 +20,7 @@ import { ResetListButton } from "@/shared/components/actions/reset-list-button";
 import { SectionHead } from "@/shared/components/page/section-head";
 import { Carousel } from "@/shared/components/surfaces/carousel";
 import { FactRow } from "@/shared/components/surfaces/fact-row";
+import { LabelledFact } from "@/shared/components/surfaces/labelled-fact";
 import {
   FoldHead,
   FoldPanel,
@@ -364,6 +365,24 @@ const FactRowSample = () => (
   </>
 );
 
+const LabelledFactSample = () => (
+  <Specimen
+    label="LabelledFact"
+    note="A label over its value, side by side in a list"
+    className={column}
+  >
+    <dl className="grid grid-cols-2 gap-x-6 gap-y-4">
+      <LabelledFact label="Catch rate">45</LabelledFact>
+      <LabelledFact label="Growth rate" detail="1,059,860 Exp. at level 100">
+        Medium Slow
+      </LabelledFact>
+      <LabelledFact label="Nature" empty>
+        Not recorded
+      </LabelledFact>
+    </dl>
+  </Specimen>
+);
+
 const PendingDataSample = () => (
   <>
     <Specimen label="block" note="In a section's place" className={column}>
@@ -384,7 +403,7 @@ const baseStats = [
 const TableSample = () => (
   <Specimen
     label="Table"
-    note="Quiet heads, the data keeps its colour"
+    note="Titles on a strip, the data keeps its colour"
     className={column}
   >
     <Table>
@@ -392,7 +411,7 @@ const TableSample = () => (
         <TableRow>
           <TableHead>Level</TableHead>
           <TableHead>Move</TableHead>
-          <TableHead>Power</TableHead>
+          <TableHead className="text-center">Power</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -400,7 +419,7 @@ const TableSample = () => (
           <TableRow key={name}>
             <TableCell className="tabular-nums">{level}</TableCell>
             <TableCell className="font-extrabold">{name}</TableCell>
-            <TableCell className="tabular-nums">{power}</TableCell>
+            <TableCell className="text-center tabular-nums">{power}</TableCell>
           </TableRow>
         ))}
       </TableBody>
@@ -515,6 +534,7 @@ export const surfaceSamples: GallerySamples = {
   accordion: { Sample: AccordionSample },
   carousel: { Sample: CarouselSample },
   "fact-row": { Sample: FactRowSample },
+  "labelled-fact": { Sample: LabelledFactSample },
   "fold-section": { Sample: FoldSectionSample },
   "fold-panel": { Sample: FoldPanelSample },
   "list-with-panel": { Sample: ListWithPanelSample },

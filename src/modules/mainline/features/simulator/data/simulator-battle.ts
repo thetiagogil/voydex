@@ -71,9 +71,8 @@ const isWholeSpread = (spread: SimulatorSpread) =>
   battleStats.every((stat) => spread[stat] !== undefined);
 
 /*
- * Its moves as the battle takes them. Your side always goes for its best
- * hit, so it brings its damaging moves alone, as in Story; a trainer from
- * the game also uses the ones that don't.
+ * Its moves as the battle takes them: the ones that hit and the status
+ * moves, which a player's side uses where they clearly help, as in Story.
  */
 const toBattleMoves = (
   pokemon: SimulatorPokemon,
@@ -122,7 +121,7 @@ const toBattleMoves = (
     if (
       !typeSlug ||
       !isPokemonTypeSlug(typeSlug) ||
-      (!isTrainer && !damageClass)
+      (!isTrainer && !damageClass && move.damageClass !== "status")
     ) {
       return [];
     }
@@ -195,6 +194,10 @@ export const toSimulatorFighter = (
     teraSlug === "stellar" ? null : teraSlug,
     isTrainer,
   );
+  /* A trainer keeps to what it has; a player's with nothing to hit with gets it. */
+  const canAttack = isTrainer
+    ? moves.length > 0
+    : moves.some(({ category }) => category !== "status");
   const nature =
     pokemon.natureId === null
       ? null
@@ -219,7 +222,7 @@ export const toSimulatorFighter = (
     evs: training.evs !== null && !isWholeSpread(pokemon.evs),
     ivs: training.ivMax !== null && !isWholeSpread(pokemon.ivs),
     level: pokemon.level === null,
-    moves: !moves.length,
+    moves: !canAttack,
     nature: game.hasNatures && nature === null,
   };
 
@@ -249,11 +252,14 @@ export const toSimulatorFighter = (
           : {}),
         label: name,
         level,
-        moves: moves.length
+        moves: canAttack
           ? moves
-          : typesToHitWith.flatMap((type) =>
-              toTypeMove(type, level, baseStats, game),
-            ),
+          : [
+              ...typesToHitWith.flatMap((type) =>
+                toTypeMove(type, level, baseStats, game),
+              ),
+              ...moves,
+            ],
         nature: game.hasNatures ? nature : null,
         teraType: terastallizes ? teraSlug : null,
         types: form.types.map((type) => type.slug),

@@ -292,6 +292,7 @@ export const createLegendsArceusRules = (game: BattleGame): RuleBook => ({
     });
   },
   getStats,
+  getTypeMultiplier,
   isContact: () => false,
   maxStage: 1,
   useMoveStyle,

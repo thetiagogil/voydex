@@ -1,5 +1,6 @@
 import { Fragment, type CSSProperties } from "react";
 
+import { tourTarget } from "@/config/tour";
 import { StatsCoverRow } from "@/modules/mainline/features/stats/components/stats-cover-row";
 import {
   getTrainerTitleReason,
@@ -115,7 +116,7 @@ const TitlePicture = ({
                           toTypeSlug(entry.types[0]?.slug ?? ""),
                         )}
                         className={cn(
-                          "ease-hop transition-transform duration-250 group-hover/art:-translate-y-2 group-hover/art:scale-[1.04]",
+                          "ease-hop transition-transform duration-250 motion-safe:group-hover/art:-translate-y-2 motion-safe:group-hover/art:scale-[1.04]",
                           index === 0
                             ? "size-26 sm:size-32"
                             : "size-20 sm:size-24",
@@ -230,7 +231,10 @@ export const StatsHeroSection = ({
             />
           </div>
         </div>
-        <div className="grid grid-cols-2 gap-2 sm:gap-3 xl:grid-cols-4">
+        <div
+          className="grid grid-cols-2 gap-2 sm:gap-3 xl:grid-cols-4"
+          {...tourTarget("statistics")}
+        >
           <StatTile
             ground="band"
             size="lg"

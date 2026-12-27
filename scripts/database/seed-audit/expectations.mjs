@@ -347,6 +347,8 @@ export const scopedSortTables = new Set([
   "reference.location_version_groups",
   // sort_order names the roadmap step a game's note belongs to (#542).
   "tracking.mainline_roadmap_step_game_notes",
+  // Here it names the step after which a way can be used (#514).
+  "tracking.mainline_encounter_unlocks",
   "reference.version_groups",
   "reference.games",
   "reference.game_content_scopes",
@@ -418,9 +420,11 @@ export const customAuditTables = new Set([
   "reference.item_availability",
   "reference.item_category_memberships",
   "reference.move_availability",
+  "reference.item_version_group_effects",
   "reference.items",
   "reference.move_attributes",
   "reference.move_machines",
+  "reference.move_version_group_effects",
   "reference.moves",
   "reference.pokemon_learnsets",
   "reference.pokemon_availability",

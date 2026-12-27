@@ -21,7 +21,10 @@ import {
 import { pokemonSheetHead } from "@/modules/mainline/shared/components/pokemon-sheet-head";
 import { formatPokedexNumber } from "@/modules/reference/features/pokemon/utils/pokemon-formatters";
 import type { GameMechanicsProfile } from "@/modules/reference/features/games/domain/game-mechanics";
-import { OverlaySheet } from "@/shared/components/overlays/overlay-sheet";
+import {
+  OverlaySheet,
+  type OverlaySheetProps,
+} from "@/shared/components/overlays/overlay-sheet";
 import { PokemonTypeList } from "@/modules/reference/features/pokemon/components/pokemon-type-list";
 import { isPokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
@@ -127,6 +130,7 @@ const toFieldsState = (
  * picks who replaces a Pokémon, from the editor.
  */
 export const AddPokemonSheet = ({
+  finalFocus,
   mechanics,
   mode = { kind: "add" },
   onAdded,
@@ -140,6 +144,8 @@ export const AddPokemonSheet = ({
   ruleChecks = emptyRuleCheckContext,
   teamCount,
 }: {
+  /* Where focus returns on close, when what opened it may be gone. */
+  finalFocus?: OverlaySheetProps["finalFocus"];
   /* The Play's game: the build offers only what it records. */
   mechanics: GameMechanicsProfile;
   mode?: AddPokemonMode;
@@ -551,6 +557,7 @@ export const AddPokemonSheet = ({
     <OverlaySheet
       open={open}
       onOpenChange={changeOpen}
+      finalFocus={finalFocus}
       /* On a phone it opens on the search, with the keyboard up. */
       initialFocus={
         isPhone && step === 1

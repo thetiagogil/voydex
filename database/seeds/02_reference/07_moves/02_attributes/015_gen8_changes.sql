@@ -14,9 +14,15 @@
 INSERT INTO reference.move_attributes (move_id, generation_start_id, type_id, power, accuracy, pp, priority, damage_class, effect_summary)
 VALUES
   -- Teleport Generation VIII
-  (100, 8, 11, NULL, NULL, 20, -6, 'status', 'Flees from a wild battle. From Gen 8 it instead switches the user out, moving last.'),
+  (100, 8, 11, NULL, NULL, 20, -6, 'status', 'Switches the user out, moving last.'),
   -- Rapid Spin Generation VIII
   (229, 8, 1, 50, 100, 40, 0, 'physical', 'Raises the user''s Speed by one stage and clears Leech Seed, binding moves and hazards on its side.'),
+  -- Howl Generation VIII
+  (336, 8, 1, NULL, NULL, 40, 0, 'status', 'Raises the Attack of the user and its allies by one stage.'),
+  -- Defog Generation VIII
+  (432, 8, 10, NULL, NULL, 15, 0, 'status', 'Lowers the target''s evasion by one stage, clears hazards on both sides, screens on the target''s side and any terrain.'),
+  -- King's Shield Generation VIII
+  (588, 8, 17, NULL, NULL, 10, 4, 'status', 'Blocks damaging moves this turn and lowers a contact attacker''s Attack by one stage.'),
   -- Multi-Attack Generation VIII
   (718, 8, 1, 120, 100, 10, 0, 'physical', 'Its type matches the Memory the user holds.'),
   -- Zippy Zap Generation VIII

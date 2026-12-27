@@ -1,6 +1,7 @@
 "use client";
 
 import { appRoutes } from "@/config/routes";
+import { tourTarget } from "@/config/tour";
 import type { PlannerVersionGroupOption } from "@/modules/mainline/public-simulator-sources";
 import { GameOptionCover } from "@/modules/reference/features/games/components/game-option-cover";
 import { getGameShortName } from "@/modules/reference/features/games/utils/game-display";
@@ -62,6 +63,7 @@ export const SimulatorTopSection = ({
           <>
             <SelectControl
               ariaLabel="Game"
+              {...tourTarget("simulator-game")}
               className="max-md:w-full"
               options={options}
               placeholder="Game"
@@ -77,7 +79,12 @@ export const SimulatorTopSection = ({
               <Button type="button" variant="secondary" onClick={onShowSaved}>
                 {savedLabel}
               </Button>
-              <Button type="button" disabled={!canSave} onClick={onSave}>
+              <Button
+                {...tourTarget("simulator-saved")}
+                type="button"
+                disabled={!canSave}
+                onClick={onSave}
+              >
                 Save setup
               </Button>
             </div>
@@ -92,6 +99,7 @@ export const SimulatorTopSection = ({
         />
         <PhoneBarButton
           label="Save setup"
+          {...tourTarget("simulator-saved")}
           icon={appIcons.actions.save}
           disabled={!canSave}
           onClick={onSave}

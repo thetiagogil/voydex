@@ -382,6 +382,53 @@ test.describe("Team on a phone", () => {
     await expect(sheet.getByRole("button", { name: "Save" })).toHaveCount(0);
   });
 
+  test("saves a met place the moment it is picked, and a typed one once its field is left @phone", async ({
+    page,
+  }) => {
+    const sheet = await openSheet(page, "Squirtle", /Active slot 1/);
+    const met = sheet.getByRole("combobox", { name: "Met location" });
+
+    /* A place of the game saves at once, like any other pick. */
+    const picked = waitForAction(page);
+    await met.click();
+    await page.getByRole("combobox", { name: "Search places" }).fill("pallet");
+    await page.getByRole("option", { name: /^Pallet Town/ }).click();
+    await picked;
+    await expect(lastChange(page).getByText("Met at Pallet Town")).toBeVisible(
+      forTheAnswer,
+    );
+
+    /* "Somewhere else" takes the place off and opens a field to type one. */
+    const cleared = waitForAction(page);
+    await met.click();
+    await page.getByRole("option", { name: /^Somewhere else/ }).click();
+    await cleared;
+    await expect(lastChange(page).getByText("Met at cleared")).toBeVisible(
+      forTheAnswer,
+    );
+
+    const typed = waitForAction(page);
+    await sheet
+      .getByRole("textbox", { name: "Place name" })
+      .fill("Poké Transfer");
+    await sheet.getByRole("textbox", { name: "Place name" }).press("Enter");
+    await typed;
+    await expect(
+      lastChange(page).getByText("Met at Poké Transfer"),
+    ).toBeVisible(forTheAnswer);
+
+    await page.keyboard.press("Escape");
+    await page.reload({ waitUntil: "networkidle" });
+    const again = await openSheet(page, "Squirtle", /Active slot 1/);
+
+    await expect(
+      again.getByRole("combobox", { name: "Met location" }),
+    ).toContainText("Somewhere else");
+    await expect(
+      again.getByRole("textbox", { name: "Place name" }),
+    ).toHaveValue("Poké Transfer");
+  });
+
   test("Add Pokémon opens on its search, and the reserve's tile adds to the reserve @phone", async ({
     page,
   }) => {

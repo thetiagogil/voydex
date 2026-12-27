@@ -1,14 +1,20 @@
 "use client";
 
-import type { ReactNode } from "react";
+import {
+  useRef,
+  useState,
+  type MouseEventHandler,
+  type ReactNode,
+} from "react";
 
-import { appRoutes } from "@/config/routes";
+import { HomeActivityDaySheet } from "@/modules/mainline/features/home/components/home-activity-day-sheet";
 import {
   TrainerFigures,
   TrainerProfileSections,
 } from "@/modules/mainline/features/home/components/trainer-profile";
 import { DataNote } from "@/modules/mainline/shared/components/data-note";
 import type {
+  HomeMoment as HomeMomentData,
   HomePageData,
   HomeProfile,
 } from "@/modules/mainline/features/home/types";
@@ -17,8 +23,15 @@ import { FirstPlayStart } from "@/modules/mainline/features/plays/shared/compone
 import { MomentList } from "@/modules/mainline/features/plays/shared/components/moment-card";
 import { PlayMomentCard } from "@/modules/mainline/features/plays/shared/components/play-moment-card";
 import { PlayCard } from "@/modules/mainline/features/plays/shared/components/play-card";
+import {
+  toPlayMomentContext,
+  type PlayMomentContext,
+} from "@/modules/mainline/features/plays/shared/data/play-moment-record";
 import { getPlayMomentInstant } from "@/modules/mainline/features/plays/shared/utils/play-moment-date";
-import { formatHomeMomentAge } from "@/modules/mainline/features/home/data/home-activity-model";
+import {
+  formatHomeMomentAge,
+  getHomeMomentDay,
+} from "@/modules/mainline/features/home/data/home-activity-model";
 import { PageBand } from "@/shared/components/page/page-band";
 import { SectionHead } from "@/shared/components/page/section-head";
 import { Card } from "@/shared/components/ui/card";
@@ -37,14 +50,19 @@ type HomeDashboardProps = {
 /*
  * One moment, as the moment card every page draws, with two things only
  * Home needs: the moments come from every Play, so its quiet line says
- * which once they come from more than one, and the card opens the moment
- * in its Play's History.
+ * which once they come from more than one, and the card opens the
+ * moment's day over the page, from where it goes to its Play's History.
  */
 const HomeMoment = ({
+  context,
   moment,
+  onOpen,
   showPlay,
 }: {
-  moment: HomeProfile["moments"][number];
+  /* What its Play knows: the medallion and title History gives it. */
+  context: PlayMomentContext | undefined;
+  moment: HomeMomentData;
+  onOpen: MouseEventHandler<HTMLButtonElement>;
   /* Off when every moment shown is from one Play: its name says nothing. */
   showPlay: boolean;
 }) => {
@@ -53,11 +71,9 @@ const HomeMoment = ({
 
   return (
     <PlayMomentCard
+      context={context}
       event={moment.event}
-      href={appRoutes.mainlinePlayHistoryMoment(
-        moment.event.play_id ?? "",
-        moment.event.event_id ?? "",
-      )}
+      onClick={onOpen}
       play={showPlay ? moment.playName : undefined}
       /* "Today", "A year ago": capitalised like every moment's date. */
       when={age ? age.charAt(0).toUpperCase() + age.slice(1) : null}
@@ -68,6 +84,18 @@ const HomeMoment = ({
 const LatestMoments = ({ profile }: { profile: HomeProfile }) => {
   const showPlay =
     new Set(profile.moments.map((moment) => moment.event.play_id)).size > 1;
+  const { timeZone } = useViewerClock();
+  /* The moment whose day the sheet shows, kept while it closes. */
+  const [opened, setOpened] = useState<HomeMomentData | null>(null);
+  const [isOpen, setIsOpen] = useState(false);
+  /* The card that opened it, where focus goes back as it closes. */
+  const opener = useRef<HTMLButtonElement | null>(null);
+
+  const contextByPlayId = new Map(
+    Object.entries(profile.contextByPlayId).map(
+      ([playId, entries]) => [playId, toPlayMomentContext(entries)] as const,
+    ),
+  );
 
   return (
     <section aria-labelledby="home-moments" className="flex flex-col gap-3">
@@ -76,7 +104,16 @@ const LatestMoments = ({ profile }: { profile: HomeProfile }) => {
         <MomentList labelledBy="home-moments">
           {profile.moments.map((moment) => (
             <li key={moment.event.event_id} className="min-w-0">
-              <HomeMoment moment={moment} showPlay={showPlay} />
+              <HomeMoment
+                context={contextByPlayId.get(moment.event.play_id ?? "")}
+                moment={moment}
+                onOpen={(event) => {
+                  opener.current = event.currentTarget;
+                  setOpened(moment);
+                  setIsOpen(true);
+                }}
+                showPlay={showPlay}
+              />
             </li>
           ))}
         </MomentList>
@@ -87,6 +124,17 @@ const LatestMoments = ({ profile }: { profile: HomeProfile }) => {
           </p>
         </Card>
       )}
+      <HomeActivityDaySheet
+        contextByPlayId={profile.contextByPlayId}
+        day={
+          opened
+            ? getHomeMomentDay(opened, profile.activityMoments, timeZone)
+            : null
+        }
+        finalFocus={opener}
+        open={isOpen}
+        onOpenChange={setIsOpen}
+      />
     </section>
   );
 };

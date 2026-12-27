@@ -51,13 +51,11 @@ test.describe("Codex", () => {
   }) => {
     await page.goto("/app/codex/pokemon/charizard?game=swsh");
 
-    const breeding = page.getByRole("region", { name: "Breeding" });
-    await expect(breeding.getByText("Egg cycles")).toBeVisible();
-    await expect(breeding.getByText("20", { exact: true })).toBeVisible();
-    await expect(breeding.getByText("87.5% male")).toBeVisible();
-    await expect(
-      breeding.getByRole("meter", { name: "Share that is male" }),
-    ).toBeVisible();
+    const details = page.getByRole("region", { name: "Details" });
+    await expect(details.getByText("Egg cycles")).toBeVisible();
+    await expect(details.getByText("20", { exact: true })).toBeVisible();
+    await expect(details.getByText("87.5% male")).toBeVisible();
+    await expect(details.getByText("Monster and Dragon")).toBeVisible();
     await expectAccessible(page);
   });
 
@@ -65,7 +63,7 @@ test.describe("Codex", () => {
     page,
   }) => {
     await page.goto("/app/codex/pokemon/charizard?game=swsh");
-    const training = page.getByRole("region", { name: "Training" });
+    const training = page.getByRole("region", { name: "Details" });
     await expect(training.getByText("EV yield")).toBeVisible();
     await expect(training.getByText("3 Sp. Atk")).toBeVisible();
     await expect(training.getByText("50", { exact: true })).toBeVisible();
@@ -73,7 +71,7 @@ test.describe("Codex", () => {
 
     /* Red / Blue counts no EVs and has no friendship; Yellow's Pikachu is harder to catch. */
     await page.goto("/app/codex/pokemon/pikachu?game=yellow");
-    const early = page.getByRole("region", { name: "Training" });
+    const early = page.getByRole("region", { name: "Details" });
     await expect(early.getByText("EV yield")).toHaveCount(0);
     await expect(early.getByText("Base friendship")).toHaveCount(0);
     await expect(early.getByText("163", { exact: true })).toBeVisible();
@@ -106,17 +104,38 @@ test.describe("Codex", () => {
   }) => {
     await page.goto("/app/codex/pokemon/whiscash?game=hgss");
     const whereToFind = page.getByRole("region", { name: "Where to find" });
-    /* Violet City's Whiscash bites on every rod, but only during a swarm. */
+    /* Violet City's Whiscash bites on every rod, but only during a swarm: HeartGold and SoulSilver say it once, together. */
     await expect(
       whereToFind.getByText(
         "Old Rod, Lv 10 (during a swarm), Good Rod, Lv 20 (during a swarm), Super Rod, Lv 40 (during a swarm)",
       ),
-    ).toHaveCount(2);
+    ).toHaveCount(1);
     /* Platinum's Route 210 takes the Good Rod and the Super Rod, each at its own levels. */
     await expect(
       whereToFind.getByText("Good Rod, Lv 25–35, Super Rod, Lv 30–55").first(),
     ).toBeVisible();
     await expect(whereToFind.getByText(/Fishing/)).toHaveCount(0);
+    await expectAccessible(page);
+  });
+
+  test("lists a game's first places, and Show all adds the rest and moves on to them", async ({
+    page,
+  }) => {
+    await page.goto("/app/codex/pokemon/magikarp?game=hgss");
+    const row = page
+      .getByRole("region", { name: "Where to find" })
+      .locator("dl > div")
+      .filter({ hasText: "HeartGold" });
+    const showAll = row.getByRole("button", { name: /^Show all \d+ places/ });
+
+    await expect(row.getByRole("listitem")).toHaveCount(8);
+    const count = Number((await showAll.innerText()).match(/\d+/)?.[0]);
+
+    await showAll.focus();
+    await page.keyboard.press("Enter");
+    await expect(row.getByRole("listitem")).toHaveCount(count);
+    await expect(row.getByRole("listitem").nth(8)).toBeFocused();
+    await expect(showAll).toHaveCount(0);
     await expectAccessible(page);
   });
 

@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
+import type { BattleGame } from "@/modules/reference/features/battle-estimate/types";
 import { runSteps } from "@/shared/utils/steps";
 
 import {
@@ -10,6 +11,7 @@ import {
   getAssumedRows,
   getChanceTone,
   simulatorAnswerSteps,
+  toSimulatorFight,
 } from "./simulator-answer";
 import type { SimulatorFighter } from "./simulator-battle";
 
@@ -26,7 +28,7 @@ const fighter = (
 describe("simulatorAnswerSteps", () => {
   it("fights every pair one on one, then the whole battle", () => {
     const duel = vi.fn(() => 0.5);
-    const team = vi.fn(() => 0.8);
+    const team = vi.fn(() => ({ chance: 0.8, fainted: 0 }));
     const answer = runSteps(
       simulatorAnswerSteps(
         { theirs: [fighter("c"), fighter("d")], yours: [fighter("a")] },
@@ -39,7 +41,10 @@ describe("simulatorAnswerSteps", () => {
   });
 
   it("lets their side pick its next too, unless it is one of the game's trainers", () => {
-    const team = vi.fn((...sides: unknown[]) => (sides.length ? 0.5 : 0));
+    const team = vi.fn((...sides: unknown[]) => ({
+      chance: sides.length ? 0.5 : 0,
+      fainted: 0,
+    }));
     const yours = [fighter("a"), fighter("b")];
     const players = [fighter("c"), fighter("d")];
     const leader = players.map((one) => ({
@@ -61,7 +66,7 @@ describe("simulatorAnswerSteps", () => {
   });
 
   it("answers one against one with its only fight", () => {
-    const team = vi.fn(() => 0.1);
+    const team = vi.fn(() => ({ chance: 0.1, fainted: 0 }));
 
     expect(
       runSteps(
@@ -79,10 +84,36 @@ describe("simulatorAnswerSteps", () => {
       runSteps(
         simulatorAnswerSteps(
           { theirs: [], yours: [fighter("a")] },
-          { duel: () => 1, team: () => 1 },
+          { duel: () => 1, team: () => ({ chance: 1, fainted: 0 }) },
         ),
       ),
     ).toBeNull();
+  });
+});
+
+describe("toSimulatorFight", () => {
+  it("is the battle the answer came from, in the order they come out", () => {
+    const pictured = (name: string) => ({
+      ...fighter(name),
+      form: { imageUrl: `${name}.png` } as SimulatorFighter["form"],
+    });
+    const game = { generation: 9 } as BattleGame;
+    const fight = toSimulatorFight(
+      {
+        duels: [[0.5], [0.7]],
+        fighters: {
+          theirs: [pictured("c")],
+          yours: [pictured("a"), pictured("b")],
+        },
+        team: 0.6,
+      },
+      game,
+    );
+
+    expect(fight).toMatchObject({ chance: 0.6, game, theirsPick: "best" });
+    expect(fight.team.map((one) => one.imageUrl)).toEqual(["a.png", "b.png"]);
+    expect(fight.yours).toEqual(fight.team);
+    expect(fight.theirs.map((one) => one.imageUrl)).toEqual(["c.png"]);
   });
 });
 

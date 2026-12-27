@@ -1,4 +1,5 @@
 import type { TeamStripMember } from "@/modules/mainline/shared/components/team-strip";
+import type { MetLocationValue } from "@/modules/mainline/shared/utils/met-place";
 import type { MemberBattleForm } from "@/modules/reference/features/pokemon/data/battle-mechanics";
 
 /*
@@ -42,10 +43,10 @@ export type BuildItemOption = BuildOption & {
 };
 
 export type BuildMoveOption = BuildOption & {
-  /* Its figures as this game plays them; null where it has none. */
-  accuracy: number | null;
-  power: number | null;
-  pp: number | null;
+  /* Its figures as this game plays them (`getShownMoveFigures`). */
+  accuracy?: number | null;
+  power?: number | null;
+  pp?: number | null;
   damageClass: string | null;
   /* What the move does, as of the generation. */
   effect: string | null;
@@ -82,7 +83,7 @@ export type PokemonFieldValues = {
   isShiny: boolean;
   level: string;
   metLevel: string;
-  metLocation: string;
+  metLocation: MetLocationValue;
   /* Always four slots; an empty slot is "". */
   moveIds: [string, string, string, string];
   natureId: string;

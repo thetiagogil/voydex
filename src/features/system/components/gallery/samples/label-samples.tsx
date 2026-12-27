@@ -13,6 +13,7 @@ import { RemovableChip } from "@/shared/components/labels/removable-chip";
 import { StatusBadge } from "@/shared/components/labels/status-badge";
 import { TagLabel } from "@/shared/components/labels/tag-label";
 import { Badge } from "@/shared/components/ui/badge";
+import { Button } from "@/shared/components/ui/button";
 import { Meter } from "@/shared/components/ui/meter";
 import { Progress } from "@/shared/components/ui/progress";
 import { Spinner } from "@/shared/components/ui/spinner";
@@ -79,6 +80,13 @@ const moves: DrawnIcon[] = [
 ];
 
 const sizes = ["sm", "md", "lg", "xl"] as const;
+
+/* Every way of catching a Pokémon, so a new one shows up here by itself. */
+const ways: DrawnIcon[] = Object.entries(appIcons.ways).map(([slug, icon]) => ({
+  icon,
+  label: slug.replaceAll("-", " "),
+  use: `ways.${slug}`,
+}));
 
 const IconRow = ({ icons }: { icons: DrawnIcon[] }) => (
   <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
@@ -249,6 +257,9 @@ const AppIconSample = () => (
     <Specimen label="appIcons.moves" note="The games' shapes and colours">
       <IconRow icons={moves} />
     </Specimen>
+    <Specimen label="appIcons.ways" note="Beside the way's name">
+      <IconRow icons={ways} />
+    </Specimen>
   </>
 );
 
@@ -301,22 +312,39 @@ const ProgressSample = () => (
   </Specimen>
 );
 
-const MeterSample = () => (
-  <Specimen
-    label="Meter"
-    note="A measurement, in a given colour"
-    className="flex-col flex-nowrap items-stretch"
-  >
-    <Meter aria-label="Attack" value={80} max={150} fill="var(--calm)" />
-    <Meter aria-label="Speed" value={130} max={150} fill="var(--ok)" />
-    <Meter
-      aria-label="Your team's chance to win"
-      value={35}
-      fill="var(--side-yours)"
-      rest="var(--side-theirs)"
-    />
-  </Specimen>
-);
+const MeterSample = () => {
+  const [hp, setHp] = useState(100);
+
+  return (
+    <Specimen
+      label="Meter"
+      note="A measurement, in a given colour. HP that changes slides"
+      className="flex-col flex-nowrap items-stretch"
+    >
+      <Meter aria-label="Attack" value={80} max={150} fill="var(--calm)" />
+      <Meter aria-label="Speed" value={130} max={150} fill="var(--ok)" />
+      <Meter
+        aria-label="HP"
+        glides
+        value={hp}
+        fill={hp > 50 ? "var(--ok)" : "var(--warn)"}
+      />
+      <Button
+        variant="secondary"
+        className="self-start"
+        onClick={() => setHp(hp > 50 ? 30 : 100)}
+      >
+        Change HP
+      </Button>
+      <Meter
+        aria-label="Your team's chance to win"
+        value={35}
+        fill="var(--side-yours)"
+        rest="var(--side-theirs)"
+      />
+    </Specimen>
+  );
+};
 
 const SpinnerSample = () => (
   <Specimen label="Spinner" note="16 and 24px">

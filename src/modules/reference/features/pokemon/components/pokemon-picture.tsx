@@ -7,13 +7,13 @@ import {
 import { isPokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { FallbackImage } from "@/shared/components/labels/fallback-image";
-import { Link } from "@/shared/components/actions/link";
 import { cn } from "@/shared/utils/cn";
 
 /*
  * The small round picture itself, with nothing round it: art on a pale tint
  * of `tintSlug` (neutral when it isn't a type), or on white inside a tip's
- * card, where the card carries the colour. `PokemonAvatar` and the Pokémon
+ * card, where the card carries the colour, or with no ground at all, the art
+ * filling its box (a stand-in keeps a quiet disc). `PokemonAvatar` and the Pokémon
  * tip both draw it, so the two are one picture. It passes a tip trigger's
  * props on to its disc. `shape="square"` is a slot on a board (a Plan's
  * six): the same picture on a soft square.
@@ -24,6 +24,14 @@ const pokemonPictureShapeClassNames = {
   round: "rounded-full",
   square: "rounded-sm",
 } as const satisfies Record<PokemonPictureShape, string>;
+
+export type PokemonPictureGround = "none" | "tint" | "white";
+
+const pokemonPictureGroundClassNames = {
+  none: null,
+  tint: "type-tint",
+  white: "bg-surface",
+} as const satisfies Record<PokemonPictureGround, string | null>;
 
 export const PokemonPicture = ({
   alt,
@@ -46,7 +54,7 @@ export const PokemonPicture = ({
   colour?: string;
   /* Loads at once and ahead of the rest, for a picture in view when the page opens. */
   eager?: boolean;
-  ground?: "tint" | "white";
+  ground?: PokemonPictureGround;
   imageUrl: string | null;
   letters?: string;
   name: string;
@@ -63,9 +71,12 @@ export const PokemonPicture = ({
           )
     }
     className={cn(
-      "grid aspect-square place-items-center overflow-hidden",
-      pokemonPictureShapeClassNames[shape],
-      ground === "tint" ? "type-tint" : "bg-surface",
+      "grid aspect-square place-items-center",
+      ground !== "none" && [
+        "overflow-hidden",
+        pokemonPictureShapeClassNames[shape],
+      ],
+      pokemonPictureGroundClassNames[ground],
       className,
     )}
   >
@@ -79,7 +90,10 @@ export const PokemonPicture = ({
       className={
         art === "portrait"
           ? "size-full object-cover object-top"
-          : "size-[88%] object-contain"
+          : cn("object-contain", ground === "none" ? "size-full" : "size-[88%]")
+      }
+      fallbackClassName={
+        ground === "none" ? "bg-surface-2 rounded-full" : undefined
       }
     />
   </span>
@@ -87,18 +101,18 @@ export const PokemonPicture = ({
 
 /*
  * An open place for a picture: a dashed ring of the same size and shape.
- * With `href` it is the way to fill it, a plus in the ring (`label` names
- * it).
+ * With `onClick` it is the way to fill it, a plus in the ring (`label`
+ * names it).
  */
 export const PokemonPictureSlot = ({
   className,
-  href,
   label,
+  onClick,
   shape = "round",
 }: {
   className?: string;
-  href?: string;
   label: string;
+  onClick?: () => void;
   shape?: PokemonPictureShape;
 }) => {
   const ringClassName = cn(
@@ -107,17 +121,20 @@ export const PokemonPictureSlot = ({
     className,
   );
 
-  return href ? (
-    <Link
-      href={href}
+  return onClick ? (
+    <button
+      type="button"
+      onClick={onClick}
+      /* A button is only as wide as its plus unless told otherwise. */
       className={cn(
+        "w-full",
         ringClassName,
         "focus-ring text-ink-3 hover:text-ink-2 grid place-items-center transition-colors",
       )}
     >
       <AppIcon icon={appIcons.actions.create} size="md" />
       <span className="sr-only">{label}</span>
-    </Link>
+    </button>
   ) : (
     <span className={ringClassName}>
       <span className="sr-only">{label}</span>

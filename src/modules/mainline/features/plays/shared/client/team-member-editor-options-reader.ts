@@ -21,6 +21,7 @@ import type {
   TeamMemberEditorOptions,
 } from "@/modules/mainline/features/plays/shared/utils/team-member-editor-model";
 import { readPokemonBuildOptions } from "@/modules/mainline/features/plays/shared/client/pokemon-build-options-reader";
+import { readMetPlaces } from "@/modules/mainline/features/plays/shared/client/met-place-reader";
 
 const newestFirst = <T extends { generation_start_id: number }>(rows: T[]) =>
   rows.toSorted(
@@ -29,7 +30,8 @@ const newestFirst = <T extends { generation_start_id: number }>(rows: T[]) =>
 
 /*
  * Everything the editor offers: the build (natures, abilities, held items,
- * moves), Poké Balls and Tera Types, and the forms it can evolve or change to.
+ * moves), Poké Balls, Tera Types and the places it can be met, and the forms
+ * it can evolve or change to.
  */
 export const readTeamMemberEditorOptions = async (
   supabase: ServerSupabaseClient,
@@ -262,6 +264,12 @@ export const readTeamMemberEditorOptions = async (
   const targetForms = (targetFormsResult?.data ?? []).filter((form) =>
     attributeByFormId.has(form.id),
   );
+  const places = await readMetPlaces(supabase, {
+    gameId,
+    speciesId,
+    versionGroupIds: playVersionGroupIds,
+  });
+
   return {
     ...build,
     balls,
@@ -275,6 +283,7 @@ export const readTeamMemberEditorOptions = async (
 
       return form ? [toFormOption(form)] : [];
     }),
+    places,
     /* Stellar only when the Play includes The Indigo Disk. */
     teraTypes: (teraTypesResult?.data ?? [])
       .filter(

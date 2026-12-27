@@ -25,6 +25,7 @@ import type {
 } from "@/modules/mainline/shared/data/challenge-rule-options";
 import type { RulePreset } from "@/modules/mainline/shared/data/rule-presets";
 import type { PokemonFieldValues } from "@/modules/mainline/shared/types";
+import { toMetPlaceOptions } from "@/modules/mainline/shared/utils/met-place";
 import { emptyPokemonFieldValues } from "@/modules/mainline/shared/utils/pokemon-field-values";
 import { toNatureOptions } from "@/modules/reference/features/pokemon/components/nature-options";
 import {
@@ -285,6 +286,11 @@ const fieldChoices = {
         value: "ultra-ball",
       },
     ],
+    metPlaces: toMetPlaceOptions([
+      { found: null, id: 1, name: "Pallet Town" },
+      { found: "Tall grass, Lv. 3–5", id: 2, name: "Viridian Forest" },
+      { found: null, id: 3, name: "Pewter City" },
+    ]),
     moves,
     movesOnDevice: true,
     natures: toNatureOptions([

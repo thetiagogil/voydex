@@ -62,6 +62,21 @@ test.describe("Simulator", () => {
     await expect(theirs.getByRole("button", { name: /^Onix/ })).toBeVisible();
     await expect(verdict).toContainText(/Your team wins/);
 
+    /* The battle itself opens turn by turn, as in Story. */
+    await verdict.getByRole("button", { name: "Watch the battle" }).click();
+
+    const battle = page.getByRole("dialog", {
+      name: "Your team against theirs",
+    });
+
+    await battle.getByRole("button", { name: "Skip to the end" }).click();
+    await expect(
+      battle.getByRole("button", { name: "Watch again" }),
+    ).toBeVisible();
+    await expectAccessible(page);
+    await page.keyboard.press("Escape");
+    await expect(battle).toBeHidden();
+
     /* Every matchup and what the battle assumed wait behind one button. */
     await page.getByRole("button", { name: "More details" }).click();
     await expect(

@@ -842,7 +842,7 @@ COMMENT ON COLUMN reference.items.primary_category_id IS 'Default UI grouping. F
 
 COMMENT ON COLUMN reference.items.external_id IS 'Optional source-specific item ID for audit cross-reference.';
 
-COMMENT ON COLUMN reference.items.effect_summary IS 'Short plain-words summary of what the item does when a Pokémon holds it in recent games. Seeded for every held item; NULL for items that are never held.';
+COMMENT ON COLUMN reference.items.effect_summary IS 'What the item does when a Pokémon holds it, in short plain words, as in the newest games that have it. Older games where it differs are in reference.item_version_group_effects. Seeded for every held item; NULL for items that are never held.';
 
 -- ============================================================================
 -- Source: database/schema/02_reference/01_tables/020_item_category_memberships.sql
@@ -2312,6 +2312,46 @@ COMMENT ON TABLE reference.pokemon_version_group_attributes IS 'A form''s base s
 COMMENT ON COLUMN reference.pokemon_version_group_attributes.version_group_id IS 'The game''s own version group. An expansion reads its base game''s row.';
 
 -- ============================================================================
+-- Source: database/schema/02_reference/01_tables/060_move_version_group_effects.sql
+-- ============================================================================
+-- ============================================================================
+-- Table: reference.move_version_group_effects
+-- What a move does in a game where it works its own way.
+-- ============================================================================
+CREATE TABLE reference.move_version_group_effects (
+    move_id integer NOT NULL REFERENCES reference.moves (id) ON UPDATE CASCADE ON DELETE CASCADE,
+    version_group_id integer NOT NULL REFERENCES reference.version_groups (id) ON UPDATE CASCADE ON DELETE RESTRICT,
+    effect_summary text NOT NULL,
+    created_at timestamptz NOT NULL DEFAULT NOW(),
+    CONSTRAINT move_version_group_effects_primary_key PRIMARY KEY (move_id, version_group_id),
+    CONSTRAINT move_version_group_effects_effect_summary_length_check CHECK (CHAR_LENGTH(BTRIM(effect_summary)) BETWEEN 1 AND 500)
+);
+
+CREATE INDEX move_version_group_effects_version_group_idx ON reference.move_version_group_effects (version_group_id);
+
+COMMENT ON TABLE reference.move_version_group_effects IS 'What a move does in one version group, in our own words, where it differs from its generation row: every move of Legends: Arceus and Legends: Z-A, whose battles have their own rules, and single moves elsewhere (Teleport in Let''s Go). It replaces the generation row''s effect text for that version group only.';
+
+-- ============================================================================
+-- Source: database/schema/02_reference/01_tables/061_item_version_group_effects.sql
+-- ============================================================================
+-- ============================================================================
+-- Table: reference.item_version_group_effects
+-- What a held item does in a game where it works its own way.
+-- ============================================================================
+CREATE TABLE reference.item_version_group_effects (
+    item_id integer NOT NULL REFERENCES reference.items (id) ON UPDATE CASCADE ON DELETE CASCADE,
+    version_group_id integer NOT NULL REFERENCES reference.version_groups (id) ON UPDATE CASCADE ON DELETE RESTRICT,
+    effect_summary text NOT NULL,
+    created_at timestamptz NOT NULL DEFAULT NOW(),
+    CONSTRAINT item_version_group_effects_primary_key PRIMARY KEY (item_id, version_group_id),
+    CONSTRAINT item_version_group_effects_effect_summary_length_check CHECK (CHAR_LENGTH(BTRIM(effect_summary)) BETWEEN 1 AND 500)
+);
+
+CREATE INDEX item_version_group_effects_version_group_idx ON reference.item_version_group_effects (version_group_id);
+
+COMMENT ON TABLE reference.item_version_group_effects IS 'What a held item does in one version group, in our own words, where it isn''t what the item''s own row says: Charcoal gives 10% in Gold and Silver, 20% later. Only games that have the item are listed. It replaces the item''s effect text for that version group only.';
+
+-- ============================================================================
 -- Source: database/schema/02_reference/02_policies/001_read_policies.sql
 -- ============================================================================
 -- ============================================================================
@@ -2658,6 +2698,8 @@ ALTER TABLE reference.move_real_time_attributes ENABLE ROW LEVEL SECURITY;
 
 ALTER TABLE reference.move_boss_attributes ENABLE ROW LEVEL SECURITY;
 
+ALTER TABLE reference.move_version_group_effects ENABLE ROW LEVEL SECURITY;
+
 ALTER TABLE reference.move_machines ENABLE ROW LEVEL SECURITY;
 
 ALTER TABLE reference.z_move_sources ENABLE ROW LEVEL SECURITY;
@@ -2669,6 +2711,8 @@ ALTER TABLE reference.item_categories ENABLE ROW LEVEL SECURITY;
 ALTER TABLE reference.items ENABLE ROW LEVEL SECURITY;
 
 ALTER TABLE reference.item_category_memberships ENABLE ROW LEVEL SECURITY;
+
+ALTER TABLE reference.item_version_group_effects ENABLE ROW LEVEL SECURITY;
 
 ALTER TABLE reference.evolution_methods ENABLE ROW LEVEL SECURITY;
 
@@ -2688,6 +2732,8 @@ REVOKE ALL ON TABLE reference.move_real_time_attributes FROM anon, authenticated
 
 REVOKE ALL ON TABLE reference.move_boss_attributes FROM anon, authenticated;
 
+REVOKE ALL ON TABLE reference.move_version_group_effects FROM anon, authenticated;
+
 REVOKE ALL ON TABLE reference.move_machines FROM anon, authenticated;
 
 REVOKE ALL ON TABLE reference.z_move_sources FROM anon, authenticated;
@@ -2699,6 +2745,8 @@ REVOKE ALL ON TABLE reference.item_categories FROM anon, authenticated;
 REVOKE ALL ON TABLE reference.items FROM anon, authenticated;
 
 REVOKE ALL ON TABLE reference.item_category_memberships FROM anon, authenticated;
+
+REVOKE ALL ON TABLE reference.item_version_group_effects FROM anon, authenticated;
 
 REVOKE ALL ON TABLE reference.evolution_methods FROM anon, authenticated;
 
@@ -2718,6 +2766,8 @@ GRANT SELECT ON TABLE reference.move_real_time_attributes TO anon, authenticated
 
 GRANT SELECT ON TABLE reference.move_boss_attributes TO anon, authenticated;
 
+GRANT SELECT ON TABLE reference.move_version_group_effects TO anon, authenticated;
+
 GRANT SELECT ON TABLE reference.move_machines TO anon, authenticated;
 
 GRANT SELECT ON TABLE reference.z_move_sources TO anon, authenticated;
@@ -2729,6 +2779,8 @@ GRANT SELECT ON TABLE reference.item_categories TO anon, authenticated;
 GRANT SELECT ON TABLE reference.items TO anon, authenticated;
 
 GRANT SELECT ON TABLE reference.item_category_memberships TO anon, authenticated;
+
+GRANT SELECT ON TABLE reference.item_version_group_effects TO anon, authenticated;
 
 GRANT SELECT ON TABLE reference.evolution_methods TO anon, authenticated;
 
@@ -2748,6 +2800,8 @@ GRANT ALL ON TABLE reference.move_real_time_attributes TO service_role;
 
 GRANT ALL ON TABLE reference.move_boss_attributes TO service_role;
 
+GRANT ALL ON TABLE reference.move_version_group_effects TO service_role;
+
 GRANT ALL ON TABLE reference.move_machines TO service_role;
 
 GRANT ALL ON TABLE reference.z_move_sources TO service_role;
@@ -2759,6 +2813,8 @@ GRANT ALL ON TABLE reference.item_categories TO service_role;
 GRANT ALL ON TABLE reference.items TO service_role;
 
 GRANT ALL ON TABLE reference.item_category_memberships TO service_role;
+
+GRANT ALL ON TABLE reference.item_version_group_effects TO service_role;
 
 GRANT ALL ON TABLE reference.evolution_methods TO service_role;
 
@@ -2792,6 +2848,10 @@ CREATE POLICY move_boss_attributes_read_all ON reference.move_boss_attributes
     FOR SELECT TO anon, authenticated
     USING (TRUE);
 
+CREATE POLICY move_version_group_effects_read_all ON reference.move_version_group_effects
+    FOR SELECT TO anon, authenticated
+    USING (TRUE);
+
 CREATE POLICY move_machines_read_all ON reference.move_machines
     FOR SELECT TO anon, authenticated
     USING (TRUE);
@@ -2813,6 +2873,10 @@ CREATE POLICY items_read_all ON reference.items
     USING (TRUE);
 
 CREATE POLICY item_category_memberships_read_all ON reference.item_category_memberships
+    FOR SELECT TO anon, authenticated
+    USING (TRUE);
+
+CREATE POLICY item_version_group_effects_read_all ON reference.item_version_group_effects
     FOR SELECT TO anon, authenticated
     USING (TRUE);
 
@@ -4125,6 +4189,40 @@ COMMENT ON TABLE tracking.mainline_roadmap_step_game_notes IS 'A shared place st
 COMMENT ON COLUMN tracking.mainline_roadmap_step_game_notes.sort_order IS 'The step it is for, by its place on the version group''s roadmap.';
 
 -- ============================================================================
+-- Source: database/schema/03_tracking/01_tables/023_mainline_encounter_unlocks.sql
+-- ============================================================================
+-- ============================================================================
+-- Table: tracking.mainline_encounter_unlocks
+-- When a game's story lets you meet or catch some of its wild Pokémon.
+-- ============================================================================
+CREATE TABLE tracking.mainline_encounter_unlocks (
+    id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    version_group_id integer NOT NULL,
+    encounter_way_id integer REFERENCES reference.encounter_ways (id) ON UPDATE CASCADE ON DELETE RESTRICT,
+    location_id integer REFERENCES reference.locations (id) ON UPDATE CASCADE ON DELETE RESTRICT,
+    species_id integer REFERENCES reference.pokemon_species (id) ON UPDATE CASCADE ON DELETE RESTRICT,
+    minimum_level integer NOT NULL DEFAULT 1,
+    sort_order integer NOT NULL,
+    created_at timestamptz NOT NULL DEFAULT NOW(),
+    CONSTRAINT mainline_encounter_unlocks_step_fkey FOREIGN KEY (version_group_id, sort_order) REFERENCES tracking.mainline_roadmap_steps (version_group_id, sort_order) ON UPDATE CASCADE ON DELETE RESTRICT,
+    CONSTRAINT mainline_encounter_unlocks_names_what_check CHECK (encounter_way_id IS NOT NULL OR location_id IS NOT NULL),
+    CONSTRAINT mainline_encounter_unlocks_minimum_level_check CHECK (minimum_level BETWEEN 1 AND 100),
+    CONSTRAINT mainline_encounter_unlocks_unique UNIQUE NULLS NOT DISTINCT (version_group_id, encounter_way_id, location_id, species_id, minimum_level)
+);
+
+COMMENT ON TABLE tracking.mainline_encounter_unlocks IS 'What has to happen in a version group''s story before some of its wild Pokémon can be met or caught: Surf once you have the move and the badge it needs, a rod once someone hands it over, a swarm once one can appear, a raid den''s stars and the levels you can catch by badge, a place across water. A row covers every encounter that fits what it names (its way, place and species, from its level up), and an encounter waits for all the rows that cover it. One with none needs nothing but being there. An expansion''s encounters follow its base game''s rows too.';
+
+COMMENT ON COLUMN tracking.mainline_encounter_unlocks.encounter_way_id IS 'The way of meeting them; null for every way.';
+
+COMMENT ON COLUMN tracking.mainline_encounter_unlocks.location_id IS 'The place; null for every place.';
+
+COMMENT ON COLUMN tracking.mainline_encounter_unlocks.species_id IS 'The one species it is about; null for every species.';
+
+COMMENT ON COLUMN tracking.mainline_encounter_unlocks.minimum_level IS 'The lowest level it is about, against the encounter''s own lowest.';
+
+COMMENT ON COLUMN tracking.mainline_encounter_unlocks.sort_order IS 'The step, by its place on the version group''s roadmap; they can be met once the step is done.';
+
+-- ============================================================================
 -- Source: database/schema/03_tracking/02_policies/001_read_policies.sql
 -- ============================================================================
 -- ============================================================================
@@ -4170,6 +4268,8 @@ ALTER TABLE tracking.mainline_milestone_game_texts ENABLE ROW LEVEL SECURITY;
 
 ALTER TABLE tracking.mainline_roadmap_step_game_notes ENABLE ROW LEVEL SECURITY;
 
+ALTER TABLE tracking.mainline_encounter_unlocks ENABLE ROW LEVEL SECURITY;
+
 REVOKE ALL ON TABLE tracking.mainline_snapshot_policies FROM anon, authenticated;
 
 REVOKE ALL ON TABLE tracking.mainline_categories FROM anon, authenticated;
@@ -4209,6 +4309,8 @@ REVOKE ALL ON TABLE tracking.mainline_roadmap_steps FROM anon, authenticated;
 REVOKE ALL ON TABLE tracking.mainline_milestone_game_texts FROM anon, authenticated;
 
 REVOKE ALL ON TABLE tracking.mainline_roadmap_step_game_notes FROM anon, authenticated;
+
+REVOKE ALL ON TABLE tracking.mainline_encounter_unlocks FROM anon, authenticated;
 
 GRANT SELECT ON TABLE tracking.mainline_snapshot_policies TO authenticated;
 
@@ -4250,6 +4352,8 @@ GRANT SELECT ON TABLE tracking.mainline_milestone_game_texts TO authenticated;
 
 GRANT SELECT ON TABLE tracking.mainline_roadmap_step_game_notes TO authenticated;
 
+GRANT SELECT ON TABLE tracking.mainline_encounter_unlocks TO authenticated;
+
 GRANT ALL ON TABLE tracking.mainline_snapshot_policies TO service_role;
 
 GRANT ALL ON TABLE tracking.mainline_categories TO service_role;
@@ -4289,6 +4393,8 @@ GRANT ALL ON TABLE tracking.mainline_roadmap_steps TO service_role;
 GRANT ALL ON TABLE tracking.mainline_milestone_game_texts TO service_role;
 
 GRANT ALL ON TABLE tracking.mainline_roadmap_step_game_notes TO service_role;
+
+GRANT ALL ON TABLE tracking.mainline_encounter_unlocks TO service_role;
 
 CREATE POLICY mainline_snapshot_policies_read_all ON tracking.mainline_snapshot_policies
     FOR SELECT TO authenticated
@@ -4367,6 +4473,10 @@ CREATE POLICY mainline_milestone_game_texts_read_all ON tracking.mainline_milest
     USING (TRUE);
 
 CREATE POLICY mainline_roadmap_step_game_notes_read_all ON tracking.mainline_roadmap_step_game_notes
+    FOR SELECT TO authenticated
+    USING (TRUE);
+
+CREATE POLICY mainline_encounter_unlocks_read_all ON tracking.mainline_encounter_unlocks
     FOR SELECT TO authenticated
     USING (TRUE);
 
@@ -4616,6 +4726,7 @@ CREATE TABLE gameplay.mainline_play_pokemon (
     tera_type_id integer REFERENCES reference.tera_types (id) ON UPDATE CASCADE ON DELETE RESTRICT,
     has_gigantamax_factor boolean NOT NULL DEFAULT FALSE,
     met_location_label text,
+    met_location_id integer REFERENCES reference.locations (id) ON UPDATE CASCADE ON DELETE RESTRICT,
     met_level integer,
     ball_item_id integer REFERENCES reference.items (id) ON UPDATE CASCADE ON DELETE RESTRICT,
     personal_notes text,
@@ -4631,6 +4742,7 @@ CREATE TABLE gameplay.mainline_play_pokemon (
     CONSTRAINT play_pokemon_gender_check CHECK (gender IN ('male', 'female', 'genderless', 'unknown')),
     CONSTRAINT play_pokemon_nickname_length_check CHECK (nickname IS NULL OR CHAR_LENGTH(BTRIM(nickname)) BETWEEN 1 AND 100),
     CONSTRAINT play_pokemon_met_location_length_check CHECK (met_location_label IS NULL OR CHAR_LENGTH(BTRIM(met_location_label)) BETWEEN 1 AND 200),
+    CONSTRAINT play_pokemon_met_location_one_check CHECK (met_location_id IS NULL OR met_location_label IS NULL),
     CONSTRAINT play_pokemon_personal_notes_length_check CHECK (personal_notes IS NULL OR CHAR_LENGTH(BTRIM(personal_notes)) BETWEEN 1 AND 5000)
 );
 
@@ -4678,6 +4790,10 @@ CREATE INDEX play_pokemon_ball_item_idx ON gameplay.mainline_play_pokemon (ball_
 WHERE
     ball_item_id IS NOT NULL;
 
+CREATE INDEX play_pokemon_met_location_idx ON gameplay.mainline_play_pokemon (met_location_id)
+WHERE
+    met_location_id IS NOT NULL;
+
 COMMENT ON TABLE gameplay.mainline_play_pokemon IS 'Pokémon recorded in a play. Current identity can change through recorded evolutions or form changes.';
 
 COMMENT ON COLUMN gameplay.mainline_play_pokemon.roster_state_id IS 'Stable lookup IDs: 1 active, 2 reserve, 3 retired, 4 replaced.';
@@ -4685,6 +4801,8 @@ COMMENT ON COLUMN gameplay.mainline_play_pokemon.roster_state_id IS 'Stable look
 COMMENT ON COLUMN gameplay.mainline_play_pokemon.tera_type_id IS 'The Tera Type it Terastallizes into (a type or Stellar), in games with Terastal. NULL means not recorded. A form with a fixed Tera Type (reference.pokemon_fixed_tera_types) accepts only that one.';
 
 COMMENT ON COLUMN gameplay.mainline_play_pokemon.has_gigantamax_factor IS 'Whether it can Gigantamax, in games with Dynamax. It keeps the Factor when it evolves.';
+
+COMMENT ON COLUMN gameplay.mainline_play_pokemon.met_location_id IS 'Where it was met, as a place of the game. A place the game''s list lacks is typed into met_location_label instead, and only one of the two is set.';
 
 COMMENT ON COLUMN gameplay.mainline_play_pokemon.slot IS 'Current roster slot. Active uses 1 to 6; reserve uses 7 to 12; retired/replaced rows have no slot.';
 
@@ -6230,7 +6348,7 @@ COMMENT ON FUNCTION gameplay.mark_mainline_play_milestone_incomplete (UUID, INTE
 -- Functions: gameplay mainline play Pokémon mutations
 -- Client-callable helpers for atomic team history writes.
 -- ============================================================================
-CREATE FUNCTION gameplay.add_mainline_play_pokemon (p_play_id uuid, p_roster_state_id integer, p_slot integer, p_species_id integer, p_form_id integer, p_nickname text DEFAULT NULL, p_level integer DEFAULT NULL, p_gender text DEFAULT 'unknown', p_is_shiny boolean DEFAULT FALSE, p_nature_id integer DEFAULT NULL, p_ability_id integer DEFAULT NULL, p_held_item_id integer DEFAULT NULL, p_met_location_label text DEFAULT NULL, p_met_level integer DEFAULT NULL, p_ball_item_id integer DEFAULT NULL, p_personal_notes text DEFAULT NULL, p_move_ids integer[] DEFAULT '{}'::integer[], p_create_event boolean DEFAULT TRUE, p_event_title text DEFAULT NULL, p_event_body text DEFAULT NULL, p_event_happened_at timestamptz DEFAULT NOW())
+CREATE FUNCTION gameplay.add_mainline_play_pokemon (p_play_id uuid, p_roster_state_id integer, p_slot integer, p_species_id integer, p_form_id integer, p_nickname text DEFAULT NULL, p_level integer DEFAULT NULL, p_gender text DEFAULT 'unknown', p_is_shiny boolean DEFAULT FALSE, p_nature_id integer DEFAULT NULL, p_ability_id integer DEFAULT NULL, p_held_item_id integer DEFAULT NULL, p_met_location_label text DEFAULT NULL, p_met_level integer DEFAULT NULL, p_ball_item_id integer DEFAULT NULL, p_personal_notes text DEFAULT NULL, p_move_ids integer[] DEFAULT '{}'::integer[], p_create_event boolean DEFAULT TRUE, p_event_title text DEFAULT NULL, p_event_body text DEFAULT NULL, p_event_happened_at timestamptz DEFAULT NOW(), p_met_location_id integer DEFAULT NULL)
     RETURNS TABLE (
         result_play_pokemon_id uuid,
         result_event_id uuid)
@@ -6251,6 +6369,10 @@ BEGIN
     p_nickname := NULLIF (BTRIM(p_nickname), '');
     p_gender := COALESCE(NULLIF (BTRIM(p_gender), ''), 'unknown');
     p_met_location_label := NULLIF (BTRIM(p_met_location_label), '');
+    -- A place of the game stands in for a typed one.
+    IF p_met_location_id IS NOT NULL THEN
+        p_met_location_label := NULL;
+    END IF;
     p_personal_notes := NULLIF (BTRIM(p_personal_notes), '');
     p_event_title := NULLIF (BTRIM(p_event_title), '');
     p_event_body := NULLIF (BTRIM(p_event_body), '');
@@ -6280,8 +6402,8 @@ END IF;
         reference.pokemon_species
     WHERE
         pokemon_species.id = p_species_id;
-    INSERT INTO gameplay.mainline_play_pokemon (play_id, roster_state_id, slot, species_id, form_id, nickname, level, gender, is_shiny, nature_id, ability_id, held_item_id, met_location_label, met_level, ball_item_id, personal_notes)
-        VALUES (p_play_id, p_roster_state_id, p_slot, p_species_id, p_form_id, p_nickname, p_level, p_gender, p_is_shiny, p_nature_id, p_ability_id, p_held_item_id, p_met_location_label, p_met_level, p_ball_item_id, p_personal_notes)
+    INSERT INTO gameplay.mainline_play_pokemon (play_id, roster_state_id, slot, species_id, form_id, nickname, level, gender, is_shiny, nature_id, ability_id, held_item_id, met_location_label, met_location_id, met_level, ball_item_id, personal_notes)
+        VALUES (p_play_id, p_roster_state_id, p_slot, p_species_id, p_form_id, p_nickname, p_level, p_gender, p_is_shiny, p_nature_id, p_ability_id, p_held_item_id, p_met_location_label, p_met_location_id, p_met_level, p_ball_item_id, p_personal_notes)
     RETURNING
         id
     INTO
@@ -6578,7 +6700,7 @@ BEGIN
 END;
 $$;
 
-CREATE FUNCTION gameplay.replace_mainline_play_pokemon (p_replaced_play_pokemon_id uuid, p_replacement_species_id integer, p_replacement_form_id integer, p_replacement_roster_state_id integer DEFAULT NULL, p_replacement_slot integer DEFAULT NULL, p_replacement_nickname text DEFAULT NULL, p_replacement_level integer DEFAULT NULL, p_replacement_gender text DEFAULT 'unknown', p_replacement_is_shiny boolean DEFAULT FALSE, p_replacement_nature_id integer DEFAULT NULL, p_replacement_ability_id integer DEFAULT NULL, p_replacement_held_item_id integer DEFAULT NULL, p_replacement_met_location_label text DEFAULT NULL, p_replacement_met_level integer DEFAULT NULL, p_replacement_ball_item_id integer DEFAULT NULL, p_replacement_personal_notes text DEFAULT NULL, p_replacement_move_ids integer[] DEFAULT '{}'::integer[], p_create_event boolean DEFAULT TRUE, p_event_title text DEFAULT NULL, p_event_body text DEFAULT NULL, p_event_happened_at timestamptz DEFAULT NOW())
+CREATE FUNCTION gameplay.replace_mainline_play_pokemon (p_replaced_play_pokemon_id uuid, p_replacement_species_id integer, p_replacement_form_id integer, p_replacement_roster_state_id integer DEFAULT NULL, p_replacement_slot integer DEFAULT NULL, p_replacement_nickname text DEFAULT NULL, p_replacement_level integer DEFAULT NULL, p_replacement_gender text DEFAULT 'unknown', p_replacement_is_shiny boolean DEFAULT FALSE, p_replacement_nature_id integer DEFAULT NULL, p_replacement_ability_id integer DEFAULT NULL, p_replacement_held_item_id integer DEFAULT NULL, p_replacement_met_location_label text DEFAULT NULL, p_replacement_met_level integer DEFAULT NULL, p_replacement_ball_item_id integer DEFAULT NULL, p_replacement_personal_notes text DEFAULT NULL, p_replacement_move_ids integer[] DEFAULT '{}'::integer[], p_create_event boolean DEFAULT TRUE, p_event_title text DEFAULT NULL, p_event_body text DEFAULT NULL, p_event_happened_at timestamptz DEFAULT NOW(), p_replacement_met_location_id integer DEFAULT NULL)
     RETURNS TABLE (
         result_replaced_play_pokemon_id uuid,
         result_replacement_play_pokemon_id uuid,
@@ -6600,6 +6722,10 @@ BEGIN
     p_replacement_nickname := NULLIF (BTRIM(p_replacement_nickname), '');
     p_replacement_gender := COALESCE(NULLIF (BTRIM(p_replacement_gender), ''), 'unknown');
     p_replacement_met_location_label := NULLIF (BTRIM(p_replacement_met_location_label), '');
+    -- A place of the game stands in for a typed one.
+    IF p_replacement_met_location_id IS NOT NULL THEN
+        p_replacement_met_location_label := NULL;
+    END IF;
     p_replacement_personal_notes := NULLIF (BTRIM(p_replacement_personal_notes), '');
     p_event_title := NULLIF (BTRIM(p_event_title), '');
     p_event_body := NULLIF (BTRIM(p_event_body), '');
@@ -6653,8 +6779,8 @@ BEGIN
         updated_at = NOW()
     WHERE
         mainline_play_pokemon.id = p_replaced_play_pokemon_id;
-    INSERT INTO gameplay.mainline_play_pokemon (play_id, roster_state_id, slot, species_id, form_id, nickname, level, gender, is_shiny, nature_id, ability_id, held_item_id, met_location_label, met_level, ball_item_id, personal_notes)
-        VALUES (v_replaced_pokemon.play_id, v_replacement_roster_state_id, v_replacement_slot, p_replacement_species_id, p_replacement_form_id, p_replacement_nickname, p_replacement_level, p_replacement_gender, p_replacement_is_shiny, p_replacement_nature_id, p_replacement_ability_id, p_replacement_held_item_id, p_replacement_met_location_label, p_replacement_met_level, p_replacement_ball_item_id, p_replacement_personal_notes)
+    INSERT INTO gameplay.mainline_play_pokemon (play_id, roster_state_id, slot, species_id, form_id, nickname, level, gender, is_shiny, nature_id, ability_id, held_item_id, met_location_label, met_location_id, met_level, ball_item_id, personal_notes)
+        VALUES (v_replaced_pokemon.play_id, v_replacement_roster_state_id, v_replacement_slot, p_replacement_species_id, p_replacement_form_id, p_replacement_nickname, p_replacement_level, p_replacement_gender, p_replacement_is_shiny, p_replacement_nature_id, p_replacement_ability_id, p_replacement_held_item_id, p_replacement_met_location_label, p_replacement_met_location_id, p_replacement_met_level, p_replacement_ball_item_id, p_replacement_personal_notes)
     RETURNING
         id
     INTO
@@ -6697,7 +6823,7 @@ WHERE
 END;
 $$;
 
-CREATE FUNCTION gameplay.update_mainline_play_pokemon (p_play_pokemon_id uuid, p_nickname text DEFAULT NULL, p_level integer DEFAULT NULL, p_gender text DEFAULT 'unknown', p_is_shiny boolean DEFAULT FALSE, p_nature_id integer DEFAULT NULL, p_ability_id integer DEFAULT NULL, p_held_item_id integer DEFAULT NULL, p_met_location_label text DEFAULT NULL, p_met_level integer DEFAULT NULL, p_ball_item_id integer DEFAULT NULL, p_personal_notes text DEFAULT NULL, p_move_ids integer[] DEFAULT '{}'::integer[], p_tera_type_id integer DEFAULT NULL, p_has_gigantamax_factor boolean DEFAULT FALSE)
+CREATE FUNCTION gameplay.update_mainline_play_pokemon (p_play_pokemon_id uuid, p_nickname text DEFAULT NULL, p_level integer DEFAULT NULL, p_gender text DEFAULT 'unknown', p_is_shiny boolean DEFAULT FALSE, p_nature_id integer DEFAULT NULL, p_ability_id integer DEFAULT NULL, p_held_item_id integer DEFAULT NULL, p_met_location_label text DEFAULT NULL, p_met_level integer DEFAULT NULL, p_ball_item_id integer DEFAULT NULL, p_personal_notes text DEFAULT NULL, p_move_ids integer[] DEFAULT '{}'::integer[], p_tera_type_id integer DEFAULT NULL, p_has_gigantamax_factor boolean DEFAULT FALSE, p_met_location_id integer DEFAULT NULL)
     RETURNS TABLE (
         result_play_pokemon_id uuid,
         result_move_count integer)
@@ -6719,6 +6845,10 @@ BEGIN
     p_nickname := NULLIF (BTRIM(p_nickname), '');
     p_gender := COALESCE(NULLIF (BTRIM(p_gender), ''), 'unknown');
     p_met_location_label := NULLIF (BTRIM(p_met_location_label), '');
+    -- A place of the game stands in for a typed one.
+    IF p_met_location_id IS NOT NULL THEN
+        p_met_location_label := NULL;
+    END IF;
     p_personal_notes := NULLIF (BTRIM(p_personal_notes), '');
     p_move_ids := COALESCE(p_move_ids, '{}'::integer[]);
     IF CARDINALITY(p_move_ids) > 4 THEN
@@ -6824,6 +6954,7 @@ WHERE
         END,
         has_gigantamax_factor = COALESCE(p_has_gigantamax_factor, FALSE),
         met_location_label = p_met_location_label,
+        met_location_id = p_met_location_id,
         met_level = p_met_level,
         ball_item_id = p_ball_item_id,
         personal_notes = p_personal_notes
@@ -7044,11 +7175,11 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION gameplay.add_mainline_play_pokemon (UUID, INTEGER, INTEGER, INTEGER, INTEGER, TEXT, INTEGER, TEXT, BOOLEAN, INTEGER, INTEGER, INTEGER, TEXT, INTEGER, INTEGER, TEXT, INTEGER[], BOOLEAN, TEXT, TEXT, TIMESTAMPTZ) FROM PUBLIC;
+REVOKE ALL ON FUNCTION gameplay.add_mainline_play_pokemon (UUID, INTEGER, INTEGER, INTEGER, INTEGER, TEXT, INTEGER, TEXT, BOOLEAN, INTEGER, INTEGER, INTEGER, TEXT, INTEGER, INTEGER, TEXT, INTEGER[], BOOLEAN, TEXT, TEXT, TIMESTAMPTZ, INTEGER) FROM PUBLIC;
 
-REVOKE ALL ON FUNCTION gameplay.add_mainline_play_pokemon (UUID, INTEGER, INTEGER, INTEGER, INTEGER, TEXT, INTEGER, TEXT, BOOLEAN, INTEGER, INTEGER, INTEGER, TEXT, INTEGER, INTEGER, TEXT, INTEGER[], BOOLEAN, TEXT, TEXT, TIMESTAMPTZ) FROM anon;
+REVOKE ALL ON FUNCTION gameplay.add_mainline_play_pokemon (UUID, INTEGER, INTEGER, INTEGER, INTEGER, TEXT, INTEGER, TEXT, BOOLEAN, INTEGER, INTEGER, INTEGER, TEXT, INTEGER, INTEGER, TEXT, INTEGER[], BOOLEAN, TEXT, TEXT, TIMESTAMPTZ, INTEGER) FROM anon;
 
-GRANT EXECUTE ON FUNCTION gameplay.add_mainline_play_pokemon (UUID, INTEGER, INTEGER, INTEGER, INTEGER, TEXT, INTEGER, TEXT, BOOLEAN, INTEGER, INTEGER, INTEGER, TEXT, INTEGER, INTEGER, TEXT, INTEGER[], BOOLEAN, TEXT, TEXT, TIMESTAMPTZ) TO service_role;
+GRANT EXECUTE ON FUNCTION gameplay.add_mainline_play_pokemon (UUID, INTEGER, INTEGER, INTEGER, INTEGER, TEXT, INTEGER, TEXT, BOOLEAN, INTEGER, INTEGER, INTEGER, TEXT, INTEGER, INTEGER, TEXT, INTEGER[], BOOLEAN, TEXT, TEXT, TIMESTAMPTZ, INTEGER) TO service_role;
 
 REVOKE ALL ON FUNCTION gameplay.evolve_mainline_play_pokemon (UUID, INTEGER, INTEGER, INTEGER, TEXT, TEXT, TIMESTAMPTZ) FROM PUBLIC;
 
@@ -7068,17 +7199,17 @@ REVOKE ALL ON FUNCTION gameplay.retire_mainline_play_pokemon (UUID, BOOLEAN, TEX
 
 GRANT EXECUTE ON FUNCTION gameplay.retire_mainline_play_pokemon (UUID, BOOLEAN, TEXT, TEXT, TIMESTAMPTZ) TO service_role;
 
-REVOKE ALL ON FUNCTION gameplay.replace_mainline_play_pokemon (UUID, INTEGER, INTEGER, INTEGER, INTEGER, TEXT, INTEGER, TEXT, BOOLEAN, INTEGER, INTEGER, INTEGER, TEXT, INTEGER, INTEGER, TEXT, INTEGER[], BOOLEAN, TEXT, TEXT, TIMESTAMPTZ) FROM PUBLIC;
+REVOKE ALL ON FUNCTION gameplay.replace_mainline_play_pokemon (UUID, INTEGER, INTEGER, INTEGER, INTEGER, TEXT, INTEGER, TEXT, BOOLEAN, INTEGER, INTEGER, INTEGER, TEXT, INTEGER, INTEGER, TEXT, INTEGER[], BOOLEAN, TEXT, TEXT, TIMESTAMPTZ, INTEGER) FROM PUBLIC;
 
-REVOKE ALL ON FUNCTION gameplay.replace_mainline_play_pokemon (UUID, INTEGER, INTEGER, INTEGER, INTEGER, TEXT, INTEGER, TEXT, BOOLEAN, INTEGER, INTEGER, INTEGER, TEXT, INTEGER, INTEGER, TEXT, INTEGER[], BOOLEAN, TEXT, TEXT, TIMESTAMPTZ) FROM anon;
+REVOKE ALL ON FUNCTION gameplay.replace_mainline_play_pokemon (UUID, INTEGER, INTEGER, INTEGER, INTEGER, TEXT, INTEGER, TEXT, BOOLEAN, INTEGER, INTEGER, INTEGER, TEXT, INTEGER, INTEGER, TEXT, INTEGER[], BOOLEAN, TEXT, TEXT, TIMESTAMPTZ, INTEGER) FROM anon;
 
-GRANT EXECUTE ON FUNCTION gameplay.replace_mainline_play_pokemon (UUID, INTEGER, INTEGER, INTEGER, INTEGER, TEXT, INTEGER, TEXT, BOOLEAN, INTEGER, INTEGER, INTEGER, TEXT, INTEGER, INTEGER, TEXT, INTEGER[], BOOLEAN, TEXT, TEXT, TIMESTAMPTZ) TO service_role;
+GRANT EXECUTE ON FUNCTION gameplay.replace_mainline_play_pokemon (UUID, INTEGER, INTEGER, INTEGER, INTEGER, TEXT, INTEGER, TEXT, BOOLEAN, INTEGER, INTEGER, INTEGER, TEXT, INTEGER, INTEGER, TEXT, INTEGER[], BOOLEAN, TEXT, TEXT, TIMESTAMPTZ, INTEGER) TO service_role;
 
-REVOKE ALL ON FUNCTION gameplay.update_mainline_play_pokemon (UUID, TEXT, INTEGER, TEXT, BOOLEAN, INTEGER, INTEGER, INTEGER, TEXT, INTEGER, INTEGER, TEXT, INTEGER[], INTEGER, BOOLEAN) FROM PUBLIC;
+REVOKE ALL ON FUNCTION gameplay.update_mainline_play_pokemon (UUID, TEXT, INTEGER, TEXT, BOOLEAN, INTEGER, INTEGER, INTEGER, TEXT, INTEGER, INTEGER, TEXT, INTEGER[], INTEGER, BOOLEAN, INTEGER) FROM PUBLIC;
 
-REVOKE ALL ON FUNCTION gameplay.update_mainline_play_pokemon (UUID, TEXT, INTEGER, TEXT, BOOLEAN, INTEGER, INTEGER, INTEGER, TEXT, INTEGER, INTEGER, TEXT, INTEGER[], INTEGER, BOOLEAN) FROM anon;
+REVOKE ALL ON FUNCTION gameplay.update_mainline_play_pokemon (UUID, TEXT, INTEGER, TEXT, BOOLEAN, INTEGER, INTEGER, INTEGER, TEXT, INTEGER, INTEGER, TEXT, INTEGER[], INTEGER, BOOLEAN, INTEGER) FROM anon;
 
-GRANT EXECUTE ON FUNCTION gameplay.update_mainline_play_pokemon (UUID, TEXT, INTEGER, TEXT, BOOLEAN, INTEGER, INTEGER, INTEGER, TEXT, INTEGER, INTEGER, TEXT, INTEGER[], INTEGER, BOOLEAN) TO service_role;
+GRANT EXECUTE ON FUNCTION gameplay.update_mainline_play_pokemon (UUID, TEXT, INTEGER, TEXT, BOOLEAN, INTEGER, INTEGER, INTEGER, TEXT, INTEGER, INTEGER, TEXT, INTEGER[], INTEGER, BOOLEAN, INTEGER) TO service_role;
 
 REVOKE ALL ON FUNCTION gameplay.move_mainline_play_pokemon (UUID, INTEGER) FROM PUBLIC;
 
@@ -7092,7 +7223,7 @@ REVOKE ALL ON FUNCTION gameplay.remove_mainline_play_pokemon (UUID, BOOLEAN) FRO
 
 GRANT EXECUTE ON FUNCTION gameplay.remove_mainline_play_pokemon (UUID, BOOLEAN) TO service_role;
 
-COMMENT ON FUNCTION gameplay.add_mainline_play_pokemon (UUID, INTEGER, INTEGER, INTEGER, INTEGER, TEXT, INTEGER, TEXT, BOOLEAN, INTEGER, INTEGER, INTEGER, TEXT, INTEGER, INTEGER, TEXT, INTEGER[], BOOLEAN, TEXT, TEXT, TIMESTAMPTZ) IS 'Adds a play Pokémon with optional current moves and optional Pokémon Added timeline event/ref. Runs as SECURITY INVOKER.';
+COMMENT ON FUNCTION gameplay.add_mainline_play_pokemon (UUID, INTEGER, INTEGER, INTEGER, INTEGER, TEXT, INTEGER, TEXT, BOOLEAN, INTEGER, INTEGER, INTEGER, TEXT, INTEGER, INTEGER, TEXT, INTEGER[], BOOLEAN, TEXT, TEXT, TIMESTAMPTZ, INTEGER) IS 'Adds a play Pokémon with optional current moves and optional Pokémon Added timeline event/ref. Runs as SECURITY INVOKER.';
 
 COMMENT ON FUNCTION gameplay.evolve_mainline_play_pokemon (UUID, INTEGER, INTEGER, INTEGER, TEXT, TEXT, TIMESTAMPTZ) IS 'Records an in-game evolution, updates current Pokémon identity, and writes from/to event refs for history and Collection. Runs as SECURITY INVOKER.';
 
@@ -7100,9 +7231,9 @@ COMMENT ON FUNCTION gameplay.change_mainline_play_pokemon_form (UUID, INTEGER, I
 
 COMMENT ON FUNCTION gameplay.retire_mainline_play_pokemon (UUID, BOOLEAN, TEXT, TEXT, TIMESTAMPTZ) IS 'Moves a play Pokémon to retired state and optionally writes a Pokémon Retired event/ref. Runs as SECURITY INVOKER.';
 
-COMMENT ON FUNCTION gameplay.replace_mainline_play_pokemon (UUID, INTEGER, INTEGER, INTEGER, INTEGER, TEXT, INTEGER, TEXT, BOOLEAN, INTEGER, INTEGER, INTEGER, TEXT, INTEGER, INTEGER, TEXT, INTEGER[], BOOLEAN, TEXT, TEXT, TIMESTAMPTZ) IS 'Replaces a current play Pokémon, inserts the replacement Pokémon, and optionally writes replaced/replacement event refs. Runs as SECURITY INVOKER.';
+COMMENT ON FUNCTION gameplay.replace_mainline_play_pokemon (UUID, INTEGER, INTEGER, INTEGER, INTEGER, TEXT, INTEGER, TEXT, BOOLEAN, INTEGER, INTEGER, INTEGER, TEXT, INTEGER, INTEGER, TEXT, INTEGER[], BOOLEAN, TEXT, TEXT, TIMESTAMPTZ, INTEGER) IS 'Replaces a current play Pokémon, inserts the replacement Pokémon, and optionally writes replaced/replacement event refs. Runs as SECURITY INVOKER.';
 
-COMMENT ON FUNCTION gameplay.update_mainline_play_pokemon (UUID, TEXT, INTEGER, TEXT, BOOLEAN, INTEGER, INTEGER, INTEGER, TEXT, INTEGER, INTEGER, TEXT, INTEGER[], INTEGER, BOOLEAN) IS 'Atomically saves a play Pokémon''s editable details (every field is written; an omitted value clears it) and replaces its current moves in slot order, at most four. A form driven by a held item follows a change of held item in the Play''s game. A details edit is not a History moment. Runs as SECURITY INVOKER.';
+COMMENT ON FUNCTION gameplay.update_mainline_play_pokemon (UUID, TEXT, INTEGER, TEXT, BOOLEAN, INTEGER, INTEGER, INTEGER, TEXT, INTEGER, INTEGER, TEXT, INTEGER[], INTEGER, BOOLEAN, INTEGER) IS 'Atomically saves a play Pokémon''s editable details (every field is written; an omitted value clears it) and replaces its current moves in slot order, at most four. A form driven by a held item follows a change of held item in the Play''s game. A details edit is not a History moment. Runs as SECURITY INVOKER.';
 
 COMMENT ON FUNCTION gameplay.move_mainline_play_pokemon (UUID, INTEGER) IS 'Atomically moves a team or reserve Pokémon to a roster slot (1 to 6 team, 7 to 12 reserve; the state follows the slot), swapping with the Pokémon already there. Refuses to leave the team empty. A move is not a History moment. Runs as SECURITY INVOKER.';
 
@@ -9167,7 +9298,10 @@ SELECT
     placed.roadmap_step_id,
     placed.step_location_id AS location_id,
     COALESCE(placed.step_game_id, own_milestones.game_id, placed.opponent_game_id) AS game_id,
-    ROW_NUMBER() OVER (PARTITION BY COALESCE(placed.own_milestone_id, placed.toward_milestone_id) ORDER BY placed.own_milestone_id IS NOT NULL,
+    -- A milestone and its battles share one version group, so dividing by it
+    -- changes no number, and lets a reader that names the version group read
+    -- that group's battles only instead of every game's.
+    ROW_NUMBER() OVER (PARTITION BY placed.version_group_id, COALESCE(placed.own_milestone_id, placed.toward_milestone_id) ORDER BY placed.own_milestone_id IS NOT NULL,
         placed.step_sort_order,
         placed.own_sort_order,
         placed.battle_id)::integer AS sort_order,
@@ -9333,7 +9467,10 @@ WHERE
             JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_story_battles.opponent_id
             LEFT JOIN reference.locations AS battle_locations ON battle_locations.id = mainline_story_battles.location_id
         WHERE
-            mainline_story_battles.milestone_id = mainline_milestones.id
+            -- Named so only this version group's battles are worked out for
+            -- each milestone, not every game's.
+            mainline_story_battles.version_group_id = mainline_milestones.version_group_id
+            AND mainline_story_battles.milestone_id = mainline_milestones.id
             AND (mainline_story_battles.game_id IS NULL
                 OR mainline_story_battles.game_id = mainline_plays.game_id)) AS opponent_refs ON TRUE
     LEFT JOIN LATERAL (
@@ -9388,6 +9525,8 @@ SELECT
     mainline_play_pokemon.ball_item_id,
     ball_items.name AS ball_item_name,
     mainline_play_pokemon.met_location_label,
+    mainline_play_pokemon.met_location_id,
+    met_locations.name AS met_location_name,
     mainline_play_pokemon.met_level,
     mainline_play_pokemon.personal_notes,
     mainline_play_pokemon.created_at,
@@ -9411,6 +9550,7 @@ FROM
     LEFT JOIN reference.pokemon_fixed_tera_types ON pokemon_fixed_tera_types.form_id = mainline_play_pokemon.form_id
     LEFT JOIN reference.tera_types AS fixed_tera_types ON fixed_tera_types.id = pokemon_fixed_tera_types.tera_type_id
     LEFT JOIN reference.items AS ball_items ON ball_items.id = mainline_play_pokemon.ball_item_id
+    LEFT JOIN reference.locations AS met_locations ON met_locations.id = mainline_play_pokemon.met_location_id
     LEFT JOIN LATERAL (
         SELECT
             jsonb_agg(
@@ -9425,7 +9565,7 @@ FROM
             mainline_play_pokemon_moves.play_pokemon_id = mainline_play_pokemon.id
 ) AS moves ON TRUE;
 
-COMMENT ON VIEW views.mainline_play_team_detail IS 'Pokémon team detail rows with display identity, move slots and the form''s fixed Tera Type, if any. Uses security_invoker.';
+COMMENT ON VIEW views.mainline_play_team_detail IS 'Pokémon team detail rows with display identity, move slots, the place it was met and the form''s fixed Tera Type, if any. Uses security_invoker.';
 
 -- ============================================================================
 -- Source: database/schema/06_views/01_views/007_mainline_play_timeline_detail.sql

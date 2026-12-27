@@ -651,6 +651,7 @@ export type Database = {
           is_shiny: boolean;
           level: number | null;
           met_level: number | null;
+          met_location_id: number | null;
           met_location_label: string | null;
           nature_id: number | null;
           nickname: string | null;
@@ -675,6 +676,7 @@ export type Database = {
           is_shiny?: boolean;
           level?: number | null;
           met_level?: number | null;
+          met_location_id?: number | null;
           met_location_label?: string | null;
           nature_id?: number | null;
           nickname?: string | null;
@@ -698,6 +700,7 @@ export type Database = {
           is_shiny?: boolean;
           level?: number | null;
           met_level?: number | null;
+          met_location_id?: number | null;
           met_location_label?: string | null;
           nature_id?: number | null;
           nickname?: string | null;
@@ -993,6 +996,7 @@ export type Database = {
           p_is_shiny?: boolean;
           p_level?: number;
           p_met_level?: number;
+          p_met_location_id?: number;
           p_met_location_label?: string;
           p_move_ids?: number[];
           p_nature_id?: number;
@@ -1150,6 +1154,7 @@ export type Database = {
           p_replacement_is_shiny?: boolean;
           p_replacement_level?: number;
           p_replacement_met_level?: number;
+          p_replacement_met_location_id?: number;
           p_replacement_met_location_label?: string;
           p_replacement_move_ids?: number[];
           p_replacement_nature_id?: number;
@@ -1219,6 +1224,7 @@ export type Database = {
           p_is_shiny?: boolean;
           p_level?: number;
           p_met_level?: number;
+          p_met_location_id?: number;
           p_met_location_label?: string;
           p_move_ids?: number[];
           p_nature_id?: number;
@@ -2303,6 +2309,43 @@ export type Database = {
           },
         ];
       };
+      item_version_group_effects: {
+        Row: {
+          created_at: string;
+          effect_summary: string;
+          item_id: number;
+          version_group_id: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          effect_summary: string;
+          item_id: number;
+          version_group_id: number;
+        };
+        Update: {
+          created_at?: string;
+          effect_summary?: string;
+          item_id?: number;
+          version_group_id?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "item_version_group_effects_item_id_fkey";
+            columns: ["item_id"];
+            isOneToOne: false;
+            referencedRelation: "items";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "item_version_group_effects_version_group_id_fkey";
+            columns: ["version_group_id"];
+            isOneToOne: false;
+            referencedRelation: "version_groups";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       items: {
         Row: {
           created_at: string;
@@ -2867,6 +2910,43 @@ export type Database = {
           },
           {
             foreignKeyName: "move_version_group_attributes_version_group_id_fkey";
+            columns: ["version_group_id"];
+            isOneToOne: false;
+            referencedRelation: "version_groups";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      move_version_group_effects: {
+        Row: {
+          created_at: string;
+          effect_summary: string;
+          move_id: number;
+          version_group_id: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          effect_summary: string;
+          move_id: number;
+          version_group_id: number;
+        };
+        Update: {
+          created_at?: string;
+          effect_summary?: string;
+          move_id?: number;
+          version_group_id?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "move_version_group_effects_move_id_fkey";
+            columns: ["move_id"];
+            isOneToOne: false;
+            referencedRelation: "moves";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "move_version_group_effects_version_group_id_fkey";
             columns: ["version_group_id"];
             isOneToOne: false;
             referencedRelation: "version_groups";
@@ -4821,6 +4901,48 @@ export type Database = {
           },
         ];
       };
+      mainline_encounter_unlocks: {
+        Row: {
+          created_at: string;
+          encounter_way_id: number | null;
+          id: number;
+          location_id: number | null;
+          minimum_level: number;
+          sort_order: number;
+          species_id: number | null;
+          version_group_id: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          encounter_way_id?: number | null;
+          id?: never;
+          location_id?: number | null;
+          minimum_level?: number;
+          sort_order: number;
+          species_id?: number | null;
+          version_group_id: number;
+        };
+        Update: {
+          created_at?: string;
+          encounter_way_id?: number | null;
+          id?: never;
+          location_id?: number | null;
+          minimum_level?: number;
+          sort_order?: number;
+          species_id?: number | null;
+          version_group_id?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "mainline_encounter_unlocks_step_fkey";
+            columns: ["version_group_id", "sort_order"];
+            isOneToOne: false;
+            referencedRelation: "mainline_roadmap_steps";
+            referencedColumns: ["version_group_id", "sort_order"];
+          },
+        ];
+      };
       mainline_milestone_decision_options: {
         Row: {
           created_at: string;
@@ -5834,7 +5956,9 @@ export type Database = {
           is_shiny: boolean;
           level: number | null;
           met_level: number | null;
+          met_location_id: number | null;
           met_location_label: string | null;
+          met_location_name: string | null;
           moves: NonNullable<Json>;
           national_number: number;
           nature_id: number | null;

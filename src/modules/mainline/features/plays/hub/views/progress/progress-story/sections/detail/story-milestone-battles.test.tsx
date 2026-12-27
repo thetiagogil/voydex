@@ -6,7 +6,10 @@ import type {
   StoryMatchupBattle,
   StoryMatchupBattleVersion,
 } from "../../data/story-matchups-model";
-import { StoryMilestoneBattles } from "./story-milestone-battles";
+import {
+  StoryBattleList,
+  StoryMilestoneBattles,
+} from "./story-milestone-battles";
 
 const reading = (state: MatchupState) =>
   ({ state }) as StoryMatchupBattle["reading"];
@@ -69,6 +72,22 @@ describe("StoryMilestoneBattles", () => {
 
     expect(html).not.toContain(" to ");
     expect(html).toContain("Strong");
+  });
+
+  it("puts who, their kind, the levels and the place on two lines, with one verdict", () => {
+    const html = renderToStaticMarkup(
+      <StoryBattleList
+        battles={[battle([], "strong")]}
+        getPlace={() => "Route 22"}
+        onSelect={() => {}}
+      />,
+    );
+
+    expect(html).toContain("Rival");
+    expect(html).toContain("Lv. 5");
+    expect(html).toContain("Route 22");
+    /* A phone draws the icon alone; the word is there once, to be read out. */
+    expect(html.match(/Strong/g)).toHaveLength(1);
   });
 
   it("beside the route keeps even one battle a short card: who, their kind and the verdict", () => {

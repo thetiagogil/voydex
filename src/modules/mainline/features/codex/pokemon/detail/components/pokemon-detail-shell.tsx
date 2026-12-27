@@ -1,21 +1,22 @@
-import { getPokemonDetailAbilitySlots } from "@/modules/mainline/features/codex/pokemon/detail/sections/abilities/pokemon-detail-abilities-model";
-import { PokemonDetailAbilitiesCard } from "@/modules/mainline/features/codex/pokemon/detail/sections/abilities/pokemon-detail-abilities-card";
+import { getPokemonDetailAbilitySlots } from "@/modules/mainline/features/codex/pokemon/detail/sections/details/pokemon-detail-abilities-model";
 import { PokemonDetailAvailabilityCard } from "@/modules/mainline/features/codex/pokemon/detail/sections/availability/pokemon-detail-availability-card";
 import { getPokemonDetailWhereToFindRows } from "@/modules/mainline/features/codex/pokemon/detail/sections/availability/pokemon-detail-availability-display";
 import { PokemonDetailEvolutionSection } from "@/modules/mainline/features/codex/pokemon/detail/sections/evolution/pokemon-detail-evolution-section";
 import { getVersionGroupFamilyIds } from "@/modules/reference/features/games/domain/version-groups";
 import { PokemonDetailHero } from "@/modules/mainline/features/codex/pokemon/detail/sections/hero/pokemon-detail-hero";
-import { PokemonDetailLaterSectionsNote } from "@/modules/mainline/features/codex/pokemon/detail/components/pokemon-detail-later-sections-note";
 import { PokemonDetailPokedexEntryCard } from "@/modules/mainline/features/codex/pokemon/detail/sections/hero/pokemon-detail-pokedex-entry-card";
 import {
   getPokemonDetailHeroEyebrow,
   getPokemonDetailHeroSentence,
 } from "@/modules/mainline/features/codex/pokemon/detail/sections/hero/pokemon-detail-hero-model";
 import { PokemonDetailLearnsetsCard } from "@/modules/mainline/features/codex/pokemon/detail/sections/learnsets/pokemon-detail-learnsets-card";
-import { PokemonDetailPokedexNumbersCard } from "@/modules/mainline/features/codex/pokemon/detail/sections/pokedex-numbers/pokemon-detail-pokedex-numbers-card";
-import { getPokemonDetailPokedexNumbers } from "@/modules/mainline/features/codex/pokemon/detail/sections/pokedex-numbers/pokemon-detail-pokedex-numbers-model";
 import { PokemonDetailSectionBar } from "@/modules/mainline/features/codex/pokemon/detail/components/pokemon-detail-section-bar";
 import { PokemonDetailTrail } from "@/modules/mainline/features/codex/pokemon/detail/components/pokemon-detail-trail";
+import { getPokemonDetailDexNumbers } from "@/modules/mainline/features/codex/pokemon/detail/sections/details/pokemon-detail-dex-numbers";
+import {
+  PokemonDetailDetailsCard,
+  type PokemonDetailAbsence,
+} from "@/modules/mainline/features/codex/pokemon/detail/sections/details/pokemon-detail-details-card";
 import { PokemonDetailStatsCard } from "@/modules/mainline/features/codex/pokemon/detail/sections/stats/pokemon-detail-stats-card";
 import { getPokemonDetailStats } from "@/modules/mainline/features/codex/pokemon/detail/sections/stats/pokemon-detail-stats-model";
 import { getFormFemaleRatioEighths } from "@/modules/mainline/features/codex/pokemon/detail/utils/pokemon-detail-gender-ratio";
@@ -25,10 +26,6 @@ import {
   toPokemonDetailTraining,
   type PokemonDetailTraining,
 } from "@/modules/mainline/features/codex/pokemon/detail/utils/pokemon-detail-training";
-import {
-  PokemonDetailBreedingCard,
-  PokemonDetailTrainingCard,
-} from "@/modules/mainline/features/codex/pokemon/detail/sections/training/pokemon-detail-training-card";
 import { PokemonDetailTypeMatchupsCard } from "@/modules/mainline/features/codex/pokemon/detail/sections/type-matchups/pokemon-detail-type-matchups-card";
 import {
   getPokemonDetailDefendingTypes,
@@ -145,7 +142,8 @@ const OPEN_ROWS_STORAGE_KEY = "voydex:codex-entry-rows";
 /*
  * The Codex Pokémon entry, read by generation: the head and the hero on the
  * page's band, then quiet section cards, one a row but the two short ones,
- * with the learnset (the one section read per game) last before your Plays. Lively comes from the Pokémon's art and type colour only.
+ * with the learnset (the one section read per game) and your Plays last. Lively comes from
+ * the Pokémon's art and type colour only.
  */
 export const PokemonDetailShell = ({
   data,
@@ -176,11 +174,8 @@ export const PokemonDetailShell = ({
         }),
       })
     : [];
-  const pokedexNumbers = getPokemonDetailPokedexNumbers({
-    scopedPokedexEntries: scope.generationPokedexEntries,
-  });
   const formSlug = form && !form.form.is_default ? form.form.slug : null;
-  /* Your Plays with this Pokémon, the entry's last section. */
+  /* Your Plays with this Pokémon. */
   const inYourPlays = (
     <div id="in-your-plays">
       <CodexInYourPlays formSlug={formSlug} speciesSlug={data.species.slug} />
@@ -197,74 +192,17 @@ export const PokemonDetailShell = ({
       generationOptions.find((option) => option.label === numeral)?.href ?? null
     );
   };
-  const abilitiesNote = getPokemonDetailMechanicNote(
-    getGameMechanicAbsence(scope.mechanics, gameMechanics.abilities),
-    "abilities",
-    getVersionGroupShortName(activeVersionGroup.name),
-  );
-  const trainingNote = getFormTrainingNote(data, scope);
-  const breedingNote = getPokemonDetailMechanicNote(
-    getGameMechanicAbsence(scope.mechanics, gameMechanics.breeding),
-    "breeding",
-    getVersionGroupShortName(activeVersionGroup.name),
-  );
-
-  const trainingFacts = getFormTraining(data, scope);
-  const breedingHasGender = supportsGameMechanic(
-    scope.mechanics,
-    gameMechanics.pokemonGender,
-  );
-  /*
-   * A phone leaves out a row that would only say the game doesn't have it:
-   * training a form has no facts for yet, breeding in a game without eggs
-   * or gender. One line after the cards says so.
-   */
-  const trainingLater = trainingFacts ? null : trainingNote;
-  const breedingLater = breedingHasGender ? null : breedingNote;
-
-  const abilities = (
-    <PokemonDetailAbilitiesCard
-      key="abilities"
-      layout={layout}
-      abilitySlots={abilitySlots}
-      note={abilitiesNote}
-      noteHref={getGenerationHref(abilitiesNote?.arrivesIn ?? null)}
-    />
-  );
-  const training = (
-    <PokemonDetailTrainingCard
-      key="training"
-      layout={layout}
-      note={trainingNote}
-      noteHref={getGenerationHref(trainingNote?.arrivesIn ?? null)}
-      training={trainingFacts}
-    />
-  );
-  const breeding = (
-    <PokemonDetailBreedingCard
-      key="breeding"
-      layout={layout}
-      eggCycles={data.species.egg_cycles}
-      eggGroups={getFormEggGroups(data, scope)}
-      femaleRatioEighths={getFormFemaleRatioEighths(
-        form?.form.gender ?? null,
-        data.species.female_ratio_eighths,
-      )}
-      hasGender={breedingHasGender}
-      note={breedingNote}
-      noteHref={getGenerationHref(breedingNote?.arrivesIn ?? null)}
-    />
-  );
+  const toAbsence = (
+    note: PokemonDetailMechanicNote | null,
+  ): PokemonDetailAbsence | null =>
+    note ? { href: getGenerationHref(note.arrivesIn), note } : null;
+  const gameName = getVersionGroupShortName(activeVersionGroup.name);
   const statsCard = stats.length ? (
     <PokemonDetailStatsCard
       key="stats"
       layout={layout}
       generationName={generation.generation.name}
-      gameName={
-        scope.statsDifferByGame
-          ? getVersionGroupShortName(activeVersionGroup.name)
-          : undefined
-      }
+      gameName={scope.statsDifferByGame ? gameName : undefined}
       stats={stats}
     />
   ) : null;
@@ -294,13 +232,47 @@ export const PokemonDetailShell = ({
       family={data.evolutionFamily}
     />
   );
-  const pokedexNumbersCard = pokedexNumbers.length ? (
-    <PokemonDetailPokedexNumbersCard
-      key="pokedex-numbers"
+  const details = (
+    <PokemonDetailDetailsCard
+      key="details"
       layout={layout}
-      numbers={pokedexNumbers}
+      abilities={abilitySlots}
+      abilitiesAbsence={toAbsence(
+        getPokemonDetailMechanicNote(
+          getGameMechanicAbsence(scope.mechanics, gameMechanics.abilities),
+          "abilities",
+          gameName,
+        ),
+      )}
+      breeding={{
+        eggCycles: data.species.egg_cycles,
+        eggGroups: getFormEggGroups(data, scope),
+        femaleRatioEighths: getFormFemaleRatioEighths(
+          form?.form.gender ?? null,
+          data.species.female_ratio_eighths,
+        ),
+        hasGender: supportsGameMechanic(
+          scope.mechanics,
+          gameMechanics.pokemonGender,
+        ),
+      }}
+      breedingAbsence={toAbsence(
+        getPokemonDetailMechanicNote(
+          getGameMechanicAbsence(scope.mechanics, gameMechanics.breeding),
+          "breeding",
+          gameName,
+        ),
+      )}
+      dexNumbers={getPokemonDetailDexNumbers({
+        pokedexEntries: scope.generationPokedexEntries,
+        versionGroups: scope.versionGroups.map(
+          ({ versionGroup }) => versionGroup,
+        ),
+      })}
+      training={getFormTraining(data, scope)}
+      trainingAbsence={toAbsence(getFormTrainingNote(data, scope))}
     />
-  ) : null;
+  );
   const whereToFind = (
     <PokemonDetailAvailabilityCard
       key="where-to-find"
@@ -332,6 +304,7 @@ export const PokemonDetailShell = ({
           label: getVersionGroupShortName(versionGroup.versionGroup.name),
           learnsets,
           slug: versionGroup.versionGroup.slug,
+          versionGroupId: versionGroup.versionGroup.id,
         }),
       )}
       initialSlug={activeVersionGroup.slug}
@@ -341,16 +314,6 @@ export const PokemonDetailShell = ({
     />
   );
 
-  /* A phone's line after its cards for the sections this game doesn't have. */
-  const laterNote = (notes: PokemonDetailMechanicNote[]) =>
-    notes.length ? (
-      <PokemonDetailLaterSectionsNote
-        sections={notes.map((note) => ({
-          href: getGenerationHref(note.arrivesIn),
-          note,
-        }))}
-      />
-    ) : undefined;
   const pokedexEntries = selectPokemonDetailPokedexTexts({
     defaultFormId:
       data.forms.find((item) => item.form.is_default)?.form.id ??
@@ -424,7 +387,7 @@ export const PokemonDetailShell = ({
          * more than a screen can: its sections are a list of cards, each
          * saying its answer in a line and opening in place. What you need
          * mid game leads (where to find it, how it evolves, what hits it,
-         * its abilities and its moves), then the facts you rarely need.
+         * its abilities and facts, and its moves), then its stats.
          * Where to find opens the first time, and the entry remembers the
          * rows you keep open from one Pokémon to the next.
          */
@@ -432,21 +395,13 @@ export const PokemonDetailShell = ({
           <DetailSectionRows
             defaultOpen={["where-to-find"]}
             storageKey={OPEN_ROWS_STORAGE_KEY}
-            note={laterNote(
-              [abilitiesNote, trainingLater, breedingLater].filter(
-                (note): note is PokemonDetailMechanicNote => note !== null,
-              ),
-            )}
           >
             {whereToFind}
             {evolution}
             {typeMatchups}
-            {abilitiesNote ? null : abilities}
+            {details}
             {learnset}
             {statsCard}
-            {trainingLater ? null : training}
-            {breedingLater ? null : breeding}
-            {pokedexNumbersCard}
             <PokemonDetailPokedexEntryCard
               entries={pokedexEntries}
               sentence={heroSentence}
@@ -456,29 +411,19 @@ export const PokemonDetailShell = ({
         </div>
       ) : (
         /*
-         * Below the band, abilities, training and breeding in one row on wide
-         * screens, then stats beside the type chart from `lg`. Each keeps its place in every game, saying
-         * quietly what a game doesn't have. Then each section across the page, the learnset last
-         * of the reference, and your own Plays at the very end.
+         * What you compare first, stats beside the type chart from `lg`, then
+         * one section a row: the facts that fit in a line each, how it
+         * evolves, where it is and what it learns. Your own Plays are last,
+         * a jump away from the button beside the name.
          */
         <div className="mt-8 flex flex-col gap-6 sm:mt-10">
-          <div
-            /* Three equal cards from 1280px; Abilities on its own row before. */
-            className="grid gap-6 *:h-full md:grid-cols-2 xl:grid-cols-3"
-          >
-            <div className="min-w-0 md:col-span-2 xl:col-span-1">
-              {abilities}
-            </div>
-            {training}
-            {breeding}
-          </div>
           <div className="grid items-stretch gap-6 *:h-full lg:grid-cols-2">
             {statsCard}
             {typeMatchups}
           </div>
 
+          {details}
           {evolution}
-          {pokedexNumbersCard}
           {whereToFind}
           {learnset}
           {inYourPlays}

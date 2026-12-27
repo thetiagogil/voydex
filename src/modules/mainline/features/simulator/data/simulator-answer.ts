@@ -1,5 +1,9 @@
-import { estimateLimits } from "@/modules/mainline/public-simulator-sources";
+import {
+  estimateLimits,
+  type StoryFight,
+} from "@/modules/mainline/public-simulator-sources";
 import type { BattleEstimator } from "@/modules/reference/features/battle-estimate/domain/battle-estimator";
+import type { BattleGame } from "@/modules/reference/features/battle-estimate/types";
 import type { Steps } from "@/shared/utils/steps";
 
 import {
@@ -23,6 +27,31 @@ export type SimulatorAnswer = {
  */
 export const keepsItsOrder = (fighters: readonly SimulatorFighter[]) =>
   fighters.some((fighter) => fighter.side.picker !== "player");
+
+const getTheirsPick = (theirs: readonly SimulatorFighter[]) =>
+  keepsItsOrder(theirs) ? "order" : "best";
+
+/* The battle the answer came from, to watch it turn by turn. */
+export const toSimulatorFight = (
+  { fighters, team: chance }: SimulatorAnswer & { fighters: SimulatorFighters },
+  game: BattleGame,
+): StoryFight => {
+  const toSide = (side: readonly SimulatorFighter[]) =>
+    side.map((fighter) => ({
+      imageUrl: fighter.form.imageUrl,
+      side: fighter.side,
+    }));
+  const yours = toSide(fighters.yours);
+
+  return {
+    chance,
+    game,
+    team: yours,
+    theirs: toSide(fighters.theirs),
+    theirsPick: getTheirsPick(fighters.theirs),
+    yours,
+  };
+};
 
 /*
  * The answer a fight at a time, so the page stays responsive. Null while a
@@ -56,8 +85,8 @@ export function* simulatorAnswerSteps(
       : estimator.team(
           yours.map((fighter) => fighter.side),
           theirs.map((fighter) => fighter.side),
-          { theirsPick: keepsItsOrder(theirs) ? "order" : "best" },
-        );
+          { theirsPick: getTheirsPick(theirs) },
+        ).chance;
 
   return { duels, team };
 }

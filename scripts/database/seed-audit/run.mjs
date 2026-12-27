@@ -52,11 +52,15 @@ import {
   assertGameRows,
   assertVersionGroupRows,
 } from "./rules/games.mjs";
-import { assertItemRows } from "./rules/items.mjs";
+import {
+  assertItemRows,
+  assertItemVersionGroupEffectRows,
+} from "./rules/items.mjs";
 import { assertLocationRows } from "./rules/locations.mjs";
 import {
   assertBattleMoveSourceRows,
   assertMoveAttributeRows,
+  assertMoveVersionGroupEffectRows,
   assertMoveRows,
   assertTypeMatchupRows,
 } from "./rules/mechanics.mjs";
@@ -218,12 +222,14 @@ export function runSeedAudit() {
     assertAbilityAttributeRows(context, tableRows);
     assertPokemonIdentityRows(context, tableRows);
     assertItemRows(context, tableRows);
+    assertItemVersionGroupEffectRows(context, tableRows);
     assertNoSourceNotesColumns(context, tableRows);
     assertItemAvailabilityRows(context, tableRows);
     assertMoveRows(context, tableRows);
     assertMoveAvailabilityRows(context, tableRows);
     assertMoveMachineRows(context, tableRows);
     assertMoveAttributeRows(context, tableRows);
+    assertMoveVersionGroupEffectRows(context, tableRows);
     assertBattleMoveSourceRows(context, tableRows);
     assertPokemonEvolutionEdgeRows(context, tableRows);
     assertPokemonAvailabilityRows(context, tableRows);

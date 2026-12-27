@@ -1,5 +1,6 @@
 "use client";
 
+import { tourTarget } from "@/config/tour";
 import {
   PhoneBarTools,
   PhoneBarButton,
@@ -37,12 +38,14 @@ export const LibraryNewButton = (
           label={isRule ? "New rule" : "New tag"}
           icon={appIcons.actions.create}
           onClick={() => setIsOpen(true)}
+          {...tourTarget("library-new")}
         />
       </PhoneBarTools>
       <Button
         type="button"
         className="max-md:hidden"
         onClick={() => setIsOpen(true)}
+        {...tourTarget("library-new")}
       >
         <AppIcon icon={appIcons.actions.create} inline="start" />
         {isRule ? "New rule" : "New tag"}
