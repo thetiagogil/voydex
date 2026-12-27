@@ -148,7 +148,8 @@ colour only.
   that group's expansions. Games that read the same share a row. A row lists
   its first eight places, two across, with "Show all N places" (nine show
   whole). A way keeps only the game's own note, never a general description,
-  and a wild encounter is left to its places. The games without the Pokémon
+  and a wild encounter is left to its places. Each way met at a place has its
+  icon before its words (`getWayIcon`). The games without the Pokémon
   are one last line, "Not in Sword or Shield" (once the generation records it
   somewhere, so a data gap never reads as the game lacking it). When only an
   expansion has it, its games stay over it with "Not in the base game".
