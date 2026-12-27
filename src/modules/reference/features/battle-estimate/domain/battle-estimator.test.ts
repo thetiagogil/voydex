@@ -997,6 +997,19 @@ describe("createBattleEstimator", () => {
     expect(mirror).toBeLessThan(0.75);
     expect(swapped).toBeGreaterThan(0.8);
     expect(swapped).toBeLessThan(1.2);
+
+    /* A battle to watch goes the way its chance says. */
+    const seeds = Array.from({ length: 60 }, (_, seed) => seed);
+    const watched =
+      seeds.reduce(
+        (total, seed) =>
+          total + estimator.replayTeam(six, turned, seed, bothPick).score,
+        0,
+      ) / seeds.length;
+
+    expect(
+      Math.abs(watched - estimator.team(six, turned, bothPick).chance),
+    ).toBeLessThan(0.25);
   });
 });
 

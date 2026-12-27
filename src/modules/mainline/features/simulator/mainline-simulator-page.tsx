@@ -227,7 +227,7 @@ export const MainlineSimulatorPage = ({
         />
       </PageBand>
 
-      <SimulatorVerdictSection state={answer} />
+      <SimulatorVerdictSection game={rules.game} state={answer} />
 
       <div className="relative grid gap-y-3 lg:grid-cols-2 lg:gap-x-14">
         {renderSide("yours")}

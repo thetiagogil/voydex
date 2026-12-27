@@ -116,7 +116,7 @@ type TeamAnswer = { chance: number; fainted: number; usesStatus: boolean };
  * its order, as the games' trainers do, and a player picks the best against
  * what it faces, so two teams of players meet on even terms.
  */
-type NextPick = "best" | "order";
+export type NextPick = "best" | "order";
 
 /* It clearly wins more often, or at least as often without costing more Pokémon. */
 const isBetterTeam = (one: TeamAnswer, other: TeamAnswer) =>

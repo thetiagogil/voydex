@@ -27,6 +27,8 @@ estimate Story uses.
   one bar, who should win in words, and why in a sentence or two (who on your
   team does the most, and which of theirs nobody of yours beats one on one).
   Chances are to the nearest 5% and never a sure thing.
+- **Watch the battle** opens Story's turn-by-turn view of the same fight, the
+  whole battle or any two one on one, with new luck each time.
 - **More details** stay folded under one button in the middle, below the two
   teams: every pair one on one from full HP, and each thing a team leaves open
   with the value the battle takes for it and whose it is. What isn't set is

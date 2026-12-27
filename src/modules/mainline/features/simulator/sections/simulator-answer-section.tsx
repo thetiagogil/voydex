@@ -1,5 +1,7 @@
 "use client";
 
+import { useMemo } from "react";
+
 import { tourTarget } from "@/config/tour";
 import type { SimulatorAnswerState } from "@/modules/mainline/features/simulator/client/use-simulator-answer";
 import {
@@ -8,6 +10,7 @@ import {
   describeReason,
   formatChance,
   getChanceTone,
+  toSimulatorFight,
 } from "@/modules/mainline/features/simulator/data/simulator-answer";
 import type { SimulatorFighter } from "@/modules/mainline/features/simulator/data/simulator-battle";
 import {
@@ -15,6 +18,8 @@ import {
   sideTitles,
 } from "@/modules/mainline/features/simulator/data/simulator-sides";
 import type { SimulatorSideKey } from "@/modules/mainline/features/simulator/types";
+import { StoryBattleReplay } from "@/modules/mainline/public-simulator-sources";
+import type { BattleGame } from "@/modules/reference/features/battle-estimate/types";
 import { PokemonAvatar } from "@/modules/reference/features/pokemon/components/pokemon-avatar";
 import { TextLink } from "@/shared/components/actions/text-link";
 import { DetailSectionCard } from "@/shared/components/surfaces/detail-section-card";
@@ -80,13 +85,20 @@ const VerdictEnd = ({
  * Who wins, first on the page so it stays in view as you build: one bar
  * pulled between the two teams' colours with each one's chance at its end,
  * the answer in words, and why. A change to the setup keeps the last
- * answer, faded, until the new one is in.
+ * answer, faded, until the new one is in. The battle itself opens from here,
+ * turn by turn, as in Story.
  */
 export const SimulatorVerdictSection = ({
+  game,
   state: { answer, retry, status },
 }: {
+  game: BattleGame;
   state: SimulatorAnswerState;
 }) => {
+  const fight = useMemo(
+    () => answer && toSimulatorFight(answer, game),
+    [answer, game],
+  );
   const isWorking = status === "working";
   const reason = answer
     ? describeReason(answer, {
@@ -164,8 +176,18 @@ export const SimulatorVerdictSection = ({
                   "Put at least one Pokémon on each side to find out."
                 )}
               </p>
-              {reason ? (
-                <p className="text-ink-2 copy-note col-span-3">{reason}</p>
+              {fight ? (
+                <div className="col-span-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
+                  {reason ? (
+                    <p className="text-ink-2 copy-note">{reason}</p>
+                  ) : null}
+                  <StoryBattleReplay
+                    className="shrink-0 sm:ml-auto"
+                    fight={fight}
+                    opponentName={sideTitles.theirs}
+                    title="Your team against theirs"
+                  />
+                </div>
               ) : null}
             </div>
           )}

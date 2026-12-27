@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
+import type { BattleGame } from "@/modules/reference/features/battle-estimate/types";
 import { runSteps } from "@/shared/utils/steps";
 
 import {
@@ -10,6 +11,7 @@ import {
   getAssumedRows,
   getChanceTone,
   simulatorAnswerSteps,
+  toSimulatorFight,
 } from "./simulator-answer";
 import type { SimulatorFighter } from "./simulator-battle";
 
@@ -86,6 +88,32 @@ describe("simulatorAnswerSteps", () => {
         ),
       ),
     ).toBeNull();
+  });
+});
+
+describe("toSimulatorFight", () => {
+  it("is the battle the answer came from, in the order they come out", () => {
+    const pictured = (name: string) => ({
+      ...fighter(name),
+      form: { imageUrl: `${name}.png` } as SimulatorFighter["form"],
+    });
+    const game = { generation: 9 } as BattleGame;
+    const fight = toSimulatorFight(
+      {
+        duels: [[0.5], [0.7]],
+        fighters: {
+          theirs: [pictured("c")],
+          yours: [pictured("a"), pictured("b")],
+        },
+        team: 0.6,
+      },
+      game,
+    );
+
+    expect(fight).toMatchObject({ chance: 0.6, game, theirsPick: "best" });
+    expect(fight.team.map((one) => one.imageUrl)).toEqual(["a.png", "b.png"]);
+    expect(fight.yours).toEqual(fight.team);
+    expect(fight.theirs.map((one) => one.imageUrl)).toEqual(["c.png"]);
   });
 });
 

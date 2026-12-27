@@ -78,7 +78,9 @@ export const useBattleReplay = (fight: StoryFight | null) => {
       play: (luck: number) => {
         const { log, score } = pick
           ? estimator.replayDuel(yourSides[0], theirSides[0], luck)
-          : estimator.replayTeam(yourSides, theirSides, luck);
+          : estimator.replayTeam(yourSides, theirSides, luck, {
+              theirsPick: fight.theirsPick,
+            });
 
         return { score, steps: getReplaySteps(log, yourSides, theirSides) };
       },

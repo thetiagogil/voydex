@@ -1,7 +1,7 @@
 /*
  * What the Simulator, a Mainline feature of its own, takes from Plays and
- * Plans: how Story reads an opponent and calls a win chance, and the
- * Planner's games, Pokémon and build choices.
+ * Plans: how Story reads an opponent, calls a win chance and shows a battle
+ * turn by turn, and the Planner's games, Pokémon and build choices.
  */
 export { middlingStats } from "@/modules/mainline/features/plays/hub/data/team-battlers";
 export {
@@ -13,10 +13,12 @@ export {
   estimateLimits,
   getTheirPicker,
 } from "@/modules/mainline/features/plays/hub/views/progress/progress-story/data/story-battle-estimate";
+export type { StoryFight } from "@/modules/mainline/features/plays/hub/views/progress/progress-story/data/story-battle-reading";
 export {
   battleKinds,
   getStoryChoiceKey,
 } from "@/modules/mainline/features/plays/hub/views/progress/progress-story/data/story-matchups-model";
+export { StoryBattleReplay } from "@/modules/mainline/features/plays/hub/views/progress/progress-story/sections/battles/story-battle-replay";
 export { withZMoveNames } from "@/modules/mainline/features/plays/hub/views/progress/progress-story/data/story-opponent-z-moves";
 export {
   usePlanMemberOptions,
