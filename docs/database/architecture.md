@@ -126,6 +126,16 @@ three places:
   Leaving the page before it lands asks first in desktop and Android
   browsers; an iPhone can't be asked, and closing the tab that leads loses
   another tab's unwritten saves.
+- **Each write keeps the database's files as they were at one moment**
+  (`file-writes.ts`): it lists the files, reads the changed ones and hands
+  them to IndexedDB with no wait in between, as one change that is kept whole
+  or not at all. PGlite's own write waits for IndexedDB between listing and
+  reading while the database works on, so a reload during a game download
+  left files of two moments and the device never opened again. Writes nobody
+  waits for are at least 100 ms apart (`spaceWrites`), because each one lists
+  every file. `e2e/app/reload-while-downloading.spec.ts` reloads during the
+  download in a browser that keeps its data on disk, the only kind that
+  showed it.
 - `/device-check` starts it with Sword / Shield and times start, install and
   saves, for the phone test.
 
@@ -331,8 +341,10 @@ file in the browser; no page reads a database for game data it only shows.
   no page or file shows the not-found page, and a game's or an
   expansion's old address moves on to its base group with a client-side
   redirect (no 404 or 308 status from the server).
-- `npm run dev` warns when the files are missing (`scripts/codex/check-codex-data.mjs`):
-  without them every Codex page is not found.
+- `npm run dev` warns when these files or the game data files are missing, or
+  when the game data was built for an older schema
+  (`scripts/codex/check-codex-data.mjs`): a device refuses that data, so a new
+  one can't open and one in use keeps saying its game data is out of date.
 - `architecture:check` keeps Codex pages and routes off any database client
   and keeps the Codex's `server/` readers out of the app: only the build
   runs them.

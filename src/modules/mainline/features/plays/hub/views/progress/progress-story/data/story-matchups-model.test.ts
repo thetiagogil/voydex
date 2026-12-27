@@ -1851,6 +1851,34 @@ describe("buildPlayStoryMatchups", () => {
   });
 });
 
+describe("buildStoryMatchupsModel with a team of its own in each battle", () => {
+  const asked: number[] = [];
+  const battles = buildStoryMatchupsModel({
+    chosenChoiceKeys: new Set(),
+    generationOrder: 9,
+    mechanics: noMechanics,
+    members: ({ battleId }) => {
+      asked.push(battleId);
+
+      return battleId === 1001 ? [] : [grassMember];
+    },
+    opponentGameIdById: new Map(),
+    orderedMilestones: [
+      milestone(1, [{ id: 1, name: "Brock", role: "gym-leader", typeId: 13 }]),
+      milestone(2, [{ id: 2, name: "Misty", role: "gym-leader", typeId: 11 }]),
+    ],
+    partyRows: [],
+    playGameId: 1,
+    snapshotsByMilestoneId: new Map(),
+    types,
+  }).chapters.flatMap((chapter) => chapter.battles);
+
+  it("asks for the team battle by battle", () => {
+    expect(asked).toEqual([1001, 2002]);
+    expect(battles.map((battle) => battle.members.length)).toEqual([0, 1]);
+  });
+});
+
 describe("buildStoryMatchupsModel telling people from Pokémon", () => {
   const lone = (
     opponentId: number,
@@ -1957,10 +1985,11 @@ describe("buildStoryMatchupsModel in Legends: Z-A", () => {
       return 1;
     },
     replayDuel: () => ({ log: [], score: 1 }),
+    replayTeam: () => ({ log: [], score: 1 }),
     team: (_yours: BattleSide[], theirs: BattleSide[]) => {
       faced.push(...theirs.map((side) => side.pokemon.label));
 
-      return 1;
+      return { chance: 1, fainted: 0 };
     },
   } as BattleEstimator;
   const lone = (opponentId: number, name: string): StoryOpponentPartyRow => ({
@@ -2050,6 +2079,12 @@ describe("buildStoryMatchupsModel in Legends: Z-A", () => {
     snapshotsByMilestoneId: new Map(),
     types,
   }).chapters.flatMap((chapter) => chapter.battles);
+
+  it("shows no accuracy for their moves, which Legends: Z-A doesn't have", () => {
+    expect(battles[2].party?.pokemon[0]?.moves).toMatchObject([
+      { name: "Power Gem", power: 80, showsAccuracy: false },
+    ]);
+  });
 
   it("plays a trainer battle out with the estimate", () => {
     expect(faced).toContain("Golem");

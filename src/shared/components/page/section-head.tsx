@@ -17,6 +17,8 @@ export type SectionHeadProps = {
    * what the section is read at. Hidden on narrow screens.
    */
   aside?: ReactNode;
+  /* Keep the aside on narrow screens, where nothing else says it. */
+  asideStays?: boolean;
   /* An id for the aside, so a section can say it as its description. */
   asideId?: string;
   className?: string;
@@ -47,6 +49,7 @@ export const SectionHead = ({
   action,
   aside,
   asideId,
+  asideStays = false,
   className,
   description,
   headingLevel = 2,
@@ -97,7 +100,10 @@ export const SectionHead = ({
             {aside ? (
               <span
                 id={asideId}
-                className="text-ink-3 copy-note max-[559px]:hidden"
+                className={cn(
+                  "text-ink-3 copy-note",
+                  !asideStays && "max-[559px]:hidden",
+                )}
               >
                 {aside}
               </span>

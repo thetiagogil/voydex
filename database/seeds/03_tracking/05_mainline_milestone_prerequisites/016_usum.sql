@@ -63,8 +63,8 @@ INSERT INTO tracking.mainline_milestone_prerequisites (
   (160022, 160020, 16, 1, 1, NULL),
   -- Solgaleo or Lunala opens after Pokémon League
   (160024, 160020, 16, 4, 1, NULL),
-  -- Necrozma opens after Pokémon League
-  (160025, 160020, 16, 4, 1, NULL),
+  -- Necrozma opens after Hapu's Grand Trial
+  (160025, 160014, 16, 4, 1, NULL),
   -- Tapu Koko opens after Pokémon League
   (160026, 160020, 16, 4, 1, NULL),
   -- Tapu Lele opens after Pokémon League

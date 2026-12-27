@@ -6,11 +6,7 @@ import {
   TipRows,
   type TipTone,
 } from "@/shared/components/tips/tip-parts";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/shared/components/ui/tooltip";
+import { ExplanatoryTip } from "@/shared/components/tips/explanatory-tip";
 
 import type {
   MatchupState,
@@ -48,20 +44,12 @@ export const RoleCell = ({
   name: string;
   role: MatchupState;
 }) => (
-  <Tooltip>
-    <TooltipTrigger
-      render={
-        <span
-          tabIndex={0}
-          className="focus-ring inline-flex cursor-help rounded-xs"
-        />
-      }
-    >
-      <MatchupStateLabel state={role}>
-        {matchupStates[role].role}
-      </MatchupStateLabel>
-    </TooltipTrigger>
-    <TooltipContent variant="card">
+  <ExplanatoryTip
+    nativeButton={false}
+    trigger={
+      <span className="focus-ring relative inline-flex cursor-help rounded-xs max-md:after:absolute max-md:after:-inset-3.5" />
+    }
+    content={
       <TipCard tone={roleTones[role]} width="lg">
         <TipHead name={matchupStates[role].role} sub={getRoleLine(duels)} />
         <TipBody>
@@ -90,6 +78,11 @@ export const RoleCell = ({
           </TipRows>
         </TipBody>
       </TipCard>
-    </TooltipContent>
-  </Tooltip>
+    }
+  >
+    <MatchupStateLabel state={role}>
+      {/* A phone keeps the icon alone: its tip says the word and why. */}
+      <span className="max-md:sr-only">{matchupStates[role].role}</span>
+    </MatchupStateLabel>
+  </ExplanatoryTip>
 );

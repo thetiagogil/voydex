@@ -44,6 +44,7 @@ const createStats = (values: number[]): PokemonDetailStat[] => {
     key: "base_hp",
     label: names[index],
     name: names[index],
+    short: names[index],
     value,
   }));
 };

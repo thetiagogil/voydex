@@ -286,4 +286,22 @@ describe("Legends: Arceus rules", () => {
       ),
     ).toBeGreaterThan(0.9);
   });
+
+  it("shows a double weakness as 2.5×, the damage it does there", () => {
+    const { log } = createBattleEstimator(game).replayDuel(
+      {
+        picker: "player",
+        pokemon: pokemon({ moves: [move("Ice Beam", { typeSlug: "ice" })] }),
+      },
+      {
+        picker: "smart-trainer",
+        pokemon: pokemon({ types: ["dragon", "ground"] }),
+      },
+      1,
+    );
+
+    expect(
+      log.find((event) => event.kind === "move" && event.side === "your"),
+    ).toMatchObject({ multiplier: 2.5 });
+  });
 });

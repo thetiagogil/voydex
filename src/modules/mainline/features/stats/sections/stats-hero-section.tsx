@@ -1,5 +1,6 @@
 import { Fragment, type CSSProperties } from "react";
 
+import { tourTarget } from "@/config/tour";
 import { StatsCoverRow } from "@/modules/mainline/features/stats/components/stats-cover-row";
 import {
   getTrainerTitleReason,
@@ -230,7 +231,10 @@ export const StatsHeroSection = ({
             />
           </div>
         </div>
-        <div className="grid grid-cols-2 gap-2 sm:gap-3 xl:grid-cols-4">
+        <div
+          className="grid grid-cols-2 gap-2 sm:gap-3 xl:grid-cols-4"
+          {...tourTarget("statistics")}
+        >
           <StatTile
             ground="band"
             size="lg"

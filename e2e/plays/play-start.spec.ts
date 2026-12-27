@@ -42,13 +42,13 @@ test.describe("Starting a Play", () => {
 
     /* The partner is on the team and the next objective is ready to record. */
     await expect(
-      team(page).getByRole("link", { name: /^Charmander/ }),
+      team(page).getByRole("button", { name: /^Charmander/ }),
     ).toBeVisible(forTheAnswer);
     await expect(
       objective.getByRole("button", { name: "Record Receive Pokédex" }),
     ).toBeVisible();
     await expect(partners(page)).toHaveCount(0);
-    await expect(startHere(page).getByRole("link")).toHaveText([
+    await expect(startHere(page).getByRole("listitem")).toHaveText([
       /Add a Pokémon/,
       /Mark your Pokédex/,
       /Already further in\?/,
@@ -109,7 +109,7 @@ test.describe("Starting a Play", () => {
     /* Its place on the team waits for it, beside the one that adds a Pokémon. */
     await expect(partnerPlace(page)).toBeAttached();
     await expect(
-      team(page).getByRole("link", { name: /^Totodile/ }),
+      team(page).getByRole("button", { name: /^Totodile/ }),
     ).toHaveCount(0);
     await expectAccessible(page);
 
@@ -125,7 +125,7 @@ test.describe("Starting a Play", () => {
       .click();
     await picked;
     await expect(
-      team(page).getByRole("link", { name: /^Totodile/ }),
+      team(page).getByRole("button", { name: /^Totodile/ }),
     ).toBeVisible(forTheAnswer);
     await expect(partners(page)).toHaveCount(0);
 
@@ -136,7 +136,7 @@ test.describe("Starting a Play", () => {
     await undone;
     await expect(picks).toHaveCount(3, forTheAnswer);
     await expect(
-      team(page).getByRole("link", { name: /^Totodile/ }),
+      team(page).getByRole("button", { name: /^Totodile/ }),
     ).toHaveCount(0);
 
     /* Another pick is the one History keeps. */
@@ -174,7 +174,7 @@ test.describe("Starting a Play", () => {
 
     /* Pikachu is on the team, and a fossil later on is never the partner. */
     await expect(
-      team(page).getByRole("link", { name: /^Pikachu/ }),
+      team(page).getByRole("button", { name: /^Pikachu/ }),
     ).toBeVisible(forTheAnswer);
     await expect(partners(page)).toHaveCount(0);
     await expect(partnerPlace(page)).toHaveCount(0);
@@ -193,7 +193,7 @@ test.describe("Starting a Play", () => {
       name: uniquePlayName("Three steps"),
       partner: "Squirtle",
     });
-    const steps = startHere(page).getByRole("link");
+    const steps = startHere(page).getByRole("listitem");
 
     await expect(steps).toHaveCount(3, forTheAnswer);
 
@@ -204,9 +204,19 @@ test.describe("Starting a Play", () => {
       forTheAnswer,
     );
 
-    /* Each step opens where it is done. */
-    await expect(steps.first()).toHaveAttribute("href", /\/team\?id=.+&add=/);
-    await expect(steps.last()).toHaveAttribute(
+    /* A step opens over the page, or links to the page it is done on. */
+    const overview = page.url();
+    const add = steps.first().getByRole("button");
+
+    await add.click();
+    const picker = page.getByRole("dialog", { name: "Which Pokémon?" });
+
+    await expect(picker).toBeVisible(forTheAnswer);
+    await page.keyboard.press("Escape");
+    await expect(picker).toHaveCount(0);
+    await expect(add).toBeFocused();
+    expect(page.url()).toBe(overview);
+    await expect(steps.last().getByRole("link")).toHaveAttribute(
       "href",
       /\/progress\/pokedex\?id=/,
     );
@@ -288,7 +298,7 @@ test.describe("Starting a Play on a phone", () => {
     });
     const steps = page
       .getByRole("region", { name: "Start here", exact: true })
-      .getByRole("link");
+      .getByRole("listitem");
 
     await expect(steps).toHaveCount(3, forTheAnswer);
     const end = (await page

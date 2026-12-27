@@ -26,4 +26,4 @@ COMMENT ON COLUMN reference.items.primary_category_id IS 'Default UI grouping. F
 
 COMMENT ON COLUMN reference.items.external_id IS 'Optional source-specific item ID for audit cross-reference.';
 
-COMMENT ON COLUMN reference.items.effect_summary IS 'Short plain-words summary of what the item does when a Pokémon holds it in recent games. Seeded for every held item; NULL for items that are never held.';
+COMMENT ON COLUMN reference.items.effect_summary IS 'What the item does when a Pokémon holds it, in short plain words, as in the newest games that have it. Older games where it differs are in reference.item_version_group_effects. Seeded for every held item; NULL for items that are never held.';

@@ -82,10 +82,10 @@ INSERT INTO tracking.mainline_milestones (
   (160020, 16, NULL, 1601, 8, 3, 'pokemon-league', 'Pokémon League', 'Beat the Elite Four in any order at Alola''s new Pokémon League on Mount Lanakila. Hau then comes up as the last challenger for the title of first Champion. Your team enters the Hall of Fame.', 'Became Alola''s first Champion', 20, true, 931),
   -- Team Rainbow Rocket (Aether Paradise)
   (160022, 16, NULL, 1604, 6, 3, 'team-rainbow-rocket', 'Team Rainbow Rocket', 'After the credits, Team Rainbow Rocket takes over Aether Paradise. Fight through its castle with Lillie and Guzma, beating Faba and then the bosses Archie, Maxie, Cyrus, Lysandre and Ghetsis on the way to Giovanni.', 'Beat Team Rainbow Rocket', 1, false, 1026),
-  -- Solgaleo or Lunala (Mahalo Trail)
-  (160024, 16, NULL, 1605, 15, 2, 'solgaleo-or-lunala', 'Solgaleo or Lunala', 'After you become Champion, Lillie waits on the plank bridge of Mahalo Trail with Nebby, now Solgaleo in Ultra Sun or Lunala in Ultra Moon. Catch or defeat it.', NULL, 1, false, 933),
   -- Necrozma (Mount Lanakila)
-  (160025, 16, NULL, 1605, 15, 2, 'necrozma', 'Necrozma', 'After you become Champion, the weakened Necrozma lies in the crater of Mount Lanakila. Share your Z-Ring''s light with it, then catch or defeat it.', NULL, 2, false, 531),
+  (160025, 16, NULL, 1605, 15, 2, 'necrozma', 'Necrozma', 'On the climb to the Pokémon League, the weakened Necrozma lies in the crater of Mount Lanakila. Share your Z-Ring''s light with it, then catch or defeat it.', NULL, 1, false, 531),
+  -- Solgaleo or Lunala (Mahalo Trail)
+  (160024, 16, NULL, 1605, 15, 2, 'solgaleo-or-lunala', 'Solgaleo or Lunala', 'After you become Champion, Lillie waits on the plank bridge of Mahalo Trail with Nebby, now Solgaleo in Ultra Sun or Lunala in Ultra Moon. Catch or defeat it.', NULL, 2, false, 933),
   -- Tapu Koko (Ruins of Conflict)
   (160026, 16, NULL, 1605, 15, 2, 'tapu-koko', 'Tapu Koko', 'After you become Champion, Tapu Koko, Melemele''s guardian, waits in the Ruins of Conflict. Catch or defeat it.', NULL, 3, false, 927),
   -- Tapu Lele (Ruins of Life)

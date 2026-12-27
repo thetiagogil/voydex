@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState, type ReactNode } from "react";
 
+import { tourTarget } from "@/config/tour";
 import type { PokemonDetailFormOption } from "@/modules/mainline/features/codex/pokemon/detail/utils/pokemon-detail-form-display";
 import type { PokemonDetailPokedexEntryText } from "@/modules/mainline/features/codex/pokemon/detail/utils/pokemon-detail-pokedex-text";
 import {
@@ -124,7 +125,10 @@ export const PokemonDetailHero = ({
            * themselves on hover: the route's (Your Plays), Favourite and the
            * shiny toggle.
            */}
-          <div className="flex flex-wrap items-center gap-2">
+          <div
+            className="flex w-fit flex-wrap items-center gap-2"
+            {...tourTarget("codex-entry-actions")}
+          >
             {formOptions.length > 1 ? (
               <PokemonFormMenu
                 value={activeFormSlug}

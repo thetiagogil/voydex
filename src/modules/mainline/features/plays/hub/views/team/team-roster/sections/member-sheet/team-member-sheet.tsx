@@ -20,7 +20,10 @@ import {
   type MemberBattle,
 } from "@/modules/reference/features/pokemon/data/battle-mechanics";
 import { NumberStepper } from "@/shared/components/fields/number-stepper";
-import { OverlaySheet } from "@/shared/components/overlays/overlay-sheet";
+import {
+  OverlaySheet,
+  type OverlaySheetProps,
+} from "@/shared/components/overlays/overlay-sheet";
 import { FieldError } from "@/shared/components/ui/field";
 
 import { useSheetChangeReport } from "../../client/use-sheet-change-report";
@@ -42,7 +45,10 @@ import {
   getTeamMemberHead,
   TeamMemberHeadMeta,
 } from "../selected-pokemon/team-member-head";
-import { canEditTeamMember } from "../selected-pokemon/team-member-model";
+import {
+  canEditTeamMember,
+  type TeamMemberSheetState,
+} from "../selected-pokemon/team-member-model";
 import {
   TeamMemberMoments,
   type TeamMemberMomentsData,
@@ -51,9 +57,6 @@ import { TeamMemberProfile } from "../selected-pokemon/team-member-profile";
 import { DraftFooter, LastChangeFooter } from "./team-member-edit-footer";
 import { TeamMemberEditForm } from "./team-member-edit-form";
 import { TeamMemberQuickActions } from "./team-member-quick-actions";
-
-/* Reading what it has recorded, or changing it. */
-export type TeamMemberSheetState = "edit" | "view";
 
 /*
  * A Pokémon of yours, in one sheet with two states. `view` is what the panel
@@ -66,6 +69,7 @@ export type TeamMemberSheetState = "edit" | "view";
  */
 export const TeamMemberSheet = ({
   battle,
+  finalFocus,
   mechanics,
   member,
   moments,
@@ -83,6 +87,8 @@ export const TeamMemberSheet = ({
 }: {
   /* Its battle forms and Z-Moves in this game. */
   battle: MemberBattle | null;
+  /* Where focus returns on close, when what opened it may be gone. */
+  finalFocus?: OverlaySheetProps["finalFocus"];
   mechanics: GameMechanicsProfile;
   member: MainlinePlayTeamMember;
   /* Its latest moments; null for a member the Roster read none for. */
@@ -246,6 +252,7 @@ export const TeamMemberSheet = ({
           savesAtOnce={savesAtOnce}
           supports={supports}
           values={edit.values}
+          versionGroupId={mechanics.context.versionGroupId}
         >
           {savesAtOnce ? (
             <>
@@ -296,6 +303,7 @@ export const TeamMemberSheet = ({
     <OverlaySheet
       open={open}
       onOpenChange={close}
+      finalFocus={finalFocus}
       size="lg"
       step={state}
       tall={savesAtOnce && canEdit}

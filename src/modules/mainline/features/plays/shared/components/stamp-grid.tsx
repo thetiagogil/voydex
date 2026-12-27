@@ -108,7 +108,7 @@ export const StampGrid = ({
   className?: string;
   /* Names the list where it doesn't scroll. */
   label?: string;
-  /* Recorded a moment ago: shown earned at once, before the save comes back. */
+  /* Recorded a moment ago: shown earned before the page reads it again. */
   earnedMilestoneId?: number | null;
   /* Called once the slap has played. */
   onSlapEnd?: () => void;

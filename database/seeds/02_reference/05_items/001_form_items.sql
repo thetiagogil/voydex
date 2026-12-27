@@ -14,7 +14,7 @@
 INSERT INTO reference.items (id, slug, name, primary_category_id, introduced_generation_id, external_id, sort_order, effect_summary)
 VALUES
   -- Griseous Orb
-  (1, 'griseous-orb', 'Griseous Orb', 5, 4, 442, 1, 'Raises the power of Giratina''s Dragon- and Ghost-type moves by 20%. Through Brilliant Diamond and Shining Pearl it also changed Giratina to its Origin Forme.'),
+  (1, 'griseous-orb', 'Griseous Orb', 5, 4, 442, 1, 'Raises the power of Giratina''s Dragon- and Ghost-type moves by 20%.'),
   -- Flame Plate
   (2, 'flame-plate', 'Flame Plate', 5, 4, 275, 2, 'Raises the power of Fire-type moves by 20%. Held by Arceus, it makes Arceus and its Judgment Fire type.'),
   -- Splash Plate

@@ -186,7 +186,14 @@ export const overlays: CatalogueFamily = {
     {
       id: "popover",
       job: "Something small next to its trigger",
-      names: ["Popover", "PopoverTrigger", "PopoverContent", "PopoverTitle"],
+      names: [
+        "Popover",
+        "PopoverTrigger",
+        "PopoverContent",
+        "PopoverTitle",
+        "PopoverDescription",
+        "PopoverClose",
+      ],
       options: ["The floating white panel"],
       phone: "Same on a phone.",
       never: ["A hand-placed absolute panel"],

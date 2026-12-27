@@ -13,6 +13,8 @@
 
 INSERT INTO reference.move_attributes (move_id, generation_start_id, type_id, power, accuracy, pp, priority, damage_class, effect_summary)
 VALUES
+  -- Blizzard Generation IX
+  (59, 9, 6, 110, 70, 5, 0, 'special', 'May freeze the target (10% chance). Never misses in snow.'),
   -- Recover Generation IX
   (105, 9, 1, NULL, NULL, 5, 0, 'status', 'Restores half of the user''s max HP.'),
   -- Soft-Boiled Generation IX
@@ -31,6 +33,14 @@ VALUES
   (355, 9, 10, NULL, NULL, 5, 0, 'status', 'Restores half of the user''s max HP and drops its Flying type for the turn.'),
   -- Shore Up Generation IX
   (659, 9, 9, NULL, NULL, 5, 0, 'status', 'Restores half of the user''s max HP, or more in a sandstorm.'),
+  -- Aurora Veil Generation IX
+  (694, 9, 6, NULL, NULL, 20, 0, 'status', 'Weakens physical and special attacks against the user''s side for five turns. Needs snow.'),
+  -- Dynamax Cannon Generation IX
+  (744, 9, 15, 100, 100, 5, 0, 'special', 'A plain attack with no added effect.'),
+  -- Behemoth Blade Generation IX
+  (781, 9, 17, 100, 100, 5, 0, 'physical', 'A plain attack with no added effect.'),
+  -- Behemoth Bash Generation IX
+  (782, 9, 17, 100, 100, 5, 0, 'physical', 'A plain attack with no added effect.'),
   -- Grassy Glide Generation IX
   (803, 9, 5, 55, 100, 20, 0, 'physical', 'Strikes first (+1 priority) on Grassy Terrain.'),
   -- Wicked Blow Generation IX

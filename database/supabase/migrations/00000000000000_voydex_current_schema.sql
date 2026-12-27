@@ -842,7 +842,7 @@ COMMENT ON COLUMN reference.items.primary_category_id IS 'Default UI grouping. F
 
 COMMENT ON COLUMN reference.items.external_id IS 'Optional source-specific item ID for audit cross-reference.';
 
-COMMENT ON COLUMN reference.items.effect_summary IS 'Short plain-words summary of what the item does when a Pokémon holds it in recent games. Seeded for every held item; NULL for items that are never held.';
+COMMENT ON COLUMN reference.items.effect_summary IS 'What the item does when a Pokémon holds it, in short plain words, as in the newest games that have it. Older games where it differs are in reference.item_version_group_effects. Seeded for every held item; NULL for items that are never held.';
 
 -- ============================================================================
 -- Source: database/schema/02_reference/01_tables/020_item_category_memberships.sql
@@ -2312,6 +2312,46 @@ COMMENT ON TABLE reference.pokemon_version_group_attributes IS 'A form''s base s
 COMMENT ON COLUMN reference.pokemon_version_group_attributes.version_group_id IS 'The game''s own version group. An expansion reads its base game''s row.';
 
 -- ============================================================================
+-- Source: database/schema/02_reference/01_tables/060_move_version_group_effects.sql
+-- ============================================================================
+-- ============================================================================
+-- Table: reference.move_version_group_effects
+-- What a move does in a game where it works its own way.
+-- ============================================================================
+CREATE TABLE reference.move_version_group_effects (
+    move_id integer NOT NULL REFERENCES reference.moves (id) ON UPDATE CASCADE ON DELETE CASCADE,
+    version_group_id integer NOT NULL REFERENCES reference.version_groups (id) ON UPDATE CASCADE ON DELETE RESTRICT,
+    effect_summary text NOT NULL,
+    created_at timestamptz NOT NULL DEFAULT NOW(),
+    CONSTRAINT move_version_group_effects_primary_key PRIMARY KEY (move_id, version_group_id),
+    CONSTRAINT move_version_group_effects_effect_summary_length_check CHECK (CHAR_LENGTH(BTRIM(effect_summary)) BETWEEN 1 AND 500)
+);
+
+CREATE INDEX move_version_group_effects_version_group_idx ON reference.move_version_group_effects (version_group_id);
+
+COMMENT ON TABLE reference.move_version_group_effects IS 'What a move does in one version group, in our own words, where it differs from its generation row: every move of Legends: Arceus and Legends: Z-A, whose battles have their own rules, and single moves elsewhere (Teleport in Let''s Go). It replaces the generation row''s effect text for that version group only.';
+
+-- ============================================================================
+-- Source: database/schema/02_reference/01_tables/061_item_version_group_effects.sql
+-- ============================================================================
+-- ============================================================================
+-- Table: reference.item_version_group_effects
+-- What a held item does in a game where it works its own way.
+-- ============================================================================
+CREATE TABLE reference.item_version_group_effects (
+    item_id integer NOT NULL REFERENCES reference.items (id) ON UPDATE CASCADE ON DELETE CASCADE,
+    version_group_id integer NOT NULL REFERENCES reference.version_groups (id) ON UPDATE CASCADE ON DELETE RESTRICT,
+    effect_summary text NOT NULL,
+    created_at timestamptz NOT NULL DEFAULT NOW(),
+    CONSTRAINT item_version_group_effects_primary_key PRIMARY KEY (item_id, version_group_id),
+    CONSTRAINT item_version_group_effects_effect_summary_length_check CHECK (CHAR_LENGTH(BTRIM(effect_summary)) BETWEEN 1 AND 500)
+);
+
+CREATE INDEX item_version_group_effects_version_group_idx ON reference.item_version_group_effects (version_group_id);
+
+COMMENT ON TABLE reference.item_version_group_effects IS 'What a held item does in one version group, in our own words, where it isn''t what the item''s own row says: Charcoal gives 10% in Gold and Silver, 20% later. Only games that have the item are listed. It replaces the item''s effect text for that version group only.';
+
+-- ============================================================================
 -- Source: database/schema/02_reference/02_policies/001_read_policies.sql
 -- ============================================================================
 -- ============================================================================
@@ -2658,6 +2698,8 @@ ALTER TABLE reference.move_real_time_attributes ENABLE ROW LEVEL SECURITY;
 
 ALTER TABLE reference.move_boss_attributes ENABLE ROW LEVEL SECURITY;
 
+ALTER TABLE reference.move_version_group_effects ENABLE ROW LEVEL SECURITY;
+
 ALTER TABLE reference.move_machines ENABLE ROW LEVEL SECURITY;
 
 ALTER TABLE reference.z_move_sources ENABLE ROW LEVEL SECURITY;
@@ -2669,6 +2711,8 @@ ALTER TABLE reference.item_categories ENABLE ROW LEVEL SECURITY;
 ALTER TABLE reference.items ENABLE ROW LEVEL SECURITY;
 
 ALTER TABLE reference.item_category_memberships ENABLE ROW LEVEL SECURITY;
+
+ALTER TABLE reference.item_version_group_effects ENABLE ROW LEVEL SECURITY;
 
 ALTER TABLE reference.evolution_methods ENABLE ROW LEVEL SECURITY;
 
@@ -2688,6 +2732,8 @@ REVOKE ALL ON TABLE reference.move_real_time_attributes FROM anon, authenticated
 
 REVOKE ALL ON TABLE reference.move_boss_attributes FROM anon, authenticated;
 
+REVOKE ALL ON TABLE reference.move_version_group_effects FROM anon, authenticated;
+
 REVOKE ALL ON TABLE reference.move_machines FROM anon, authenticated;
 
 REVOKE ALL ON TABLE reference.z_move_sources FROM anon, authenticated;
@@ -2699,6 +2745,8 @@ REVOKE ALL ON TABLE reference.item_categories FROM anon, authenticated;
 REVOKE ALL ON TABLE reference.items FROM anon, authenticated;
 
 REVOKE ALL ON TABLE reference.item_category_memberships FROM anon, authenticated;
+
+REVOKE ALL ON TABLE reference.item_version_group_effects FROM anon, authenticated;
 
 REVOKE ALL ON TABLE reference.evolution_methods FROM anon, authenticated;
 
@@ -2718,6 +2766,8 @@ GRANT SELECT ON TABLE reference.move_real_time_attributes TO anon, authenticated
 
 GRANT SELECT ON TABLE reference.move_boss_attributes TO anon, authenticated;
 
+GRANT SELECT ON TABLE reference.move_version_group_effects TO anon, authenticated;
+
 GRANT SELECT ON TABLE reference.move_machines TO anon, authenticated;
 
 GRANT SELECT ON TABLE reference.z_move_sources TO anon, authenticated;
@@ -2729,6 +2779,8 @@ GRANT SELECT ON TABLE reference.item_categories TO anon, authenticated;
 GRANT SELECT ON TABLE reference.items TO anon, authenticated;
 
 GRANT SELECT ON TABLE reference.item_category_memberships TO anon, authenticated;
+
+GRANT SELECT ON TABLE reference.item_version_group_effects TO anon, authenticated;
 
 GRANT SELECT ON TABLE reference.evolution_methods TO anon, authenticated;
 
@@ -2748,6 +2800,8 @@ GRANT ALL ON TABLE reference.move_real_time_attributes TO service_role;
 
 GRANT ALL ON TABLE reference.move_boss_attributes TO service_role;
 
+GRANT ALL ON TABLE reference.move_version_group_effects TO service_role;
+
 GRANT ALL ON TABLE reference.move_machines TO service_role;
 
 GRANT ALL ON TABLE reference.z_move_sources TO service_role;
@@ -2759,6 +2813,8 @@ GRANT ALL ON TABLE reference.item_categories TO service_role;
 GRANT ALL ON TABLE reference.items TO service_role;
 
 GRANT ALL ON TABLE reference.item_category_memberships TO service_role;
+
+GRANT ALL ON TABLE reference.item_version_group_effects TO service_role;
 
 GRANT ALL ON TABLE reference.evolution_methods TO service_role;
 
@@ -2792,6 +2848,10 @@ CREATE POLICY move_boss_attributes_read_all ON reference.move_boss_attributes
     FOR SELECT TO anon, authenticated
     USING (TRUE);
 
+CREATE POLICY move_version_group_effects_read_all ON reference.move_version_group_effects
+    FOR SELECT TO anon, authenticated
+    USING (TRUE);
+
 CREATE POLICY move_machines_read_all ON reference.move_machines
     FOR SELECT TO anon, authenticated
     USING (TRUE);
@@ -2813,6 +2873,10 @@ CREATE POLICY items_read_all ON reference.items
     USING (TRUE);
 
 CREATE POLICY item_category_memberships_read_all ON reference.item_category_memberships
+    FOR SELECT TO anon, authenticated
+    USING (TRUE);
+
+CREATE POLICY item_version_group_effects_read_all ON reference.item_version_group_effects
     FOR SELECT TO anon, authenticated
     USING (TRUE);
 
@@ -4125,6 +4189,40 @@ COMMENT ON TABLE tracking.mainline_roadmap_step_game_notes IS 'A shared place st
 COMMENT ON COLUMN tracking.mainline_roadmap_step_game_notes.sort_order IS 'The step it is for, by its place on the version group''s roadmap.';
 
 -- ============================================================================
+-- Source: database/schema/03_tracking/01_tables/023_mainline_encounter_unlocks.sql
+-- ============================================================================
+-- ============================================================================
+-- Table: tracking.mainline_encounter_unlocks
+-- When a game's story lets you meet or catch some of its wild Pokémon.
+-- ============================================================================
+CREATE TABLE tracking.mainline_encounter_unlocks (
+    id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    version_group_id integer NOT NULL,
+    encounter_way_id integer REFERENCES reference.encounter_ways (id) ON UPDATE CASCADE ON DELETE RESTRICT,
+    location_id integer REFERENCES reference.locations (id) ON UPDATE CASCADE ON DELETE RESTRICT,
+    species_id integer REFERENCES reference.pokemon_species (id) ON UPDATE CASCADE ON DELETE RESTRICT,
+    minimum_level integer NOT NULL DEFAULT 1,
+    sort_order integer NOT NULL,
+    created_at timestamptz NOT NULL DEFAULT NOW(),
+    CONSTRAINT mainline_encounter_unlocks_step_fkey FOREIGN KEY (version_group_id, sort_order) REFERENCES tracking.mainline_roadmap_steps (version_group_id, sort_order) ON UPDATE CASCADE ON DELETE RESTRICT,
+    CONSTRAINT mainline_encounter_unlocks_names_what_check CHECK (encounter_way_id IS NOT NULL OR location_id IS NOT NULL),
+    CONSTRAINT mainline_encounter_unlocks_minimum_level_check CHECK (minimum_level BETWEEN 1 AND 100),
+    CONSTRAINT mainline_encounter_unlocks_unique UNIQUE NULLS NOT DISTINCT (version_group_id, encounter_way_id, location_id, species_id, minimum_level)
+);
+
+COMMENT ON TABLE tracking.mainline_encounter_unlocks IS 'What has to happen in a version group''s story before some of its wild Pokémon can be met or caught: Surf once you have the move and the badge it needs, a rod once someone hands it over, a swarm once one can appear, a raid den''s stars and the levels you can catch by badge, a place across water. A row covers every encounter that fits what it names (its way, place and species, from its level up), and an encounter waits for all the rows that cover it. One with none needs nothing but being there. An expansion''s encounters follow its base game''s rows too.';
+
+COMMENT ON COLUMN tracking.mainline_encounter_unlocks.encounter_way_id IS 'The way of meeting them; null for every way.';
+
+COMMENT ON COLUMN tracking.mainline_encounter_unlocks.location_id IS 'The place; null for every place.';
+
+COMMENT ON COLUMN tracking.mainline_encounter_unlocks.species_id IS 'The one species it is about; null for every species.';
+
+COMMENT ON COLUMN tracking.mainline_encounter_unlocks.minimum_level IS 'The lowest level it is about, against the encounter''s own lowest.';
+
+COMMENT ON COLUMN tracking.mainline_encounter_unlocks.sort_order IS 'The step, by its place on the version group''s roadmap; they can be met once the step is done.';
+
+-- ============================================================================
 -- Source: database/schema/03_tracking/02_policies/001_read_policies.sql
 -- ============================================================================
 -- ============================================================================
@@ -4170,6 +4268,8 @@ ALTER TABLE tracking.mainline_milestone_game_texts ENABLE ROW LEVEL SECURITY;
 
 ALTER TABLE tracking.mainline_roadmap_step_game_notes ENABLE ROW LEVEL SECURITY;
 
+ALTER TABLE tracking.mainline_encounter_unlocks ENABLE ROW LEVEL SECURITY;
+
 REVOKE ALL ON TABLE tracking.mainline_snapshot_policies FROM anon, authenticated;
 
 REVOKE ALL ON TABLE tracking.mainline_categories FROM anon, authenticated;
@@ -4209,6 +4309,8 @@ REVOKE ALL ON TABLE tracking.mainline_roadmap_steps FROM anon, authenticated;
 REVOKE ALL ON TABLE tracking.mainline_milestone_game_texts FROM anon, authenticated;
 
 REVOKE ALL ON TABLE tracking.mainline_roadmap_step_game_notes FROM anon, authenticated;
+
+REVOKE ALL ON TABLE tracking.mainline_encounter_unlocks FROM anon, authenticated;
 
 GRANT SELECT ON TABLE tracking.mainline_snapshot_policies TO authenticated;
 
@@ -4250,6 +4352,8 @@ GRANT SELECT ON TABLE tracking.mainline_milestone_game_texts TO authenticated;
 
 GRANT SELECT ON TABLE tracking.mainline_roadmap_step_game_notes TO authenticated;
 
+GRANT SELECT ON TABLE tracking.mainline_encounter_unlocks TO authenticated;
+
 GRANT ALL ON TABLE tracking.mainline_snapshot_policies TO service_role;
 
 GRANT ALL ON TABLE tracking.mainline_categories TO service_role;
@@ -4289,6 +4393,8 @@ GRANT ALL ON TABLE tracking.mainline_roadmap_steps TO service_role;
 GRANT ALL ON TABLE tracking.mainline_milestone_game_texts TO service_role;
 
 GRANT ALL ON TABLE tracking.mainline_roadmap_step_game_notes TO service_role;
+
+GRANT ALL ON TABLE tracking.mainline_encounter_unlocks TO service_role;
 
 CREATE POLICY mainline_snapshot_policies_read_all ON tracking.mainline_snapshot_policies
     FOR SELECT TO authenticated
@@ -4367,6 +4473,10 @@ CREATE POLICY mainline_milestone_game_texts_read_all ON tracking.mainline_milest
     USING (TRUE);
 
 CREATE POLICY mainline_roadmap_step_game_notes_read_all ON tracking.mainline_roadmap_step_game_notes
+    FOR SELECT TO authenticated
+    USING (TRUE);
+
+CREATE POLICY mainline_encounter_unlocks_read_all ON tracking.mainline_encounter_unlocks
     FOR SELECT TO authenticated
     USING (TRUE);
 
@@ -9188,7 +9298,10 @@ SELECT
     placed.roadmap_step_id,
     placed.step_location_id AS location_id,
     COALESCE(placed.step_game_id, own_milestones.game_id, placed.opponent_game_id) AS game_id,
-    ROW_NUMBER() OVER (PARTITION BY COALESCE(placed.own_milestone_id, placed.toward_milestone_id) ORDER BY placed.own_milestone_id IS NOT NULL,
+    -- A milestone and its battles share one version group, so dividing by it
+    -- changes no number, and lets a reader that names the version group read
+    -- that group's battles only instead of every game's.
+    ROW_NUMBER() OVER (PARTITION BY placed.version_group_id, COALESCE(placed.own_milestone_id, placed.toward_milestone_id) ORDER BY placed.own_milestone_id IS NOT NULL,
         placed.step_sort_order,
         placed.own_sort_order,
         placed.battle_id)::integer AS sort_order,
@@ -9354,7 +9467,10 @@ WHERE
             JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_story_battles.opponent_id
             LEFT JOIN reference.locations AS battle_locations ON battle_locations.id = mainline_story_battles.location_id
         WHERE
-            mainline_story_battles.milestone_id = mainline_milestones.id
+            -- Named so only this version group's battles are worked out for
+            -- each milestone, not every game's.
+            mainline_story_battles.version_group_id = mainline_milestones.version_group_id
+            AND mainline_story_battles.milestone_id = mainline_milestones.id
             AND (mainline_story_battles.game_id IS NULL
                 OR mainline_story_battles.game_id = mainline_plays.game_id)) AS opponent_refs ON TRUE
     LEFT JOIN LATERAL (

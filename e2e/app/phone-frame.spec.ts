@@ -127,6 +127,12 @@ test.describe("The phone's frame", () => {
       await expect(page.getByRole("menu")).toHaveCount(0);
       await page.keyboard.press("Escape");
 
+      /* The book opens the Play's game in the Codex, and says so. */
+      await expect(
+        titleBar(page).getByRole("link", {
+          name: "Open Pokémon Red in the Codex",
+        }),
+      ).toHaveAttribute("href", /\/app\/codex\/games\/rb/);
       /* The gear opens the Play's settings, the arrow leaves the Play. */
       await titleBar(page).getByRole("link", { name: "Play settings" }).click();
       await expect(page).toHaveURL(

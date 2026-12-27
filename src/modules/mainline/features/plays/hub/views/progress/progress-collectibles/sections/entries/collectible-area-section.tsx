@@ -1,5 +1,6 @@
 import { useEffect, useRef, type ReactNode } from "react";
 
+import { tourTarget } from "@/config/tour";
 import { CornerBubble } from "@/shared/components/labels/corner-bubble";
 import { ExplanatoryTip } from "@/shared/components/tips/explanatory-tip";
 import { RangeHeading } from "@/shared/components/rows/range-heading";
@@ -242,7 +243,10 @@ const CollectibleAreaEntries = ({
 
   if (phone && !tileLabels) {
     return (
-      <ul className="grid grid-cols-[minmax(0,1fr)] gap-2">
+      <ul
+        className="grid grid-cols-[minmax(0,1fr)] gap-2"
+        {...tourTarget("collectibles-entry")}
+      >
         {area.entries.map((entry) => (
           <li key={entry.id}>
             <CollectibleTickRow {...getEntryProps(entry)} />
@@ -253,7 +257,10 @@ const CollectibleAreaEntries = ({
   }
 
   return (
-    <ul className="grid grid-cols-5 gap-2 md:grid-cols-[repeat(auto-fill,minmax(64px,1fr))] md:gap-x-3 md:gap-y-4 md:pb-3">
+    <ul
+      className="grid grid-cols-5 gap-2 md:grid-cols-[repeat(auto-fill,minmax(64px,1fr))] md:gap-x-3 md:gap-y-4 md:pb-3"
+      {...tourTarget("collectibles-entry")}
+    >
       {area.entries.map((entry) => {
         const entryProps = getEntryProps(entry);
 

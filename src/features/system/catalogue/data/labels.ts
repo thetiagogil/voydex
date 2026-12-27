@@ -147,7 +147,10 @@ export const labels: CatalogueFamily = {
       level: "special",
       job: "A measure on a known scale",
       names: ["Meter"],
-      options: ["Flat track, the fill in the given colour"],
+      options: [
+        "Flat track, the fill in the given colour",
+        "`glides` slides the fill to a new value (HP in a battle)",
+      ],
       phone: "Same on a phone.",
       never: ["`Progress` for a stat"],
     },

@@ -102,8 +102,10 @@ import {
   Package,
   PartyPopper,
   PawPrint,
+  Pause,
   Pencil,
   Pickaxe,
+  Play,
   Plus,
   Puzzle,
   Radar,
@@ -124,6 +126,7 @@ import {
   ShoppingBag,
   Signpost,
   Siren,
+  SkipForward,
   SlidersHorizontal,
   Smartphone,
   Snowflake,
@@ -203,7 +206,12 @@ export const appIcons = {
     /* A row you drag between lists. */
     dragHandle: GripVertical,
     next: ChevronRight,
+    /* Stop something that plays by itself, and start it again. */
+    pause: Pause,
+    play: Play,
     previous: ChevronLeft,
+    /* Jump to the end of something that plays. */
+    skipToEnd: SkipForward,
     random: Dices,
     restore: ArchiveRestore,
     retry: RotateCcw,
