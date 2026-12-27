@@ -730,15 +730,30 @@ export const RegionMap = ({
             const tags = view.tags ?? [];
             const isRoad = place.kind === "route" || place.kind === "tunnel";
             /*
+             * A cave's dot is 14px in a button of 24px, the least a tap
+             * takes, so its name stands 5px nearer to keep its place.
+             */
+            const isDotButton =
+              place.kind === "spot" && !view.plain && !marks.length;
+            /*
              * Where its name stands from its dot or pill. You stand over the
              * place you are at, so its name goes under it.
              */
             const nameSide =
               place.label === "above" && hereAt?.slug !== view.slug
-                ? "bottom-full left-1/2 mb-1 -translate-x-1/2"
+                ? cn(
+                    "bottom-full left-1/2 -translate-x-1/2",
+                    isDotButton ? "-mb-px" : "mb-1",
+                  )
                 : place.label === "right"
-                  ? "top-1/2 left-full ml-1.5 -translate-y-1/2"
-                  : "top-full left-1/2 mt-1 -translate-x-1/2";
+                  ? cn(
+                      "top-1/2 left-full -translate-y-1/2",
+                      isDotButton ? "ml-px" : "ml-1.5",
+                    )
+                  : cn(
+                      "top-full left-1/2 -translate-x-1/2",
+                      isDotButton ? "-mt-px" : "mt-1",
+                    );
             const { box, stretches } = isRoad
               ? getRoadBoxes(map, place.roads)
               : { box: null, stretches: [] };
@@ -942,7 +957,7 @@ export const RegionMap = ({
                                 nameSide,
                                 "mt-0 mb-0",
                               )
-                            : "relative grid place-items-center after:absolute after:-inset-2 pointer-coarse:after:-inset-3.5",
+                            : "relative grid min-h-6 min-w-6 place-items-center after:absolute after:-inset-2 pointer-coarse:after:-inset-3.5",
                         )}
                       >
                         {marks.length ? null : dot}

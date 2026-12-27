@@ -139,9 +139,18 @@ test.describe("Story map", () => {
     ).toHaveAttribute("aria-pressed", "true");
     expect(await getPlace()).toBeLessThan(0.5);
 
-    /* Names are off until asked for: only where you are wears its name. */
+    /*
+     * Names are off until asked for: only where you are wears its name. With
+     * your partner chosen that is Route 30, where Mr. Pokémon lives.
+     */
     await expect(map.getByText("Violet City")).toHaveClass(/sr-only/);
-    await expect(map.getByText("New Bark Town")).not.toHaveClass(/sr-only/);
+    await expect(drawn.locator("[data-map-here]")).toHaveAttribute(
+      "data-map-here",
+      "johto-route-30",
+    );
+    await expect(map.getByText("Route 30", { exact: true })).not.toHaveClass(
+      /sr-only/,
+    );
     await drawn.getByRole("button", { name: "Names" }).click();
     await expect(map.getByText("Violet City")).not.toHaveClass(/sr-only/);
     await drawn.getByRole("button", { name: "Names" }).click();
