@@ -179,7 +179,9 @@ const toTeamMember = ({
     is_shiny: false,
     level,
     met_level: null,
+    met_location_id: null,
     met_location_label: null,
+    met_location_name: null,
     moves: moveIds.flatMap((id, index) => {
       const move = facts.moves.get(id);
 

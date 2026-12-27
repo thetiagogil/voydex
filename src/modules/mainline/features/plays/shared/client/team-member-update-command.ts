@@ -41,7 +41,9 @@ export const updatePlayPokemon = async (
     supabase
       .schema("gameplay")
       .from("mainline_play_pokemon")
-      .select("ability_id, has_gigantamax_factor, held_item_id, nature_id")
+      .select(
+        "ability_id, has_gigantamax_factor, held_item_id, met_location_id, nature_id",
+      )
       .eq("id", playPokemonId)
       .eq("play_id", playId)
       .maybeSingle(),
@@ -122,6 +124,15 @@ export const updatePlayPokemon = async (
     throw new Error(unoffered);
   }
 
+  /* A place it already has stays (an add-on the Play no longer includes). */
+  if (
+    input.metLocationId !== null &&
+    input.metLocationId !== currentResult.data.met_location_id &&
+    !options.places.some((place) => place.id === input.metLocationId)
+  ) {
+    throw new Error("That place isn't in this game.");
+  }
+
   /* One call saves the details and replaces the moves together. */
   const saveResult = await supabase
     .schema("gameplay")
@@ -134,6 +145,7 @@ export const updatePlayPokemon = async (
       p_is_shiny: input.isShiny,
       p_level: input.level ?? undefined,
       p_met_level: input.metLevel ?? undefined,
+      p_met_location_id: input.metLocationId ?? undefined,
       p_met_location_label: input.metLocation ?? undefined,
       p_move_ids: input.moveIds,
       p_nature_id: input.natureId ?? undefined,

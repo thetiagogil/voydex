@@ -71,6 +71,7 @@ describe("validateUpdateMainlinePlayPokemon", () => {
     level: 34,
     metLevel: 5,
     metLocation: "  Route 1 ",
+    metLocationId: null,
     moveIds: [33, 45],
     natureId: 3,
     nickname: "  ",
@@ -83,6 +84,19 @@ describe("validateUpdateMainlinePlayPokemon", () => {
       metLocation: "Route 1",
       nickname: null,
     });
+  });
+
+  it("keeps a met place picked from the game's list by its id", () => {
+    expect(
+      validateUpdateMainlinePlayPokemon({
+        ...edit,
+        metLocation: null,
+        metLocationId: 88,
+      }),
+    ).toMatchObject({ metLocation: null, metLocationId: 88 });
+    expect(() =>
+      validateUpdateMainlinePlayPokemon({ ...edit, metLocationId: 0 }),
+    ).toThrow("Met location");
   });
 
   it("refuses repeated moves, more than four, and levels out of range", () => {

@@ -215,7 +215,7 @@ resolved_roster AS (
     all_roster.*,
     COALESCE(recorded_less.keeps_level, TRUE) AS keeps_level,
     COALESCE(recorded_less.keeps_details, TRUE) AS keeps_details,
-    met.location_name AS met_location_name,
+    met.location_id AS met_location_id,
     met.level_min AS met_level_min,
     mainline_plays.id AS play_id,
     games.generation_id,
@@ -258,7 +258,7 @@ resolved_roster AS (
     -- under its level.
     LEFT JOIN LATERAL (
       SELECT
-        locations.name AS location_name,
+        locations.id AS location_id,
         pokemon_encounters.level_min
       FROM
         reference.pokemon_encounters
@@ -290,6 +290,7 @@ INSERT INTO gameplay.mainline_play_pokemon (
   held_item_id,
   tera_type_id,
   met_location_label,
+  met_location_id,
   met_level,
   ball_item_id,
   personal_notes
@@ -318,7 +319,9 @@ SELECT
   CASE WHEN resolved_roster.generation_id >= 3 AND resolved_roster.keeps_details THEN resolved_roster.primary_ability_id ELSE NULL END,
   held_items.id,
   tera_types.id,
-  COALESCE(resolved_roster.met_location_name, CASE WHEN resolved_roster.slot = 1 THEN 'First partner' ELSE NULL END),
+  -- A place the game's list lacks is typed.
+  CASE WHEN resolved_roster.met_location_id IS NULL AND resolved_roster.slot = 1 THEN 'First partner' ELSE NULL END,
+  resolved_roster.met_location_id,
   COALESCE(resolved_roster.met_level_min, CASE WHEN resolved_roster.slot = 1 THEN 5 ELSE NULL END),
   CASE WHEN resolved_roster.keeps_details THEN balls.id ELSE NULL END,
   resolved_roster.notes
