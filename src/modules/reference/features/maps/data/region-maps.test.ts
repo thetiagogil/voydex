@@ -38,7 +38,8 @@ const seededSlugs = new Map(
 
 /*
  * The slugs of every place a game has, wild ones too, as the seeds list
- * them under the game's own comment ("-- rb").
+ * them under the game's own comment ("-- rb"). A whole region ("Johto"),
+ * where a roaming Pokémon is met, is the map itself and is left out.
  */
 const getSeededPlaces = (versionGroupSlug: string) => {
   const [, rows = ""] =
@@ -48,9 +49,9 @@ const getSeededPlaces = (versionGroupSlug: string) => {
       ),
     ) ?? [];
 
-  return [...rows.matchAll(/\((\d+), \d+, \d+\)/g)].map(
-    (row) => seededSlugs.get(row[1]!) ?? row[1]!,
-  );
+  return [...rows.matchAll(/\((\d+), \d+, \d+\)/g)]
+    .map((row) => seededSlugs.get(row[1]!) ?? row[1]!)
+    .filter((slug) => !slug.endsWith("-region"));
 };
 
 /*
