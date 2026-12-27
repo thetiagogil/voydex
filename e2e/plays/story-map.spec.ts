@@ -158,7 +158,11 @@ test.describe("Story map", () => {
     await expect(
       regions.getByRole("button", { name: "Kanto" }),
     ).toHaveAttribute("aria-pressed", "true");
-    await expect.poll(getPlace).toBeGreaterThan(0.5);
+    /*
+     * Kanto's own middle, where the slide ends: on the way there the page is
+     * checked with Johto's roads half out of the window.
+     */
+    await expect.poll(getPlace).toBeCloseTo(0.75, 3);
     await expect(drawn.locator("[data-map-here]")).toHaveCount(1);
     await expect(
       drawn.locator('[data-map-place="kanto-tohjo-falls"]'),
