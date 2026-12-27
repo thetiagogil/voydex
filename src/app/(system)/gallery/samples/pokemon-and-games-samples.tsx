@@ -2,6 +2,7 @@
 
 import { useId, useState } from "react";
 
+import { MilestoneMarker } from "@/modules/mainline/features/plays/shared/components/milestone-marker";
 import { GameCover } from "@/modules/reference/features/games/components/game-cover";
 import { GameOptionCover } from "@/modules/reference/features/games/components/game-option-cover";
 import {
@@ -9,6 +10,13 @@ import {
   GameShelfGrid,
 } from "@/modules/reference/features/games/components/game-shelf-card";
 import { GameShelfPicker } from "@/modules/reference/features/games/components/game-shelf-picker";
+import {
+  RegionMap,
+  type RegionMapPlaceView,
+} from "@/modules/reference/features/maps/components/region-map";
+import { johtoMap } from "@/modules/reference/features/maps/data/johto-map";
+import { kantoMap } from "@/modules/reference/features/maps/data/kanto-map";
+import { getRegionMapPlaceNames } from "@/modules/reference/features/maps/data/region-maps";
 import { MoveCategoryIcon } from "@/modules/reference/features/moves/components/move-category-icon";
 import {
   MoveRows,
@@ -63,6 +71,7 @@ import { ItemIcon } from "@/shared/components/labels/item-icon";
 import { SelectControl } from "@/shared/components/fields/select-control";
 
 import { FallbackImage } from "@/shared/components/labels/fallback-image";
+import { TipCard, TipHead } from "@/shared/components/tips/tip-parts";
 
 import { toPieceHref } from "@/features/system/components/gallery/gallery-address";
 import { Specimen } from "@/features/system/components/gallery/gallery-parts";
@@ -965,6 +974,149 @@ const GameShelfPickerSample = () => {
   );
 };
 
+/* A journey a few towns in: what is behind you is walked, the rest is not. */
+const mapWalked = new Set([
+  "kanto-cerulean-city",
+  "kanto-mt-moon",
+  "kanto-pallet-town",
+  "kanto-pewter-city",
+  "kanto-route-1",
+  "kanto-route-2",
+  "kanto-route-3",
+  "kanto-route-4",
+  "kanto-viridian-city",
+  "kanto-viridian-forest",
+]);
+/* What happens in two towns: the Milestones button puts it on the map. */
+const mapMarks: Record<string, { name: string; sequence: number }> = {
+  "kanto-pewter-city": { name: "Boulder Badge", sequence: 1 },
+  "kanto-vermilion-city": { name: "Thunder Badge", sequence: 3 },
+};
+const mapPlaces: RegionMapPlaceView[] = getRegionMapPlaceNames(kantoMap).map(
+  ({ name, slug }) => ({
+    marks: mapMarks[slug]
+      ? [
+          {
+            key: slug,
+            label: `${mapMarks[slug].name}, ${
+              mapWalked.has(slug) ? "recorded" : "your next objective"
+            }`,
+            node: (
+              <MilestoneMarker
+                badge={null}
+                sequence={mapMarks[slug].sequence}
+                state={mapWalked.has(slug) ? "done" : "next"}
+                typeSlug="gym"
+              />
+            ),
+            onSelect: () => {},
+            selected: false,
+          },
+        ]
+      : undefined,
+    name,
+    slug,
+    tip: (
+      <TipCard width="fit">
+        <TipHead name={name} sub={mapWalked.has(slug) ? "Passed" : undefined} />
+      </TipCard>
+    ),
+    walked: mapWalked.has(slug),
+  }),
+);
+/* Where one Pokémon is found: only these open something. */
+const litSlugs = new Set(["kanto-route-3", "kanto-route-16", "kanto-mt-moon"]);
+const litMapPlaces = mapPlaces.map((place) => ({
+  ...place,
+  plain: !litSlugs.has(place.slug),
+  walked: false,
+}));
+
+/* A map of two regions: Johto, with the Kanto its games reach after it beside it. */
+const twoPageLitSlugs = new Set([
+  "johto-route-29",
+  "johto-national-park",
+  "kanto-route-1",
+]);
+const twoPagePlaces: RegionMapPlaceView[] = getRegionMapPlaceNames(
+  johtoMap,
+).map(({ name, slug }) => ({
+  name,
+  plain: !twoPageLitSlugs.has(slug),
+  slug,
+  walked: false,
+}));
+
+const RegionMapSample = () => {
+  const [selectedSlug, setSelectedSlug] = useState<string | null>(
+    "kanto-route-5",
+  );
+  const here = {
+    label: "you are here",
+    node: (
+      <PokemonPicture
+        alt=""
+        className="size-9"
+        imageUrl={charizard.imageUrl}
+        name={charizard.name}
+        tintSlug="fire"
+      />
+    ),
+    slug: "kanto-cerulean-city",
+  };
+
+  return (
+    <>
+      <Specimen
+        label="a journey"
+        note="Walked roads are blue, the open one red with its name, and your partner stands where you are. A town is a picture of a city or of houses. Names are off until the Names button turns them on, the Milestones button puts the marks on their places, and a place's tip shows under the pointer. In less room it opens on you and drags."
+      >
+        <div className="w-full min-w-0">
+          <RegionMap
+            here={here}
+            label="Kanto map"
+            map={kantoMap}
+            marksName="Milestones"
+            onPlaceSelect={setSelectedSlug}
+            places={mapPlaces}
+            selectedSlug={selectedSlug}
+          />
+        </div>
+      </Specimen>
+      <Specimen
+        label="lit places"
+        note="Where one Pokémon is found: a soft red that fades out and back, the rest pale and plain (only the lit ones are buttons). With no `here` it opens on the lit places."
+      >
+        <div className="w-full min-w-0">
+          <RegionMap
+            label="Kanto map, lit"
+            litSlugs={litSlugs}
+            map={kantoMap}
+            onPlaceSelect={() => {}}
+            places={litMapPlaces}
+            selectedSlug={null}
+          />
+        </div>
+      </Specimen>
+      <Specimen
+        label="two regions"
+        note="A game that walks two regions has them side by side, joined by the road between them. The switch on the map's corner slides from one to the other and counts each region's lit places."
+      >
+        <div className="w-full min-w-0">
+          <RegionMap
+            label="Johto map"
+            litSlugs={twoPageLitSlugs}
+            map={johtoMap}
+            onPlaceSelect={() => {}}
+            places={twoPagePlaces}
+            selectedSlug={null}
+          />
+        </div>
+      </Specimen>
+    </>
+  );
+};
+
 export const pokemonAndGamesSamples: GallerySamples = {
   "collector-card-root": { Sample: CollectorCardRootSample },
   "game-cover": { Sample: GameCoverSample },
@@ -990,6 +1142,7 @@ export const pokemonAndGamesSamples: GallerySamples = {
   "pokemon-tip": { Sample: PokemonTipSample },
   "pokemon-type-filter": { Sample: PokemonTypeFilterSample },
   "pokemon-type-icon": { Sample: PokemonTypeIconSample },
+  "region-map": { Sample: RegionMapSample },
   "pokemon-type-list": { Sample: PokemonTypeListSample },
   "pokemon-wide-card": { phoneHeight: 480, Sample: PokemonWideCardSample },
 };

@@ -71,6 +71,7 @@ import {
   Info,
   Landmark,
   Layers3,
+  LocateFixed,
   LayoutDashboard,
   Library,
   Lighthouse,
@@ -198,6 +199,8 @@ export const appIcons = {
     /* Jump to the end of something that plays. */
     skipToEnd: SkipForward,
     random: Dices,
+    /* Bring a map back to where you are. */
+    recenter: LocateFixed,
     restore: ArchiveRestore,
     retry: RotateCcw,
     save: Save,
@@ -395,6 +398,8 @@ export const appIcons = {
     display: {
       grid: Grid2X2,
       list: List,
+      /* A journey on its region's map. */
+      map: Map,
     },
     mainline: {
       /* Team analysis: how the team holds up. */
