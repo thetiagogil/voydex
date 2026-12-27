@@ -13,6 +13,7 @@ import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { ButtonLink } from "@/shared/components/actions/button-link";
 import { Button } from "@/shared/components/ui/button";
 import { Spinner } from "@/shared/components/ui/spinner";
+import { setAppSearchOpen } from "@/shared/hooks/use-app-search";
 import { cn } from "@/shared/utils/cn";
 
 /*
@@ -29,7 +30,7 @@ export const usePhoneBarTitle = () => useContext(PhoneBarTitleContext);
 /*
  * A control on the red bar: a white icon, drawn 36px like every button with
  * its tap reaching 44px, a soft white wash under the finger (`Button`
- * `bar`). One look for the back arrow, a search, a gear and a page's + or
+ * `bar`). One look for the back arrow, the search, a gear and a page's + or
  * Save: a link is `PhoneBarLink`, an action `PhoneBarButton`.
  */
 type PhoneBarIcon = ComponentProps<typeof AppIcon>["icon"];
@@ -67,6 +68,19 @@ export const PhoneBarButton = ({
   <Button type="button" variant="bar" size="icon" aria-label={label} {...props}>
     {busy ? <Spinner className="size-5" /> : <AppIcon icon={icon} size="lg" />}
   </Button>
+);
+
+/*
+ * The app's search on the red bar: the magnifier that opens the panel that
+ * finds everything, on every page's bar and a Play's.
+ */
+export const PhoneBarSearch = () => (
+  <PhoneBarButton
+    icon={appIcons.actions.search}
+    label="Search"
+    aria-haspopup="dialog"
+    onClick={() => setAppSearchOpen(true)}
+  />
 );
 
 /*
@@ -120,7 +134,10 @@ export const PhoneBarToolsProvider = ({
 export const PhoneBarToolSlot = () => {
   const slot = useContext(PhoneBarToolSlotContext);
 
-  return <div ref={slot?.setElement} className="flex items-center" />;
+  /* Empty, it takes no room, so what sits before it reaches the bar's end. */
+  return (
+    <div ref={slot?.setElement} className="flex items-center empty:hidden" />
+  );
 };
 
 /*

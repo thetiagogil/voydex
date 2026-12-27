@@ -5,6 +5,10 @@ import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { ConfirmDialog } from "@/shared/components/overlays/confirm-dialog";
 import { OverlayDialog } from "@/shared/components/overlays/overlay-dialog";
 import { OverlaySheet } from "@/shared/components/overlays/overlay-sheet";
+import {
+  SearchMarkedText,
+  SearchPanel,
+} from "@/shared/components/overlays/search-panel";
 import { FactRow } from "@/shared/components/surfaces/fact-row";
 import { Button } from "@/shared/components/ui/button";
 import {
@@ -23,6 +27,12 @@ import { MenuOptionContent } from "@/shared/components/overlays/menu-option-cont
 import { OfflineDataDialog } from "@/shared/components/overlays/offline-data-dialog";
 import { SheetSection } from "@/shared/components/overlays/sheet-section";
 import { SearchControl } from "@/shared/components/fields/search-control";
+import { EmptyState } from "@/shared/components/surfaces/empty-state";
+import {
+  matchSearchText,
+  prepareSearchQuery,
+  prepareSearchText,
+} from "@/shared/utils/search-match";
 import {
   Popover,
   PopoverContent,
@@ -41,6 +51,7 @@ import {
   OverlayFrameCover,
   OverlaySheetCover,
   PopoverCover,
+  SearchPanelCover,
   ToasterCover,
 } from "./overlay-covers";
 
@@ -110,6 +121,74 @@ const OverlayDialogSample = () => (
     </OverlayDialog>
   </Specimen>
 );
+
+/* A few things to find, by the group each shows under. */
+const searchSampleGroups = [
+  {
+    icon: appIcons.views.mainline.plays,
+    names: ["Sword nuzlocke", "Scarlet first run"],
+    title: "Your Plays",
+  },
+  {
+    icon: appIcons.modules.codex,
+    names: ["Swampert", "Swellow", "Swinub", "Snorlax", "Scizor"],
+    title: "Pokémon",
+  },
+].map((group) => ({
+  ...group,
+  names: group.names.map((name) => prepareSearchText(name)),
+}));
+
+const SearchPanelSample = () => {
+  const [open, setOpen] = useState(false);
+  const [typed, setTyped] = useState("");
+  const query = prepareSearchQuery(typed);
+  const groups = searchSampleGroups.flatMap((group) => {
+    const rows = group.names.flatMap((name) => {
+      const hit = matchSearchText(name, query);
+
+      return hit
+        ? [
+            {
+              href: "#search-panel",
+              key: name.text,
+              leading: <AppIcon icon={group.icon} />,
+              line: group.title,
+              title: <SearchMarkedText marks={hit.ranges} text={name.text} />,
+            },
+          ]
+        : [];
+    });
+
+    return rows.length ? [{ key: group.title, rows, title: group.title }] : [];
+  });
+
+  return (
+    <Specimen
+      label="SearchPanel"
+      note="Type sw: the typed letters turn blue, ↑ and ↓ move the mark"
+    >
+      <Button variant="secondary" onClick={() => setOpen(true)}>
+        Open the search
+      </Button>
+      <SearchPanel
+        open={open}
+        onOpenChange={setOpen}
+        label="Search"
+        placeholder="Search Pokémon and Plays"
+        value={typed}
+        onValueChange={setTyped}
+        groups={groups}
+        empty={
+          <EmptyState
+            variant={typed ? "no-match" : "bare"}
+            title={typed ? `Nothing called “${typed}”.` : "Type a name."}
+          />
+        }
+      />
+    </Specimen>
+  );
+};
 
 const ConfirmDialogSample = () => {
   const [open, setOpen] = useState<"danger" | "default" | "fails" | null>(null);
@@ -486,6 +565,11 @@ export const overlaySamples: GallerySamples = {
     phoneHeight: 720,
     Cover: OverlayDialogCover,
     Sample: OverlayDialogSample,
+  },
+  "search-panel": {
+    phoneHeight: 720,
+    Cover: SearchPanelCover,
+    Sample: SearchPanelSample,
   },
   "alert-dialog": { Cover: ConfirmDialogCover, Sample: AlertDialogSample },
   "confirm-dialog": {

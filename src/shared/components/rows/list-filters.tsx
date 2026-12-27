@@ -117,7 +117,7 @@ type ListBandProps = {
 
 /*
  * A list page's band: its head, what switches its views, then its search
- * and filters (`ListFilters`). From 768px the round search button in the
+ * and filters (`ListFilters`). From 768px the round filter button in the
  * head folds them. On a phone the band holds the head alone and ends close,
  * so the pinned row under it reads as the same band and stays as the page
  * scrolls.

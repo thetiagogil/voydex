@@ -40,7 +40,7 @@ const getScrollers = (target: Element): Element[] => {
  * you went, and goes at once when motion is reduced. It ends where
  * `scrollIntoView` ends, clear of the bars (the page's scroll padding), and
  * asks for that place again on every frame, so a row that opens on the way
- * doesn't throw it off. Your own scroll stops it, and typing (⌘K, then a name)
+ * doesn't throw it off. Your own scroll stops it, and typing (/, then a name)
  * ends it there at once. Arriving on a page is not a
  * glide: that uses `scrollIntoView`.
  */

@@ -44,6 +44,11 @@ type OverlayDialogBaseProps = {
   initialFocus?: DialogContentProps["initialFocus"];
   onOpenChange?: (open: boolean) => void;
   open?: boolean;
+  /*
+   * `top` hangs it near the top from 640px instead of centring it, for a
+   * dialog that grows and shrinks as you type (search): its field stays put.
+   */
+  placement?: "center" | "top";
   /* `alertdialog` for a form that asks before something is lost. */
   role?: "alertdialog";
   size?: OverlayDialogSize;
@@ -70,9 +75,9 @@ export type OverlayDialogProps =
 
 /*
  * The one dialog, for something quick: a name, a rule's details, a short
- * form. It is centred at every width, with the same title, corner close,
- * scrolling body and footer as the sheet. A confirm that only asks yes or no
- * is a `ConfirmDialog`.
+ * form. It is centred at every width (search alone hangs near the top),
+ * with the same title, corner close, scrolling body and footer as the sheet.
+ * A confirm that only asks yes or no is a `ConfirmDialog`.
  */
 export const OverlayDialog = (props: OverlayDialogProps) => {
   const titleRef = useRef<HTMLHeadingElement>(null);
@@ -84,6 +89,7 @@ export const OverlayDialog = (props: OverlayDialogProps) => {
     initialFocus,
     onOpenChange,
     open,
+    placement = "center",
     role,
     size = "md",
     trigger,
@@ -121,6 +127,7 @@ export const OverlayDialog = (props: OverlayDialogProps) => {
           "gap-0 p-0",
           /* A bare dialog scrolls as a whole, as the primitive does. */
           !bare && "flex max-h-[85dvh] flex-col overflow-hidden",
+          placement === "top" && "sm:top-21 sm:translate-y-0",
           sizeClassNames[size],
           className,
         )}

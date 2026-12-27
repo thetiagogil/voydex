@@ -5,22 +5,26 @@ import { expect, test } from "../support/test";
 import { startPlay, uniquePlayName } from "../support/plays";
 
 /*
- * ⌘K (Ctrl+K off a Mac) opens a list's search and filters from anywhere on
- * its page, on a computer. Playwright's `ControlOrMeta` is the machine's own.
+ * `/` opens a list's search and filters from anywhere on its page, on a
+ * computer. ⌘K is the app's own search (`search.spec.ts`).
  */
-const quickKey = "ControlOrMeta+k";
+const listKey = "/";
 
 /*
  * Presses it until the search has the cursor: a page drawn ahead shows its
  * button a moment before it listens. A second press only focuses it again.
  */
-const pressQuickKey = (page: Page) =>
+const pressListKey = (page: Page) =>
   expect(async () => {
-    await page.keyboard.press(quickKey);
+    /* In the search already, the key would be a letter of what you look for. */
+    if (!(await page.locator("input:focus").count())) {
+      await page.keyboard.press(listKey);
+    }
+
     await expect(page.locator("input:focus")).toBeVisible({ timeout: 1000 });
   }).toPass();
 
-test.describe("The quick key for search and filters", () => {
+test.describe("The list key for search and filters", () => {
   test("opens a list's bar from far down the page, cursor in its search", async ({
     page,
   }) => {
@@ -28,7 +32,7 @@ test.describe("The quick key for search and filters", () => {
 
     const playId = await startPlay(page, {
       game: "Pokémon Scarlet, 2022",
-      name: uniquePlayName("Quick key"),
+      name: uniquePlayName("List key"),
       partner: "Sprigatito",
     });
 
@@ -49,7 +53,7 @@ test.describe("The quick key for search and filters", () => {
           page.getByRole("button", { name: "Show search and filters" }),
         ).toBeVisible();
         await page.evaluate(() => window.scrollTo(0, 2000));
-        await pressQuickKey(page);
+        await pressListKey(page);
         await expect(
           page.getByRole("button", { name: "Hide search and filters" }),
         ).toBeInViewport({ ratio: 1 });
@@ -83,14 +87,14 @@ test.describe("The quick key for search and filters", () => {
     await expect(
       page.getByRole("button", { name: "Show search and filters" }),
     ).toBeVisible();
-    await pressQuickKey(page);
+    await pressListKey(page);
 
     const search = page.locator("input:focus");
 
     await expect(search).toBeVisible();
     await search.evaluate((input: HTMLInputElement) => input.blur());
     await page.evaluate(() => window.scrollTo(0, 2000));
-    await pressQuickKey(page);
+    await pressListKey(page);
     await expect(search).toBeInViewport({ ratio: 1 });
   });
 
@@ -104,15 +108,57 @@ test.describe("The quick key for search and filters", () => {
     });
 
     await page.getByRole("button", { name: "New rule" }).click();
-    await expect(page.getByRole("dialog", { name: "New rule" })).toBeVisible();
-    await page.keyboard.press(quickKey);
+
+    const dialog = page.getByRole("dialog", { name: "New rule" });
+
+    await expect(dialog).toBeVisible();
+    /* Off the name field, where the key would only be a letter. */
+    await dialog.getByRole("button", { name: "Close" }).focus();
+    await page.keyboard.press(listKey);
     await page.keyboard.press("Escape");
     await expect(page.getByRole("dialog")).toHaveCount(0);
     await expect(opener).toHaveAttribute("aria-expanded", "false");
 
     await opener.hover();
     await expect(page.locator('[data-slot="tooltip-content"]')).toHaveText(
-      /^Search and filter(⌘|Ctrl)K$/,
+      /^Search and filter\/$/,
     );
+  });
+
+  test("is a letter while you type, and Settings switches it off", async ({
+    page,
+  }) => {
+    await page.goto("/app/codex/pokemon", { waitUntil: "networkidle" });
+
+    const opener = page.getByRole("button", {
+      name: "Show search and filters",
+    });
+
+    await expect(opener).toBeVisible();
+    await pressListKey(page);
+
+    const search = page.locator("input:focus");
+
+    await search.fill("type");
+    await page.keyboard.press(listKey);
+    await expect(search).toHaveValue("type/");
+
+    await page.goto("/app/settings", { waitUntil: "networkidle" });
+
+    const off = page.getByRole("switch", { name: "Slash key on lists" });
+
+    await expect(off).toBeChecked();
+    await off.click();
+    await expect(off).not.toBeChecked();
+
+    await page.goto("/app/codex/pokemon", { waitUntil: "networkidle" });
+    await expect(opener).toBeVisible();
+    await expect(opener).not.toHaveAttribute("aria-keyshortcuts");
+    await page.keyboard.press(listKey);
+    await opener.hover();
+    await expect(page.locator('[data-slot="tooltip-content"]')).toHaveText(
+      "Search and filter",
+    );
+    await expect(opener).toHaveAttribute("aria-expanded", "false");
   });
 });

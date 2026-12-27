@@ -39,6 +39,24 @@ only for backups. Mainline, Settings, You and the Codex take this frame.
   between those pages from 768px: the Collection's views switch and the
   Simulator's button on Plans' red bar show
   only on phones, where there is no top bar.
+- **Search:** one search finds anything you can open: a Pokémon (by name,
+  number or a form's name), a game, a Pokédex, and your own Plays and
+  Plans, which are also found by their game and a Play by its rules, tags
+  and trainer. On the top bar it is the Search button before your account
+  icon (the word and its key from 1280px, the magnifier alone below); on a
+  phone it is the magnifier at the end of the red bar, before the page's
+  own tools. ⌘K, or Ctrl+K off a Mac, opens it from any page. Results are
+  grouped, yours first (Your Plays, Your Plans, Pokémon, Games,
+  Pokédexes), four of a kind with a quiet All that shows the rest in
+  place. The letters you typed are blue in each name, and a result found
+  by something outside its name says why on its grey line ("Rule:
+  Nuzlocke", "Form: Alolan Vulpix"). A misspelt name shows the closest
+  ones. With nothing typed it lists what you last opened from it, kept on
+  this device. Inside a Play a Pokémon opens on that Play's game. It works
+  offline: the names come with the app's files, your Plays and Plans from
+  this device. Archived Plays and Plans are not found. A list page's own
+  search and filters open with `/` instead (not while you type, and
+  Settings can switch that key off).
 - **Account menu:** Library (`/app/library`, your rules and tags),
   Settings (`/app/settings`) and one way out, the same row in the same
   place: Leave the app on a device used without an account, Log out once
@@ -54,8 +72,9 @@ only for backups. Mainline, Settings, You and the Codex take this frame.
   Collection, Library and Settings back to You), the page's name, and the
   V with the name on Home, which leads out to the front page. Inside a
   Play the bar is the Play's: back to Plays, its cover and name (which
-  opens the Play's head with its facts and quick edits), the Codex's book,
-  which opens the Codex on the Play's game, and a gear for Play settings.
+  opens the Play's head with its facts and quick edits), the search's
+  magnifier, the Codex's book, which opens the Codex on the Play's game,
+  and a gear for Play settings.
 - **Bottom bar (phones, below 768px):** Plays, Planner, Codex and You on a
   fixed bar along the bottom edge. Plays stays current on `/app`, which is
   still where the app opens: on a phone `/app` and `/app/plays` are the one

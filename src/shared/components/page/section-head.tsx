@@ -125,7 +125,7 @@ export const SectionHead = ({
         </div>
       </div>
 
-      {/* A tool handed down by the page (the list's search button) leads. */}
+      {/* A tool handed down by the page (the list's filter button) leads. */}
       <div className="flex shrink-0 items-center gap-2 self-center empty:hidden">
         <PageHeadTool />
         {more ? (

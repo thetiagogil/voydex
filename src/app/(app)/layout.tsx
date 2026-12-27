@@ -1,5 +1,6 @@
 import { FrontDoorMark } from "@/features/app-shell/components/front-door-mark";
 import { AppShell } from "@/features/app-shell/components/app-shell";
+import { SearchEverything } from "@/modules/mainline/features/search/components/search-everything";
 
 import { AppAccountGate } from "./app-account-gate";
 import { AppDeviceGate } from "./app-device-gate";
@@ -14,7 +15,8 @@ import { AppTrainerGate } from "./app-trainer-gate";
  * Right after logging in, the account step stands there instead until the
  * account's newest backup is on the device (it asks nothing). A trainer
  * with no name or icon yet picks them on the trainer step before the app
- * opens.
+ * opens. Search, which finds everything from any page, is drawn beside the
+ * frame, whose bars open it.
  */
 export default function AppLayout({
   children,
@@ -26,6 +28,7 @@ export default function AppLayout({
       <AppAccountGate>
         <AppTrainerGate>
           <AppShell frame="app">{children}</AppShell>
+          <SearchEverything />
         </AppTrainerGate>
       </AppAccountGate>
       <FrontDoorMark />
