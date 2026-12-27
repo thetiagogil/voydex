@@ -22,12 +22,9 @@ import {
   type AppIconComponent,
 } from "@/shared/components/labels/app-icon";
 import { NavigationMenuBar } from "@/shared/components/page/navigation-menu-bar";
-import {
-  NavigationMenuControlLink,
-  NavigationMenuControlTrigger,
-} from "@/modules/mainline/features/plays/hub/shell/play-tab-control";
 import { NavigationMenuOption } from "@/shared/components/page/navigation-menu-option";
 import { NavigationMenuOptionsPanel } from "@/shared/components/page/navigation-menu-options-panel";
+import { PageTab, PageTabMenu } from "@/shared/components/page/page-tabs";
 import { NavigationMenuItem } from "@/shared/components/ui/navigation-menu";
 import { FactRow } from "@/shared/components/surfaces/fact-row";
 
@@ -94,7 +91,7 @@ const CompoundLabel = ({
 );
 
 /*
- * A Play's tabs: quiet pills, the active one solid. Team and Progress open
+ * A Play's tabs, drawn as every page's (`PageTab`). Team and Progress open
  * menus of their views, each with its icon and one line on what it is for.
  * A picked tab lights as soon as it's picked, not when its page arrives.
  */
@@ -168,24 +165,23 @@ export const MainlinePlayNavigation = ({
       listClassName="w-max flex-nowrap gap-2"
     >
       <NavigationMenuItem>
-        <NavigationMenuControlLink
-          active={state.activeSection === "overview"}
-          render={<Link {...tabTo(appRoutes.mainlinePlay(playId))} />}
-          className="justify-center px-4"
+        <PageTab
+          inMenuBar
+          current={state.activeSection === "overview"}
+          {...tabTo(appRoutes.mainlinePlay(playId))}
           {...tourTarget("play-overview")}
         >
           Overview
-        </NavigationMenuControlLink>
+        </PageTab>
       </NavigationMenuItem>
 
       <NavigationMenuItem>
-        <NavigationMenuControlTrigger
-          active={state.activeSection === "team"}
-          className="px-4"
+        <PageTabMenu
+          current={state.activeSection === "team"}
           {...tourTarget("play-team", "team-views")}
         >
           {teamLabel}
-        </NavigationMenuControlTrigger>
+        </PageTabMenu>
         <NavigationMenuOptionsPanel>
           {teamViews.map((view) => (
             <NavigationMenuOption
@@ -201,13 +197,12 @@ export const MainlinePlayNavigation = ({
       </NavigationMenuItem>
 
       <NavigationMenuItem>
-        <NavigationMenuControlTrigger
-          active={state.activeSection === "progress"}
-          className="px-4"
+        <PageTabMenu
+          current={state.activeSection === "progress"}
           {...tourTarget("play-progress", "progress-views")}
         >
           {progressLabel}
-        </NavigationMenuControlTrigger>
+        </PageTabMenu>
         <NavigationMenuOptionsPanel>
           {progressViews.map((view) => (
             <NavigationMenuOption
@@ -223,24 +218,24 @@ export const MainlinePlayNavigation = ({
       </NavigationMenuItem>
 
       <NavigationMenuItem>
-        <NavigationMenuControlLink
-          active={state.activeSection === "history"}
-          render={<Link {...tabTo(appRoutes.mainlinePlayHistory(playId))} />}
-          className="justify-center px-4"
+        <PageTab
+          inMenuBar
+          current={state.activeSection === "history"}
+          {...tabTo(appRoutes.mainlinePlayHistory(playId))}
           {...tourTarget("play-history")}
         >
           History
-        </NavigationMenuControlLink>
+        </PageTab>
       </NavigationMenuItem>
 
       <NavigationMenuItem>
-        <NavigationMenuControlLink
-          active={state.activeSection === "settings"}
-          render={<Link {...tabTo(appRoutes.mainlinePlaySettings(playId))} />}
-          className="justify-center px-4"
+        <PageTab
+          inMenuBar
+          current={state.activeSection === "settings"}
+          {...tabTo(appRoutes.mainlinePlaySettings(playId))}
         >
           Settings
-        </NavigationMenuControlLink>
+        </PageTab>
       </NavigationMenuItem>
     </NavigationMenuBar>
   );

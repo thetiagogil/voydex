@@ -10,7 +10,8 @@ export const choices: CatalogueFamily = {
     {
       question: "Which picker?",
       picks: [
-        { when: "One of a few, or a page's views", id: "segmented-control" },
+        { when: "One of a few", id: "segmented-control" },
+        { when: "What the whole page shows", id: "page-tabs" },
         { when: "One or several of a set", id: "choice-chip" },
         {
           when: "Tick a choice that needs a line to explain it",
@@ -35,18 +36,21 @@ export const choices: CatalogueFamily = {
     {
       id: "segmented-control",
       job: "One of a few",
-      also: ["tabs", "switcher"],
+      also: ["switcher"],
       names: ["SegmentedControl"],
       options: [
         "`pills` separate white pills (filters, scope pickers)",
         "`segment` one track with the pick filled",
-        "`tabs` and `quiet-tabs` for switching views. 36px",
         "`segment` `md` sits in a 48px track beside fields",
         "the same heights on phones, the tap reaching past",
       ],
       phone:
-        "The same heights, their tap reaching 44px below 768px. `phoneScroll` keeps the pills on one row that scrolls edge to edge below 640px. `phoneFit` shares the row below 768px and drops the counts at 380px and under.",
-      never: ["A hand-built row of pill buttons", "a toggle group"],
+        "The same heights, their tap reaching 44px below 768px. `phoneScroll` keeps the pills on one row that scrolls edge to edge below 640px.",
+      never: [
+        "A hand-built row of pill buttons",
+        "a toggle group",
+        "a page's own tabs (`PageTabs`)",
+      ],
     },
     {
       id: "choice-chip",

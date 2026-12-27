@@ -1,10 +1,9 @@
 "use client";
 
-import { getTabChange, Link } from "@/shared/components/actions/link";
+import { Link } from "@/shared/components/actions/link";
 import { type CSSProperties, type ReactNode, useRef } from "react";
 
 import { IconTip } from "@/shared/components/tips/icon-tip";
-import { getTabPillClassName } from "@/shared/components/choices/tab-pill";
 import { useInFilterBar } from "@/shared/components/rows/filter-bar-controls";
 import { useScrollFade } from "@/shared/hooks/use-scroll-fade";
 import { cn } from "@/shared/utils/cn";
@@ -61,13 +60,6 @@ type SegmentedControlProps<TValue extends string> = {
    */
   phoneScroll?: boolean;
   /*
-   * On phones the options share the whole row and never scroll: each is as
-   * wide as its words and grows to fill the row, so a short switch (a page's
-   * two or three tabs) shows all it has. Under 380px the counts step aside
-   * to keep every label whole.
-   */
-  phoneFit?: boolean;
-  /*
    * Every pill the same width, for a row of short marks that reads as a
    * scale (the generations I to IX), so the row doesn't step in and out.
    */
@@ -77,7 +69,7 @@ type SegmentedControlProps<TValue extends string> = {
    * Pills are 36px tall on every screen, so they line up with small buttons;
    * `sm` has the tighter padding, for a short row. A `segment` track is 48px
    * with its options, or 36px as `sm`, as it is in a filter bar unless
-   * given. `tabs` have one size.
+   * given.
    */
   size?: "md" | "sm";
   /*
@@ -86,8 +78,7 @@ type SegmentedControlProps<TValue extends string> = {
    * Pills that pick a scope (which Pokédex, Story journey, collectible set
    * or version) take `strong`; filters stay soft. A pill set on a surface
    * already wearing the soft tint (the game shelf's generation marks) takes
-   * `strong` too, where the soft tint would disappear. `tabs` are always
-   * the solid blue.
+   * `strong` too, where the soft tint would disappear.
    */
   selectedTone?: "soft" | "strong";
   /* `null` when no option is the exact page or value. */
@@ -95,15 +86,10 @@ type SegmentedControlProps<TValue extends string> = {
   /*
    * `pills`: separate white pills, for filters and scope pickers. `segment`:
    * one track, for a switch between modes; it scrolls sideways rather than
-   * overflow. `tabs`: the tabs under a page's title that switch what the
-   * whole page shows (the Library's, the Collection's), drawn as a Play's
-   * tabs are (`getTabPillClassName`). `quiet-tabs`: a phone's switch between
-   * a section's views (a Play's Story, Pokédex and Collectibles): plain words
-   * 36px tall that reach a 44px tap, the current one in a white pill (its
-   * row sits on the band), so the row costs the page little height. See `selectedTone` for how the
-   * first two mark their pick.
+   * overflow. See `selectedTone` for how each marks its pick. Tabs that
+   * switch what the whole page shows are `PageTabs`.
    */
-  variant?: "pills" | "quiet-tabs" | "segment" | "tabs";
+  variant?: "pills" | "segment";
 };
 
 type SegmentedOptionState = {
@@ -139,7 +125,6 @@ export const SegmentedControl = <TValue extends string>({
   iconOnly = false,
   onValueChange,
   options,
-  phoneFit = false,
   phoneScroll = false,
   selectedTone: selectedToneProp,
   size: sizeProp,
@@ -149,13 +134,8 @@ export const SegmentedControl = <TValue extends string>({
   const inFilterBar = useInFilterBar();
   const size = sizeProp ?? (inFilterBar && variant === "segment" ? "sm" : "md");
   const selectedTone =
-    variant === "tabs"
-      ? "strong"
-      : (selectedToneProp ?? (variant === "segment" ? "strong" : "soft"));
+    selectedToneProp ?? (variant === "segment" ? "strong" : "soft");
   const isNavigation = options.some((option) => option.href !== undefined);
-  /* Tabs slide the page under them the way the pick lies. */
-  const isTabs = variant === "tabs" || variant === "quiet-tabs";
-  const currentIndex = options.findIndex((option) => option.value === value);
   const Container = isNavigation ? "nav" : "div";
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -179,29 +159,23 @@ export const SegmentedControl = <TValue extends string>({
         fullWidth ? "flex w-full" : "inline-flex",
         variant === "pills"
           ? "flex-wrap gap-1.5"
-          : variant === "tabs"
-            ? "flex-wrap gap-2"
-            : variant === "quiet-tabs"
-              ? "gap-1"
-              : /*
-                 * The track is a light ink wash, not a surface colour, so it shows
-                 * the same on the page ground, a band and a white card.
-                 */
-                "pale-ground bg-ink/6 no-scrollbar scroll-fade gap-0.5 overflow-x-auto rounded-full p-1",
+          : /*
+             * The track is a light ink wash, not a surface colour, so it shows
+             * the same on the page ground, a band and a white card.
+             */
+            "pale-ground bg-ink/6 no-scrollbar scroll-fade gap-0.5 overflow-x-auto rounded-full p-1",
         phoneScroll &&
           "no-scrollbar max-sm:scroll-fade -mx-(--page-gutter) w-[calc(100%+2*var(--page-gutter))] max-w-none flex-nowrap overflow-x-auto px-(--page-gutter) py-1.5 sm:mx-0 sm:w-auto sm:max-w-full sm:flex-wrap sm:overflow-visible sm:px-0 sm:py-0",
-        phoneFit &&
-          "max-md:flex max-md:w-full max-md:flex-nowrap max-md:gap-1.5",
         className,
       )}
     >
-      {options.map((option, index) => {
+      {options.map((option) => {
         const { ariaCurrent, isActive, isDisabled, isSelected } =
           getSegmentedOptionState(option, value);
         const optionClassName = cn(
           // The pick moves at once, never fades.
           "inline-flex items-center gap-2 rounded-full whitespace-nowrap [&_svg]:size-4",
-          size === "sm" && variant !== "tabs"
+          size === "sm"
             ? "text-13 h-9 min-w-9 justify-center px-3 font-bold"
             : "text-13 h-9 px-4 font-bold",
           /*
@@ -210,13 +184,6 @@ export const SegmentedControl = <TValue extends string>({
            */
           variant === "pills" &&
             "relative max-md:after:absolute max-md:after:inset-x-0 max-md:after:-inset-y-1.5 max-md:after:content-['']",
-          variant === "tabs" && getTabPillClassName(isActive),
-          /* Drawn 36px tall on every screen; its tap reaches 44px. */
-          variant === "quiet-tabs" &&
-            "text-15 relative h-9 px-3.5 font-semibold after:absolute after:inset-x-0 after:-inset-y-1",
-          variant === "tabs" &&
-            isDisabled &&
-            "hover:bg-surface hover:text-ink-2",
           variant === "pills" &&
             (isActive
               ? "border-[1.5px] border-transparent"
@@ -237,32 +204,25 @@ export const SegmentedControl = <TValue extends string>({
            * scrolls, and its options never squeeze over each other (a small
            * one's 36px minimum width would let them).
            */
-          variant === "segment" && !fullWidth && !phoneFit && "shrink-0",
+          variant === "segment" && !fullWidth && "shrink-0",
           iconOnly && "px-3.5 sm:px-3",
           evenWidth && "w-12 justify-center px-0",
           fullWidth && "flex-1 justify-center",
-          phoneFit && "max-md:flex-auto max-md:justify-center max-md:px-2.5",
           /*
            * The pick is filled, with no band. The weight never changes, so
            * picking one doesn't shift its row.
            */
-          variant !== "tabs" &&
-            (isActive
-              ? selectedTone === "strong"
-                ? "bg-calm text-white"
-                : "bg-select-soft text-select-ink"
-              : "text-ink-2"),
-          variant !== "tabs" &&
-            !isActive &&
-            !isDisabled &&
-            "hover:text-ink hover:bg-hover",
+          isActive
+            ? selectedTone === "strong"
+              ? "bg-calm text-white"
+              : "bg-select-soft text-select-ink"
+            : "text-ink-2",
+          !isActive && !isDisabled && "hover:text-ink hover:bg-hover",
           /*
            * Inside a scrolling track the ring is drawn within the option, so
            * the track's edge never cuts it.
            */
           (variant === "segment" || phoneScroll) && "focus-ring-inset",
-          /* On the band its row sits on, the current one is the white pill. */
-          variant === "quiet-tabs" && isActive && "bg-surface",
           isDisabled && "cursor-not-allowed opacity-45",
         );
         const content = (
@@ -289,7 +249,6 @@ export const SegmentedControl = <TValue extends string>({
                 className={cn(
                   "copy-label tabular-nums",
                   isActive ? "text-current" : "text-ink-3",
-                  phoneFit && "max-[380px]:hidden",
                 )}
               >
                 {option.count}
@@ -358,9 +317,6 @@ export const SegmentedControl = <TValue extends string>({
             key={option.value}
             href={option.href}
             scroll={false}
-            transitionTypes={
-              isTabs ? getTabChange(currentIndex, index) : undefined
-            }
             aria-current={ariaCurrent}
             className={optionClassName}
           >

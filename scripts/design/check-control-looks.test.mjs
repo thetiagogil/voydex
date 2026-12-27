@@ -109,4 +109,19 @@ describe("control look check", () => {
     expect(result.stderr).not.toContain("gridClassName");
     expect(result.stderr).not.toContain("buttonClassName");
   });
+
+  it("fails on a control's look handed out by a plain file's function, not on one mark or colour", () => {
+    const result = run({
+      "src/shared/components/choices/tab-pill.ts":
+        'export const getTabPillClassName = (isCurrent: boolean) => cn("h-9 rounded-full", isCurrent ? "bg-calm" : "bg-surface");',
+      "src/modules/reference/features/pokemon/components/ring.ts":
+        'export const ringClassName = "ring-calm ring-2";',
+    });
+
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain(
+      "tab-pill.ts:1  exported look: getTabPillClassName",
+    );
+    expect(result.stderr).not.toContain("ringClassName");
+  });
 });

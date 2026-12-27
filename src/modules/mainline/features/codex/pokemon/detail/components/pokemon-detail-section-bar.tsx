@@ -10,8 +10,8 @@ import {
 } from "@/modules/mainline/features/codex/pokemon/detail/components/pokemon-detail-sections";
 import { PokemonPortrait } from "@/modules/reference/features/pokemon/components/pokemon-portrait";
 import type { PokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
-import { BarLink } from "@/shared/components/page/bar-link";
 import { DockedBar } from "@/shared/components/page/docked-bar";
+import { PageTab } from "@/shared/components/page/page-tabs";
 import { ScrollRow } from "@/shared/components/surfaces/scroll-row";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
 import { scrollIntoRowView } from "@/shared/hooks/use-scroll-fade";
@@ -33,8 +33,8 @@ const phoneScrollPadding =
 
 /*
  * The entry's docked bar (`DockedBar`, as a Play's): once the band scrolls
- * away it docks with the Pokémon and an index of its sections, the one in
- * view marked; cards that sit side by side share one link. Each link jumps to its section; a section the page left out
+ * away it docks with the Pokémon and an index of its sections, drawn as a
+ * page's tabs, the one in view marked; cards that sit side by side share one link. Each link jumps to its section; a section the page left out
  * has no anchor and no link. A phone has no bar: its sections are rows
  * that open, one under the other, so the list is its own index and nothing
  * scrolls sideways. It only keeps a jumped-to row clear of the title bar.
@@ -162,9 +162,9 @@ export const PokemonDetailSectionBar = ({
     const isCurrent = current !== null && link.ids.includes(current);
 
     return (
-      <BarLink key={link.ids[0]} href={`#${link.ids[0]}`} current={isCurrent}>
+      <PageTab key={link.ids[0]} href={`#${link.ids[0]}`} current={isCurrent}>
         {link.label}
-      </BarLink>
+      </PageTab>
     );
   });
 

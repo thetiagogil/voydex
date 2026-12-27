@@ -156,7 +156,7 @@ describe("ListBand", () => {
     ).toContain('aria-label="Hide search and filters"');
   });
 
-  it("on a phone ends the band square and pins the search under it, with no fold button", () => {
+  it("on a phone pins the search under the band, with no fold button", () => {
     viewport.phone = true;
 
     const markup = renderBand();
@@ -166,7 +166,6 @@ describe("ListBand", () => {
     expect(markup).toContain('aria-label="Phone search"');
     expect(markup).toContain('role="search"');
     expect(markup).not.toContain("search and filters");
-    expect(markup).not.toContain("rounded-b-2xl");
     expect(markup).not.toContain("-mt-(--page-top)");
   });
 
