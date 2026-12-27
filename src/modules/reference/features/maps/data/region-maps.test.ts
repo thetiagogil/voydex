@@ -11,7 +11,7 @@ import {
   getMapSheet,
 } from "./region-map-drawing";
 import { hoennEmeraldMap, hoennMap } from "./hoenn-map";
-import { kantoMap } from "./kanto-map";
+import { kantoLetsGoMap, kantoMap } from "./kanto-map";
 import {
   findRegionMap,
   findVersionGroupRegionMap,
@@ -293,11 +293,17 @@ const letsGo = [
 
 describe("findRegionMap", () => {
   it.each([
-    ["Red and Blue", redBlue],
-    ["Yellow", yellow],
-    ["Let's Go", letsGo],
-  ])("draws %s on Kanto's map", (_game, slugs) => {
-    expect(findRegionMap(slugs)).toBe(kantoMap);
+    ["Red and Blue", redBlue, kantoMap],
+    ["Yellow", yellow, kantoMap],
+    /* Let's Go has no Safari Zone, so its Kanto draws none. */
+    ["Let's Go", letsGo, kantoLetsGoMap],
+  ])("draws %s on its own Kanto map", (_game, slugs, map) => {
+    expect(findRegionMap(slugs)).toBe(map);
+  });
+
+  it("draws the Safari Zone as a place of its own, and not at all for Let's Go", () => {
+    expect(kantoMap.places["kanto-safari-zone"]?.kind).toBe("spot");
+    expect("kanto-safari-zone" in kantoLetsGoMap.places).toBe(false);
   });
 
   it("gives no map to a story with a place off it, such as the Sevii Islands", () => {
@@ -324,8 +330,12 @@ describe("findRegionMap", () => {
 });
 
 describe("findVersionGroupRegionMap", () => {
-  it.each(["rb", "yellow", "lgpe"])("walks %s on Kanto's map", (slug) => {
-    expect(findVersionGroupRegionMap(slug)).toBe(kantoMap);
+  it.each([
+    ["rb", kantoMap],
+    ["yellow", kantoMap],
+    ["lgpe", kantoLetsGoMap],
+  ])("walks %s on its own Kanto map", (slug, map) => {
+    expect(findVersionGroupRegionMap(slug)).toBe(map);
   });
 
   it.each(regionMaps.flatMap((map) => map.versionGroupSlugs))(

@@ -1,10 +1,11 @@
 import type { RegionMap } from "../types";
 import { hoennEmeraldMap, hoennMap } from "./hoenn-map";
 import { johtoCrystalMap, johtoHgssMap, johtoMap } from "./johto-map";
-import { kantoMap } from "./kanto-map";
+import { kantoLetsGoMap, kantoMap } from "./kanto-map";
 
 /* Every map, in the order its games came out. */
 export const regionMaps: readonly RegionMap[] = [
+  kantoLetsGoMap,
   kantoMap,
   johtoMap,
   johtoCrystalMap,
