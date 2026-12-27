@@ -10,6 +10,7 @@ import {
   getBestAnswers,
   getAssumedRows,
   getChanceTone,
+  getTheirChance,
   simulatorAnswerSteps,
   toSimulatorFight,
 } from "./simulator-answer";
@@ -130,6 +131,21 @@ describe("a chance in words", () => {
       "5% or less",
       "about 40%",
       "95% or more",
+    ]);
+  });
+
+  it("always adds up to 100% over the two sides", () => {
+    expect(
+      [0, 0.375, 0.5, 0.625, 1].map((yours) => [
+        formatChance(yours),
+        formatChance(getTheirChance(yours)),
+      ]),
+    ).toEqual([
+      ["≤5%", "95%+"],
+      ["40%", "60%"],
+      ["50%", "50%"],
+      ["65%", "35%"],
+      ["95%+", "≤5%"],
     ]);
   });
 

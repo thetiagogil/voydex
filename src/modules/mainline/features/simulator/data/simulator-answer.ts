@@ -103,6 +103,9 @@ export const formatChance = (chance: number) => {
   return percent >= 95 ? "95%+" : percent <= 5 ? "≤5%" : `${percent}%`;
 };
 
+/* Their side of your chance as it is written, so the two add up to 100%. */
+export const getTheirChance = (yours: number) => 1 - nearestFive(yours) / 100;
+
 /* The same chance in a sentence and to a screen reader. */
 export const describeChance = (chance: number) => {
   const percent = nearestFive(chance);
