@@ -8,7 +8,6 @@ import {
 } from "@/modules/reference/features/pokemon/components/pokemon-picture";
 import { PokemonTip } from "@/modules/reference/features/pokemon/components/pokemon-tip";
 import type { PokemonTipFacts } from "@/modules/reference/features/pokemon/data/pokemon-tip-facts";
-import { Link } from "@/shared/components/actions/link";
 import { cn } from "@/shared/utils/cn";
 
 /*
@@ -103,25 +102,26 @@ export const PokemonAvatar = ({
 /*
  * A small Pokémon you can open, its level under it: a team at a glance on a
  * phone (Overview's team). Six across a 320px phone it is 42px wide: its tap
- * reaches 4px round it, into the gap, so it is at least 44px. The link opens
- * the Pokémon's tip, so a keyboard gets it too.
+ * reaches 4px round it, into the gap, so it is at least 44px. The button
+ * opens the Pokémon's tip, so a keyboard gets it too.
  */
 const avatarReachClassName =
   "relative max-md:after:absolute max-md:after:-inset-1 max-md:after:content-['']";
 
 export const PokemonAvatarTile = ({
-  href,
   imageUrl,
   level,
   name,
+  onClick,
   tipName,
   typeSlugs,
 }: {
-  href: string;
   imageUrl: string | null;
   level: number | null;
-  /* What the link is read as: on a team, its nickname. */
+  /* What the button is read as: on a team, its nickname. */
   name: string;
+  /* Opens the Pokémon, over the page you are on. */
+  onClick: () => void;
   /* The name its tip gives, where that is another (the species). */
   tipName?: string | null;
   typeSlugs: readonly (string | null | undefined)[];
@@ -132,8 +132,9 @@ export const PokemonAvatarTile = ({
     <PokemonTip
       pokemon={{ detail, imageUrl, name: tipName ?? name, typeSlugs }}
       trigger={
-        <Link
-          href={href}
+        <button
+          type="button"
+          onClick={onClick}
           className={cn(
             "focus-ring flex w-full min-w-0 flex-col items-center gap-1 rounded-2xl",
             avatarReachClassName,
@@ -151,26 +152,26 @@ export const PokemonAvatarTile = ({
           {detail === null ? null : (
             <span className="text-ink-2 copy-mark tabular-nums">{detail}</span>
           )}
-        </Link>
+        </button>
       }
     />
   );
 };
 
 /*
- * An open slot beside avatars: a dashed ring of the same size. With `href`
+ * An open slot beside avatars: a dashed ring of the same size. With `onClick`
  * it is the way to fill it, a plus in the ring (`label` names it).
  */
 export const PokemonAvatarSlot = ({
   className,
-  href,
+  onClick,
   ...props
 }: Omit<ComponentProps<typeof PokemonPictureSlot>, "className"> & {
   className?: string;
 }) => (
   <PokemonPictureSlot
-    href={href}
-    className={cn(href && avatarReachClassName, className)}
+    onClick={onClick}
+    className={cn(onClick && avatarReachClassName, className)}
     {...props}
   />
 );

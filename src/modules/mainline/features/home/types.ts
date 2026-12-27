@@ -26,9 +26,9 @@ export type HomeMoment = {
 /* Who you are as a trainer, as Home's profile shows it. */
 export type HomeProfile = {
   /*
-   * Every moment of the activity history's weeks across every Play, in no
-   * set order (the grid sorts each day): the grid counts them by day and
-   * each day's tip names them.
+   * Every moment of the activity history's weeks across every Play, and of
+   * the latest moments' days when those are older, in no set order: the
+   * grid counts them by day, and each day's tip and sheet name them.
    */
   activityMoments: HomeMoment[];
   /*

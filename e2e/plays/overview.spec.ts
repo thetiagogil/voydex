@@ -12,7 +12,7 @@ test.describe("Overview", () => {
   test("records a gym from the journey card and stamps its badge @phone", async ({
     page,
   }) => {
-    const playId = await startPlay(page, {
+    await startPlay(page, {
       game: "Pokémon Red, 1996",
       name: uniquePlayName("Journey run"),
       partner: "Bulbasaur",
@@ -52,15 +52,7 @@ test.describe("Overview", () => {
 
     await stamp.click();
 
-    if ((page.viewportSize()?.width ?? 0) >= 1024) {
-      /* Beside the route there is room for it: a stamp opens it in Story. */
-      await page.waitForURL(
-        new RegExp(`/progress/story\\?id=${playId}&record=\\d+`),
-      );
-      return;
-    }
-
-    /* Below 1024px its sheet opens over Overview, and closing it stays there. */
+    /* Its sheet opens over Overview, and closing it stays there. */
     const sheet = page.getByRole("dialog", { name: "Boulder Badge" });
 
     await expect(sheet).toBeVisible(forTheAnswer);
@@ -69,6 +61,49 @@ test.describe("Overview", () => {
     await sheet.getByRole("button", { name: "Close" }).click();
     await expect(sheet).toHaveCount(0);
     await expect(stamp).toBeFocused();
+    expect(page.url()).toBe(overview);
+  });
+
+  test("a Pokémon and the open slot open over Overview @phone", async ({
+    page,
+  }) => {
+    await startPlay(page, {
+      game: "Pokémon Red, 1996",
+      name: uniquePlayName("In place"),
+      partner: "Bulbasaur",
+    });
+    const overview = page.url();
+    const team = page.getByRole("region", { name: "Your team" });
+    const card = team.getByRole("button", { name: /^Bulbasaur/ });
+
+    /* The Roster's own sheet for it, and closing it goes back to its card. */
+    await card.click();
+    const sheet = page.getByRole("dialog", { name: "Bulbasaur" });
+
+    await expect(sheet).toBeVisible(forTheAnswer);
+    await expect(sheet.getByText("Team slot 1")).toBeVisible();
+    await expectAccessible(page);
+    await page.keyboard.press("Escape");
+    await expect(sheet).toHaveCount(0);
+    await expect(card).toBeFocused();
+
+    /* The open slot adds one here, and the focus goes to it. */
+    await team.getByRole("button", { name: "Add Pokémon" }).click();
+    const picker = page.getByRole("dialog", { name: "Which Pokémon?" });
+
+    await picker
+      .getByRole("searchbox", { name: "Search Pokémon" })
+      .fill("pidgey");
+    await picker.getByRole("button", { name: /^Pidgey,/ }).click();
+    const details = page.getByRole("dialog", { name: "Pidgey" });
+    const added = waitForAction(page);
+
+    await details.getByRole("button", { name: "Add Pidgey" }).click();
+    await added;
+    await expect(details).toHaveCount(0, forTheAnswer);
+    await expect(team.getByRole("button", { name: /^Pidgey/ })).toBeFocused(
+      forTheAnswer,
+    );
     expect(page.url()).toBe(overview);
   });
 
@@ -202,7 +237,7 @@ test.describe("Overview", () => {
   });
 });
 
-test("a milestone cleared in Story records again from Overview", async ({
+test("a milestone cleared from its stamp records again from Overview", async ({
   page,
 }) => {
   await startPlay(page, {
@@ -220,11 +255,14 @@ test("a milestone cleared in Story records again from Overview", async ({
   await recorded;
   await expect(stamps).toContainText(/1 of \d+/, forTheAnswer);
 
-  /* To Story and back inside the app, so the Play stays open. */
+  /* The stamp opens Boulder Badge over Overview: clear it there. */
+  const overview = page.url();
+
   await stamps.getByRole("button", { name: /^Boulder Badge/ }).click();
-  await page.waitForURL(/\/progress\/story\?/);
-  /* The stamp opens Boulder Badge in Story: clear it there. */
-  await page.getByRole("button", { name: "Edit" }).click();
+  await page
+    .getByRole("dialog", { name: "Boulder Badge" })
+    .getByRole("button", { name: "Edit" })
+    .click();
   await page.getByRole("menuitem", { name: "Mark incomplete" }).click();
   const cleared = waitForAction(page);
   await page
@@ -232,7 +270,7 @@ test("a milestone cleared in Story records again from Overview", async ({
     .getByRole("button", { name: "Mark incomplete" })
     .click();
   await cleared;
-  await page.goBack();
+  expect(page.url()).toBe(overview);
 
   /* It is the next objective again, unstamped, and Record still records. */
   await expect(badge).toBeVisible(forTheAnswer);
@@ -286,7 +324,9 @@ test.describe("Overview on a phone", () => {
 
     await expect(journey).toBeVisible(forTheAnswer);
     /* The team is one row of small Pokémon, each opening that Pokémon. */
-    await expect(team.getByRole("link", { name: /^Bulbasaur/ })).toBeVisible();
+    await expect(
+      team.getByRole("button", { name: /^Bulbasaur/ }),
+    ).toBeVisible();
 
     const end = await firstScreenEnd(page);
 
@@ -507,7 +547,7 @@ test.describe("Overview on a phone", () => {
     ).toBeVisible(forTheAnswer);
   });
 
-  test("the + sends a partner still to choose to Story's form @phone", async ({
+  test("the + opens a partner still to choose in Story's form, over the page @phone", async ({
     page,
   }) => {
     await startPlay(page, {
@@ -515,17 +555,20 @@ test.describe("Overview on a phone", () => {
       name: uniquePlayName("No partner"),
       partner: null,
     });
-    await page.getByRole("button", { name: "Add to this Play" }).click();
+    const overview = page.url();
+    const add = page.getByRole("button", { name: "Add to this Play" });
 
     /* A choice is never recorded without its pick. */
-    const record = page.getByRole("menuitem", { name: /^Record / });
+    await add.click();
+    await page.getByRole("menuitem", { name: /^Record / }).click();
+    const form = page.getByRole("dialog", { name: "Record Choose Starter" });
 
-    await expect(record).toHaveAttribute(
-      "href",
-      /\/progress\/story\?id=.+&record=\d+/,
-    );
-    await record.click();
-    await page.waitForURL(/\/progress\/story\?/);
+    await expect(form).toBeVisible(forTheAnswer);
+    await expectAccessible(page);
+    expect(page.url()).toBe(overview);
+    await page.keyboard.press("Escape");
+    await expect(form).toHaveCount(0);
+    await expect(add).toBeFocused();
   });
 
   test("the + adds a Pokémon without leaving the page @phone", async ({
@@ -566,7 +609,9 @@ test.describe("Overview on a tablet", () => {
     const team = page.getByRole("region", { name: "Your team" });
 
     await expect(journey).toBeVisible(forTheAnswer);
-    await expect(team.getByRole("link", { name: /^Bulbasaur/ })).toBeVisible();
+    await expect(
+      team.getByRole("button", { name: /^Bulbasaur/ }),
+    ).toBeVisible();
 
     /* Six places, all on one line and none wider than the page. */
     const places = await team.evaluate((section) =>

@@ -79,17 +79,17 @@ describe("PokemonAvatarTile", () => {
   it("is read by its nickname and tips as its species", () => {
     const markup = renderToStaticMarkup(
       <PokemonAvatarTile
-        href="/app/plays/play/team?id=1"
         imageUrl="/art/typhlosion.png"
         level={48}
         name="Comet"
+        onClick={() => {}}
         tipName="Typhlosion"
         typeSlugs={["fire"]}
       />,
     );
 
-    /* The link is the trigger, so a keyboard opens the tip too. */
-    expect(markup).toMatch(/<a [^>]*data-slot="tooltip-trigger"/);
+    /* The button is the trigger, so a keyboard opens the tip too. */
+    expect(markup).toMatch(/<button [^>]*data-slot="tooltip-trigger"/);
     expect(markup.match(/data-slot="tooltip-trigger"/g)).toHaveLength(1);
     expect(markup).toContain('<span class="sr-only">Comet </span>');
     expect(markup).toContain("Lv. 48");

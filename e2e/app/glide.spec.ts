@@ -73,7 +73,7 @@ const openPage = async (page: Page, address: string) => {
 const openCharmander = async (page: Page) => {
   await openPage(page, "/app/codex/pokemon/charmander?game=rb");
 
-  const icon = page.getByRole("link", { name: "Add to a Play" });
+  const icon = page.getByRole("link", { name: "Your Plays" });
 
   await expect(icon).toBeVisible();
   await page.waitForLoadState("networkidle");

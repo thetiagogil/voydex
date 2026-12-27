@@ -15,6 +15,8 @@ import {
   getTeamMemberGender,
   getTeamMemberMeta,
   getTeamMemberPosition,
+  getTeamMemberProfileData,
+  getTeamMemberSheetState,
   getTeamMoves,
 } from "./team-member-model";
 
@@ -402,5 +404,64 @@ describe("getCompactTeamMemberFacts", () => {
       ["Ability", "Not recorded"],
       ["Held item", "None"],
     ]);
+  });
+});
+
+describe("getTeamMemberSheetState", () => {
+  it("opens to edit on a phone and to view on anything wider", () => {
+    expect(getTeamMemberSheetState(buddy, { asked: null, isPhone: true })).toBe(
+      "edit",
+    );
+    expect(
+      getTeamMemberSheetState(buddy, { asked: null, isPhone: false }),
+    ).toBe("view");
+  });
+
+  it("goes by what was asked for", () => {
+    expect(
+      getTeamMemberSheetState(buddy, { asked: "view", isPhone: true }),
+    ).toBe("view");
+    expect(
+      getTeamMemberSheetState(buddy, { asked: "edit", isPhone: false }),
+    ).toBe("edit");
+  });
+
+  it("only views one that has left, and none at all", () => {
+    const left = { ...buddy, roster_state_slug: "retired" };
+
+    expect(
+      getTeamMemberSheetState(left, { asked: "edit", isPhone: true }),
+    ).toBe("view");
+    expect(getTeamMemberSheetState(null, { asked: null, isPhone: true })).toBe(
+      "view",
+    );
+  });
+});
+
+describe("getTeamMemberProfileData", () => {
+  const data = {
+    battles: { buddy: { id: "battle" } },
+    moments: {
+      byPokemonId: { buddy: [{ event_id: "one" }] },
+      context: { badges: [], trophyMilestoneIds: [], typeSlugsByFormId: [] },
+    },
+    ruleChecks: [],
+  } as unknown as Parameters<typeof getTeamMemberProfileData>[0];
+
+  it("is that Pokémon's own battle forms and moments", () => {
+    const profile = getTeamMemberProfileData(data, {
+      ...buddy,
+      play_pokemon_id: "buddy",
+    });
+
+    expect(profile.battle).toEqual({ id: "battle" });
+    expect(profile.moments?.events).toEqual([{ event_id: "one" }]);
+    expect(profile.warnings).toEqual([]);
+  });
+
+  it("has none of either for a Pokémon the read has nothing for", () => {
+    expect(
+      getTeamMemberProfileData(data, { ...buddy, play_pokemon_id: "other" }),
+    ).toMatchObject({ battle: null, moments: null });
   });
 });
