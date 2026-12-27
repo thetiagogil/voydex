@@ -12,6 +12,7 @@ export const overlays: CatalogueFamily = {
       picks: [
         { when: "A task or details beside the page", id: "overlay-sheet" },
         { when: "One short thing in the middle", id: "overlay-dialog" },
+        { when: "Finding anything in the app", id: "search-panel" },
         {
           when: "A question before something that can't be undone",
           id: "confirm-dialog",
@@ -52,10 +53,31 @@ export const overlays: CatalogueFamily = {
       options: [
         "`size` `sm` 384, `md` 448, `lg` 512, `xl` 720, `2xl` 880px, `full`",
         "`role` `alertdialog` for a form that asks before something is lost",
+        "`placement` `top` opens it near the top from 640px, for one that grows as you type (the search)",
       ],
       phone:
         "Stays a centred dialog, 16px in from the screen's edges. With `fullScreenOnPhone` it fills the screen below 640px, the close button above the content.",
       never: ["`DialogContent` used directly"],
+    },
+    {
+      id: "search-panel",
+      level: "special",
+      job: "The search that finds anything from every page",
+      also: ["command palette", "global search", "quick open"],
+      names: ["SearchPanel", "SearchMarkedText"],
+      use: "`SearchPanel` is the field and its grouped results, told what to show. `SearchMarkedText` draws a name with the typed letters in blue.",
+      options: [
+        "`groups` of rows under a small heading, each row a link with a 36px picture, a name and a grey line, with marks right after that line (`lineEnd`: a Pokémon's types)",
+        "A group's `more` is quiet words with a small arrow at its heading's end (All 11), a `ghost` button that shows the rest in place and folds it again",
+        "`note` is a line above the results (the closest names), `empty` what shows with no rows",
+        "↑ and ↓ move the marked row, Enter opens it, ⌘ or Ctrl with Enter opens it in a new tab, Esc closes",
+      ],
+      phone:
+        "Fills the screen below 640px: the field sits in the red bar after a back arrow, the results below it.",
+      never: [
+        "Another search dialog",
+        "A page's own list search, which is `ListFilters`",
+      ],
     },
     {
       id: "overlay-frame",

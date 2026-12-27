@@ -52,6 +52,18 @@ export const OverlayDialogCover = () => (
   </OverPage>
 );
 
+export const SearchPanelCover = () => (
+  <OverPage className="items-start justify-center pt-4">
+    <Card size="sm" className="w-3/5">
+      <p className="copy-strong text-ink-3">Search</p>
+      <p className="copy-strong">
+        <span className="text-calm">Sw</span>ampert
+      </p>
+      <Lines count={2} />
+    </Card>
+  </OverPage>
+);
+
 export const ConfirmDialogCover = () => (
   <OverPage className="items-center justify-center">
     <Card size="sm">

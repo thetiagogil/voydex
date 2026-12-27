@@ -14,7 +14,7 @@ import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { PageHeadToolProvider } from "@/shared/components/page/page-head-tool";
 import { Button } from "@/shared/components/ui/button";
 import { IconTip } from "@/shared/components/tips/icon-tip";
-import { useQuickKey } from "@/shared/hooks/use-quick-key";
+import { useListKey } from "@/shared/hooks/use-list-key";
 import { cn } from "@/shared/utils/cn";
 import { glideTo } from "@/shared/utils/glide";
 
@@ -142,10 +142,11 @@ const FilterDot = () => (
 );
 
 /*
- * The round search button that folds a list's bar, as tall as the head's
- * main action beside it; the bar opens under the title. The quick key (⌘K,
- * or Ctrl+K off a Mac) opens the bar from anywhere on the page, brings it
- * into view and puts the cursor in its search. Its tip names the key.
+ * The round button that folds a list's bar, as tall as the head's main
+ * action beside it; the bar opens under the title. It wears the filter icon:
+ * the bars' magnifier is the app's search, which finds everything. The list
+ * key (`/`) opens the bar from anywhere on the page, brings it into view and
+ * puts the cursor in its search. Its tip names the key while the key is on.
  */
 export const FoldToggle = ({
   activeCount = 0,
@@ -159,7 +160,7 @@ export const FoldToggle = ({
   open: boolean;
 }) => {
   const placeRef = useRef<HTMLSpanElement>(null);
-  const quickKey = useQuickKey((event) => {
+  const listKey = useListKey((event) => {
     const place = placeRef.current;
 
     /* Not while a sheet or dialog covers the page, or where the button hides. */
@@ -191,7 +192,7 @@ export const FoldToggle = ({
       className="relative shrink-0 scroll-mt-[calc(var(--bar-h)+1.5rem)] scroll-mb-40"
     >
       <IconTip
-        keys={open ? undefined : quickKey.keys}
+        keys={open ? undefined : listKey?.keys}
         label={open ? "Hide search and filter" : "Search and filter"}
         side="bottom"
         trigger={
@@ -201,13 +202,13 @@ export const FoldToggle = ({
             size="icon"
             aria-expanded={open}
             aria-controls={controls}
-            aria-keyshortcuts={open ? undefined : quickKey.shortcut}
+            aria-keyshortcuts={open ? undefined : listKey?.shortcut}
             aria-label={foldLabel(open)}
             data-tour="list-search"
             onClick={() => onOpenChange(!open)}
           >
             <AppIcon
-              icon={open ? appIcons.actions.close : appIcons.actions.search}
+              icon={open ? appIcons.actions.close : appIcons.actions.filter}
             />
           </Button>
         }

@@ -113,7 +113,7 @@ const PageHeaderSample = () => (
 const PageHeadToolSample = () => (
   <Specimen
     label="PageHeadTool"
-    note="The list hands its search button to the head, before its action"
+    note="The list hands its filter button to the head, before its action"
     ground="band"
     className={column}
   >

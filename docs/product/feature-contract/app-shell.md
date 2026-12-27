@@ -141,9 +141,11 @@ saved on `public.user_preferences` and applies across the app: Full plays
 every animation unless the device asks for reduced motion, and None stills
 them all (the root element carries `data-motion="none"`). Search and
 filters (Folded or Always open) is saved there too: Folded keeps every list's
-search and filter bar under its search button until you open it or a search
+search and filter bar under its filter button until you open it or a search
 or filter is on; Always open shows it on arrival, and the button still folds
-it for that visit. Mode and
+it for that visit. Slash key on lists is a switch kept on this device, on
+until you turn it off: `/` opens a list's search and filters from anywhere
+on its page. Mode and
 Colour theme wait on #38 with pending markers; only the light look is
 designed. New Play defaults are what a new Play starts tracking: Story on or
 off, the Pokédex as caught only or caught and seen, and Collectibles on or

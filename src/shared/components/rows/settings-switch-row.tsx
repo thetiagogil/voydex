@@ -7,6 +7,8 @@ import { Switch } from "@/shared/components/ui/switch";
 
 type SettingsSwitchRowProps = {
   checked: boolean;
+  /* Placement only, such as hiding a row a phone has no use for. */
+  className?: string;
   description?: ReactNode;
   disabled?: boolean;
   onCheckedChange: (checked: boolean) => void;
@@ -19,6 +21,7 @@ type SettingsSwitchRowProps = {
  */
 export const SettingsSwitchRow = ({
   checked,
+  className,
   description,
   disabled,
   onCheckedChange,
@@ -27,7 +30,12 @@ export const SettingsSwitchRow = ({
   const titleId = useId();
 
   return (
-    <SettingsRow title={title} titleId={titleId} description={description}>
+    <SettingsRow
+      className={className}
+      title={title}
+      titleId={titleId}
+      description={description}
+    >
       <Switch
         aria-labelledby={titleId}
         checked={checked}

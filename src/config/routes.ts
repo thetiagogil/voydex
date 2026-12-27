@@ -52,9 +52,14 @@ export const appRoutes = {
 
     return `/app/codex/pokemon/${speciesSlug}?${query.toString()}`;
   },
-  /* A Pokémon's entry in the version group it was introduced in. */
-  codexPokemonSpecies: (speciesSlug: string) =>
-    `/app/codex/pokemon/${speciesSlug}`,
+  /*
+   * A Pokémon's entry in the version group it was introduced in, or, with a
+   * special form, where that form can first be found.
+   */
+  codexPokemonSpecies: (speciesSlug: string, formSlug?: string) =>
+    formSlug
+      ? `/app/codex/pokemon/${speciesSlug}?form=${encodeURIComponent(formSlug)}`
+      : `/app/codex/pokemon/${speciesSlug}`,
   /* A version group's page, with one of its games picked in the version switch. */
   codexVersionGroup: (versionGroupSlug: string, gameSlug?: string) =>
     gameSlug

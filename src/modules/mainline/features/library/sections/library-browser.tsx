@@ -35,7 +35,7 @@ import { SelectControl } from "@/shared/components/fields/select-control";
 
 /*
  * The Library's band (its head, the tabs and, folded under the head's
- * search button, the bar) and the open tab's list. Rules search by name or
+ * filter button, the bar) and the open tab's list. Rules search by name or
  * kind, narrow by kind and sort by name or use; presets search; tags search
  * and sort.
  */

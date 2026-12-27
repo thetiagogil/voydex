@@ -10,6 +10,7 @@ import {
   isPlayPath,
 } from "@/features/app-shell/utils/app-navigation";
 import {
+  PhoneBarSearch,
   PhoneBarTitle,
   PhoneBarTitleProvider,
   PhoneBarToolSlot,
@@ -18,8 +19,8 @@ import {
 
 /*
  * Phones, outside a Play: the red title bar with the page's name, a back
- * arrow on a page you reach from another, and the page's own tools at its
- * end (`PhoneBarTools`: New Play on Plays). A page the bar
+ * arrow on a page you reach from another, and at its end the app's search,
+ * then the page's own tools (`PhoneBarTools`: New Play on Plays). A page the bar
  * has no name for shows the V and the name. A Play draws its own.
  */
 export const AppPhoneBar = () => (
@@ -48,7 +49,12 @@ const PhoneBar = ({
   return (
     <PhoneTitleBar
       back={page?.back}
-      trailing={<PhoneBarToolSlot />}
+      trailing={
+        <>
+          <PhoneBarSearch />
+          <PhoneBarToolSlot />
+        </>
+      }
       title={page ? <PhoneBarTitle>{page.title}</PhoneBarTitle> : <BrandLink />}
     />
   );
