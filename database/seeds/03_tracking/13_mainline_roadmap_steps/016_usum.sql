@@ -13,7 +13,8 @@
 -- pattern: a place the walkthrough passes (location_id) or a milestone
 -- (milestone_id), which sits at its own place. It is Sun / Moon's route with
 -- these games' own story, and a place keeps Sun / Moon's note where the game
--- plays the same there. The optional beats all come after the League.
+-- plays the same there. The optional beats come after the League, except
+-- Necrozma, who waits on the climb to it.
 -- A place step carries a note on what happens there. It shows in the place's
 -- detail only, and never lists the Pokémon found there, which the detail
 -- already shows.
@@ -215,16 +216,16 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (16, 93, 531, NULL, 'A lift from Tapu Village takes you up the frozen mountain. Gladion battles you on the way.', NULL, NULL),
   -- 94: Gladion (battle)
   (16, 94, 531, NULL, NULL, NULL, 16050),
-  -- 95: Pokémon League
-  (16, 95, 931, NULL, 'Alola''s first Pokémon League, just built. Its four rooms can be taken in any order. Once you go in, there''s no way out until you win or lose.', NULL, NULL),
-  -- 96: Pokémon League (milestone)
-  (16, 96, NULL, 160020, NULL, NULL, NULL),
-  -- 97: Team Rainbow Rocket (milestone)
-  (16, 97, NULL, 160022, NULL, NULL, NULL),
-  -- 98: Solgaleo or Lunala (milestone)
-  (16, 98, NULL, 160024, NULL, NULL, NULL),
-  -- 99: Necrozma (milestone)
-  (16, 99, NULL, 160025, NULL, NULL, NULL),
+  -- 95: Necrozma (milestone)
+  (16, 95, NULL, 160025, NULL, NULL, NULL),
+  -- 96: Pokémon League
+  (16, 96, 931, NULL, 'Alola''s first Pokémon League, just built. Its four rooms can be taken in any order. Once you go in, there''s no way out until you win or lose.', NULL, NULL),
+  -- 97: Pokémon League (milestone)
+  (16, 97, NULL, 160020, NULL, NULL, NULL),
+  -- 98: Team Rainbow Rocket (milestone)
+  (16, 98, NULL, 160022, NULL, NULL, NULL),
+  -- 99: Solgaleo or Lunala (milestone)
+  (16, 99, NULL, 160024, NULL, NULL, NULL),
   -- 100: Tapu Koko (milestone)
   (16, 100, NULL, 160026, NULL, NULL, NULL),
   -- 101: Tapu Lele (milestone)

@@ -1886,7 +1886,7 @@ VALUES
   -- #0799 Guzzlord - Raid or Special Encounter
   (799, 79900, 16, NULL, 10, 'Ultra Warp Ride or postgame Ultra Beast encounter in USUM.'),
   -- #0800 Necrozma - Static Encounter
-  (800, 80000, 16, NULL, 2, 'Mount Lanakila static encounter after entering the Hall of Fame in USUM.'),
+  (800, 80000, 16, NULL, 2, 'Mount Lanakila static encounter on the climb to the Pokémon League in USUM.'),
   -- #0800 Necrozma (Dusk Mane) - Ultra Sun - Raid or Special Encounter
   (800, 80001, 16, 27, 10, 'Requires Necrozma, Solgaleo, and N-Solarizer form fusion in Ultra Sun.'),
   -- #0800 Necrozma (Dusk Mane) - Ultra Moon - External Trade
