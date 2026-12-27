@@ -21,7 +21,8 @@ SELECT
     plan (5);
 -- Every place a game offers is a step on its route or a milestone's place.
 -- Places that move around or change daily are one optional milestone each, and
--- so are the Paldea places an expansion's legendaries return to.
+-- so are the Paldea places an expansion's legendaries return to. A whole region
+-- a Pokémon roams (Johto) is no stop: its Story step is the Pokémon itself.
 SELECT
     is_empty ($$
         SELECT
@@ -50,13 +51,22 @@ SELECT
         AND NOT EXISTS (
             SELECT
                 1
-            FROM (
-                VALUES ('bdsp', 'grand-underground', '^(Big Bluff|Bogsunk|Dazzling|Fountainspring|Glacial|Grassland|Icy|Riverbank|Rocky|Sandsear|Spacious|Stargleam|Still-Water|Sunlit|Swampy|Typhlo|Volcanic|Whiteout) Cav(e|ern)$'), ('oras', 'mirage-spots', '^Mirage (Cave|Forest|Island|Mountain) \('), ('usum', 'ultra-space-wilds', '^Ultra (Space Wilds|Deep Sea|Jungle|Desert|Plant|Crater|Forest|Ruin)$'), ('za-md', 'hyperspace-wild-zones', '-type Hyperspace Wild Zones$'), ('sv-id', 'snacksworth-legendary-treats', '^(Glaseado Mountain|South Province \(Area One\)|Asado Desert|West Province \(Area One\)|East Province \(Area Three\)|Casseroya Lake|North Paldean Sea|South Province \(Area Four\)|North Province \(Area Two\)|Alfornada Cavern|Great Crater of Paldea|Tagtree Thicket|East Province \(Area One\)|South Province \(Area Five\)|Dalizapa Passage|Pokémon League|Socarrat Trail)$'), ('sv-id', 'mochi-mayhem', '^Loyalty Plaza$'), ('sv-tm', 'bloodmoon-ursaluna', '^Timeless Woods$')) AS grouped (version_group_slug, milestone_slug, place_pattern)
-            JOIN tracking.mainline_milestones ON mainline_milestones.slug = grouped.milestone_slug
-                    AND mainline_milestones.version_group_id = location_version_groups.version_group_id
-            WHERE
-                grouped.version_group_slug = version_groups.slug
-                    AND locations.name ~ grouped.place_pattern) $$, 'every place a game offers is on its route, or grouped under one optional milestone');
+            FROM reference.pokemon_encounters
+            JOIN reference.encounter_ways ON encounter_ways.id = pokemon_encounters.encounter_way_id
+        WHERE
+            pokemon_encounters.version_group_id = location_version_groups.version_group_id
+            AND pokemon_encounters.location_id = location_version_groups.location_id
+            AND encounter_ways.slug = 'roaming')
+    AND NOT EXISTS (
+        SELECT
+            1
+        FROM (
+            VALUES ('bdsp', 'grand-underground', '^(Big Bluff|Bogsunk|Dazzling|Fountainspring|Glacial|Grassland|Icy|Riverbank|Rocky|Sandsear|Spacious|Stargleam|Still-Water|Sunlit|Swampy|Typhlo|Volcanic|Whiteout) Cav(e|ern)$'), ('oras', 'mirage-spots', '^Mirage (Cave|Forest|Island|Mountain) \('), ('usum', 'ultra-space-wilds', '^Ultra (Space Wilds|Deep Sea|Jungle|Desert|Plant|Crater|Forest|Ruin)$'), ('za-md', 'hyperspace-wild-zones', '-type Hyperspace Wild Zones$'), ('sv-id', 'snacksworth-legendary-treats', '^(Glaseado Mountain|South Province \(Area One\)|Asado Desert|West Province \(Area One\)|East Province \(Area Three\)|Casseroya Lake|North Paldean Sea|South Province \(Area Four\)|North Province \(Area Two\)|Alfornada Cavern|Great Crater of Paldea|Tagtree Thicket|East Province \(Area One\)|South Province \(Area Five\)|Dalizapa Passage|Pokémon League|Socarrat Trail)$'), ('sv-id', 'mochi-mayhem', '^Loyalty Plaza$'), ('sv-tm', 'bloodmoon-ursaluna', '^Timeless Woods$')) AS grouped (version_group_slug, milestone_slug, place_pattern)
+        JOIN tracking.mainline_milestones ON mainline_milestones.slug = grouped.milestone_slug
+                AND mainline_milestones.version_group_id = location_version_groups.version_group_id
+        WHERE
+            grouped.version_group_slug = version_groups.slug
+                AND locations.name ~ grouped.place_pattern) $$, 'every place a game offers is on its route, or grouped under one optional milestone');
 -- Every battle has a team, and every Pokémon on a team has its moves.
 SELECT
     is_empty ($$

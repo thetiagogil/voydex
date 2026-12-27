@@ -25,7 +25,7 @@ export const MainlinePlannerRoute = ({
   const data = useLocalPageData(key, read);
 
   /* An archived Plan stays in the archived list; it doesn't open. */
-  if (data.plan?.statusSlug === "archived") {
+  if (data.plan?.isArchived) {
     redirect(appRoutes.mainlinePlansArchived);
   }
 

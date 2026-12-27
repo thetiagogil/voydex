@@ -20,7 +20,7 @@ import type { BrowserSupabaseClient } from "@/platform/supabase/browser-client";
  * 07_backups), so nobody can fill the hosted project.
  */
 
-const bucket = "backups";
+export const backupsBucket = "backups";
 
 /* How many backups an account keeps. */
 export const keptBackups = 3;
@@ -95,13 +95,15 @@ export const createAccountBackups = (
   const prune = async () => {
     const rows = await listNewest();
     const old = rows.slice(keptBackups);
-    const { data: files } = await supabase.storage.from(bucket).list(userId);
+    const { data: files } = await supabase.storage
+      .from(backupsBucket)
+      .list(userId);
     const paths = backupFilesToRemove(rows, files ?? [], {
       folder: userId,
       now: Date.now(),
     });
 
-    if (paths.length) await supabase.storage.from(bucket).remove(paths);
+    if (paths.length) await supabase.storage.from(backupsBucket).remove(paths);
     if (old.length) {
       await supabase
         .from("user_backups")
@@ -123,7 +125,7 @@ export const createAccountBackups = (
     read: async (id) => {
       const row = (await listNewest()).find((item) => item.id === id);
       const { data, error } = row
-        ? await supabase.storage.from(bucket).download(row.object_path)
+        ? await supabase.storage.from(backupsBucket).download(row.object_path)
         : { data: null, error: new Error("That backup is gone.") };
 
       if (error || !data) throw failed("download", error);
@@ -157,7 +159,7 @@ export const createAccountBackups = (
 
       const objectPath = `${userId}/${savedAt.getTime()}-${crypto.randomUUID()}.json.gz`;
       const stored = await supabase.storage
-        .from(bucket)
+        .from(backupsBucket)
         .upload(objectPath, bytes, { contentType: "application/gzip" });
 
       if (stored.error) throw failed("upload", stored.error);
@@ -173,7 +175,7 @@ export const createAccountBackups = (
 
       /* Another device saved first, or it failed: the file isn't kept. */
       if (error || !backupId) {
-        await supabase.storage.from(bucket).remove([objectPath]);
+        await supabase.storage.from(backupsBucket).remove([objectPath]);
 
         if (error) throw failed("upload", error);
 

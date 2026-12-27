@@ -95,6 +95,7 @@ const SortHeader = ({
 export const DefensiveMatchupsTable = ({
   caption,
   className,
+  counts = true,
   members,
   onSortChange,
   rows,
@@ -102,6 +103,8 @@ export const DefensiveMatchupsTable = ({
 }: {
   caption: string;
   className?: string;
+  /* False leaves the Weak and Resist columns out, for a sheet 640px wide. */
+  counts?: boolean;
   members: TypeMatchupMember[];
   onSortChange?: (sort: DefensiveMatchupSort) => void;
   rows: TypeMatchupRow[];
@@ -115,13 +118,16 @@ export const DefensiveMatchupsTable = ({
     <div className={cn("-mx-2 overflow-x-auto px-2", className)}>
       <table
         {...scopeProps}
-        className="text-13 w-full min-w-160 border-separate border-spacing-0"
+        className={cn(
+          "text-13 w-full border-separate border-spacing-0",
+          counts && "min-w-160",
+        )}
       >
         <caption className="sr-only">{caption}</caption>
         <thead>
           <tr className="text-ink-3 copy-label">
             <SortHeader
-              className="pl-3 text-left"
+              className={cn("text-left", counts && "pl-3")}
               onSortChange={onSortChange}
               sort={sort}
               value="type"
@@ -137,7 +143,11 @@ export const DefensiveMatchupsTable = ({
                   key={member.id}
                   scope="col"
                   {...getFocusProps(part)}
-                  className={cn(headerCellClassName, getPartClassName(part))}
+                  className={cn(
+                    headerCellClassName,
+                    !counts && "px-1",
+                    getPartClassName(part),
+                  )}
                 >
                   <MatchupMemberSprite
                     member={member}
@@ -152,7 +162,10 @@ export const DefensiveMatchupsTable = ({
                     trigger={
                       <span
                         tabIndex={0}
-                        className="text-ink focus-ring mx-auto block max-w-24 truncate rounded-xs font-extrabold"
+                        className={cn(
+                          "text-ink focus-ring mx-auto block truncate rounded-xs font-extrabold",
+                          counts ? "max-w-24" : "max-w-16",
+                        )}
                       >
                         {name}
                       </span>
@@ -161,17 +174,25 @@ export const DefensiveMatchupsTable = ({
                 </th>
               );
             })}
-            <SortHeader onSortChange={onSortChange} sort={sort} value="weak">
-              Weak
-            </SortHeader>
-            <SortHeader
-              className="pr-3"
-              onSortChange={onSortChange}
-              sort={sort}
-              value="resist"
-            >
-              Resist
-            </SortHeader>
+            {counts ? (
+              <>
+                <SortHeader
+                  onSortChange={onSortChange}
+                  sort={sort}
+                  value="weak"
+                >
+                  Weak
+                </SortHeader>
+                <SortHeader
+                  className="pr-3"
+                  onSortChange={onSortChange}
+                  sort={sort}
+                  value="resist"
+                >
+                  Resist
+                </SortHeader>
+              </>
+            ) : null}
           </tr>
         </thead>
         <tbody>
@@ -187,7 +208,8 @@ export const DefensiveMatchupsTable = ({
                   {...getFocusProps(rowPart)}
                   className={cn(
                     bodyCellClassName,
-                    "pl-3 text-left font-normal",
+                    "text-left font-normal",
+                    counts && "pl-3",
                     rowClassName,
                   )}
                 >
@@ -212,28 +234,32 @@ export const DefensiveMatchupsTable = ({
                     </td>
                   );
                 })}
-                <td
-                  {...getFocusProps(rowPart)}
-                  className={cn(
-                    bodyCellClassName,
-                    "font-extrabold tabular-nums",
-                    row.weakCount >= 2 && "text-danger",
-                    rowClassName,
-                  )}
-                >
-                  {row.weakCount}
-                </td>
-                <td
-                  {...getFocusProps(rowPart)}
-                  className={cn(
-                    bodyCellClassName,
-                    "pr-3 font-extrabold tabular-nums",
-                    resistTotal >= 2 && "text-ok",
-                    rowClassName,
-                  )}
-                >
-                  {resistTotal}
-                </td>
+                {counts ? (
+                  <>
+                    <td
+                      {...getFocusProps(rowPart)}
+                      className={cn(
+                        bodyCellClassName,
+                        "font-extrabold tabular-nums",
+                        row.weakCount >= 2 && "text-danger",
+                        rowClassName,
+                      )}
+                    >
+                      {row.weakCount}
+                    </td>
+                    <td
+                      {...getFocusProps(rowPart)}
+                      className={cn(
+                        bodyCellClassName,
+                        "pr-3 font-extrabold tabular-nums",
+                        resistTotal >= 2 && "text-ok",
+                        rowClassName,
+                      )}
+                    >
+                      {resistTotal}
+                    </td>
+                  </>
+                ) : null}
               </tr>
             );
           })}

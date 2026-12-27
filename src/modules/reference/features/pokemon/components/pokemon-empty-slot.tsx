@@ -5,7 +5,6 @@ import {
 } from "@/modules/reference/features/pokemon/components/collector-card-face";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { IconDisc } from "@/shared/components/labels/icon-disc";
-import { Link } from "@/shared/components/actions/link";
 import { cn } from "@/shared/utils/cn";
 
 /*
@@ -13,13 +12,13 @@ import { cn } from "@/shared/utils/cn";
  * team slot, a Plan's slot). It stands exactly as tall as the
  * `PokemonCollectorCard` beside it, so a row is the same height empty as
  * full (`wide` beside a `PokemonWideCard`, whose height follows what it
- * shows: the slot fills its row, and is short in a row of its own). With `href` it is a link that fills the slot, with `onClick` a
- * button (its words name it either way); `ring` puts the plus ring over the
- * words.
+ * shows: the slot fills its row, and is short in a row of its own). With `onClick`
+ * it is a button that fills it (its words name it), and `ring` puts the plus
+ * ring over the words.
  */
 export const PokemonEmptySlot = ({
   className,
-  href,
+  "data-tour": tour,
   label,
   onClick,
   ring = false,
@@ -29,8 +28,9 @@ export const PokemonEmptySlot = ({
   text = "Open slot",
 }: {
   className?: string;
-  href?: string;
-  /* The slot's name when it is a picture, not a link. */
+  /* The name the tour points at a slot you can tap. */
+  "data-tour"?: string;
+  /* The slot's name when it is a picture, not a button. */
   label: string;
   onClick?: () => void;
   ring?: boolean;
@@ -74,6 +74,7 @@ export const PokemonEmptySlot = ({
       <button
         type="button"
         onClick={onClick}
+        data-tour={tour}
         className={cn(
           slotClassName,
           "focus-ring hover:text-ink-2 transition-colors",
@@ -84,14 +85,7 @@ export const PokemonEmptySlot = ({
     );
   }
 
-  return href ? (
-    <Link
-      href={href}
-      className={cn(slotClassName, "hover:text-ink-2 transition-colors")}
-    >
-      {body}
-    </Link>
-  ) : (
+  return (
     <div role="img" aria-label={label} className={slotClassName}>
       {body}
     </div>

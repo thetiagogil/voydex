@@ -331,14 +331,6 @@ export const expectedSlugs = {
     "battles",
     "custom",
   ],
-  "gameplay.user_game_library_statuses": [
-    "want_to_play",
-    "planned",
-    "playing",
-    "completed",
-    "skipped",
-  ],
-  "planning.mainline_team_plan_statuses": ["draft", "active", "archived"],
 };
 
 export const snakeSlugTables = new Set([
@@ -349,13 +341,14 @@ export const snakeSlugTables = new Set([
   "gameplay.mainline_play_event_origins",
   "gameplay.mainline_play_event_types",
   "gameplay.mainline_challenge_rule_types",
-  "gameplay.user_game_library_statuses",
 ]);
 
 export const scopedSortTables = new Set([
   "reference.location_version_groups",
   // sort_order names the roadmap step a game's note belongs to (#542).
   "tracking.mainline_roadmap_step_game_notes",
+  // Here it names the step after which a way can be used (#514).
+  "tracking.mainline_encounter_unlocks",
   "reference.version_groups",
   "reference.games",
   "reference.game_content_scopes",
@@ -368,8 +361,6 @@ export const scopedSortTables = new Set([
   "tracking.mainline_categories",
   "tracking.mainline_collectible_entries",
   "tracking.mainline_collectibles",
-  "tracking.mainline_milestone_badge_refs",
-  "tracking.mainline_milestone_collectible_refs",
   "tracking.mainline_milestone_decision_options",
   "tracking.mainline_battles",
   "tracking.mainline_milestone_pokemon_refs",
@@ -398,9 +389,6 @@ export const generatedIdTables = new Set([
   "reference.pokemon_availability",
   "reference.pokemon_evolution_edges",
   "reference.pokemon_learnsets",
-  "tracking.mainline_milestone_badge_refs",
-  "tracking.mainline_milestone_collectible_refs",
-  "tracking.mainline_milestone_decision_options",
   "tracking.mainline_opponent_team_members",
   "tracking.mainline_milestone_pokemon_refs",
   "tracking.mainline_milestone_prerequisites",
@@ -432,9 +420,11 @@ export const customAuditTables = new Set([
   "reference.item_availability",
   "reference.item_category_memberships",
   "reference.move_availability",
+  "reference.item_version_group_effects",
   "reference.items",
   "reference.move_attributes",
   "reference.move_machines",
+  "reference.move_version_group_effects",
   "reference.moves",
   "reference.pokemon_learnsets",
   "reference.pokemon_availability",
@@ -453,8 +443,6 @@ export const customAuditTables = new Set([
   "reference.type_matchups",
   "tracking.mainline_badges",
   "tracking.mainline_categories",
-  "tracking.mainline_milestone_badge_refs",
-  "tracking.mainline_milestone_collectible_refs",
   "tracking.mainline_milestone_decision_options",
   "tracking.mainline_battles",
   "tracking.mainline_milestone_pokemon_refs",

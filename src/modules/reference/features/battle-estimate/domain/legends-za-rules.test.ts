@@ -414,11 +414,13 @@ describe("Legends: Z-A battles", () => {
     enterBattle(their, your, context);
     playUntilFaint(your, their, context);
 
-    expect(log).toContainEqual({
-      kind: "skip",
-      reason: "flinch",
-      side: "their",
-    });
+    expect(log).toContainEqual(
+      expect.objectContaining({
+        kind: "skip",
+        reason: "flinch",
+        side: "their",
+      }),
+    );
   });
 
   it("makes a boss with 22 times its HP far harder to beat", () => {

@@ -12,7 +12,6 @@ const record = (
 ): PokedexProgressRecord => ({
   caught_at: "2026-10-20T10:00:00.000Z",
   is_caught: true,
-  is_seen: true,
   seen_at: "2026-10-20T10:00:00.000Z",
   species_id: 1,
   ...overrides,

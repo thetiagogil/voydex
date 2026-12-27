@@ -32,13 +32,14 @@ to Statistics), and it owns no mutation of its own.
     the first five Plays and then "and 3 more Plays", so the tip never
     scrolls; pressing a day (a tap on a phone) opens the whole day in a
     sheet: each Play under its game's cover and name, then its moments,
-    newest first, each a moment card with its time, opening the moment in History; the line under it sums
+    newest first, each a moment card with its time and an arrow, as it goes to the moment in History; the line under it sums
     the weeks up; 13 weeks on phones), **your games** (one cover per game,
     the latest first, each opening its sheet in place as in the
     Collection's Games) and **favourite Pokémon**, each short with a link to
     the Collection; and **latest moments**: the newest five across
     every Play, in one column, each a moment card with how long ago and
-    its Play's name beside it, as quiet as the date and left out while they all come from one Play; a card says the text that explains its moment, two lines at most; each opens the moment in its Play's History, which brings it into view
+    its Play's name beside it, as quiet as the date and left out while they all come from one Play; a card says the text that explains its moment, two lines at most; each opens the whole of its day in that same sheet, over
+    Home, and from there a moment goes to its Play's History, which brings it into view
     and marks it with a quick flash of the blue ring. Status changes and
     notes are left out. On one column (under 1024px) Continue and the
     moments come first, then the left column.
@@ -108,7 +109,8 @@ As built, an archived Play is hidden from Home and the Plays list. Plays
 shows `Archived · N` when there are any, opening an Archived list where each
 Play has Restore; an archived Play still opens (from that list or
 Collection) with an "Archived" note and Restore over its pages, and its
-Settings offers Restore in place of Archive. Each row of the Plays list
+Settings offers Restore in place of Archive. Archiving there leaves you on
+Settings, with Undo in the toast. Each row of the Plays list
 (not the grid) has a "⋯" with Rename, Change status and Archive (its
 toast can undo it), so a Play changes without opening it. Delete stays in
 the Play's Settings, where it says what goes with it.

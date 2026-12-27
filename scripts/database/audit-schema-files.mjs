@@ -37,7 +37,23 @@ const indexPattern =
 const indexStatementPattern =
   /\bCREATE\s+(?:UNIQUE\s+)?INDEX\s+(?:CONCURRENTLY\s+)?/gi;
 
+/* A table's name and body, for the indexes its keys and constraints make. */
+const tableBodyPattern =
+  /\bCREATE\s+TABLE\s+([a-z_][\w$]*\.[a-z_][\w$]*)\s*\((.*?)\n\);/gis;
+const keyConstraintPattern =
+  /\b(?:PRIMARY\s+KEY|UNIQUE(?:\s+NULLS\s+NOT\s+DISTINCT)?)\s*\(([^)]*)\)/gi;
+const columnKeyPattern =
+  /^\s*([a-z_][\w$]*)\s.*\b(?:PRIMARY\s+KEY|UNIQUE)\b(?!.*\()/i;
+/* An index on plain columns, and whether it covers every row. */
+const plainIndexPattern =
+  /\bCREATE\s+(UNIQUE\s+)?INDEX\s+([a-z_][\w$]*)\s+ON\s+([a-z_][\w$]*\.[a-z_][\w$]*)\s+\(([^()]*)\)([^;]*);/gi;
+
+const splitColumns = (list) =>
+  list.split(",").map((column) => column.trim().toLowerCase());
+
 const tables = new Set();
+/* What each table is already sorted by, over all its rows. */
+const orderings = [];
 const indexes = [];
 let indexStatementCount = 0;
 
@@ -54,6 +70,35 @@ for (const filePath of schemaFiles) {
       indexName: match[1].toLowerCase(),
       relation: `${match[2].toLowerCase()}.${match[3].toLowerCase()}`,
       schemaName: match[2].toLowerCase(),
+    });
+  }
+
+  for (const [, table, body] of sql.matchAll(tableBodyPattern)) {
+    const relation = table.toLowerCase();
+
+    for (const [, columns] of body.matchAll(keyConstraintPattern)) {
+      orderings.push({ columns: splitColumns(columns), relation });
+    }
+
+    for (const line of body.split("\n")) {
+      const column = /^\s*CONSTRAINT\b/i.test(line)
+        ? null
+        : columnKeyPattern.exec(line.replace(/\bREFERENCES\b.*?\)/i, ""));
+
+      if (column) {
+        orderings.push({ columns: [column[1].toLowerCase()], relation });
+      }
+    }
+  }
+
+  for (const match of sql.matchAll(plainIndexPattern)) {
+    if (match[5].trim()) continue;
+
+    orderings.push({
+      columns: splitColumns(match[4]),
+      indexName: match[2].toLowerCase(),
+      isUnique: Boolean(match[1]),
+      relation: match[3].toLowerCase(),
     });
   }
 
@@ -83,6 +128,31 @@ for (const index of indexes) {
   if (!tables.has(index.relation)) {
     errors.push(
       `Index ${qualifiedName} targets missing table ${index.relation} in ${relativePath(index.filePath)}.`,
+    );
+  }
+}
+
+/*
+ * An index that is only the start of another one on the same table answers
+ * nothing new, and still takes room and time on every save.
+ */
+for (const [position, index] of orderings.entries()) {
+  if (!index.indexName || index.isUnique) continue;
+
+  const isDoubled = orderings.some(
+    (other, otherPosition) =>
+      other.relation === index.relation &&
+      otherPosition !== position &&
+      index.columns.every((column, at) => other.columns[at] === column) &&
+      (other.columns.length > index.columns.length ||
+        !other.indexName ||
+        other.isUnique ||
+        otherPosition < position),
+  );
+
+  if (isDoubled) {
+    errors.push(
+      `Index ${index.indexName} on ${index.relation} repeats the start of another index or key there. Remove it.`,
     );
   }
 }

@@ -3,6 +3,7 @@
 import { useId, useState, useTransition, type ComponentProps } from "react";
 import { toast } from "sonner";
 
+import { tourTarget } from "@/config/tour";
 import { OverlayDialog } from "@/shared/components/overlays/overlay-dialog";
 import { addMainlinePlayNoteAction } from "@/modules/mainline/features/plays/hub/client/play-note-action";
 import { playNoteMaxLength } from "@/modules/mainline/features/plays/hub/utils/play-note-text";
@@ -102,6 +103,7 @@ export const AddNoteDialog = ({
           variant="secondary"
           size={size}
           className={className}
+          {...tourTarget("history-note")}
           onClick={() => setOpen(true)}
         >
           <AppIcon icon={appIcons.actions.edit} inline="start" />

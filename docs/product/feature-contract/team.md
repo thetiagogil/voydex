@@ -24,6 +24,14 @@ Retired and replaced Pokémon remain complete Past Member records and do not
 count toward the current roster limit. The named `Retire` and replacement
 actions also preserve the change in History; a correction does not.
 
+Share, on the Roster, copies a link to the active team: its game and each
+Pokémon's form, moves, nickname, level, gender, shiny, nature, ability, held
+item, Poké Ball, Tera Type and Gigantamax, as they are now. It sits beside Add
+Pokémon in the page head. On a phone, which has no page head, it sits beside
+the active team's name and opens the share sheet. The reserve, your notes,
+where you met each one and the rest of the Play stay out of it. It shows once
+the team has a Pokémon. What the link opens is in [Plans](./plans.md).
+
 Roster slots:
 
 - Active Pokémon use slots 1 to 6.
@@ -43,9 +51,21 @@ Roster for the team, the reserve and a past member a link opens on; a failed
 read leaves them out, not the Roster. Home's "Continue with {name}" opens here too. The Roster holds only the roster
 and the selected detail; Plan and Analysis are its sibling views in the Team
 menu. A link may name the member to open on
-(`/app/plays/play/team?id=[playId]&pokemon=[playPokemonId]`, as an Overview
-team card does). On narrow screens, member selection opens a focused Team detail
-sheet with a clear return to the roster.
+(`/app/plays/play/team?id=[playId]&pokemon=[playPokemonId]`, as a Play's
+row on a Codex entry does).
+
+A Pokémon has **one sheet** (`TeamMemberSheet`), with a view and an edit
+state, and it swaps between them in place. Both have the same head (the
+picture in its square, the name, who it is, its types and its battle form
+menu) and the same parts in the same order, and so do the panel beside the
+roster, Add Pokémon and a Plan's slot. The view reads what is recorded and
+ends on the latest moments. Where
+there is room for that panel, only Edit opens the sheet. Without it, a card
+opens the sheet: on its view on a tablet, on its edit on a phone. A Pokémon
+that has left the team has only the view. Its battle form menu is in the head
+of both states: in the edit the picture and types become the form's, one tile
+says what else changes (ability, stats) and the fields stay the Pokémon's own. On a phone every change saves as it is made, with Undo in the
+footer. Elsewhere the edit is a form that waits for Save.
 
 From a tablet up, a switch of two icons in the Roster head chooses how the team is shown,
 once the Play has a Pokémon. **Comfortable** (the default) is the list and
@@ -84,19 +104,20 @@ move to an empty reserve slot. The V1 path for
 preserving a meaningful lineup is `Record Team moment`.
 
 The selected-Pokémon detail is an identity-first Play member record. It leads
-with larger correct-form artwork, nickname and species identity, shiny state,
+with correct-form artwork (the same square as every Pokémon sheet), nickname and species identity, shiny state,
 Active or Reserve position, level, types, and recorded held item. Current
 setup, origin and personal facts, four ordered move positions, notes, and
 contextual member actions follow in progressive groups. Missing imported facts
 remain explicitly unrecorded, and fields unsupported by the game are omitted.
 
 The member stays its stored form. Where the Play's game has the mechanic, a
-`Battle form` switch under its name shows a Mega, Primal, Ultra Burst or
+`Battle form` switch in its head shows a Mega, Primal, Ultra Burst or
 Gigantamax form its stored form reaches. It lists "Base", then each battle form
 by its own name (Mega X, Gigantamax) with its mechanic as the quieter line;
 Gigantamax shows but can't be picked until the member has the Gigantamax
-Factor. A picked battle form previews only: art, types, ability and stat changes
-become the form's, and a Gigantamax form lists its Max Moves. A quiet note says
+Factor. The edit and a Plan's slot have the same menu. A picked battle form previews only: the picture and types
+become the form's, one tile says its ability and stat changes, and a Gigantamax
+form lists its Max Moves under its own. A quiet note says
 when the member can't reach it as recorded (a wrong or missing Mega Stone, no
 Gigantamax Factor, Mega Rayquaza without Dragon Ascent or holding a Z-Crystal);
 Let's Go keeps Mega Stones in the bag, so it checks none. In Sun / Moon and
@@ -163,26 +184,27 @@ Plan comparison has no persisted member association, deletion simply removes
 that member from future comparison; it never rewrites the authored Plan.
 
 As built: **Add Pokémon** is a side sheet (a bottom sheet on phones), opened
-from the Roster head or `?add=` (the species and form preset; the Codex opens
-the same sheet over its own entry instead). Pick a species of the Play's Pokédexes (base game and the
+from the Roster head or `?add=` (the species and form preset). Everywhere else
+(the Codex, Overview, the phone's +, an empty Collection) opens the same sheet
+over its own page instead. Pick a species of the Play's Pokédexes (base game and the
 expansions it tracks) by name or number, each variant the game has standing
 beside its species as its own card with the same number (never a battle form
 or a form it switches to later); a variant that only changes its looks
 (Vivillon's patterns, Unown's letters, Gastrodon's seas) is picked from a
 Pattern select in the details step instead. Then the Pokémon is laid out as
-a Plan's slot sheet (the same head, with Swap Pokémon back to the list and Open in Codex for its entry in the Play's game, left out when the sheet opened from that entry):
-Nickname and level, Where it goes (team or reserve), and the shared **Build**
-section (`PokemonBuildSection`, the Planner's too): "Add build details" opens
-ability, nature and held item (each only where the game records it) and the
-four moves in place, loaded once the Pokémon is picked. The server checks them
-as Edit's save does, takes the first open slot, the moment joins History and
-the toast offers Undo, which deletes the Pokémon and that moment together.
-Replacing a Pokémon has no Build section. **Edit Pokémon** is the same kind of sheet: Who (with shiny and can Gigantamax), Slot,
-Details (nature, ability, held item, Poké Ball, and where and at what level it
-was met; held items are only the holdable items the Play's exact game has,
-grouped by category), Moves (in Add, Edit and the Team Planner, the move
+a Plan's slot sheet (the same head, with Swap Pokémon back to the list and Open in Codex for its entry in the Play's game, left out when the sheet opened from that entry),
+in the fields every Pokémon sheet shares (`PokemonFields`: your team, Add
+Pokémon and a Plan's slot), with Where it goes (team or reserve) in the place
+of the slots. Everything Edit records can be recorded as you add it, and none
+of it is needed. The save checks it as Edit's does, takes the first open slot,
+the moment joins History and the toast offers Undo, which deletes the Pokémon
+and that moment together. When its details can't be saved, it isn't added.
+Replacing a Pokémon asks only its nickname and level. **Edit Pokémon** is the edit state of that one sheet, as a form: Who (nickname, level, shiny and can Gigantamax), Slot,
+Moves (in Add, Edit and the Team Planner, the move
 list is grouped by how it is learned: Level up with the level, TM, Egg,
-Tutor) and Notes, then Review changes before Save, offering only what
+Tutor), Details (ability, nature, gender, held item, Tera Type, Poké Ball, and where and at what level it
+was met; held items are only the holdable items the Play's exact game has,
+grouped by category) and Notes, then Review changes before Save, offering only what
 the game records. Evolve and Change form record their moment; Replace (picking
 the incoming Pokémon in the Add sheet), Retire and Delete record act from its
 head. Slot shows the twelve slots as squares; picking one previews the team
@@ -254,24 +276,62 @@ or each of the two half the time), Dynamax, Terastal and Z-Moves where their
 Pokémon use them. Legends: Arceus plays by its own rules in its Standard
 style (its stat and damage formulas, 2.5× and 0.4× for a double weakness or
 resistance, turns that come by Speed on a timeline, everyone at effort level
-0); Legends: Z-A, fought in real time, keeps the battle math below. Each of
-yours hits with its recorded damaging moves (Hidden Power is left out,
-Judgment and its kind take its type, Tera Blast its Tera Type), or with its
-own types at a power usual for its level while none is recorded, as theirs
-do without moves. Their side picks moves as an in-game trainer does (the
+0); Legends: Z-A, fought in real time, is played
+as a rough estimate, move by move. Each of
+yours brings its recorded moves (Hidden Power is left out,
+Judgment and its kind take its type, Tera Blast its Tera Type), and hits with
+its own types at a power usual for its level while no attack is recorded, as
+theirs do without moves. Their side picks moves as an in-game trainer does (the
 sure knockout, else the strongest hit, status moves when they help); a wild
-legendary, Titan or Totem picks at random; you pick the strongest hit and
-never a status move. Each of yours meets each of theirs one on one from full
+legendary, Titan or Totem picks at random; you take the sure knockout, else
+the strongest hit. Your status moves (conditions, confusion, stat changes and
+healing) are tried too: each fight is played attacking only and again with
+them. One on one they are used where they win clearly more often (0.1 or
+more), and in the team battle against each foe they leave yours with clearly
+more HP after; the better way is the one that counts, so a recorded status
+move doesn't count against you. With them, yours heals
+under half its HP, gives a condition as soon as it can take hold, and changes
+stats up to two stages, then attacks. A status move whose effect the estimate
+doesn't know (Leech Seed, Reflect, Substitute, weather) is never used by
+you, and none is in Legends: Z-A. Each of yours meets each of theirs one on one from full
 HP, and the battle is played as a team battle: their Pokémon come out in
 order, yours starts with your lead and sends in whichever has the best chance
-against theirs when one faints, HP and status carrying over. **Strong** at a
-65% win chance or more, **Challenging** at 35% or less, **Balanced** between;
+against theirs when one faints (among equals, the one that takes the most off
+it), HP and status carrying over. **Strong** at a
+65% win chance or more, **Challenging** at 35% or less, **Balanced** between,
+and Balanced too where more than 40% of your team (and more than one) would
+faint in a likely win;
 each of your Pokémon wins, is close or loses each duel by the same lines and
 its role (Strong, Even, At risk) follows from those (Strong loses none and
 is close in one at most, At risk loses half or more). The words stay
-levels and types: no percentage shows. The same fight always gives the same
+levels and types: the report shows no percentage. The same fight always gives the same
 answer, as it is seeded by who is in it, and Story works it out a battle at a
-time so the page keeps answering. Without the estimate (Legends: Z-A), each
+time so the page keeps answering. **Watch the battle**, under the verdict of a
+battle ahead that has an estimate, plays a battle by the estimate's rules,
+step by step: in a dialog beside Story's route, and on phones and
+tablets in the report's own sheet, with a button back to the report. It waits
+until you start it, and again each time you pick who fights. Both sides stay
+put on top: who is out with their level, types, status (PSN, PAR, SLP, BRN or FRZ, as in the games) and HP bar, and small
+pictures of everyone they brought, those that fainted faded. A Pokémon's
+picture opens its moves, under the pointer or on a press. Under them only the
+battle scrolls, turn by turn with the newest last: each move beside the
+Pokémon that used it, with its type, multiplier, a critical hit or why it did
+nothing, and what came of it across, beside the one it happened to (HP lost or
+won back, a status, a berry, a faint). The turn at the foot ("Turn 11 of 15")
+opens the full history so far, with the room to itself, and a press on
+anything there goes back to it. Each battle has luck of its own (damage
+rolls, critical hits, misses, whether paralysis holds), drawn when it opens, when you pick
+who fights and on "Watch again", so no two play out the same and an unlikely one
+can go against the win chance. The win chance stays the same: it comes from many battles, and
+stands under the title, or in the sheet before the battle starts, to the
+nearest 5% ("You win about 70% of the time"), or as "nearly always" and
+"rarely" from 90% and 10%, where the estimate stops early and can't put a number on it. "One on one" plays any one of yours against any one of theirs from full HP instead, each picked by its picture in the row under its side. Once started it plays by itself, with
+pause, a step back and forward, skip and watch again. Where the page keeps
+still (Motion None, or the device's reduced motion) it doesn't, and you step
+through it. A status move says what it changed ("Comet's Attack rises
+sharply"), or that it had no effect; stat changes that come with a hit
+aren't told. Legends: Z-A has no turns, so its
+steps are counted as moves. Without the estimate, each
 of yours meets each of theirs by the games' damage formula (`reference`
 battle math: a hit's expected damage from power, stats, the same-type bonus,
 type effectiveness and accuracy), what knocking it out costs is the share of

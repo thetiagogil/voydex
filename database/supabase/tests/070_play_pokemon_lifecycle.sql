@@ -89,17 +89,16 @@ SELECT
 SELECT
     lives_ok ($$
         SELECT
-            gameplay.retire_mainline_play_pokemon (p_play_pokemon_id => '71000000-0000-0000-0000-0000000000c3', p_final_status => 'boxed') $$, 'the owner can retire a team member');
+            gameplay.retire_mainline_play_pokemon (p_play_pokemon_id => '71000000-0000-0000-0000-0000000000c3') $$, 'the owner can retire a team member');
 SELECT
     IS ((
             SELECT
                 ROW (roster_state_id,
-                    slot,
-                    final_status)
+                    slot)
             FROM
                 gameplay.mainline_play_pokemon
             WHERE
-                id = '71000000-0000-0000-0000-0000000000c3'), ROW (3, NULL::integer, 'boxed'::text), 'retiring frees the slot and records the final status');
+                id = '71000000-0000-0000-0000-0000000000c3'), ROW (3, NULL::integer), 'retiring frees the slot');
 SELECT
     IS ((
             SELECT

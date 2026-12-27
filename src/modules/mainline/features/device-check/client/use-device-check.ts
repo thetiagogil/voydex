@@ -22,6 +22,7 @@ import { waitForWrites } from "@/platform/local-db/durable-writes";
 import { readMaybeGzippedText } from "@/platform/local-db/gzip";
 import { runQuery } from "@/platform/local-db/local-db";
 import { movePageReadRevision } from "@/platform/local-db/page-reads";
+import { hasOlderLocalDb } from "@/platform/local-db/older-local-db";
 import {
   deleteLocalDb,
   startLocalDb,
@@ -280,6 +281,13 @@ export const useDeviceCheck = (durability: Durability) => {
 
     const start = async () => {
       try {
+        /* Only the app brings an older database over; a new one hides it. */
+        if (await hasOlderLocalDb()) {
+          throw new Error(
+            "Open Voydex once first, so it can bring this device's data over.",
+          );
+        }
+
         const startedAt = performance.now();
         const handle = await startLocalDb({
           relaxedDurability: durability === "relaxed",

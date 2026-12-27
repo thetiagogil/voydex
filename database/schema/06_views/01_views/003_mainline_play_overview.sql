@@ -6,30 +6,14 @@ CREATE VIEW views.mainline_play_overview WITH ( security_invoker = TRUE
 ) AS
 SELECT
     mainline_play_summary.*,
-    COALESCE(
-        mainline_play_settings.story_tracking_enabled, TRUE
-) AS story_tracking_enabled,
-    COALESCE(
-        mainline_play_settings.pokedex_tracking_enabled, TRUE
-) AS pokedex_tracking_enabled,
-    COALESCE(
-        mainline_play_settings.pokedex_mode, 'caught_and_seen'
-) AS pokedex_mode,
-    COALESCE(
-        mainline_play_settings.collectibles_tracking_enabled, TRUE
-) AS collectibles_tracking_enabled,
-    COALESCE(
-        mainline_play_settings.include_pokedex_in_completion, TRUE
-) AS include_pokedex_in_completion,
-    COALESCE(
-        mainline_play_settings.include_collectibles_in_completion, TRUE
-) AS include_collectibles_in_completion,
-    COALESCE(
-        mainline_play_settings.include_optional_pokedexes_in_completion, FALSE
-) AS include_optional_pokedexes_in_completion,
-    COALESCE(
-        mainline_play_settings.include_optional_pokedex_entries_in_completion, TRUE
-) AS include_optional_pokedex_entries_in_completion,
+    mainline_plays.story_tracking_enabled,
+    mainline_plays.pokedex_tracking_enabled,
+    mainline_plays.pokedex_mode,
+    mainline_plays.collectibles_tracking_enabled,
+    mainline_plays.include_pokedex_in_completion,
+    mainline_plays.include_collectibles_in_completion,
+    mainline_plays.include_optional_pokedexes_in_completion,
+    mainline_plays.include_optional_pokedex_entries_in_completion,
     COALESCE(
         mainline_play_completion_summary.required_milestone_count, 0
 ) AS required_milestone_count,
@@ -74,7 +58,7 @@ SELECT
 ) AS optional_content_scopes
 FROM
     views.mainline_play_summary
-    LEFT JOIN gameplay.mainline_play_settings ON mainline_play_settings.play_id = mainline_play_summary.play_id
+    JOIN gameplay.mainline_plays ON mainline_plays.id = mainline_play_summary.play_id
     LEFT JOIN views.mainline_play_completion_summary ON mainline_play_completion_summary.play_id = mainline_play_summary.play_id
     LEFT JOIN LATERAL (
         SELECT

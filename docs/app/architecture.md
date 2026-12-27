@@ -290,7 +290,9 @@ Codex's pieces about your Plays (an entry's Add to a Play, heart and In your
 Plays, a game page's Your Plays with Start a Play and Plan a team), drawn
 from several Mainline features, and the Codex feature imports it directly.
 Like every module-root file it is no feature boundary, so keep it to those
-pieces; anything else shared goes in a `shared` folder. The Pokémon type colour tokens are the only feature-owned CSS; they stay beside Pokemon and
+pieces; anything else shared goes in a `shared` folder.
+`public-story-battles.ts` is the same for Story's battle estimate: the Team
+Planner reads a game's battles, their verdicts, list and report through it. The Pokémon type colour tokens are the only feature-owned CSS; they stay beside Pokemon and
 are composed through the module's public `styles.css` manifest. Game colours
 are one TypeScript table in `games/utils/game-color-styles.ts`. Concrete game and Pokemon components or domain utilities
 use their explicit feature paths. Codex-owned page composition remains in
@@ -469,7 +471,7 @@ the device:
   in IndexedDB. Every read and save goes through `src/platform/local-db`.
   `architecture:check` forbids `src/modules/mainline` and
   `src/features/settings` from importing `src/platform/supabase` at runtime;
-  Settings' account actions (email, password) are the one exception.
+  Settings' account actions (email, password, deletion) are the one exception.
 - **Game data** (`reference` and `tracking`) arrives as one versioned file per
   game, built from the seeds, plus a shared base file. The base installs when
   the device database first opens; a game downloads the first time something
@@ -523,6 +525,8 @@ src/platform/local-db/
   open-local-db.ts       # opens it once per visit: schema, updates, base file
   prepare-device.ts      # what opening does, and the problems it can report
   device-updates.ts      # the device update runner
+  carry-device.ts        # moves the data to a newer PGlite, once
+  older-local-db.ts      # the older PGlite, only to read what it left
   local-query-client.ts  # the query interface readers take, as SQL on the device
   local-db-context.tsx   # LocalDbProvider, useLocalPageRead, useLocalRead, save
   page-reads.ts          # the reads pages wait on, kept until the data changes
@@ -548,8 +552,9 @@ alone on the page with no bars (on a new device, the trainer step instead),
 while the database opens and Home gets ready (`AppDeviceGate` passes
 Mainline's tab reads; the app shows once Home is read, with a 30-second guard, and the other tabs get ready in the
 background), then the page; or a screen for offline on a new
-device, a full device, a failed update, an app older than the device's data
-(a reload fetches the newest one), or a fresh start. Once a device is
+device, a full device, a failed update, data that didn't move to a newer PGlite
+(with a backup file to save), an app older than the device's data (a reload
+fetches the newest one), or a fresh start. Once a device is
 set up, opening asks the network for nothing. A game data
 update that doesn't go in (a file that doesn't download, a refused release) doesn't
 stop the app: the device keeps the release it has, the reason is logged as a
@@ -577,8 +582,9 @@ in the built app only, never under `next dev`.
 
 - **A release** is one build: every page except the Codex's thousands of
   entries, the data files Next.js reads to move between pages, the build's
-  scripts (PGlite included, its bundle as the gzipped copy in
-  `/local-db/engine/`) and the app's own small files, about 23 MB. The
+  scripts (PGlite included, with the older one that brings a device's data
+  over, their bundles as gzipped copies in `/local-db/engine/`) and the app's own
+  small files, about 33 MB. The
   worker downloads all of it into one cache and takes over only once the
   copy is complete, so pages and scripts always come from one build.
 - **The release's files come from the copy first**, online too, so opening

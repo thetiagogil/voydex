@@ -101,8 +101,8 @@ SET
 WHERE
     id = '60000000-0000-0000-0000-0000000000a1';
 ALTER TABLE gameplay.mainline_plays ENABLE TRIGGER set_plays_updated_at;
-INSERT INTO gameplay.mainline_play_settings (play_id)
-    VALUES ('60000000-0000-0000-0000-0000000000a1');
+INSERT INTO gameplay.mainline_play_pokedex_species_progress (play_id, species_id)
+    VALUES ('60000000-0000-0000-0000-0000000000a1', 1);
 SELECT
     IS ((
             SELECT

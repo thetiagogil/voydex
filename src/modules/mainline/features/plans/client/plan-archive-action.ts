@@ -8,7 +8,7 @@ export type PlanArchiveResult =
   { status: "success" } | { message: string; status: "error" };
 
 /*
- * Archive a Plan, or restore it to active. One row's status: an archived
+ * Archive a Plan, or restore it. One row's archive date: an archived
  * Plan stays readable and keeps the Plays that follow it, but can't be
  * changed until it's restored.
  */
@@ -36,21 +36,10 @@ export const setPlanArchivedAction = async (
   const failure = archived
     ? "Unable to archive the Plan right now. Try again."
     : "Unable to restore the Plan right now. Try again.";
-  const statusResult = await supabase
-    .schema("planning")
-    .from("mainline_team_plan_statuses")
-    .select("id")
-    .eq("slug", archived ? "archived" : "active")
-    .maybeSingle();
-
-  if (statusResult.error || !statusResult.data) {
-    return { message: failure, status: "error" };
-  }
-
   const result = await supabase
     .schema("planning")
     .from("mainline_team_plans")
-    .update({ status_id: statusResult.data.id })
+    .update({ archived_at: archived ? new Date().toISOString() : null })
     .eq("id", parsed.data)
     .eq("user_id", userId)
     .select("id");

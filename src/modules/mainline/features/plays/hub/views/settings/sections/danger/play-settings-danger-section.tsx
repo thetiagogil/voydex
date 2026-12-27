@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
@@ -16,7 +16,8 @@ import { deletePlayAction } from "../../client/play-settings-actions";
 
 /*
  * Archive or delete (v3 `settings` last card). Archiving hides the Play from
- * your lists and can be undone (an archived Play offers Restore here);
+ * your lists and leaves you here, where the row now offers Restore (the
+ * toast has Undo too);
  * deleting removes it and everything recorded in it, so it asks first.
  */
 export const PlaySettingsDangerSection = ({
@@ -31,8 +32,29 @@ export const PlaySettingsDangerSection = ({
   const router = useRouter();
   const [isConfirmOpen, setIsConfirmOpen] = useState(false);
   const [isArchiving, startArchiving] = useTransition();
+  const row = useRef<HTMLDivElement>(null);
+  const wasArchived = useRef(isArchived);
+  /* Pressed here, not on the banner over the page, which restores too. */
+  const pressedHere = useRef(false);
+
+  /*
+   * Archive and Restore take each other's place, so the focus of the one
+   * just pressed goes on to the other instead of being lost.
+   */
+  useEffect(() => {
+    if (wasArchived.current === isArchived) return;
+
+    wasArchived.current = isArchived;
+
+    if (pressedHere.current && document.activeElement === document.body) {
+      row.current?.querySelector("button")?.focus({ preventScroll: true });
+    }
+
+    pressedHere.current = false;
+  }, [isArchived]);
 
   const restore = () => {
+    pressedHere.current = true;
     void setPlayArchivedAction({ archived: false, playId }).then((result) => {
       if (result.status === "error") {
         toast.error(result.message);
@@ -40,7 +62,6 @@ export const PlaySettingsDangerSection = ({
       }
 
       toast.success(result.message);
-      router.push(appRoutes.mainlinePlay(playId));
     });
   };
 
@@ -56,7 +77,6 @@ export const PlaySettingsDangerSection = ({
       toast.success(`${playName} archived`, {
         action: { label: "Undo", onClick: restore },
       });
-      router.push(appRoutes.mainlinePlays);
     });
   };
 
@@ -73,28 +93,36 @@ export const PlaySettingsDangerSection = ({
 
   return (
     <DetailSectionCard id="archive" title="Archive or delete">
-      {isArchived ? (
-        <SettingsRow
-          title="Restore this Play"
-          description="It's archived: hidden from Home and your list of Plays. Restore puts it back."
-        >
-          <RestorePlayButton playId={playId} playName={playName} />
-        </SettingsRow>
-      ) : (
-        <SettingsRow
-          title="Archive this Play"
-          description="Hides it from Home and your list of Plays. You can restore it any time."
-        >
-          <Button
-            type="button"
-            variant="secondary"
-            pending={isArchiving}
-            onClick={archive}
+      <div
+        ref={row}
+        onClickCapture={() => {
+          pressedHere.current = true;
+        }}
+        className="contents"
+      >
+        {isArchived ? (
+          <SettingsRow
+            title="Restore this Play"
+            description="It's archived: hidden from Home and your list of Plays. Restore puts it back."
           >
-            Archive
-          </Button>
-        </SettingsRow>
-      )}
+            <RestorePlayButton playId={playId} playName={playName} />
+          </SettingsRow>
+        ) : (
+          <SettingsRow
+            title="Archive this Play"
+            description="Hides it from Home and your list of Plays. You can restore it any time."
+          >
+            <Button
+              type="button"
+              variant="secondary"
+              pending={isArchiving}
+              onClick={archive}
+            >
+              Archive
+            </Button>
+          </SettingsRow>
+        )}
+      </div>
       <SettingsRow
         title="Delete this Play"
         description="Removes the Play and everything recorded in it: team, Story, Pokédex and History. This can't be undone."

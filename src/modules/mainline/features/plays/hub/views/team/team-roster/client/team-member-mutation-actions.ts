@@ -28,7 +28,7 @@ import {
   getOwnedPlayPokemon,
   type TeamMemberActionResult,
 } from "@/modules/mainline/features/plays/shared/client/team-member-action-support";
-import { updatePlayPokemon } from "./team-member-update-command";
+import { updatePlayPokemon } from "@/modules/mainline/features/plays/shared/client/team-member-update-command";
 
 const failure = (error: unknown, fallback: string): TeamMemberActionResult => ({
   message: error instanceof Error ? error.message : fallback,

@@ -1,6 +1,6 @@
 import { notifyLocalSave } from "@/platform/local-db/local-db-context";
 
-import { readPlanStatusSlug } from "@/modules/mainline/features/plans/client/plan-status-reader";
+import { readPlanIsArchived } from "@/modules/mainline/features/plans/client/plan-archived-reader";
 import { untitledPlanName } from "@/modules/mainline/features/plans/planner/utils/plan-save-input";
 import { readLocalClaims } from "@/platform/local-db/local-claims";
 import { getLocalQueryClient } from "@/platform/local-db/open-local-db";
@@ -52,15 +52,15 @@ export const renamePlanAction = async (
   }
 
   const failure = "Unable to rename the Plan right now. Try again.";
-  const statusSlug = await readPlanStatusSlug(supabase, parsed.data).catch(
+  const isArchived = await readPlanIsArchived(supabase, parsed.data).catch(
     () => undefined,
   );
 
-  if (statusSlug === undefined) {
+  if (isArchived === undefined) {
     return { message: failure, status: "error" };
   }
 
-  if (statusSlug === "archived") {
+  if (isArchived) {
     return { message: "Restore this Plan to rename it.", status: "error" };
   }
 

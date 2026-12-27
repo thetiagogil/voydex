@@ -100,7 +100,7 @@ export const readMainlinePlayFollowablePlans = async (
     .schema("views")
     .from("mainline_team_plan_summary")
     .select(
-      "team_plan_id, team_plan_name, member_count, status_slug, updated_at",
+      "archived_at, team_plan_id, team_plan_name, member_count, updated_at",
     )
     .eq("user_id", userId)
     .eq("version_group_id", versionGroupId)
@@ -111,7 +111,7 @@ export const readMainlinePlayFollowablePlans = async (
   }
 
   return (result.data ?? []).flatMap((row) =>
-    row.team_plan_id && row.status_slug !== "archived"
+    row.team_plan_id && row.archived_at === null
       ? [
           {
             memberCount: row.member_count ?? 0,

@@ -2,34 +2,39 @@
 -- Source
 -- ============================================================================
 -- Primary: Bulbapedia Scarlet / Violet, Gym Leader, Elite Four, Champion, Team Star, Titan Pokémon, The Way Home, and First partner Pokémon pages.
--- Scope: Pokémon Scarlet / Violet milestone-to-badge references.
+-- Scope: Pokémon Scarlet / Violet badge data.
 -- ============================================================================
 -- File Scope
 -- ============================================================================
--- Links Scarlet / Violet Gym milestones to their badge rewards.
+-- Version-group-wide badge definitions for Scarlet / Violet. Game-specific rows are scoped where the source game changes the badge.
+-- sprite_slug starts with paldea- so these pictures never share a name with Galar's or Kalos's badges of the same type.
+-- Each names the milestone that hands it out (milestone_id).
 -- ============================================================================
 
-INSERT INTO tracking.mainline_milestone_badge_refs (
-  milestone_id,
-  badge_id,
+INSERT INTO tracking.mainline_badges (
+  id,
   version_group_id,
-  relation_kind,
-  sort_order,
-  notes
+  milestone_id,
+  game_id,
+  slug,
+  name,
+  type_id,
+  sprite_slug,
+  sort_order
 ) VALUES
-  -- Bug Badge milestone -> Bug Badge
-  (230003, 23001, 23, 'reward', 1, NULL),
-  -- Grass Badge milestone -> Grass Badge
-  (230004, 23002, 23, 'reward', 1, NULL),
-  -- Electric Badge milestone -> Electric Badge
-  (230005, 23003, 23, 'reward', 1, NULL),
-  -- Water Badge milestone -> Water Badge
-  (230006, 23004, 23, 'reward', 1, NULL),
-  -- Normal Badge milestone -> Normal Badge
-  (230007, 23005, 23, 'reward', 1, NULL),
-  -- Ghost Badge milestone -> Ghost Badge
-  (230008, 23006, 23, 'reward', 1, NULL),
-  -- Psychic Badge milestone -> Psychic Badge
-  (230009, 23007, 23, 'reward', 1, NULL),
-  -- Ice Badge milestone -> Ice Badge
-  (230010, 23008, 23, 'reward', 1, NULL);
+  -- Bug Badge
+  (23001, 23, 230003, NULL, 'bug-badge', 'Bug Badge', 12, 'paldea-bug-badge', 1),
+  -- Grass Badge
+  (23002, 23, 230004, NULL, 'grass-badge', 'Grass Badge', 5, 'paldea-grass-badge', 2),
+  -- Electric Badge
+  (23003, 23, 230005, NULL, 'electric-badge', 'Electric Badge', 4, 'paldea-electric-badge', 3),
+  -- Water Badge
+  (23004, 23, 230006, NULL, 'water-badge', 'Water Badge', 3, 'paldea-water-badge', 4),
+  -- Normal Badge
+  (23005, 23, 230007, NULL, 'normal-badge', 'Normal Badge', 1, 'paldea-normal-badge', 5),
+  -- Ghost Badge
+  (23006, 23, 230008, NULL, 'ghost-badge', 'Ghost Badge', 14, 'paldea-ghost-badge', 6),
+  -- Psychic Badge
+  (23007, 23, 230009, NULL, 'psychic-badge', 'Psychic Badge', 11, 'paldea-psychic-badge', 7),
+  -- Ice Badge
+  (23008, 23, 230010, NULL, 'ice-badge', 'Ice Badge', 6, 'paldea-ice-badge', 8);

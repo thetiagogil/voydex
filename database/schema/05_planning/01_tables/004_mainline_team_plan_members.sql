@@ -35,8 +35,6 @@ CREATE TRIGGER enforce_team_plan_members_storable_form
 
 CREATE INDEX team_plan_members_target_identity_idx ON planning.mainline_team_plan_members (target_species_id, target_form_id);
 
-CREATE INDEX team_plan_members_plan_idx ON planning.mainline_team_plan_members (team_plan_id);
-
 CREATE INDEX team_plan_members_nature_idx ON planning.mainline_team_plan_members (nature_id)
 WHERE
     nature_id IS NOT NULL;

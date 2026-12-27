@@ -6,7 +6,7 @@
 -- File Scope
 -- ============================================================================
 -- What the test accounts keep outside their Plays: tags, their own rules and
--- presets, the Games library and favourite Pokémon. Long and full fills each
+-- presets, and favourite Pokémon. Long and full fills each
 -- one with the longest text the app takes (tag 40, rule and preset name 80,
 -- rule description 300 characters) and long lists.
 -- ============================================================================
@@ -15,7 +15,6 @@ WITH test_tags (account_key, slug, name) AS (
   VALUES
     ('journey', 'main-save', 'Main save'),
     ('journey', 'blind-run', 'Blind run'),
-    ('journey', 'ace', 'Ace'),
     ('every', 'early', 'Early'),
     ('every', 'midgame', 'Midgame'),
     ('every', 'late', 'Late'),
@@ -107,50 +106,6 @@ FROM
       mainline_challenge_rules.user_id IS NULL
       OR mainline_challenge_rules.user_id = md5('voydex-test:account:' || preset_rules.account_key)::uuid
     );
-
--- The Games library: a few games for One journey, Plans and Water
--- Specialist, every game for Every game and Long and full, each status in
--- turn. Pokémon Trainer keeps none.
-WITH small_libraries (account_key, game_slug, library_status_id) AS (
-  VALUES
-    ('journey', 'scarlet', 3),
-    ('journey', 'violet', 1),
-    ('journey', 'legends-za', 2),
-    ('journey', 'sword', 4),
-    ('journey', 'lets-go-eevee', 5),
-    ('plans', 'sword', 3),
-    ('plans', 'platinum', 4),
-    ('plans', 'red', 3),
-    ('plans', 'shield', 2),
-    ('plans', 'legends-arceus', 1),
-    ('specialist', 'red', 4),
-    ('specialist', 'gold', 3),
-    ('specialist', 'sword', 3),
-    ('specialist', 'crystal', 5)
-)
-INSERT INTO gameplay.user_game_library_entries (user_id, game_id, library_status_id, notes)
-SELECT
-  md5('voydex-test:account:' || small_libraries.account_key)::uuid,
-  games.id,
-  small_libraries.library_status_id,
-  CASE WHEN small_libraries.account_key = 'journey' AND small_libraries.game_slug = 'violet' THEN 'For a second run with Violet''s own Pokémon.' ELSE NULL END
-FROM
-  small_libraries
-  JOIN reference.games ON games.slug = small_libraries.game_slug
-UNION ALL
-SELECT
-  md5('voydex-test:account:every')::uuid,
-  games.id,
-  ((games.id - 1) % 5) + 1,
-  CASE WHEN games.id % 7 = 0 THEN 'A short note on this game.' ELSE NULL END
-FROM reference.games
-UNION ALL
-SELECT
-  md5('voydex-test:account:long')::uuid,
-  games.id,
-  ((games.id + 2) % 5) + 1,
-  'A long note on ' || games.name || ' to see how notes wrap. It goes on about which version to buy, where the copy is, who it was lent to and when it should come back, and then it keeps going a little longer so that it needs more than two lines anywhere it is shown.'
-FROM reference.games;
 
 -- Favourite Pokémon: one for Pokémon Trainer, a few for the others (forms
 -- that are not the default included), and for Long and full every

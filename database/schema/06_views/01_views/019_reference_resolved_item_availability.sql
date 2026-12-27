@@ -12,7 +12,6 @@ WITH ranked_rows AS (
         item_availability.item_id,
         item_availability.game_id,
         item_availability.availability_method_id,
-        item_availability.scope_operation,
         item_availability.notes,
         item_availability.created_at,
         ROW_NUMBER() OVER (PARTITION BY content_scope_closure.target_version_group_id,
@@ -36,5 +35,4 @@ SELECT
 FROM
     ranked_rows
 WHERE
-    ranked_rows.resolution_rank = 1
-    AND ranked_rows.scope_operation <> 'remove';
+    ranked_rows.resolution_rank = 1;

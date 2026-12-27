@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 
+import { tourTarget } from "@/config/tour";
 import { appRoutes } from "@/config/routes";
 import { getPokedexShortName } from "@/modules/mainline/features/codex/shared/utils/game-names";
 import { formatPokedexName } from "@/modules/reference/features/pokemon/utils/pokemon-formatters";
@@ -26,6 +27,7 @@ export const GamePokedexPicker = ({ data }: GamePokedexPickerProps) => {
     <SelectControl
       ariaLabel={`Choose another Pokédex. Now showing the ${label}`}
       variant="trail"
+      {...tourTarget("codex-pokedex-switch")}
       options={data.pokedexes.map((pokedex) => {
         const count = data.pokemonCountByPokedexId[pokedex.id];
 

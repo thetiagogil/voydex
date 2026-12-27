@@ -1,3 +1,4 @@
+import { readItemVersionGroupEffects } from "@/modules/reference/features/items/server/item-effect-reader";
 import {
   formatLearnMethodDetail,
   getLearnMethodLabel,
@@ -13,6 +14,8 @@ import type {
   BuildMoveOption,
   MoveLearnMethod,
 } from "@/modules/mainline/shared/types";
+import { getShownMoveFigures } from "@/modules/reference/features/moves/domain/move-facts";
+import type { MoveVersionGroupEffect } from "@/modules/reference/types";
 import type { ServerSupabaseClient } from "@/platform/supabase/server-client";
 
 /*
@@ -30,7 +33,6 @@ export type {
 type LearnsetRow = {
   game_id: number | null;
   move_id: number;
-  scope_operation: string;
 };
 
 /*
@@ -51,7 +53,7 @@ export const readFormLearnsetRows = async (
       supabase
         .schema("reference")
         .from("pokemon_learnsets")
-        .select("move_id, game_id, scope_operation")
+        .select("move_id, game_id")
         .eq("form_id", learnsetFormId)
         .eq("version_group_id", versionGroupId)
         .order("id", { ascending: true })
@@ -63,24 +65,15 @@ export const readFormLearnsetRows = async (
 /*
  * The moves a learnset lets it know in every one of the given games: a
  * group-wide row counts for all of them, a game's own row only for that
- * game, and a removal takes the move out.
+ * game.
  */
 export const getLearnableMoveIds = (
   rows: readonly LearnsetRow[],
   gameIds: readonly number[],
 ): number[] => {
-  const removedMoveIds = new Set(
-    rows
-      .filter((row) => row.scope_operation === "remove")
-      .map((row) => row.move_id),
-  );
   const gamesByMoveId = new Map<number, Set<number | null>>();
 
   for (const row of rows) {
-    if (row.scope_operation === "remove" || removedMoveIds.has(row.move_id)) {
-      continue;
-    }
-
     const games = gamesByMoveId.get(row.move_id) ?? new Set();
     games.add(row.game_id);
     gamesByMoveId.set(row.move_id, games);
@@ -134,7 +127,7 @@ const readGameItemOptions = async (
     versionGroupIds: number[];
   },
 ): Promise<BuildItemOption[]> => {
-  const [availabilityRows, categoriesResult] = await Promise.all([
+  const [availabilityRows, categoriesResult, gameEffects] = await Promise.all([
     loadPagedReferenceRows<ItemAvailabilityRow>(
       (from, to) =>
         supabase
@@ -150,6 +143,7 @@ const readGameItemOptions = async (
       .schema("reference")
       .from("item_categories")
       .select("id, slug, name, sort_order"),
+    readItemVersionGroupEffects(supabase, versionGroupIds),
   ]);
 
   if (categoriesResult.error) {
@@ -206,7 +200,7 @@ const readGameItemOptions = async (
       return {
         category: category?.name ?? "Other",
         categoryOrder: category?.sort_order ?? Number.MAX_SAFE_INTEGER,
-        effect: item.effect_summary,
+        effect: gameEffects.get(item.id) ?? item.effect_summary,
         id: item.id,
         name: item.name,
         slug: item.slug,
@@ -360,14 +354,17 @@ type MoveFactsRow = {
 /*
  * Each move's facts as one game plays them: its newest row up to the
  * generation, with that version group's override laid over it (Absorb is 40
- * power in Let's Go). The effect text always comes from the generation row.
+ * power in Let's Go) and its own words for what the move does.
  */
 export const pickMoveFacts = (
   rows: readonly MoveFactsRow[],
-  overrides: readonly (Pick<
-    MoveFactsRow,
-    "accuracy" | "damage_class" | "move_id" | "power" | "pp" | "type_id"
-  > & { version_group_id: number })[],
+  overrides: {
+    attributes: readonly (Pick<
+      MoveFactsRow,
+      "accuracy" | "damage_class" | "move_id" | "power" | "pp" | "type_id"
+    > & { version_group_id: number })[];
+    effects: readonly MoveVersionGroupEffect[];
+  },
   /* The game's version group; null reads the generation's figures alone. */
   versionGroupId: number | null,
 ) => {
@@ -379,7 +376,7 @@ export const pickMoveFacts = (
     }
   }
 
-  for (const override of overrides) {
+  for (const override of overrides.attributes) {
     const facts = factsByMoveId.get(override.move_id);
 
     /* Another version group's override says nothing about this game. */
@@ -391,6 +388,17 @@ export const pickMoveFacts = (
         power: override.power,
         pp: override.pp,
         type_id: override.type_id,
+      });
+    }
+  }
+
+  for (const effect of overrides.effects) {
+    const facts = factsByMoveId.get(effect.move_id);
+
+    if (facts && effect.version_group_id === versionGroupId) {
+      factsByMoveId.set(effect.move_id, {
+        ...facts,
+        effect_summary: effect.effect_summary,
       });
     }
   }
@@ -427,7 +435,7 @@ export const readMoveOptions = async (
       supabase
         .schema("reference")
         .from("moves")
-        .select("id, name")
+        .select("id, name, slug")
         .in("id", moveIds),
       supabase
         .schema("reference")
@@ -476,14 +484,14 @@ export const readMoveOptions = async (
       const type = attributes ? typeById.get(attributes.type_id) : undefined;
 
       return {
-        accuracy: attributes?.accuracy ?? null,
+        ...getShownMoveFigures(versionGroupId, attributes),
         damageClass: attributes?.damage_class ?? null,
         effect: attributes?.effect_summary ?? null,
         id: move.id,
         learn: learnMethods?.get(move.id) ?? null,
         name: move.name,
-        power: attributes?.power ?? null,
-        pp: attributes?.pp ?? null,
+        slug: move.slug,
+        typeId: type?.id ?? null,
         typeName: type?.name ?? null,
         typeSlug: type?.slug ?? null,
       };

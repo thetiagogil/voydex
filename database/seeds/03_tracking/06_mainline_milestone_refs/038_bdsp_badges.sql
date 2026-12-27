@@ -2,34 +2,38 @@
 -- Source
 -- ============================================================================
 -- Primary: Bulbapedia Brilliant Diamond / Shining Pearl, Badge, Elite Four, Champion, and First partner Pokémon pages.
--- Scope: Pokémon Brilliant Diamond / Shining Pearl milestone-to-badge references.
+-- Scope: Pokémon Brilliant Diamond / Shining Pearl badge data.
 -- ============================================================================
 -- File Scope
 -- ============================================================================
--- Links Brilliant Diamond / Shining Pearl Gym milestones to their badge rewards.
+-- Version-group-wide badge definitions for Brilliant Diamond / Shining Pearl. Game-specific rows are scoped where the source game changes the badge.
+-- Each names the milestone that hands it out (milestone_id).
 -- ============================================================================
 
-INSERT INTO tracking.mainline_milestone_badge_refs (
-  milestone_id,
-  badge_id,
+INSERT INTO tracking.mainline_badges (
+  id,
   version_group_id,
-  relation_kind,
-  sort_order,
-  notes
+  milestone_id,
+  game_id,
+  slug,
+  name,
+  type_id,
+  sprite_slug,
+  sort_order
 ) VALUES
-  -- Coal Badge milestone -> Coal Badge
-  (210003, 21001, 21, 'reward', 1, NULL),
-  -- Forest Badge milestone -> Forest Badge
-  (210004, 21002, 21, 'reward', 1, NULL),
-  -- Cobble Badge milestone -> Cobble Badge
-  (210005, 21003, 21, 'reward', 1, NULL),
-  -- Fen Badge milestone -> Fen Badge
-  (210006, 21004, 21, 'reward', 1, NULL),
-  -- Relic Badge milestone -> Relic Badge
-  (210007, 21005, 21, 'reward', 1, NULL),
-  -- Mine Badge milestone -> Mine Badge
-  (210008, 21006, 21, 'reward', 1, NULL),
-  -- Icicle Badge milestone -> Icicle Badge
-  (210009, 21007, 21, 'reward', 1, NULL),
-  -- Beacon Badge milestone -> Beacon Badge
-  (210010, 21008, 21, 'reward', 1, NULL);
+  -- Coal Badge
+  (21001, 21, 210003, NULL, 'coal-badge', 'Coal Badge', 13, 'coal-badge', 1),
+  -- Forest Badge
+  (21002, 21, 210004, NULL, 'forest-badge', 'Forest Badge', 5, 'forest-badge', 2),
+  -- Cobble Badge
+  (21003, 21, 210005, NULL, 'cobble-badge', 'Cobble Badge', 7, 'cobble-badge', 3),
+  -- Fen Badge
+  (21004, 21, 210006, NULL, 'fen-badge', 'Fen Badge', 3, 'fen-badge', 4),
+  -- Relic Badge
+  (21005, 21, 210007, NULL, 'relic-badge', 'Relic Badge', 14, 'relic-badge', 5),
+  -- Mine Badge
+  (21006, 21, 210008, NULL, 'mine-badge', 'Mine Badge', 17, 'mine-badge', 6),
+  -- Icicle Badge
+  (21007, 21, 210009, NULL, 'icicle-badge', 'Icicle Badge', 6, 'icicle-badge', 7),
+  -- Beacon Badge
+  (21008, 21, 210010, NULL, 'beacon-badge', 'Beacon Badge', 4, 'beacon-badge', 8);

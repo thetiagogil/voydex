@@ -273,7 +273,7 @@ const PokemonEmptySlotSample = () => (
       <div className="w-36 self-stretch">
         <PokemonEmptySlot
           ring
-          href={toPieceHref("pokemon-empty-slot")}
+          onClick={() => {}}
           label="Add a Pokémon"
           text="Add a Pokémon"
         />
@@ -291,7 +291,7 @@ const PokemonEmptySlotSample = () => (
       className="flex-col flex-nowrap items-stretch"
     >
       <PokemonEmptySlot
-        href={toPieceHref("pokemon-empty-slot")}
+        onClick={() => {}}
         label="Add to reserve"
         size="wide"
         text="Add to reserve"
@@ -327,15 +327,27 @@ const PokemonAvatarSample = () => (
       ))}
       <PokemonAvatarSlot className="size-14" label="Open slot" shape="square" />
     </Specimen>
+    <Specimen label="No ground" note="A mark in a line, as a type's is">
+      {team.map(({ imageUrl, name, typeSlugs }) => (
+        <PokemonAvatar
+          key={name}
+          className="size-6"
+          ground="none"
+          imageUrl={imageUrl}
+          name={name}
+          typeSlugs={typeSlugs}
+        />
+      ))}
+    </Specimen>
     <Specimen label="PokemonAvatarTile" note="One you can open, with its level">
       {[corviknight, toxtricity, flapple].map(
         ({ imageUrl, name, typeSlugs }, index) => (
           <div key={name} className="w-14">
             <PokemonAvatarTile
-              href={toPieceHref("pokemon-avatar")}
               imageUrl={imageUrl}
               level={62 - index}
               name={name}
+              onClick={() => {}}
               typeSlugs={typeSlugs}
             />
           </div>

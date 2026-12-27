@@ -5,11 +5,10 @@ import { PlayMomentCard } from "@/modules/mainline/features/plays/shared/compone
 import type { MainlinePlayTeamMember } from "@/modules/mainline/features/plays/shared/types";
 import { PlayMomentTime } from "@/modules/mainline/features/plays/shared/components/play-moment-time";
 import type { PlayMomentContext } from "@/modules/mainline/features/plays/shared/data/play-moment-record";
+import { SheetSection } from "@/shared/components/overlays/sheet-section";
 import type { MainlinePlayTimelineEvent } from "@/modules/mainline/features/plays/shared/types";
 import { getPlayTeamMemberName } from "@/modules/mainline/features/plays/shared/utils/play-team-member-display";
 import { getPlayMomentInstant } from "@/modules/mainline/features/plays/shared/utils/play-moment-date";
-
-import { TeamMemberSectionLabel } from "./team-member-section-label";
 
 export type TeamMemberMomentsData = {
   context: PlayMomentContext;
@@ -31,10 +30,7 @@ export const TeamMemberMoments = ({
   const labelId = useId();
 
   return (
-    <div className="mt-5">
-      <TeamMemberSectionLabel id={labelId}>
-        Latest moments
-      </TeamMemberSectionLabel>
+    <SheetSection title={<span id={labelId}>Latest moments</span>}>
       {events.length ? (
         <MomentList labelledBy={labelId}>
           {events.map((event, index) => {
@@ -61,6 +57,6 @@ export const TeamMemberMoments = ({
           Nothing recorded for {getPlayTeamMemberName(member)} yet.
         </p>
       )}
-    </div>
+    </SheetSection>
   );
 };

@@ -52,6 +52,24 @@ describe("MoveTip", () => {
     expect(markup).toContain("40");
   });
 
+  it("leaves out a figure its game doesn't have", () => {
+    const markup = renderToStaticMarkup(
+      <MoveTip
+        move={{
+          category: "special",
+          effect: "May paralyze the target.",
+          name: "Thunderbolt",
+          power: 90,
+        }}
+      />,
+    );
+
+    expect(markup).toContain("Power");
+    expect(markup).not.toContain("Accuracy");
+    expect(markup).not.toContain("PP");
+    expect(markup).not.toContain("–");
+  });
+
   it("leaves the figures out where none is known, and the inside with them", () => {
     const withEffect = renderToStaticMarkup(
       <MoveTip move={{ effect: "A Z-Move.", name: "Inferno Overdrive" }} />,

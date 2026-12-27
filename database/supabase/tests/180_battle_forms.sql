@@ -21,8 +21,8 @@ INSERT INTO gameplay.mainline_plays (id, user_id, game_id, version_group_id, sta
     VALUES ('76000000-0000-0000-0000-0000000000a0', '00000000-0000-0000-0000-0000000000f1', 25, 15, 2, 'Battle Form Play');
 INSERT INTO gameplay.mainline_play_pokemon (id, play_id, roster_state_id, slot, species_id, form_id, nickname)
     VALUES ('77000000-0000-0000-0000-0000000000a1', '76000000-0000-0000-0000-0000000000a0', 1, 1, 6, 600, 'Blaze');
-INSERT INTO planning.mainline_team_plans (id, user_id, game_id, version_group_id, status_id, name)
-    VALUES ('78000000-0000-0000-0000-0000000000a0', '00000000-0000-0000-0000-0000000000f1', 25, 15, 1, 'Battle Form Plan');
+INSERT INTO planning.mainline_team_plans (id, user_id, game_id, version_group_id, name)
+    VALUES ('78000000-0000-0000-0000-0000000000a0', '00000000-0000-0000-0000-0000000000f1', 25, 15, 'Battle Form Plan');
 SELECT
     plan (15);
 -- Every battle form is battle-only and never team selectable.

@@ -107,7 +107,9 @@ Current Overview direction:
 
 As built (#63): Overview opens on the team, as the Play's cards in one row
 of six from 768px (on a tablet the cards take their small form, so the
-objective under them is on the first screen). Under
+objective under them is on the first screen). A card opens that Pokémon's
+Roster sheet over Overview, the first open slot opens Add Pokémon the same
+way, and "Open team" is the way to the Roster. Under
 it, the journey card: where the objective stands in Story's own words (its
 chapter and how far through it, "Next objective · DLC Story 2 of 8", the
 count Story's chapter heading shows, so the same progress never reads two
@@ -121,10 +123,9 @@ stamps never touch. Each still says its name to a pointer, the keyboard
 and a screen reader.
 Recording a gym, trial or League objective slaps its stamp down there, the
 page's one badge moment, then the words hand over to the next objective; a
-stamp opens its milestone: below 1024px in Story's own sheet over Overview
+stamp opens its milestone in Story's own sheet over Overview, at every size
 (what it asks, its battles, Record or Edit), so closing it leaves you where
-you were with focus back on the stamp, and from 1024px on Story's page,
-where the milestone shows beside the route. A game with no stamps draws no
+you were with focus back on the stamp. A game with no stamps draws no
 stamp card. The chapter's count appears once, in the card's eyebrow (the
 partner card's "Next" line and the phone's + say the same words). A
 milestone's own place ("Milestone 3 of 13") stays on its sheet, and the
@@ -141,7 +142,8 @@ A brand-new Play opens on this same Overview (#496), its sections in their
 usual order and empty where nothing happened yet (Latest moments keep their
 half of the row and say "What happens in this Play shows up here."). Two
 things are added while it is new. Start here is a small section above the
-team with up to three steps, each a link to where it is done, and a step
+team with up to three steps (Add a Pokémon opens its sheet over the page,
+the others link to the page they are done on), and a step
 goes once done: "Add a Pokémon" when a second Pokémon joins, "Mark your
 Pokédex" at the first mark (never offered in a Play that tracks no
 Pokédex), "Already further in?" once a second milestone is recorded (never
@@ -174,7 +176,8 @@ layout is unchanged.
 
 The red + on a Play's phone bar does its four things where you are:
 Record records the next objective exactly as Overview's button does (the
-same moment, toast and Undo, a choice opening Story's form), Add a Pokémon
+same moment, toast and Undo, a choice opening Story's form over the page, a
+partner still to choose too), Add a Pokémon
 opens Add Pokémon over the page, Mark caught or seen searches the Play's
 Pokédex by name or number and marks a card with a tap (Caught or Seen,
 where the Play tracks both), and Add a note opens its dialog. Each opens
@@ -204,8 +207,9 @@ its notes. A pick saves when it is picked, a typed field when it is left,
 a run of level taps once they stop, and the sheet's footer says what
 changed with Undo. Evolve is a button in the sheet (it stays open on what it evolved
 into), Move shows the twelve slots and moves or swaps at once with Undo,
-Change form shows where it has forms, and More holds Replace, Retire, its
-battle forms or Z-Moves (its profile), Open in Codex and Delete record.
+Change form shows where it has forms, and More holds Replace, Retire, Open in
+Codex and Delete record. Its battle forms are a menu in the sheet's head, and
+the Z-Moves its crystal gives show under its moves.
 Add Pokémon opens on its search with the keyboard up, and once a Pokémon
 is picked on its level. The computer keeps the editor.
 
@@ -222,7 +226,7 @@ form", "Not caught"). A target that differs from the Plan wears an amber
 mark. A tap opens its sheet: the two Pokémon, where to find it, its
 evolution line and what the Plan sets. Outside
 the Plan draws only the places that hold a Pokémon (no empty box, on the
-computer either). With no Plan the row is the picker alone, saying Follow
+computer either), and each opens its Roster sheet over the Plan. With no Plan the row is the picker alone, saying Follow
 a Plan. Analysis keeps its one summary line and shows its four grades two
 by two, so all four fit the first screen, each row's verdicts and scales
 level. The matchup rows are unchanged.

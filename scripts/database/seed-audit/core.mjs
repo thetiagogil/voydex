@@ -872,3 +872,7 @@ export function collectVersionGroupClosureIds(
   visit(versionGroupId);
   return visited;
 }
+
+/* A text belongs to the games of its row, so it never says "In Gen 1 it...". */
+export const namesAGeneration = (text) =>
+  /\bGen(eration)?s? (\d|[IVX]+\b)/.test(text);

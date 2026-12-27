@@ -38,6 +38,7 @@ export const overlays: CatalogueFamily = {
       options: [
         "`size` `sm` 480, `md` 560, `lg` 640, `xl` 860px from 1024px",
         "a full-width bottom sheet below",
+        "`step` for one that swaps its contents in place: the new ones start at the top",
       ],
       phone:
         "Below 1024px it opens from the bottom, full width, with a grab handle, at most 88% of the screen tall (`tall` keeps it at 88%). Below 640px its footer's buttons share the row.",
@@ -74,7 +75,7 @@ export const overlays: CatalogueFamily = {
       also: ["confirmation", "are you sure"],
       names: ["ConfirmDialog"],
       options: [
-        "`tone` `danger` (the soft red delete button) or `default` (the main button)",
+        "`tone` `danger` (a white button, wine words) or `default` (the main button)",
         '`cancelLabel`, "Keep it" unless told otherwise',
         "`icon` before the action's words",
         "a list of what it touches as `children`",
@@ -185,7 +186,14 @@ export const overlays: CatalogueFamily = {
     {
       id: "popover",
       job: "Something small next to its trigger",
-      names: ["Popover", "PopoverTrigger", "PopoverContent", "PopoverTitle"],
+      names: [
+        "Popover",
+        "PopoverTrigger",
+        "PopoverContent",
+        "PopoverTitle",
+        "PopoverDescription",
+        "PopoverClose",
+      ],
       options: ["The floating white panel"],
       phone: "Same on a phone.",
       never: ["A hand-placed absolute panel"],
