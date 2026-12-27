@@ -15,7 +15,7 @@ import {
   type RegionMapPlaceView,
 } from "@/modules/reference/features/maps/components/region-map";
 import { johtoMap } from "@/modules/reference/features/maps/data/johto-map";
-import { kantoMap } from "@/modules/reference/features/maps/data/kanto-map";
+import { kantoGen1Map } from "@/modules/reference/features/maps/data/kanto-gen-1-map";
 import { getRegionMapPlaceNames } from "@/modules/reference/features/maps/data/region-maps";
 import { MoveCategoryIcon } from "@/modules/reference/features/moves/components/move-category-icon";
 import {
@@ -992,38 +992,38 @@ const mapMarks: Record<string, { name: string; sequence: number }> = {
   "kanto-pewter-city": { name: "Boulder Badge", sequence: 1 },
   "kanto-vermilion-city": { name: "Thunder Badge", sequence: 3 },
 };
-const mapPlaces: RegionMapPlaceView[] = getRegionMapPlaceNames(kantoMap).map(
-  ({ name, slug }) => ({
-    marks: mapMarks[slug]
-      ? [
-          {
-            key: slug,
-            label: `${mapMarks[slug].name}, ${
-              mapWalked.has(slug) ? "recorded" : "your next objective"
-            }`,
-            node: (
-              <MilestoneMarker
-                badge={null}
-                sequence={mapMarks[slug].sequence}
-                state={mapWalked.has(slug) ? "done" : "next"}
-                typeSlug="gym"
-              />
-            ),
-            onSelect: () => {},
-            selected: false,
-          },
-        ]
-      : undefined,
-    name,
-    slug,
-    tip: (
-      <TipCard width="fit">
-        <TipHead name={name} sub={mapWalked.has(slug) ? "Passed" : undefined} />
-      </TipCard>
-    ),
-    walked: mapWalked.has(slug),
-  }),
-);
+const mapPlaces: RegionMapPlaceView[] = getRegionMapPlaceNames(
+  kantoGen1Map,
+).map(({ name, slug }) => ({
+  marks: mapMarks[slug]
+    ? [
+        {
+          key: slug,
+          label: `${mapMarks[slug].name}, ${
+            mapWalked.has(slug) ? "recorded" : "your next objective"
+          }`,
+          node: (
+            <MilestoneMarker
+              badge={null}
+              sequence={mapMarks[slug].sequence}
+              state={mapWalked.has(slug) ? "done" : "next"}
+              typeSlug="gym"
+            />
+          ),
+          onSelect: () => {},
+          selected: false,
+        },
+      ]
+    : undefined,
+  name,
+  slug,
+  tip: (
+    <TipCard width="fit">
+      <TipHead name={name} sub={mapWalked.has(slug) ? "Passed" : undefined} />
+    </TipCard>
+  ),
+  walked: mapWalked.has(slug),
+}));
 /* Where one Pokémon is found: only these open something. */
 const litSlugs = new Set(["kanto-route-3", "kanto-route-16", "kanto-mt-moon"]);
 const litMapPlaces = mapPlaces.map((place) => ({
@@ -1075,7 +1075,7 @@ const RegionMapSample = () => {
           <RegionMap
             here={here}
             label="Kanto map"
-            map={kantoMap}
+            map={kantoGen1Map}
             marksName="Milestones"
             onPlaceSelect={setSelectedSlug}
             places={mapPlaces}
@@ -1091,7 +1091,7 @@ const RegionMapSample = () => {
           <RegionMap
             label="Kanto map, lit"
             litSlugs={litSlugs}
-            map={kantoMap}
+            map={kantoGen1Map}
             onPlaceSelect={() => {}}
             places={litMapPlaces}
             selectedSlug={null}

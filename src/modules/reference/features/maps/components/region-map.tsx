@@ -795,6 +795,14 @@ export const RegionMap = ({
                 )}
               </span>
             );
+            const caveDotClassName = cn(
+              "relative size-3.5 rounded-full transition-[scale,opacity] duration-150 group-hover/place:scale-125",
+              paleClassName,
+              view.walked
+                ? "bg-progress inset-ring-surface inset-ring-2"
+                : "bg-surface inset-ring-dash inset-ring-[3px]",
+              selected && "outline-action outline-[3px] outline-offset-2",
+            );
             /* A town's picture or a cave's dot: filled once you've been there. */
             const dot =
               place.kind === "town" ? (
@@ -813,19 +821,17 @@ export const RegionMap = ({
                   {glow}
                 </span>
               ) : (
-                <span
-                  className={cn(
-                    "relative size-3.5 rounded-full transition-[scale,opacity] duration-150 group-hover/place:scale-125",
-                    paleClassName,
-                    view.walked
-                      ? "bg-progress inset-ring-surface inset-ring-2"
-                      : "bg-surface inset-ring-dash inset-ring-[3px]",
-                    selected && "outline-action outline-[3px] outline-offset-2",
-                  )}
-                >
-                  {glow}
-                </span>
+                <span className={caveDotClassName}>{glow}</span>
               );
+            /* A cave's other way in: its dot and name again. The glow stays on the first. */
+            const doorDot = (
+              <>
+                <span className={caveDotClassName} />
+                <span className="absolute top-1/2 left-full ml-px -translate-y-1/2">
+                  {name}
+                </span>
+              </>
+            );
 
             const roadButton =
               box && !view.plain ? (
@@ -1004,6 +1010,35 @@ export const RegionMap = ({
                     ) : null}
                   </PlaceBox>
                 ) : null}
+
+                {/* Its other ways in: the same dot and name again. */}
+                {place.kind === "spot" && !marks.length
+                  ? place.doors?.map((door) => (
+                      <PlaceBox
+                        key={door.join("/")}
+                        style={toSheetShare(map, door)}
+                        tip={view.tip}
+                      >
+                        {view.plain ? (
+                          <span className="relative grid place-items-center">
+                            {doorDot}
+                          </span>
+                        ) : (
+                          <button
+                            type="button"
+                            data-map-door={view.slug}
+                            aria-haspopup={opensSheet ? "dialog" : undefined}
+                            aria-current={selected ? "true" : undefined}
+                            aria-label={`${view.name}, its other way in`}
+                            onClick={() => onPlaceSelect(view.slug)}
+                            className="focus-ring group/place relative grid min-h-6 min-w-6 place-items-center rounded-full after:absolute after:-inset-2 pointer-coarse:after:-inset-3.5"
+                          >
+                            {doorDot}
+                          </button>
+                        )}
+                      </PlaceBox>
+                    ))
+                  : null}
               </div>
             );
           })}

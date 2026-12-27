@@ -11,7 +11,8 @@ import {
   getMapSheet,
 } from "./region-map-drawing";
 import { hoennEmeraldMap, hoennMap } from "./hoenn-map";
-import { kantoMap } from "./kanto-map";
+import { kantoGen1Map } from "./kanto-gen-1-map";
+import { kantoLetsGoMap } from "./kanto-map";
 import {
   findRegionMap,
   findVersionGroupRegionMap,
@@ -293,11 +294,18 @@ const letsGo = [
 
 describe("findRegionMap", () => {
   it.each([
-    ["Red and Blue", redBlue],
-    ["Yellow", yellow],
-    ["Let's Go", letsGo],
-  ])("draws %s on Kanto's map", (_game, slugs) => {
-    expect(findRegionMap(slugs)).toBe(kantoMap);
+    ["Red and Blue", redBlue, kantoGen1Map],
+    ["Yellow", yellow, kantoGen1Map],
+    /* Let's Go is another generation's Kanto, with no Safari Zone. */
+    ["Let's Go", letsGo, kantoLetsGoMap],
+  ])("draws %s on its own generation's Kanto", (_game, slugs, map) => {
+    expect(findRegionMap(slugs)).toBe(map);
+  });
+
+  it("draws Diglett's Cave with both its mouths in Generation I", () => {
+    const cave = kantoGen1Map.places["kanto-digletts-cave"];
+
+    expect(cave?.kind === "spot" && cave.doors?.length).toBe(1);
   });
 
   it("gives no map to a story with a place off it, such as the Sevii Islands", () => {
@@ -324,8 +332,12 @@ describe("findRegionMap", () => {
 });
 
 describe("findVersionGroupRegionMap", () => {
-  it.each(["rb", "yellow", "lgpe"])("walks %s on Kanto's map", (slug) => {
-    expect(findVersionGroupRegionMap(slug)).toBe(kantoMap);
+  it.each([
+    ["rb", kantoGen1Map],
+    ["yellow", kantoGen1Map],
+    ["lgpe", kantoLetsGoMap],
+  ])("walks %s on its own generation's Kanto", (slug, map) => {
+    expect(findVersionGroupRegionMap(slug)).toBe(map);
   });
 
   it.each(regionMaps.flatMap((map) => map.versionGroupSlugs))(
@@ -399,11 +411,11 @@ describe("findVersionGroupRegionMap", () => {
     ["kanto-route-8", "kanto-lavender-town"],
   ])("runs %s whole, from Saffron City to %s", (route, town) => {
     const dot = (slug: string) => {
-      const town = kantoMap.places[slug];
+      const town = kantoGen1Map.places[slug];
 
       return town?.kind === "town" ? town.at : undefined;
     };
-    const place = kantoMap.places[route];
+    const place = kantoGen1Map.places[route];
     const road = place?.kind === "route" ? place.roads[0] : undefined;
 
     expect([road?.[0], road?.at(-1)]).toEqual(

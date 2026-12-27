@@ -25,6 +25,7 @@ export type MapLabelSide = "above" | "below" | "right";
 export type RegionMapPlace =
   | {
       at: MapPoint;
+      doors?: never;
       kind: "town";
       label?: MapLabelSide;
       name: string;
@@ -33,6 +34,8 @@ export type RegionMapPlace =
     }
   | {
       at: MapPoint;
+      /* Its other ways in, each a dot of its own (a cave with two mouths). */
+      doors?: readonly MapPoint[];
       kind: "spot";
       label?: MapLabelSide;
       name: string;

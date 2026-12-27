@@ -5,7 +5,7 @@ import type {
   RegionMapDrawing,
   RegionMapPlace,
 } from "../types";
-import { kantoMap } from "./kanto-map";
+import { kantoDrawing } from "./kanto-map";
 import { kantoJohtoCoast, toKantoSquare } from "./kanto-johto-coast";
 import { joinMapDrawings } from "./region-map-drawing";
 
@@ -480,17 +480,19 @@ const getKanto = (
   more: Places,
 ): RegionMapDrawing => ({
   frame: [kantoSheet[0], kantoSheet[1], kantoSheet[2], kantoSheet[3]],
-  hills: kantoMap.hills,
+  hills: kantoDrawing.hills,
   land: [],
-  name: kantoMap.name,
+  name: kantoDrawing.name,
   places: {
     ...Object.fromEntries(
-      Object.entries(kantoMap.places).filter(([slug]) => !lacks.includes(slug)),
+      Object.entries(kantoDrawing.places).filter(
+        ([slug]) => !lacks.includes(slug),
+      ),
     ),
     ...more,
   },
-  trees: kantoMap.trees,
-  waves: kantoMap.waves,
+  trees: kantoDrawing.trees,
+  waves: kantoDrawing.waves,
 });
 
 const goldKanto = getKanto(goldLacks, kantoWest);
