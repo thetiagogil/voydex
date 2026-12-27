@@ -56,5 +56,32 @@ test("zz team rows pictures @phone", async ({ isMobile, page }) => {
       );
       await page.screenshot({ path: `${dir}/rows-${look}-six-${width}.png` });
     }
+
+    /* The battle view, from the page. */
+    await page.goto("/app/simulator");
+
+    const theirs = page.getByRole("region", { name: "Their team" });
+
+    await theirs
+      .getByRole("button", { name: /^(Choose|Change) their team/ })
+      .click();
+
+    const sheet = page.getByRole("dialog", { name: "Choose their team" });
+
+    await sheet.getByRole("searchbox").fill("Champion");
+    await page.waitForTimeout(1500);
+    await sheet.getByRole("button", { name: /^Use team/ }).first().click();
+    await sheet.waitFor({ state: "hidden" });
+    await page.getByRole("button", { name: "Watch the battle" }).waitFor();
+    await page.waitForTimeout(3000);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.screenshot({ path: `${dir}/page-${width}.png` });
+    await page.getByRole("button", { name: "Watch the battle" }).click();
+    await page.getByRole("button", { name: "Start the battle" }).waitFor();
+    await page.waitForTimeout(800);
+    await page.screenshot({ path: `${dir}/battle-start-${width}.png` });
+    await page.getByRole("button", { name: "Skip to the end" }).click();
+    await page.waitForTimeout(800);
+    await page.screenshot({ path: `${dir}/battle-end-${width}.png` });
   }
 });
