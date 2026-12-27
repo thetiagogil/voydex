@@ -1,4 +1,6 @@
 import { getCompactPokemonFacts } from "@/modules/mainline/shared/utils/compact-pokemon-facts";
+import type { MainlinePlayTeamRosterData } from "@/modules/mainline/features/plays/hub/types";
+import { toPlayMomentContext } from "@/modules/mainline/features/plays/shared/data/play-moment-record";
 import type {
   MainlinePlayTeamMember,
   MainlinePlayTeamMove,
@@ -8,12 +10,14 @@ import {
   supportsGameMechanic,
   type GameMechanicsProfile,
 } from "@/modules/reference/features/games/domain/game-mechanics";
+import { getShownMoveFigures } from "@/modules/reference/features/moves/domain/move-facts";
 import type { MemberBattleForm } from "@/modules/reference/features/pokemon/data/battle-mechanics";
 
 import type { PokemonFact } from "@/modules/mainline/shared/components/pokemon-fact-list";
 import type { MoveRowMove } from "@/modules/reference/features/moves/components/move-rows";
 
 import { getTeamMemberIdentity } from "../../utils/team-member-display";
+import { getMemberRuleWarnings } from "../roster/team-roster-model";
 
 export type TeamMove = MoveRowMove;
 
@@ -37,6 +41,43 @@ const notRecorded = (
 export const canEditTeamMember = (member: MainlinePlayTeamMember) =>
   member.roster_state_slug === "active" ||
   member.roster_state_slug === "reserve";
+
+/* Its sheet: reading what it has recorded, or changing it. */
+export type TeamMemberSheetState = "edit" | "view";
+
+/*
+ * What its sheet opens on, wherever it opens: a phone opens a Pokémon of
+ * yours to edit, anything wider to view, and one that has left is only
+ * viewed.
+ */
+export const getTeamMemberSheetState = (
+  member: MainlinePlayTeamMember | null,
+  { asked, isPhone }: { asked: TeamMemberSheetState | null; isPhone: boolean },
+): TeamMemberSheetState =>
+  member && canEditTeamMember(member)
+    ? (asked ?? (isPhone ? "edit" : "view"))
+    : "view";
+
+/*
+ * What its profile shows beyond its own row, from the Roster's read: its
+ * battle forms, its latest moments (null for one the read has none for) and
+ * the Play's rules it breaks.
+ */
+export const getTeamMemberProfileData = (
+  data: Pick<MainlinePlayTeamRosterData, "battles" | "moments" | "ruleChecks">,
+  member: MainlinePlayTeamMember,
+) => {
+  const id = member.play_pokemon_id ?? "";
+  const events = data.moments.byPokemonId[id];
+
+  return {
+    battle: data.battles[id] ?? null,
+    moments: events
+      ? { context: toPlayMomentContext(data.moments.context), events }
+      : null,
+    warnings: getMemberRuleWarnings(member, data.ruleChecks),
+  };
+};
 
 /* In a battle form it reads as that form, say "Mega Venusaur" at "Lv. 50". */
 export const getShownTeamMember = (
@@ -212,18 +253,19 @@ export const getCompactTeamMemberFacts = (
 };
 
 /* The recorded moves, in the order the Pokémon knows them. */
-export const getTeamMoves = (moves: MainlinePlayTeamMove[]): TeamMove[] => {
+export const getTeamMoves = (
+  moves: MainlinePlayTeamMove[],
+  versionGroupId: number | null,
+): TeamMove[] => {
   return moves
     .filter((move) => move.name)
     .toSorted((left, right) => left.slot - right.slot)
     .map((move) => ({
-      accuracy: move.attributes?.accuracy ?? null,
+      ...getShownMoveFigures(versionGroupId, move.attributes),
       category: move.attributes?.damage_class ?? null,
       effect: move.attributes?.effect_summary ?? null,
       name: move.name,
       position: move.slot,
-      power: move.attributes?.power ?? null,
-      pp: move.attributes?.pp ?? null,
       type: move.type,
     }));
 };

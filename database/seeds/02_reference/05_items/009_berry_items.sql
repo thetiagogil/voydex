@@ -52,17 +52,17 @@ VALUES
   -- Lum Berry
   (186, 'lum-berry', 'Lum Berry', 6, 3, 134, 186, 'Cures any status problem or confusion on the holder, then is eaten.'),
   -- Sitrus Berry
-  (187, 'sitrus-berry', 'Sitrus Berry', 6, 3, 135, 187, 'Restores a quarter of max HP when the holder''s HP falls to half or less. In Gen 3 it restored 30 HP.'),
+  (187, 'sitrus-berry', 'Sitrus Berry', 6, 3, 135, 187, 'Restores a quarter of max HP when the holder''s HP falls to half or less.'),
   -- Figy Berry
-  (188, 'figy-berry', 'Figy Berry', 6, 3, 136, 188, 'Restores a third of max HP at a quarter HP or less. Confuses a holder whose nature lowers Attack. In Gen 3-6 it restored an eighth at half HP or less, in Gen 7 a half.'),
+  (188, 'figy-berry', 'Figy Berry', 6, 3, 136, 188, 'Restores a third of max HP at a quarter HP or less. Confuses a holder whose nature lowers Attack.'),
   -- Wiki Berry
-  (189, 'wiki-berry', 'Wiki Berry', 6, 3, 137, 189, 'Restores a third of max HP at a quarter HP or less. Confuses a holder whose nature lowers Sp. Atk. In Gen 3-6 it restored an eighth at half HP or less, in Gen 7 a half.'),
+  (189, 'wiki-berry', 'Wiki Berry', 6, 3, 137, 189, 'Restores a third of max HP at a quarter HP or less. Confuses a holder whose nature lowers Sp. Atk.'),
   -- Mago Berry
-  (190, 'mago-berry', 'Mago Berry', 6, 3, 138, 190, 'Restores a third of max HP at a quarter HP or less. Confuses a holder whose nature lowers Speed. In Gen 3-6 it restored an eighth at half HP or less, in Gen 7 a half.'),
+  (190, 'mago-berry', 'Mago Berry', 6, 3, 138, 190, 'Restores a third of max HP at a quarter HP or less. Confuses a holder whose nature lowers Speed.'),
   -- Aguav Berry
-  (191, 'aguav-berry', 'Aguav Berry', 6, 3, 139, 191, 'Restores a third of max HP at a quarter HP or less. Confuses a holder whose nature lowers Sp. Def. In Gen 3-6 it restored an eighth at half HP or less, in Gen 7 a half.'),
+  (191, 'aguav-berry', 'Aguav Berry', 6, 3, 139, 191, 'Restores a third of max HP at a quarter HP or less. Confuses a holder whose nature lowers Sp. Def.'),
   -- Iapapa Berry
-  (192, 'iapapa-berry', 'Iapapa Berry', 6, 3, 140, 192, 'Restores a third of max HP at a quarter HP or less. Confuses a holder whose nature lowers Defense. In Gen 3-6 it restored an eighth at half HP or less, in Gen 7 a half.'),
+  (192, 'iapapa-berry', 'Iapapa Berry', 6, 3, 140, 192, 'Restores a third of max HP at a quarter HP or less. Confuses a holder whose nature lowers Defense.'),
   -- Razz Berry
   (193, 'razz-berry', 'Razz Berry', 6, 3, 141, 193, 'No effect when held. Used for making treats such as Pokéblocks and Poffins.'),
   -- Bluk Berry

@@ -1,4 +1,4 @@
-import { Fragment, type ReactNode } from "react";
+import { Fragment, type MouseEventHandler, type ReactNode } from "react";
 
 import { MomentCard } from "@/modules/mainline/features/plays/shared/components/moment-card";
 import { MilestoneMomentTip } from "@/modules/mainline/features/plays/shared/components/moment-tip";
@@ -11,8 +11,10 @@ import type { MainlinePlayTimelineEvent } from "@/modules/mainline/features/play
 type PlayMomentCardProps = {
   context?: PlayMomentContext;
   event: MainlinePlayTimelineEvent;
-  /* The card opens this page (the moment in History). */
+  /* The card goes to this page (the moment in History). */
   href?: string;
+  /* The card opens something over the page (Home: the moment's day). */
+  onClick?: MouseEventHandler<HTMLButtonElement>;
   /* Which Play, where the moments come from several (Home). */
   play?: ReactNode;
   /* When it happened, on the card's quiet line. */
@@ -24,6 +26,7 @@ export const PlayMomentCard = ({
   context,
   event,
   href,
+  onClick,
   play,
   when,
 }: PlayMomentCardProps) => {
@@ -36,6 +39,7 @@ export const PlayMomentCard = ({
       href={href}
       medallion={record.medallion}
       medallionFaded={record.faded}
+      onClick={onClick}
       play={play}
       tip={
         record.milestone ? (

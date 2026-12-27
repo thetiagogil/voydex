@@ -15,6 +15,7 @@ import { OfflineStatus } from "@/features/app-shell/components/navigation/offlin
 import { SiteAccountAction } from "@/features/app-shell/components/navigation/site-account-action";
 import { UserMenu } from "@/features/app-shell/components/navigation/user-menu";
 import { SiteFooter } from "@/features/app-shell/components/site-footer";
+import { AppTour } from "@/features/app-shell/components/tour/app-tour";
 import { AppAccountProvider } from "@/features/app-shell/components/app-account-provider";
 import { publicLinks } from "@/features/app-shell/utils/app-navigation";
 import { AccountFoldsProvider } from "@/features/app-shell/components/account-folds-provider";
@@ -127,6 +128,7 @@ export const AppShell = ({
       </main>
       <PageLeftAt />
       {isApp ? <AppTabBar /> : <SiteFooter />}
+      {isApp ? <AppTour /> : null}
       <Toaster />
     </div>
   );

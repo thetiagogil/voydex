@@ -1,3 +1,5 @@
+import { Fragment } from "react";
+
 import {
   getPokemonDetailEvolutionNodeName,
   getPokemonDetailEvolutionNodeTypes,
@@ -15,6 +17,8 @@ import {
   getPokemonDetailEvolutionTree,
   type PokemonDetailEvolutionTreeNode,
 } from "@/modules/mainline/features/codex/pokemon/detail/utils/pokemon-detail-evolution-tree";
+import { PokemonAvatar } from "@/modules/reference/features/pokemon/components/pokemon-avatar";
+import { getPokemonFormImageUrl } from "@/modules/reference/features/pokemon/data/pokemon-images";
 import type { PokemonEvolutionFamilySummary } from "@/modules/reference/types";
 import { cn } from "@/shared/utils/cn";
 
@@ -277,25 +281,47 @@ const flattenEvolutionTree = (
   nodes.flatMap((node) => [node, ...flattenEvolutionTree(node.children)]);
 
 /*
- * A closed row's answer: the line itself when it runs straight ("Pichu →
- * Pikachu → Raichu"), else the first stage and how many it can become.
+ * A closed row's answer: the family as small bare pictures, as the row below
+ * shows its type marks. A line that runs straight has an arrow between its
+ * stages, a family that branches one after its first stage. The names are
+ * for a screen reader, and on the cards once the row is open.
  */
-const getEvolutionSummary = (roots: PokemonDetailEvolutionTreeNode[]) => {
+const EvolutionSummary = ({
+  roots,
+}: {
+  roots: PokemonDetailEvolutionTreeNode[];
+}) => {
   const stages = flattenEvolutionTree(roots);
+  const isOneFamily = roots.length === 1;
   const isLine =
-    roots.length === 1 && stages.every((node) => node.children.length <= 1);
+    isOneFamily && stages.every((node) => node.children.length <= 1);
 
-  if (isLine) {
-    return stages
-      .map((node) => getPokemonDetailEvolutionNodeName(node))
-      .join(" → ");
-  }
-
-  const [root] = roots;
-
-  return roots.length === 1 && root
-    ? `${getPokemonDetailEvolutionNodeName(root)} and ${stages.length - 1} evolutions`
-    : `${stages.length} Pokémon in the family`;
+  return (
+    <span className="flex flex-wrap items-center gap-1">
+      {stages.map((node, index) => (
+        <Fragment key={node.key}>
+          {index && (isLine || (isOneFamily && index === 1)) ? (
+            <span aria-hidden>→</span>
+          ) : null}
+          <span className="sr-only">
+            {index ? ", " : null}
+            {getPokemonDetailEvolutionNodeName(node)}
+          </span>
+          <PokemonAvatar
+            className="size-6 shrink-0"
+            decorative
+            ground="none"
+            imageUrl={getPokemonFormImageUrl(node.displayForm, "sm")}
+            name={getPokemonDetailEvolutionNodeName(node)}
+            noTip="covered"
+            typeSlugs={getPokemonDetailEvolutionNodeTypes(node).map(
+              ({ slug }) => slug,
+            )}
+          />
+        </Fragment>
+      ))}
+    </span>
+  );
 };
 
 export const PokemonDetailEvolutionSection = ({
@@ -343,7 +369,7 @@ export const PokemonDetailEvolutionSection = ({
       id="evolution"
       title="Evolution"
       layout={layout}
-      summary={getEvolutionSummary(roots)}
+      summary={<EvolutionSummary roots={roots} />}
     >
       {/*
        * No scroll box: the widest chart fits its card, and a box that

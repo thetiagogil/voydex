@@ -46,7 +46,7 @@ VALUES
   -- Nature Power Generation III
   (267, 3, 1, NULL, NULL, 20, 0, 'status', 'Turns into a move that depends on the battle terrain or location.'),
   -- Charge Generation III
-  (268, 3, 4, NULL, NULL, 20, 0, 'status', 'Doubles the power of the user''s next Electric move and raises Sp. Def by one stage. In Gen 3 it did not raise Sp. Def.'),
+  (268, 3, 4, NULL, NULL, 20, 0, 'status', 'Doubles the power of the user''s next Electric move.'),
   -- Taunt Generation III
   (269, 3, 16, NULL, 100, 20, 0, 'status', 'Stops the target from using status moves for a few turns.'),
   -- Helping Hand Generation III
@@ -56,7 +56,7 @@ VALUES
   -- Role Play Generation III
   (272, 3, 11, NULL, NULL, 10, 0, 'status', 'Copies the target''s Ability.'),
   -- Wish Generation III
-  (273, 3, 1, NULL, NULL, 10, 0, 'status', 'Heals whoever is in the user''s spot at the end of the next turn by half of the user''s max HP.'),
+  (273, 3, 1, NULL, NULL, 10, 0, 'status', 'Heals whoever is in the user''s spot at the end of the next turn by half of its own max HP.'),
   -- Assist Generation III
   (274, 3, 1, NULL, NULL, 20, 0, 'status', 'Uses a random move known by a party member.'),
   -- Ingrain Generation III
@@ -98,7 +98,7 @@ VALUES
   -- Camouflage Generation III
   (293, 3, 1, NULL, NULL, 20, 0, 'status', 'Changes the user''s type to suit the battle location.'),
   -- Tail Glow Generation III
-  (294, 3, 12, NULL, NULL, 20, 0, 'status', 'Raises the user''s Sp. Atk by three stages. In Gen 3-4 it was two stages.'),
+  (294, 3, 12, NULL, NULL, 20, 0, 'status', 'Raises the user''s Sp. Atk by two stages.'),
   -- Luster Purge Generation III
   (295, 3, 11, 70, 100, 5, 0, 'special', 'May lower the target''s Sp. Def by one stage (50% chance).'),
   -- Mist Ball Generation III
@@ -110,7 +110,7 @@ VALUES
   -- Blaze Kick Generation III
   (299, 3, 2, 85, 90, 10, 0, 'special', 'May burn the target (10% chance). Has a high critical-hit ratio.'),
   -- Mud Sport Generation III
-  (300, 3, 9, NULL, NULL, 15, 0, 'status', 'Weakens Electric moves for five turns. In Gen 3-5 it lasted while the user stayed in.'),
+  (300, 3, 9, NULL, NULL, 15, 0, 'status', 'Weakens Electric moves while the user stays in.'),
   -- Ice Ball Generation III
   (301, 3, 6, 30, 90, 20, 0, 'special', 'Attacks for five turns, gaining power with each hit. Stops if it misses.'),
   -- Needle Arm Generation III
@@ -120,7 +120,7 @@ VALUES
   -- Hyper Voice Generation III
   (304, 3, 1, 90, 100, 10, 0, 'physical', 'A plain attack with no added effect.'),
   -- Poison Fang Generation III
-  (305, 3, 8, 50, 100, 15, 0, 'physical', 'May badly poison the target (50% chance). In Gen 3-5 the chance was 30%.'),
+  (305, 3, 8, 50, 100, 15, 0, 'physical', 'May badly poison the target (30% chance).'),
   -- Crush Claw Generation III
   (306, 3, 1, 75, 95, 10, 0, 'physical', 'May lower the target''s Defense by one stage (50% chance).'),
   -- Blast Burn Generation III
@@ -168,7 +168,7 @@ VALUES
   -- Sand Tomb Generation III
   (328, 3, 9, 15, 70, 15, 0, 'physical', 'Traps the target for two to five turns, dealing 1/16 of its max HP each turn.'),
   -- Sheer Cold Generation III
-  (329, 3, 6, NULL, 30, 5, 0, 'special', 'Knocks out the target in one hit if it lands. Fails on a higher-level target. From Gen 7 Ice types are immune.'),
+  (329, 3, 6, NULL, 30, 5, 0, 'special', 'Knocks out the target in one hit if it lands. Fails on a higher-level target.'),
   -- Muddy Water Generation III
   (330, 3, 3, 95, 85, 10, 0, 'special', 'May lower the target''s accuracy by one stage (30% chance).'),
   -- Bullet Seed Generation III
@@ -202,7 +202,7 @@ VALUES
   -- Magical Leaf Generation III
   (345, 3, 5, 60, NULL, 20, 0, 'special', 'A plain attack that never misses.'),
   -- Water Sport Generation III
-  (346, 3, 3, NULL, NULL, 15, 0, 'status', 'Weakens Fire moves for five turns. In Gen 3-5 it lasted while the user stayed in.'),
+  (346, 3, 3, NULL, NULL, 15, 0, 'status', 'Weakens Fire moves while the user stays in.'),
   -- Calm Mind Generation III
   (347, 3, 11, NULL, NULL, 20, 0, 'status', 'Raises the user''s Sp. Atk and Sp. Def by one stage.'),
   -- Leaf Blade Generation III

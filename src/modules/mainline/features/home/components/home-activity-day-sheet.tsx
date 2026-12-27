@@ -9,7 +9,7 @@ import {
   groupHomeActivityDay,
   type HomeActivityDay,
 } from "@/modules/mainline/features/home/data/home-activity-model";
-import type { HomeActivity } from "@/modules/mainline/features/home/types";
+import type { HomeProfile } from "@/modules/mainline/features/home/types";
 import { MomentList } from "@/modules/mainline/features/plays/shared/components/moment-card";
 import { PlayMomentCard } from "@/modules/mainline/features/plays/shared/components/play-moment-card";
 import { PlayMomentTime } from "@/modules/mainline/features/plays/shared/components/play-moment-time";
@@ -24,14 +24,14 @@ import { plural } from "@/shared/utils/plural";
  * Every moment of a day, by Play: each Play with a moment that day (the Play
  * with the latest one first) under its game's cover and its name, then its
  * moments, newest first, each the moment card with its medallion inside and
- * the text cut short, at every size, with the time it happened, opening the
- * moment in the Play's History. Nothing is left out.
+ * the text cut short, at every size, with the time it happened, and an arrow
+ * as it goes to the moment in the Play's History. Nothing is left out.
  */
 export const HomeActivityDayMoments = ({
   contextByPlayId,
   day,
 }: {
-  contextByPlayId: HomeActivity["contextByPlayId"];
+  contextByPlayId: HomeProfile["contextByPlayId"];
   day: HomeActivityDay;
 }) => (
   <div className="flex flex-col gap-6">
@@ -98,7 +98,8 @@ export const HomeActivityDayMoments = ({
 );
 
 /*
- * The whole of a day of the activity history, which pressing the day opens:
+ * The whole of a day, which pressing it in the activity history or pressing
+ * one of its moments under Latest moments opens:
  * the day and how many moments in the sheet's head, then its moments by
  * Play (`HomeActivityDayMoments`).
  */
@@ -109,8 +110,8 @@ export const HomeActivityDaySheet = ({
   onOpenChange,
   open,
 }: {
-  contextByPlayId: HomeActivity["contextByPlayId"];
-  /* The day that opened it: focus goes back there as it closes. */
+  contextByPlayId: HomeProfile["contextByPlayId"];
+  /* The day or the moment that opened it: focus goes back there as it closes. */
   finalFocus: RefObject<HTMLButtonElement | null>;
   /* The day it shows, kept while it closes so its words never blank. */
   day: HomeActivityDay | null;

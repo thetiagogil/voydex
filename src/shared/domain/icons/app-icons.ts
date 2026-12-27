@@ -90,8 +90,10 @@ import {
   Orbit,
   Package,
   PartyPopper,
+  Pause,
   Pencil,
   Pickaxe,
+  Play,
   Plus,
   Puzzle,
   Radio,
@@ -110,6 +112,7 @@ import {
   Ship,
   Signpost,
   Siren,
+  SkipForward,
   SlidersHorizontal,
   Smartphone,
   Snowflake,
@@ -184,7 +187,12 @@ export const appIcons = {
     /* A row you drag between lists. */
     dragHandle: GripVertical,
     next: ChevronRight,
+    /* Stop something that plays by itself, and start it again. */
+    pause: Pause,
+    play: Play,
     previous: ChevronLeft,
+    /* Jump to the end of something that plays. */
+    skipToEnd: SkipForward,
     random: Dices,
     restore: ArchiveRestore,
     retry: RotateCcw,

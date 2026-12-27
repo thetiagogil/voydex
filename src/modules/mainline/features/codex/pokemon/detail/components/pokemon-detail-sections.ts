@@ -6,13 +6,10 @@
  * it. A phone has no bar: its sections are rows that open, their own index.
  */
 export const pokemonDetailSections = [
-  { id: "abilities", label: "Abilities" },
-  { id: "training", label: "Training", joined: "training" },
-  { id: "breeding", label: "Breeding", joined: "breeding" },
   { id: "base-stats", label: "Base stats" },
   { id: "type-matchups", label: "Matchups", joined: "matchups" },
+  { id: "details", label: "Details" },
   { id: "evolution", label: "Evolution" },
-  { id: "pokedex-numbers", label: "Pokédex" },
   { id: "where-to-find", label: "Where to find" },
   { id: "learnset", label: "Learnset" },
   { id: "in-your-plays", label: "Your Plays" },

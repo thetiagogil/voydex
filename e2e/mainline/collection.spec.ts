@@ -116,4 +116,32 @@ test.describe("Collection", () => {
     await expect(page).toHaveURL(/\/app\/collection$/);
     expect(errors).toEqual([]);
   });
+
+  test("an empty Collection adds your first Pokémon in place", async ({
+    page,
+  }) => {
+    await startPlay(page, {
+      game: "Pokémon Red, 1996",
+      name: uniquePlayName("First catch"),
+      partner: null,
+    });
+    await page.goto("/app/collection", { waitUntil: "networkidle" });
+    await page.getByRole("button", { name: "Add to your team" }).click();
+    const picker = page.getByRole("dialog", { name: "Which Pokémon?" });
+
+    await picker
+      .getByRole("searchbox", { name: "Search Pokémon" })
+      .fill("pidgey");
+    await picker.getByRole("button", { name: /^Pidgey,/ }).click();
+    await page
+      .getByRole("dialog", { name: "Pidgey" })
+      .getByRole("button", { name: "Add Pidgey" })
+      .click();
+
+    /* It takes its place in the Collection, on the same page. */
+    await expect(
+      page.getByRole("main").getByRole("button", { name: /Pidgey/ }),
+    ).toBeVisible();
+    await expect(page).toHaveURL(/\/app\/collection$/);
+  });
 });
