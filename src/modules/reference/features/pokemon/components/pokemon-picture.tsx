@@ -4,7 +4,6 @@ import { getPokemonTypeCssVariables } from "@/modules/reference/features/pokemon
 import { isPokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { FallbackImage } from "@/shared/components/labels/fallback-image";
-import { Link } from "@/shared/components/actions/link";
 import { cn } from "@/shared/utils/cn";
 
 /*
@@ -92,18 +91,18 @@ export const PokemonPicture = ({
 
 /*
  * An open place for a picture: a dashed ring of the same size and shape.
- * With `href` it is the way to fill it, a plus in the ring (`label` names
- * it).
+ * With `onClick` it is the way to fill it, a plus in the ring (`label`
+ * names it).
  */
 export const PokemonPictureSlot = ({
   className,
-  href,
   label,
+  onClick,
   shape = "round",
 }: {
   className?: string;
-  href?: string;
   label: string;
+  onClick?: () => void;
   shape?: PokemonPictureShape;
 }) => {
   const ringClassName = cn(
@@ -112,17 +111,20 @@ export const PokemonPictureSlot = ({
     className,
   );
 
-  return href ? (
-    <Link
-      href={href}
+  return onClick ? (
+    <button
+      type="button"
+      onClick={onClick}
+      /* A button is only as wide as its plus unless told otherwise. */
       className={cn(
+        "w-full",
         ringClassName,
         "focus-ring text-ink-3 hover:text-ink-2 grid place-items-center transition-colors",
       )}
     >
       <AppIcon icon={appIcons.actions.create} size="md" />
       <span className="sr-only">{label}</span>
-    </Link>
+    </button>
   ) : (
     <span className={ringClassName}>
       <span className="sr-only">{label}</span>

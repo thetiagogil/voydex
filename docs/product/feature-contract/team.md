@@ -51,8 +51,8 @@ Roster for the team, the reserve and a past member a link opens on; a failed
 read leaves them out, not the Roster. Home's "Continue with {name}" opens here too. The Roster holds only the roster
 and the selected detail; Plan and Analysis are its sibling views in the Team
 menu. A link may name the member to open on
-(`/app/plays/play/team?id=[playId]&pokemon=[playPokemonId]`, as an Overview
-team card does).
+(`/app/plays/play/team?id=[playId]&pokemon=[playPokemonId]`, as a Play's
+row on a Codex entry does).
 
 A Pokémon has **one sheet** (`TeamMemberSheet`), with a view and an edit
 state, and it swaps between them in place. Both have the same head (the
@@ -184,8 +184,9 @@ Plan comparison has no persisted member association, deletion simply removes
 that member from future comparison; it never rewrites the authored Plan.
 
 As built: **Add Pokémon** is a side sheet (a bottom sheet on phones), opened
-from the Roster head or `?add=` (the species and form preset; the Codex opens
-the same sheet over its own entry instead). Pick a species of the Play's Pokédexes (base game and the
+from the Roster head or `?add=` (the species and form preset). Everywhere else
+(the Codex, Overview, the phone's +, an empty Collection) opens the same sheet
+over its own page instead. Pick a species of the Play's Pokédexes (base game and the
 expansions it tracks) by name or number, each variant the game has standing
 beside its species as its own card with the same number (never a battle form
 or a form it switches to later); a variant that only changes its looks

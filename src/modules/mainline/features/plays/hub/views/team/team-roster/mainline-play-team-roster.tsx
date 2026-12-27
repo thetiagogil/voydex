@@ -1,6 +1,6 @@
 "use client";
 
-import { useOptimistic, useState, useTransition } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 
 import { appRoutes } from "@/config/routes";
@@ -12,7 +12,6 @@ import { useStoredChoice } from "@/shared/hooks/use-stored-choice";
 import { getPlayTeamMemberName } from "@/modules/mainline/features/plays/shared/utils/play-team-member-display";
 import type { TeamView } from "@/modules/mainline/shared/components/team-view-switch";
 import { ListWithPanel } from "@/shared/components/surfaces/list-with-panel";
-import { toPlayMomentContext } from "@/modules/mainline/features/plays/shared/data/play-moment-record";
 
 import {
   AddPokemonSheet,
@@ -20,14 +19,14 @@ import {
   type AddPokemonPreset,
 } from "@/modules/mainline/features/plays/shared/components/add-pokemon-sheet";
 import type { AddPokemonPlacement } from "@/modules/mainline/features/plays/shared/components/add-pokemon-details-step";
-import { toastReport } from "./client/use-sheet-change-report";
-import type { ChangeReport } from "./data/team-member-quick-edit";
-import {
-  TeamMemberSheet,
-  type TeamMemberSheetState,
-} from "./sections/member-sheet/team-member-sheet";
+import { useRosterMoves } from "./client/use-roster-moves";
+import { TeamMemberSheet } from "./sections/member-sheet/team-member-sheet";
 import { TeamPastMembers } from "./sections/roster/team-past-members";
-import { canEditTeamMember } from "./sections/selected-pokemon/team-member-model";
+import {
+  getTeamMemberProfileData,
+  getTeamMemberSheetState,
+  type TeamMemberSheetState,
+} from "./sections/selected-pokemon/team-member-model";
 import { TeamRosterHead } from "./sections/roster/team-roster-head";
 import {
   formatTeamRosterSummary,
@@ -47,13 +46,6 @@ import {
   TeamRosterStart,
 } from "./sections/selected-pokemon/team-member-detail";
 
-import { moveMainlinePlayPokemonAction } from "./client/team-member-mutation-actions";
-import {
-  applyRosterMove,
-  describeRosterMove,
-  getRosterMove,
-} from "@/modules/mainline/features/plays/shared/utils/roster-moves";
-
 type MainlinePlayTeamRosterProps = {
   /*
    * The route's `?add=` (v3 "Add to a Play"): open Add Pokémon straight
@@ -61,7 +53,7 @@ type MainlinePlayTeamRosterProps = {
    */
   addRequest?: { preset: AddPokemonPreset | null } | null;
   data: MainlinePlayTeamRosterData;
-  /* The Pokémon a link asked to open on, such as an Overview card. */
+  /* The Pokémon a link asked to open on, such as a row of the Collection. */
   initialPokemonId?: string | null;
   playId: string;
 };
@@ -84,12 +76,7 @@ export const MainlinePlayTeamRoster = ({
 }: MainlinePlayTeamRosterProps) => {
   const router = useRouter();
   const { mechanics } = data;
-  const [roster, showMove] = useOptimistic(
-    data.roster,
-    (current, move: { playPokemonId: string; toSlot: number }) =>
-      applyRosterMove(current, move.playPokemonId, move.toSlot),
-  );
-  const [isMoving, startMoving] = useTransition();
+  const { isMoving, moveMember, roster } = useRosterMoves(playId, data.roster);
   const versionGroupSlug = data.play.version_group_slug;
   const defaultMember = getDefaultTeamMember(roster, initialPokemonId);
   const [selectedMemberId, setSelectedMemberId] = useState<string | null>(
@@ -120,17 +107,8 @@ export const MainlinePlayTeamRoster = ({
   const selectedMember =
     roster.find((member) => member.play_pokemon_id === selectedMemberId) ??
     defaultMember;
-  const selectedBattle = selectedMember?.play_pokemon_id
-    ? (data.battles[selectedMember.play_pokemon_id] ?? null)
-    : null;
-  const selectedEvents = selectedMember?.play_pokemon_id
-    ? data.moments.byPokemonId[selectedMember.play_pokemon_id]
-    : undefined;
-  const selectedMoments = selectedEvents
-    ? {
-        context: toPlayMomentContext(data.moments.context),
-        events: selectedEvents,
-      }
+  const selectedProfile = selectedMember
+    ? getTeamMemberProfileData(data, selectedMember)
     : null;
   const summary = getTeamRosterSummary(roster);
   const hasPokemon = summary.activeCount + summary.reserveCount > 0;
@@ -138,9 +116,6 @@ export const MainlinePlayTeamRoster = ({
   const isCompact = !isPhone && hasPokemon && storedView === "compact";
   /* No panel beside the roster, so a Pokémon opens in its sheet. */
   const opensInSheet = usesDetailSheet || isCompact;
-  const selectedWarnings = selectedMember
-    ? getMemberRuleWarnings(selectedMember, data.ruleChecks)
-    : [];
   const brokenRulesById = Object.fromEntries(
     roster.map((member) => [
       member.play_pokemon_id ?? "",
@@ -150,14 +125,10 @@ export const MainlinePlayTeamRoster = ({
     ]),
   );
 
-  /*
-   * A phone opens a Pokémon of yours to edit, a tablet to view; one that
-   * has left is only viewed.
-   */
-  const sheetState: TeamMemberSheetState =
-    selectedMember && canEditTeamMember(selectedMember)
-      ? (askedState ?? (isPhone ? "edit" : "view"))
-      : "view";
+  const sheetState = getTeamMemberSheetState(selectedMember, {
+    asked: askedState,
+    isPhone,
+  });
 
   const selectMember = (member: MainlinePlayTeamMember) => {
     setSelectedMemberId(member.play_pokemon_id);
@@ -172,70 +143,6 @@ export const MainlinePlayTeamRoster = ({
   const changeView = (view: TeamView) => {
     setSheetOpen(false);
     storeView(view);
-  };
-
-  /* Saves a move; the roster shows it at once and settles when it lands. */
-  const saveMove = (
-    playPokemonId: string,
-    toSlot: number,
-    onSaved: () => void,
-    report: ChangeReport,
-  ) => {
-    startMoving(async () => {
-      showMove({ playPokemonId, toSlot });
-      const result = await moveMainlinePlayPokemonAction({
-        playId,
-        playPokemonId,
-        toSlot,
-      });
-
-      if (result.status === "error") {
-        report.failed(result.message);
-        return;
-      }
-
-      onSaved();
-    });
-  };
-
-  /*
-   * A drop, the form's Slot once saved, or the phone sheet's Move; its
-   * Undo (in the toast, or the sheet's footer) moves it back.
-   */
-  const moveMember = (
-    playPokemonId: string,
-    toSlot: number,
-    report: ChangeReport = toastReport,
-  ) => {
-    const member = roster.find(
-      (candidate) => candidate.play_pokemon_id === playPokemonId,
-    );
-    const fromSlot = member?.slot;
-    const move = getRosterMove(roster, playPokemonId, toSlot);
-
-    if (!member || !fromSlot || move.kind === "stay") {
-      return;
-    }
-
-    if (move.kind === "blocked") {
-      report.failed(move.reason);
-      return;
-    }
-
-    saveMove(
-      playPokemonId,
-      toSlot,
-      () =>
-        report.saved(describeRosterMove(member, move), () =>
-          saveMove(
-            playPokemonId,
-            fromSlot,
-            () => report.saved("Moved back"),
-            report,
-          ),
-        ),
-      report,
-    );
   };
 
   const openAdd = (placement: AddPokemonPlacement | null = null) => {
@@ -331,27 +238,26 @@ export const MainlinePlayTeamRoster = ({
         panel={
           isPhone || isCompact ? null : (
             <TeamMemberDetail
-              battle={selectedBattle}
+              battle={selectedProfile?.battle ?? null}
               mechanics={mechanics}
               member={selectedMember}
               onAdd={() => openAdd()}
               onEdit={openEditor}
               playId={playId}
-              moments={selectedMoments}
+              moments={selectedProfile?.moments ?? null}
               versionGroupSlug={versionGroupSlug}
-              warnings={selectedWarnings}
+              warnings={selectedProfile?.warnings ?? []}
             />
           )
         }
       />
 
-      {selectedMember?.play_pokemon_id ? (
+      {selectedMember?.play_pokemon_id && selectedProfile ? (
         <TeamMemberSheet
           key={sheetKeys.member}
-          battle={selectedBattle}
+          {...selectedProfile}
           mechanics={mechanics}
           member={selectedMember}
-          moments={selectedMoments}
           onMove={moveMember}
           onOpenChange={setSheetOpen}
           onReplace={() => openReplace(selectedMember)}
@@ -363,7 +269,6 @@ export const MainlinePlayTeamRoster = ({
           savesAtOnce={isPhone}
           state={sheetState}
           versionGroupSlug={versionGroupSlug}
-          warnings={selectedWarnings}
         />
       ) : null}
 

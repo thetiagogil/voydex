@@ -1,5 +1,5 @@
 import { buildCollectionGames } from "@/modules/mainline/shared/data/collection-games-model";
-import { getHomeActivityStart } from "@/modules/mainline/features/home/data/home-activity-model";
+import { getHomeMomentsStart } from "@/modules/mainline/features/home/data/home-activity-model";
 import type {
   HomeMoment,
   HomePageData,
@@ -65,18 +65,25 @@ const readHomeMomentContexts = async (
 
 /*
  * The latest moments and the activity history's, across every Play, with
- * what their Plays know. The latest can be older than the history's weeks,
- * so both go into the one read of each Play.
+ * what their Plays know. The latest can be older than the history's weeks:
+ * the second read then reaches back to their days, whole, as a press on one
+ * opens its day.
  */
 const readHomeMoments = async (
   supabase: ServerSupabaseClient,
   plays: PlayBrowseItem[],
 ) => {
   const playIds = plays.flatMap((play) => (play.play_id ? [play.play_id] : []));
-  const [latest, activity] = await Promise.all([
-    readMainlineTimelineAcrossPlays(supabase, playIds, HOME_MOMENT_COUNT),
-    readMainlineMomentsSince(supabase, playIds, getHomeActivityStart()),
-  ]);
+  const latest = await readMainlineTimelineAcrossPlays(
+    supabase,
+    playIds,
+    HOME_MOMENT_COUNT,
+  );
+  const activity = await readMainlineMomentsSince(
+    supabase,
+    playIds,
+    getHomeMomentsStart(latest),
+  );
 
   return {
     activity,

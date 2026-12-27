@@ -38,14 +38,6 @@ describe("PokemonEmptySlot", () => {
     expect(html).toContain("empty-slot");
   });
 
-  it("is a link named by its words with `href`", () => {
-    const html = render({ href: "/app/add", text: "Add Pokémon" });
-
-    expect(html).toMatch(/^<a [^>]*href="\/app\/add"/);
-    expect(html).not.toContain("aria-label");
-    expect(html).toContain("Add Pokémon");
-  });
-
   it("keeps the unseen parts that size it out of what is read", () => {
     expect(render()).toMatch(/<span aria-hidden="true" class="invisible/);
   });

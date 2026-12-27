@@ -1,10 +1,9 @@
 "use client";
 
-import { Suspense, useState } from "react";
+import { Suspense, useMemo, useState } from "react";
 
 import { tourTarget } from "@/config/tour";
 import type { PokedexMode } from "@/config/play-tracking";
-import { appRoutes } from "@/config/routes";
 import { playPageReads } from "@/modules/mainline/features/plays/hub/client/play-page-reads";
 import {
   usePlayJustRecorded,
@@ -17,11 +16,14 @@ import {
   getNextObjectiveRecord,
   hasMilestoneDecision,
 } from "@/modules/mainline/features/plays/hub/data/next-objective-record";
+import {
+  findStoryMilestone,
+  buildStoryProgressModel,
+} from "@/modules/mainline/features/plays/hub/views/progress/progress-story/data/story-progress-model";
 import { PokedexMarkSheet } from "@/modules/mainline/features/plays/hub/views/progress/progress-pokedex/sections/mark-sheet/pokedex-mark-sheet";
 import { formatChapterProgress } from "@/modules/mainline/features/plays/shared/data/play-milestones";
 import { useLocalPageRead } from "@/platform/local-db/local-db-context";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
-import { Link } from "@/shared/components/actions/link";
 import { MenuOptionContent } from "@/shared/components/overlays/menu-option-content";
 import { Button } from "@/shared/components/ui/button";
 import {
@@ -55,15 +57,14 @@ const useOverviewRead = (playId: string) => {
 /*
  * Record the next objective, as Overview's main button records it: one tap,
  * the toast with Undo, and not twice while that one saves. A choice (Choose
- * Starter) opens Story's record form instead, here or, in a brand-new Play
- * still choosing its partner, on Story's page as Overview does. Nothing to
+ * Starter) opens Story's record form instead, over the page. Nothing to
  * record, no row.
  */
 const RecordNextObjectiveItem = ({
   onDecision,
   playId,
 }: {
-  onDecision: () => void;
+  onDecision: (milestoneId: number) => void;
   playId: string;
 }) => {
   const data = useOverviewRead(playId);
@@ -91,19 +92,8 @@ const RecordNextObjectiveItem = ({
   );
 
   if (hasMilestoneDecision(next)) {
-    return data?.nextDecisionMilestone ? (
-      <DropdownMenuItem onClick={onDecision}>{content}</DropdownMenuItem>
-    ) : (
-      <DropdownMenuItem
-        render={
-          <Link
-            href={appRoutes.mainlinePlayProgressStoryRecord(
-              playId,
-              objective.id,
-            )}
-          />
-        }
-      >
+    return (
+      <DropdownMenuItem onClick={() => onDecision(objective.id)}>
         {content}
       </DropdownMenuItem>
     );
@@ -119,15 +109,29 @@ const RecordNextObjectiveItem = ({
   );
 };
 
-/* Story's record form for the next objective when it is a choice. */
+/*
+ * Story's record form for the next objective when it is a choice, from the
+ * Play's Story, which the Play keeps ready: Overview's own read leaves a
+ * partner still to choose to its card.
+ */
 const NextDecisionSheet = ({
   control,
+  milestoneId,
   playId,
 }: {
   control: StepControl;
+  milestoneId: number;
   playId: string;
 }) => {
-  const milestone = useOverviewRead(playId)?.nextDecisionMilestone ?? null;
+  const { key, read } = playPageReads(playId).story;
+  const story = useLocalPageRead(key, read)?.story;
+  const milestone = useMemo(
+    () =>
+      story
+        ? findStoryMilestone(buildStoryProgressModel(story), milestoneId)
+        : null,
+    [milestoneId, story],
+  );
 
   return milestone ? (
     <MilestoneDecisionRecordSheet
@@ -153,8 +157,8 @@ export const PlayAddMenu = ({
 }: PlayAddMenuProps) => {
   const [nextStep, setNextStep] = useState<NextStep | null>(null);
   const [openStep, setOpenStep] = useState<NextStep | null>(null);
-  /* Story's form joins the page only once a choice is recorded from here. */
-  const [isDecisionUsed, setIsDecisionUsed] = useState(false);
+  /* The choice to record: Story's form joins the page only once it is asked for. */
+  const [decisionId, setDecisionId] = useState<number | null>(null);
   const adding = useAddPokemonOpening();
   const stepControl = (step: NextStep): StepControl => ({
     onOpenChange: (open) => setOpenStep(open ? step : null),
@@ -172,8 +176,6 @@ export const PlayAddMenu = ({
           if (nextStep === "add") {
             adding.open(playId);
           } else {
-            if (nextStep === "decision") setIsDecisionUsed(true);
-
             setOpenStep(nextStep);
           }
         }}
@@ -209,7 +211,10 @@ export const PlayAddMenu = ({
                 }
               >
                 <RecordNextObjectiveItem
-                  onDecision={() => setNextStep("decision")}
+                  onDecision={(milestoneId) => {
+                    setDecisionId(milestoneId);
+                    setNextStep("decision");
+                  }}
                   playId={playId}
                 />
               </Suspense>
@@ -250,14 +255,15 @@ export const PlayAddMenu = ({
         tracksSeen={pokedexMode === "caught_and_seen"}
       />
       {adding.sheet}
-      {isDecisionUsed ? (
+      {decisionId === null ? null : (
         <Suspense fallback={null}>
           <NextDecisionSheet
             control={stepControl("decision")}
+            milestoneId={decisionId}
             playId={playId}
           />
         </Suspense>
-      ) : null}
+      )}
     </div>
   );
 };

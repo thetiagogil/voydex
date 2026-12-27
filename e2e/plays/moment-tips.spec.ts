@@ -178,7 +178,7 @@ test.describe("Moment tips", () => {
     await expectAccessible(page);
   });
 
-  test("Home's card says its text and opens its moment, with no tip", async ({
+  test("Home's card says its text and opens its day, which goes to the moment", async ({
     page,
     isMobile,
   }) => {
@@ -187,16 +187,28 @@ test.describe("Moment tips", () => {
     /* Starting with a partner records its milestone. */
     await startHistoryPlay(page);
     await page.goto("/app", { waitUntil: "networkidle" });
-    const link = page
+    const card = page
       .getByRole("region", { name: "Latest moments" })
-      .getByRole("link", { name: /Bulbasaur chose you/ });
+      .getByRole("button", { name: /Bulbasaur chose you/ });
 
-    await expect(link.locator(".tip-words")).toHaveCount(0);
+    await expect(card.locator(".tip-words")).toHaveCount(0);
     /* It says the text that explains the moment itself. */
-    await expect(link.locator("p.line-clamp-2")).not.toHaveText("");
+    await expect(card.locator("p.line-clamp-2")).not.toHaveText("");
 
-    /* A click opens the moment in its Play's History, marked and focused. */
-    await link.click();
+    /* A click opens its day over Home, and closing it stays there. */
+    const day = page.getByRole("dialog", { name: /^[A-Z][a-z]{2}, / });
+
+    await card.click();
+    await expect(day).toContainText("1 moment");
+    await expectAccessible(page);
+    await page.keyboard.press("Escape");
+    await expect(day).toBeHidden();
+    await expect(card).toBeFocused();
+    await expect(page).toHaveURL(/\/app$/);
+
+    /* From there its arrow goes to its Play's History, marked and focused. */
+    await card.click();
+    await day.getByRole("link", { name: /Bulbasaur chose you/ }).click();
     await page.waitForURL(/\/app\/plays\/play\/history\?id=.*#moment-/);
     const landed = page
       .locator("[data-landing]")

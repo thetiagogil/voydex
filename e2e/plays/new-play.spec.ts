@@ -14,7 +14,7 @@ test.describe("New Play", () => {
 
     await expect(
       /* Its card, or on a phone the small Pokémon in the team's row. */
-      page.getByRole("region", { name: "Your team" }).getByRole("link", {
+      page.getByRole("region", { name: "Your team" }).getByRole("button", {
         name: /^Charmander( Fire| Lv\. \d+)?$/,
       }),
     ).toBeVisible();

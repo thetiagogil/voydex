@@ -80,6 +80,26 @@ describe("MomentCard", () => {
     expect(markup).toContain(`line-clamp-2">${description}</p>`);
   });
 
+  it("draws an arrow only where it goes to a page", () => {
+    const arrow = /lucide-chevron-right/;
+
+    expect(card({ href: "/app/plays/play/history?id=1#moment-2" })).toMatch(
+      arrow,
+    );
+    expect(card({ onClick: () => {} })).not.toMatch(arrow);
+    expect(card()).not.toMatch(arrow);
+  });
+
+  it("is a button alone when it opens something over the page", () => {
+    const markup = card({ description, onClick: () => {} });
+
+    expect(markup).toMatch(/^<button type="button"/);
+    expect(markup).not.toContain("<a ");
+    expect(markup).not.toContain("<article");
+    expect(markup).not.toContain("tip-words");
+    expect(markup).toContain(`line-clamp-2">${description}</p>`);
+  });
+
   it("still opens a Pokémon medallion's tip when it opens a page", () => {
     const markup = card({
       href: "/app/plays/play/history?id=1#moment-2",

@@ -2,7 +2,6 @@
 
 import { tourTarget } from "@/config/tour";
 import { ButtonLink } from "@/shared/components/actions/button-link";
-import { useRouter } from "next/navigation";
 import {
   createContext,
   Suspense,
@@ -50,7 +49,6 @@ import {
 } from "@/modules/mainline/features/plays/shared/components/objective-card";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { SectionHead } from "@/shared/components/page/section-head";
-import { useBottomSheetLayout } from "@/shared/hooks/use-bottom-sheet-layout";
 import { Card } from "@/shared/components/ui/card";
 import { cn } from "@/shared/utils/cn";
 
@@ -176,9 +174,8 @@ export const NextObjectiveProvider = ({
 
 /*
  * The game's stamp card as a small badge case. Each stamp opens its
- * milestone: below 1024px in Story's own sheet over this page, so closing
- * it leaves you on Overview, and from 1024px on Story's page, where the
- * milestone shows beside the route. `inset` sits in the objective's card
+ * milestone in Story's own sheet over this page, so closing it leaves you
+ * on Overview. `inset` sits in the objective's card
  * (tablets and the computer); `section` stands on its own under the team
  * (phones). Either way a stamp is a 44px place drawn a little inside it, so
  * neighbours' rims never touch.
@@ -190,8 +187,6 @@ export const OverviewStampCard = ({
   playId: string;
   variant: "inset" | "section";
 }) => {
-  const router = useRouter();
-  const opensSheet = useBottomSheetLayout();
   /* The stamp whose sheet is open, kept while the sheet closes. */
   const [sheetMilestoneId, setSheetMilestoneId] = useState<number | null>(null);
   const [isSheetOpen, setIsSheetOpen] = useState(false);
@@ -216,13 +211,6 @@ export const OverviewStampCard = ({
       earnedMilestoneId={isJustRecorded ? shownId : null}
       onSlapEnd={() => afterAnimation("slap")}
       onStampSelect={(milestoneId, stamp) => {
-        if (!opensSheet) {
-          router.push(
-            appRoutes.mainlinePlayProgressStoryRecord(playId, milestoneId),
-          );
-          return;
-        }
-
         openedBy.current = stamp;
         setSheetMilestoneId(milestoneId);
         setIsSheetOpen(true);
