@@ -214,6 +214,17 @@ const TextLinkSample = () => (
         See all
       </TextLink>
     </Specimen>
+    <Specimen
+      label="down and up"
+      note="Shows more in place and folds it again, with the fold's arrow"
+    >
+      <TextLink tone="quiet" size="sm" arrow="down">
+        All 11
+      </TextLink>
+      <TextLink tone="quiet" size="sm" arrow="up">
+        Show fewer
+      </TextLink>
+    </Specimen>
   </>
 );
 

@@ -3,6 +3,7 @@ import type { Page } from "@playwright/test";
 import { expect, test } from "../support/test";
 
 import { startPlay, uniquePlayName } from "../support/plays";
+import { findSmallTaps } from "../support/taps";
 
 /*
  * The app's search: ⌘K (Ctrl+K off a Mac) or the bar's Search button opens
@@ -118,9 +119,31 @@ test.describe("The search", () => {
     const all = pokemon.getByRole("button", { name: /^All \d+$/ });
     const count = Number((await all.textContent())!.replace("All ", ""));
 
+    /* Quiet words on the heading's own line, never a pill. */
+    const fill = (name: RegExp | string) =>
+      pokemon
+        .getByRole("button", { name })
+        .evaluate((element) => getComputedStyle(element).backgroundColor);
+    const wordsBottom = (text: string | RegExp) =>
+      pokemon
+        .getByText(text, { exact: true })
+        .first()
+        .evaluate((element) => {
+          const range = document.createRange();
+
+          range.selectNodeContents(element.firstChild!);
+
+          return Math.round(range.getBoundingClientRect().bottom);
+        });
+
+    expect(await wordsBottom(/^All \d+$/)).toBe(await wordsBottom("Pokémon"));
+    await all.hover();
+    expect(await fill(/^All \d+$/)).toBe("rgba(0, 0, 0, 0)");
+
     await all.click();
     await expect(pokemon.getByRole("option")).toHaveCount(count);
     await expect(field(page)).toBeFocused();
+    expect(await fill("Show fewer")).toBe("rgba(0, 0, 0, 0)");
     await pokemon.getByRole("button", { name: "Show fewer" }).click();
     await expect(pokemon.getByRole("option")).toHaveCount(4);
 
@@ -209,6 +232,15 @@ test.describe("The search", () => {
         x: 0,
         y: 0,
       });
+
+      await field(page).fill("sw");
+      await expect(
+        panel(page)
+          .getByRole("button", { name: /^All \d+$/ })
+          .first(),
+      ).toBeVisible();
+      /* Every tap in the panel is a thumb's size, the quiet "All" too. */
+      expect(await findSmallTaps(page, { hitTest: true })).toEqual([]);
 
       await field(page).fill("swamp");
       await expect(rows(page).first()).toHaveText(/^Swampert/);

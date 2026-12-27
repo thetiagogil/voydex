@@ -11,11 +11,11 @@ import {
 } from "react";
 
 import { Link } from "@/shared/components/actions/link";
+import { TextLink } from "@/shared/components/actions/text-link";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { MenuOptionContent } from "@/shared/components/overlays/menu-option-content";
 import { OverlayDialog } from "@/shared/components/overlays/overlay-dialog";
 import { PhoneBarButton } from "@/shared/components/page/phone-title-bar";
-import { Button } from "@/shared/components/ui/button";
 import {
   InputGroup,
   InputGroupAddon,
@@ -257,35 +257,31 @@ export const SearchPanel = ({
                 role="group"
                 aria-labelledby={`${id}-group-${group.key}`}
               >
-                <div className="flex min-h-11 items-end justify-between gap-3 pr-1">
-                  <p
-                    id={`${id}-group-${group.key}`}
-                    className={menuGroupLabelClassName}
-                  >
-                    {group.title}
-                  </p>
-                  {group.more ? (
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      aria-expanded={group.more.open}
-                      onClick={() => {
-                        group.more?.onPress();
-                        /* Back to the field, where ↑, ↓ and typing work. */
-                        inputRef.current?.focus();
-                      }}
+                {/* The heading and its quiet words stand on one line of text. */}
+                <div className="flex min-h-11 items-end">
+                  <div className="flex flex-1 items-baseline justify-between gap-3 pr-3">
+                    <p
+                      id={`${id}-group-${group.key}`}
+                      className={menuGroupLabelClassName}
                     >
-                      {group.more.label}
-                      <AppIcon
-                        icon={appIcons.actions.expand}
-                        inline="end"
-                        className={cn(
-                          "transition-transform motion-reduce:transition-none",
-                          group.more.open && "rotate-180",
-                        )}
-                      />
-                    </Button>
-                  ) : null}
+                      {group.title}
+                    </p>
+                    {group.more ? (
+                      <TextLink
+                        tone="quiet"
+                        size="sm"
+                        arrow={group.more.open ? "up" : "down"}
+                        aria-expanded={group.more.open}
+                        onClick={() => {
+                          group.more?.onPress();
+                          /* Back to the field, where ↑, ↓ and typing work. */
+                          inputRef.current?.focus();
+                        }}
+                      >
+                        {group.more.label}
+                      </TextLink>
+                    ) : null}
+                  </div>
                 </div>
                 {group.rows.map((row) => {
                   const isMarked = row === marked;

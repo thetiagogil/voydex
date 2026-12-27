@@ -68,7 +68,7 @@ export const overlays: CatalogueFamily = {
       use: "`SearchPanel` is the field and its grouped results, told what to show. `SearchMarkedText` draws a name with the typed letters in blue.",
       options: [
         "`groups` of rows under a small heading, each row a link with a 36px picture, a name and a grey line, with marks right after that line (`lineEnd`: a Pokémon's types)",
-        "A group's `more` is quiet words with a small arrow at its heading's end (All 11), a `ghost` button that shows the rest in place and folds it again",
+        "A group's `more` is quiet words with a small arrow at its heading's end (All 11), a quiet 13px `TextLink` with `arrow` `down` or `up` that shows the rest in place and folds it again, never a pill",
         "`note` is a line above the results (the closest names), `empty` what shows with no rows",
         "↑ and ↓ move the marked row, Enter opens it, ⌘ or Ctrl with Enter opens it in a new tab, Esc closes",
       ],
