@@ -81,8 +81,12 @@ export const getMapGroundReach = (
   );
 };
 
-/* How round a road turns a corner, in sheet units. */
-const cornerRadius = 18;
+/*
+ * How far from a corner a road starts its turn, in sheet units. A charted
+ * map turns tight, as the games' roads do: straight lines at right angles,
+ * the corner only a little round, like its coast.
+ */
+export const mapRoadTurns = { charted: 7, first: 18 } as const;
 
 type Xy = readonly [number, number];
 
@@ -182,6 +186,7 @@ const middle = (a: Xy, b: Xy): Xy => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
 export const getRoadPath = (
   points: readonly Xy[],
   joins: { end?: Xy | null; start?: Xy | null } = {},
+  cornerRadius: number = mapRoadTurns.first,
 ) => {
   const last = points.length - 1;
   let path: string;
@@ -356,10 +361,14 @@ export const getMapRoads = (map: RegionMapDrawing): MapRoadDrawing[] => {
               .filter((end) => !drawn.has(pointKey(end)) && !onRoad(road, end))
               .map((end) => toSheet(map, end))
           : [],
-      path: getRoadPath(points, {
-        end: joinAt(road, road[last], road[last - 1]),
-        start: joinAt(road, road[0], road[1]),
-      }),
+      path: getRoadPath(
+        points,
+        {
+          end: joinAt(road, road[last], road[last - 1]),
+          start: joinAt(road, road[0], road[1]),
+        },
+        mapRoadTurns[map.look ?? "first"],
+      ),
       slug,
       tunnel,
     };

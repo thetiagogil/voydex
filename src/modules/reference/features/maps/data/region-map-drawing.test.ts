@@ -16,6 +16,7 @@ import {
   getMapSheet,
   getMapTownBlock,
   getRoadPath,
+  mapRoadTurns,
   getUnjoinedPoint,
   joinMapDrawings,
   mapRoadWidth,
@@ -188,6 +189,20 @@ describe("getRoadPath", () => {
         [100, 100],
       ]),
     ).toBe("M0 0L82 0Q100 0 100 18L100 100");
+  });
+
+  it("turns a charted map's corner tight", () => {
+    expect(
+      getRoadPath(
+        [
+          [0, 0],
+          [100, 0],
+          [100, 100],
+        ],
+        {},
+        mapRoadTurns.charted,
+      ),
+    ).toBe("M0 0L93 0Q100 0 100 7L100 100");
   });
 
   it("stops halfway round a bend it shares with the next road", () => {
