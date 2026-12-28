@@ -176,8 +176,8 @@ export const kantoGen1Map: RegionMap = {
       name: "Cerulean Cave",
       roads: [
         [
-          [15.115, 3.41],
-          [14.895, 3.41],
+          [15.115, 2.97],
+          [14.895, 2.97],
           [14.895, 3.63],
           [13.905, 3.63],
         ],
