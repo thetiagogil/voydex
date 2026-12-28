@@ -315,20 +315,25 @@ export const kantoGen1Map: RegionMap = {
       name: "Fuchsia City",
     },
     "kanto-fuchsia-gym": { inside: "kanto-fuchsia-city", kind: "inside" },
-    /* North of the city, through its gate. */
+    /*
+     * North of the city, through its gate: the park fills the land up to the
+     * bay, and a short path runs into it from the city.
+     */
     "kanto-safari-zone": {
-      at: [12.4, 11.08],
+      at: [12.4, 10.88],
       ground: {
-        at: [12.4, 11.08],
-        size: [1.7, 0.62],
+        at: [12.7, 10.92],
+        size: [2.1, 0.94],
         trees: [
-          [11.76, 11],
-          [13.04, 11.1],
+          [11.94, 10.72],
+          [13.34, 10.7],
+          [13.1, 11.14],
         ],
       },
       kind: "spot",
       label: "above",
       name: "Safari Zone",
+      roads: [[fuchsia, [12.4, 10.88]]],
     },
     "kanto-route-12": {
       kind: "route",
