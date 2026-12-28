@@ -83,10 +83,12 @@ export const getMapGroundReach = (
 
 /*
  * How far from a corner a road starts its turn, in sheet units. A charted
- * map turns tight, as the games' roads do: straight lines at right angles,
- * the corner only a little round, like its coast.
+ * map turns sharp, as the games' roads do: straight lines at right angles.
  */
-export const mapRoadTurns = { charted: 7, first: 18 } as const;
+export const mapRoadTurns = { charted: 0, first: 18 } as const;
+
+/* The step a sharp road takes round a bend it shares, in sheet units. */
+const sharpTurn = 0.2;
 
 type Xy = readonly [number, number];
 
@@ -181,7 +183,9 @@ const middle = (a: Xy, b: Xy): Xy => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
  * meets another road at a bend (`startJoin`, `endJoin`: the other road's
  * next corner), it runs round half the bend and stops, and the other road
  * draws the other half. So one road lit on its own never sticks out past
- * the bend, and two together make one smooth turn.
+ * the bend, and two together make one smooth turn. With no `cornerRadius`
+ * the corners are sharp, and an end at a bend takes one short step round
+ * it, so each road draws the corner's point at its own width.
  */
 export const getRoadPath = (
   points: readonly Xy[],
@@ -189,6 +193,19 @@ export const getRoadPath = (
   cornerRadius: number = mapRoadTurns.first,
 ) => {
   const last = points.length - 1;
+
+  if (!cornerRadius) {
+    const turned = [
+      ...(joins.start ? [toward(points[0], joins.start, sharpTurn)] : []),
+      ...points,
+      ...(joins.end ? [toward(points[last], joins.end, sharpTurn)] : []),
+    ];
+
+    return turned
+      .map((point, index) => `${index ? "L" : "M"}${fmt(point)}`)
+      .join("");
+  }
+
   let path: string;
 
   if (joins.start) {

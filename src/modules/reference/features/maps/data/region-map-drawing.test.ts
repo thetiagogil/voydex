@@ -191,7 +191,7 @@ describe("getRoadPath", () => {
     ).toBe("M0 0L82 0Q100 0 100 18L100 100");
   });
 
-  it("turns a charted map's corner tight", () => {
+  it("turns a charted map's corner sharp", () => {
     expect(
       getRoadPath(
         [
@@ -202,7 +202,20 @@ describe("getRoadPath", () => {
         {},
         mapRoadTurns.charted,
       ),
-    ).toBe("M0 0L93 0Q100 0 100 7L100 100");
+    ).toBe("M0 0L100 0L100 100");
+  });
+
+  it("takes a sharp road one short step round a bend it shares, to draw the corner", () => {
+    expect(
+      getRoadPath(
+        [
+          [0, 0],
+          [100, 0],
+        ],
+        { end: [100, 100], start: [0, -100] },
+        mapRoadTurns.charted,
+      ),
+    ).toBe("M0 -0.2L0 0L100 0L100 0.2");
   });
 
   it("stops halfway round a bend it shares with the next road", () => {
