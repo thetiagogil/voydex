@@ -91,16 +91,19 @@ export const kantoLand: readonly MapRoad[] = [
     [13.36, 10.1],
     [14, 10.44],
     [14.8, 10.56],
-    [15.24, 10.24],
-    /* Vermilion City stands on the shore: the sea is at its south and west sides. */
-    [15.52, 9.6],
-    [15.24, 9.42],
-    [14.76, 9.42],
-    [14.32, 9.38],
-    [14.2, 9.2],
-    [14.2, 8.76],
-    [13.7, 8.54],
-    [13.04, 8.72],
+    [15.16, 10.36],
+    /*
+     * Vermilion City stands on the shore, the sea at its south and west
+     * sides: the coast runs straight up into its south-east corner, under
+     * the city, and straight out west from its north-west corner.
+     */
+    [15.24, 10],
+    [15.24, 9.32],
+    [14.32, 9.32],
+    [14.24, 9.2],
+    [14.24, 8.8],
+    [13.8, 8.8],
+    [13.04, 8.76],
     [12.3, 8.86],
     [11.7, 8.96],
     [11.24, 8.8],
