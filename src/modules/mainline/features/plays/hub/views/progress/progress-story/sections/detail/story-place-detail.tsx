@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+import { TextLink } from "@/shared/components/actions/text-link";
 import { OverlaySheet } from "@/shared/components/overlays/overlay-sheet";
 import { SheetSection } from "@/shared/components/overlays/sheet-section";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
@@ -142,13 +143,16 @@ export const StoryPlaceDetail = ({
         aside={compact && glance.length ? glance.length : undefined}
         action={
           compact && glance.length ? (
-            <Button
-              type="button"
-              variant="quiet"
+            <TextLink
+              tone="quiet"
+              size="sm"
+              arrow="forward"
+              standalone={false}
+              className="inline-flex items-center gap-1"
               onClick={() => setDetailsOpen(true)}
             >
               See details
-            </Button>
+            </TextLink>
           ) : undefined
         }
       >
