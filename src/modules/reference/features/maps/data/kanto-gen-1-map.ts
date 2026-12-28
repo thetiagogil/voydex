@@ -30,13 +30,25 @@ const rockTunnel: MapPoint = [17.52, 5.12];
  */
 export const kantoGen1Map: RegionMap = {
   frame: [3.58, 1.12, 20.1625, 14.52],
-  /* A few peaks: the range in the north-west, and the rock Rock Tunnel runs under. */
+  /*
+   * The mountains stand where the games have them: the range Victory Road
+   * runs through, between Route 23 and Route 2, Mt. Moon, and the rock Rock
+   * Tunnel runs under. From the north down, so a nearer peak stands in front.
+   */
   hills: [
-    [6.7, 2.8, 1],
-    [11.2, 2.6, 1],
-    [16.52, 3.92, 0.85],
-    [6, 6, 0.9],
-    [4.5, 9.6, 0.8],
+    [6.76, 3, 1],
+    [11.6, 3.44, 1.1],
+    [7.28, 3.56, 0.8],
+    [10.8, 3.8, 0.85],
+    [12.4, 3.84, 0.85],
+    [6.44, 4, 0.9],
+    [7.12, 4.44, 0.85],
+    [6.96, 5.64, 0.95],
+    [16.92, 5.68, 1],
+    [6.4, 6.12, 0.85],
+    [16.4, 6.16, 0.8],
+    [7.2, 6.24, 0.75],
+    [17, 6.44, 0.85],
   ],
   land: kantoLand,
   look: "charted",
