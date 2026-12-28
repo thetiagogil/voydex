@@ -35,12 +35,11 @@ const rockTunnel: MapPoint = [18.075, 4.75];
  * squares, over the land that map draws (`kantoLand`). The places are these
  * games' own. Where that map is too small to show a place, it stands where
  * the games have it: Viridian Forest on Route 2 with Diglett's Cave opening
- * above it, Mt. Moon right after Route 3's step up, Bill's cottage at the
- * end of Route 25, the Power Plant under Rock Tunnel's mouth, the Safari
- * Zone right on Fuchsia City's north side and the S.S. Anne right under
- * Vermilion City. The ways over the sea to
- * Cinnabar Island are dots, and so is the way down the river to Cerulean
- * Cave.
+ * above it, Mt. Moon right after Route 3's step up and the Power Plant
+ * under Rock Tunnel's mouth. A place entered through a city has no mark of
+ * its own, as on that map: the S.S. Anne is inside Vermilion City and the
+ * Safari Zone inside Fuchsia City. The ways over the sea to Cinnabar Island
+ * are dots, and so is the way down the river to Cerulean Cave.
  */
 export const kantoGen1Map: RegionMap = {
   /* A little wider than the in-game map, so the names at its edges fit. */
@@ -157,10 +156,8 @@ export const kantoGen1Map: RegionMap = {
         ],
       ],
     },
-    /* Bill's cottage stands at its far end, a dot of its own. */
     "kanto-route-25": {
       at: [16.475, 2.77],
-      doors: [[16.475, 2.77]],
       kind: "route",
       name: "Route 25",
       roads: [
@@ -209,13 +206,8 @@ export const kantoGen1Map: RegionMap = {
       name: "Vermilion City",
     },
     "kanto-vermilion-gym": { inside: "kanto-vermilion-city", kind: "inside" },
-    /* Docked in the city's harbour: its dot sits right under the city's block. */
-    "kanto-ss-anne": {
-      at: [14.875, 9.96],
-      kind: "spot",
-      label: "right",
-      name: "S.S. Anne",
-    },
+    /* Docked in the city's harbour, and boarded from it. */
+    "kanto-ss-anne": { inside: "kanto-vermilion-city", kind: "inside" },
     "kanto-route-11": {
       kind: "route",
       name: "Route 11",
@@ -323,21 +315,8 @@ export const kantoGen1Map: RegionMap = {
       name: "Fuchsia City",
     },
     "kanto-fuchsia-gym": { inside: "kanto-fuchsia-city", kind: "inside" },
-    /*
-     * It is part of the city, through the gate at its north side: its dot
-     * sits right on top of the city's block, a small patch of park round it.
-     */
-    "kanto-safari-zone": {
-      at: [13.275, 10.79],
-      ground: {
-        at: [13.275, 10.79],
-        size: [0.8, 0.44],
-        trees: [],
-      },
-      kind: "spot",
-      label: "above",
-      name: "Safari Zone",
-    },
+    /* Part of the city, through the gate at its north side. */
+    "kanto-safari-zone": { inside: "kanto-fuchsia-city", kind: "inside" },
     "kanto-route-12": {
       kind: "route",
       name: "Route 12",

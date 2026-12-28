@@ -158,19 +158,6 @@ export const getRoadTapRoom = (
       }
     }
 
-    /* A building on a road is a dot like a cave's. */
-    if (place.kind === "route") {
-      const dot = dotHalf.spot * pixel;
-
-      for (const door of place.doors ?? []) {
-        places.push({
-          at: toSheet(map, door),
-          halfAcross: dot,
-          halfDown: dot,
-        });
-      }
-    }
-
     const stretches = (place.roads ?? []).flatMap((road) =>
       road.slice(1).flatMap((point: MapPoint, index): Stretch[] => {
         const [a, b] = [toSheet(map, road[index]), toSheet(map, point)];

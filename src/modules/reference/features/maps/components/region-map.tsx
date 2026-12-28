@@ -626,15 +626,12 @@ export const RegionMap = ({
                   <path key={upland} d={upland} className="fill-map-upland" />
                 ))}
               </g>
-              {/* A lake is shallow water with the coast's white line round it. On a charted map it is the sea's own blue. */}
+              {/* A lake is shallow water with the coast's white line round it. */}
               {lakes.map((lake) => (
                 <path
                   key={lake}
                   d={lake}
-                  className={cn(
-                    "stroke-surface",
-                    charted ? "fill-band" : "fill-map-shore",
-                  )}
+                  className="fill-map-shore stroke-surface"
                   strokeWidth={3}
                   strokeLinejoin="round"
                 />
@@ -1296,9 +1293,8 @@ export const RegionMap = ({
                   </PlaceBox>
                 ) : null}
 
-                {/* A cave's other ways in, or a building on a road: the same dot again. */}
-                {(place.kind === "spot" || place.kind === "route") &&
-                !marks.length
+                {/* Its other ways in: the same dot again. */}
+                {place.kind === "spot" && !marks.length
                   ? place.doors?.map((door) => (
                       <PlaceBox
                         key={door.join("/")}
@@ -1315,11 +1311,7 @@ export const RegionMap = ({
                             data-map-door={view.slug}
                             aria-haspopup={opensSheet ? "dialog" : undefined}
                             aria-current={selected ? "true" : undefined}
-                            aria-label={
-                              place.kind === "route"
-                                ? `${view.name}, a building on it`
-                                : `${view.name}, its other way in`
-                            }
+                            aria-label={`${view.name}, its other way in`}
                             onClick={() => onPlaceSelect(view.slug)}
                             className="focus-ring group/place relative grid min-h-6 min-w-6 place-items-center rounded-full after:absolute after:-inset-2 pointer-coarse:after:-inset-3.5"
                           >

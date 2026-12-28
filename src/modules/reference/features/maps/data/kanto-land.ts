@@ -15,9 +15,8 @@ import type { MapRoad } from "../types";
  * draws a road as a bridge, the water runs under it (Nugget Bridge, the
  * piers of Route 12, the inlet west of Pallet Town). Where that map is too
  * small to show it, the water is as the games walk it: the inlet under
- * Route 25 reaches Nugget Bridge and runs on west to Cerulean Cave, and
- * the bay comes a little under Vermilion City for the S.S. Anne. Fuchsia
- * City has a little more shore to stand on.
+ * Route 25 reaches Nugget Bridge and runs on west to Cerulean Cave.
+ * Fuchsia City has a little more shore to stand on.
  */
 export const kantoLand: readonly MapRoad[] = [
   [
@@ -79,13 +78,13 @@ export const kantoLand: readonly MapRoad[] = [
     [14.88, 8.24],
     [14.88, 8.68],
     [14.36, 8.92],
-    [14.28, 9.28],
-    [14.4, 9.4],
-    [15.08, 9.44],
-    [15.12, 9.88],
-    [15.04, 10.04],
-    [14.88, 10.2],
-    [14.48, 10.36],
+    [14.28, 9.04],
+    [14.28, 9.32],
+    [14.6, 9.68],
+    [14.6, 9.8],
+    [14.32, 9.88],
+    [14.04, 10.16],
+    [13.72, 10.32],
     [12.96, 10.28],
     [12.64, 10.44],
     [12.44, 10.72],
