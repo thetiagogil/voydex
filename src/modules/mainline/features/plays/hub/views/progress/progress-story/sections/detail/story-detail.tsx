@@ -35,7 +35,11 @@ import {
   StoryMilestoneBattles,
 } from "./story-milestone-battles";
 import { StoryMilestoneDetail } from "./story-milestone-detail";
-import { StoryPlaceDetail, type StoryPlaceAccess } from "./story-place-detail";
+import {
+  StoryAccessBack,
+  StoryPlaceDetail,
+  type StoryPlaceAccess,
+} from "./story-place-detail";
 import { StoryPokemonByWay } from "./story-place-pokemon-list";
 
 /* What the detail shows: a milestone, or a place on the way to one. */
@@ -61,7 +65,9 @@ export type StoryDetailTarget =
  * its battles one line each, then the Pokémon handed over at its place
  * (#322) that no choice offers, with Record (or Edit, once recorded) at its
  * foot. A place shows the milestone it leads to, its battles and the
- * Pokémon found there. A battle opens its report in a sheet of its own
+ * Pokémon found there. A place entered through another (the Safari Zone
+ * in its city) has the way back in its mark's place and says where it is
+ * under its name. A battle opens its report in a sheet of its own
  * beside the route, or in the same sheet below 1024px with a way back, so
  * the route behind never changes. Focus follows: onto the
  * report's title when it opens, back onto the battle's row on the way back.
@@ -238,7 +244,17 @@ export const StoryDetail = ({
       </Button>
     </div>
   ) : null;
-  const marker = milestone ? (
+  /* The place this one is entered through, when it was opened from there. */
+  const within = target.kind === "place" ? (access?.within ?? null) : null;
+  const whereabouts = within ? (
+    <span className="text-ink-3 copy-meta">In {within.name}</span>
+  ) : null;
+  const marker = within ? (
+    <StoryAccessBack
+      name={within.name}
+      onSelect={() => onAccessSelect?.(within.id)}
+    />
+  ) : milestone ? (
     <MilestoneMarker
       ahead="art"
       badge={milestone.badge}
@@ -310,7 +326,10 @@ export const StoryDetail = ({
         {/* Its actions across from its name, first to hand (#547). */}
         <div className="flex items-center gap-4">
           {marker}
-          <h2 className="title-card text-ink min-w-0 flex-1">{name}</h2>
+          <div className="grid min-w-0 flex-1">
+            <h2 className="title-card text-ink min-w-0">{name}</h2>
+            {whereabouts}
+          </div>
           {actions(true)}
         </div>
         <div className="mt-5 grid content-start gap-6">{body}</div>
@@ -368,7 +387,10 @@ export const StoryDetail = ({
         back ?? (
           <div className="flex items-center gap-4">
             {marker}
-            {title}
+            <div className="grid min-w-0">
+              {title}
+              {whereabouts}
+            </div>
           </div>
         )
       }

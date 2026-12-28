@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   getStoryAccessRowId,
+  StoryAccessBack,
   storyAccessBackId,
   StoryPlaceDetail,
   type StoryPlaceAccess,
@@ -39,18 +40,24 @@ describe("StoryPlaceDetail", () => {
     expect(html).not.toContain(storyAccessBackId);
   });
 
-  it("gives a place inside a town the way back to it", () => {
-    const html = render({
-      places: [],
-      within: { id: 1, name: "Second City" },
-    });
-
-    expect(html).toContain(`id="${storyAccessBackId}"`);
-    expect(html).toContain("Second City");
-    expect(html).not.toContain("Access to");
+  it("lists nothing for a place inside a town", () => {
+    expect(
+      render({ places: [], within: { id: 1, name: "Second City" } }),
+    ).not.toContain("Access to");
   });
 
   it("says nothing of access for a place opened from the list", () => {
     expect(render(null)).not.toContain("Access to");
+  });
+});
+
+describe("StoryAccessBack", () => {
+  it("names the place it goes back to", () => {
+    const html = renderToStaticMarkup(
+      <StoryAccessBack name="Second City" onSelect={() => {}} />,
+    );
+
+    expect(html).toContain(`id="${storyAccessBackId}"`);
+    expect(html).toContain('aria-label="Back to Second City"');
   });
 });
