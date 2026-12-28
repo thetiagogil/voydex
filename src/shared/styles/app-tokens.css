@@ -130,6 +130,7 @@
    * a town you have not been to and its edge, and the ground of a forest
    * or a park with its edge.
    */
+  --map-upland: #e7e0cb;
   --map-peak: #dccab3;
   --map-peak-snow: #f5efe6;
   --map-road: #8f9ab6;
@@ -331,6 +332,7 @@
   --color-map-tree: var(--map-tree);
   --color-map-tree-2: var(--map-tree-2);
   --color-map-wave: var(--map-wave);
+  --color-map-upland: var(--map-upland);
   --color-map-peak: var(--map-peak);
   --color-map-peak-snow: var(--map-peak-snow);
   --color-map-road: var(--map-road);

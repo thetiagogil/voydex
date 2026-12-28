@@ -112,6 +112,8 @@ export type RegionMapDrawing = {
   frame: readonly [left: number, top: number, right: number, bottom: number];
   /* Hills on the land: where, and how big beside the others. */
   hills: readonly (readonly [x: number, y: number, scale: number])[];
+  /* Its high ground, each piece closed by itself: mountains as pale earth under the peaks. */
+  uplands?: readonly MapRoad[];
   /* The shore of each lake on the land, closed by itself. */
   lakes?: readonly MapRoad[];
   /* The coast of each piece of land, clockwise or not, closed by itself. */

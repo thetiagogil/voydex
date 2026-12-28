@@ -1,5 +1,5 @@
 import type { MapPoint, RegionMap } from "../types";
-import { kantoLand } from "./kanto-land";
+import { kantoLand, kantoUplands } from "./kanto-land";
 
 const pallet: MapPoint = [8.3, 10.28];
 /* A fifth of a square south of where the land has it: Route 2 is that much longer than Route 1 in the games. */
@@ -34,27 +34,26 @@ const rockTunnel: MapPoint = [17.52, 5.16];
 export const kantoGen1Map: RegionMap = {
   frame: [4.075, 1.52, 20.1625, 14.52],
   /*
-   * The mountains stand where the games have them: the range Victory Road
-   * runs through, on both sides of Route 23, Mt. Moon, and the rock Rock
-   * Tunnel runs under. From the north down, so a nearer peak stands in front.
+   * The peaks stand on the region's high ground, where the games' own map
+   * has it: round Mt. Moon, west of Route 23, between Cerulean City and
+   * Rock Tunnel, and on the cape east of the Safari Zone. From the north
+   * down, so a nearer peak stands in front.
    */
   hills: [
-    [5.35, 3.1, 1],
-    [11.6, 3.44, 1.1],
-    [5, 3.75, 0.8],
-    [10.8, 3.8, 0.85],
-    [12.4, 3.84, 0.85],
-    [5.75, 4.05, 0.85],
-    [5.2, 5.5, 0.9],
-    [16.92, 5.68, 1],
-    [5.8, 6.1, 0.85],
-    [16.4, 6.16, 0.8],
-    [17, 6.44, 0.85],
-    [5.1, 6.65, 0.75],
-    [7.2, 7.1, 0.75],
-    [5.7, 7.25, 0.8],
+    [10.6, 3.9, 0.9],
+    [11.55, 3.95, 1],
+    [5.5, 4.22, 0.7],
+    [16.2, 5.6, 1],
+    [10.4, 5.7, 0.85],
+    [11.6, 5.75, 0.8],
+    [15.6, 5.8, 0.8],
+    [16.95, 5.95, 0.8],
+    [4.9, 6.6, 0.85],
+    [5.9, 6.62, 0.75],
+    [14.5, 11.45, 0.8],
   ],
   land: kantoLand,
+  uplands: kantoUplands,
   look: "charted",
   name: "Kanto",
   places: {
@@ -322,24 +321,23 @@ export const kantoGen1Map: RegionMap = {
     },
     "kanto-fuchsia-gym": { inside: "kanto-fuchsia-city", kind: "inside" },
     /*
-     * North of the city, through its gate: the park fills the land up to the
-     * bay, and a short path runs into it from the city.
+     * It is part of the city, through the gate at its north side: a small
+     * park right above the city's block, a short path between the two.
      */
     "kanto-safari-zone": {
-      at: [12.4, 10.88],
+      at: [12.4, 11.06],
       ground: {
-        at: [12.7, 10.92],
-        size: [2.1, 0.94],
+        at: [12.6, 11.04],
+        size: [1.5, 0.6],
         trees: [
-          [11.94, 10.72],
-          [13.34, 10.7],
-          [13.1, 11.14],
+          [12, 10.98],
+          [13.08, 11],
         ],
       },
       kind: "spot",
       label: "above",
       name: "Safari Zone",
-      roads: [[fuchsia, [12.4, 10.88]]],
+      roads: [[fuchsia, [12.4, 11.06]]],
     },
     "kanto-route-12": {
       kind: "route",
@@ -434,7 +432,7 @@ export const kantoGen1Map: RegionMap = {
     [16.7, 10.4],
     [13.8, 12.5],
     [7.44, 9.4],
-    [11.8, 10.9],
+    [16.5, 11.7],
     [16.5, 2.7],
   ],
   versionGroupSlugs: ["rb", "yellow"],

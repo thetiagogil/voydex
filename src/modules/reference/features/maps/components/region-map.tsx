@@ -2,6 +2,7 @@
 
 import {
   useEffect,
+  useId,
   useLayoutEffect,
   useMemo,
   useRef,
@@ -335,10 +336,15 @@ export const RegionMap = ({
     pointedSlug && getDrawnMapPlace(map, pointedSlug)
       ? pointedSlug
       : chosenSlug;
+  const landId = useId();
   const roads = useMemo(() => getMapRoads(map), [map]);
   const tapRoom = useMemo(() => getRoadTapRoom(map), [map]);
   const coasts = useMemo(
     () => map.land.map((coast) => getCoastPath(map, coast)),
+    [map],
+  );
+  const uplands = useMemo(
+    () => (map.uplands ?? []).map((upland) => getCoastPath(map, upland)),
     [map],
   );
   const lakes = useMemo(
@@ -609,6 +615,17 @@ export const RegionMap = ({
               {coasts.map((coast) => (
                 <path key={coast} d={coast} className="fill-hill" />
               ))}
+              {/* High ground: a calm tone of its own on the land, never past its shore. */}
+              <clipPath id={landId}>
+                {coasts.map((coast) => (
+                  <path key={coast} d={coast} />
+                ))}
+              </clipPath>
+              <g clipPath={`url(#${landId})`}>
+                {uplands.map((upland) => (
+                  <path key={upland} d={upland} className="fill-map-upland" />
+                ))}
+              </g>
               {/* A lake is shallow water with the coast's white line round it. */}
               {lakes.map((lake) => (
                 <path
