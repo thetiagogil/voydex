@@ -252,6 +252,41 @@ const isDrawn = (
 ): place is RegionMapDrawnPlace => place.kind !== "inside";
 
 /* Two steps from one corner that carry straight on, not a bend. */
+/* How far apart a dotted road's dots stand on the sheet, as near as its stretches allow. */
+const dotStep = mapRoadWidth * 2;
+
+/*
+ * A dotted road as its dots, each a stroke too short to see with a round
+ * end: one on each end and corner, the rest spread evenly along each
+ * stretch. A row of dots that turns, on its own or into the next road,
+ * so keeps a dot on the corner and even steps on both sides of it.
+ */
+export const getRoadDots = (points: readonly Xy[]) =>
+  points
+    .flatMap((to, index) => {
+      const from = points[index - 1];
+
+      if (!from) {
+        return [to];
+      }
+
+      const steps = Math.max(
+        1,
+        Math.round(Math.hypot(to[0] - from[0], to[1] - from[1]) / dotStep),
+      );
+
+      return Array.from({ length: steps }, (_, step): Xy => {
+        const along = (step + 1) / steps;
+
+        return [
+          from[0] + (to[0] - from[0]) * along,
+          from[1] + (to[1] - from[1]) * along,
+        ];
+      });
+    })
+    .map((dot) => `M${fmt(dot)}h0.1`)
+    .join("");
+
 const isStraight = (corner: MapPoint, a: MapPoint, b: MapPoint) =>
   (a[0] - corner[0]) * (b[1] - corner[1]) ===
   (a[1] - corner[1]) * (b[0] - corner[0]);
@@ -259,6 +294,8 @@ const isStraight = (corner: MapPoint, a: MapPoint, b: MapPoint) =>
 export type MapRoadDrawing = {
   /* Drawn as dots: a tunnel, a way over the water, a cave you walk through. */
   dots: boolean;
+  /* On a charted map, a dotted road's dots as a path, each in its place. Elsewhere the road's own path is dashed. */
+  dotsPath: string | null;
   /* Its ends that reach nothing, on the sheet: each is drawn round on a charted map. */
   openEnds: readonly (readonly [number, number])[];
   /* The road as an SVG path, on the sheet. */
@@ -372,6 +409,7 @@ export const getMapRoads = (map: RegionMapDrawing): MapRoadDrawing[] => {
 
     return {
       dots,
+      dotsPath: dots && map.look === "charted" ? getRoadDots(points) : null,
       openEnds:
         map.look === "charted" && !dots
           ? [road[0], road[last]]

@@ -78,7 +78,7 @@ export type RegionMapPlaceView = {
   walked: boolean;
 };
 
-/* A tunnel as round dots: a dash too short to see, a gap, round ends. */
+/* A tunnel as round dots, where a map does not place each dot itself: a dash too short to see, a gap, round ends. */
 const tunnelDash = `${roadWidth * 0.1} ${roadWidth * 1.9}`;
 
 const hillPath = "M-26 12Q-12 -16 -4 -14Q4 -12 10 0Q16 -8 20 -4Q28 4 32 12Z";
@@ -800,7 +800,7 @@ export const RegionMap = ({
                 road.dots && (!road.tunnel || roadState(road.slug).known) ? (
                   <path
                     key={`${road.slug}/${road.path}`}
-                    d={road.path}
+                    d={road.dotsPath ?? road.path}
                     data-walked={
                       roadState(road.slug).walked ? road.slug : undefined
                     }
@@ -814,7 +814,7 @@ export const RegionMap = ({
                     )}
                     strokeWidth={roadWidth}
                     strokeLinecap="round"
-                    strokeDasharray={tunnelDash}
+                    strokeDasharray={road.dotsPath ? undefined : tunnelDash}
                   />
                 ) : null,
               )}
@@ -877,11 +877,13 @@ export const RegionMap = ({
                     strokeLinecap="round"
                   />
                   <path
-                    d={road.path}
+                    d={road.dotsPath ?? road.path}
                     className="stroke-action fill-none"
                     strokeWidth={roadWidth + 1}
                     strokeLinecap="round"
-                    strokeDasharray={road.dots ? tunnelDash : undefined}
+                    strokeDasharray={
+                      road.dots && !road.dotsPath ? tunnelDash : undefined
+                    }
                   />
                 </g>
               ) : null,

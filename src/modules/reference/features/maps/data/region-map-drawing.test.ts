@@ -15,6 +15,7 @@ import {
   getMapRoads,
   getMapSheet,
   getMapTownBlock,
+  getRoadDots,
   getRoadPath,
   mapRoadTurns,
   getUnjoinedPoint,
@@ -218,6 +219,25 @@ describe("getRoadPath", () => {
     ).toBe("M0 -0.2L0 0L100 0L100 0.2");
   });
 
+  it("puts a dot on a dotted road's corner, and even steps on both sides of it", () => {
+    expect(
+      getRoadDots([
+        [0, 0],
+        [0, 30],
+        [22, 30],
+      ]),
+    ).toBe("M0 0h0.1M0 10h0.1M0 20h0.1M0 30h0.1M11 30h0.1M22 30h0.1");
+  });
+
+  it("gives a stretch shorter than a step a dot on each end", () => {
+    expect(
+      getRoadDots([
+        [0, 0],
+        [4, 0],
+      ]),
+    ).toBe("M0 0h0.1M4 0h0.1");
+  });
+
   it("stops halfway round a bend it shares with the next road", () => {
     const path = getRoadPath(
       [
@@ -353,6 +373,56 @@ describe("getMapRoads", () => {
         }),
       ).map(({ slug, tunnel }) => ({ slug, tunnel })),
     ).toEqual([{ slug: "tunnel", tunnel: true }]);
+  });
+
+  it("places each dot of a charted map's dotted roads, so two that meet at a corner share its dot", () => {
+    const places: RegionMap["places"] = {
+      down: {
+        dots: true,
+        kind: "route",
+        name: "Route 1",
+        roads: [
+          [
+            [1, 1],
+            [1, 5],
+          ],
+        ],
+      },
+      land: {
+        kind: "route",
+        name: "Route 3",
+        roads: [
+          [
+            [1, 1],
+            [5, 1],
+          ],
+        ],
+      },
+      west: {
+        dots: true,
+        kind: "route",
+        name: "Route 2",
+        roads: [
+          [
+            [1, 5],
+            [5, 5],
+          ],
+        ],
+      },
+    };
+    const charted = { ...map(places), look: "charted" as const };
+    const dotsOf = (slug: string) =>
+      getMapRoads(charted).find((road) => road.slug === slug)?.dotsPath;
+    const corner = `M${toSheet(charted, [1, 5]).join(" ")}h0.1`;
+
+    expect(dotsOf("down")?.endsWith(corner)).toBe(true);
+    expect(dotsOf("west")?.startsWith(corner)).toBe(true);
+    expect(dotsOf("land")).toBeNull();
+    expect(getMapRoads(map(places)).map((road) => road.dotsPath)).toEqual([
+      null,
+      null,
+      null,
+    ]);
   });
 
   it("draws a tunnel, a way over the water and a cave's own way in as dots", () => {
