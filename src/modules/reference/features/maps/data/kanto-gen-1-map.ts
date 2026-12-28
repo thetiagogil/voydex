@@ -185,15 +185,13 @@ export const kantoGen1Map: RegionMap = {
       name: "Vermilion City",
     },
     "kanto-vermilion-gym": { inside: "kanto-vermilion-city", kind: "inside" },
-    /* At the city's dock, a few steps down its pier. */
+    /* Docked at the city: no road, you board her from its harbour. */
     "kanto-ss-anne": {
-      at: [14.8, 10.04],
-      dots: true,
+      at: [14.8, 9.96],
       kind: "spot",
       label: "left",
       name: "S.S. Anne",
       picture: "ship",
-      roads: [[vermilion, [14.8, 10.04]]],
     },
     "kanto-route-11": {
       kind: "route",
