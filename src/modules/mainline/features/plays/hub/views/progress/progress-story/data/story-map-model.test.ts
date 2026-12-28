@@ -8,7 +8,11 @@ import type {
   StoryScope,
   StorySection,
 } from "../types";
-import { buildStoryMap, isStoryMapTopMilestone } from "./story-map-model";
+import {
+  buildStoryMap,
+  getStoryMapAccess,
+  isStoryMapTopMilestone,
+} from "./story-map-model";
 import type { StoryPlacePokemonGroup } from "./story-place-pokemon";
 
 const town: StoryPlace = { id: 1, name: "First Town" };
@@ -273,6 +277,38 @@ describe("buildStoryMap", () => {
         .find((place) => place.slug === "second-city")
         ?.inner.map(({ place }) => place.name),
     ).toEqual(["Old Tower"]);
+  });
+});
+
+describe("getStoryMapAccess", () => {
+  const storyMap = buildStoryMap(
+    scope({
+      milestones: [
+        milestone(1, { place: city }),
+        milestone(2, { place: tower }),
+      ],
+      placePokemon: [[tower.id, [group(92)]]],
+    }),
+    slugs,
+    [map],
+  )!;
+
+  it("lists what a town gives access to", () => {
+    const access = getStoryMapAccess(storyMap, city.id);
+
+    expect(access?.inner.map(({ place }) => place.name)).toEqual(["Old Tower"]);
+    expect(access?.within).toBeNull();
+  });
+
+  it("gives a place inside a town the way back to it", () => {
+    const access = getStoryMapAccess(storyMap, tower.id);
+
+    expect(access?.inner).toEqual([]);
+    expect(access?.within?.place.name).toBe("Second City");
+  });
+
+  it("gives nothing for a place the map does not have", () => {
+    expect(getStoryMapAccess(storyMap, 99)).toBeNull();
   });
 });
 

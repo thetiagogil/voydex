@@ -47,6 +47,24 @@ export type StoryMap = {
   slugByPlaceId: ReadonlyMap<number, string>;
 };
 
+/*
+ * What a place opened from the map leads to: the places entered through
+ * it (a town's tower, its Safari Zone), or for one of those the drawn place
+ * it is entered through. Nothing when the map does not have the place.
+ */
+export const getStoryMapAccess = (storyMap: StoryMap, placeId: number) => {
+  const slug = storyMap.slugByPlaceId.get(placeId);
+  const holder = storyMap.places.find((place) => place.slug === slug);
+
+  if (!holder) {
+    return null;
+  }
+
+  return holder.place.id === placeId
+    ? { inner: holder.inner, within: null }
+    : { inner: [], within: holder };
+};
+
 /* A badge or the League: the moments the map draws at full size. */
 export const isStoryMapTopMilestone = (milestone: StoryMilestone) =>
   milestone.badge !== null || milestone.typeSlug === "champion";

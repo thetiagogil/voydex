@@ -35,7 +35,7 @@ import {
   StoryMilestoneBattles,
 } from "./story-milestone-battles";
 import { StoryMilestoneDetail } from "./story-milestone-detail";
-import { StoryPlaceDetail } from "./story-place-detail";
+import { StoryPlaceDetail, type StoryPlaceAccess } from "./story-place-detail";
 import { StoryPokemonByWay } from "./story-place-pokemon-list";
 
 /* What the detail shows: a milestone, or a place on the way to one. */
@@ -67,9 +67,11 @@ export type StoryDetailTarget =
  * report's title when it opens, back onto the battle's row on the way back.
  */
 export const StoryDetail = ({
+  access,
   battles,
   chapterName,
   layout,
+  onAccessSelect,
   onAction,
   onOpenChange,
   open,
@@ -79,10 +81,14 @@ export const StoryDetail = ({
   scope,
   target,
 }: {
+  /* Where the open place leads, when it was opened from the map. */
+  access?: StoryPlaceAccess | null;
   /* The battles at this milestone or place. */
   battles: StoryMatchupBattle[];
   chapterName: string | null;
   layout: "panel" | "sheet";
+  /* Opens a place of the Access to list, or the way back from one. */
+  onAccessSelect?: (placeId: number) => void;
   onAction: (milestone: StoryMilestone, choice: StoryMilestoneChoice) => void;
   /* The sheet's open state; the panel beside the route is always there. */
   onOpenChange?: (open: boolean) => void;
@@ -278,6 +284,8 @@ export const StoryDetail = ({
     </>
   ) : target.kind === "place" ? (
     <StoryPlaceDetail
+      access={access}
+      onAccessSelect={onAccessSelect}
       battles={battles}
       compact={layout === "panel"}
       note={target.note}

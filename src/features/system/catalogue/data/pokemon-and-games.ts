@@ -314,7 +314,7 @@ export const pokemonAndGames: CatalogueFamily = {
         "`tip` on a place shows a tip card about it under the pointer and on focus",
         "A town is a round picture: buildings for a city, houses for the rest, blue once you've been there",
         "`marks` on a place in a white pill, in place of its picture. With `marksName` (Milestones) they are off at first and a button by Names shows them, kept on the device",
-        "`tags` for what is inside the open town",
+        "`tags` are plain names under a place for what is inside it (where a Pokémon is found in a town). They open nothing: a screen lists what a town gives access to beside the map",
         "`litSlugs` lights places in a soft red that fades out and back",
         "`here` stands a picture over where you are",
         "`shownSlug` moves the map to a place picked in a list beside it",

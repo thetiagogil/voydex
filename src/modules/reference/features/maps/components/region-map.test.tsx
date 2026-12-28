@@ -547,14 +547,14 @@ describe("RegionMap", () => {
     });
   });
 
-  it("opens what is inside a town from its tags", () => {
+  it("names what is inside a town on a tag under it", () => {
     expect(
       render({}, [
         {
           ...places[0],
-          tags: [{ key: "tower", label: "Old Tower", onSelect: () => {} }],
+          tags: [{ key: "tower", label: "Old Tower" }],
         },
       ]),
-    ).toContain("Old Tower</button>");
+    ).toContain("Old Tower</span>");
   });
 });

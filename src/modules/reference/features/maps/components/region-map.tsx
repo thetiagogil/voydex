@@ -60,7 +60,6 @@ export type RegionMapMark = {
 export type RegionMapTag = {
   key: string;
   label: string;
-  onSelect?: () => void;
 };
 
 export type RegionMapPlaceView = {
@@ -1268,26 +1267,11 @@ export const RegionMap = ({
                             : "top-[calc(100%+1.75rem)]",
                         )}
                       >
-                        {tags.map((tag) =>
-                          tag.onSelect ? (
-                            <button
-                              key={tag.key}
-                              type="button"
-                              aria-haspopup={opensSheet ? "dialog" : undefined}
-                              onClick={tag.onSelect}
-                              className={cn(
-                                tagClassName,
-                                "focus-ring hover:bg-action-soft",
-                              )}
-                            >
-                              {tag.label}
-                            </button>
-                          ) : (
-                            <span key={tag.key} className={tagClassName}>
-                              {tag.label}
-                            </span>
-                          ),
-                        )}
+                        {tags.map((tag) => (
+                          <span key={tag.key} className={tagClassName}>
+                            {tag.label}
+                          </span>
+                        ))}
                       </span>
                     ) : null}
                   </PlaceBox>

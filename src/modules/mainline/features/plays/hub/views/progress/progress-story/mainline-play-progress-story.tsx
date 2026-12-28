@@ -24,7 +24,12 @@ import {
   type StoryMatchupBattle,
   type StoryMatchupsModel,
 } from "./data/story-matchups-model";
-import { buildStoryMap } from "./data/story-map-model";
+import {
+  buildStoryMap,
+  getStoryMapAccess,
+  type StoryMapPlaceEntry,
+} from "./data/story-map-model";
+import { getStoryPlacePokemonByForm } from "./data/story-place-pokemon";
 import { buildStoryProgressModel } from "./data/story-progress-model";
 import {
   applyStoryRecordingOverrides,
@@ -42,6 +47,11 @@ import {
   StoryDetail,
   type StoryDetailTarget,
 } from "./sections/detail/story-detail";
+import {
+  getStoryAccessRowId,
+  storyAccessBackId,
+  type StoryPlaceAccess,
+} from "./sections/detail/story-place-detail";
 import {
   StoryPageHead,
   StoryViewSwitch,
@@ -419,7 +429,73 @@ export const MainlinePlayProgressStory = ({
   const partner =
     matchups?.chapters.flatMap((chapter) => chapter.battles)[0]?.members[0]
       ?.member ?? null;
-  /* Back onto what opened the sheet: on the map, its mark, tag or place. */
+  /* A place opened from the map, with the visit to show when the route has one. */
+  const openMapPlace = (
+    place: StoryPlace,
+    entry: StoryMapPlaceEntry | null,
+  ) => {
+    setSelection({
+      battleIds: entry?.battleIds ?? [],
+      firstPass: entry?.firstPass ?? false,
+      key: entry?.key ?? `map-${place.id}`,
+      kind: "place",
+      note: entry?.note ?? null,
+      place,
+      towardId: entry?.toward.id ?? 0,
+    });
+  };
+  /* Where a place open on the map leads: the places entered through it, or the one it is entered through. */
+  const findAccess = (target: StoryDetailTarget | null) =>
+    onMap && storyMap && target?.kind === "place"
+      ? getStoryMapAccess(storyMap, target.place.id)
+      : null;
+  /*
+   * Opens a place from the open one's Access to list, or goes back to the
+   * place it is entered through. Focus goes with you: onto the way back
+   * going in, onto the place's row coming back.
+   */
+  const selectAccess = (target: StoryDetailTarget | null, placeId: number) => {
+    const found = findAccess(target);
+
+    if (!found || target?.kind !== "place") {
+      return;
+    }
+
+    if (found.within?.place.id === placeId) {
+      pendingFocusId.current = getStoryAccessRowId(target.place.id);
+      openMapPlace(found.within.place, found.within.entry);
+
+      return;
+    }
+
+    const next = found.inner.find(({ place }) => place.id === placeId);
+
+    if (next) {
+      pendingFocusId.current = storyAccessBackId;
+      openMapPlace(next.place, next.entry);
+    }
+  };
+  const getAccess = (
+    target: StoryDetailTarget | null,
+  ): StoryPlaceAccess | null => {
+    const found = findAccess(target);
+
+    return found
+      ? {
+          places: found.inner.map(({ place }) => ({
+            id: place.id,
+            name: place.name,
+            pokemon: getStoryPlacePokemonByForm(
+              activeScope.placePokemon.get(place.id) ?? [],
+            ).length,
+          })),
+          within: found.within
+            ? { id: found.within.place.id, name: found.within.place.name }
+            : null,
+        }
+      : null;
+  };
+  /* Back onto what opened the sheet: on the map, its mark or place. */
   const getSheetReturn = () => {
     if (!onMap || !storyMap || !sheetTarget) {
       return null;
@@ -596,15 +672,7 @@ export const MainlinePlayProgressStory = ({
               }
               onMilestoneSelect={selectMilestone}
               onPlaceSelect={(place, entry) => {
-                setSelection({
-                  battleIds: entry?.battleIds ?? [],
-                  firstPass: entry?.firstPass ?? false,
-                  key: entry?.key ?? `map-${place.id}`,
-                  kind: "place",
-                  note: entry?.note ?? null,
-                  place,
-                  towardId: entry?.toward.id ?? 0,
-                });
+                openMapPlace(place, entry);
                 setIsDetailSheetOpen(usesDetailSheet);
               }}
               opensSheet={usesDetailSheet}
@@ -682,6 +750,8 @@ export const MainlinePlayProgressStory = ({
                   ? getChapterName(activeScope, panelTarget.milestone)
                   : null
               }
+              access={getAccess(panelTarget)}
+              onAccessSelect={(placeId) => selectAccess(panelTarget, placeId)}
               layout="panel"
               onAction={openEditor}
               open
@@ -704,6 +774,8 @@ export const MainlinePlayProgressStory = ({
             ? getChapterName(activeScope, sheetTarget.milestone)
             : null
         }
+        access={getAccess(sheetTarget)}
+        onAccessSelect={(placeId) => selectAccess(sheetTarget, placeId)}
         layout="sheet"
         onAction={openEditor}
         onOpenChange={setIsDetailSheetOpen}
