@@ -93,15 +93,15 @@
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
     "eslint-plugin-better-tailwindcss": "^4.12.0",
-    "knip": "^6.57.0",
+    "knip": "^6.58.0",
     "prettier": "^3.10.3",
     "prettier-plugin-tailwindcss": "^0.8.1",
-    "supabase": "3.7.0",
+    "supabase": "3.8.0",
     "tailwindcss": "^4",
     "tsx": "4.23.16",
     "typescript": "^6",
     "vitest": "5.1.2",
-    "wrangler": "4.176.0"
+    "wrangler": "4.177.0"
   },
   "allowScripts": {
     "sharp@0.34.5": true,
