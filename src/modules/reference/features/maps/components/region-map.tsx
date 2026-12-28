@@ -11,7 +11,11 @@ import {
 } from "react";
 
 import { SegmentedControl } from "@/shared/components/choices/segmented-control";
-import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import {
+  AppIcon,
+  appIcons,
+  type AppIconComponent,
+} from "@/shared/components/labels/app-icon";
 import { Button } from "@/shared/components/ui/button";
 import {
   Tooltip,
@@ -220,6 +224,46 @@ const PlaceBox = ({
     </div>
   );
 };
+
+/*
+ * What the map shows or hides (its names, its milestones): a button with
+ * its word where there is room, only its icon where the map is a phone's
+ * width, so the two stay off the map.
+ */
+const MapLayerToggle = ({
+  icon,
+  label,
+  on,
+  onToggle,
+}: {
+  icon: AppIconComponent;
+  label: string;
+  on: boolean;
+  onToggle: () => void;
+}) => (
+  <>
+    <Button
+      type="button"
+      variant="secondary"
+      size="icon"
+      aria-label={label}
+      aria-pressed={on}
+      onClick={onToggle}
+      className="@md/map:hidden"
+    >
+      <AppIcon icon={icon} />
+    </Button>
+    <Button
+      type="button"
+      variant="secondary"
+      aria-pressed={on}
+      onClick={onToggle}
+      className="hidden @md/map:inline-flex"
+    >
+      {label}
+    </Button>
+  </>
+);
 
 /*
  * A region's map (#109): our own drawing of its land with every town, cave
@@ -1367,26 +1411,21 @@ export const RegionMap = ({
         </div>
       ) : null}
 
-      {/* Side by side, or one under the other where the map is a phone's width. */}
-      <div className="absolute top-3 right-3 z-10 flex flex-col items-end gap-2 @md/map:flex-row">
+      <div className="absolute top-3 right-3 z-10 flex items-center gap-2">
         {marksName ? (
-          <Button
-            type="button"
-            variant="secondary"
-            aria-pressed={marksOn}
-            onClick={() => chooseMarks(marksOn ? "off" : "on")}
-          >
-            {marksName}
-          </Button>
+          <MapLayerToggle
+            icon={appIcons.milestones.story}
+            label={marksName}
+            on={marksOn}
+            onToggle={() => chooseMarks(marksOn ? "off" : "on")}
+          />
         ) : null}
-        <Button
-          type="button"
-          variant="secondary"
-          aria-pressed={namesOn}
-          onClick={() => chooseNames(namesOn ? "off" : "on")}
-        >
-          Names
-        </Button>
+        <MapLayerToggle
+          icon={appIcons.product.tag}
+          label="Names"
+          on={namesOn}
+          onToggle={() => chooseNames(namesOn ? "off" : "on")}
+        />
       </div>
 
       {canMove && here && herePoint ? (

@@ -116,8 +116,8 @@ describe("RegionMap", () => {
       })),
     );
 
-    /* The Names button is the only one. */
-    expect(markup.match(/<button/g)).toHaveLength(1);
+    /* The Names button is the only one: its icon for a phone, its word past it. */
+    expect(markup.match(/<button/g)).toHaveLength(2);
     expect(markup).toContain("First Town");
     expect(markup).toContain("Far Cave");
   });
@@ -545,6 +545,15 @@ describe("RegionMap", () => {
         render({ map: twoRegions, pointedSlug: "harbour" }, both),
       ).not.toMatch(/class="sr-only[^"]*">Harbour</);
     });
+  });
+
+  it("gives Names and the marks an icon button each for a phone's width", () => {
+    const markup = render({ marksName: "Milestones" });
+
+    expect(markup).toMatch(/<button[^>]*aria-label="Names"[^>]*>\s*<svg/);
+    expect(markup).toMatch(/<button[^>]*aria-label="Milestones"[^>]*>\s*<svg/);
+    expect(markup).toContain(">Names</button>");
+    expect(markup).toContain(">Milestones</button>");
   });
 
   it("names what is inside a town on a tag under it", () => {

@@ -310,7 +310,7 @@ export const pokemonAndGames: CatalogueFamily = {
       names: ["RegionMap"],
       options: [
         "Walked roads blue, tunnels dotted, the open place red with its name",
-        "Names are off at first: only where you are, the open place and the lit ones wear theirs. The Names button on its corner shows every name, and the device remembers it for every map",
+        "Names are off at first: only where you are, the open place and the lit ones wear theirs. The Names button on its corner shows every name, and the device remembers it for every map. Where the map is a phone's width, Names and the marks' button are icons only (a tag, a flag)",
         "`tip` on a place shows a tip card about it under the pointer and on focus",
         "A town is a round picture: buildings for a city, houses for the rest, blue once you've been there",
         "`marks` on a place in a white pill, in place of its picture. With `marksName` (Milestones) they are off at first and a button by Names shows them, kept on the device",
