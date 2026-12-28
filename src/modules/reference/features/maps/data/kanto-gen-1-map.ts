@@ -1,5 +1,5 @@
 import type { MapPoint, RegionMap } from "../types";
-import { kantoLakes, kantoLand, kantoUplands } from "./kanto-land";
+import { kantoLand, kantoUplands } from "./kanto-land";
 
 /*
  * The games' own map of Kanto is a grid of squares, and every town and road
@@ -36,9 +36,9 @@ const rockTunnel: MapPoint = [18.075, 4.75];
  * games' own. Where that map is too small to show a place, it stands where
  * the games have it: Viridian Forest on Route 2 with Diglett's Cave opening
  * above it, Mt. Moon right after Route 3's step up, Bill's cottage at the
- * end of Route 25, the Power Plant under Rock Tunnel's mouth with a short
- * stream beside it, the Safari Zone right on Fuchsia City's north side and
- * the S.S. Anne right under Vermilion City. The ways over the sea to
+ * end of Route 25, the Power Plant under Rock Tunnel's mouth, the Safari
+ * Zone right on Fuchsia City's north side and the S.S. Anne right under
+ * Vermilion City. The ways over the sea to
  * Cinnabar Island are dots, and so is the way down the river to Cerulean
  * Cave.
  */
@@ -63,7 +63,6 @@ export const kantoGen1Map: RegionMap = {
     [4.55, 6.75, 0.75],
     [14.6, 11.3, 0.7],
   ],
-  lakes: kantoLakes,
   land: kantoLand,
   uplands: kantoUplands,
   look: "charted",
@@ -253,7 +252,7 @@ export const kantoGen1Map: RegionMap = {
       name: "Rock Tunnel",
       roads: [[rockTunnel, lavender]],
     },
-    /* Right under the tunnel's mouth, with a short stream beside it. */
+    /* Right under the tunnel's mouth. */
     "kanto-power-plant": {
       at: [18.075, 5.42],
       kind: "spot",

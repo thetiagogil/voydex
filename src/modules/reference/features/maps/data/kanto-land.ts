@@ -16,7 +16,8 @@ import type { MapRoad } from "../types";
  * piers of Route 12, the inlet west of Pallet Town). Where that map is too
  * small to show it, the water is as the games walk it: the inlet under
  * Route 25 reaches Nugget Bridge and runs on west to Cerulean Cave, and
- * the bay comes a little under Vermilion City for the S.S. Anne.
+ * the bay comes a little under Vermilion City for the S.S. Anne. Fuchsia
+ * City has a little more shore to stand on.
  */
 export const kantoLand: readonly MapRoad[] = [
   [
@@ -82,20 +83,12 @@ export const kantoLand: readonly MapRoad[] = [
     [14.56, 9.68],
     [14.84, 9.68],
     [15.08, 9.84],
-    [15.08, 10.16],
-    [14.72, 10.24],
-    [14.56, 10.16],
-    [14.44, 9.88],
-    [14.32, 9.88],
-    [14.04, 10.16],
-    [13.64, 10.36],
-    [13.44, 10.36],
-    [13.12, 10.56],
-    [12.88, 11.04],
-    [12.84, 11.68],
-    [12.6, 11.88],
-    [12.36, 11.92],
-    [12.28, 12.04],
+    [15.16, 9.96],
+    [15.12, 10.16],
+    [14.84, 10.32],
+    [12.96, 10.28],
+    [12.56, 10.52],
+    [12.32, 11.08],
     [12.28, 12.32],
     [12.64, 12.68],
     [12.8, 12.68],
@@ -352,19 +345,5 @@ export const kantoUplands: readonly MapRoad[] = [
     [16.84, 9.16],
     [16.96, 9.04],
     [16.96, 8.64],
-  ],
-];
-
-/* Kanto's lakes, the same under every generation's Kanto: the short stream beside the Power Plant. */
-export const kantoLakes: readonly MapRoad[] = [
-  [
-    [18.3, 5.56],
-    [18.48, 5.62],
-    [18.64, 5.62],
-    [18.84, 5.76],
-    [18.78, 5.94],
-    [18.6, 5.82],
-    [18.44, 5.82],
-    [18.26, 5.74],
   ],
 ];
