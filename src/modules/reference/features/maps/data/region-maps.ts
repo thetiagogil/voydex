@@ -1,11 +1,16 @@
 import type { RegionMap } from "../types";
 import { hoennEmeraldMap, hoennMap } from "./hoenn-map";
 import { johtoCrystalMap, johtoHgssMap, johtoMap } from "./johto-map";
-import { kantoMap } from "./kanto-map";
+import { kantoGen1Map } from "./kanto-gen-1-map";
+import { kantoLetsGoMap } from "./kanto-map";
 
-/* Every map, in the order its games came out. */
+/*
+ * Every map, in the order its games came out, but for two maps of one
+ * region: there the one with fewer places comes first (see `findRegionMap`).
+ */
 export const regionMaps: readonly RegionMap[] = [
-  kantoMap,
+  kantoLetsGoMap,
+  kantoGen1Map,
   johtoMap,
   johtoCrystalMap,
   hoennMap,

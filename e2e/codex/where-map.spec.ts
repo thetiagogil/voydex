@@ -68,7 +68,7 @@ test.describe("Where to find on the map", () => {
     if (isMobile) {
       /* It opens on the lit places, however little of the map fits. */
       await expect(
-        drawn.locator('[data-map-place="kanto-saffron-city"]'),
+        drawn.locator('[data-map-town="kanto-saffron-city"]'),
       ).toBeInViewport();
     }
 

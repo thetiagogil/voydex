@@ -2,8 +2,11 @@
 
 import { useState } from "react";
 
+import { TextLink } from "@/shared/components/actions/text-link";
 import { OverlaySheet } from "@/shared/components/overlays/overlay-sheet";
 import { SheetSection } from "@/shared/components/overlays/sheet-section";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { IconDisc } from "@/shared/components/labels/icon-disc";
 import { Button } from "@/shared/components/ui/button";
 
 import type { StoryMatchupBattle } from "../../data/story-matchups-model";
@@ -19,26 +22,71 @@ import {
 } from "./story-place-pokemon-list";
 
 /*
+ * Where a place opened from the map leads (#690): the places entered
+ * through it, each with how many Pokémon are found there, or for one of
+ * those the place it is entered through, which its head says and goes
+ * back to (`StoryAccessBack`).
+ */
+export type StoryPlaceAccess = {
+  places: { id: number; name: string; pokemon: number }[];
+  within: { id: number; name: string } | null;
+};
+
+export const getStoryAccessRowId = (placeId: number) =>
+  `story-access-${placeId}`;
+export const storyAccessBackId = "story-access-back";
+
+/*
+ * The way back from a place to the one it is entered through: an arrow
+ * where the place's mark would stand, beside its name.
+ */
+export const StoryAccessBack = ({
+  name,
+  onSelect,
+}: {
+  /* The place it goes back to. */
+  name: string;
+  onSelect: () => void;
+}) => (
+  <Button
+    id={storyAccessBackId}
+    type="button"
+    variant="secondary"
+    size="icon"
+    aria-label={`Back to ${name}`}
+    onClick={onSelect}
+  >
+    <AppIcon icon={appIcons.actions.back} />
+  </Button>
+);
+
+/*
  * A place on the Story's way opened in full (#199): what happens there, the
  * battles fought there and the Pokémon found there in the Play's game.
  * They come with the Story, so a place opens with them at once. Beside the
  * route (`compact`) they are one line of small pictures, each once and
  * every way together (#538), and See details opens them in full; in a
  * sheet they are in full at once: a part per way, two across, a gift's
- * giver and when said once for the ones that share them.
+ * giver and when said once for the ones that share them. Opened from the
+ * map, a town lists the places entered through it under Access to (its
+ * tower, its Safari Zone).
  */
 export const StoryPlaceDetail = ({
+  access,
   battles,
   compact,
   note,
+  onAccessSelect,
   onBattleSelect,
   place,
   pokemon,
 }: {
+  access?: StoryPlaceAccess | null;
   battles: StoryMatchupBattle[];
   compact: boolean;
   /* What happens there, in full. */
   note: string | null;
+  onAccessSelect?: (placeId: number) => void;
   onBattleSelect: (battle: StoryMatchupBattle) => void;
   place: StoryPlace;
   /* The Pokémon found there, by way. */
@@ -51,6 +99,39 @@ export const StoryPlaceDetail = ({
   return (
     <>
       {note ? <p className="text-ink copy-body">{note}</p> : null}
+      {access?.places.length ? (
+        <SheetSection heading={compact ? "label" : "title"} title="Access to">
+          <ul className="grid gap-3">
+            {access.places.map((item) => (
+              <li key={item.id}>
+                <button
+                  id={getStoryAccessRowId(item.id)}
+                  type="button"
+                  onClick={() => onAccessSelect?.(item.id)}
+                  className="focus-ring tile-link flex w-full items-center gap-3 text-left"
+                >
+                  <IconDisc>
+                    <AppIcon icon={appIcons.product.location} />
+                  </IconDisc>
+                  <span className="grid min-w-0 flex-1">
+                    <b className="text-ink copy-strong truncate">{item.name}</b>
+                    <span className="text-ink-3 copy-meta truncate">
+                      {item.pokemon
+                        ? `${item.pokemon} Pokémon`
+                        : "No wild Pokémon"}
+                    </span>
+                  </span>
+                  <AppIcon
+                    icon={appIcons.actions.next}
+                    size="sm"
+                    className="text-ink-3 shrink-0"
+                  />
+                </button>
+              </li>
+            ))}
+          </ul>
+        </SheetSection>
+      ) : null}
       <StoryMilestoneBattles
         battles={battles}
         inCard={compact}
@@ -62,13 +143,16 @@ export const StoryPlaceDetail = ({
         aside={compact && glance.length ? glance.length : undefined}
         action={
           compact && glance.length ? (
-            <Button
-              type="button"
-              variant="quiet"
+            <TextLink
+              tone="quiet"
+              size="sm"
+              arrow="forward"
+              standalone={false}
+              className="inline-flex items-center gap-1"
               onClick={() => setDetailsOpen(true)}
             >
               See details
-            </Button>
+            </TextLink>
           ) : undefined
         }
       >

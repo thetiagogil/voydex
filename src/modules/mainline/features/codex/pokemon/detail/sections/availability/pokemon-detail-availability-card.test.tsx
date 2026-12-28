@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
-import { kantoMap } from "@/modules/reference/features/maps/data/kanto-map";
+import { kantoGen1Map } from "@/modules/reference/features/maps/data/kanto-gen-1-map";
 import { Accordion } from "@/shared/components/ui/accordion";
 
 import { PokemonDetailAvailabilityCard } from "./pokemon-detail-availability-card";
@@ -189,7 +189,7 @@ describe("PokemonDetailAvailabilityCard", () => {
           {
             isOpen: true,
             rows: [
-              row("Yellow", { map: kantoMap, places: places(2) }),
+              row("Yellow", { map: kantoGen1Map, places: places(2) }),
               row("Sword", { places: places(3) }),
             ],
           },
