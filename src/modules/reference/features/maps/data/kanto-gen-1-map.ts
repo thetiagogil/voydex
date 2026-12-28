@@ -437,6 +437,7 @@ export const kantoGen1Map: RegionMap = {
   versionGroupSlugs: ["rb", "yellow"],
   waves: [
     [11.5, 9.7],
+    [13, 8.7],
     [6.6, 12.6],
     [11.2, 14.1],
     [16, 14],
