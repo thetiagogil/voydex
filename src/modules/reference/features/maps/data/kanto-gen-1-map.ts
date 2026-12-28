@@ -39,7 +39,7 @@ const rockTunnel: MapPoint = [18.075, 4.75];
  * under Rock Tunnel's mouth. A place entered through a city has no mark of
  * its own, as on that map: the S.S. Anne is inside Vermilion City and the
  * Safari Zone inside Fuchsia City. The ways over the sea to Cinnabar Island
- * are dots, and so is the way down the river to Cerulean Cave.
+ * are dots, and so is the short way west off Route 24 to Cerulean Cave.
  */
 export const kantoGen1Map: RegionMap = {
   /* A little wider than the in-game map, so the names at its edges fit. */
@@ -167,19 +167,17 @@ export const kantoGen1Map: RegionMap = {
         ],
       ],
     },
-    /* From the top of Nugget Bridge down the river on its west side. */
+    /* West off Route 24, where the in-game map's inlet meets the road. */
     "kanto-cerulean-cave": {
-      at: [13.905, 3.63],
+      at: [14.15, 3.4],
       dots: true,
       kind: "spot",
       label: "above",
       name: "Cerulean Cave",
       roads: [
         [
-          [15.115, 2.97],
-          [14.895, 2.97],
-          [14.895, 3.63],
-          [13.905, 3.63],
+          [15.115, 3.4],
+          [14.15, 3.4],
         ],
       ],
     },
