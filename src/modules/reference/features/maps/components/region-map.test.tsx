@@ -182,6 +182,132 @@ describe("RegionMap", () => {
     expect(markup).toContain(", you are here");
   });
 
+  /* The look every map moves to (#690). */
+  describe("a charted map", () => {
+    const charted: RegionMapData = {
+      ...map,
+      land: [
+        [
+          [0, 0],
+          [9, 0],
+          [9, 9],
+        ],
+      ],
+      look: "charted",
+      places: {
+        ...map.places,
+        city: { at: [5, 8], kind: "town", name: "Far City" },
+        ferry: {
+          at: [8, 2],
+          kind: "spot",
+          name: "Ferry",
+          picture: "ship",
+        },
+        sea: {
+          dots: true,
+          kind: "route",
+          name: "Route 3",
+          roads: [
+            [
+              [5, 8],
+              [8, 8],
+            ],
+          ],
+        },
+        wood: {
+          at: [3, 5],
+          ground: { at: [2.5, 5], size: [1, 1], trees: [[2.4, 5]] },
+          kind: "spot",
+          name: "Wood",
+        },
+      },
+    };
+    const shown: RegionMapPlaceView[] = [
+      { name: "First Town", slug: "town", walked: true },
+      { name: "Far City", slug: "city", walked: false },
+      { name: "Route 1", slug: "route-1", walked: true },
+      { name: "Route 3", slug: "sea", walked: false },
+      { name: "Ferry", slug: "ferry", walked: false },
+      { name: "Wood", slug: "wood", walked: false },
+    ];
+    const townBlock = (markup: string, slug: string) =>
+      markup.match(
+        new RegExp(
+          `<span data-map-town="${slug}" class="([^"]*)" style="([^"]*)"`,
+        ),
+      );
+
+    it("draws a town as a block, big for a city, blue once you've been there", () => {
+      const markup = render({ map: charted }, shown);
+      const [, townClasses, townStyle] = townBlock(markup, "town") ?? [];
+      const [, cityClasses, cityStyle] = townBlock(markup, "city") ?? [];
+
+      expect(townClasses).toContain("bg-progress");
+      expect(cityClasses).toContain("bg-map-town");
+      /* A square is a tenth of the sheet: a town is 0.82 of one across, a city 1.36. */
+      expect(townStyle).toContain("width:8.2cqw");
+      expect(cityStyle).toContain("width:13.6cqw");
+    });
+
+    it("draws a road grey until you walk it, and with no shore band round the land", () => {
+      const markup = render({ map: charted }, shown);
+
+      expect(markup).toContain("stroke-map-road");
+      expect(markup).toContain('data-walked="route-1"');
+      expect(markup).not.toContain("stroke-map-shore");
+      expect(render({ map: { ...charted, look: undefined } }, shown)).toContain(
+        "stroke-map-shore",
+      );
+    });
+
+    it("draws a forest's ground under its dot and a ship as her picture", () => {
+      const markup = render({ map: charted }, shown);
+
+      expect(markup).toContain('data-map-ground="wood"');
+      expect(markup).toContain('data-map-picture="ferry"');
+    });
+
+    it("rings the town you are in, and keeps its name on its side", () => {
+      const markup = render(
+        {
+          here: { label: "you are here", node: <i>you</i>, slug: "city" },
+          map: {
+            ...charted,
+            places: {
+              ...charted.places,
+              city: {
+                at: [5, 8],
+                kind: "town",
+                label: "above",
+                name: "Far City",
+              },
+            },
+          },
+        },
+        shown,
+      );
+      const ring = markup.indexOf('data-map-here="city"');
+
+      expect(ring).toBeGreaterThan(markup.indexOf('data-map-town="city"'));
+      expect(ring).toBeLessThan(markup.indexOf("Far City"));
+      expect(markup.match(/data-map-here/g)).toHaveLength(1);
+      expect(markup).toMatch(/bottom-full[^"]*"><span[^>]*>Far City/);
+    });
+
+    it("stands you small over a place that is no town", () => {
+      const markup = render(
+        {
+          here: { label: "you are here", node: <i>you</i>, slug: "wood" },
+          map: charted,
+        },
+        shown,
+      );
+
+      expect(markup).toContain('data-map-here="wood"');
+      expect(markup).toContain("scale-60");
+    });
+  });
+
   describe("names", () => {
     it("are off at first, and still read to a screen reader", () => {
       const markup = render();

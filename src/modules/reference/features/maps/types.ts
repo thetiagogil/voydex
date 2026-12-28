@@ -8,8 +8,24 @@ export type MapPoint = readonly [x: number, y: number];
 /* A road as its corners, in order. */
 export type MapRoad = readonly MapPoint[];
 
-/* Which side of its dot a place's name stands on. */
-export type MapLabelSide = "above" | "below" | "right";
+/*
+ * Which side of its dot a place's name stands on. `below-left` and
+ * `below-right` stand under it and to one side, clear of a road that runs
+ * down from it.
+ */
+export type MapLabelSide =
+  "above" | "below" | "below-left" | "below-right" | "left" | "right";
+
+/*
+ * The ground a place covers, drawn as an area under its dot: a forest
+ * beside its road, a park. `size` is how many squares it is across and
+ * down, round `at`.
+ */
+export type MapGround = {
+  at: MapPoint;
+  size: readonly [across: number, down: number];
+  trees: readonly MapPoint[];
+};
 
 /*
  * How a place is drawn. A `town` is a white pill that holds what happens
@@ -20,15 +36,20 @@ export type MapLabelSide = "above" | "below" | "right";
  * cottage on Route 25). A `tunnel` runs under the ground and is drawn as
  * dots. A place `inside` another (a gym, a tower) shares its pill. Each
  * drawn place carries its `name`, the same as its location's, so the map
- * can be shown where no game's places are loaded (the Codex).
+ * can be shown where no game's places are loaded (the Codex). A route or a
+ * spot with `dots` has its roads drawn as dots too: a way over the water,
+ * or a cave you walk through from its mouth.
  */
 export type RegionMapPlace =
   | {
       at: MapPoint;
       doors?: never;
+      dots?: never;
+      ground?: never;
       kind: "town";
       label?: MapLabelSide;
       name: string;
+      picture?: never;
       roads?: never;
       tagSide?: never;
     }
@@ -36,17 +57,25 @@ export type RegionMapPlace =
       at: MapPoint;
       /* Its other ways in, each a dot of its own (a cave with two mouths). */
       doors?: readonly MapPoint[];
+      dots?: true;
+      ground?: MapGround;
       kind: "spot";
       label?: MapLabelSide;
       name: string;
+      /* Drawn as what it is, in place of its dot: a ship at her dock. */
+      picture?: "ship";
       roads?: MapRoad[];
       tagSide?: never;
     }
   | {
       at?: MapPoint;
+      doors?: never;
+      dots?: true;
+      ground?: never;
       kind: "route";
       label?: MapLabelSide;
       name: string;
+      picture?: never;
       roads: MapRoad[];
       /*
        * The side of a road running down that its name tag stands on, when
@@ -56,9 +85,13 @@ export type RegionMapPlace =
     }
   | {
       at?: never;
+      doors?: never;
+      dots?: never;
+      ground?: never;
       kind: "tunnel";
       label?: never;
       name: string;
+      picture?: never;
       roads: MapRoad[];
       tagSide?: never;
     }
@@ -83,6 +116,14 @@ export type RegionMapDrawing = {
   lakes?: readonly MapRoad[];
   /* The coast of each piece of land, clockwise or not, closed by itself. */
   land: readonly MapRoad[];
+  /*
+   * How it is drawn. `charted` is the look every map moves to (#690): the
+   * coast runs straight from corner to corner with a white line round it,
+   * a hill is a peak, a road is grey until you walk it and a town is a
+   * block, big for a city. A map without it keeps the first look until it
+   * is drawn again.
+   */
+  look?: "charted";
   name: string;
   places: Readonly<Record<string, RegionMapPlace>>;
   trees: readonly MapPoint[];

@@ -3,7 +3,9 @@ import { describe, expect, it } from "vitest";
 import type { RegionMap } from "../types";
 import { hoennMap } from "./hoenn-map";
 import { kantoGen1Map } from "./kanto-gen-1-map";
+import { kantoLetsGoMap } from "./kanto-map";
 import {
+  getCoastPath,
   getDrawnMapPlace,
   getJoinedPoint,
   getMapAreaIndex,
@@ -14,6 +16,7 @@ import {
   getRoadPath,
   getUnjoinedPoint,
   joinMapDrawings,
+  mapRoadWidth,
   mapSheet,
   toSheet,
   toSheetShare,
@@ -114,8 +117,38 @@ describe("two drawings side by side", () => {
 
 describe("getMapReadingWidth", () => {
   it("draws a map 640px wide at least, and wider for more squares across", () => {
-    expect(getMapReadingWidth(kantoGen1Map)).toBe(640);
+    expect(getMapReadingWidth(kantoLetsGoMap)).toBe(640);
     expect(getMapReadingWidth(hoennMap)).toBe(788);
+  });
+
+  /* Its towns are blocks, so the roads between them need wider squares to be tapped. */
+  it("keeps a charted map's squares wider", () => {
+    expect(getMapReadingWidth(kantoGen1Map)).toBe(746);
+  });
+});
+
+describe("getCoastPath", () => {
+  const coast = [
+    [1, 1],
+    [9, 1],
+    [9, 9],
+    [1, 9],
+  ] as const;
+
+  it("draws a coast as one smooth curve", () => {
+    const path = getCoastPath(map({}), [...coast]);
+
+    expect(path).toContain("C");
+    expect(path).not.toContain("L");
+  });
+
+  it("draws a charted map's coast straight from corner to corner, each a little round", () => {
+    const path = getCoastPath({ ...map({}), look: "charted" }, [...coast]);
+
+    expect(path).not.toContain("C");
+    expect(path.match(/L/g)).toHaveLength(3);
+    expect(path.match(/Q/g)).toHaveLength(4);
+    expect(path.endsWith("Z")).toBe(true);
   });
 });
 
@@ -290,6 +323,82 @@ describe("getMapRoads", () => {
         }),
       ).map(({ slug, tunnel }) => ({ slug, tunnel })),
     ).toEqual([{ slug: "tunnel", tunnel: true }]);
+  });
+
+  it("draws a tunnel, a way over the water and a cave's own way in as dots", () => {
+    const roads = [
+      [
+        [1, 1],
+        [1, 5],
+      ],
+    ] as [number, number][][];
+
+    expect(
+      getMapRoads(
+        map({
+          cave: { at: [1, 5], dots: true, kind: "spot", name: "Cave", roads },
+          land: { kind: "route", name: "Route 1", roads },
+          sea: { dots: true, kind: "route", name: "Route 2", roads },
+          tunnel: { kind: "tunnel", name: "Tunnel", roads },
+        }),
+      ).map(({ dots, slug }) => [slug, dots]),
+    ).toEqual([
+      ["cave", true],
+      ["land", false],
+      ["sea", true],
+      ["tunnel", true],
+    ]);
+  });
+
+  /* Route 22 was blue past the corner Route 23 leaves it at. */
+  describe("a road that ends on the side of another", () => {
+    const places: RegionMap["places"] = {
+      main: {
+        kind: "route",
+        name: "Route 1",
+        roads: [
+          [
+            [1, 5],
+            [9, 5],
+          ],
+        ],
+      },
+      side: {
+        kind: "route",
+        name: "Route 2",
+        roads: [
+          [
+            [5, 1],
+            [5, 5],
+          ],
+        ],
+      },
+    };
+    const sidePath = (drawing: RegionMap) =>
+      getMapRoads(drawing).find((road) => road.slug === "side")?.path;
+    const [x, y] = toSheet(map({}), [5, 5]);
+
+    it("stops at that road's edge on a charted map", () => {
+      expect(sidePath({ ...map(places), look: "charted" })).toMatch(
+        new RegExp(`L${x} ${Math.round((y - mapRoadWidth / 2) * 10) / 10}$`),
+      );
+    });
+
+    it("runs to its middle on any other map", () => {
+      expect(sidePath(map(places))).toMatch(new RegExp(`L${x} ${y}$`));
+    });
+
+    it("runs to its end where a place stands on it", () => {
+      expect(
+        sidePath({
+          ...map({
+            ...places,
+            cave: { at: [5, 5], kind: "spot", name: "Cave" },
+          }),
+          look: "charted",
+        }),
+      ).toMatch(new RegExp(`L${x} ${y}$`));
+    });
   });
 });
 

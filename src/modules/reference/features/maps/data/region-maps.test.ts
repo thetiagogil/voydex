@@ -9,6 +9,8 @@ import {
   getMapAreaIndex,
   getMapPlaceAnchor,
   getMapSheet,
+  getMapTownBlock,
+  mapShipSize,
 } from "./region-map-drawing";
 import { hoennEmeraldMap, hoennMap } from "./hoenn-map";
 import { kantoGen1Map } from "./kanto-gen-1-map";
@@ -523,6 +525,58 @@ describe("regionMaps", () => {
               (point) =>
                 others.has(String(point)) || tunnelPoints.has(String(point)),
             ),
+            slug,
+          ).toBe(true);
+        }
+      }
+    },
+  );
+
+  /*
+   * A charted map's town is a block as big as its squares, so two places
+   * too near would lie on each other. A dot is taken as half a square.
+   */
+  it.each(pages.filter(([, map]) => map.look === "charted"))(
+    "%s keeps every town's block, dot and ground clear of the others",
+    (_name, map) => {
+      const marks = Object.entries(map.places).flatMap(([slug, place]) => {
+        if (place.kind !== "town" && place.kind !== "spot") {
+          return [];
+        }
+
+        const [across, down] =
+          place.kind === "town"
+            ? getMapTownBlock(place.name)
+            : place.picture === "ship"
+              ? mapShipSize
+              : [0.5, 0.5];
+
+        return [place.at, ...(place.doors ?? [])].map((at, index) => ({
+          across: index ? 0.5 : across,
+          at,
+          down: index ? 0.5 : down,
+          slug,
+        }));
+      });
+
+      for (const [index, a] of marks.entries()) {
+        for (const b of marks.slice(index + 1)) {
+          expect(
+            Math.abs(a.at[0] - b.at[0]) >= (a.across + b.across) / 2 ||
+              Math.abs(a.at[1] - b.at[1]) >= (a.down + b.down) / 2,
+            `${a.slug} and ${b.slug}`,
+          ).toBe(true);
+        }
+      }
+
+      /* A place's ground lies under its own dot. */
+      for (const [slug, place] of Object.entries(map.places)) {
+        if (place.kind === "spot" && place.ground) {
+          const { at, size } = place.ground;
+
+          expect(
+            Math.abs(place.at[0] - at[0]) <= size[0] / 2 + 0.3 &&
+              Math.abs(place.at[1] - at[1]) <= size[1] / 2,
             slug,
           ).toBe(true);
         }

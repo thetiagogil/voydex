@@ -1069,7 +1069,7 @@ const RegionMapSample = () => {
     <>
       <Specimen
         label="a journey"
-        note="Walked roads are blue, the open one red with its name, and your partner stands where you are. A town is a picture of a city or of houses. Names are off until the Names button turns them on, the Milestones button puts the marks on their places, and a place's tip shows under the pointer. In less room it opens on you and drags."
+        note="Generation I's Kanto, in the charted look. Walked roads are blue and the rest grey, the open one red with its name. A town is a block, big for a city, blue once you've been there, and a red ring with your partner on its corner says where you are. Names are off until the Names button turns them on, the Milestones button puts the marks on their places, and a place's tip shows under the pointer. In less room it opens on you and drags."
       >
         <div className="w-full min-w-0">
           <RegionMap

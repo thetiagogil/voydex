@@ -22,16 +22,38 @@ export const getMapSheet = (map: Pick<RegionMapDrawing, "areas">) => ({
 /*
  * The narrowest a map is drawn, in pixels: 640 for each region on it, or
  * more for a region with more squares across (Hoenn), so a square never
- * gets too narrow for the names on it. In less room the map is dragged.
+ * gets too narrow for the names on it. A charted map's towns are blocks
+ * that take most of a square, so its squares stay wider: the places on a
+ * road keep room between them for a tap. In less room the map is dragged.
  */
 export const getMapReadingWidth = (map: RegionMapDrawing) => {
   const [left, , right] = map.frame;
 
   return Math.max(
     640 * (map.areas?.length ?? 1),
-    Math.round((right - left) * 22),
+    Math.round((right - left) * (map.look === "charted" ? 45 : 22)),
   );
 };
+
+/* A road's width on the sheet. */
+export const mapRoadWidth = 5.5;
+
+/*
+ * A town's block on a charted map, in squares across and down: a city is
+ * the bigger one.
+ */
+export const mapTownBlocks = {
+  city: [1.36, 1.06],
+  town: [0.82, 0.68],
+} as const;
+
+export const isMapCity = (name: string) => name.endsWith(" City");
+
+export const getMapTownBlock = (name: string) =>
+  mapTownBlocks[isMapCity(name) ? "city" : "town"];
+
+/* A ship at her dock, in squares across and down. */
+export const mapShipSize = [1, 0.6] as const;
 
 /* How round a road turns a corner, in sheet units. */
 const cornerRadius = 18;
@@ -65,11 +87,41 @@ export const toSheetShare = (map: RegionMapDrawing, point: MapPoint) => {
   };
 };
 
-/* A coast through its points, closed and smooth. */
+/* The point `reach` from `corner` toward `toward`, never past halfway. */
+const toward = (corner: Xy, target: Xy, reach: number): Xy => {
+  const length = Math.hypot(target[0] - corner[0], target[1] - corner[1]) || 1;
+  const step = Math.min(reach, length / 2);
+
+  return [
+    corner[0] + ((target[0] - corner[0]) / length) * step,
+    corner[1] + ((target[1] - corner[1]) / length) * step,
+  ];
+};
+
+/* How far from a corner a charted coast starts its turn, in sheet units. */
+const coastTurn = 4.5;
+
+/*
+ * A coast through its points, closed. A charted map's coast runs straight
+ * from corner to corner and turns each one a little round, so the land
+ * keeps the rough edge it was traced with. Any other is one smooth curve.
+ */
 export const getCoastPath = (map: RegionMapDrawing, coast: MapRoad) => {
   const points = coast.map((point) => toSheet(map, point));
   const count = points.length;
   const at = (index: number) => points[(index + count) % count];
+
+  if (map.look === "charted") {
+    return `${points
+      .map((corner, index) => {
+        const from = toward(corner, at(index - 1), coastTurn);
+        const to = toward(corner, at(index + 1), coastTurn);
+
+        return `${index ? "L" : "M"}${fmt(from)}Q${fmt(corner)} ${fmt(to)}`;
+      })
+      .join("")}Z`;
+  }
+
   let path = `M${fmt(points[0])}`;
 
   for (let index = 0; index < count; index += 1) {
@@ -90,17 +142,6 @@ export const getCoastPath = (map: RegionMapDrawing, coast: MapRoad) => {
   }
 
   return `${path}Z`;
-};
-
-/* The point `reach` from `corner` toward `toward`, never past halfway. */
-const toward = (corner: Xy, target: Xy, reach: number): Xy => {
-  const length = Math.hypot(target[0] - corner[0], target[1] - corner[1]) || 1;
-  const step = Math.min(reach, length / 2);
-
-  return [
-    corner[0] + ((target[0] - corner[0]) / length) * step,
-    corner[1] + ((target[1] - corner[1]) / length) * step,
-  ];
 };
 
 const middle = (a: Xy, b: Xy): Xy => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
@@ -168,6 +209,8 @@ const isStraight = (corner: MapPoint, a: MapPoint, b: MapPoint) =>
   (a[1] - corner[1]) * (b[0] - corner[0]);
 
 export type MapRoadDrawing = {
+  /* Drawn as dots: a tunnel, a way over the water, a cave you walk through. */
+  dots: boolean;
   /* The road as an SVG path, on the sheet. */
   path: string;
   /* The place whose road it is. */
@@ -179,24 +222,36 @@ export type MapRoadDrawing = {
 /*
  * Every road of a map as a path on the sheet. Two roads that end on the
  * same corner at a bend, with no town or dot standing there, share its
- * round turn half each.
+ * round turn half each. On a charted map a road that ends on the side of
+ * another stops at that road's edge, so once walked its blue never runs
+ * onto a road you have not walked.
  */
 export const getMapRoads = (map: RegionMapDrawing): MapRoadDrawing[] => {
   const ends = new Map<string, { next: MapPoint; road: MapRoad }[]>();
   const stands = new Set<string>();
-  const roads: { road: MapRoad; slug: string; tunnel: boolean }[] = [];
+  const roads: {
+    dots: boolean;
+    road: MapRoad;
+    slug: string;
+    tunnel: boolean;
+  }[] = [];
 
   for (const [slug, place] of Object.entries(map.places)) {
     if (!isDrawn(place)) {
       continue;
     }
 
-    if (place.at) {
-      stands.add(pointKey(place.at));
+    for (const point of [
+      ...(place.at ? [place.at] : []),
+      ...(place.doors ?? []),
+    ]) {
+      stands.add(pointKey(point));
     }
 
     for (const road of place.roads ?? []) {
-      roads.push({ road, slug, tunnel: place.kind === "tunnel" });
+      const tunnel = place.kind === "tunnel";
+
+      roads.push({ dots: tunnel || Boolean(place.dots), road, slug, tunnel });
 
       for (const [end, next] of [
         [road[0], road[1]],
@@ -220,17 +275,50 @@ export const getMapRoads = (map: RegionMapDrawing): MapRoadDrawing[] => {
       : null;
   };
 
-  return roads.map(({ road, slug, tunnel }) => ({
-    path: getRoadPath(
-      road.map((point) => toSheet(map, point)),
-      {
-        end: joinAt(road, road[road.length - 1], road[road.length - 2]),
+  /* An end that no place stands on and no other road ends on, on the side of another road. */
+  const meetsSide = (road: MapRoad, end: MapPoint) => {
+    const key = pointKey(end);
+
+    return (
+      map.look === "charted" &&
+      !stands.has(key) &&
+      (ends.get(key) ?? []).length === 1 &&
+      roads.some(
+        (other) =>
+          other.road !== road &&
+          other.road.slice(1).some((to, index) => {
+            const from = other.road[index];
+
+            return (
+              isStraight(end, from, to) &&
+              (end[0] - from[0]) * (end[0] - to[0]) <= 0 &&
+              (end[1] - from[1]) * (end[1] - to[1]) <= 0
+            );
+          }),
+      )
+    );
+  };
+
+  return roads.map(({ dots, road, slug, tunnel }) => {
+    const last = road.length - 1;
+    const points = road.map((point, index) => {
+      const at = toSheet(map, point);
+
+      return (index === 0 || index === last) && meetsSide(road, point)
+        ? toward(at, toSheet(map, road[index ? last - 1 : 1]), mapRoadWidth / 2)
+        : at;
+    });
+
+    return {
+      dots,
+      path: getRoadPath(points, {
+        end: joinAt(road, road[last], road[last - 1]),
         start: joinAt(road, road[0], road[1]),
-      },
-    ),
-    slug,
-    tunnel,
-  }));
+      }),
+      slug,
+      tunnel,
+    };
+  });
 };
 
 /*

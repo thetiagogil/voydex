@@ -84,7 +84,16 @@ joined by the road between them (Route 27 runs from New Bark Town into
 Kanto), with a switch on the map's corner that slides from one to the other:
 the map opens on the region you are in, and a milestone opened from the
 badge row slides to its region. A town is a small round picture (buildings
-for a city, houses for the rest), blue once you've passed it. The Milestones
+for a city, houses for the rest), blue once you've passed it. Each region
+gets one map for each generation (#690), drawn in the charted look, and
+Kanto of Generation I (Red / Blue and Yellow) is the first: every Kanto
+shares one land (the coast, the rivers and the islands), and the towns,
+places and roads are that generation's own. On it a town is a block, big for
+a city, cream until you've been there and blue after, a road is grey until
+you walk it and ends at a town, a way over the water is dots, Viridian
+Forest and the Safari Zone are areas, and a red ring round a town with your
+partner on its corner says where you are. The other maps keep the first look
+until each is drawn again. The Milestones
 button on the map's corner, off at first and kept on the device, puts the
 story on the drawing: each place's milestones as marks in a white pill, a
 badge or the League a little bigger than a rival or a boss (a choice or a

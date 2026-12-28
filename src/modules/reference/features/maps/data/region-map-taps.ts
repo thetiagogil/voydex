@@ -1,11 +1,19 @@
 import type { MapPoint, RegionMapDrawing } from "../types";
-import { getMapReadingWidth, getMapSheet, toSheet } from "./region-map-drawing";
+import {
+  getMapReadingWidth,
+  getMapSheet,
+  getMapTownBlock,
+  mapShipSize,
+  toSheet,
+} from "./region-map-drawing";
 
 /*
  * What a finger gets on the map, in pixels on the screen. A town's picture
  * is 26 across and a cave's button 24, and both take a tap a little past
- * themselves. A road takes one to each side of its line. The wider reach of
- * a phone is used, so what fits there fits everywhere.
+ * themselves. On a charted map a town is a block and a ship is her picture,
+ * each as big as its squares make it. A road takes a tap to each side of
+ * its line. The wider reach of a phone is used, so what fits there fits
+ * everywhere.
  */
 const dotHalf = { spot: 12, town: 13 } as const;
 const placeReach = 14;
@@ -112,7 +120,19 @@ export const getRoadTapRoom = (
 ): ReadonlyMap<string, MapRoadTapRoom> => {
   /* Sheet units for one pixel, at the narrowest the map is drawn. */
   const pixel = getMapSheet(map).width / getMapReadingWidth(map);
-  const places: { at: readonly [number, number]; half: number }[] = [];
+  const sheet = getMapSheet(map);
+  const [frameLeft, frameTop, frameRight, frameBottom] = map.frame;
+  /* Half of some squares across and down, in sheet units. */
+  const halfOf = ([across, down]: readonly [number, number]) =>
+    [
+      ((across / (frameRight - frameLeft)) * sheet.width) / 2,
+      ((down / (frameBottom - frameTop)) * sheet.height) / 2,
+    ] as const;
+  const places: {
+    at: readonly [number, number];
+    halfDown: number;
+    halfAcross: number;
+  }[] = [];
   const roads: { slug: string; stretches: Stretch[]; taps: boolean }[] = [];
 
   for (const [slug, place] of Object.entries(map.places)) {
@@ -121,10 +141,24 @@ export const getRoadTapRoom = (
     }
 
     if (place.kind === "town" || place.kind === "spot") {
-      places.push({
-        at: toSheet(map, place.at),
-        half: dotHalf[place.kind] * pixel,
-      });
+      const dot = dotHalf[place.kind] * pixel;
+      const [halfAcross, halfDown] =
+        place.kind === "town" && map.look === "charted"
+          ? halfOf(getMapTownBlock(place.name))
+          : place.picture === "ship"
+            ? halfOf(mapShipSize)
+            : [dot, dot];
+
+      places.push({ at: toSheet(map, place.at), halfAcross, halfDown });
+
+      /* A cave's other way in is a dot like its first. */
+      for (const door of place.doors ?? []) {
+        places.push({
+          at: toSheet(map, door),
+          halfAcross: dot,
+          halfDown: dot,
+        });
+      }
     }
 
     const stretches = (place.roads ?? []).flatMap((road) =>
@@ -172,7 +206,11 @@ export const getRoadTapRoom = (
         };
 
   const reaches = places.map((place) =>
-    boxRound(place.at, place.half + placeReach * pixel),
+    boxRound(
+      place.at,
+      place.halfAcross + placeReach * pixel,
+      place.halfDown + placeReach * pixel,
+    ),
   );
   const spotHalf = (tapRoom / 2) * pixel;
 
@@ -209,12 +247,12 @@ export const getRoadTapRoom = (
             getFreeSpans(
               stretch,
               places.map((place) => {
-                const along = place.half + dotGap * pixel;
-                const beside = along + spotHalf;
+                const across = place.halfAcross + dotGap * pixel;
+                const down = place.halfDown + dotGap * pixel;
 
                 return stretch.across
-                  ? boxRound(place.at, along, beside)
-                  : boxRound(place.at, beside, along);
+                  ? boxRound(place.at, across, down + spotHalf)
+                  : boxRound(place.at, across + spotHalf, down);
               }),
             ),
           );

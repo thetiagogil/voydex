@@ -125,6 +125,18 @@
   --map-tree: #a9cb9b;
   --map-tree-2: #b7d5aa;
   --map-wave: #a9c4ec;
+  /*
+   * A charted map (#690): a peak and its snow, a road you have not walked,
+   * a town you have not been to and its edge, and the ground of a forest
+   * or a park with its edge.
+   */
+  --map-peak: #dccab3;
+  --map-peak-snow: #f5efe6;
+  --map-road: #8f9ab6;
+  --map-town: #fffaf0;
+  --map-town-edge: #dfd5bd;
+  --map-wood: #b9d9a8;
+  --map-wood-edge: #96c284;
   /* A lit road on it (where a Pokémon is found): the action red, softer. */
   --action-lit: color-mix(in oklab, var(--action) 55%, #fff);
   /*
@@ -319,6 +331,13 @@
   --color-map-tree: var(--map-tree);
   --color-map-tree-2: var(--map-tree-2);
   --color-map-wave: var(--map-wave);
+  --color-map-peak: var(--map-peak);
+  --color-map-peak-snow: var(--map-peak-snow);
+  --color-map-road: var(--map-road);
+  --color-map-town: var(--map-town);
+  --color-map-town-edge: var(--map-town-edge);
+  --color-map-wood: var(--map-wood);
+  --color-map-wood-edge: var(--map-wood-edge);
   --color-action-lit: var(--action-lit);
   --color-band: var(--band-fill);
   --color-band-deep: var(--band-deep);
