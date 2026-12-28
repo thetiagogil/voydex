@@ -1,56 +1,66 @@
 import type { MapPoint, RegionMap } from "../types";
 import { kantoLakes, kantoLand, kantoUplands } from "./kanto-land";
 
-const pallet: MapPoint = [8.3, 10.28];
-/* A fifth of a square south of where the land has it: Route 2 is that much longer than Route 1 in the games. */
-const viridian: MapPoint = [8.3, 8.2];
-const pewter: MapPoint = [8.3, 5];
-const mtMoon: MapPoint = [11.56, 4.52];
-const cerulean: MapPoint = [14.8, 4.8];
-const saffron: MapPoint = [14.8, 7.1];
-const celadon: MapPoint = [12.44, 7.1];
-const lavender: MapPoint = [17.52, 7.1];
-const vermilion: MapPoint = [14.8, 9.4];
-const fuchsia: MapPoint = [12.4, 12];
-const cinnabar: MapPoint = [8.3, 13.58];
-const indigo: MapPoint = [6.6, 3.6];
+/*
+ * The games' own map of Kanto is a grid of squares, and every town and road
+ * here sits on its square of it: `on(3, 12)` is the fourth square across and
+ * the thirteenth down. One square of that map is four fifths of ours.
+ */
+const on = (column: number, row: number): MapPoint => [
+  Math.round((4.475 + column * 0.8) * 1000) / 1000,
+  Math.round((1.17 + row * 0.8) * 1000) / 1000,
+];
+
+const pallet = on(3, 12);
+const viridian = on(3, 9);
+const pewter = on(3, 5);
+const mtMoon = on(8, 4);
+const cerulean = on(13, 4);
+const saffron = on(13, 7);
+const celadon = on(10, 7);
+const lavender = on(17, 7);
+const vermilion = on(13, 10);
+const fuchsia = on(11, 13);
+const cinnabar = on(3, 15);
+const indigo = on(1, 4);
 /* The gate west of Viridian City, where Route 22 ends and Route 23 starts. */
-const gate: MapPoint = [6.6, 8.2];
+const gate = on(1, 9);
 /* Where Rock Tunnel opens, under the corner Route 10 turns south on. */
-const rockTunnel: MapPoint = [17.52, 5.16];
+const rockTunnel: MapPoint = [18.075, 4.75];
 
 /*
- * Kanto of Generation I, as Red, Blue and Yellow walk it, on the land every
- * Kanto shares (`kantoLand`). Towns stand where that land has them, and the
- * places and roads are these games' own, each road as long beside the
- * others as the games walk it: Pewter City sits a little lower than
- * Cerulean City with one step up right before Mt. Moon, a short Route 22
- * leads west from Viridian City to a long Route 23 and Indigo Plateau,
- * Viridian Forest covers the west half of Route 2 with Diglett's Cave
- * opening beside it, and the Power Plant stands under Rock Tunnel's mouth
- * with a pond beside it. The ways over the sea to Cinnabar Island are
- * dots, and so is the way down the river to Cerulean Cave.
+ * Kanto of Generation I, for Red, Blue and Yellow, drawn after the region's
+ * in-game map (the Generation III one, the most detailed of the old ones):
+ * every town stands on its square of that map and every road runs along its
+ * squares, over the land that map draws (`kantoLand`). The places are these
+ * games' own. Where that map is too small to show a place, it stands where
+ * the games have it: Viridian Forest on the west half of Route 2 with
+ * Diglett's Cave opening beside it, Mt. Moon right after Route 3's step up,
+ * the Power Plant under Rock Tunnel's mouth with a pond beside it, and the
+ * Safari Zone on Fuchsia City's north side. The ways over the sea to
+ * Cinnabar Island are dots, and so is the way down the river to Cerulean
+ * Cave.
  */
 export const kantoGen1Map: RegionMap = {
-  frame: [4.075, 1.52, 20.1625, 14.52],
+  /* A little wider than the in-game map, so the names at its edges fit. */
+  frame: [3.62, 1.3, 20.32625, 14.8],
   /*
-   * The peaks stand on the region's high ground, where the games' own map
-   * has it: round Mt. Moon, west of Route 23, between Cerulean City and
-   * Rock Tunnel, and on the cape east of the Safari Zone. From the north
-   * down, so a nearer peak stands in front.
+   * The peaks stand on the region's high ground, where the in-game map has
+   * it: round Mt. Moon, west of Route 23, between Cerulean City and Rock
+   * Tunnel, and on the cape east of Fuchsia City. From the north down, so a
+   * nearer peak stands in front.
    */
   hills: [
-    [10.6, 3.9, 0.9],
-    [11.55, 3.95, 1],
-    [5.5, 4.22, 0.7],
-    [16.2, 5.6, 1],
-    [10.4, 5.7, 0.85],
-    [11.6, 5.75, 0.8],
-    [15.6, 5.8, 0.8],
-    [16.95, 5.95, 0.8],
-    [4.9, 6.6, 0.85],
-    [5.9, 6.62, 0.75],
-    [14.5, 11.45, 0.8],
+    [8.7, 3.5, 1],
+    [9.6, 3.75, 0.9],
+    [11.9, 3.75, 0.85],
+    [16.1, 5.35, 0.9],
+    [17, 5.5, 0.8],
+    [11.6, 5.6, 0.8],
+    [8.2, 6, 0.85],
+    [9.4, 6.1, 0.8],
+    [4.55, 6.75, 0.75],
+    [14.6, 11.3, 0.7],
   ],
   lakes: kantoLakes,
   land: kantoLand,
@@ -92,13 +102,13 @@ export const kantoGen1Map: RegionMap = {
     },
     /* The west half of Route 2, in its upper part as the games have it: the road runs along its east side. */
     "kanto-viridian-forest": {
-      at: [8.3, 6.5],
+      at: [6.875, 6.75],
       ground: {
-        at: [8.02, 6.5],
+        at: [6.595, 6.75],
         size: [0.9, 0.8],
         trees: [
-          [7.76, 6.38],
-          [7.88, 6.66],
+          [6.335, 6.63],
+          [6.455, 6.91],
         ],
       },
       kind: "spot",
@@ -119,7 +129,7 @@ export const kantoGen1Map: RegionMap = {
     "kanto-route-3": {
       kind: "route",
       name: "Route 3",
-      roads: [[pewter, [11.2, 5], [11.2, 4.52], mtMoon]],
+      roads: [[pewter, on(7, 5), on(7, 4), mtMoon]],
     },
     "kanto-mt-moon": {
       at: mtMoon,
@@ -127,11 +137,10 @@ export const kantoGen1Map: RegionMap = {
       label: "above",
       name: "Mt. Moon",
     },
-    /* It comes into Cerulean City level, a little above its middle. */
     "kanto-route-4": {
       kind: "route",
       name: "Route 4",
-      roads: [[mtMoon, [14.8, 4.52]]],
+      roads: [[mtMoon, cerulean]],
     },
     "kanto-cerulean-city": {
       at: cerulean,
@@ -146,35 +155,35 @@ export const kantoGen1Map: RegionMap = {
       name: "Route 24",
       roads: [
         [
-          [15.04, 4.8],
-          [15.04, 3.3],
+          [15.115, 4.37],
+          [15.115, 2.77],
         ],
       ],
     },
     "kanto-route-25": {
-      at: [17.04, 3.3],
+      at: [16.475, 2.77],
       kind: "route",
       name: "Route 25",
       roads: [
         [
-          [15.04, 3.3],
-          [17.04, 3.3],
+          [15.115, 2.77],
+          [16.475, 2.77],
         ],
       ],
     },
     /* From the top of Nugget Bridge down the river on its west side. */
     "kanto-cerulean-cave": {
-      at: [13.83, 4.06],
+      at: [13.905, 3.63],
       dots: true,
       kind: "spot",
       label: "above",
       name: "Cerulean Cave",
       roads: [
         [
-          [15.04, 3.84],
-          [14.82, 3.84],
-          [14.82, 4.06],
-          [13.83, 4.06],
+          [15.115, 3.41],
+          [14.895, 3.41],
+          [14.895, 3.63],
+          [13.905, 3.63],
         ],
       ],
     },
@@ -203,29 +212,29 @@ export const kantoGen1Map: RegionMap = {
     "kanto-vermilion-gym": { inside: "kanto-vermilion-city", kind: "inside" },
     /* At the end of the city's pier, just off its shore. */
     "kanto-ss-anne": {
-      at: [14.36, 10.24],
+      at: [14.435, 10.01],
       kind: "spot",
       label: "right",
       name: "S.S. Anne",
       roads: [
         [
-          [14.36, 9.93],
-          [14.36, 10.24],
+          [14.435, 9.7],
+          [14.435, 10.01],
         ],
       ],
     },
     "kanto-route-11": {
       kind: "route",
       name: "Route 11",
-      roads: [[vermilion, [17.52, 9.4]]],
+      roads: [[vermilion, on(17, 10)]],
     },
     /*
      * It runs under the land from Route 2, south of Pewter City, where its
      * name stands, to Route 11, right beside Vermilion City.
      */
     "kanto-digletts-cave": {
-      at: [8.3, 5.9],
-      doors: [[16, 9.4]],
+      at: [6.875, 6.05],
+      doors: [[16.075, 9.17]],
       kind: "spot",
       label: "right",
       name: "Diglett's Cave",
@@ -234,12 +243,12 @@ export const kantoGen1Map: RegionMap = {
     "kanto-route-9": {
       kind: "route",
       name: "Route 9",
-      roads: [[cerulean, [16.52, 4.8]]],
+      roads: [[cerulean, [17.075, 4.37]]],
     },
     "kanto-route-10": {
       kind: "route",
       name: "Route 10",
-      roads: [[[16.52, 4.8], [17.52, 4.8], rockTunnel]],
+      roads: [[[17.075, 4.37], on(17, 4), rockTunnel]],
     },
     /* You walk through it to Lavender Town. */
     "kanto-rock-tunnel": {
@@ -252,7 +261,7 @@ export const kantoGen1Map: RegionMap = {
     },
     /* Right under the tunnel's mouth, with a pond beside it. */
     "kanto-power-plant": {
-      at: [17.52, 5.81],
+      at: [18.075, 5.42],
       kind: "spot",
       label: "right",
       name: "Power Plant",
@@ -302,22 +311,17 @@ export const kantoGen1Map: RegionMap = {
     "kanto-route-16": {
       kind: "route",
       name: "Route 16",
-      roads: [[celadon, [10.6, 7.1]]],
+      roads: [[celadon, on(6, 7)]],
     },
     "kanto-route-17": {
       kind: "route",
       name: "Route 17",
-      roads: [
-        [
-          [10.6, 7.1],
-          [10.6, 12],
-        ],
-      ],
+      roads: [[on(6, 7), on(6, 13)]],
     },
     "kanto-route-18": {
       kind: "route",
       name: "Route 18",
-      roads: [[[10.6, 12], fuchsia]],
+      roads: [[on(6, 13), fuchsia]],
     },
     "kanto-fuchsia-city": {
       at: fuchsia,
@@ -331,61 +335,51 @@ export const kantoGen1Map: RegionMap = {
      * of park right above the city's block, a short path between the two.
      */
     "kanto-safari-zone": {
-      at: [12.4, 11.08],
+      at: [13.275, 10.65],
       ground: {
-        at: [12.4, 11.08],
+        at: [13.275, 10.65],
         size: [0.84, 0.5],
         trees: [],
       },
       kind: "spot",
       label: "above",
       name: "Safari Zone",
-      roads: [[fuchsia, [12.4, 11.08]]],
+      roads: [[fuchsia, [13.275, 10.65]]],
     },
     "kanto-route-12": {
       kind: "route",
       name: "Route 12",
-      roads: [[lavender, [17.52, 10.95]]],
+      roads: [[lavender, on(17, 12)]],
     },
     "kanto-route-13": {
       kind: "route",
       name: "Route 13",
-      roads: [
-        [
-          [17.52, 10.95],
-          [15.1, 10.95],
-        ],
-      ],
+      roads: [[on(17, 12), on(14, 12)]],
     },
     "kanto-route-14": {
       kind: "route",
       name: "Route 14",
-      roads: [
-        [
-          [15.1, 10.95],
-          [15.1, 12],
-        ],
-      ],
+      roads: [[on(14, 12), on(14, 13)]],
     },
     "kanto-route-15": {
       kind: "route",
       name: "Route 15",
-      roads: [[[15.1, 12], fuchsia]],
+      roads: [[on(14, 13), fuchsia]],
     },
     "kanto-route-19": {
       dots: true,
       kind: "route",
       name: "Route 19",
-      roads: [[fuchsia, [12.4, 13.58]]],
+      roads: [[fuchsia, on(11, 15)]],
     },
     "kanto-route-20": {
       dots: true,
       kind: "route",
       name: "Route 20",
-      roads: [[[12.4, 13.58], cinnabar]],
+      roads: [[on(11, 15), cinnabar]],
     },
     "kanto-seafoam-islands": {
-      at: [10.3, 13.58],
+      at: [9.8, 13.17],
       kind: "spot",
       label: "above",
       name: "Seafoam Islands",
@@ -414,7 +408,7 @@ export const kantoGen1Map: RegionMap = {
       roads: [[gate, indigo]],
     },
     "kanto-victory-road": {
-      at: [6.6, 4.8],
+      at: [5.275, 5.57],
       kind: "spot",
       label: "left",
       name: "Victory Road",
@@ -430,23 +424,23 @@ export const kantoGen1Map: RegionMap = {
   slug: "kanto-gen-1",
   /* A few trees, so the land is not bare. */
   trees: [
-    [11.2, 6.4],
-    [13.2, 6],
-    [16.7, 10.4],
-    [13.8, 12.5],
-    [7.44, 9.4],
-    [16.5, 11.7],
-    [16.5, 2.7],
+    [11, 7.4],
+    [13, 5.6],
+    [16.6, 7.9],
+    [16.8, 10],
+    [6, 9.6],
+    [17.2, 11.5],
+    [17.6, 3.5],
   ],
   versionGroupSlugs: ["rb", "yellow"],
   waves: [
-    [11.5, 9.7],
-    [13, 8.7],
-    [6.6, 12.6],
-    [11.2, 14.1],
-    [16, 14],
-    [19.3, 8.4],
-    [4.8, 13],
-    [19.3, 2.9],
+    [11, 9.2],
+    [12.2, 9.9],
+    [8.6, 11.5],
+    [5, 12.8],
+    [11.5, 13.9],
+    [16.5, 13.6],
+    [19.5, 9],
+    [19.4, 3.2],
   ],
 };

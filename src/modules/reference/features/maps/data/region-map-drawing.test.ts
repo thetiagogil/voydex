@@ -127,7 +127,7 @@ describe("getMapReadingWidth", () => {
 
   /* Its towns are blocks, so the roads between them need wider squares to be tapped. */
   it("keeps a charted map's squares wider", () => {
-    expect(getMapReadingWidth(kantoGen1Map)).toBe(724);
+    expect(getMapReadingWidth(kantoGen1Map)).toBe(752);
   });
 });
 
