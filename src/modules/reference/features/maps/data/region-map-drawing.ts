@@ -41,17 +41,16 @@ export const mapRoadWidth = 5.5;
 
 /*
  * A town's block on a charted map, in squares across and down: a city is
- * the bigger one, and so is the League.
+ * the bigger one.
  */
 export const mapTownBlocks = {
   city: [1.36, 1.06],
   town: [0.82, 0.68],
 } as const;
 
-type MapTown = { league?: true; name: string };
+type MapTown = { name: string };
 
-export const isMapCity = ({ league, name }: MapTown) =>
-  Boolean(league) || name.endsWith(" City");
+export const isMapCity = ({ name }: MapTown) => name.endsWith(" City");
 
 export const getMapTownBlock = (town: MapTown) =>
   mapTownBlocks[isMapCity(town) ? "city" : "town"];

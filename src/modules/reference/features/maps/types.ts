@@ -48,7 +48,7 @@ export type RegionMapPlace =
       ground?: never;
       kind: "town";
       label?: MapLabelSide;
-      /* The Pokémon League, where the journey ends: a block as big as a city's, with a crown. */
+      /* The Pokémon League, where the journey ends: a town's block with a crown. */
       league?: true;
       name: string;
       roads?: never;

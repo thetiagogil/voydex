@@ -495,12 +495,10 @@ describe("getDrawnMapPlace", () => {
 });
 
 describe("getMapTownBlock", () => {
-  it("gives a city and the League the big block, and a town the small one", () => {
+  it("gives a city the big block, and a town the small one", () => {
     expect(getMapTownBlock({ name: "Far City" })).toEqual([1.36, 1.06]);
-    expect(getMapTownBlock({ league: true, name: "High Plateau" })).toEqual([
-      1.36, 1.06,
-    ]);
     expect(getMapTownBlock({ name: "First Town" })).toEqual([0.82, 0.68]);
+    expect(getMapTownBlock({ name: "High Plateau" })).toEqual([0.82, 0.68]);
   });
 });
 

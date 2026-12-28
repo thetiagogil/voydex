@@ -298,7 +298,7 @@ describe("RegionMap", () => {
       );
     });
 
-    it("gives the League a city's block with a crown, and an open road a round end", () => {
+    it("gives the League a town's block with a crown, and an open road a round end", () => {
       const markup = render(
         {
           map: {
@@ -332,7 +332,7 @@ describe("RegionMap", () => {
       );
       const [, , style] = townBlock(markup, "league") ?? [];
 
-      expect(style).toContain("width:13.6cqw");
+      expect(style).toContain("width:8.2cqw");
       expect(markup).toMatch(
         /data-map-town="league"[^>]*><svg[^>]*lucide-crown/,
       );
