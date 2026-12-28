@@ -91,14 +91,15 @@ export const kantoLand: readonly MapRoad[] = [
     /*
      * Vermilion City stands on the shore, the sea at its south and west
      * sides: the coast runs straight up into its south-east corner, under
-     * the city and on north along its west side, then west under Saffron
+     * the city and on north under the lower half of Route 6, which so has
+     * the water at its west side as in the games, then west under Saffron
      * City and Celadon City, where the bay ends as the games' maps have it.
      */
     [15.24, 10.5],
     [15.24, 9.76],
-    [14.32, 9.76],
-    [14.24, 9.64],
-    [14.24, 8.36],
+    [14.8, 9.76],
+    [14.8, 8.46],
+    [14.54, 8.18],
     [14, 8.1],
     [13.2, 8.14],
     [12.3, 8.06],
