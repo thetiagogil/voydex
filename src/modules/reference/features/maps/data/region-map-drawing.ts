@@ -253,39 +253,54 @@ const isDrawn = (
 
 /* Two steps from one corner that carry straight on, not a bend. */
 /* How far apart a dotted road's dots stand on the sheet, as near as its stretches allow. */
-const dotStep = mapRoadWidth * 2;
+export const mapDotStep = mapRoadWidth * 2;
+
+/* Half of a spot's square, in pixels on the screen (`size-4`). */
+const spotHalf = 8;
+
+/*
+ * One end of a stretch of dots. A bare end, a corner or where the next
+ * road takes over, has a dot on it. An end under a mark has none: `cover`
+ * is how far the mark reaches along the road, a town's block, a spot's
+ * square or the road it runs into.
+ */
+export type MapDotStop = { at: Xy; cover?: number };
 
 /*
  * A dotted road as its dots, each a stroke too short to see with a round
- * end: one on each end and corner, the rest spread evenly along each
- * stretch. A row of dots that turns, on its own or into the next road,
- * so keeps a dot on the corner and even steps on both sides of it.
+ * end. Each stretch spreads its dots evenly, a dot on a bare end and, at a
+ * mark, the same gap to the mark's edge as between two dots, so a row of
+ * dots turns a corner in step and no dot is half under a block.
  */
-export const getRoadDots = (points: readonly Xy[]) =>
-  points
-    .flatMap((to, index) => {
-      const from = points[index - 1];
+export const getRoadDots = (
+  stretches: readonly (readonly [MapDotStop, MapDotStop])[],
+) => {
+  const dots = stretches.flatMap(([from, to]) => {
+    const length = Math.hypot(to.at[0] - from.at[0], to.at[1] - from.at[1]);
+    /* A mark counts as a dot whose rim is the mark's edge. */
+    const start = from.cover === undefined ? 0 : from.cover - mapRoadWidth / 2;
+    const end =
+      length - (to.cover === undefined ? 0 : to.cover - mapRoadWidth / 2);
+    const steps = Math.max(1, Math.round((end - start) / mapDotStep));
 
-      if (!from) {
-        return [to];
-      }
-
-      const steps = Math.max(
-        1,
-        Math.round(Math.hypot(to[0] - from[0], to[1] - from[1]) / dotStep),
-      );
-
-      return Array.from({ length: steps }, (_, step): Xy => {
-        const along = (step + 1) / steps;
+    return Array.from({ length: steps + 1 }, (_, step) => step)
+      .filter(
+        (step) =>
+          (step > 0 || from.cover === undefined) &&
+          (step < steps || to.cover === undefined),
+      )
+      .map((step): Xy => {
+        const along = (start + ((end - start) * step) / steps) / (length || 1);
 
         return [
-          from[0] + (to[0] - from[0]) * along,
-          from[1] + (to[1] - from[1]) * along,
+          from.at[0] + (to.at[0] - from.at[0]) * along,
+          from.at[1] + (to.at[1] - from.at[1]) * along,
         ];
       });
-    })
-    .map((dot) => `M${fmt(dot)}h0.1`)
-    .join("");
+  });
+
+  return [...new Set(dots.map((dot) => `M${fmt(dot)}h0.1`))].join("");
+};
 
 const isStraight = (corner: MapPoint, a: MapPoint, b: MapPoint) =>
   (a[0] - corner[0]) * (b[1] - corner[1]) ===
@@ -317,6 +332,8 @@ export type MapRoadDrawing = {
 export const getMapRoads = (map: RegionMapDrawing): MapRoadDrawing[] => {
   const ends = new Map<string, { next: MapPoint; road: MapRoad }[]>();
   const stands = new Set<string>();
+  /* The town or spot drawn on a point. */
+  const marks = new Map<string, { at: MapPoint; place: RegionMapDrawnPlace }>();
   /* Where a town or a dot is drawn. A route's own point has no mark until something happens on it. */
   const drawn = new Set<string>();
   const roads: {
@@ -339,6 +356,7 @@ export const getMapRoads = (map: RegionMapDrawing): MapRoadDrawing[] => {
 
       if (place.kind !== "route") {
         drawn.add(pointKey(point));
+        marks.set(pointKey(point), { at: point, place });
       }
     }
 
@@ -397,6 +415,76 @@ export const getMapRoads = (map: RegionMapDrawing): MapRoadDrawing[] => {
     );
   };
 
+  /* A square's width on the sheet. */
+  const square = toSheet(map, [1, 0])[0] - toSheet(map, [0, 0])[0];
+  /*
+   * Half a spot's square on the sheet. The square keeps its size on the
+   * screen while the sheet grows with the map, from its reading width to
+   * about a third wider, so this aims at the middle of the two.
+   */
+  const spotCover =
+    (spotHalf / (getMapReadingWidth(map) * 1.15)) * getMapSheet(map).width;
+
+  /* How far the mark on a point covers a road that leaves it toward another point. */
+  const coverOf = (
+    { place }: { place: RegionMapDrawnPlace },
+    from: Xy,
+    to: Xy,
+  ) => {
+    if (place.kind !== "town") {
+      return spotCover;
+    }
+
+    const [across, down] = getMapTownBlock(place);
+    const length = Math.hypot(to[0] - from[0], to[1] - from[1]) || 1;
+
+    return Math.min(
+      ((across / 2) * square * length) / Math.abs(to[0] - from[0]),
+      ((down / 2) * square * length) / Math.abs(to[1] - from[1]),
+    );
+  };
+
+  /*
+   * A dotted road as its stretches: from one end, corner or mark to the
+   * next. A spot standing along the road splits it in two.
+   */
+  const getDotStretches = (road: MapRoad, points: readonly Xy[]) =>
+    road.slice(1).flatMap((to, index) => {
+      const from = road[index];
+      const along = ([x, y]: MapPoint) => Math.hypot(x - from[0], y - from[1]);
+      const between = [...marks.values()]
+        .filter(
+          ({ at }) =>
+            isStraight(at, from, to) &&
+            (at[0] - from[0]) * (at[0] - to[0]) +
+              (at[1] - from[1]) * (at[1] - to[1]) <
+              0,
+        )
+        .sort((a, b) => along(a.at) - along(b.at));
+      const stop = (point: MapPoint, at: Xy, other: Xy): MapDotStop => {
+        const mark = marks.get(pointKey(point));
+
+        return mark
+          ? { at, cover: coverOf(mark, at, other) }
+          : meetsSide(road, point)
+            ? { at, cover: 0 }
+            : { at };
+      };
+      const stops = [
+        stop(from, points[index], points[index + 1]),
+        ...between.map((mark) => {
+          const at = toSheet(map, mark.at);
+
+          return { at, cover: coverOf(mark, at, points[index]) };
+        }),
+        stop(to, points[index + 1], points[index]),
+      ];
+
+      return stops
+        .slice(1)
+        .map((next, at): [MapDotStop, MapDotStop] => [stops[at], next]);
+    });
+
   return roads.map(({ dots, road, slug, tunnel }) => {
     const last = road.length - 1;
     const points = road.map((point, index) => {
@@ -409,7 +497,10 @@ export const getMapRoads = (map: RegionMapDrawing): MapRoadDrawing[] => {
 
     return {
       dots,
-      dotsPath: dots && map.look === "charted" ? getRoadDots(points) : null,
+      dotsPath:
+        dots && map.look === "charted"
+          ? getRoadDots(getDotStretches(road, points))
+          : null,
       openEnds:
         map.look === "charted" && !dots
           ? [road[0], road[last]]

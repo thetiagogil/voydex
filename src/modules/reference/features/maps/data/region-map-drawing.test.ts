@@ -222,20 +222,34 @@ describe("getRoadPath", () => {
   it("puts a dot on a dotted road's corner, and even steps on both sides of it", () => {
     expect(
       getRoadDots([
-        [0, 0],
-        [0, 30],
-        [22, 30],
+        [{ at: [0, 0] }, { at: [0, 30] }],
+        [{ at: [0, 30] }, { at: [22, 30] }],
       ]),
     ).toBe("M0 0h0.1M0 10h0.1M0 20h0.1M0 30h0.1M11 30h0.1M22 30h0.1");
   });
 
   it("gives a stretch shorter than a step a dot on each end", () => {
+    expect(getRoadDots([[{ at: [0, 0] }, { at: [4, 0] }]])).toBe(
+      "M0 0h0.1M4 0h0.1",
+    );
+  });
+
+  it("keeps a mark clear of dots, the gap to its edge the same as between two dots", () => {
+    /* A block that covers 9.75 of the road: the first dot's rim is 5.5 from its edge, as two dots' rims are. */
+    expect(getRoadDots([[{ at: [0, 0], cover: 9.75 }, { at: [40, 0] }]])).toBe(
+      "M18 0h0.1M29 0h0.1M40 0h0.1",
+    );
+  });
+
+  it("draws no dot between two marks too near for one", () => {
     expect(
       getRoadDots([
-        [0, 0],
-        [4, 0],
+        [
+          { at: [0, 0], cover: 8 },
+          { at: [20, 0], cover: 8 },
+        ],
       ]),
-    ).toBe("M0 0h0.1M4 0h0.1");
+    ).toBe("");
   });
 
   it("stops halfway round a bend it shares with the next road", () => {

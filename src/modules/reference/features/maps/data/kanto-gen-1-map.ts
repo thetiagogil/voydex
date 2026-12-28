@@ -12,12 +12,12 @@ const celadon: MapPoint = [12.44, 7.1];
 const lavender: MapPoint = [17.52, 7.1];
 const vermilion: MapPoint = [14.8, 9.4];
 const fuchsia: MapPoint = [12.4, 12];
-const cinnabar: MapPoint = [8.3, 13.5];
+const cinnabar: MapPoint = [8.3, 13.58];
 const indigo: MapPoint = [6.6, 3.6];
 /* The gate west of Viridian City, where Route 22 ends and Route 23 starts. */
 const gate: MapPoint = [6.6, 8.2];
 /* Where Rock Tunnel opens, under the corner Route 10 turns south on. */
-const rockTunnel: MapPoint = [17.52, 5.12];
+const rockTunnel: MapPoint = [17.52, 5.16];
 
 /*
  * Kanto of Generation I, as Red, Blue and Yellow walk it, on the land every
@@ -164,17 +164,17 @@ export const kantoGen1Map: RegionMap = {
     },
     /* From the top of Nugget Bridge down the river on its west side. */
     "kanto-cerulean-cave": {
-      at: [13.8, 4.06],
+      at: [13.83, 4.06],
       dots: true,
       kind: "spot",
       label: "above",
       name: "Cerulean Cave",
       roads: [
         [
-          [15.04, 3.76],
-          [14.84, 3.76],
-          [14.84, 4.06],
-          [13.8, 4.06],
+          [15.04, 3.84],
+          [14.82, 3.84],
+          [14.82, 4.06],
+          [13.83, 4.06],
         ],
       ],
     },
@@ -244,7 +244,7 @@ export const kantoGen1Map: RegionMap = {
     },
     /* Right under the tunnel's mouth, with the river below it. */
     "kanto-power-plant": {
-      at: [17.52, 5.76],
+      at: [17.52, 5.81],
       kind: "spot",
       label: "right",
       name: "Power Plant",
@@ -372,16 +372,16 @@ export const kantoGen1Map: RegionMap = {
       dots: true,
       kind: "route",
       name: "Route 19",
-      roads: [[fuchsia, [12.4, 13.5]]],
+      roads: [[fuchsia, [12.4, 13.58]]],
     },
     "kanto-route-20": {
       dots: true,
       kind: "route",
       name: "Route 20",
-      roads: [[[12.4, 13.5], cinnabar]],
+      roads: [[[12.4, 13.58], cinnabar]],
     },
     "kanto-seafoam-islands": {
-      at: [10.2, 13.5],
+      at: [10.3, 13.58],
       kind: "spot",
       label: "above",
       name: "Seafoam Islands",
