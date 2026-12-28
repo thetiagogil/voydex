@@ -31,6 +31,7 @@ import {
   toSheet,
   toSheetShare,
 } from "../data/region-map-drawing";
+import { getRoadTapRoom } from "../data/region-map-taps";
 import type {
   MapPoint,
   MapRoad,
@@ -277,6 +278,7 @@ export const RegionMap = ({
       ? pointedSlug
       : chosenSlug;
   const roads = useMemo(() => getMapRoads(map), [map]);
+  const tapRoom = useMemo(() => getRoadTapRoom(map), [map]);
   const coasts = useMemo(
     () => map.land.map((coast) => getCoastPath(map, coast)),
     [map],
@@ -500,8 +502,9 @@ export const RegionMap = ({
         }}
         className="bg-band no-scrollbar overflow-auto overscroll-x-contain rounded-2xl max-md:max-h-[min(30rem,62svh)]"
       >
+        {/* Its layers stay its own, so nothing on the sheet lies over the buttons round it. */}
         <div
-          className="relative"
+          className="relative isolate"
           style={{
             aspectRatio: `${sheet.width} / ${sheet.height}`,
             width: `max(${areaCount * 100}%, ${getMapReadingWidth(map)}px)`,
@@ -759,6 +762,7 @@ export const RegionMap = ({
               : { box: null, stretches: [] };
             const width = box ? Math.max(box.right - box.left, 1) : 1;
             const height = box ? Math.max(box.bottom - box.top, 1) : 1;
+            const spot = isRoad ? (tapRoom.get(view.slug)?.spot ?? null) : null;
             const glow = isLit ? (
               <span
                 aria-hidden
@@ -852,10 +856,11 @@ export const RegionMap = ({
                     width: share(width, sheet.width),
                   }}
                 >
+                  {/* Its reach is added round the stretch, the same past both ends. */}
                   {stretches.map((stretch) => (
                     <span
                       key={`${stretch.left}/${stretch.top}/${stretch.right}/${stretch.bottom}`}
-                      className="pointer-events-auto absolute -m-3 cursor-pointer p-3 pointer-coarse:-m-5 pointer-coarse:p-5"
+                      className="pointer-events-auto absolute -m-3 box-content cursor-pointer p-3 pointer-coarse:-m-5 pointer-coarse:p-5"
                       style={{
                         height: share(stretch.bottom - stretch.top, height),
                         left: share(stretch.left - box.left, width),
@@ -864,6 +869,22 @@ export const RegionMap = ({
                       }}
                     />
                   ))}
+                  {/*
+                   * A short road lies under the reach of the towns and roads
+                   * beside it: its own spot goes over them, clear of their dots.
+                   */}
+                  {spot ? (
+                    <span
+                      data-map-road-spot={view.slug}
+                      className="pointer-events-auto absolute z-20 cursor-pointer"
+                      style={{
+                        height: share(spot.bottom - spot.top, height),
+                        left: share(spot.left - box.left, width),
+                        top: share(spot.top - box.top, height),
+                        width: share(spot.right - spot.left, width),
+                      }}
+                    />
+                  ) : null}
                 </button>
               ) : null;
 
