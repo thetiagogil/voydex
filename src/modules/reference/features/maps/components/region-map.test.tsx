@@ -265,6 +265,30 @@ describe("RegionMap", () => {
       );
     });
 
+    it("draws high ground on the land, cut at its shore", () => {
+      const markup = render(
+        {
+          map: {
+            ...charted,
+            uplands: [
+              [
+                [1, 0],
+                [8, 0],
+                [8, 4],
+              ],
+            ],
+          },
+        },
+        shown,
+      );
+      const [, clip] = markup.match(/<g clip-path="url\(#([^)]+)\)">/) ?? [];
+
+      expect(clip).toBeTruthy();
+      expect(markup).toContain(`<clipPath id="${clip}">`);
+      expect(markup.match(/fill-map-upland/g)).toHaveLength(1);
+      expect(render({ map: charted }, shown)).not.toContain("fill-map-upland");
+    });
+
     it("draws a forest's ground under its dot", () => {
       const markup = render({ map: charted }, shown);
 

@@ -86,14 +86,19 @@ the map opens on the region you are in, and a milestone opened from the
 badge row slides to its region. A town is a small round picture (buildings
 for a city, houses for the rest), blue once you've passed it. Each region
 gets one map for each generation (#690), drawn in the charted look, and
-Kanto of Generation I (Red / Blue and Yellow) is the first: every Kanto
-shares one land (the coast, the rivers and the islands), and the towns,
+Kanto of Generation I (Red / Blue and Yellow) is the first. It sits on the
+squares of the region's in-game map, and its land is that map's own
+background with the roads taken off, nothing added or moved. The towns,
 places and roads are that generation's own. On it a town is a block, big for
 a city, cream until you've been there and blue after, a road is grey until
 you walk it and ends at a town, a way over the water is dots, Viridian
-Forest and the Safari Zone are areas, and a red ring round a town with your
-partner on its corner says where you are. The other maps keep the first look
-until each is drawn again. The Milestones
+Forest is an area, and a red ring round a town with your partner on its
+corner says where you are. A place entered through a town (the S.S. Anne in
+Vermilion City, the Safari Zone in Fuchsia City) has no mark of its own: the
+open town lists it under "Access to", and the place opened from there shows
+the town under its name, with an arrow back to it. Only a place with its own
+ground (a cave, a forest, the Power Plant, the Seafoam Islands) has a mark.
+The other maps keep the first look until each is drawn again. The Milestones
 button on the map's corner, off at first and kept on the device, puts the
 story on the drawing: each place's milestones as marks in a white pill, a
 badge or the League a little bigger than a rival or a boss (a choice or a
@@ -101,13 +106,15 @@ legendary you may skip is in the list only). Off, a place's tip, its panel
 and the list still name them.
 Names are off at first, so only where you are, the open place and a lit one
 are named; the Names button on the map's corner shows every name, and the
-device remembers it. Pointing at a place shows a tip with its name, how many
+device remembers it. At a phone's width the two buttons are icons (a flag,
+a tag). Pointing at a place shows a tip with its name, how many
 Pokémon are found there, what happens there (recorded, next or ahead) and
 what is inside it. Roads and places you've passed are blue, a tunnel is
 dotted, and your first team member stands where you are (your next
 objective's place). A road, a town or a cave opens the same detail the list
-opens, and so does a mark; the open town shows what is inside it (its tower,
-its Safari Zone) as tags that open too. The map stays on the story: where a
+opens, and so does a mark; the open town lists what it gives access to (its
+tower, its Safari Zone) in its detail, each a row that opens. The map stays
+on the story: where a
 Pokémon is found is not asked here. Below 640px of room the map keeps its
 size, opens centred on where you are and drags, with a button back to you.
 

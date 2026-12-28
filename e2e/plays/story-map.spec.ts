@@ -98,6 +98,64 @@ test.describe("Story map", () => {
     ).toBeVisible(forTheAnswer);
   });
 
+  test("lists what a town gives access to, and comes back from it @phone", async ({
+    page,
+  }) => {
+    const playId = await startPlay(page, {
+      game: "Pokémon Red, 1996",
+      name: uniquePlayName("Map access run"),
+      partner: "Bulbasaur",
+    });
+
+    await page.goto(`/app/plays/play/progress/story?id=${playId}`, {
+      waitUntil: "networkidle",
+    });
+    await page
+      .getByRole("group", { name: "Story view" })
+      .getByRole("button", { name: "Map" })
+      .click();
+
+    const map = page.getByRole("group", { name: "Kanto map" });
+    const drawn = page.locator('[data-slot="region-map"]');
+
+    await expect(map).toBeVisible(forTheAnswer);
+    /* The Safari Zone is entered through Fuchsia City, so it has no mark of its own. */
+    await expect(
+      drawn.locator('[data-map-place="kanto-safari-zone"]'),
+    ).toHaveCount(0);
+    await map.getByRole("button", { name: /^Fuchsia City(,|$)/ }).click();
+
+    /* The sheet below 1024px, the panel beside the map above it. */
+    const detail = page
+      .getByRole("dialog")
+      .or(page.locator("[data-story-panel]"));
+
+    await expect(detail.getByText("Access to")).toBeVisible(forTheAnswer);
+    await detail.getByRole("button", { name: /^Safari Zone/ }).click();
+    await expect(
+      detail.getByRole("heading", { name: "Safari Zone" }),
+    ).toBeVisible(forTheAnswer);
+    await expect(detail.getByText("In Fuchsia City")).toBeVisible();
+    /* The town stays the open place on the map. */
+    await expect(
+      drawn.locator(
+        '[data-map-place="kanto-fuchsia-city"] [aria-current="true"]',
+      ),
+    ).toHaveCount(1);
+    await expectAccessible(page);
+
+    const back = detail.getByRole("button", { name: "Back to Fuchsia City" });
+
+    await expect(back).toBeFocused();
+    await back.click();
+    await expect(
+      detail.getByRole("heading", { name: "Fuchsia City" }),
+    ).toBeVisible(forTheAnswer);
+    await expect(
+      detail.getByRole("button", { name: /^Safari Zone/ }),
+    ).toBeFocused();
+  });
+
   test("draws a Johto journey with Kanto beside it @phone", async ({
     isMobile,
     page,
