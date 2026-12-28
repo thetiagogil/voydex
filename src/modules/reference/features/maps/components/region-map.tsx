@@ -1296,8 +1296,9 @@ export const RegionMap = ({
                   </PlaceBox>
                 ) : null}
 
-                {/* Its other ways in: the same dot again. */}
-                {place.kind === "spot" && !marks.length
+                {/* A cave's other ways in, or a building on a road: the same dot again. */}
+                {(place.kind === "spot" || place.kind === "route") &&
+                !marks.length
                   ? place.doors?.map((door) => (
                       <PlaceBox
                         key={door.join("/")}
@@ -1314,7 +1315,11 @@ export const RegionMap = ({
                             data-map-door={view.slug}
                             aria-haspopup={opensSheet ? "dialog" : undefined}
                             aria-current={selected ? "true" : undefined}
-                            aria-label={`${view.name}, its other way in`}
+                            aria-label={
+                              place.kind === "route"
+                                ? `${view.name}, a building on it`
+                                : `${view.name}, its other way in`
+                            }
                             onClick={() => onPlaceSelect(view.slug)}
                             className="focus-ring group/place relative grid min-h-6 min-w-6 place-items-center rounded-full after:absolute after:-inset-2 pointer-coarse:after:-inset-3.5"
                           >

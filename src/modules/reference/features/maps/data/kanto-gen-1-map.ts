@@ -34,10 +34,11 @@ const rockTunnel: MapPoint = [18.075, 4.75];
  * every town stands on its square of that map and every road runs along its
  * squares, over the land that map draws (`kantoLand`). The places are these
  * games' own. Where that map is too small to show a place, it stands where
- * the games have it: Viridian Forest on the west half of Route 2 with
- * Diglett's Cave opening beside it, Mt. Moon right after Route 3's step up,
- * the Power Plant under Rock Tunnel's mouth with a pond beside it, and the
- * Safari Zone on Fuchsia City's north side. The ways over the sea to
+ * the games have it: Viridian Forest on Route 2 with Diglett's Cave opening
+ * above it, Mt. Moon right after Route 3's step up, Bill's cottage at the
+ * end of Route 25, the Power Plant under Rock Tunnel's mouth with a short
+ * stream beside it, the Safari Zone right on Fuchsia City's north side and
+ * the S.S. Anne right under Vermilion City. The ways over the sea to
  * Cinnabar Island are dots, and so is the way down the river to Cerulean
  * Cave.
  */
@@ -100,16 +101,13 @@ export const kantoGen1Map: RegionMap = {
       name: "Route 2",
       roads: [[viridian, pewter]],
     },
-    /* The west half of Route 2, in its upper part as the games have it: the road runs along its east side. */
+    /* On Route 2, in its upper part: a small patch of wood round its dot stands for it. */
     "kanto-viridian-forest": {
       at: [6.875, 6.75],
       ground: {
-        at: [6.595, 6.75],
-        size: [0.9, 0.8],
-        trees: [
-          [6.335, 6.63],
-          [6.455, 6.91],
-        ],
+        at: [6.875, 6.75],
+        size: [0.84, 0.5],
+        trees: [],
       },
       kind: "spot",
       label: "right",
@@ -160,8 +158,10 @@ export const kantoGen1Map: RegionMap = {
         ],
       ],
     },
+    /* Bill's cottage stands at its far end, a dot of its own. */
     "kanto-route-25": {
       at: [16.475, 2.77],
+      doors: [[16.475, 2.77]],
       kind: "route",
       name: "Route 25",
       roads: [
@@ -210,18 +210,12 @@ export const kantoGen1Map: RegionMap = {
       name: "Vermilion City",
     },
     "kanto-vermilion-gym": { inside: "kanto-vermilion-city", kind: "inside" },
-    /* At the end of the city's pier, just off its shore. */
+    /* Docked in the city's harbour: its dot sits right under the city's block. */
     "kanto-ss-anne": {
-      at: [14.435, 10.01],
+      at: [14.875, 9.96],
       kind: "spot",
       label: "right",
       name: "S.S. Anne",
-      roads: [
-        [
-          [14.435, 9.7],
-          [14.435, 10.01],
-        ],
-      ],
     },
     "kanto-route-11": {
       kind: "route",
@@ -259,7 +253,7 @@ export const kantoGen1Map: RegionMap = {
       name: "Rock Tunnel",
       roads: [[rockTunnel, lavender]],
     },
-    /* Right under the tunnel's mouth, with a pond beside it. */
+    /* Right under the tunnel's mouth, with a short stream beside it. */
     "kanto-power-plant": {
       at: [18.075, 5.42],
       kind: "spot",
@@ -331,20 +325,19 @@ export const kantoGen1Map: RegionMap = {
     },
     "kanto-fuchsia-gym": { inside: "kanto-fuchsia-city", kind: "inside" },
     /*
-     * It is part of the city, through the gate at its north side: a patch
-     * of park right above the city's block, a short path between the two.
+     * It is part of the city, through the gate at its north side: its dot
+     * sits right on top of the city's block, a small patch of park round it.
      */
     "kanto-safari-zone": {
-      at: [13.275, 10.65],
+      at: [13.275, 10.79],
       ground: {
-        at: [13.275, 10.65],
-        size: [0.84, 0.5],
+        at: [13.275, 10.79],
+        size: [0.8, 0.44],
         trees: [],
       },
       kind: "spot",
       label: "above",
       name: "Safari Zone",
-      roads: [[fuchsia, [13.275, 10.65]]],
     },
     "kanto-route-12": {
       kind: "route",
@@ -428,7 +421,7 @@ export const kantoGen1Map: RegionMap = {
     [13, 5.6],
     [16.6, 7.9],
     [16.8, 10],
-    [6, 9.6],
+    [6.35, 9.8],
     [17.2, 11.5],
     [17.6, 3.5],
   ],

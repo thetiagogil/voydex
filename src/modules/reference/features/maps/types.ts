@@ -69,7 +69,8 @@ export type RegionMapPlace =
     }
   | {
       at?: MapPoint;
-      doors?: never;
+      /* A building on the road, each a dot of its own with no name (Bill's cottage at the end of Route 25). */
+      doors?: readonly MapPoint[];
       dots?: true;
       ground?: never;
       kind: "route";
