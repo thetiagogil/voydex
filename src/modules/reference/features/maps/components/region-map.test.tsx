@@ -249,6 +249,18 @@ describe("RegionMap", () => {
       expect(cityStyle).toContain("width:13.6cqw");
     });
 
+    /* A see-through block showed the roads that end under it. */
+    it("keeps a town's block solid while other places are lit", () => {
+      const markup = render(
+        { litSlugs: new Set(["route-1"]), map: charted },
+        shown,
+      );
+      const [, classes] = townBlock(markup, "city") ?? [];
+
+      expect(classes).toContain("grayscale");
+      expect(classes).not.toContain("opacity-55");
+    });
+
     it("draws a road grey until you walk it, and with no shore band round the land", () => {
       const markup = render({ map: charted }, shown);
 

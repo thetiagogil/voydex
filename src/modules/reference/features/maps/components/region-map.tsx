@@ -977,7 +977,8 @@ export const RegionMap = ({
                 data-map-town={view.slug}
                 className={cn(
                   "relative grid min-h-6 min-w-6 place-items-center border-2 transition-[scale,opacity] duration-150 group-hover/place:scale-105",
-                  paleClassName,
+                  /* A block stays solid while others are lit, so no road shows through it: only its picture fades. */
+                  pale && "grayscale",
                   view.walked
                     ? "bg-progress border-surface text-white"
                     : "bg-map-town border-map-town-edge text-map-road",
@@ -991,6 +992,7 @@ export const RegionMap = ({
               >
                 <AppIcon
                   icon={getTownIcon(place.name)}
+                  className={cn("transition-opacity", pale && "opacity-55")}
                   style={{
                     height: squares(block[1] * 0.5),
                     width: squares(block[1] * 0.5),
