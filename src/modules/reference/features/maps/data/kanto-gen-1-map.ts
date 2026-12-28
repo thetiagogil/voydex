@@ -144,18 +144,18 @@ export const kantoGen1Map: RegionMap = {
       roads: [
         [
           [15.04, 4.8],
-          [15.04, 2.32],
+          [15.04, 3.3],
         ],
       ],
     },
     "kanto-route-25": {
-      at: [17.36, 2.32],
+      at: [17.04, 3.3],
       kind: "route",
       name: "Route 25",
       roads: [
         [
-          [15.04, 2.32],
-          [17.36, 2.32],
+          [15.04, 3.3],
+          [17.04, 3.3],
         ],
       ],
     },
@@ -168,8 +168,8 @@ export const kantoGen1Map: RegionMap = {
       name: "Cerulean Cave",
       roads: [
         [
-          [15.04, 3.24],
-          [14.84, 3.24],
+          [15.04, 3.76],
+          [14.84, 3.76],
           [14.84, 4.06],
           [13.8, 4.06],
         ],
@@ -338,15 +338,15 @@ export const kantoGen1Map: RegionMap = {
     "kanto-route-12": {
       kind: "route",
       name: "Route 12",
-      roads: [[lavender, [17.52, 10.56]]],
+      roads: [[lavender, [17.52, 10.95]]],
     },
     "kanto-route-13": {
       kind: "route",
       name: "Route 13",
       roads: [
         [
-          [17.52, 10.56],
-          [15.9, 10.56],
+          [17.52, 10.95],
+          [15.5, 10.95],
         ],
       ],
     },
@@ -355,15 +355,15 @@ export const kantoGen1Map: RegionMap = {
       name: "Route 14",
       roads: [
         [
-          [15.9, 10.56],
-          [15.9, 12],
+          [15.5, 10.95],
+          [15.5, 12],
         ],
       ],
     },
     "kanto-route-15": {
       kind: "route",
       name: "Route 15",
-      roads: [[[15.9, 12], fuchsia]],
+      roads: [[[15.5, 12], fuchsia]],
     },
     "kanto-route-19": {
       dots: true,
@@ -429,6 +429,7 @@ export const kantoGen1Map: RegionMap = {
     [13.8, 12.5],
     [7.44, 9.4],
     [11.8, 10.9],
+    [16.4, 2.5],
   ],
   versionGroupSlugs: ["rb", "yellow"],
   waves: [
