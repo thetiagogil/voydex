@@ -214,12 +214,15 @@ export const kantoGen1Map: RegionMap = {
       name: "Route 11",
       roads: [[vermilion, [17.52, 9.4]]],
     },
-    /* It runs under the land from Route 11 to Route 2, south of Pewter City. */
+    /*
+     * It runs under the land from Route 2, south of Pewter City, where its
+     * name stands, to Route 11, right beside Vermilion City.
+     */
     "kanto-digletts-cave": {
-      at: [16.5, 9.4],
-      doors: [[8.3, 5.9]],
+      at: [8.3, 5.9],
+      doors: [[16, 9.4]],
       kind: "spot",
-      label: "above",
+      label: "right",
       name: "Diglett's Cave",
     },
     /* It stops a square short of its corner, which Route 10 takes: the stretch down to Rock Tunnel is too short to tap. */

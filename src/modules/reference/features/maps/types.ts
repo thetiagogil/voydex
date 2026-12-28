@@ -56,7 +56,7 @@ export type RegionMapPlace =
     }
   | {
       at: MapPoint;
-      /* Its other ways in, each a dot of its own (a cave with two mouths). */
+      /* Its other ways in, each a dot of its own with no name (a cave with two mouths). */
       doors?: readonly MapPoint[];
       dots?: true;
       ground?: MapGround;

@@ -1069,15 +1069,8 @@ export const RegionMap = ({
             const buttonStyle = block
               ? { borderRadius: blockCorner }
               : undefined;
-            /* A cave's other way in: its dot and name again. The glow stays on the first. */
-            const doorDot = (
-              <>
-                <span className={caveDotClassName} />
-                <span className="absolute top-1/2 left-full ml-px -translate-y-1/2">
-                  {name}
-                </span>
-              </>
-            );
+            /* A cave's other way in: its dot again. Its name and the glow stay on the first. */
+            const doorDot = <span className={caveDotClassName} />;
 
             const roadButton =
               box && !view.plain ? (
@@ -1283,7 +1276,7 @@ export const RegionMap = ({
                   </PlaceBox>
                 ) : null}
 
-                {/* Its other ways in: the same dot and name again. */}
+                {/* Its other ways in: the same dot again. */}
                 {place.kind === "spot" && !marks.length
                   ? place.doors?.map((door) => (
                       <PlaceBox
