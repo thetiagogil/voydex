@@ -626,12 +626,15 @@ export const RegionMap = ({
                   <path key={upland} d={upland} className="fill-map-upland" />
                 ))}
               </g>
-              {/* A lake is shallow water with the coast's white line round it. */}
+              {/* A lake is shallow water with the coast's white line round it. On a charted map it is the sea's own blue. */}
               {lakes.map((lake) => (
                 <path
                   key={lake}
                   d={lake}
-                  className="fill-map-shore stroke-surface"
+                  className={cn(
+                    "stroke-surface",
+                    charted ? "fill-band" : "fill-map-shore",
+                  )}
                   strokeWidth={3}
                   strokeLinejoin="round"
                 />

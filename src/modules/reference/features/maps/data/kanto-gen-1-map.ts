@@ -1,5 +1,5 @@
 import type { MapPoint, RegionMap } from "../types";
-import { kantoLand, kantoUplands } from "./kanto-land";
+import { kantoLakes, kantoLand, kantoUplands } from "./kanto-land";
 
 const pallet: MapPoint = [8.3, 10.28];
 /* A fifth of a square south of where the land has it: Route 2 is that much longer than Route 1 in the games. */
@@ -28,7 +28,7 @@ const rockTunnel: MapPoint = [17.52, 5.16];
  * leads west from Viridian City to a long Route 23 and Indigo Plateau,
  * Viridian Forest covers the west half of Route 2 with Diglett's Cave
  * opening beside it, and the Power Plant stands under Rock Tunnel's mouth
- * with the river below it. The ways over the sea to Cinnabar Island are
+ * with a pond beside it. The ways over the sea to Cinnabar Island are
  * dots, and so is the way down the river to Cerulean Cave.
  */
 export const kantoGen1Map: RegionMap = {
@@ -52,6 +52,7 @@ export const kantoGen1Map: RegionMap = {
     [5.9, 6.62, 0.75],
     [14.5, 11.45, 0.8],
   ],
+  lakes: kantoLakes,
   land: kantoLand,
   uplands: kantoUplands,
   look: "charted",
@@ -202,11 +203,16 @@ export const kantoGen1Map: RegionMap = {
     "kanto-vermilion-gym": { inside: "kanto-vermilion-city", kind: "inside" },
     /* At the end of the city's pier, just off its shore. */
     "kanto-ss-anne": {
-      at: [14.8, 10.2],
+      at: [14.36, 10.24],
       kind: "spot",
       label: "right",
       name: "S.S. Anne",
-      roads: [[vermilion, [14.8, 10.2]]],
+      roads: [
+        [
+          [14.36, 9.93],
+          [14.36, 10.24],
+        ],
+      ],
     },
     "kanto-route-11": {
       kind: "route",
@@ -244,7 +250,7 @@ export const kantoGen1Map: RegionMap = {
       name: "Rock Tunnel",
       roads: [[rockTunnel, lavender]],
     },
-    /* Right under the tunnel's mouth, with the river below it. */
+    /* Right under the tunnel's mouth, with a pond beside it. */
     "kanto-power-plant": {
       at: [17.52, 5.81],
       kind: "spot",
@@ -321,23 +327,20 @@ export const kantoGen1Map: RegionMap = {
     },
     "kanto-fuchsia-gym": { inside: "kanto-fuchsia-city", kind: "inside" },
     /*
-     * It is part of the city, through the gate at its north side: a small
-     * park right above the city's block, a short path between the two.
+     * It is part of the city, through the gate at its north side: a patch
+     * of park right above the city's block, a short path between the two.
      */
     "kanto-safari-zone": {
-      at: [12.4, 11.06],
+      at: [12.4, 11.08],
       ground: {
-        at: [12.6, 11.04],
-        size: [1.5, 0.6],
-        trees: [
-          [12, 10.98],
-          [13.08, 11],
-        ],
+        at: [12.4, 11.08],
+        size: [0.84, 0.5],
+        trees: [],
       },
       kind: "spot",
       label: "above",
       name: "Safari Zone",
-      roads: [[fuchsia, [12.4, 11.06]]],
+      roads: [[fuchsia, [12.4, 11.08]]],
     },
     "kanto-route-12": {
       kind: "route",
@@ -350,7 +353,7 @@ export const kantoGen1Map: RegionMap = {
       roads: [
         [
           [17.52, 10.95],
-          [15.5, 10.95],
+          [15.1, 10.95],
         ],
       ],
     },
@@ -359,15 +362,15 @@ export const kantoGen1Map: RegionMap = {
       name: "Route 14",
       roads: [
         [
-          [15.5, 10.95],
-          [15.5, 12],
+          [15.1, 10.95],
+          [15.1, 12],
         ],
       ],
     },
     "kanto-route-15": {
       kind: "route",
       name: "Route 15",
-      roads: [[[15.5, 12], fuchsia]],
+      roads: [[[15.1, 12], fuchsia]],
     },
     "kanto-route-19": {
       dots: true,
