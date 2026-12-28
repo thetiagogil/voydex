@@ -199,11 +199,11 @@ export const kantoGen1Map: RegionMap = {
     "kanto-vermilion-gym": { inside: "kanto-vermilion-city", kind: "inside" },
     /* At the end of the city's pier, just off its shore. */
     "kanto-ss-anne": {
-      at: [14.8, 9.9],
+      at: [14.8, 9.76],
       kind: "spot",
       label: "left",
       name: "S.S. Anne",
-      roads: [[vermilion, [14.8, 9.9]]],
+      roads: [[vermilion, [14.8, 9.76]]],
     },
     "kanto-route-11": {
       kind: "route",
