@@ -52,9 +52,6 @@ export const isMapCity = (name: string) => name.endsWith(" City");
 export const getMapTownBlock = (name: string) =>
   mapTownBlocks[isMapCity(name) ? "city" : "town"];
 
-/* A ship at her dock, in squares across and down. */
-export const mapShipSize = [1, 0.6] as const;
-
 /* How round a road turns a corner, in sheet units. */
 const cornerRadius = 18;
 

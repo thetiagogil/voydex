@@ -49,7 +49,6 @@ export type RegionMapPlace =
       kind: "town";
       label?: MapLabelSide;
       name: string;
-      picture?: never;
       roads?: never;
       tagSide?: never;
     }
@@ -62,8 +61,6 @@ export type RegionMapPlace =
       kind: "spot";
       label?: MapLabelSide;
       name: string;
-      /* Drawn as what it is, in place of its dot: a ship at her dock. */
-      picture?: "ship";
       roads?: MapRoad[];
       tagSide?: never;
     }
@@ -75,7 +72,6 @@ export type RegionMapPlace =
       kind: "route";
       label?: MapLabelSide;
       name: string;
-      picture?: never;
       roads: MapRoad[];
       /*
        * The side of a road running down that its name tag stands on, when
@@ -91,7 +87,6 @@ export type RegionMapPlace =
       kind: "tunnel";
       label?: never;
       name: string;
-      picture?: never;
       roads: MapRoad[];
       tagSide?: never;
     }

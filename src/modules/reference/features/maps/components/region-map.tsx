@@ -31,7 +31,6 @@ import {
   getMapTownBlock,
   isMapCity,
   mapRoadWidth as roadWidth,
-  mapShipSize,
   toSheet,
   toSheetShare,
 } from "../data/region-map-drawing";
@@ -159,33 +158,6 @@ const nameGapClassNames = {
 
 const getTownIcon = (name: string) =>
   isMapCity(name) ? appIcons.places.city : appIcons.places.town;
-
-/* A ship at her dock, in the colour of her place: grey, or blue once you've been aboard. */
-const ShipPicture = ({
-  className,
-  style,
-}: {
-  className?: string;
-  style: { height: string; width: string };
-}) => (
-  <svg aria-hidden viewBox="0 -9 60 38" className={className} style={style}>
-    <rect x={20} y={-8} width={7} height={10} fill="currentColor" />
-    <rect x={32} y={-8} width={7} height={10} fill="currentColor" />
-    <rect
-      x={12}
-      y={2}
-      width={34}
-      height={10}
-      rx={2}
-      className="fill-surface stroke-current"
-      strokeWidth={1.5}
-    />
-    {[18, 26, 34, 42].map((x) => (
-      <circle key={x} cx={x} cy={7} r={1.6} fill="currentColor" />
-    ))}
-    <path d="M0 12H60L52 28H9Z" fill="currentColor" />
-  </svg>
-);
 
 /* A move of the map you watch, or at once for someone who asked for less motion. */
 const getGlide = (): ScrollBehavior =>
@@ -894,10 +866,7 @@ export const RegionMap = ({
              * takes, so its name stands 5px nearer to keep its place.
              */
             const isDotButton =
-              place.kind === "spot" &&
-              !view.plain &&
-              !marks.length &&
-              !place.picture;
+              place.kind === "spot" && !view.plain && !marks.length;
             const isHere = hereAt?.slug === view.slug;
             /* A charted map's town: a block as big as its squares, its corners as round. */
             const block =
@@ -1024,24 +993,6 @@ export const RegionMap = ({
                     style={{ borderRadius: `calc(${blockCorner} + 4px)` }}
                   />
                 ) : null}
-              </span>
-            ) : place.kind === "spot" && place.picture === "ship" ? (
-              <span
-                data-map-picture={view.slug}
-                className={cn(
-                  "relative grid place-items-center rounded-xs transition-[scale,opacity] duration-150 group-hover/place:scale-110",
-                  paleClassName,
-                  view.walked ? "text-progress" : "text-ink-3",
-                  selected && "outline-action outline-[3px] outline-offset-2",
-                )}
-              >
-                <ShipPicture
-                  style={{
-                    height: squares(mapShipSize[1]),
-                    width: squares(mapShipSize[0]),
-                  }}
-                />
-                {glow}
               </span>
             ) : place.kind === "town" ? (
               <span

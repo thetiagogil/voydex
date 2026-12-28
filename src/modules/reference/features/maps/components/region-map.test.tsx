@@ -197,12 +197,6 @@ describe("RegionMap", () => {
       places: {
         ...map.places,
         city: { at: [5, 8], kind: "town", name: "Far City" },
-        ferry: {
-          at: [8, 2],
-          kind: "spot",
-          name: "Ferry",
-          picture: "ship",
-        },
         sea: {
           dots: true,
           kind: "route",
@@ -227,7 +221,6 @@ describe("RegionMap", () => {
       { name: "Far City", slug: "city", walked: false },
       { name: "Route 1", slug: "route-1", walked: true },
       { name: "Route 3", slug: "sea", walked: false },
-      { name: "Ferry", slug: "ferry", walked: false },
       { name: "Wood", slug: "wood", walked: false },
     ];
     const townBlock = (markup: string, slug: string) =>
@@ -272,11 +265,10 @@ describe("RegionMap", () => {
       );
     });
 
-    it("draws a forest's ground under its dot and a ship as her picture", () => {
+    it("draws a forest's ground under its dot", () => {
       const markup = render({ map: charted }, shown);
 
       expect(markup).toContain('data-map-ground="wood"');
-      expect(markup).toContain('data-map-picture="ferry"');
     });
 
     it("rings the town you are in, and keeps its name on its side", () => {

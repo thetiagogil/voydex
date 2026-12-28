@@ -3,15 +3,14 @@ import {
   getMapReadingWidth,
   getMapSheet,
   getMapTownBlock,
-  mapShipSize,
   toSheet,
 } from "./region-map-drawing";
 
 /*
  * What a finger gets on the map, in pixels on the screen. A town's picture
  * is 26 across and a cave's button 24, and both take a tap a little past
- * themselves. On a charted map a town is a block and a ship is her picture,
- * each as big as its squares make it. A road takes a tap to each side of
+ * themselves. On a charted map a town is a block, as big as its squares
+ * make it. A road takes a tap to each side of
  * its line. The wider reach of a phone is used, so what fits there fits
  * everywhere.
  */
@@ -145,9 +144,7 @@ export const getRoadTapRoom = (
       const [halfAcross, halfDown] =
         place.kind === "town" && map.look === "charted"
           ? halfOf(getMapTownBlock(place.name))
-          : place.picture === "ship"
-            ? halfOf(mapShipSize)
-            : [dot, dot];
+          : [dot, dot];
 
       places.push({ at: toSheet(map, place.at), halfAcross, halfDown });
 
