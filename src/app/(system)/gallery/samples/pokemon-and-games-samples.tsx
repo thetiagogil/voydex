@@ -15,7 +15,7 @@ import {
   type RegionMapPlaceView,
 } from "@/modules/reference/features/maps/components/region-map";
 import { johtoMap } from "@/modules/reference/features/maps/data/johto-map";
-import { kantoMap } from "@/modules/reference/features/maps/data/kanto-map";
+import { kantoGen1Map } from "@/modules/reference/features/maps/data/kanto-gen-1-map";
 import { getRegionMapPlaceNames } from "@/modules/reference/features/maps/data/region-maps";
 import { MoveCategoryIcon } from "@/modules/reference/features/moves/components/move-category-icon";
 import {
@@ -992,38 +992,38 @@ const mapMarks: Record<string, { name: string; sequence: number }> = {
   "kanto-pewter-city": { name: "Boulder Badge", sequence: 1 },
   "kanto-vermilion-city": { name: "Thunder Badge", sequence: 3 },
 };
-const mapPlaces: RegionMapPlaceView[] = getRegionMapPlaceNames(kantoMap).map(
-  ({ name, slug }) => ({
-    marks: mapMarks[slug]
-      ? [
-          {
-            key: slug,
-            label: `${mapMarks[slug].name}, ${
-              mapWalked.has(slug) ? "recorded" : "your next objective"
-            }`,
-            node: (
-              <MilestoneMarker
-                badge={null}
-                sequence={mapMarks[slug].sequence}
-                state={mapWalked.has(slug) ? "done" : "next"}
-                typeSlug="gym"
-              />
-            ),
-            onSelect: () => {},
-            selected: false,
-          },
-        ]
-      : undefined,
-    name,
-    slug,
-    tip: (
-      <TipCard width="fit">
-        <TipHead name={name} sub={mapWalked.has(slug) ? "Passed" : undefined} />
-      </TipCard>
-    ),
-    walked: mapWalked.has(slug),
-  }),
-);
+const mapPlaces: RegionMapPlaceView[] = getRegionMapPlaceNames(
+  kantoGen1Map,
+).map(({ name, slug }) => ({
+  marks: mapMarks[slug]
+    ? [
+        {
+          key: slug,
+          label: `${mapMarks[slug].name}, ${
+            mapWalked.has(slug) ? "recorded" : "your next objective"
+          }`,
+          node: (
+            <MilestoneMarker
+              badge={null}
+              sequence={mapMarks[slug].sequence}
+              state={mapWalked.has(slug) ? "done" : "next"}
+              typeSlug="gym"
+            />
+          ),
+          onSelect: () => {},
+          selected: false,
+        },
+      ]
+    : undefined,
+  name,
+  slug,
+  tip: (
+    <TipCard width="fit">
+      <TipHead name={name} sub={mapWalked.has(slug) ? "Passed" : undefined} />
+    </TipCard>
+  ),
+  walked: mapWalked.has(slug),
+}));
 /* Where one Pokémon is found: only these open something. */
 const litSlugs = new Set(["kanto-route-3", "kanto-route-16", "kanto-mt-moon"]);
 const litMapPlaces = mapPlaces.map((place) => ({
@@ -1069,13 +1069,13 @@ const RegionMapSample = () => {
     <>
       <Specimen
         label="a journey"
-        note="Walked roads are blue, the open one red with its name, and your partner stands where you are. A town is a picture of a city or of houses. Names are off until the Names button turns them on, the Milestones button puts the marks on their places, and a place's tip shows under the pointer. In less room it opens on you and drags."
+        note="Generation I's Kanto, in the charted look. Walked roads are blue and the rest grey, the open one red with its name. A town is a block, big for a city, blue once you've been there, and a red ring with your partner on its corner says where you are. Names are off until the Names button turns them on, the Milestones button puts the marks on their places, and a place's tip shows under the pointer. In less room it opens on you and drags."
       >
         <div className="w-full min-w-0">
           <RegionMap
             here={here}
             label="Kanto map"
-            map={kantoMap}
+            map={kantoGen1Map}
             marksName="Milestones"
             onPlaceSelect={setSelectedSlug}
             places={mapPlaces}
@@ -1091,7 +1091,7 @@ const RegionMapSample = () => {
           <RegionMap
             label="Kanto map, lit"
             litSlugs={litSlugs}
-            map={kantoMap}
+            map={kantoGen1Map}
             onPlaceSelect={() => {}}
             places={litMapPlaces}
             selectedSlug={null}

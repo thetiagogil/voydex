@@ -7,7 +7,7 @@ import {
   type PokemonDetailWhereToFindRow,
 } from "@/modules/mainline/features/codex/pokemon/detail/sections/availability/pokemon-detail-availability-display";
 import type { PokemonDetailVersionGroupScope } from "@/modules/mainline/features/codex/pokemon/detail/types";
-import { kantoMap } from "@/modules/reference/features/maps/data/kanto-map";
+import { kantoGen1Map } from "@/modules/reference/features/maps/data/kanto-gen-1-map";
 import type {
   EncounterWay,
   Game,
@@ -276,7 +276,7 @@ describe("getPokemonDetailWhereToFindRows map", () => {
       versionGroup: yellowScope,
     });
 
-    expect(row?.map).toBe(kantoMap);
+    expect(row?.map).toBe(kantoGen1Map);
     expect(row?.places[0]?.slug).toBe("kanto-route-5");
   });
 

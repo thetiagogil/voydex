@@ -116,8 +116,8 @@ describe("RegionMap", () => {
       })),
     );
 
-    /* The Names button is the only one. */
-    expect(markup.match(/<button/g)).toHaveLength(1);
+    /* The Names button is the only one: its icon for a phone, its word past it. */
+    expect(markup.match(/<button/g)).toHaveLength(2);
     expect(markup).toContain("First Town");
     expect(markup).toContain("Far Cave");
   });
@@ -182,6 +182,228 @@ describe("RegionMap", () => {
     expect(markup).toContain(", you are here");
   });
 
+  /* The look every map moves to (#690). */
+  describe("a charted map", () => {
+    const charted: RegionMapData = {
+      ...map,
+      land: [
+        [
+          [0, 0],
+          [9, 0],
+          [9, 9],
+        ],
+      ],
+      look: "charted",
+      places: {
+        ...map.places,
+        city: { at: [5, 8], kind: "town", name: "Far City" },
+        sea: {
+          dots: true,
+          kind: "route",
+          name: "Route 3",
+          roads: [
+            [
+              [5, 8],
+              [8, 8],
+            ],
+          ],
+        },
+        wood: {
+          at: [3, 5],
+          ground: { at: [2.5, 5], size: [1, 1], trees: [[2.4, 5]] },
+          kind: "spot",
+          name: "Wood",
+        },
+      },
+    };
+    const shown: RegionMapPlaceView[] = [
+      { name: "First Town", slug: "town", walked: true },
+      { name: "Far City", slug: "city", walked: false },
+      { name: "Route 1", slug: "route-1", walked: true },
+      { name: "Route 3", slug: "sea", walked: false },
+      { name: "Wood", slug: "wood", walked: false },
+    ];
+    const townBlock = (markup: string, slug: string) =>
+      markup.match(
+        new RegExp(
+          `<span data-map-town="${slug}" class="([^"]*)" style="([^"]*)"`,
+        ),
+      );
+
+    it("draws a town as a block, big for a city, blue once you've been there", () => {
+      const markup = render({ map: charted }, shown);
+      const [, townClasses, townStyle] = townBlock(markup, "town") ?? [];
+      const [, cityClasses, cityStyle] = townBlock(markup, "city") ?? [];
+
+      expect(townClasses).toContain("bg-progress");
+      expect(cityClasses).toContain("bg-map-town");
+      /* A square is a tenth of the sheet: a town is 0.82 of one across, a city 1.36. */
+      expect(townStyle).toContain("width:8.2cqw");
+      expect(cityStyle).toContain("width:13.6cqw");
+    });
+
+    /* A see-through block showed the roads that end under it. */
+    it("keeps a town's block solid while other places are lit", () => {
+      const markup = render(
+        { litSlugs: new Set(["route-1"]), map: charted },
+        shown,
+      );
+      const [, classes] = townBlock(markup, "city") ?? [];
+
+      expect(classes).toContain("grayscale");
+      expect(classes).not.toContain("opacity-55");
+    });
+
+    it("draws a road grey until you walk it, and with no shore band round the land", () => {
+      const markup = render({ map: charted }, shown);
+
+      expect(markup).toContain("stroke-map-road");
+      expect(markup).toContain('data-walked="route-1"');
+      expect(markup).not.toContain("stroke-map-shore");
+      expect(render({ map: { ...charted, look: undefined } }, shown)).toContain(
+        "stroke-map-shore",
+      );
+    });
+
+    it("draws high ground on the land, cut at its shore", () => {
+      const markup = render(
+        {
+          map: {
+            ...charted,
+            uplands: [
+              [
+                [1, 0],
+                [8, 0],
+                [8, 4],
+              ],
+            ],
+          },
+        },
+        shown,
+      );
+      const [, clip] = markup.match(/<g clip-path="url\(#([^)]+)\)">/) ?? [];
+
+      expect(clip).toBeTruthy();
+      expect(markup).toContain(`<clipPath id="${clip}">`);
+      expect(markup.match(/fill-map-upland/g)).toHaveLength(1);
+      expect(render({ map: charted }, shown)).not.toContain("fill-map-upland");
+    });
+
+    it("draws a forest's ground under its dot", () => {
+      const markup = render({ map: charted }, shown);
+
+      expect(markup).toContain('data-map-ground="wood"');
+    });
+
+    /* Viridian Forest's name lay on its trees. */
+    it("stands a name past its place's ground, not on it", () => {
+      const markup = render(
+        {
+          map: {
+            ...charted,
+            places: {
+              ...charted.places,
+              wood: {
+                at: [3, 5],
+                ground: { at: [2.5, 5], size: [1, 1], trees: [] },
+                kind: "spot",
+                label: "left",
+                name: "Wood",
+              },
+            },
+          },
+        },
+        shown,
+      );
+
+      /* The ground runs a square left of the dot: a tenth of the sheet. */
+      expect(markup).toMatch(
+        /style="margin-right:max\(1px, calc\(10cqw - 0\.625rem\)\)"><span[^>]*>Wood/,
+      );
+    });
+
+    it("gives the League a town's block with a crown, and an open road a round end", () => {
+      const markup = render(
+        {
+          map: {
+            ...charted,
+            places: {
+              ...charted.places,
+              league: {
+                at: [1, 8],
+                kind: "town",
+                league: true,
+                name: "High Plateau",
+              },
+              open: {
+                kind: "route",
+                name: "Route 4",
+                roads: [
+                  [
+                    [5, 8],
+                    [5, 9.5],
+                  ],
+                ],
+              },
+            },
+          },
+        },
+        [
+          ...shown,
+          { name: "High Plateau", slug: "league", walked: false },
+          { name: "Route 4", slug: "open", walked: false },
+        ],
+      );
+      const [, , style] = townBlock(markup, "league") ?? [];
+
+      expect(style).toContain("width:8.2cqw");
+      expect(markup).toMatch(
+        /data-map-town="league"[^>]*><svg[^>]*lucide-crown/,
+      );
+      expect(markup.match(/data-map-road-end="open"/g)).toHaveLength(1);
+    });
+
+    it("rings the town you are in, and keeps its name on its side", () => {
+      const markup = render(
+        {
+          here: { label: "you are here", node: <i>you</i>, slug: "city" },
+          map: {
+            ...charted,
+            places: {
+              ...charted.places,
+              city: {
+                at: [5, 8],
+                kind: "town",
+                label: "above",
+                name: "Far City",
+              },
+            },
+          },
+        },
+        shown,
+      );
+      const ring = markup.indexOf('data-map-here="city"');
+
+      expect(ring).toBeGreaterThan(markup.indexOf('data-map-town="city"'));
+      expect(ring).toBeLessThan(markup.indexOf("Far City"));
+      expect(markup.match(/data-map-here/g)).toHaveLength(1);
+      expect(markup).toMatch(/bottom-full[^"]*"><span[^>]*>Far City/);
+    });
+
+    it("stands you small over a place that is no town", () => {
+      const markup = render(
+        {
+          here: { label: "you are here", node: <i>you</i>, slug: "wood" },
+          map: charted,
+        },
+        shown,
+      );
+
+      expect(markup).toContain('data-map-here="wood"');
+      expect(markup).toContain("scale-60");
+    });
+  });
+
   describe("names", () => {
     it("are off at first, and still read to a screen reader", () => {
       const markup = render();
@@ -241,6 +463,35 @@ describe("RegionMap", () => {
       expect(markup).toContain('data-map-town="town"');
       expect(markup).toMatch(/aria-pressed="false"[^>]*>Milestones</);
     });
+  });
+
+  it("gives a short road between two towns a spot of its own to tap", () => {
+    const close: RegionMapData = {
+      ...map,
+      places: {
+        east: { at: [5.9, 5], kind: "town", name: "East" },
+        lane: {
+          kind: "route",
+          name: "Lane",
+          roads: [
+            [
+              [5, 5],
+              [5.9, 5],
+            ],
+          ],
+        },
+        "route-1": map.places["route-1"],
+        town: map.places.town,
+        west: { at: [5, 5], kind: "town", name: "West" },
+      },
+    };
+    const html = render({ map: close }, [
+      { name: "Lane", slug: "lane", walked: false },
+      { name: "Route 1", slug: "route-1", walked: false },
+    ]);
+
+    expect(html).toContain('data-map-road-spot="lane"');
+    expect(html).not.toContain('data-map-road-spot="route-1"');
   });
 
   it("keeps a place with a tip a button", () => {
@@ -320,14 +571,23 @@ describe("RegionMap", () => {
     });
   });
 
-  it("opens what is inside a town from its tags", () => {
+  it("gives Names and the marks an icon button each for a phone's width", () => {
+    const markup = render({ marksName: "Milestones" });
+
+    expect(markup).toMatch(/<button[^>]*aria-label="Names"[^>]*>\s*<svg/);
+    expect(markup).toMatch(/<button[^>]*aria-label="Milestones"[^>]*>\s*<svg/);
+    expect(markup).toContain(">Names</button>");
+    expect(markup).toContain(">Milestones</button>");
+  });
+
+  it("names what is inside a town on a tag under it", () => {
     expect(
       render({}, [
         {
           ...places[0],
-          tags: [{ key: "tower", label: "Old Tower", onSelect: () => {} }],
+          tags: [{ key: "tower", label: "Old Tower" }],
         },
       ]),
-    ).toContain("Old Tower</button>");
+    ).toContain("Old Tower</span>");
   });
 });

@@ -116,8 +116,8 @@ const StoryMapPlaceTip = ({
  * the League's crown at full size, a rival or a boss smaller beside them
  * (a choice or a legendary you may skip is in the list only). Off, a
  * place's tip still names them. A road, a town or a cave opens as it does
- * from the list, and so does a mark. The open town shows what is inside it
- * (its tower, its Safari Zone) as small tags that open too.
+ * from the list, and so does a mark. What is entered through a town (its
+ * tower, its Safari Zone) is not on the map: the open town's detail lists it.
  */
 export const StoryMap = ({
   here,
@@ -156,9 +156,6 @@ export const StoryMap = ({
       : storyMap.slugByPlaceId.get(selectedPlaceId)) ?? null;
 
   const places: RegionMapPlaceView[] = storyMap.places.map((drawn) => {
-    /* What is inside it shows while it is open. */
-    const inner = drawn.slug === selectedSlug ? drawn.inner : [];
-
     return {
       id: getStoryMapPlaceId(drawn.slug),
       marks: drawn.milestones.map((milestone) => {
@@ -185,11 +182,6 @@ export const StoryMap = ({
       }),
       name: drawn.place.name,
       slug: drawn.slug,
-      tags: inner.map(({ entry, place }) => ({
-        key: String(place.id),
-        label: place.name,
-        onSelect: () => onPlaceSelect(place, entry),
-      })),
       tip: (
         <StoryMapPlaceTip
           drawn={drawn}

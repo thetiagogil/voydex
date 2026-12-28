@@ -1,4 +1,4 @@
-import type { MapPoint, RegionMap } from "../types";
+import type { MapPoint, RegionMap, RegionMapDrawing } from "../types";
 import { kantoJohtoCoast, toKantoSquare } from "./kanto-johto-coast";
 
 const pallet: MapPoint = [3.17, 8.24];
@@ -15,13 +15,14 @@ const cinnabar: MapPoint = [3.17, 11.2];
 const indigo: MapPoint = [-0.15, -0.1];
 
 /*
- * Kanto, as Red, Blue, Yellow and the Let's Go games walk it. Towns and
+ * Kanto as the first maps drew it, for the games whose own generation's
+ * Kanto is still to come: the Let's Go games, and the Johto games' Kanto. Towns and
  * routes sit on the squares of the game's own region map, and the coast is
  * traced from it, at its real proportions. Cerulean Cave stands off its
  * road, as it does in the games. The Sevii Islands are not on it, so
  * FireRed and LeafGreen get no map yet.
  */
-export const kantoMap: RegionMap = {
+export const kantoDrawing: RegionMapDrawing = {
   frame: [-1.9, -3.7, 20.4, 14.32],
   hills: [
     [5.4, -1.5, 1],
@@ -323,7 +324,6 @@ export const kantoMap: RegionMap = {
       name: "Indigo Plateau",
     },
   },
-  slug: "kanto",
   trees: [
     [2.2, 2.9],
     [2.1, 3.9],
@@ -337,7 +337,6 @@ export const kantoMap: RegionMap = {
     [15.2, 4.8],
     [1.4, 0.2],
   ],
-  versionGroupSlugs: ["rb", "yellow", "lgpe"],
   waves: [
     [7.1, 5.7],
     [8.6, 7.5],
@@ -351,4 +350,27 @@ export const kantoMap: RegionMap = {
     [-0.9, 13.3],
     [3.9, 13.3],
   ],
+};
+
+/*
+ * Let's Go has a GO Park where the Safari Zone was, and lacks a few rooms
+ * the older games have, so its map draws none of them.
+ */
+const letsGoLacks = [
+  "kanto-celadon-condominiums",
+  "kanto-pewter-museum-of-science",
+  "kanto-safari-zone",
+  "kanto-underground-path-kanto-routes-5-6",
+  "kanto-underground-path-kanto-routes-7-8",
+];
+
+export const kantoLetsGoMap: RegionMap = {
+  ...kantoDrawing,
+  places: Object.fromEntries(
+    Object.entries(kantoDrawing.places).filter(
+      ([slug]) => !letsGoLacks.includes(slug),
+    ),
+  ),
+  slug: "kanto-lets-go",
+  versionGroupSlugs: ["lgpe"],
 };
