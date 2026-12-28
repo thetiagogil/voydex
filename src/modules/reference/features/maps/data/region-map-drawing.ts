@@ -1,4 +1,5 @@
 import type {
+  MapLabelSide,
   MapPoint,
   MapRoad,
   RegionMapDrawing,
@@ -40,17 +41,46 @@ export const mapRoadWidth = 5.5;
 
 /*
  * A town's block on a charted map, in squares across and down: a city is
- * the bigger one.
+ * the bigger one, and so is the League.
  */
 export const mapTownBlocks = {
   city: [1.36, 1.06],
   town: [0.82, 0.68],
 } as const;
 
-export const isMapCity = (name: string) => name.endsWith(" City");
+type MapTown = { league?: true; name: string };
 
-export const getMapTownBlock = (name: string) =>
-  mapTownBlocks[isMapCity(name) ? "city" : "town"];
+export const isMapCity = ({ league, name }: MapTown) =>
+  Boolean(league) || name.endsWith(" City");
+
+export const getMapTownBlock = (town: MapTown) =>
+  mapTownBlocks[isMapCity(town) ? "city" : "town"];
+
+/*
+ * How far a place's ground reaches past its dot on the side its name
+ * stands, in squares, so the name stands clear of the ground and not on it.
+ */
+export const getMapGroundReach = (
+  place: RegionMapDrawnPlace,
+  side: MapLabelSide,
+) => {
+  if (place.kind !== "spot" || !place.ground) {
+    return 0;
+  }
+
+  const { at, size } = place.ground;
+
+  return Math.max(
+    side === "left"
+      ? place.at[0] - (at[0] - size[0] / 2)
+      : side === "right"
+        ? at[0] + size[0] / 2 - place.at[0]
+        : side === "above"
+          ? place.at[1] - (at[1] - size[1] / 2)
+          : at[1] + size[1] / 2 - place.at[1],
+    0,
+  );
+};
 
 /* How round a road turns a corner, in sheet units. */
 const cornerRadius = 18;
@@ -208,6 +238,8 @@ const isStraight = (corner: MapPoint, a: MapPoint, b: MapPoint) =>
 export type MapRoadDrawing = {
   /* Drawn as dots: a tunnel, a way over the water, a cave you walk through. */
   dots: boolean;
+  /* Its ends that reach nothing, on the sheet: each is drawn round on a charted map. */
+  openEnds: readonly (readonly [number, number])[];
   /* The road as an SVG path, on the sheet. */
   path: string;
   /* The place whose road it is. */
@@ -221,11 +253,14 @@ export type MapRoadDrawing = {
  * same corner at a bend, with no town or dot standing there, share its
  * round turn half each. On a charted map a road that ends on the side of
  * another stops at that road's edge, so once walked its blue never runs
- * onto a road you have not walked.
+ * onto a road you have not walked. An end no town, dot or road is at (the
+ * far end of Route 25) is an open end.
  */
 export const getMapRoads = (map: RegionMapDrawing): MapRoadDrawing[] => {
   const ends = new Map<string, { next: MapPoint; road: MapRoad }[]>();
   const stands = new Set<string>();
+  /* Where a town or a dot is drawn. A route's own point has no mark until something happens on it. */
+  const drawn = new Set<string>();
   const roads: {
     dots: boolean;
     road: MapRoad;
@@ -243,6 +278,10 @@ export const getMapRoads = (map: RegionMapDrawing): MapRoadDrawing[] => {
       ...(place.doors ?? []),
     ]) {
       stands.add(pointKey(point));
+
+      if (place.kind !== "route") {
+        drawn.add(pointKey(point));
+      }
     }
 
     for (const road of place.roads ?? []) {
@@ -272,6 +311,22 @@ export const getMapRoads = (map: RegionMapDrawing): MapRoadDrawing[] => {
       : null;
   };
 
+  /* Whether an end lies on another road, at one of its points or along it. */
+  const onRoad = (road: MapRoad, end: MapPoint) =>
+    roads.some(
+      (other) =>
+        other.road !== road &&
+        other.road.slice(1).some((to, index) => {
+          const from = other.road[index];
+
+          return (
+            isStraight(end, from, to) &&
+            (end[0] - from[0]) * (end[0] - to[0]) <= 0 &&
+            (end[1] - from[1]) * (end[1] - to[1]) <= 0
+          );
+        }),
+    );
+
   /* An end that no place stands on and no other road ends on, on the side of another road. */
   const meetsSide = (road: MapRoad, end: MapPoint) => {
     const key = pointKey(end);
@@ -280,19 +335,7 @@ export const getMapRoads = (map: RegionMapDrawing): MapRoadDrawing[] => {
       map.look === "charted" &&
       !stands.has(key) &&
       (ends.get(key) ?? []).length === 1 &&
-      roads.some(
-        (other) =>
-          other.road !== road &&
-          other.road.slice(1).some((to, index) => {
-            const from = other.road[index];
-
-            return (
-              isStraight(end, from, to) &&
-              (end[0] - from[0]) * (end[0] - to[0]) <= 0 &&
-              (end[1] - from[1]) * (end[1] - to[1]) <= 0
-            );
-          }),
-      )
+      onRoad(road, end)
     );
   };
 
@@ -308,6 +351,12 @@ export const getMapRoads = (map: RegionMapDrawing): MapRoadDrawing[] => {
 
     return {
       dots,
+      openEnds:
+        map.look === "charted" && !dots
+          ? [road[0], road[last]]
+              .filter((end) => !drawn.has(pointKey(end)) && !onRoad(road, end))
+              .map((end) => toSheet(map, end))
+          : [],
       path: getRoadPath(points, {
         end: joinAt(road, road[last], road[last - 1]),
         start: joinAt(road, road[0], road[1]),

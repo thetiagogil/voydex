@@ -2,7 +2,8 @@ import type { MapPoint, RegionMap } from "../types";
 import { kantoLand } from "./kanto-land";
 
 const pallet: MapPoint = [8.3, 10.28];
-const viridian: MapPoint = [8.3, 8];
+/* A fifth of a square south of where the land has it, so Route 2 has room for the forest and the cave's mouth. */
+const viridian: MapPoint = [8.3, 8.2];
 const pewter: MapPoint = [8.3, 5];
 const mtMoon: MapPoint = [11.56, 4.52];
 const cerulean: MapPoint = [14.8, 4.8];
@@ -14,7 +15,7 @@ const fuchsia: MapPoint = [12.4, 12];
 const cinnabar: MapPoint = [8.3, 13.5];
 const indigo: MapPoint = [5, 3.92];
 /* The gate west of Viridian City, where Route 22 ends and Route 23 starts. */
-const gate: MapPoint = [5, 8];
+const gate: MapPoint = [5, 8.2];
 /* Where Rock Tunnel opens, under the corner Route 10 turns south on. */
 const rockTunnel: MapPoint = [17.52, 5.12];
 
@@ -88,13 +89,13 @@ export const kantoGen1Map: RegionMap = {
     },
     /* The west half of Route 2: the road runs along its east side. */
     "kanto-viridian-forest": {
-      at: [8.3, 6.96],
+      at: [8.3, 7.14],
       ground: {
-        at: [8.02, 6.96],
+        at: [8.02, 7.14],
         size: [0.9, 0.8],
         trees: [
-          [7.76, 6.84],
-          [7.88, 7.12],
+          [7.76, 7.02],
+          [7.88, 7.3],
         ],
       },
       kind: "spot",
@@ -212,10 +213,10 @@ export const kantoGen1Map: RegionMap = {
     },
     /* It runs under the land from Route 11 to Route 2, south of Pewter City. */
     "kanto-digletts-cave": {
-      at: [15.94, 8.96],
-      doors: [[8.3, 5.78]],
+      at: [16.36, 8.96],
+      doors: [[8.3, 5.96]],
       kind: "spot",
-      label: "above",
+      label: "below",
       name: "Diglett's Cave",
     },
     /* It stops a square short of its corner, which Route 10 takes: the stretch down to Rock Tunnel is too short to tap. */
@@ -410,6 +411,7 @@ export const kantoGen1Map: RegionMap = {
       at: indigo,
       kind: "town",
       label: "above",
+      league: true,
       name: "Indigo Plateau",
     },
   },

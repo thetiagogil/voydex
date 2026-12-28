@@ -48,6 +48,8 @@ export type RegionMapPlace =
       ground?: never;
       kind: "town";
       label?: MapLabelSide;
+      /* The Pokémon League, where the journey ends: a block as big as a city's, with a crown. */
+      league?: true;
       name: string;
       roads?: never;
       tagSide?: never;
@@ -59,6 +61,7 @@ export type RegionMapPlace =
       dots?: true;
       ground?: MapGround;
       kind: "spot";
+      league?: never;
       label?: MapLabelSide;
       name: string;
       roads?: MapRoad[];
@@ -70,6 +73,7 @@ export type RegionMapPlace =
       dots?: true;
       ground?: never;
       kind: "route";
+      league?: never;
       label?: MapLabelSide;
       name: string;
       roads: MapRoad[];
@@ -85,6 +89,7 @@ export type RegionMapPlace =
       dots?: never;
       ground?: never;
       kind: "tunnel";
+      league?: never;
       label?: never;
       name: string;
       roads: MapRoad[];

@@ -9,10 +9,12 @@ import {
   getDrawnMapPlace,
   getJoinedPoint,
   getMapAreaIndex,
+  getMapGroundReach,
   getMapPlaceAnchor,
   getMapReadingWidth,
   getMapRoads,
   getMapSheet,
+  getMapTownBlock,
   getRoadPath,
   getUnjoinedPoint,
   joinMapDrawings,
@@ -400,6 +402,53 @@ describe("getMapRoads", () => {
       ).toMatch(new RegExp(`L${x} ${y}$`));
     });
   });
+
+  /* The far end of Route 25 looked cut where it reached nothing. */
+  describe("a road with an end that reaches nothing", () => {
+    const places: RegionMap["places"] = {
+      town: { at: [1, 5], kind: "town", name: "Town" },
+      /* Its own point has no mark until something happens on it. */
+      open: {
+        at: [9, 5],
+        kind: "route",
+        name: "Route 1",
+        roads: [
+          [
+            [1, 5],
+            [9, 5],
+          ],
+        ],
+      },
+      side: {
+        kind: "route",
+        name: "Route 2",
+        roads: [
+          [
+            [5, 1],
+            [5, 5],
+          ],
+        ],
+      },
+    };
+    const openEnds = (drawing: RegionMap, slug: string) =>
+      getMapRoads(drawing).find((road) => road.slug === slug)?.openEnds;
+
+    it("names that end on a charted map, and not the end at a town", () => {
+      expect(openEnds({ ...map(places), look: "charted" }, "open")).toEqual([
+        toSheet(map({}), [9, 5]),
+      ]);
+    });
+
+    it("names no end that lies on another road", () => {
+      expect(openEnds({ ...map(places), look: "charted" }, "side")).toEqual([
+        toSheet(map({}), [5, 1]),
+      ]);
+    });
+
+    it("names none on any other map, where every road ends round", () => {
+      expect(openEnds(map(places), "open")).toEqual([]);
+    });
+  });
 });
 
 describe("getMapPlaceAnchor", () => {
@@ -442,5 +491,37 @@ describe("getDrawnMapPlace", () => {
   it("finds a drawn place at itself, and nothing for one off the map", () => {
     expect(getDrawnMapPlace(places, "town")?.slug).toBe("town");
     expect(getDrawnMapPlace(places, "elsewhere")).toBeNull();
+  });
+});
+
+describe("getMapTownBlock", () => {
+  it("gives a city and the League the big block, and a town the small one", () => {
+    expect(getMapTownBlock({ name: "Far City" })).toEqual([1.36, 1.06]);
+    expect(getMapTownBlock({ league: true, name: "High Plateau" })).toEqual([
+      1.36, 1.06,
+    ]);
+    expect(getMapTownBlock({ name: "First Town" })).toEqual([0.82, 0.68]);
+  });
+});
+
+describe("getMapGroundReach", () => {
+  const wood = {
+    at: [3, 5],
+    ground: { at: [2.5, 5], size: [1, 2], trees: [] },
+    kind: "spot",
+    name: "Wood",
+  } as const;
+
+  it("says how far a place's ground runs past its dot on each side", () => {
+    expect(getMapGroundReach(wood, "left")).toBe(1);
+    expect(getMapGroundReach(wood, "above")).toBe(1);
+    expect(getMapGroundReach(wood, "below-right")).toBe(1);
+  });
+
+  it("is nothing on a side the ground stops short of, or with no ground", () => {
+    expect(getMapGroundReach(wood, "right")).toBe(0);
+    expect(
+      getMapGroundReach({ at: [3, 5], kind: "spot", name: "Cave" }, "left"),
+    ).toBe(0);
   });
 });

@@ -26,6 +26,7 @@ import {
   getMapAreaIndex,
   getMapPlaceAnchor,
   getMapReadingWidth,
+  getMapGroundReach,
   getMapRoads,
   getMapSheet,
   getMapTownBlock,
@@ -137,6 +138,15 @@ const nameSideClassNames = {
   left: "top-1/2 right-full -translate-y-1/2",
   right: "top-1/2 left-full -translate-y-1/2",
 } as const satisfies Record<MapLabelSide, string>;
+/* The margin that moves a name away from its place, by the side it stands on. */
+const nameMargins = {
+  above: "marginBottom",
+  below: "marginTop",
+  "below-left": "marginTop",
+  "below-right": "marginTop",
+  left: "marginRight",
+  right: "marginLeft",
+} as const satisfies Record<MapLabelSide, string>;
 const nameGapClassNames = {
   dot: {
     above: "-mb-px",
@@ -156,8 +166,12 @@ const nameGapClassNames = {
   },
 } as const satisfies Record<string, Record<MapLabelSide, string>>;
 
-const getTownIcon = (name: string) =>
-  isMapCity(name) ? appIcons.places.city : appIcons.places.town;
+const getTownIcon = (town: { league?: true; name: string }) =>
+  town.league
+    ? appIcons.milestones.champion
+    : isMapCity(town)
+      ? appIcons.places.city
+      : appIcons.places.town;
 
 /* A move of the map you watch, or at once for someone who asked for less motion. */
 const getGlide = (): ScrollBehavior =>
@@ -715,6 +729,17 @@ export const RegionMap = ({
                     ),
                   )
                 : null}
+              {roads.flatMap((road) =>
+                road.openEnds.map(([x, y]) => (
+                  <circle
+                    key={`${road.slug}/${x}/${y}`}
+                    cx={x}
+                    cy={y}
+                    r={(roadWidth + 5) / 2}
+                    className="fill-surface"
+                  />
+                )),
+              )}
               {roads.map((road) =>
                 road.dots ? null : (
                   <path
@@ -728,6 +753,27 @@ export const RegionMap = ({
                     strokeLinecap={charted ? "butt" : "round"}
                   />
                 ),
+              )}
+              {/* An end that reaches nothing is round, so the road reads as finished there and not cut. */}
+              {roads.flatMap((road) =>
+                road.openEnds.map(([x, y]) => (
+                  <circle
+                    key={`${road.slug}/${x}/${y}`}
+                    data-map-road-end={road.slug}
+                    cx={x}
+                    cy={y}
+                    r={
+                      (roadState(road.slug).walked
+                        ? roadWidth + 1.5
+                        : roadWidth) / 2
+                    }
+                    className={
+                      roadState(road.slug).walked
+                        ? "fill-progress"
+                        : "fill-map-road"
+                    }
+                  />
+                )),
               )}
               {roads.map((road) =>
                 !road.dots && roadState(road.slug).walked ? (
@@ -870,10 +916,8 @@ export const RegionMap = ({
             const isHere = hereAt?.slug === view.slug;
             /* A charted map's town: a block as big as its squares, its corners as round. */
             const block =
-              charted && place.kind === "town"
-                ? getMapTownBlock(place.name)
-                : null;
-            const blockCorner = squares(isMapCity(place.name) ? 0.31 : 0.22);
+              charted && place.kind === "town" ? getMapTownBlock(place) : null;
+            const blockCorner = squares(isMapCity(place) ? 0.31 : 0.22);
             /*
              * Where its name stands from its dot or pill. You stand over the
              * place you are at, so its name goes under it. On a town's
@@ -887,6 +931,14 @@ export const RegionMap = ({
               nameSideClassNames[side],
               nameGapClassNames[isDotButton ? "dot" : "mark"][side],
             );
+            /* A name stands past its place's ground, not on it: the ground's reach, less the half of its button. */
+            const groundReach = getMapGroundReach(place, side);
+            const nameStyle = groundReach
+              ? {
+                  [nameMargins[side]]:
+                    `max(1px, calc(${squares(groundReach)} - 0.625rem))`,
+                }
+              : undefined;
             const { box, stretches } = isRoad
               ? getRoadBoxes(map, place.roads)
               : { box: null, stretches: [] };
@@ -960,7 +1012,7 @@ export const RegionMap = ({
                 }}
               >
                 <AppIcon
-                  icon={getTownIcon(place.name)}
+                  icon={getTownIcon(place)}
                   className={cn("transition-opacity", pale && "opacity-55")}
                   style={{
                     height: squares(block[1] * 0.5),
@@ -1006,7 +1058,7 @@ export const RegionMap = ({
                   selected && "outline-action outline-[3px] outline-offset-2",
                 )}
               >
-                <AppIcon icon={getTownIcon(place.name)} size="sm" />
+                <AppIcon icon={getTownIcon(place)} size="sm" />
                 {glow}
               </span>
             ) : (
@@ -1154,7 +1206,12 @@ export const RegionMap = ({
                     ) : view.plain ? (
                       <span className="relative grid place-items-center">
                         {dot}
-                        <span className={cn("absolute", nameSide)}>{name}</span>
+                        <span
+                          className={cn("absolute", nameSide)}
+                          style={nameStyle}
+                        >
+                          {name}
+                        </span>
                       </span>
                     ) : (
                       <button
@@ -1180,7 +1237,10 @@ export const RegionMap = ({
                         {marks.length ? (
                           name
                         ) : (
-                          <span className={cn("absolute", nameSide)}>
+                          <span
+                            className={cn("absolute", nameSide)}
+                            style={nameStyle}
+                          >
                             {name}
                           </span>
                         )}

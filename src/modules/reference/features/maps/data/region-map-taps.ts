@@ -143,7 +143,7 @@ export const getRoadTapRoom = (
       const dot = dotHalf[place.kind] * pixel;
       const [halfAcross, halfDown] =
         place.kind === "town" && map.look === "charted"
-          ? halfOf(getMapTownBlock(place.name))
+          ? halfOf(getMapTownBlock(place))
           : [dot, dot];
 
       places.push({ at: toSheet(map, place.at), halfAcross, halfDown });

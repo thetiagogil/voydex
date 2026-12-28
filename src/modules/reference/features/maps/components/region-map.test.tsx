@@ -271,6 +271,74 @@ describe("RegionMap", () => {
       expect(markup).toContain('data-map-ground="wood"');
     });
 
+    /* Viridian Forest's name lay on its trees. */
+    it("stands a name past its place's ground, not on it", () => {
+      const markup = render(
+        {
+          map: {
+            ...charted,
+            places: {
+              ...charted.places,
+              wood: {
+                at: [3, 5],
+                ground: { at: [2.5, 5], size: [1, 1], trees: [] },
+                kind: "spot",
+                label: "left",
+                name: "Wood",
+              },
+            },
+          },
+        },
+        shown,
+      );
+
+      /* The ground runs a square left of the dot: a tenth of the sheet. */
+      expect(markup).toMatch(
+        /style="margin-right:max\(1px, calc\(10cqw - 0\.625rem\)\)"><span[^>]*>Wood/,
+      );
+    });
+
+    it("gives the League a city's block with a crown, and an open road a round end", () => {
+      const markup = render(
+        {
+          map: {
+            ...charted,
+            places: {
+              ...charted.places,
+              league: {
+                at: [1, 8],
+                kind: "town",
+                league: true,
+                name: "High Plateau",
+              },
+              open: {
+                kind: "route",
+                name: "Route 4",
+                roads: [
+                  [
+                    [5, 8],
+                    [5, 9.5],
+                  ],
+                ],
+              },
+            },
+          },
+        },
+        [
+          ...shown,
+          { name: "High Plateau", slug: "league", walked: false },
+          { name: "Route 4", slug: "open", walked: false },
+        ],
+      );
+      const [, , style] = townBlock(markup, "league") ?? [];
+
+      expect(style).toContain("width:13.6cqw");
+      expect(markup).toMatch(
+        /data-map-town="league"[^>]*><svg[^>]*lucide-crown/,
+      );
+      expect(markup.match(/data-map-road-end="open"/g)).toHaveLength(1);
+    });
+
     it("rings the town you are in, and keeps its name on its side", () => {
       const markup = render(
         {

@@ -544,7 +544,7 @@ describe("regionMaps", () => {
         }
 
         const [across, down] =
-          place.kind === "town" ? getMapTownBlock(place.name) : [0.5, 0.5];
+          place.kind === "town" ? getMapTownBlock(place) : [0.5, 0.5];
 
         return [place.at, ...(place.doors ?? [])].map((at, index) => ({
           across: index ? 0.5 : across,
