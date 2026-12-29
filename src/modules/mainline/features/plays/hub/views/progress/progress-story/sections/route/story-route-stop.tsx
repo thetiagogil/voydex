@@ -32,6 +32,7 @@ const selectedRing =
  */
 export const StoryRouteStop = ({
   id,
+  later = false,
   memento,
   opensSheet,
   marker,
@@ -46,6 +47,11 @@ export const StoryRouteStop = ({
   tint,
 }: {
   id: string;
+  /*
+   * Past your next objective: its marker greys and fades until you point at
+   * it, focus it or open it, so what you can do now stands out.
+   */
+  later?: boolean;
   marker: ReactNode;
   /* What you got there, under a recorded stop: the choice, the team then. */
   memento?: ReactNode;
@@ -91,6 +97,9 @@ export const StoryRouteStop = ({
           "grid place-items-center rounded-full transition-[box-shadow,scale] duration-150",
           /* Not yet recorded: the place's light hover, its marker grows a little. */
           !tint && "group-hover:scale-105",
+          later &&
+            !selected &&
+            "opacity-55 grayscale transition-[box-shadow,scale,opacity,filter] group-hover:opacity-100 group-hover:grayscale-0 group-focus-visible:opacity-100 group-focus-visible:grayscale-0",
           selected && selectedRing,
         )}
       >

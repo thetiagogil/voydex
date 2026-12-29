@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 
 import { tourTarget } from "@/config/tour";
 import { PlayViewTool } from "@/modules/mainline/features/plays/hub/shell/phone/play-view-switch";
@@ -34,11 +34,6 @@ type StoryPageHeadProps = {
    * phone has it in its Story options, so the map gets the line.
    */
   view?: { onChange: (view: StoryView) => void; value: StoryView } | null;
-  /*
-   * The stamp card, beside the switch from 1024px up. The line never wraps
-   * there: a long row of stamps scrolls inside its card instead.
-   */
-  stamps?: ReactNode;
 };
 
 /*
@@ -210,7 +205,6 @@ export const StoryPageHead = (props: StoryPageHeadProps) => {
       }
       action={
         <div className="flex min-w-0 flex-wrap items-center gap-6 sm:ml-auto lg:flex-nowrap">
-          {props.stamps}
           {props.view ? (
             <StoryViewSwitch
               className="shrink-0"

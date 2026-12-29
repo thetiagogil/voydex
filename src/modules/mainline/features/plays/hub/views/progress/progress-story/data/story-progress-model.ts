@@ -26,7 +26,6 @@ import type {
   StoryScope,
   StorySection,
 } from "../types";
-import { buildStoryStamps } from "./story-stamps";
 
 type UnknownRecord = Record<string, unknown>;
 
@@ -480,7 +479,6 @@ export const buildStoryProgressModel = ({
           place: toPlace(step.location_id, step.location_name),
         })),
       sections: [section],
-      stamps: null,
       totalCount: section.totalCount,
     });
   }
@@ -500,7 +498,6 @@ export const buildStoryProgressModel = ({
     scope.nextMilestone = findNextMilestone(
       scope.sections.flatMap((section) => section.milestones),
     );
-    scope.stamps = buildStoryStamps(scope.sections);
   }
 
   return {

@@ -68,7 +68,6 @@ import {
 import { useStoryView } from "./sections/map/use-story-view";
 import { StoryRoadmap } from "./sections/route/story-roadmap";
 import { getStoryRouteStopId } from "./sections/route/story-route-stop";
-import { StoryStampCardSection } from "./sections/stamps/story-stamp-card-section";
 import type {
   MainlinePlayProgressStoryData,
   StoryMilestone,
@@ -111,7 +110,7 @@ const getChapterName = (scope: StoryScope, milestone: StoryMilestone | null) =>
     ?.name ?? null;
 
 /*
- * Story: the stamp card, then one scope's milestones as one route down the
+ * Story: one scope's milestones as one route down the
  * page, the places on the way between them, chapters as signs on it and side
  * content where it sits. A stop or place opens in the detail beside the
  * route from 1024px (your next objective until you pick another), or in a
@@ -422,15 +421,6 @@ export const MainlinePlayProgressStory = ({
     setIsDetailSheetOpen(usesDetailSheet);
   };
 
-  /* A stamp opens its milestone, as its stop does. */
-  const openStampMilestone = (milestoneId: number) => {
-    const milestone = findMilestone(milestoneId);
-
-    if (milestone) {
-      selectMilestone(milestone);
-    }
-  };
-
   const endRecordingReward = () => {
     setWaitingMilestoneIds([]);
     setRowStampOrder(noStamps);
@@ -658,30 +648,12 @@ export const MainlinePlayProgressStory = ({
         scopes={model.scopes}
         showsPlaces={showsPlaces}
         view={storyMap ? { onChange: selectView, value: view } : null}
-        stamps={
-          activeScope.stamps && !isPhone ? (
-            <StoryStampCardSection
-              className="max-lg:hidden"
-              onStampSelect={openStampMilestone}
-              stamps={activeScope.stamps}
-            />
-          ) : null
-        }
       />
-
-      {/* Below 1024px the head has no room beside its switch, so the stamps take their own line. */}
-      {activeScope.stamps ? (
-        <StoryStampCardSection
-          className="lg:hidden"
-          onStampSelect={openStampMilestone}
-          stamps={activeScope.stamps}
-        />
-      ) : null}
 
       <ListWithPanel
         list={
           onMap ? (
-            <div className="grid min-w-0 grid-cols-1 gap-3 [--region-map-height:clamp(14rem,calc(100svh-24.75rem),32rem)] md:[--region-map-height:clamp(24rem,calc(100svh-39rem),60rem)]">
+            <div className="grid min-w-0 grid-cols-1 gap-3 [--region-map-height:clamp(14rem,calc(100svh-21rem),32rem)] md:[--region-map-height:clamp(24rem,calc(100svh-35.5rem),60rem)] lg:[--region-map-height:clamp(24rem,calc(100svh-39rem),60rem)]">
               <StoryMap
                 here={
                   partner ? (

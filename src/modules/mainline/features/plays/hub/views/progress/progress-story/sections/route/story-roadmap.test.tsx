@@ -203,6 +203,29 @@ describe("StoryRoadmap with stops behind you", () => {
     expect(markup).toContain("3 of 4");
   });
 
+  it("steps back what comes after your next objective, until it is opened", () => {
+    const ahead = buildScope([
+      milestone({}),
+      { ...thunderAhead, sort_order: 2 },
+      milestone({
+        completed_at: null,
+        is_completed: false,
+        milestone_id: 5,
+        milestone_name: "Rainbow Badge",
+        sort_order: 3,
+      }),
+    ]);
+    const markup = render([], null, { stamped: [], storyScope: ahead });
+
+    /* The next one stands at full strength; the one after it greys. */
+    expect(stop(markup, "Thunder Badge")).not.toContain("grayscale");
+    expect(stop(markup, "Rainbow Badge")).toContain("grayscale");
+    /* Open, it comes forward. */
+    expect(
+      stop(render([], 5, { stamped: [], storyScope: ahead }), "Rainbow Badge"),
+    ).not.toContain("grayscale");
+  });
+
   it("leaves a chapter with nothing recorded as it is", () => {
     const fresh = buildScope([{ ...thunderAhead, sort_order: 1 }]);
     const markup = render([], null, { stamped: [], storyScope: fresh });

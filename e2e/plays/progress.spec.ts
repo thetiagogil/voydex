@@ -96,7 +96,12 @@ test.describe("Progress", () => {
     });
     await expect(page.getByText("1 of 19 milestones")).toBeVisible();
 
-    /* Boulder Badge's stop (its stamp's name goes on with a comma), with Receive Pokédex still open. */
+    /* The badges are in the list and on the map: Story has no stamp card of its own. */
+    await expect(page.getByRole("region", { name: /^Stamp card/ })).toHaveCount(
+      0,
+    );
+
+    /* Boulder Badge's stop, with Receive Pokédex still open. */
     await page.getByRole("button", { name: /^Boulder Badge(?!,)/ }).click();
     await expect(
       page.getByText("Recording it also records the one before it."),
@@ -262,49 +267,6 @@ test.describe("Progress", () => {
     await roll.click();
     await expect(roll).toHaveAttribute("aria-expanded", "false");
     await expect(rolledUp).not.toHaveCount(0);
-  });
-
-  test("keeps the stamp card a small row beside the Story's head", async ({
-    page,
-  }) => {
-    /* Red's nine stamps at 1280, and Ultra Sun's thirteen at 1024, where they scroll. */
-    const ultraSunId = await startPlay(page, {
-      game: "Pokémon Ultra Sun, 2017",
-      name: uniquePlayName("Stamp row"),
-      partner: null,
-    });
-
-    for (const [id, width] of [
-      [playId, 1280],
-      [ultraSunId, 1024],
-    ] as const) {
-      await page.setViewportSize({ width, height: 900 });
-      await page.goto(`/app/plays/play/progress/story?id=${id}`, {
-        waitUntil: "networkidle",
-      });
-      const stamps = page.getByRole("region", { name: /^Stamp card/ });
-      const head = page.getByRole("heading", { exact: true, name: "Story" });
-
-      await expect(stamps).toBeVisible();
-      const stampsBox = await stamps.boundingBox();
-      const headBox = await head.boundingBox();
-      if (!stampsBox || !headBox) throw new Error("No stamp card or head.");
-
-      /* One small line, after the title on the same line, not a band of its own. */
-      expect(stampsBox.height).toBeLessThanOrEqual(64);
-      expect(stampsBox.x).toBeGreaterThan(headBox.x + headBox.width);
-      expect(stampsBox.y).toBeLessThan(headBox.y + headBox.height);
-      expect(stampsBox.y + stampsBox.height).toBeGreaterThan(headBox.y);
-    }
-  });
-
-  test("opens a milestone from its stamp", async ({ page }) => {
-    /* Wait for the page to finish loading, so the first tap is heard. */
-    await page.goto(`/app/plays/play/progress/story?id=${playId}`, {
-      waitUntil: "networkidle",
-    });
-    await page.getByRole("button", { name: /^Thunder Badge.*Open it/ }).click();
-    await expect(storyDetail(page, "Thunder Badge")).toBeVisible();
   });
 
   test("shows the places on the way, with their battles and Pokémon", async ({

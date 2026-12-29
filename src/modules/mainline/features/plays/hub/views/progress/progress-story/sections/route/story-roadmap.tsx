@@ -193,7 +193,7 @@ export const StoryRoadmap = ({
     return handovers.gifts + handovers.trades + getPlaceBattleCount(item) > 0;
   };
 
-  const renderEntry = (item: StoryRouteItem) => {
+  const renderEntry = (item: StoryRouteItem, later = false) => {
     if (item.kind === "place") {
       const handovers = getHandovers(item);
 
@@ -229,6 +229,7 @@ export const StoryRoadmap = ({
     return (
       <StoryRouteStop
         id={getStoryRouteStopId(milestone.id)}
+        later={later && state === "todo"}
         memento={
           state === "done" ? (
             <StoryMilestoneMemento milestone={milestone} />
@@ -321,6 +322,16 @@ export const StoryRoadmap = ({
       (entry) =>
         showPlaces || entry.kind === "stop" || hasSomethingThere(entry),
     );
+    /* Where your next objective stands in this chapter: what comes after it steps back. */
+    const nextIndex = entries.findIndex(
+      (entry) =>
+        entry.kind === "stop" && entry.milestone.id === nextMilestoneId,
+    );
+    const laterKeys = new Set(
+      nextIndex < 0
+        ? []
+        : entries.slice(nextIndex + 1).map((entry) => entry.key),
+    );
     const rolled = getStoryRouteRoll(entries, arrival.doneKeys);
     const rolledStops = rolled
       ? entries
@@ -372,7 +383,7 @@ export const StoryRoadmap = ({
         }
       : null;
 
-    /* A stop opened from elsewhere (a stamp) unrolls the rows it is under. */
+    /* A stop opened from elsewhere (the map, a link) unrolls the rows it is under. */
     if (
       roll &&
       !roll.open &&
@@ -399,7 +410,7 @@ export const StoryRoadmap = ({
             isTravelled={(item, next) =>
               isStoryRouteEntryDone(item) && isStoryRouteEntryDone(next)
             }
-            renderStop={renderEntry}
+            renderStop={(item) => renderEntry(item, laterKeys.has(item.key))}
             roll={roll}
           />
         ) : null}

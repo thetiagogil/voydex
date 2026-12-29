@@ -314,29 +314,6 @@ test.describe("Rows that scroll sideways", () => {
     }
   });
 
-  test("drop the fade while the row itself has the keyboard, so its ring shows whole @phone", async ({
-    page,
-  }) => {
-    await page.setViewportSize({ width: 360, height: 800 });
-    const playId = await startPlay(page, {
-      game: "Pokémon Scarlet, 2022",
-      name: uniquePlayName("Stamp row"),
-      partner: null,
-    });
-
-    await page.goto(`/app/plays/play/progress/story?id=${playId}`, {
-      waitUntil: "networkidle",
-    });
-    const stamps = page.getByRole("list", { name: "Stamps" });
-
-    await expect(stamps).toHaveAttribute("data-fade-end", "");
-    await stamps.focus();
-    await expect(stamps).toBeFocused();
-    expect(
-      await stamps.evaluate((element) => getComputedStyle(element).maskImage),
-    ).toBe("none");
-  });
-
   test("fade a battle's team where it swipes on a phone @phone", async ({
     page,
   }) => {

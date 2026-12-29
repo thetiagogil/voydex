@@ -232,9 +232,19 @@ export const StoryRoute = <TItem,>({
           <line x1="0" y1="0" x2="0" y2="100%" {...stub} />
         </svg>
         {roll.open ? (
-          /* Unrolled, they stand under it themselves: it is a dot on the line, as a place you passed. */
+          /*
+           * Unrolled, they stand under it themselves: it is the arrow that
+           * rolls them back, in a ring on the line, so it is never taken for
+           * a place or a milestone.
+           */
           <span className="grid min-h-10 w-14 shrink-0 place-items-center max-md:min-h-11">
-            <span className="bg-progress size-3.5 rounded-full transition-[scale] duration-150 group-hover:scale-125" />
+            <span className="bg-surface text-progress inset-ring-progress grid size-6 place-items-center rounded-full inset-ring-2 transition-[scale] duration-150 group-hover:scale-110">
+              <AppIcon
+                icon={appIcons.actions.expand}
+                size="sm"
+                className="rotate-180"
+              />
+            </span>
           </span>
         ) : (
           /* A light hover, as a stop's: the stack grows a little. */
@@ -252,14 +262,13 @@ export const StoryRoute = <TItem,>({
             )}
           >
             {roll.label}
-            <AppIcon
-              icon={appIcons.actions.expand}
-              size="sm"
-              className={cn(
-                "text-ink-3 transition-transform duration-200",
-                roll.open && "rotate-180",
-              )}
-            />
+            {roll.open ? null : (
+              <AppIcon
+                icon={appIcons.actions.expand}
+                size="sm"
+                className="text-ink-3"
+              />
+            )}
           </span>
           {roll.open ? null : (
             <span className="text-ink-3 copy-meta truncate leading-tight">

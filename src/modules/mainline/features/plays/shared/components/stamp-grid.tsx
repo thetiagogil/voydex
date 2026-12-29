@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 
 import {
   BadgeStamp,
@@ -13,7 +13,6 @@ import {
 import { getMilestoneIcon } from "@/modules/mainline/features/plays/shared/utils/milestone-icon";
 import { formatPlayMoment } from "@/modules/mainline/features/plays/shared/utils/play-moment-date";
 import { useViewerClock } from "@/modules/mainline/features/plays/shared/client/use-viewer-clock";
-import { useScrollFade } from "@/shared/hooks/use-scroll-fade";
 import { cn } from "@/shared/utils/cn";
 
 /*
@@ -87,11 +86,9 @@ export const getBadgeStampState = (stamp: PlayStamp): BadgeStampState => {
  * A Play's stamps as a badge case: small stamps tilted like stamps, with no
  * words under them (each still says its name to a pointer, the keyboard
  * and a screen reader), so a game with seventeen fits where another has
- * eight. Story's stamp card and Overview's both use it. Each stamp opens its
- * milestone: it lifts under the pointer and pops when picked.
- * In Story recording never moves it: the row you see in the list slaps
- * instead. Overview has no such row, so there the stamp recorded a moment
- * ago slaps down in the grid (`slapMilestoneId`). A client part so the day
+ * eight. Overview's stamp card uses it. Each stamp opens its
+ * milestone: it lifts under the pointer and pops when picked. The stamp
+ * recorded a moment ago slaps down in the grid (`slapMilestoneId`). A client part so the day
  * each was earned reads in the viewer's time zone.
  */
 export const StampGrid = ({
@@ -100,49 +97,30 @@ export const StampGrid = ({
   label: listLabel,
   onSlapEnd,
   onStampSelect,
-  scrollLabel,
   slapMilestoneId = null,
   stamps,
 }: {
   /* The grid's columns and gaps. */
   className?: string;
-  /* Names the list where it doesn't scroll. */
+  /* Names the list. */
   label?: string;
   /* Recorded a moment ago: shown earned before the page reads it again. */
   earnedMilestoneId?: number | null;
   /* Called once the slap has played. */
   onSlapEnd?: () => void;
   /*
-   * Opens a stamp's milestone, such as Story's row and panel. `stamp` is
+   * Opens a stamp's milestone. `stamp` is
    * the stamp's button, for a sheet to hand focus back to.
    */
   onStampSelect: (milestoneId: number, stamp: HTMLElement) => void;
-  /*
-   * Names a row that scrolls sideways (phones), which can then take focus
-   * so the keyboard can scroll it. Its ends fade while there is more that
-   * way.
-   */
-  scrollLabel?: string;
   /* The stamp that slaps down now. */
   slapMilestoneId?: number | null;
   stamps: PlayStamp[];
 }) => {
   const clock = useViewerClock();
-  const listRef = useRef<HTMLUListElement>(null);
-
-  useScrollFade(listRef, { enabled: scrollLabel !== undefined });
 
   return (
-    <ul
-      ref={listRef}
-      aria-label={scrollLabel ?? listLabel}
-      tabIndex={scrollLabel ? 0 : undefined}
-      className={cn(
-        "grid",
-        scrollLabel && "focus-ring-inset scroll-fade",
-        className,
-      )}
-    >
+    <ul aria-label={listLabel} className={cn("grid", className)}>
       {stamps.map((saved, index) => {
         const stamp =
           saved.milestoneId === earnedMilestoneId

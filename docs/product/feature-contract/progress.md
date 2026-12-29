@@ -32,9 +32,8 @@ recorded`, not zero.
 
 Story progression is game/version-group-specific milestone tracking.
 
-Story opens inside the Progress context as one route, read as a roadmap: the
-stamp card (a small row of stamps beside the Story's count from 1024px, on a
-line of its own below), then every milestone of the open journey as a stop down one
+Story opens inside the Progress context as one route, read as a roadmap:
+every milestone of the open journey as a stop down one
 line that runs through the chapters in order (each chapter a sign on the
 line), with chapters played in any order (Scarlet / Violet's three paths) as
 bands the line turns into. Where Voydex has a game's roadmap (its
@@ -157,8 +156,8 @@ Silver at Cherrygrove, Ho-Oh at the Bell Tower), shows on that visit of the
 place and no other, and counts toward the next required beat (past the last
 one, the next beat of any kind, as Tapu Koko after the League). A battle step
 that doesn't follow its place is a place on the route of its own (Petrel at
-the Radio Tower, before Silver in the Underground). The stamp card and badge
-case keep the game's badge order even where the walkthrough reaches the gyms
+the Radio Tower, before Silver in the Underground). Overview's badge
+case keeps the game's badge order even where the walkthrough reaches the gyms
 in another. A beat with no fight of its own never carries later battles, a
 rematch is never a Story battle, and a character fought twice before one beat
 is one opponent with a battle each time.
@@ -185,13 +184,15 @@ legendaries stay out, unless a re-release hands them out in normal play
 (FireRed / LeafGreen's island tickets on Switch, Crystal's GS Ball on 3DS); the
 seed header says so.
 
-Story's stamp card, like Overview's badge case, stamps every Gym badge in its
+Overview's badge case stamps every Gym badge in its
 type and then the League in gold. Alola has no Gyms, so Sun / Moon (7 trials,
 4 Grand Trials) and Ultra Sun / Ultra Moon (8 and 4) stamp each island trial
 and Grand Trial with its Z-Crystal's picture on its type's wash, as a gym's
 stamp wears its badge, a Grand Trial with a gold ring. Stamps carry no
 words under them; each names itself to a pointer and a screen reader. A trial that hands out no Z-Crystal (Ilima's
 bonus trial) gets no stamp. Recording one stamps it as it does a badge.
+Story has no stamp card of its own: its badges are the stops of its list and
+the blocks of its map.
 
 A stop shows completion state, identity and one quiet line (the date it was
 recorded, Next objective, Locked or Optional). The sheet owns the
