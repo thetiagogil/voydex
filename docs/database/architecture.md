@@ -245,7 +245,7 @@ added: true, reason }`). Every release ships the whole list in
   have. A new device starts with every entry of the release it installs.
   Most devices have no rows on a changed ID, and then only the list is
   recorded.
-- A backup (file format 3) carries how many entries its rows had. Restoring
+- A backup (file format 4) carries how many entries its rows had. Restoring
   one, or merging the account's backup, brings it up to date first; one
   from newer game data waits until the device takes that release. Older
   backups had none, since the list was empty until this existed.
@@ -379,7 +379,11 @@ schema change freely; the first `--release` is run at launch.
   need none, and neither does a new ID a shipped milestone moved to.
 - **Schema check:** a device schema that changed since the last release
   needs a new device update in `database/device-updates/` (a `.sql` file,
-  run in name order), and a shipped device update is never removed.
+  run in name order), and a shipped device update is never removed. An
+  update that moves or renumbers saved data changes only the device's own
+  rows: the same change needs a new backup format with its upgrade step
+  (`backup-file.ts`), and an ID changes entry for each new number, so
+  backups saved before it still open.
 
 ## Schema Responsibilities
 

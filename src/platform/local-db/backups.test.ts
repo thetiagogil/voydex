@@ -11,6 +11,8 @@ import {
   recordBackup,
   restoreBackup,
 } from "@/platform/local-db/backups";
+import { followIdChanges } from "@/platform/local-db/game-data-swap";
+import type { IdChange } from "@/platform/local-db/id-changes";
 import { currentPageReadRevision } from "@/platform/local-db/page-reads";
 import {
   addTestAddedMilestone,
@@ -267,6 +269,82 @@ describe("backups on the device", () => {
     } finally {
       await other.close();
     }
+  });
+
+  it("opens a backup from before Story choices got written IDs, settings and all", async () => {
+    await addTestMilestones(db);
+    /* Red's real partner choice, and the real list as a release ships it. */
+    await db.exec(`
+      SET session_replication_role = replica;
+      INSERT INTO tracking.mainline_milestones (id, version_group_id, category_id, milestone_type_id, snapshot_policy_id, slug, name, sort_order)
+        VALUES (10001, 1, 1, 2, 1, 'choose-starter', 'Choose Starter', 10);
+      INSERT INTO tracking.mainline_milestone_decision_options (id, milestone_id, slug, label, sort_order)
+        VALUES (1000101, 10001, 'bulbasaur', 'Bulbasaur', 1),
+          (1000102, 10001, 'charmander', 'Charmander', 2);
+      SET session_replication_role = origin;
+    `);
+    await addUserData(db);
+
+    const { backup } = await makeBackupFile(db);
+    const list = JSON.parse(
+      readFileSync("database/game-data/id-changes.json", "utf8"),
+    ) as IdChange[];
+    /* How a device on the release before device update 0018 saved it. */
+    const older = {
+      ...backup,
+      /* The same setting twice: from the old file, then changed since. */
+      changes: [
+        ["gameplay.mainline_play_settings", "2026-12-20T10:00:00Z"],
+        ["gameplay.mainline_plays", "2026-12-26T10:00:00Z"],
+      ].map(([table, changedAt]) => ({
+        baseChangedAt: null,
+        changedAt,
+        column: "story_tracking_enabled",
+        deleted: false,
+        key: JSON.stringify([playId]),
+        table,
+      })),
+      format: 3,
+      idChanges: 127,
+      tables: {
+        ...backup.tables,
+        "gameplay.mainline_play_milestone_decisions": [
+          {
+            created_at: "2026-12-01T10:00:00Z",
+            decision_option_id: 2,
+            milestone_id: 10001,
+            play_id: playId,
+            updated_at: "2026-12-01T10:00:00Z",
+          },
+        ],
+        "gameplay.mainline_play_settings": [
+          { play_id: playId, story_tracking_enabled: false },
+        ],
+      },
+    };
+
+    await db.transaction((tx) => followIdChanges(tx, list));
+    await restoreBackup(
+      db,
+      await readBackupFile(new TextEncoder().encode(JSON.stringify(older))),
+      { ensureGame: async () => undefined },
+    );
+
+    await expect(
+      db.query(
+        `SELECT decision_option_id, story_tracking_enabled, pokedex_mode
+         FROM gameplay.mainline_play_milestone_decisions
+         JOIN gameplay.mainline_plays ON mainline_plays.id = play_id`,
+      ),
+    ).resolves.toMatchObject({
+      rows: [
+        {
+          decision_option_id: 1000102,
+          pokedex_mode: "caught_and_seen",
+          story_tracking_enabled: false,
+        },
+      ],
+    });
   });
 
   it("ticks a milestone added since an old backup in a Play already past it", async () => {
