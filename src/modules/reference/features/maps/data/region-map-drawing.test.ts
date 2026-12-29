@@ -17,14 +17,15 @@ import {
   getMapTownBlock,
   getRoadDots,
   getRoadPath,
-  mapRoadTurns,
   getUnjoinedPoint,
   joinMapDrawings,
+  mapRoadTurns,
   mapRoadWidth,
   mapSheet,
   toSheet,
   toSheetShare,
 } from "./region-map-drawing";
+import { regionMaps } from "./region-maps";
 
 /* A map ten squares wide and ten tall, so a square is a tenth of the sheet. */
 const map = (places: RegionMap["places"]): RegionMap => ({
@@ -127,7 +128,7 @@ describe("getMapReadingWidth", () => {
 
   /* Its towns are blocks, so the roads between them need wider squares to be tapped. */
   it("keeps a charted map's squares wider", () => {
-    expect(getMapReadingWidth(kantoGen1Map)).toBe(752);
+    expect(getMapReadingWidth(kantoGen1Map)).toBe(774);
   });
 });
 
@@ -206,17 +207,17 @@ describe("getRoadPath", () => {
     ).toBe("M0 0L100 0L100 100");
   });
 
-  it("takes a sharp road one short step round a bend it shares, to draw the corner", () => {
+  it("draws a sharp road straight from point to point", () => {
     expect(
       getRoadPath(
         [
           [0, 0],
           [100, 0],
         ],
-        { end: [100, 100], start: [0, -100] },
+        {},
         mapRoadTurns.charted,
       ),
-    ).toBe("M0 -0.2L0 0L100 0L100 0.2");
+    ).toBe("M0 0L100 0");
   });
 
   it("puts a dot on a dotted road's corner, and even steps on both sides of it", () => {
@@ -389,9 +390,10 @@ describe("getMapRoads", () => {
     ).toEqual([{ slug: "tunnel", tunnel: true }]);
   });
 
-  it("places each dot of a charted map's dotted roads, so two that meet at a corner share its dot", () => {
+  it("places each dot of a charted map's dotted roads, and a corner's dot in the road whose ground it is", () => {
     const places: RegionMap["places"] = {
       down: {
+        corners: [[1, 5]],
         dots: true,
         kind: "route",
         name: "Route 1",
@@ -430,7 +432,7 @@ describe("getMapRoads", () => {
     const corner = `M${toSheet(charted, [1, 5]).join(" ")}h0.1`;
 
     expect(dotsOf("down")?.endsWith(corner)).toBe(true);
-    expect(dotsOf("west")?.startsWith(corner)).toBe(true);
+    expect(dotsOf("west")).not.toContain(corner);
     expect(dotsOf("land")).toBeNull();
     expect(getMapRoads(map(places)).map((road) => road.dotsPath)).toEqual([
       null,
@@ -557,6 +559,18 @@ describe("getMapRoads", () => {
       ]);
     });
 
+    it("gives the end that meets something, and the way it points", () => {
+      const charted: RegionMap = { ...map(places), look: "charted" };
+      const [open, side] = ["open", "side"].map((slug) =>
+        getMapRoads(charted).find((road) => road.slug === slug),
+      );
+
+      expect(open?.ends).toEqual([{ at: toSheet(map({}), [1, 5]), turn: 180 }]);
+      expect(side?.ends).toHaveLength(1);
+      expect(side?.ends[0].turn).toBe(90);
+      expect(getMapRoads(map(places))[0].ends).toEqual([]);
+    });
+
     it("names none on any other map, where every road ends round", () => {
       expect(openEnds(map(places), "open")).toEqual([]);
     });
@@ -633,5 +647,81 @@ describe("getMapGroundReach", () => {
     expect(
       getMapGroundReach({ at: [3, 5], kind: "spot", name: "Cave" }, "left"),
     ).toBe(0);
+  });
+});
+
+describe("a corner two roads share on a charted map", () => {
+  const across: RegionMap["places"][string] = {
+    corners: [[5, 5]],
+    kind: "route",
+    name: "Route 1",
+    roads: [
+      [
+        [1, 5],
+        [5, 5],
+      ],
+    ],
+  };
+  const down: RegionMap["places"][string] = {
+    kind: "route",
+    name: "Route 2",
+    roads: [
+      [
+        [5, 5],
+        [5, 9],
+      ],
+    ],
+  };
+  const drawing: RegionMap = { ...map({ across, down }), look: "charted" };
+  const [x, y] = toSheet(drawing, [5, 5]);
+  const half = mapRoadWidth / 2;
+  const fixed = (value: number) => Math.round(value * 10) / 10;
+
+  it("is whole in one road, and the other stops straight at its edge", () => {
+    const [one, two] = getMapRoads(drawing);
+
+    expect(one.path).toMatch(new RegExp(`L${fixed(x + half)} ${fixed(y)}$`));
+    expect(two.path).toMatch(new RegExp(`^M${fixed(x)} ${fixed(y + half)}L`));
+  });
+
+  it("belongs to exactly one road, wherever two charted roads share one", () => {
+    const wrong = regionMaps
+      .filter((each) => each.look === "charted")
+      .flatMap((each) => {
+        const stands = new Set<string>();
+        const roads = new Map<string, { flat: boolean; own: boolean }[]>();
+
+        for (const place of Object.values(each.places)) {
+          if (place.kind === "inside") continue;
+          if (place.kind !== "route" && place.at) stands.add(place.at.join());
+
+          const own = new Set(place.corners?.map((corner) => corner.join()));
+
+          for (const road of place.roads ?? []) {
+            for (const [end, next] of [
+              [road[0], road[1]],
+              [road[road.length - 1], road[road.length - 2]],
+            ]) {
+              const key = end.join();
+
+              roads.set(key, [
+                ...(roads.get(key) ?? []),
+                { flat: end[1] === next[1], own: own.has(key) },
+              ]);
+            }
+          }
+        }
+
+        return [...roads].flatMap(([key, at]) =>
+          !stands.has(key) &&
+          at.length === 2 &&
+          at[0].flat !== at[1].flat &&
+          at.filter((end) => end.own).length !== 1
+            ? [key]
+            : [],
+        );
+      });
+
+    expect(wrong).toEqual([]);
   });
 });

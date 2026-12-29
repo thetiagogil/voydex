@@ -2,6 +2,7 @@ import { expect, test } from "../support/test";
 
 import { startPlay, uniquePlayName } from "../support/plays";
 import { findSmallTaps, measureTapArea } from "../support/taps";
+import { pickStoryList } from "../support/story";
 
 /*
  * A thumb's 44px on every screen of a Play (#417): every control takes a
@@ -10,6 +11,8 @@ import { findSmallTaps, measureTapArea } from "../support/taps";
  * the stamp card and Story's folded chapter heads; a rule puts a × in Settings.
  */
 test.describe("Taps on a Play's phone screens", () => {
+  test.beforeEach(({ page }) => pickStoryList(page));
+
   test.beforeEach(({ isMobile }) => {
     test.skip(!isMobile, "The computer is used with a pointer.");
   });

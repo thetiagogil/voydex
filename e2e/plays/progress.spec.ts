@@ -12,16 +12,13 @@ import {
   uniquePlayName,
 } from "../support/plays";
 import { forTheAnswer, waitForAction } from "../support/actions";
-import {
-  measureCollectorTopLine,
-  measureSwitchKnob,
-  measureToastButton,
-} from "../support/boxes";
+import { measureCollectorTopLine, measureToastButton } from "../support/boxes";
 import { findOffCentreIcons, measureBaselines } from "../support/icon-centres";
 import {
-  closeStoryOptions,
-  openHideRecorded,
+  confirmRecording,
+  pickStoryList,
   showEveryPlace,
+  showRecorded,
   storyDetail,
 } from "../support/story";
 
@@ -29,6 +26,7 @@ test.describe("Progress", () => {
   let playId: string;
 
   test.beforeEach(async ({ page }) => {
+    await pickStoryList(page);
     playId = await startPlay(page, {
       game: "Pokémon Red, 1996",
       name: uniquePlayName("Progress run"),
@@ -98,7 +96,12 @@ test.describe("Progress", () => {
     });
     await expect(page.getByText("1 of 19 milestones")).toBeVisible();
 
-    /* Boulder Badge's stop (its stamp's name goes on with a comma), with Receive Pokédex still open. */
+    /* The badges are in the list and on the map: Story has no stamp card of its own. */
+    await expect(page.getByRole("region", { name: /^Stamp card/ })).toHaveCount(
+      0,
+    );
+
+    /* Boulder Badge's stop, with Receive Pokédex still open. */
     await page.getByRole("button", { name: /^Boulder Badge(?!,)/ }).click();
     await expect(
       page.getByText("Recording it also records the one before it."),
@@ -108,7 +111,20 @@ test.describe("Progress", () => {
      * shows, then wait for both saves: the record and its Undo.
      */
     const saved = waitForAction(page, 2);
+    /* Not your next step: a quiet button that asks before it records two. */
     await page.getByRole("button", { name: "Record Boulder Badge" }).click();
+    const asks = page.getByRole("alertdialog", {
+      name: "Record 2 milestones?",
+    });
+    await expect(asks).toContainText(
+      "Boulder Badge and the one before it will be recorded.",
+    );
+    await expectAccessible(page);
+    await asks.getByRole("button", { name: "Cancel" }).click();
+    await expect(asks).toBeHidden();
+    await expect(page.getByText("1 of 19 milestones")).toBeVisible();
+    await page.getByRole("button", { name: "Record Boulder Badge" }).click();
+    await confirmRecording(page);
     await expect(
       page.getByText("Boulder Badge and the one before it recorded, 3 of 19"),
     ).toBeVisible();
@@ -135,9 +151,11 @@ test.describe("Progress", () => {
     await page.getByRole("button", { name: /^Boulder Badge(?!,)/ }).click();
     const saved = waitForAction(page);
     await page.getByRole("button", { name: "Record Boulder Badge" }).click();
+    await confirmRecording(page);
     await saved;
     await page.reload();
     await expect(page.getByText("3 of 19 milestones")).toBeVisible();
+    await showRecorded(page);
 
     const openConfirm = async () => {
       await page.getByRole("button", { name: /^Receive Pokédex/ }).click();
@@ -171,7 +189,7 @@ test.describe("Progress", () => {
     await expect(page.getByText("1 of 19 milestones")).toBeVisible();
   });
 
-  test("hides recorded milestones across the Story, and remembers it @phone", async ({
+  test("opens the list at your next step, with what you've recorded rolled up above it @phone", async ({
     page,
   }, testInfo) => {
     const phone = testInfo.project.name === "phone";
@@ -180,8 +198,12 @@ test.describe("Progress", () => {
       waitUntil: "networkidle",
     });
     const route = page.getByRole("region", { name: "Main game route" });
+    /* The whole list is one card, every chapter a sign inside it. */
+    await expect(route).toHaveAttribute("data-slot", "card");
+    await expect(route.locator('[data-slot="card"]')).toHaveCount(0);
     const mainStory = route.getByRole("region", { name: "Main Story" });
     const pokedex = route.getByRole("button", { name: /^Receive Pokédex/ });
+    const rolledUp = mainStory.locator("li[inert]");
 
     await pokedex.click();
     const panel = storyDetail(page, "Receive Pokédex");
@@ -213,101 +235,46 @@ test.describe("Progress", () => {
       await expect(panel).toBeHidden();
     }
 
-    const count = mainStory.getByText(/^\d+ of \d+$/);
-    await expect(count).toBeVisible();
-    const recordedCount = mainStory.getByText(await count.innerText(), {
-      exact: true,
-    });
-
-    /*
-     * The knob sits 2px in from the track's top, bottom and the end it's
-     * at: the left off, the right on.
-     */
-    const hide = await openHideRecorded(page, phone);
-    const reachesEnd = (end: "left" | "right") =>
-      /* Polled, as the knob slides over to its end. */
-      expect(async () => {
-        const gap = await measureSwitchKnob(hide);
-
-        for (const side of [gap.top, gap.bottom, gap[end]]) {
-          expect(Math.abs(side - 2)).toBeLessThan(0.5);
-        }
-      }).toPass();
-
-    await reachesEnd("left");
-    await hide.click();
-    await expect(hide).toBeChecked();
-    await reachesEnd("right");
-    await closeStoryOptions(page, phone);
-
-    /*
-     * Hidden even while it's the one open in the detail, and the head counts
-     * what's left, not what's recorded.
-     */
-    await expect(pokedex).toHaveCount(0, forTheAnswer);
-    const leftCount = mainStory.getByText(/^\d+ left$/);
-    await expect(leftCount).toBeVisible();
-    /* As many left as the stops still on the route. */
-    expect(Number.parseInt(await leftCount.innerText(), 10)).toBe(
-      await mainStory.locator('[id^="story-stop-"]').count(),
-    );
-    await expect(
-      route.getByRole("button", { name: /^Boulder Badge/ }),
-    ).toBeVisible();
-
-    await page.reload();
-    await expect(mainStory).toBeVisible(forTheAnswer);
-    await expect(pokedex).toHaveCount(0);
-
-    const shown = await openHideRecorded(page, phone);
-    await expect(shown).toBeChecked();
-    await shown.click();
-    await closeStoryOptions(page, phone);
+    /* What you record on this visit stays where it is. */
     await expect(pokedex).toBeVisible();
-    await expect(recordedCount).toBeVisible();
-  });
+    await expect(mainStory.getByText(/^2 of \d+$/)).toBeVisible();
 
-  test("keeps the stamp card a small row beside Hide recorded", async ({
-    page,
-  }) => {
-    /* Red's nine stamps at 1280, and Ultra Sun's thirteen at 1024, where they scroll. */
-    const ultraSunId = await startPlay(page, {
-      game: "Pokémon Ultra Sun, 2017",
-      name: uniquePlayName("Stamp row"),
-      partner: null,
-    });
+    /* Come back, and it is rolled up with the rest behind you: there, but not to be pressed. */
+    await page.reload();
+    const roll = mainStory.locator("[data-route-roll]");
+    const next = route.getByRole("button", { name: /^Boulder Badge(?!,)/ });
 
-    for (const [id, width] of [
-      [playId, 1280],
-      [ultraSunId, 1024],
-    ] as const) {
-      await page.setViewportSize({ width, height: 900 });
-      await page.goto(`/app/plays/play/progress/story?id=${id}`, {
-        waitUntil: "networkidle",
-      });
-      const stamps = page.getByRole("region", { name: /^Stamp card/ });
-      const hide = page.getByRole("switch", { name: "Hide recorded" });
+    await expect(roll).toHaveAttribute("aria-expanded", "false", forTheAnswer);
+    await expect(roll).toHaveAccessibleName(/^2 recorded/);
+    await expect(rolledUp).not.toHaveCount(0);
+    expect(await pokedex.evaluate((stop) => stop.closest("li")?.inert)).toBe(
+      true,
+    );
+    /* The first row to press is one still to do. */
+    await expect(
+      mainStory.locator("li:not([inert])").first(),
+    ).not.toContainText(/Receive Pokédex|Choose Starter/);
+    await expect(next).toBeVisible();
+    await expectAccessible(page);
 
-      await expect(stamps).toBeVisible();
-      const stampsBox = await stamps.boundingBox();
-      const hideBox = await hide.boundingBox();
-      if (!stampsBox || !hideBox) throw new Error("No stamp card or switch.");
+    /* The button unrolls them above where you are: your next step stays where it was. */
+    const before = await next.boundingBox();
 
-      /* One small line, before the switch on the same line, not a band of its own. */
-      expect(stampsBox.height).toBeLessThanOrEqual(64);
-      expect(stampsBox.x + stampsBox.width).toBeLessThan(hideBox.x);
-      expect(stampsBox.y).toBeLessThan(hideBox.y + hideBox.height);
-      expect(stampsBox.y + stampsBox.height).toBeGreaterThan(hideBox.y);
-    }
-  });
+    await roll.click();
+    await expect(roll).toHaveAttribute("aria-expanded", "true");
+    /* Open, it says what pressing it does. */
+    await expect(roll).toHaveAccessibleName("Hide recorded");
+    await expect(rolledUp).toHaveCount(0);
+    expect((await next.boundingBox())!.y).toBeCloseTo(before!.y, 0);
+    /* The earlier ones are above it, a scroll away. */
+    await pokedex.scrollIntoViewIfNeeded();
+    await expect(pokedex).toBeVisible();
+    await expectAccessible(page);
 
-  test("opens a milestone from its stamp", async ({ page }) => {
-    /* Wait for the page to finish loading, so the first tap is heard. */
-    await page.goto(`/app/plays/play/progress/story?id=${playId}`, {
-      waitUntil: "networkidle",
-    });
-    await page.getByRole("button", { name: /^Thunder Badge.*Open it/ }).click();
-    await expect(storyDetail(page, "Thunder Badge")).toBeVisible();
+    /* And rolls them back. */
+    await roll.click();
+    await expect(roll).toHaveAttribute("aria-expanded", "false");
+    await expect(rolledUp).not.toHaveCount(0);
   });
 
   test("shows the places on the way, with their battles and Pokémon", async ({
@@ -370,9 +337,9 @@ test.describe("Progress", () => {
     await expect(route.getByRole("button", { name: /^Route 2\b/ })).toHaveCount(
       0,
     );
-    /* Folded, a bar says how far along it is. */
+    /* Folded, its sign says how far along it is. */
     await expect(
-      route.getByRole("progressbar", { name: "Main Story progress" }),
+      route.getByRole("region", { name: "Main Story" }).getByText(/^\d+%$/),
     ).toBeVisible();
     await mainStory.click();
     await route22.first().click();

@@ -2,7 +2,7 @@ import { expect, type Locator, type Page, test } from "../support/test";
 
 import { forTheAnswer, waitForAction } from "../support/actions";
 import { startPlay, uniquePlayName } from "../support/plays";
-import { storyDetail } from "../support/story";
+import { showRecorded, storyDetail } from "../support/story";
 
 /*
  * A choice (Choose Starter, Choose Fossil) keeps its own mark once you pick:
@@ -60,6 +60,7 @@ test.describe("Story choices", () => {
     expect(await routeMark(page)).toEqual(undecided);
 
     /* Its detail names Totodile once, under Decision, not in its head too. */
+    await showRecorded(page);
     await stop(page).click();
     const detail = storyDetail(page, "Choose Starter");
 

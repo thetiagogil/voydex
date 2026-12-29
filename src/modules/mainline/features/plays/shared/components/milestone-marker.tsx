@@ -33,6 +33,12 @@ type MilestoneMarkerProps = {
    * pops back into its ring.
    */
   popIn?: boolean;
+  /*
+   * `block` on a map: a square with round corners, as a town's block is,
+   * solid blue once it's recorded as a town you've passed is, white with a
+   * grey edge until then.
+   */
+  shape?: "block" | "round";
   /* `lg` on Story's route (58px); `md` 30px (34px from `sm`); `sm` in short lists (28px). */
   size?: "lg" | "md" | "sm";
   state: PlayMilestoneState;
@@ -43,6 +49,13 @@ type MilestoneMarkerProps = {
   subject?: MomentMilestoneSubject | null;
   /* The milestone type, which picks its icon where it has no picture. */
   typeSlug: string | null;
+};
+
+/* A block is as big as the ring it stands for, its corners a town's. */
+const blockSizeClassNames = {
+  lg: "size-14.5 rounded-sm",
+  md: "size-7.5 rounded-xs sm:size-8.5",
+  sm: "size-7 rounded-xs",
 };
 
 const ringSizeClassNames = {
@@ -68,12 +81,50 @@ export const MilestoneMarker = ({
   className,
   popIn = false,
   sequence,
+  shape = "round",
   size = "md",
   state,
   subject = null,
   typeSlug,
 }: MilestoneMarkerProps) => {
   const icon = getMilestoneIcon(typeSlug ?? "");
+  const block = shape === "block";
+
+  if (state === "done" && block) {
+    const content = getMilestoneMedallion({
+      badge,
+      icon,
+      isTrophy: isTrophyMilestone(typeSlug),
+      subject,
+    });
+
+    return (
+      <span
+        aria-hidden
+        className={cn(
+          "bg-progress border-surface grid shrink-0 place-items-center border-2 text-white",
+          blockSizeClassNames[size],
+          popIn && "animate-stamp-slap",
+          className,
+        )}
+      >
+        {/*
+         * A picture keeps its own round ground with the blue showing round
+         * it, and no ring of its own: the block frames it. An icon is white
+         * on the blue.
+         */}
+        {content.kind === "calm" ? (
+          <AppIcon icon={content.icon} size="sm" />
+        ) : (
+          <Medallion
+            className="m-0 size-[calc(100%-0.25rem)] shadow-none!"
+            content={content}
+            size="xs"
+          />
+        )}
+      </span>
+    );
+  }
 
   if (state === "done") {
     return (
@@ -107,11 +158,19 @@ export const MilestoneMarker = ({
     <span
       aria-hidden
       className={cn(
-        "grid shrink-0 place-items-center rounded-full font-extrabold tabular-nums",
-        ringSizeClassNames[size],
+        "grid shrink-0 place-items-center font-extrabold tabular-nums",
+        block
+          ? cn("border-2", blockSizeClassNames[size])
+          : cn("rounded-full", ringSizeClassNames[size]),
         state === "next"
-          ? "bg-surface text-calm-ink inset-ring-calm inset-ring-2"
-          : "bg-surface text-ink-3 inset-ring-line inset-ring",
+          ? cn(
+              "bg-surface text-calm-ink",
+              block ? "border-calm" : "inset-ring-calm inset-ring-2",
+            )
+          : cn(
+              "bg-surface text-ink-3",
+              block ? "border-map-road" : "inset-ring-line inset-ring",
+            ),
         popIn && "animate-marker-in",
         className,
       )}

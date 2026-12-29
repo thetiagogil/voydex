@@ -1,18 +1,11 @@
 import { renderToStaticMarkup } from "react-dom/server";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 
 import { createStampOrder } from "@/modules/mainline/features/plays/shared/data/play-stamps";
 
 import { buildStoryProgressModel } from "../../data/story-progress-model";
 import type { StoryMilestoneSource } from "../../types";
 import { StoryRoadmap } from "./story-roadmap";
-
-/* Story's Hide recorded, as the test sets it. */
-const hiding = vi.hoisted(() => ({ on: false }));
-
-vi.mock("./use-story-hides-recorded", () => ({
-  useStoryHidesRecorded: () => [hiding.on, () => {}] as const,
-}));
 
 const milestone = (
   overrides: Partial<StoryMilestoneSource>,
@@ -45,62 +38,69 @@ const milestone = (
   ...overrides,
 });
 
-const scope = buildStoryProgressModel({
-  badgeTypes: [],
-  categories: [
-    {
-      category_id: 1,
-      category_name: "Main Story",
-      category_slug: "main-story",
-      category_sort_order: 1,
-      completed_required_milestone_count: 2,
-      content_scope_sort_order: 1,
-      chapter_kind: "main-story",
-      is_open_world: false,
-      plays_in_any_order: false,
-      milestone_count: 3,
-      required_milestone_count: 3,
-      version_group_id: 6,
-      version_group_name: "FireRed / LeafGreen",
-    },
-  ],
-  placePokemon: [],
-  placeSlugs: [],
-  steps: [],
-  decisionForms: [],
-  formTypeSlugs: {},
-  milestones: [
-    milestone({}),
-    milestone({
-      milestone_id: 2,
-      milestone_name: "Cascade Badge",
-      sort_order: 2,
-    }),
-    milestone({
-      completed_at: null,
-      is_completed: false,
-      milestone_id: 3,
-      milestone_name: "Thunder Badge",
-      sort_order: 3,
-    }),
-  ],
-  snapshotEvents: [],
-  subjects: [],
-}).scopes[0]!;
+const buildScope = (milestones: StoryMilestoneSource[]) =>
+  buildStoryProgressModel({
+    badgeTypes: [],
+    categories: [
+      {
+        category_id: 1,
+        category_name: "Main Story",
+        category_slug: "main-story",
+        category_sort_order: 1,
+        completed_required_milestone_count: milestones.filter(
+          ({ is_completed }) => is_completed,
+        ).length,
+        content_scope_sort_order: 1,
+        chapter_kind: "main-story",
+        is_open_world: false,
+        plays_in_any_order: false,
+        milestone_count: milestones.length,
+        required_milestone_count: milestones.length,
+        version_group_id: 6,
+        version_group_name: "FireRed / LeafGreen",
+      },
+    ],
+    placePokemon: [],
+    placeSlugs: [],
+    steps: [],
+    decisionForms: [],
+    formTypeSlugs: {},
+    milestones,
+    snapshotEvents: [],
+    subjects: [],
+  }).scopes[0]!;
 
-/* Every milestone recorded, so nothing is next and no chapter starts open. */
-const done = {
-  ...scope,
-  nextMilestone: null,
-  sections: scope.sections.map((section) => ({
-    ...section,
-    milestones: section.milestones.map((milestone) => ({
-      ...milestone,
-      completedAt: "2026-10-19T12:00:00Z",
-      isCompleted: true,
-    })),
-  })),
-};
+const thunderAhead = milestone({
+  completed_at: null,
+  is_completed: false,
+  milestone_id: 3,
+  milestone_name: "Thunder Badge",
+  sort_order: 3,
+});
+const scope = buildScope([
+  milestone({}),
+  milestone({
+    milestone_id: 2,
+    milestone_name: "Cascade Badge",
+    sort_order: 2,
+  }),
+  thunderAhead,
+]);
+/* Three behind you and one ahead: enough to roll up. */
+const further = buildScope([
+  milestone({}),
+  milestone({
+    milestone_id: 2,
+    milestone_name: "Cascade Badge",
+    sort_order: 2,
+  }),
+  milestone({
+    milestone_id: 4,
+    milestone_name: "S.S. Anne",
+    sort_order: 3,
+  }),
+  { ...thunderAhead, sort_order: 4 },
+]);
 
 const render = (
   waiting: number[],
@@ -125,9 +125,12 @@ const render = (
     />,
   );
 
+/* The list's rows: what comes before the first is its head and the rolled-up stop. */
+const rowsOf = (markup: string) => markup.split("<li ").slice(1);
+
 /* The markup of one stop, by the milestone's name. */
 const stop = (markup: string, name: string) =>
-  markup.split("<li").find((part) => part.includes(name)) ?? "";
+  rowsOf(markup).find((part) => part.includes(name)) ?? "";
 
 describe("StoryRoadmap cascade", () => {
   it("shows a stop still waiting its turn as it was", () => {
@@ -159,6 +162,16 @@ describe("StoryRoadmap", () => {
     expect(markup).toContain("2 of 3");
   });
 
+  it("is one card, its chapter a sign the line runs on from", () => {
+    const markup = render([]);
+    const sign = markup.split(/data-route-roll|<ol/)[0];
+
+    expect(markup.match(/data-slot="card"/g)).toHaveLength(1);
+    /* The first chapter: nothing above it, and the line goes down to its route. */
+    expect(sign.match(/<line /g)).toHaveLength(1);
+    expect(sign).toContain("top-1/2 h-1/2");
+  });
+
   it("says where each stop stands in one quiet line", () => {
     const markup = render([]);
 
@@ -178,76 +191,73 @@ describe("StoryRoadmap", () => {
   });
 });
 
-describe("StoryRoadmap with Hide recorded on", () => {
-  afterEach(() => {
-    hiding.on = false;
+describe("StoryRoadmap with stops behind you", () => {
+  it("rolls up what was recorded when you came, so the list opens on what is next", () => {
+    const markup = render([], null, { stamped: [], storyScope: further });
+    const rows = rowsOf(markup);
+
+    /* One stop at the head of the line: how many, and from where to where. */
+    expect(markup).toContain("data-route-roll");
+    expect(markup).toContain("3 recorded");
+    expect(markup).toContain("Boulder Badge to ");
+    expect(markup).toMatch(
+      /aria-expanded="false"[^>]*data-route-roll|data-route-roll[^>]*aria-expanded="false"/,
+    );
+    /* Rolled up, the keyboard skips them. The next one is there to press. */
+    expect(rows.map((row) => /^[^>]*inert=""/.test(row))).toEqual([
+      true,
+      true,
+      true,
+      false,
+    ]);
+    expect(markup).toContain("3 of 4");
   });
 
-  it("leaves recorded stops out and counts what's left", () => {
-    hiding.on = true;
-    const markup = render([], null, { stamped: [] });
+  it("steps back what comes after your next objective, until it is opened", () => {
+    const ahead = buildScope([
+      milestone({}),
+      { ...thunderAhead, sort_order: 2 },
+      milestone({
+        completed_at: null,
+        is_completed: false,
+        milestone_id: 5,
+        milestone_name: "Rainbow Badge",
+        sort_order: 3,
+      }),
+    ]);
+    const markup = render([], null, { stamped: [], storyScope: ahead });
 
-    expect(markup).not.toContain("Boulder Badge");
-    expect(markup).not.toContain("Cascade Badge");
+    /* The next one stands at full strength; the one after it greys. */
+    expect(stop(markup, "Thunder Badge")).not.toContain("grayscale");
+    expect(stop(markup, "Rainbow Badge")).toContain("grayscale");
+    /* Open, it comes forward. */
+    expect(
+      stop(render([], 5, { stamped: [], storyScope: ahead }), "Rainbow Badge"),
+    ).not.toContain("grayscale");
+  });
+
+  it("leaves a chapter with nothing recorded as it is", () => {
+    const fresh = buildScope([{ ...thunderAhead, sort_order: 1 }]);
+    const markup = render([], null, { stamped: [], storyScope: fresh });
+
     expect(markup).toContain("Thunder Badge");
-    expect(markup).toContain("1 left");
-    expect(markup).not.toContain("2 of 3");
+    expect(markup).not.toContain("data-route-roll");
+    expect(markup).not.toContain("inert");
   });
 
-  it("says only optional ones are left when every required one is recorded", () => {
-    hiding.on = true;
-    const optionalLeft = {
-      ...done,
-      sections: done.sections.map((section) => ({
-        ...section,
-        milestones: section.milestones.map((milestone) =>
-          milestone.id === 3
-            ? {
-                ...milestone,
-                completedAt: null,
-                isCompleted: false,
-                sequence: null,
-              }
-            : milestone,
-        ),
-      })),
-    };
-    const markup = render([], null, { stamped: [], storyScope: optionalLeft });
+  it("unrolls them for a stop opened from elsewhere", () => {
+    const markup = render([], 2, { stamped: [], storyScope: further });
 
-    expect(markup).toContain("1 optional left");
-    /* The recorded count under the bar is what's hidden: it goes too. */
-    expect(markup).not.toContain("optional recorded");
-  });
-
-  it("hides a recorded stop even while it's open in the detail", () => {
-    hiding.on = true;
-
-    expect(render([], 1, { stamped: [] })).not.toContain("Boulder Badge");
-  });
-
-  it("keeps a stop recorded a moment ago until its stamp lands", () => {
-    hiding.on = true;
-    const markup = render([], null, { stamped: [2] });
-
-    expect(stop(markup, "Cascade Badge")).toContain("animate-stamp-slap");
-    expect(markup).not.toContain("Boulder Badge");
-  });
-
-  it("says everything is recorded, with the way back, when nothing is left", () => {
-    hiding.on = true;
-    const markup = render([], null, { stamped: [], storyScope: done });
-
-    expect(markup).not.toContain("Main Story");
-    expect(markup).toContain("Everything is recorded");
-    expect(markup).toContain("Show recorded");
-  });
-
-  it("hides a stop still stamping in a folded chapter, which never draws the stamp", () => {
-    hiding.on = true;
-    /* Nothing left to do: no chapter starts open. */
-    const markup = render([], null, { stamped: [2], storyScope: done });
-
-    expect(markup).not.toContain("Cascade Badge");
-    expect(markup).toContain("Everything is recorded");
+    expect(markup).toMatch(
+      /aria-expanded="true"[^>]*data-route-roll|data-route-roll[^>]*aria-expanded="true"/,
+    );
+    expect(markup).not.toContain("inert");
+    /* Open, it says what pressing it does, never how many. */
+    expect(markup).toContain("Hide recorded");
+    /* A button beside the line, with no mark on it to read as a stop. */
+    expect(
+      markup.split("data-route-roll")[1].split("</button>")[0],
+    ).not.toContain("rounded-full");
+    expect(markup).not.toContain("3 recorded");
   });
 });

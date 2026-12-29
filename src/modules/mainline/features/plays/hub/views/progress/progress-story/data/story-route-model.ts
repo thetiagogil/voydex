@@ -442,6 +442,51 @@ const buildChapterRoute = (scope: StoryScope): StoryRouteBlock[] => {
   return blocks;
 };
 
+/*
+ * Every milestone of the scope once, in the order the route meets them: a
+ * choice or a legendary you may skip stands where the list has it.
+ */
+export const getStoryRouteMilestones = (
+  scope: StoryScope,
+): StoryMilestone[] => [
+  ...new Map(
+    buildStoryRoute(scope)
+      .flatMap((block) =>
+        block.kind === "route" ? block.entries : block.routes.flat(),
+      )
+      .flatMap((entry) =>
+        entry.kind === "stop"
+          ? [[entry.milestone.id, entry.milestone] as const]
+          : [],
+      ),
+  ).values(),
+];
+
 /* A stop is behind you once recorded; a sign or place once all before it is. */
 export const isStoryRouteEntryDone = (entry: StoryRouteEntry) =>
   entry.kind === "stop" ? entry.milestone.isCompleted : entry.reached;
+
+/*
+ * What rolls up when you come to a chapter's list: its first rows, as far as
+ * they were behind you when you came (`doneOnArrival`, by key) and still
+ * are, so the list opens on the first one still to do and what you record on
+ * this visit stays where it is. Null when no milestone is among them, and
+ * when nothing is left to do: a finished chapter shows whole.
+ */
+export const getStoryRouteRoll = (
+  entries: readonly StoryRouteEntry[],
+  doneOnArrival: ReadonlySet<string>,
+): { rows: number; stops: number } | null => {
+  const rows = Math.max(
+    entries.findIndex(
+      (entry) =>
+        !(doneOnArrival.has(entry.key) && isStoryRouteEntryDone(entry)),
+    ),
+    0,
+  );
+  const stops = entries
+    .slice(0, rows)
+    .filter((entry) => entry.kind === "stop").length;
+
+  return stops ? { rows, stops } : null;
+};

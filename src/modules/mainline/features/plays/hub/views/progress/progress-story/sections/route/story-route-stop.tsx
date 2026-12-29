@@ -19,6 +19,19 @@ const selectedRing =
   "ring-select-ink ring-offset-surface ring-[3px] ring-offset-[3px]";
 
 /*
+ * Past your next objective a row steps back: no colour, and its words and
+ * marker much lighter, until you point at it, focus it or open it. The
+ * words fall under 4.5:1 by the owner's choice (2026-12-29, see the Design
+ * System), so they carry `data-later-words` for the contrast check. The
+ * colour comes off with a filter on the whole row and the marker fades over
+ * a white disc of its own size, so the line never shows through it.
+ */
+const laterRow =
+  "grayscale transition-[filter] duration-150 hover:grayscale-0 focus-visible:grayscale-0";
+const laterWords =
+  "opacity-60 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100";
+
+/*
  * One milestone on the Story route: its marker on the line, its name and one
  * quiet line beside it (where it happens, then Next objective, Locked or
  * Optional). A recorded one adds its date, small, on a line of its own. The whole stop opens the milestone; the one open in
@@ -32,6 +45,7 @@ const selectedRing =
  */
 export const StoryRouteStop = ({
   id,
+  later = false,
   memento,
   opensSheet,
   marker,
@@ -46,6 +60,12 @@ export const StoryRouteStop = ({
   tint,
 }: {
   id: string;
+  /*
+   * Past your next objective: the row loses its colour and its name (less
+   * bold) and marker go much lighter, until you point at it, focus it or
+   * open it, so what you can do now stands out.
+   */
+  later?: boolean;
   marker: ReactNode;
   /* What you got there, under a recorded stop: the choice, the team then. */
   memento?: ReactNode;
@@ -83,6 +103,7 @@ export const StoryRouteStop = ({
       tint
         ? "tile-link-earned my-1 -ml-0.5 w-[calc(100%+0.125rem)]"
         : "group rounded-lg py-1.5 pr-2 pl-1.5",
+      later && !selected && laterRow,
     )}
   >
     <span data-route-node className="grid size-14 shrink-0 place-items-center">
@@ -91,6 +112,13 @@ export const StoryRouteStop = ({
           "grid place-items-center rounded-full transition-[box-shadow,scale] duration-150",
           /* Not yet recorded: the place's light hover, its marker grows a little. */
           !tint && "group-hover:scale-105",
+          /*
+           * The marker fades over a white disc of its own size, so the line
+           * never shows through it.
+           */
+          later &&
+            !selected &&
+            "bg-surface *:opacity-50 *:transition-opacity group-hover:*:opacity-100 group-focus-visible:*:opacity-100",
           selected && selectedRing,
         )}
       >
@@ -98,7 +126,13 @@ export const StoryRouteStop = ({
       </span>
     </span>
     {/* Takes what's left, so a long place line wraps here and never pushes the memento under. */}
-    <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+    <span
+      data-later-words={later && !selected ? "" : undefined}
+      className={cn(
+        "flex min-w-0 flex-1 flex-col gap-0.5",
+        later && !selected && laterWords,
+      )}
+    >
       <span
         className={cn(
           "copy-strong leading-tight",
@@ -106,7 +140,10 @@ export const StoryRouteStop = ({
             ? "text-select-ink"
             : state === "todo"
               ? /* A light hover: the name comes forward. */
-                "text-ink-3 group-hover:text-ink font-bold transition-colors"
+                cn(
+                  "text-ink-3 group-hover:text-ink transition-colors",
+                  later ? "font-semibold" : "font-bold",
+                )
               : "text-ink",
         )}
       >
@@ -134,9 +171,9 @@ export const StoryRouteStop = ({
         </span>
       )}
     </span>
-    {/* What you got there, on the card's right (wrapping under on a narrow one). */}
+    {/* What you got there, on the card's right. A phone shows the Pokémon you chose and never the team alone. */}
     {memento ? (
-      <span className="ml-auto flex shrink-0 self-center max-sm:basis-full max-sm:pl-17">
+      <span className="ml-auto flex shrink-0 self-center max-sm:has-[>[data-team-only]]:hidden">
         {memento}
       </span>
     ) : null}
@@ -178,6 +215,7 @@ export const StoryRoutePlace = ({
   battleCount,
   giftCount,
   id,
+  later = false,
   name,
   onSelect,
   opensSheet,
@@ -189,6 +227,8 @@ export const StoryRoutePlace = ({
   /* Pokémon handed over there as gifts (fossils and Eggs too). */
   giftCount: number;
   id: string;
+  /* Past your next objective: it steps back as a later milestone does. */
+  later?: boolean;
   name: string;
   onSelect: () => void;
   opensSheet: boolean;
@@ -204,7 +244,10 @@ export const StoryRoutePlace = ({
     {...tourTarget("story-place")}
     aria-current={selected ? "true" : undefined}
     onClick={onSelect}
-    className="focus-ring group flex w-full items-center gap-3 rounded-lg pr-2 pl-1.5 text-left"
+    className={cn(
+      "focus-ring group flex w-full items-center gap-3 rounded-lg pr-2 pl-1.5 text-left",
+      later && !selected && laterRow,
+    )}
   >
     {/* Its dot sets the line's step, 40px and 44px on phones, as a milestone's marker does. */}
     <span
@@ -223,18 +266,36 @@ export const StoryRoutePlace = ({
       />
     </span>
     {/* Its name, and on the same line, what's there. Its note is in its detail. */}
-    <span className="flex min-w-0 flex-1 items-baseline gap-3 py-1">
+    <span
+      data-later-words={later && !selected ? "" : undefined}
+      className={cn(
+        "flex min-w-0 flex-1 items-baseline gap-3 py-1",
+        later && !selected && laterWords,
+      )}
+    >
       <span
         className={cn(
           "copy-note min-w-0 truncate transition-colors",
-          selected ? "text-select-ink" : "text-ink-2 group-hover:text-ink",
+          selected
+            ? "text-select-ink"
+            : later
+              ? "text-ink-3 group-hover:text-ink"
+              : "text-ink-2 group-hover:text-ink",
         )}
       >
         {name}
         {reached ? <span className="sr-only">, passed</span> : null}
       </span>
       {battleCount || giftCount || tradeCount ? (
-        <span className="text-ink-3 copy-meta ml-auto inline-flex shrink-0 items-center gap-3">
+        <span
+          className={cn(
+            "text-ink-3 copy-meta ml-auto inline-flex shrink-0 items-center gap-3",
+            /* What's there steps back further: its icons are solid, so they read darker than words. */
+            later &&
+              !selected &&
+              "opacity-70 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100",
+          )}
+        >
           {battleCount ? (
             <PlaceMark
               count={battleCount}

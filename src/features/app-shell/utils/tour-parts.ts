@@ -201,6 +201,11 @@ export const tourParts: readonly TourPart[] = [
     matches: on(`${PLAY_PATH}/progress/story`),
     steps: [
       {
+        target: "story-map",
+        title: "Your story on the map",
+        text: "Open a town, a road or a cave to see what's there. List shows the whole story in order.",
+      },
+      {
         target: "story-next",
         title: "Your next step",
         text: "The whole story is here in order. Open a step to see its battles, how your team does in them, and to record it.",
@@ -216,14 +221,14 @@ export const tourParts: readonly TourPart[] = [
         text: "Press it once you've done this step. If it has an arrow, that has more ways, such as saving your team with it.",
       },
       {
-        target: "story-hide",
-        title: "Hide recorded",
-        text: "Leaves only what you still have to do.",
+        target: "story-recorded",
+        title: "What you've recorded",
+        text: "The list opens at your next step. Open this to look back at the steps behind you.",
       },
       {
         target: "story-options",
         title: "Story options",
-        text: "Hide what you've recorded or show every place on the way. If the game has DLC, its stories are here, too.",
+        text: "Pick the map or the list where your game has a map. On the list, show every place on the way. If the game has DLC, its stories are here, too.",
       },
       {
         target: "story-scopes",

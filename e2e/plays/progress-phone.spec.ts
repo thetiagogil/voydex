@@ -2,9 +2,10 @@ import { expect, test } from "../support/test";
 
 import { expectAccessible } from "../support/accessibility";
 import { forTheAnswer, waitForAction } from "../support/actions";
+import { measureSwitchKnob } from "../support/boxes";
 import { openFilters } from "../support/filters";
 import { startPlay, uniquePlayName } from "../support/plays";
-import { showEveryPlace } from "../support/story";
+import { confirmRecording, pickStoryList } from "../support/story";
 import { findSmallTaps, measureTapArea } from "../support/taps";
 
 /*
@@ -16,6 +17,8 @@ import { findSmallTaps, measureTapArea } from "../support/taps";
  */
 
 test.describe("Progress on a phone", () => {
+  test.beforeEach(({ page }) => pickStoryList(page));
+
   test.beforeEach(({ isMobile }) => {
     test.skip(!isMobile, "The computer keeps its layout (progress.spec.ts).");
   });
@@ -168,7 +171,32 @@ test.describe("Progress on a phone", () => {
     ).toBeVisible();
     expect(await findSmallTaps(page)).toEqual([]);
     await expectAccessible(page);
-    await showEveryPlace(page);
+    /* Story options bring every place back. */
+    await page.getByRole("button", { name: "Story options" }).click();
+    const options = page.getByRole("dialog", { name: "Story options" });
+    const everyPlace = options.getByRole("switch", {
+      name: "Show every place on the way",
+    });
+    /*
+     * The knob sits 2px in from the track's top, bottom and the end it's
+     * at: the left off, the right on (#556).
+     */
+    const reachesEnd = (end: "left" | "right") =>
+      /* Polled, as the knob slides over to its end. */
+      expect(async () => {
+        const gap = await measureSwitchKnob(everyPlace);
+
+        for (const side of [gap.top, gap.bottom, gap[end]]) {
+          expect(Math.abs(side - 2)).toBeLessThan(0.5);
+        }
+      }).toPass();
+
+    await reachesEnd("left");
+    await everyPlace.click();
+    await expect(everyPlace).toBeChecked();
+    await reachesEnd("right");
+    await options.getByRole("button", { name: "Done" }).click();
+    await options.waitFor({ state: "hidden" });
     await expect(
       page.getByRole("button", { name: /^Route 1\b/ }).first(),
     ).toBeVisible();
@@ -185,7 +213,7 @@ test.describe("Progress on a phone", () => {
     await expect(page.getByText(`${firstName} recorded`)).toBeVisible();
   });
 
-  test("lands on an objective further down the route with the stop before it under the bar @phone", async ({
+  test("opens on an objective further down the route, with the stops behind it rolled up @phone", async ({
     page,
   }) => {
     const playId = await startPlay(page, {
@@ -204,6 +232,7 @@ test.describe("Progress on a phone", () => {
       .getByRole("dialog")
       .getByRole("button", { name: "Record Thunder Badge" })
       .click();
+    await confirmRecording(page);
     await recorded;
 
     await page.goto(story, { waitUntil: "networkidle" });
@@ -211,21 +240,19 @@ test.describe("Progress on a phone", () => {
 
     await expect(next).toBeInViewport({ ratio: 1 });
 
-    /* The stop before it sits right under the title bar, whole. */
-    const edges = await next.evaluate((stop) => {
-      const before = stop.closest("li")!.previousElementSibling!;
-      const bar = document.querySelector("[data-phone-title-bar]")!;
-
-      return {
-        bar: bar.getBoundingClientRect().bottom,
-        before: before.getBoundingClientRect().top,
-        scrolled: window.scrollY,
-      };
+    /* What's behind it waits above, rolled up under its button, not to be pressed. */
+    await expect(page.locator("[data-route-roll]").first()).toBeInViewport({
+      ratio: 1,
     });
-
-    expect(edges.scrolled).toBeGreaterThan(0);
-    expect(edges.before - edges.bar).toBeGreaterThanOrEqual(0);
-    expect(edges.before - edges.bar).toBeLessThanOrEqual(16);
+    expect(
+      await page
+        .getByRole("region", { name: "Main Story" })
+        .locator("li")
+        .filter({ hasText: "Thunder Badge" })
+        .first()
+        .evaluate((row) => (row as HTMLElement).inert),
+    ).toBe(true);
+    expect(await findSmallTaps(page)).toEqual([]);
   });
 
   test("shows collectibles one area at a time, with big tiles to tick and its actions behind More @phone", async ({

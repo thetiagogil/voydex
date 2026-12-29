@@ -115,7 +115,9 @@ const walkTheTour = async (page: Page) => {
         "Places on the way",
         /* The step opens beside the list from 1024 wide, with its Record. */
         ...(hasSidePanel(page) ? ["Record"] : []),
-        isPhone(page) ? "Story options" : "Hide recorded",
+        /* The starter you chose is behind you, rolled up over the list. */
+        "What you've recorded",
+        ...(isPhone(page) ? ["Story options"] : []),
       ],
     ],
     [play("/progress/pokedex"), ["Mark a Pokémon", "Search and filter"]],

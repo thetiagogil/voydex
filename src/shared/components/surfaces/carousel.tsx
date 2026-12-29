@@ -16,8 +16,12 @@ type CarouselProps = useRender.ComponentProps<"div"> & {
    * covers, `roomy` for Home's Plays, which carry a sticker each.
    */
   density?: "compact" | "roomy";
-  /* Names the arrows, such as "Earlier games" and "Later games". */
-  earlierLabel: string;
+  /*
+   * Names the arrows, such as "Earlier games" and "Later games". A row with
+   * neither has no arrows: one whose items are each a tap or a swipe away
+   * and carry words the arrows would sit over (Story's steps).
+   */
+  earlierLabel?: string;
   /*
    * Fades an end of the row while there is more that way (`scroll-fade`),
    * as the game picker does.
@@ -29,7 +33,7 @@ type CarouselProps = useRender.ComponentProps<"div"> & {
    * middle shows both.
    */
   initialEdges: ScrollEdges;
-  laterLabel: string;
+  laterLabel?: string;
   /* After an arrow pages the row, such as to let the reader's scroll lead. */
   onPage?: (direction: -1 | 1) => void;
   /* Each item settles centred after a swipe. */
@@ -168,7 +172,7 @@ export const Carousel = ({
 
   return (
     <div className="relative">
-      {edges.canScrollStart ? (
+      {edges.canScrollStart && earlierLabel ? (
         <Button
           ref={earlierRef}
           type="button"
@@ -182,7 +186,7 @@ export const Carousel = ({
         </Button>
       ) : null}
       {scroller}
-      {edges.canScrollEnd ? (
+      {edges.canScrollEnd && laterLabel ? (
         <Button
           ref={laterRef}
           type="button"
