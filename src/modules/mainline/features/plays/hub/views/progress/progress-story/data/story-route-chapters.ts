@@ -57,9 +57,9 @@ export const splitStoryRouteChapters = (
 };
 
 /*
- * The chapter card a milestone's stop is drawn in, by its key: a side
+ * The chapter a milestone's stop is drawn in, by its key: a side
  * content stop sits in the chapter the route passes it in. Null when no
- * card shows it.
+ * chapter shows it.
  */
 export const findStopChapterKey = (
   blocks: StoryRouteBlock[],
@@ -89,10 +89,10 @@ export const findStopChapterKey = (
 };
 
 /*
- * The chapter cards that come after the one a milestone's stop is drawn in
+ * The chapters that come after the one a milestone's stop is drawn in
  * (your next objective's), by key: the rest of its route, then every later
  * block. Chapters played in any order beside it are not after it. None when
- * no card shows the milestone.
+ * no chapter shows the milestone.
  */
 export const findLaterChapterKeys = (
   blocks: StoryRouteBlock[],

@@ -898,28 +898,35 @@ text-select-ink` (a mode switch or scope picker takes `bg-calm`); tips that expl
   menu separators and the hairlines between a toolbar's groups.
 - A moment is always the moment card (`MomentCard`), the same at every size: History, a Play's Latest moments, a Pokémon's own, Home's and a day's draw the same card, its medallion inside, what happened (two lines at most) with when on the right in line with it, then the start of the words that explain it on one line. On a phone what happened takes the whole width, and when sits to the right of those words. All of those words open in a tip from what happened. A card you press (Home's and a day's) has no tip, so it prints two lines of them. Only History draws the dashed line, down the middle from 1024px with the cards stepping down it.
   Story is a roadmap (`StoryRoadmap` in
-  `.../progress-story/sections/route/`): each chapter its own card
-  (`StoryChapterCard`) with its milestones as stops down one vertical line
+  `.../progress-story/sections/route/`): one white card with one vertical
+  line from the first step to the last (chosen 2026-12-29 over a card for
+  each chapter, which cut the line in two), its milestones as stops down it
   (solid in the progress tint behind you, dashed ahead, dotted to an
   optional stop) and the places on the way between them as small quiet
-  dots. Every chapter folds from its whole head (Expand / Collapse), marked
-  by the accordion's quiet grey arrow; only the one you're in starts open,
-  with no outline round it (an accent outline reads as an error), and a
-  folded one shows a thin `Progress` bar with its percent, the same count
-  as its head, and a line for its optional milestones. The head only
+  dots. Each chapter is a sign on that line (`StoryChapter`): a flag in a
+  ring where a stop's marker stands (filled in the progress blue once the
+  chapter is done), its name and its count, and the line runs through it
+  from the chapter above and on (`StoryRouteLine`, `leadIn` and `leadOut`
+  on the route). Every chapter folds from its whole sign (Expand /
+  Collapse), marked by the accordion's quiet grey arrow; only the one
+  you're in starts open, with no outline round it (an accent outline reads
+  as an error), and a folded one shows its percent as a figure, the same
+  count as its sign, and a line for its optional milestones. The sign only
   folds. The rows behind you when you came are rolled up into one stop at the
   head of the line (`StoryRoute`'s `roll`): the last three markers stacked
-  on the line, "9 recorded" with a small arrow, and from where to where
-  under it. Unrolled, they stand under it themselves, so it is a small
-  ring on the line with the arrow in it and its words (a dot read as a place or a milestone). Everything past your next objective steps back, in its chapter and in every chapter after it (never a chapter played in any order beside it, nor what you recorded out of turn); a later chapter's own head and folded bar step back with it, unless one of its stops is open (`later` on the stop and the place, `isLater` on the route): the
+  on the line, "9 recorded", from where to where under it, and the
+  accordion's quiet arrow at the row's end, as a chapter's sign. Unrolled, they stand under it themselves, so it is a small
+  ring on the line with the hide mark in it and "Hide recorded", what pressing it does, the arrow at the row's end turned up (a dot read as a place or a milestone, and the arrow is never the mark on the line). Everything past your next objective steps back, in its chapter and in every chapter after it (never a chapter played in any order beside it, nor what you recorded out of turn); a later chapter's own sign steps back with it, unless one of its stops is open (`later` on the stop and the place, `isLater` on the route): the
   row and the stretch that reaches it lose their colour, its words are at
   60% (a milestone's name less bold, 600) and what's at a place at 70% of
   that, and its marker is at half strength over a white disc of its own size,
   so the line never shows through. The words fall under 4.5:1 on purpose (the
   owner's call, 2026-12-29, as light as he wanted what he can't do yet): they
   carry `data-later-words`, which the browser contrast check leaves out. Pointing at a row, focusing it or opening it brings it
-  back. Pressing it unrolls them down from under it (cut by the
-  `roll-fade` mask) and rolls them back, the page staying where it is, and
+  back. Pressing it unrolls them above where you are: the first
+  stop still to do stays where it was on screen and you scroll up to the
+  earlier ones, as earlier messages load in a chat (rolled up, the list's top
+  is cut by the `roll-fade` mask). Pressing the ring rolls them back, and
   the line runs on from it unbroken. It is a stop on the line, never a
   second fold under the chapter's head. A stop is its `MilestoneMarker`
   (`lg`) with its name and one quiet line beside it (its place, then where

@@ -198,6 +198,9 @@ test.describe("Progress", () => {
       waitUntil: "networkidle",
     });
     const route = page.getByRole("region", { name: "Main game route" });
+    /* The whole list is one card, every chapter a sign inside it. */
+    await expect(route).toHaveAttribute("data-slot", "card");
+    await expect(route.locator('[data-slot="card"]')).toHaveCount(0);
     const mainStory = route.getByRole("region", { name: "Main Story" });
     const pokedex = route.getByRole("button", { name: /^Receive Pokédex/ });
     const rolledUp = mainStory.locator("li[inert]");
@@ -238,10 +241,11 @@ test.describe("Progress", () => {
 
     /* Come back, and it is rolled up with the rest behind you: there, but not to be pressed. */
     await page.reload();
-    const roll = mainStory.getByRole("button", { name: "2 recorded" });
+    const roll = mainStory.locator("[data-route-roll]");
     const next = route.getByRole("button", { name: /^Boulder Badge(?!,)/ });
 
     await expect(roll).toHaveAttribute("aria-expanded", "false", forTheAnswer);
+    await expect(roll).toHaveAccessibleName(/^2 recorded/);
     await expect(rolledUp).not.toHaveCount(0);
     expect(await pokedex.evaluate((stop) => stop.closest("li")?.inert)).toBe(
       true,
@@ -253,14 +257,18 @@ test.describe("Progress", () => {
     await expect(next).toBeVisible();
     await expectAccessible(page);
 
-    /* The button unrolls them down from itself, and the page stays where it is. */
-    const before = await roll.boundingBox();
+    /* The button unrolls them above where you are: your next step stays where it was. */
+    const before = await next.boundingBox();
 
     await roll.click();
     await expect(roll).toHaveAttribute("aria-expanded", "true");
+    /* Open, it says what pressing it does. */
+    await expect(roll).toHaveAccessibleName("Hide recorded");
     await expect(rolledUp).toHaveCount(0);
+    expect((await next.boundingBox())!.y).toBeCloseTo(before!.y, 0);
+    /* The earlier ones are above it, a scroll away. */
+    await pokedex.scrollIntoViewIfNeeded();
     await expect(pokedex).toBeVisible();
-    expect((await roll.boundingBox())!.y).toBeCloseTo(before!.y, 0);
     await expectAccessible(page);
 
     /* And rolls them back. */
@@ -329,9 +337,9 @@ test.describe("Progress", () => {
     await expect(route.getByRole("button", { name: /^Route 2\b/ })).toHaveCount(
       0,
     );
-    /* Folded, a bar says how far along it is. */
+    /* Folded, its sign says how far along it is. */
     await expect(
-      route.getByRole("progressbar", { name: "Main Story progress" }),
+      route.getByRole("region", { name: "Main Story" }).getByText(/^\d+%$/),
     ).toBeVisible();
     await mainStory.click();
     await route22.first().click();

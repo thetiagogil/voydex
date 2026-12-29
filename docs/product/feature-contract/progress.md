@@ -41,13 +41,15 @@ walkthrough's places and milestones in order, `tracking.mainline_roadmap_steps`)
 the route follows it: the places the story passes sit between the milestones
 as quiet stops (Route 1, Viridian City, back to Pallet Town for the Pokédex),
 a place coming back as often as the story returns to it, and side content
-where the walkthrough meets it. Each chapter is its own card that folds; only
+where the walkthrough meets it. The whole list is one card with one line down
+it: each chapter is a sign on that line that folds, only
 the one you're in starts open, and a folded one shows how far along it is as
-a bar, with a line for its optional milestones. The list opens on what
+a percent, with a line for its optional milestones. The list opens on what
 comes next: the rows that were behind you when you came are rolled up into
 one stop at the head of the line ("9 recorded", from the first of them to
-the last), and pressing it unrolls them down from there and rolls them
-back. The roll stops at the first row still to do, so a milestone you
+the last), and pressing it unrolls them above where you are (the next step
+stays where it was on screen, and you scroll up to the earlier ones) and
+rolls them back. The roll stops at the first row still to do, so a milestone you
 skipped never hides, what you record on this visit stays where it is, a
 stop opened from the map unrolls the rows it is under, and a chapter with
 nothing left shows whole. There is no switch to hide recorded milestones.

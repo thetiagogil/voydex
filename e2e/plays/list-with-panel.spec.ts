@@ -85,7 +85,7 @@ for (const width of [1024, 1440]) {
       await expectPanelLevel(page, { hasHead: true });
     });
 
-    test("starts on Story's first chapter card", async ({ page }) => {
+    test("starts on Story's list card", async ({ page }) => {
       await page.goto(`/app/plays/play/progress/story?id=${playId}`, {
         waitUntil: "networkidle",
       });

@@ -162,6 +162,16 @@ describe("StoryRoadmap", () => {
     expect(markup).toContain("2 of 3");
   });
 
+  it("is one card, its chapter a sign the line runs on from", () => {
+    const markup = render([]);
+    const sign = markup.split(/data-route-roll|<ol/)[0];
+
+    expect(markup.match(/data-slot="card"/g)).toHaveLength(1);
+    /* The first chapter: nothing above it, and the line goes down to its route. */
+    expect(sign.match(/<line /g)).toHaveLength(1);
+    expect(sign).toContain("top-1/2 h-1/2");
+  });
+
   it("says where each stop stands in one quiet line", () => {
     const markup = render([]);
 
@@ -242,5 +252,8 @@ describe("StoryRoadmap with stops behind you", () => {
       /aria-expanded="true"[^>]*data-route-roll|data-route-roll[^>]*aria-expanded="true"/,
     );
     expect(markup).not.toContain("inert");
+    /* Open, it says what pressing it does, never how many. */
+    expect(markup).toContain("Hide recorded");
+    expect(markup).not.toContain("3 recorded");
   });
 });

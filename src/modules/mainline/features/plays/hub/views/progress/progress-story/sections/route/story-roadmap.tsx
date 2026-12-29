@@ -9,6 +9,7 @@ import type { StampOrder } from "@/modules/mainline/features/plays/shared/data/p
 import type { PlayMilestoneState } from "@/modules/mainline/features/plays/shared/data/play-milestones";
 import { getPokemonTypeCssVariables } from "@/modules/reference/features/pokemon/components/pokemon-type-styles";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { Card } from "@/shared/components/ui/card";
 import { cn } from "@/shared/utils/cn";
 
 import {
@@ -26,9 +27,14 @@ import {
 } from "../../data/story-route-model";
 import { countStoryPlaceHandovers } from "../../data/story-place-pokemon";
 import type { StoryMilestone, StoryScope } from "../../types";
-import { StoryChapterCard } from "./story-chapter-card";
+import { StoryChapter } from "./story-chapter";
 import { StoryMilestoneMemento } from "./story-milestone-memento";
-import { StoryRoute, type StoryRouteRoll } from "./story-route";
+import {
+  StoryRoute,
+  StoryRouteLine,
+  type StoryRouteLineKind,
+  type StoryRouteRoll,
+} from "./story-route";
 import {
   getStoryRoutePlaceId,
   getStoryRouteStopId,
@@ -50,15 +56,15 @@ const getStoryMilestoneState = (
       : "todo";
 
 /*
- * Story as a roadmap (#108, #199): every chapter in order, each its own card
- * (`StoryChapterCard`) with its route down one line, the places on the way
- * to each milestone between them and side content as optional stops where
- * it sits (`buildStoryRoute`). Every chapter folds; only the one you're in
- * starts open, and a folded one shows how far along it is. An open chapter
- * starts on what comes next: what you had recorded when you came is rolled up
- * above it under a fade (`StoryRouteRoll`), and what you record on this
- * visit stays where it is. Chapters
- * played in any order sit together under one label. Milestones recorded
+ * Story as a roadmap (#108, #199, #698): one card with one line down it,
+ * every chapter in order as a sign on that line (`StoryChapter`) with its
+ * route under it, the places on the way to each milestone between them and
+ * side content as optional stops where it sits (`buildStoryRoute`). Every
+ * chapter folds; only the one you're in starts open, and a folded one shows
+ * how far along it is. An open chapter starts on what comes next: what you
+ * had recorded when you came is rolled up above it under a fade
+ * (`StoryRouteRoll`), and what you record on this visit stays where it is.
+ * Chapters played in any order sit together under one note on the line. Milestones recorded
  * together cascade: each stop waits as it was, then its marker stamps down,
  * one after another in Story order; one un-recorded pops back to its number.
  */
@@ -308,6 +314,47 @@ export const StoryRoadmap = ({
   };
 
   const laterChapterKeys = findLaterChapterKeys(blocks, nextMilestoneId);
+  /* A chapter's rows as the list shows them: on a phone, only the places with something there. */
+  const getShownEntries = (chapter: StoryRouteChapter) =>
+    chapter.entries.filter(
+      (entry) =>
+        showPlaces || entry.kind === "stop" || hasSomethingThere(entry),
+    );
+  /* Every chapter in the order it stands on the line. */
+  const chapterGroups = blocks.map((block) => ({
+    block,
+    chapters:
+      block.kind === "route"
+        ? splitStoryRouteChapters(block.entries)
+        : block.routes.flatMap((entries) => splitStoryRouteChapters(entries)),
+  }));
+  const chapters = chapterGroups.flatMap((group) => group.chapters);
+  /*
+   * How the line reaches a chapter's sign from the chapter above it: walked
+   * when both ends are behind you, grey past your next objective's chapter.
+   * None for the first chapter and past the last.
+   */
+  const getLineInto = (index: number): StoryRouteLineKind | null => {
+    const chapter = chapters[index];
+
+    if (index <= 0 || !chapter) {
+      return null;
+    }
+
+    if (laterChapterKeys.has(chapter.key)) {
+      return "later";
+    }
+
+    const before = getShownEntries(chapters[index - 1]).at(-1);
+    const first = getShownEntries(chapter)[0];
+
+    return before &&
+      first &&
+      isStoryRouteEntryDone(before) &&
+      isStoryRouteEntryDone(first)
+      ? "done"
+      : "ahead";
+  };
 
   const chapterCard = (chapter: StoryRouteChapter, label: string) => {
     const stops = chapter.entries.flatMap((entry) =>
@@ -322,10 +369,16 @@ export const StoryRoadmap = ({
         : [],
     );
     const isOpen = isChapterOpen(chapter.key);
-    const entries = chapter.entries.filter(
-      (entry) =>
-        showPlaces || entry.kind === "stop" || hasSomethingThere(entry),
-    );
+    const entries = getShownEntries(chapter);
+    const index = chapters.indexOf(chapter);
+    const lineIn = getLineInto(index);
+    const lineOn = getLineInto(index + 1);
+    /* From the sign down to its first row. */
+    const lineDown: StoryRouteLineKind = laterChapterKeys.has(chapter.key)
+      ? "later"
+      : entries[0] && isStoryRouteEntryDone(entries[0])
+        ? "done"
+        : "ahead";
     /*
      * What comes after your next objective steps back: the rest of its
      * chapter, and every chapter after it. What you recorded out of turn
@@ -407,8 +460,10 @@ export const StoryRoadmap = ({
     }
 
     return (
-      <StoryChapterCard
+      <StoryChapter
         key={chapter.key}
+        lineIn={lineIn}
+        lineOut={isOpen && entries.length ? lineDown : lineOn}
         later={
           laterChapterKeys.has(chapter.key) &&
           !entries.some((entry) => entry.key === selectedKey)
@@ -421,6 +476,8 @@ export const StoryRoadmap = ({
         {entries.length ? (
           <StoryRoute
             label={label}
+            leadIn={lineDown}
+            leadOut={lineOn}
             items={entries}
             getKey={(item) => item.key}
             isLater={(item) => laterKeys.has(item.key)}
@@ -432,40 +489,38 @@ export const StoryRoadmap = ({
             roll={roll}
           />
         ) : null}
-      </StoryChapterCard>
+      </StoryChapter>
     );
   };
 
-  const cards = blocks.flatMap((block) => {
-    if (block.kind === "route") {
-      return splitStoryRouteChapters(block.entries).map((chapter) =>
-        chapterCard(chapter, `${chapter.sign.name} route`),
-      );
+  const cards = chapterGroups.flatMap(({ block, chapters: group }) => {
+    const signs = group.map((chapter) =>
+      chapterCard(chapter, `${chapter.sign.name} route`),
+    );
+
+    if (block.kind === "route" || !group.length) {
+      return signs;
     }
 
-    const anyOrder = block.routes
-      .flatMap((entries) =>
-        splitStoryRouteChapters(entries).map((chapter) =>
-          chapterCard(chapter, `${chapter.sign.name} route`),
-        ),
-      )
-      .filter(Boolean);
+    const lineIn = getLineInto(chapters.indexOf(group[0]));
 
-    return anyOrder.length
-      ? [
-          <section
-            key={block.key}
-            aria-label="Chapters in any order"
-            className="grid gap-3"
-          >
-            <p className="text-ink-2 copy-label flex items-center gap-2 px-2">
-              <AppIcon icon={appIcons.product.journey} size="sm" />
-              In any order
-            </p>
-            {anyOrder}
-          </section>,
-        ]
-      : [];
+    return [
+      <section
+        key={block.key}
+        aria-label="Chapters in any order"
+        className="grid"
+      >
+        {/* A note on the line, before the chapters it speaks for. */}
+        <p className="text-ink-2 copy-label relative flex min-h-10 items-center gap-2 pr-2 pl-18.5">
+          {lineIn ? (
+            <StoryRouteLine className="top-0 h-full" kind={lineIn} />
+          ) : null}
+          <AppIcon icon={appIcons.product.journey} size="sm" />
+          In any order
+        </p>
+        {signs}
+      </section>,
+    ];
   });
 
   if (selectedKey !== seenSelectedKey) {
@@ -473,12 +528,13 @@ export const StoryRoadmap = ({
   }
 
   return (
-    <div
+    <Card
       role="region"
       aria-label={`${scope.label} route`}
-      className="grid content-start gap-4"
+      /* Visible overflow, so a recorded row's focus ring is never cut. */
+      className="gap-0 overflow-visible"
     >
       {cards}
-    </div>
+    </Card>
   );
 };

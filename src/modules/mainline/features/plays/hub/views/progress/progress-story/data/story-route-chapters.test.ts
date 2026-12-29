@@ -112,7 +112,7 @@ describe("splitStoryRouteChapters", () => {
     ]);
   });
 
-  it("finds the chapter card that draws a milestone's stop", () => {
+  it("finds the chapter that draws a milestone's stop", () => {
     const blocks: StoryRouteBlock[] = [
       {
         entries: [sign(1), stop(11), sign(2), stop(21)],
