@@ -171,9 +171,9 @@ export const StoryRouteStop = ({
         </span>
       )}
     </span>
-    {/* What you got there, on the card's right (wrapping under on a narrow one). */}
+    {/* What you got there, on the card's right. A phone shows the Pokémon you chose and never the team alone. */}
     {memento ? (
-      <span className="ml-auto flex shrink-0 self-center max-sm:basis-full max-sm:pl-17">
+      <span className="ml-auto flex shrink-0 self-center max-sm:has-[>[data-team-only]]:hidden">
         {memento}
       </span>
     ) : null}

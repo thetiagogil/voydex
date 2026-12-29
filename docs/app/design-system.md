@@ -936,7 +936,7 @@ text-select-ink` (a mode switch or scope picker takes `bg-calm`); tips that expl
   72px, and its corner is half of that, so the badge's circle and the
   row's end run side by side; the colour stays, the white band, the edge
   and the lift of the old sticker do not), with what you got there on its right
-  (the Pokémon you chose, the team then); stops still ahead sink back (a grey
+  (the Pokémon you chose, the team then; under 640px only the Pokémon you chose, since the team wrapped under the words and made each badge's row half as tall again, and the step's sheet shows it); stops still ahead sink back (a grey
   ring on `bg-surface-2`, a quieter name that keeps 4.5:1), and the one open
   wears a `ring-select-ink` ring. From 1024px the open stop or place shows
   in a sticky panel beside the route (`ListWithPanel`, as Team's roster),

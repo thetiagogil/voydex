@@ -6,7 +6,11 @@ import type { StoryMilestone } from "../../types";
 /*
  * What you got at a recorded milestone, on its stop's right (#199):
  * the Pokémon you chose (your first partner, the fossil's), as its portrait,
- * and the team you had then, small. Nothing when neither was recorded.
+ * and the team you had then, small. Nothing when neither was recorded. On a
+ * phone only the Pokémon you chose shows: the team wrapped under the words
+ * and made every badge's row half as tall again, and the step's own sheet
+ * shows it (chosen 2026-12-29). With a team alone it says so
+ * (`data-team-only`), and the stop leaves it out there.
  */
 export const StoryMilestoneMemento = ({
   milestone,
@@ -23,7 +27,12 @@ export const StoryMilestoneMemento = ({
   }
 
   return (
-    <span className="flex flex-wrap items-center gap-x-3 gap-y-1 py-1">
+    <span
+      data-team-only={
+        choice?.imageUrl || milestone.selectedDecisionLabel ? undefined : ""
+      }
+      className="flex flex-wrap items-center gap-x-3 gap-y-1 py-1"
+    >
       {/* The Pokémon you chose, as its portrait; a choice without one, by name. */}
       {choice?.imageUrl ? (
         <PokemonAvatar
@@ -38,7 +47,7 @@ export const StoryMilestoneMemento = ({
         </span>
       ) : null}
       {team.length ? (
-        <span className="flex -space-x-1">
+        <span className="flex -space-x-1 max-sm:hidden">
           <span className="sr-only">
             Your team then: {team.map(getPlayTeamSnapshotMemberName).join(", ")}
           </span>
