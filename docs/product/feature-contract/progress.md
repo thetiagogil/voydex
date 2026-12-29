@@ -101,20 +101,30 @@ are, as in the games: in a town in its picture's place, on a cave's mark, in
 the middle of a road. Red is only what is open. Your next badge waits on the
 corner of its town. Every road starts and ends where it does in the games, and
 the square two roads turn on belongs to one of them (`corners`), so the other
-stops straight at its edge. A place entered through a town (the S.S. Anne in
+stops straight at its edge. A road is one width whether grey, walked or open,
+and each colour's roads are drawn as one shape, so no line shows where two
+meet. A place entered through a town (the S.S. Anne in
 Vermilion City, the Safari Zone in Fuchsia City) has no mark of its own: the
 open town lists it under "Access to", and the place opened from there shows
 the town under its name, with an arrow back to it. Only a place with its own
 ground (a cave, a forest, the Power Plant, the Seafoam Islands) has a mark.
+A place on the map stands for the place, not for one time the story comes
+there: opened from the map, a place the story comes to more than once
+(Route 1, four times) lists every visit in order under "Visits", numbered,
+the ones behind you in blue and the next one marked "Next", with the battles
+of them all. A row of the list is one visit and opens that one.
 The other maps keep the first look until each is drawn again. The Milestones
 button on the map's corner, off at first and kept on the device, puts the
-story on the drawing: each place's milestones as marks in a white pill, a
-badge or the League a little bigger than a rival or a boss (a choice or a
-legendary you may skip has no mark). On a charted map a mark is a small
-block, as its towns are: white with a grey edge ahead, your next one edged
-blue, and solid blue once recorded, so what is done reads as strongly as a
-town you've been to. The mark you opened stands over its neighbours. Off, a
-place's tip, its panel and the list still name them.
+story on the drawing: each place's milestones as marks in a white pill, every
+one the same small size, a badge told by its picture (a choice or a
+legendary you may skip has no mark). On a charted map a mark is round, as a
+badge is, on the map itself: white with a grey edge ahead, your next one
+edged blue, and solid blue once recorded, so what is done reads as strongly
+as a town you've been to. A place with several (a city's Gym and its tower)
+joins them in one thin capsule in the road's colour, blue once you've been
+there, so they read as one stop. The mark you opened
+stands over its neighbours. Off, a place's panel and the list still name
+them.
 Names are off at first, so only where you are, the open place and a lit one
 are named; the Names button on the map's corner shows every name, and the
 device remembers it. On a charted map a town's name stands over it unless
@@ -123,9 +133,12 @@ name is cut. A cave at the end of a dotted way (Cerulean Cave) opens alone:
 only the cave turns red, not the way to it. A cave with two mouths (Diglett's
 Cave) shows a faint dashed line between them while it is open, for the
 tunnel. At a phone's width the two buttons are icons (a flag,
-a tag). Pointing at a place shows a tip with its name, how many
-Pokémon are found there, what happens there (recorded, next or ahead) and
-what is inside it. Roads and places you've passed are blue, a tunnel is
+a tag). Pointing at a place shows its name and nothing more: what happens
+there is in the list and in its panel. A road's name stands over it, and
+under it where the map's buttons would cover it. The open road is the road
+itself in red where it was grey or blue, ending flush where it meets a town
+or another road, with no glow round it: a soft shadow along a road is only
+for the pointer. Roads and places you've passed are blue, a tunnel is
 dotted, and your first team member stands where you are (your next
 objective's place). A road, a town or a cave opens the same detail the list
 opens, and so does a mark; the open town lists what it gives access to (its
@@ -139,9 +152,20 @@ may skip included, and the map is kept short enough for both to fit the
 screen. The row opens on your next objective, a swipe settles on a card and
 the map moves to where it happens, and a card opens its milestone's sheet.
 Recording a step moves the row on to the next objective.
-From 1024px the panel beside the map starts with two buttons that name the
-steps before and after, in the same order, and from a place there is one,
-back to the step you were on.
+From 1024px a map that opens first (Red, Blue and Yellow) has the list
+beside it, with no Map and List switch: the list on the left, the map on the
+right, following the scroll. A step or a place, opened from the list or the
+map, stands where the list was, under "All steps", which leads back to the
+list where you left it (or to the row of a step reached another way, in the
+middle of the screen). The row you come back to flashes the blue ring of
+every landing. A step has two arrows beside it
+that name the steps before and after. The list holds no open step at first,
+so your next objective has its Record on its own row, and recording there
+keeps the list. Pointing at a row, or moving the keyboard onto it, draws its
+place on the map as the open one, and pointing at a place on the map lights
+its rows in the list. A map still behind the switch keeps the panel beside
+it, which starts with two buttons that name the steps before and after, in
+the same order, and from a place there is one, back to the step you were on.
 
 Story holds story beats, not one milestone per battle. A beat is a required
 visit where the story stops you: a Gym, trial or League match; a confrontation
@@ -194,7 +218,7 @@ stamp wears its badge, a Grand Trial with a gold ring. Stamps carry no
 words under them; each names itself to a pointer and a screen reader. A trial that hands out no Z-Crystal (Ilima's
 bonus trial) gets no stamp. Recording one stamps it as it does a badge.
 Story has no stamp card of its own: its badges are the stops of its list and
-the blocks of its map.
+the marks of its map.
 
 A stop shows completion state, identity and one quiet line (the date it was
 recorded, Next objective, Locked or Optional). The sheet owns the

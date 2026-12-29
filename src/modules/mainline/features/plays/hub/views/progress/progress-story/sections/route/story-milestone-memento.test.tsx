@@ -39,14 +39,26 @@ const chosen = {
 } as unknown as Partial<StoryMilestone>;
 const team = [member(1, "Charmeleon"), member(2, "Pidgeotto")];
 
-const render = (overrides: Partial<StoryMilestone>) =>
+const render = (overrides: Partial<StoryMilestone>, teamHidden = false) =>
   renderToStaticMarkup(
-    <StoryMilestoneMemento milestone={milestone(overrides)} />,
+    <StoryMilestoneMemento
+      milestone={milestone(overrides)}
+      teamHidden={teamHidden}
+    />,
   );
 
 describe("StoryMilestoneMemento", () => {
   it("shows nothing when neither a choice nor a team was recorded", () => {
     expect(render({})).toBe("");
+  });
+
+  it("leaves the team out of the narrow list beside the map", () => {
+    const markup = render({ ...chosen, snapshotMembers: team }, true);
+
+    expect(markup).toContain('alt="Charmander"');
+    expect(markup).not.toContain("Your team then");
+    /* A team alone leaves nothing to show there. */
+    expect(render({ snapshotMembers: team }, true)).toBe("");
   });
 
   it("keeps the team off a phone, where it made the row taller", () => {

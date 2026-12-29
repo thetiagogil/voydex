@@ -1,7 +1,7 @@
 "use client";
 
 import { StatusBadge } from "@/shared/components/labels/status-badge";
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 
 import { MilestoneMarker } from "@/modules/mainline/features/plays/shared/components/milestone-marker";
 import { PlayMomentTime } from "@/modules/mainline/features/plays/shared/components/play-moment-time";
@@ -9,6 +9,7 @@ import type { StampOrder } from "@/modules/mainline/features/plays/shared/data/p
 import type { PlayMilestoneState } from "@/modules/mainline/features/plays/shared/data/play-milestones";
 import { getPokemonTypeCssVariables } from "@/modules/reference/features/pokemon/components/pokemon-type-styles";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { getHoverFocusHandlers } from "@/shared/hooks/use-hover-focus";
 import { Card } from "@/shared/components/ui/card";
 import { cn } from "@/shared/utils/cn";
 
@@ -40,6 +41,7 @@ import {
   getStoryRouteStopId,
   StoryRoutePlace,
   StoryRouteStop,
+  type StoryRoutePointing,
 } from "./story-route-stop";
 
 type StoryRoutePlaceEntry = Extract<StoryRouteEntry, { kind: "place" }>;
@@ -69,8 +71,11 @@ const getStoryMilestoneState = (
  * one after another in Story order; one un-recorded pops back to its number.
  */
 export const StoryRoadmap = ({
+  compact = false,
   fadingMilestoneIds,
   getPlaceBattleCount,
+  linked = null,
+  nextAction,
   onMilestoneSelect,
   onMotionEnd,
   onPlaceSelect,
@@ -83,9 +88,30 @@ export const StoryRoadmap = ({
   waitingMilestoneIds,
 }: {
   /* The milestones un-recorded a moment ago, whose markers pop back once. */
+  /*
+   * The list in a narrow column beside the map (#702): a recorded stop
+   * shows the Pokémon you chose and never the team, as on a phone.
+   */
+  compact?: boolean;
   fadingMilestoneIds: ReadonlySet<number>;
   /* The battles at a place on the way, for its row. */
   getPlaceBattleCount: (entry: StoryRoutePlaceEntry) => number;
+  /*
+   * Beside the map (#702) the list and the map light each other: a row
+   * pointed at names its place (`onPoint`), a row whose place is under the
+   * pointer on the map comes forward (`isLit`), and the row you come back to
+   * from its step is landed on (`isLanded`, by its key).
+   */
+  linked?: {
+    isLanded: (key: string) => boolean;
+    isLit: (placeId: number | null) => boolean;
+    onPoint: (placeId: number | null) => void;
+  } | null;
+  /*
+   * What records your next objective, on its row: beside the map no detail
+   * stands open to hold it (#702).
+   */
+  nextAction?: (milestone: StoryMilestone) => ReactNode;
   onMilestoneSelect: (milestone: StoryMilestone) => void;
   /* Called once a marker has stamped or popped. */
   onMotionEnd: (milestoneId: number) => void;
@@ -200,12 +226,26 @@ export const StoryRoadmap = ({
     return handovers.gifts + handovers.trades + getPlaceBattleCount(item) > 0;
   };
 
+  /* A row names its place while the pointer or the keyboard is on it. */
+  const getPointing = (
+    placeId: number | null,
+  ): StoryRoutePointing | undefined =>
+    linked && placeId !== null
+      ? {
+          ...getHoverFocusHandlers(placeId, linked.onPoint),
+          onPointerLeave: () => linked.onPoint(null),
+        }
+      : undefined;
+
   const renderEntry = (item: StoryRouteItem, later = false) => {
     if (item.kind === "place") {
       const handovers = getHandovers(item);
 
       return (
         <StoryRoutePlace
+          landed={linked?.isLanded(item.key)}
+          lit={linked?.isLit(item.place.id)}
+          pointing={getPointing(item.place.id)}
           battleCount={getPlaceBattleCount(item)}
           giftCount={handovers.gifts}
           tradeCount={handovers.trades}
@@ -234,13 +274,17 @@ export const StoryRoadmap = ({
           ? "unrecorded"
           : null;
 
-    return (
+    const action = state === "next" ? nextAction?.(milestone) : null;
+    const stop = (
       <StoryRouteStop
         id={getStoryRouteStopId(milestone.id)}
+        landed={linked?.isLanded(item.key)}
+        lit={linked?.isLit(milestone.place?.id ?? null)}
+        pointing={getPointing(milestone.place?.id ?? null)}
         later={later && state === "todo"}
         memento={
           state === "done" ? (
-            <StoryMilestoneMemento milestone={milestone} />
+            <StoryMilestoneMemento milestone={milestone} teamHidden={compact} />
           ) : null
         }
         /* A recorded stop on the way is a row of its own, tinted in its badge's type. */
@@ -310,6 +354,16 @@ export const StoryRoadmap = ({
           ) : null
         }
       />
+    );
+
+    /* Its Record stands at the row's end, beside the stop and never inside it. */
+    return action ? (
+      <>
+        {stop}
+        <span className="flex shrink-0 items-center pr-2">{action}</span>
+      </>
+    ) : (
+      stop
     );
   };
 

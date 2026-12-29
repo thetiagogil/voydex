@@ -1,4 +1,9 @@
-import type { AnimationEventHandler, CSSProperties, ReactNode } from "react";
+import type {
+  AnimationEventHandler,
+  ButtonHTMLAttributes,
+  CSSProperties,
+  ReactNode,
+} from "react";
 
 import { tourTarget } from "@/config/tour";
 import type { PlayMilestoneState } from "@/modules/mainline/features/plays/shared/data/play-milestones";
@@ -13,6 +18,12 @@ export const getStoryRouteStopId = (milestoneId: number) =>
 
 /* A place's button id on the route, by its route key. */
 export const getStoryRoutePlaceId = (key: string) => `story-${key}`;
+
+/* A row's id by its route key, a milestone's (`stop-<id>`) or a place's. */
+export const getStoryRouteRowId = (key: string) =>
+  key.startsWith("stop-")
+    ? getStoryRouteStopId(Number(key.slice(5)))
+    : getStoryRoutePlaceId(key);
 
 /* The selected stop's ring round its marker or dot. */
 const selectedRing =
@@ -32,6 +43,21 @@ const laterWords =
   "opacity-60 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100";
 
 /*
+ * What a row answers to beside the map (#702): pointing at it, or moving
+ * the keyboard onto it, lights its place on the map.
+ */
+export type StoryRoutePointing = Pick<
+  ButtonHTMLAttributes<HTMLButtonElement>,
+  "onBlur" | "onFocus" | "onPointerEnter" | "onPointerLeave"
+>;
+
+/* Lit from the map, a row not yet recorded looks as it does under the pointer, on the hover fill. */
+const litRow = "row-lit";
+
+/* The row you come back to from its step: the quick blue ring of every landing, on the row itself. */
+const landedRow = "landed-ring-own";
+
+/*
  * One milestone on the Story route: its marker on the line, its name and one
  * quiet line beside it (where it happens, then Next objective, Locked or
  * Optional). A recorded one adds its date, small, on a line of its own. The whole stop opens the milestone; the one open in
@@ -45,7 +71,9 @@ const laterWords =
  */
 export const StoryRouteStop = ({
   id,
-  later = false,
+  landed = false,
+  later: comesLater = false,
+  lit = false,
   memento,
   opensSheet,
   marker,
@@ -53,6 +81,7 @@ export const StoryRouteStop = ({
   onAnimationEnd,
   onSelect,
   place,
+  pointing,
   recordedOn,
   selected,
   state,
@@ -60,12 +89,16 @@ export const StoryRouteStop = ({
   tint,
 }: {
   id: string;
+  /* You came back to it from its step: it flashes the landing ring. */
+  landed?: boolean;
   /*
    * Past your next objective: the row loses its colour and its name (less
    * bold) and marker go much lighter, until you point at it, focus it or
    * open it, so what you can do now stands out.
    */
   later?: boolean;
+  /* Its place is under the pointer on the map beside it: it comes forward as under your own. */
+  lit?: boolean;
   marker: ReactNode;
   /* What you got there, under a recorded stop: the choice, the team then. */
   memento?: ReactNode;
@@ -76,6 +109,7 @@ export const StoryRouteStop = ({
   opensSheet: boolean;
   /* Where it happens, before its status. */
   place: string | null;
+  pointing?: StoryRoutePointing;
   /* When it was recorded: small and quiet, under where it happens. */
   recordedOn?: ReactNode;
   selected: boolean;
@@ -84,101 +118,115 @@ export const StoryRouteStop = ({
   status: ReactNode;
   /* Recorded on the way: a row of its own in this tint (`--t`, its badge's type). */
   tint?: CSSProperties | null;
-}) => (
-  <button
-    id={id}
-    type="button"
-    aria-haspopup={opensSheet ? "dialog" : undefined}
-    aria-current={selected ? "true" : undefined}
-    {...(state === "next" ? tourTarget("story-next") : null)}
-    onClick={onSelect}
-    onAnimationEnd={onAnimationEnd}
-    style={tint ?? undefined}
-    className={cn(
-      "focus-ring flex w-full flex-wrap items-center gap-x-3 text-left",
-      /*
-       * Pulled left by what its padding adds, so its marker stays on the
-       * line with the stops around it.
-       */
-      tint
-        ? "tile-link-earned my-1 -ml-0.5 w-[calc(100%+0.125rem)]"
-        : "group rounded-lg py-1.5 pr-2 pl-1.5",
-      later && !selected && laterRow,
-    )}
-  >
-    <span data-route-node className="grid size-14 shrink-0 place-items-center">
-      <span
-        className={cn(
-          "grid place-items-center rounded-full transition-[box-shadow,scale] duration-150",
-          /* Not yet recorded: the place's light hover, its marker grows a little. */
-          !tint && "group-hover:scale-105",
-          /*
-           * The marker fades over a white disc of its own size, so the line
-           * never shows through it.
-           */
-          later &&
-            !selected &&
-            "bg-surface *:opacity-50 *:transition-opacity group-hover:*:opacity-100 group-focus-visible:*:opacity-100",
-          selected && selectedRing,
-        )}
-      >
-        {marker}
-      </span>
-    </span>
-    {/* Takes what's left, so a long place line wraps here and never pushes the memento under. */}
-    <span
-      data-later-words={later && !selected ? "" : undefined}
+}) => {
+  /* Lit or landed on, a later row has its colour back, so the ring is blue. */
+  const later = comesLater && !lit && !landed;
+
+  return (
+    <button
+      id={id}
+      type="button"
+      aria-haspopup={opensSheet ? "dialog" : undefined}
+      aria-current={selected ? "true" : undefined}
+      data-landed={landed ? "" : undefined}
+      data-lit={lit ? "" : undefined}
+      {...(state === "next" ? tourTarget("story-next") : null)}
+      {...pointing}
+      onClick={onSelect}
+      onAnimationEnd={onAnimationEnd}
+      style={tint ?? undefined}
       className={cn(
-        "flex min-w-0 flex-1 flex-col gap-0.5",
-        later && !selected && laterWords,
+        "focus-ring flex w-full flex-wrap items-center gap-x-3 text-left",
+        landedRow,
+        /*
+         * Pulled left by what its padding adds, so its marker stays on the
+         * line with the stops around it.
+         */
+        tint
+          ? "tile-link-earned my-1 -ml-0.5 w-[calc(100%+0.125rem)]"
+          : cn("group rounded-lg py-1.5 pr-2 pl-1.5", litRow),
+        later && !selected && laterRow,
       )}
     >
       <span
+        data-route-node
+        className="grid size-14 shrink-0 place-items-center"
+      >
+        <span
+          className={cn(
+            "grid place-items-center rounded-full transition-[box-shadow,scale] duration-150",
+            /* Not yet recorded: the place's light hover, its marker grows a little. */
+            !tint && "group-hover:scale-105 group-data-lit:scale-105",
+            /*
+             * The marker fades over a white disc of its own size, so the line
+             * never shows through it.
+             */
+            later &&
+              !selected &&
+              "bg-surface *:opacity-50 *:transition-opacity group-hover:*:opacity-100 group-focus-visible:*:opacity-100",
+            selected && selectedRing,
+          )}
+        >
+          {marker}
+        </span>
+      </span>
+      {/* Takes what's left, so a long place line wraps here and never pushes the memento under. */}
+      <span
+        data-later-words={later && !selected ? "" : undefined}
         className={cn(
-          "copy-strong leading-tight",
-          state === "next" || selected
-            ? "text-select-ink"
-            : state === "todo"
-              ? /* A light hover: the name comes forward. */
-                cn(
-                  "text-ink-3 group-hover:text-ink transition-colors",
-                  later ? "font-semibold" : "font-bold",
-                )
-              : "text-ink",
+          "flex min-w-0 flex-1 flex-col gap-0.5",
+          later && !selected && laterWords,
         )}
       >
-        {name}
-      </span>
-      {place || status ? (
-        <FactRow
+        <span
           className={cn(
-            "text-13",
-            /* A recorded row's three lines stay inside its marker's height. */
-            tint && "leading-tight",
-            state === "next"
-              ? "text-select-ink font-extrabold"
-              : "text-ink-3 font-semibold",
+            "copy-strong leading-tight",
+            state === "next" || selected
+              ? "text-select-ink"
+              : state === "todo"
+                ? /* A light hover: the name comes forward. */
+                  cn(
+                    "text-ink-3 group-hover:text-ink group-data-lit:text-ink transition-colors",
+                    later ? "font-semibold" : "font-bold",
+                  )
+                : "text-ink",
           )}
-          facts={[place, status]}
-        />
-      ) : null}
-      {recordedOn ? (
-        <span className="text-ink-3 copy-meta leading-tight">{recordedOn}</span>
-      ) : null}
-      {status || recordedOn ? null : (
-        <span className="sr-only">
-          {state === "next" ? "Next objective" : "Not recorded"}
+        >
+          {name}
         </span>
-      )}
-    </span>
-    {/* What you got there, on the card's right. A phone shows the Pokémon you chose and never the team alone. */}
-    {memento ? (
-      <span className="ml-auto flex shrink-0 self-center max-sm:has-[>[data-team-only]]:hidden">
-        {memento}
+        {place || status ? (
+          <FactRow
+            className={cn(
+              "text-13",
+              /* A recorded row's three lines stay inside its marker's height. */
+              tint && "leading-tight",
+              state === "next"
+                ? "text-select-ink font-extrabold"
+                : "text-ink-3 font-semibold",
+            )}
+            facts={[place, status]}
+          />
+        ) : null}
+        {recordedOn ? (
+          <span className="text-ink-3 copy-meta leading-tight">
+            {recordedOn}
+          </span>
+        ) : null}
+        {status || recordedOn ? null : (
+          <span className="sr-only">
+            {state === "next" ? "Next objective" : "Not recorded"}
+          </span>
+        )}
       </span>
-    ) : null}
-  </button>
-);
+      {/* What you got there, on the card's right. A phone shows the Pokémon you chose and never the team alone. */}
+      {memento ? (
+        <span className="ml-auto flex shrink-0 self-center max-sm:has-[>[data-team-only]]:hidden">
+          {memento}
+        </span>
+      ) : null}
+    </button>
+  );
+};
 
 /*
  * One count on a place's line: its icon and number, its word from 640px.
@@ -215,10 +263,13 @@ export const StoryRoutePlace = ({
   battleCount,
   giftCount,
   id,
-  later = false,
+  landed = false,
+  later: comesLater = false,
+  lit = false,
   name,
   onSelect,
   opensSheet,
+  pointing,
   reached,
   selected,
   tradeCount,
@@ -227,101 +278,115 @@ export const StoryRoutePlace = ({
   /* Pokémon handed over there as gifts (fossils and Eggs too). */
   giftCount: number;
   id: string;
+  /* You came back to it from its details: it flashes the landing ring. */
+  landed?: boolean;
   /* Past your next objective: it steps back as a later milestone does. */
   later?: boolean;
+  /* It is under the pointer on the map beside it. */
+  lit?: boolean;
   name: string;
   onSelect: () => void;
   opensSheet: boolean;
+  pointing?: StoryRoutePointing;
   reached: boolean;
   selected: boolean;
   /* In-game trades offered there. */
   tradeCount: number;
-}) => (
-  <button
-    id={id}
-    type="button"
-    aria-haspopup={opensSheet ? "dialog" : undefined}
-    {...tourTarget("story-place")}
-    aria-current={selected ? "true" : undefined}
-    onClick={onSelect}
-    className={cn(
-      "focus-ring group flex w-full items-center gap-3 rounded-lg pr-2 pl-1.5 text-left",
-      later && !selected && laterRow,
-    )}
-  >
-    {/* Its dot sets the line's step, 40px and 44px on phones, as a milestone's marker does. */}
-    <span
-      data-route-node
-      className="grid min-h-10 w-14 shrink-0 place-items-center max-md:min-h-11"
-    >
-      <span
-        className={cn(
-          /* A light hover: the dot grows a little and the name comes forward. */
-          "size-3.5 rounded-full transition-[box-shadow,scale] duration-150 group-hover:scale-125",
-          reached
-            ? "bg-progress"
-            : "bg-surface inset-ring-dash inset-ring-[3px]",
-          selected && selectedRing,
-        )}
-      />
-    </span>
-    {/* Its name, and on the same line, what's there. Its note is in its detail. */}
-    <span
-      data-later-words={later && !selected ? "" : undefined}
+}) => {
+  const later = comesLater && !lit && !landed;
+
+  return (
+    <button
+      id={id}
+      type="button"
+      aria-haspopup={opensSheet ? "dialog" : undefined}
+      {...tourTarget("story-place")}
+      aria-current={selected ? "true" : undefined}
+      data-landed={landed ? "" : undefined}
+      data-lit={lit ? "" : undefined}
+      {...pointing}
+      onClick={onSelect}
       className={cn(
-        "flex min-w-0 flex-1 items-baseline gap-3 py-1",
-        later && !selected && laterWords,
+        "focus-ring group flex w-full items-center gap-3 rounded-lg pr-2 pl-1.5 text-left",
+        landedRow,
+        litRow,
+        later && !selected && laterRow,
       )}
     >
+      {/* Its dot sets the line's step, 40px and 44px on phones, as a milestone's marker does. */}
       <span
-        className={cn(
-          "copy-note min-w-0 truncate transition-colors",
-          selected
-            ? "text-select-ink"
-            : later
-              ? "text-ink-3 group-hover:text-ink"
-              : "text-ink-2 group-hover:text-ink",
-        )}
+        data-route-node
+        className="grid min-h-10 w-14 shrink-0 place-items-center max-md:min-h-11"
       >
-        {name}
-        {reached ? <span className="sr-only">, passed</span> : null}
-      </span>
-      {battleCount || giftCount || tradeCount ? (
         <span
           className={cn(
-            "text-ink-3 copy-meta ml-auto inline-flex shrink-0 items-center gap-3",
-            /* What's there steps back further: its icons are solid, so they read darker than words. */
-            later &&
-              !selected &&
-              "opacity-70 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100",
+            /* A light hover: the dot grows a little and the name comes forward. */
+            "size-3.5 rounded-full transition-[box-shadow,scale] duration-150 group-hover:scale-125 group-data-lit:scale-125",
+            reached
+              ? "bg-progress"
+              : "bg-surface inset-ring-dash inset-ring-[3px]",
+            selected && selectedRing,
+          )}
+        />
+      </span>
+      {/* Its name, and on the same line, what's there. Its note is in its detail. */}
+      <span
+        data-later-words={later && !selected ? "" : undefined}
+        className={cn(
+          "flex min-w-0 flex-1 items-baseline gap-3 py-1",
+          later && !selected && laterWords,
+        )}
+      >
+        <span
+          className={cn(
+            "copy-note min-w-0 truncate transition-colors",
+            selected
+              ? "text-select-ink"
+              : later
+                ? "text-ink-3 group-hover:text-ink"
+                : "text-ink-2 group-hover:text-ink group-data-lit:text-ink",
           )}
         >
-          {battleCount ? (
-            <PlaceMark
-              count={battleCount}
-              icon={appIcons.product.battle}
-              one="battle"
-              many="battles"
-            />
-          ) : null}
-          {giftCount ? (
-            <PlaceMark
-              count={giftCount}
-              icon={appIcons.product.gift}
-              one="gift"
-              many="gifts"
-            />
-          ) : null}
-          {tradeCount ? (
-            <PlaceMark
-              count={tradeCount}
-              icon={appIcons.product.trade}
-              one="trade"
-              many="trades"
-            />
-          ) : null}
+          {name}
+          {reached ? <span className="sr-only">, passed</span> : null}
         </span>
-      ) : null}
-    </span>
-  </button>
-);
+        {battleCount || giftCount || tradeCount ? (
+          <span
+            className={cn(
+              "text-ink-3 copy-meta ml-auto inline-flex shrink-0 items-center gap-3",
+              /* What's there steps back further: its icons are solid, so they read darker than words. */
+              later &&
+                !selected &&
+                "opacity-70 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100",
+            )}
+          >
+            {battleCount ? (
+              <PlaceMark
+                count={battleCount}
+                icon={appIcons.product.battle}
+                one="battle"
+                many="battles"
+              />
+            ) : null}
+            {giftCount ? (
+              <PlaceMark
+                count={giftCount}
+                icon={appIcons.product.gift}
+                one="gift"
+                many="gifts"
+              />
+            ) : null}
+            {tradeCount ? (
+              <PlaceMark
+                count={tradeCount}
+                icon={appIcons.product.trade}
+                one="trade"
+                many="trades"
+              />
+            ) : null}
+          </span>
+        ) : null}
+      </span>
+    </button>
+  );
+};

@@ -7,8 +7,12 @@ import { OverlaySheet } from "@/shared/components/overlays/overlay-sheet";
 import { SheetSection } from "@/shared/components/overlays/sheet-section";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { IconDisc } from "@/shared/components/labels/icon-disc";
+import { StatusBadge } from "@/shared/components/labels/status-badge";
+import { StepNumber } from "@/shared/components/labels/step-number";
 import { Button } from "@/shared/components/ui/button";
+import { cn } from "@/shared/utils/cn";
 
+import type { StoryPlaceVisit } from "../../data/story-map-model";
 import type { StoryMatchupBattle } from "../../data/story-matchups-model";
 import {
   getStoryPlacePokemonByForm,
@@ -69,7 +73,9 @@ export const StoryAccessBack = ({
  * sheet they are in full at once: a part per way, two across, a gift's
  * giver and when said once for the ones that share them. Opened from the
  * map, a town lists the places entered through it under Access to (its
- * tower, its Safari Zone).
+ * tower, its Safari Zone), and a place the story comes to more than once
+ * lists every visit in order, the ones behind you numbered in blue and the
+ * next one marked (#702), where a row of the list opens the one visit it is.
  */
 export const StoryPlaceDetail = ({
   access,
@@ -80,6 +86,7 @@ export const StoryPlaceDetail = ({
   onBattleSelect,
   place,
   pokemon,
+  visits,
 }: {
   access?: StoryPlaceAccess | null;
   battles: StoryMatchupBattle[];
@@ -91,6 +98,8 @@ export const StoryPlaceDetail = ({
   place: StoryPlace;
   /* The Pokémon found there, by way. */
   pokemon: StoryPlacePokemonGroup[];
+  /* Every time the story comes there, in place of the one note. */
+  visits?: StoryPlaceVisit[] | null;
 }) => {
   const [detailsOpen, setDetailsOpen] = useState(false);
   /* Each Pokémon once, with every way you meet it there. */
@@ -98,7 +107,47 @@ export const StoryPlaceDetail = ({
 
   return (
     <>
-      {note ? <p className="text-ink copy-body">{note}</p> : null}
+      {visits?.length ? (
+        <SheetSection
+          heading={compact ? "label" : "title"}
+          title="Visits"
+          aside={visits.length}
+        >
+          <ol className="grid gap-4">
+            {visits.map((visit, index) => (
+              <li
+                key={visit.key}
+                aria-current={visit.state === "next" ? "step" : undefined}
+                className="flex items-start gap-3"
+              >
+                <StepNumber
+                  number={index + 1}
+                  quiet={visit.state !== "passed"}
+                />
+                <div className="grid min-w-0 flex-1 justify-items-start gap-2">
+                  {visit.state === "next" ? (
+                    <StatusBadge tone="neutral">Next</StatusBadge>
+                  ) : null}
+                  <p
+                    className={cn(
+                      "copy-body",
+                      visit.state === "next" ? "text-ink" : "text-ink-2",
+                    )}
+                  >
+                    <span className="sr-only">
+                      Visit {index + 1}
+                      {visit.state === "passed" ? ", passed" : ""}:{" "}
+                    </span>
+                    {visit.note ?? "Passing through."}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </SheetSection>
+      ) : note ? (
+        <p className="text-ink copy-body">{note}</p>
+      ) : null}
       {access?.places.length ? (
         <SheetSection heading={compact ? "label" : "title"} title="Access to">
           <ul className="grid gap-3">

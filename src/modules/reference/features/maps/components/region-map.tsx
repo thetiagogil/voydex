@@ -22,6 +22,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/shared/components/ui/tooltip";
+import { getHoverFocusHandlers } from "@/shared/hooks/use-hover-focus";
 import { useStoredChoice } from "@/shared/hooks/use-stored-choice";
 import { cn } from "@/shared/utils/cn";
 
@@ -36,9 +37,7 @@ import {
   getMapSheet,
   getMapTownBlock,
   isMapCity,
-  mapRoadEdge,
   mapRoadWidth as roadWidth,
-  type MapRoadDrawing,
   toSheet,
   toSheetShare,
 } from "../data/region-map-drawing";
@@ -207,54 +206,6 @@ const MapYou = ({
   </span>
 );
 
-/*
- * One band of the open road: its glow, its white edge or its red. `past` is
- * how far it runs over the road's ends.
- */
-const OpenRoadLayer = ({
-  charted,
-  className,
-  corner,
-  opacity,
-  past,
-  road,
-  width,
-}: {
-  charted: boolean;
-  className: string;
-  corner: number;
-  opacity?: number;
-  past: number;
-  road: MapRoadDrawing;
-  width: number;
-}) => (
-  <g className={className} opacity={opacity}>
-    <path
-      d={charted ? road.bodyPath : road.path}
-      fill="none"
-      strokeWidth={width}
-      strokeLinecap={charted ? "butt" : "round"}
-    />
-    {road.ends.map(({ at: [x, y], turn }) => (
-      <rect
-        key={`${x}/${y}`}
-        data-road-end="soft"
-        stroke="none"
-        /* Its inner corners lie under the body. */
-        x={-4 - corner}
-        y={-width / 2}
-        width={4 + corner + past}
-        height={width}
-        rx={corner}
-        transform={`translate(${x} ${y}) rotate(${turn})`}
-      />
-    ))}
-    {road.openEnds.map(([x, y]) => (
-      <circle key={`${x}/${y}`} stroke="none" cx={x} cy={y} r={width / 2} />
-    ))}
-  </g>
-);
-
 const getTownIcon = (town: { league?: true; name: string }) =>
   town.league
     ? appIcons.milestones.champion
@@ -371,8 +322,9 @@ const MapLayerToggle = ({
  * A page that stands something under it below 1024px sets
  * `--region-map-height`, so both fit the screen.
  * `shownSlug` moves it to a place picked outside it (in a list under the
- * map). A `plain` place is only drawn, for a map that shows where things
- * are and opens nothing else.
+ * map). `onPlacePoint` names the place under the pointer or the keyboard,
+ * so a list beside the map can light the same place. A `plain` place is
+ * only drawn, for a map that shows where things are and opens nothing else.
  *
  * A map of two regions (the Johto games walk Johto, then Kanto) draws
  * them side by side, each as big as a map of one, joined by the road
@@ -405,6 +357,7 @@ export const RegionMap = ({
   map,
   marksName,
   notice,
+  onPlacePoint,
   onPlaceSelect,
   opensSheet = false,
   places,
@@ -422,6 +375,11 @@ export const RegionMap = ({
   marksName?: string;
   /* Stands on the map's top corner: what the lit places are, and its way out. */
   notice?: ReactNode;
+  /*
+   * The place under the pointer or the keyboard, and null once it leaves:
+   * for a list beside the map that lights the same place.
+   */
+  onPlacePoint?: (slug: string | null) => void;
   onPlaceSelect: (slug: string) => void;
   /* A place opens a sheet (below 1024px), not a panel beside the map. */
   opensSheet?: boolean;
@@ -438,7 +396,14 @@ export const RegionMap = ({
   shownSlug?: string | null;
 }) => {
   const viewport = useRef<HTMLDivElement>(null);
+  /* The buttons on the map's corner: no road's name stands behind them. */
+  const controls = useRef<HTMLDivElement>(null);
   const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
+  /* The place under the pointer or the keyboard: here, and for whoever listens. */
+  const pointAt = (slug: string | null) => {
+    setHoveredSlug(slug);
+    onPlacePoint?.(slug);
+  };
   /* The drawing is bigger than its window, so it can be dragged about. */
   const [canMove, setCanMove] = useState(false);
   /* The region in the middle of the window, on a map of several. */
@@ -652,6 +617,37 @@ export const RegionMap = ({
     openOnRef.current = openOn;
   });
 
+  /*
+   * `clearTags`: a road's name stands over its road, and under it where that
+   * would put it behind the map's buttons. Read after every draw from where
+   * the name would stand over the road, whichever side it is on now, so the
+   * answer never flips back and forth.
+   */
+  useLayoutEffect(() => {
+    const bar = controls.current?.getBoundingClientRect();
+
+    if (!bar) {
+      return;
+    }
+
+    viewport.current
+      ?.querySelectorAll<HTMLElement>("[data-map-tag-over]")
+      .forEach((tag) => {
+        const frame = tag.offsetParent?.getBoundingClientRect();
+        const { height, left, right } = tag.getBoundingClientRect();
+        /* The road's own line, then the name's top over it with its gap (20px at most). */
+        const road = (frame?.top ?? 0) + tag.offsetTop;
+        const top = road - height - 20;
+        const behind =
+          right > bar.left - 4 &&
+          left < bar.right + 4 &&
+          road > bar.top &&
+          top < bar.bottom + 4;
+
+        tag.toggleAttribute("data-under", behind);
+      });
+  });
+
   /* Opens on the open place, else on where you are, else on the lit places. */
   useLayoutEffect(() => {
     if (openOnRef.current) {
@@ -706,6 +702,8 @@ export const RegionMap = ({
     lit: Boolean(lit?.has(slug)),
     walked: Boolean(bySlug.get(slug)?.walked),
   });
+  const solidRoads = roads.filter((road) => !road.dots);
+  const walkedRoads = solidRoads.filter((road) => roadState(road.slug).walked);
 
   return (
     <div data-slot="region-map" className="@container/map relative min-w-0">
@@ -893,20 +891,18 @@ export const RegionMap = ({
               {/*
                * Every road in white, then the walked ones in blue over them.
                * On a charted map a road is grey on a white bed and ends
-               * square, so it stops at the edge of the road it meets.
+               * square, so it stops at the edge of the road it meets. There
+               * each layer is one shape: two roads drawn apart leave a
+               * hairline where they touch (Route 9 into Route 10), since
+               * each covers half of the pixel between them.
                */}
-              {charted
-                ? roads.map((road) =>
-                    road.dots ? null : (
-                      <path
-                        key={`${road.slug}/${road.path}`}
-                        d={road.bedPath}
-                        className="stroke-surface fill-none"
-                        strokeWidth={roadWidth + 5}
-                      />
-                    ),
-                  )
-                : null}
+              {charted ? (
+                <path
+                  d={solidRoads.map((road) => road.bedPath).join("")}
+                  className="stroke-surface fill-none"
+                  strokeWidth={roadWidth + 5}
+                />
+              ) : null}
               {roads.flatMap((road) =>
                 road.openEnds.map(([x, y]) => (
                   <circle
@@ -918,19 +914,23 @@ export const RegionMap = ({
                   />
                 )),
               )}
-              {roads.map((road) =>
-                road.dots ? null : (
+              {charted ? (
+                <path
+                  data-map-roads=""
+                  d={solidRoads.map((road) => road.path).join("")}
+                  className="stroke-map-road fill-none"
+                  strokeWidth={roadWidth}
+                />
+              ) : (
+                solidRoads.map((road) => (
                   <path
                     key={`${road.slug}/${road.path}`}
                     d={road.path}
-                    className={cn(
-                      "fill-none",
-                      charted ? "stroke-map-road" : "stroke-surface",
-                    )}
+                    className="stroke-surface fill-none"
                     strokeWidth={roadWidth}
-                    strokeLinecap={charted ? "butt" : "round"}
+                    strokeLinecap="round"
                   />
-                ),
+                ))
               )}
               {/* An end that reaches nothing is round, so the road reads as finished there and not cut. */}
               {roads.flatMap((road) =>
@@ -940,11 +940,7 @@ export const RegionMap = ({
                     data-map-road-end={road.slug}
                     cx={x}
                     cy={y}
-                    r={
-                      (roadState(road.slug).walked
-                        ? roadWidth + 1.5
-                        : roadWidth) / 2
-                    }
+                    r={roadWidth / 2}
                     className={
                       roadState(road.slug).walked
                         ? "fill-progress"
@@ -953,25 +949,34 @@ export const RegionMap = ({
                   />
                 )),
               )}
-              {roads.map((road) =>
-                !road.dots && roadState(road.slug).walked ? (
+              {charted ? (
+                walkedRoads.length ? (
+                  <path
+                    data-walked={[
+                      ...new Set(walkedRoads.map((road) => road.slug)),
+                    ].join(" ")}
+                    d={walkedRoads.map((road) => road.path).join("")}
+                    className="stroke-progress fill-none"
+                    strokeWidth={roadWidth}
+                  />
+                ) : null
+              ) : (
+                walkedRoads.map((road) => (
                   <g key={`${road.slug}/${road.path}`} data-walked={road.slug}>
-                    {charted ? null : (
-                      <path
-                        d={road.path}
-                        className="stroke-surface fill-none"
-                        strokeWidth={roadWidth + 5}
-                        strokeLinecap="round"
-                      />
-                    )}
+                    <path
+                      d={road.path}
+                      className="stroke-surface fill-none"
+                      strokeWidth={roadWidth + 5}
+                      strokeLinecap="round"
+                    />
                     <path
                       d={road.path}
                       className="stroke-progress fill-none"
-                      strokeWidth={charted ? roadWidth + 1.5 : roadWidth}
-                      strokeLinecap={charted ? "butt" : "round"}
+                      strokeWidth={roadWidth}
+                      strokeLinecap="round"
                     />
                   </g>
-                ) : null,
+                ))
               )}
               {/* Dots last, so a tunnel's show on the street above it. A tunnel is drawn once its place is known. */}
               {roads.map((road) =>
@@ -1005,7 +1010,7 @@ export const RegionMap = ({
                   d={road.path}
                   className="stroke-ink/15 fill-none"
                   strokeWidth={roadWidth + 12}
-                  strokeLinecap="round"
+                  strokeLinecap={charted && !road.dots ? "butt" : "round"}
                 />
               ) : null,
             )}
@@ -1039,51 +1044,84 @@ export const RegionMap = ({
               </g>
             ) : null}
             {/*
-             * The one that is open, in the action red. On a charted map its
-             * ends have the soft corners of a cave's mark, and one that
-             * reaches nothing is round, as in blue.
+             * The one that is open, in the action red. On a charted map it
+             * is the road itself, red where it was grey or blue: the same
+             * squares, the same width, the same square ends, on the white
+             * edge every road has, with nothing round it. An end that reaches nothing is
+             * round, as in blue.
              */}
-            {roads.map((road) =>
-              road.slug === selectedSlug && !isWayTo(road.slug) ? (
-                <g key={`${road.slug}/${road.path}`} data-picked={road.slug}>
-                  <OpenRoadLayer
-                    charted={charted}
-                    className="stroke-action fill-action"
-                    corner={6}
-                    opacity={0.18}
-                    past={7}
-                    road={road}
-                    width={roadWidth + 16}
-                  />
-                  <OpenRoadLayer
-                    charted={charted}
-                    className="stroke-surface fill-surface"
-                    corner={3}
-                    past={mapRoadEdge}
-                    road={road}
-                    width={roadWidth + 6}
-                  />
-                  {road.dots ? (
-                    <path
-                      d={road.dotsPath ?? road.path}
-                      className="stroke-action fill-none"
-                      strokeWidth={roadWidth + 1}
+            {charted
+              ? (() => {
+                  const open = roads.filter(
+                    (road) => road.slug === selectedSlug && !isWayTo(road.slug),
+                  );
+
+                  return open.length ? (
+                    <g data-picked={selectedSlug}>
+                      {open.map((road) =>
+                        road.dots ? (
+                          <path
+                            key={road.path}
+                            d={road.dotsPath ?? road.path}
+                            className="stroke-action fill-none"
+                            strokeWidth={roadWidth}
+                            strokeLinecap="round"
+                            strokeDasharray={
+                              road.dotsPath ? undefined : tunnelDash
+                            }
+                          />
+                        ) : (
+                          <g key={road.path}>
+                            <path
+                              d={road.path}
+                              className="stroke-action fill-none"
+                              strokeWidth={roadWidth}
+                            />
+                            {road.openEnds.map(([x, y]) => (
+                              <circle
+                                key={`${x}/${y}`}
+                                className="fill-action"
+                                cx={x}
+                                cy={y}
+                                r={roadWidth / 2}
+                              />
+                            ))}
+                          </g>
+                        ),
+                      )}
+                    </g>
+                  ) : null;
+                })()
+              : roads.map((road) =>
+                  road.slug === selectedSlug && !isWayTo(road.slug) ? (
+                    <g
+                      key={`${road.slug}/${road.path}`}
+                      data-picked={road.slug}
+                      className="fill-none"
                       strokeLinecap="round"
-                      strokeDasharray={road.dotsPath ? undefined : tunnelDash}
-                    />
-                  ) : (
-                    <OpenRoadLayer
-                      charted={charted}
-                      className="stroke-action fill-action"
-                      corner={1.5}
-                      past={0}
-                      road={road}
-                      width={roadWidth + 1}
-                    />
-                  )}
-                </g>
-              ) : null,
-            )}
+                    >
+                      <path
+                        d={road.path}
+                        className="stroke-action"
+                        opacity={0.18}
+                        strokeWidth={roadWidth + 16}
+                      />
+                      <path
+                        d={road.path}
+                        className="stroke-surface"
+                        strokeWidth={roadWidth + 6}
+                      />
+                      <path
+                        d={road.dots ? (road.dotsPath ?? road.path) : road.path}
+                        className="stroke-action"
+                        strokeWidth={roadWidth + 1}
+                        strokeDasharray={
+                          road.dots && !road.dotsPath ? tunnelDash : undefined
+                        }
+                      />
+                    </g>
+                  ) : null,
+                )}
           </svg>
 
           {places.map((view) => {
@@ -1095,6 +1133,8 @@ export const RegionMap = ({
 
             const selected = view.slug === selectedSlug;
             const isLit = Boolean(lit?.has(view.slug));
+            /* Under the pointer or the keyboard with no tip to name it: its own name shows. */
+            const pointed = view.slug === hoveredSlug && !view.tip;
             /*
              * While others are lit its mark steps back. Its name only goes
              * quiet, so it still reads.
@@ -1151,7 +1191,11 @@ export const RegionMap = ({
             ) : null;
             /* Names are off at first: only yours, the open one and the lit ones show. */
             const named =
-              namesOn || selected || isLit || hereAt?.slug === view.slug;
+              namesOn ||
+              selected ||
+              isLit ||
+              pointed ||
+              hereAt?.slug === view.slug;
             const name = (
               <span
                 data-map-name={view.slug}
@@ -1280,8 +1324,6 @@ export const RegionMap = ({
                   aria-current={selected ? "true" : undefined}
                   aria-label={`${view.name}${view.walked ? ", passed" : ""}`}
                   onClick={() => onPlaceSelect(view.slug)}
-                  onPointerEnter={() => setHoveredSlug(view.slug)}
-                  onPointerLeave={() => setHoveredSlug(null)}
                   className="focus-ring pointer-events-none absolute rounded-full"
                   style={{
                     height: share(height, sheet.height),
@@ -1323,7 +1365,12 @@ export const RegionMap = ({
               ) : null;
 
             return (
-              <div key={view.slug} data-map-place={view.slug}>
+              <div
+                key={view.slug}
+                data-map-place={view.slug}
+                {...getHoverFocusHandlers(view.slug, pointAt)}
+                onPointerLeave={() => pointAt(null)}
+              >
                 {/* A road is a button along its whole length. Its tip follows the pointer along it. */}
                 {roadButton && view.tip ? (
                   <Tooltip trackCursorAxis="both">
@@ -1336,22 +1383,29 @@ export const RegionMap = ({
                   roadButton
                 )}
 
-                {/* A road's name shows only while it is open or lit. */}
+                {/*
+                 * A road's name shows only while it is open, lit or pointed
+                 * at. Over a road that runs across, it goes under the road
+                 * where it would stand behind the map's buttons
+                 * (`data-under`, see `clearTags`).
+                 */}
                 {isRoad &&
                 !marks.length &&
                 (selected ||
+                  pointed ||
                   (isLit && (namesLit || view.slug === hoveredSlug))) ? (
                   <span
                     aria-hidden
                     data-map-tag={view.slug}
+                    data-map-tag-over={anchor.along !== "down" ? "" : undefined}
                     className={cn(
                       "copy-mark pointer-events-none absolute z-10 grid min-h-6 place-items-center rounded-full px-2 whitespace-nowrap",
                       anchor.along !== "down"
                         ? cn(
                             "-translate-x-1/2",
                             isHere
-                              ? "-translate-y-[calc(100%+1.25rem)]"
-                              : "-translate-y-[calc(100%+0.625rem)]",
+                              ? "-translate-y-[calc(100%+1.25rem)] data-under:translate-y-5"
+                              : "-translate-y-[calc(100%+0.625rem)] data-under:translate-y-2.5",
                           )
                         : place.tagSide === "left"
                           ? cn(
@@ -1366,7 +1420,10 @@ export const RegionMap = ({
                             ),
                       selected
                         ? "bg-action text-white"
-                        : "bg-surface text-link inset-ring-action/25 inset-ring",
+                        : isLit
+                          ? "bg-surface text-link inset-ring-action/25 inset-ring"
+                          : /* Only pointed at: a name as any other on the map. */
+                            "bg-surface text-ink",
                     )}
                     style={toSheetShare(map, anchor.at)}
                   >
@@ -1379,10 +1436,25 @@ export const RegionMap = ({
                   <PlaceBox style={toSheetShare(map, anchor.at)} tip={view.tip}>
                     {marks.length ? (
                       <span
+                        data-map-marks={view.slug}
                         className={cn(
-                          "bg-surface bubble relative flex items-center gap-0.5 p-0.75 transition-opacity",
-                          /* Round its marks' corners (6px), as far out as it stands (3px). */
-                          charted ? "rounded-[0.5625rem]" : "rounded-full",
+                          "relative flex items-center transition-opacity",
+                          /*
+                           * On a charted map its marks are round, on the map
+                           * itself. Several in one place stand in one thin
+                           * capsule in the road's colour, blue once you've
+                           * been there, as one stop on the line. Elsewhere
+                           * they share one white pill.
+                           */
+                          "rounded-full",
+                          !charted
+                            ? "bg-surface bubble gap-0.5 p-0.75"
+                            : marks.length + (here && isHere ? 1 : 0) > 1
+                              ? cn(
+                                  "p-px",
+                                  view.walked ? "bg-progress" : "bg-map-road",
+                                )
+                              : null,
                           paleClassName,
                           selected &&
                             !marks.some((mark) => mark.selected) &&
@@ -1402,8 +1474,7 @@ export const RegionMap = ({
                             aria-label={mark.label}
                             onClick={mark.onSelect}
                             className={cn(
-                              "focus-ring relative grid place-items-center transition-[scale] duration-150 hover:scale-108 max-md:after:absolute max-md:after:-inset-x-0.5 max-md:after:-inset-y-2",
-                              charted ? "rounded-xs" : "rounded-full",
+                              "focus-ring relative grid place-items-center rounded-full transition-[scale] duration-150 hover:scale-108 max-md:after:absolute max-md:after:-inset-x-0.5 max-md:after:-inset-y-2",
                               /* Over its neighbours, so they never cut its ring. */
                               mark.selected &&
                                 "outline-action z-10 outline-[3px] outline-offset-1",
@@ -1568,7 +1639,10 @@ export const RegionMap = ({
         </div>
       ) : null}
 
-      <div className="absolute top-3 right-3 z-10 flex items-center gap-2">
+      <div
+        ref={controls}
+        className="absolute top-3 right-3 z-10 flex items-center gap-2"
+      >
         {marksName ? (
           <MapLayerToggle
             icon={appIcons.milestones.story}

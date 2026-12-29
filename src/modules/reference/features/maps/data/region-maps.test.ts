@@ -425,6 +425,22 @@ describe("findVersionGroupRegionMap", () => {
     );
   });
 
+  /* Route 24 stood east of the city's middle, out of line with the roads below it. */
+  it("runs Routes 24, 5 and 6 down one column, as the in-game map has them", () => {
+    const columns = [
+      "kanto-route-24",
+      "kanto-route-5",
+      "kanto-route-6",
+    ].flatMap((slug) => {
+      const place = kantoGen1Map.places[slug];
+
+      return place?.kind === "route" ? place.roads.flat().map(([x]) => x) : [];
+    });
+
+    expect(columns).toHaveLength(6);
+    expect(new Set(columns).size).toBe(1);
+  });
+
   it("gives no map to a game Kanto's map lacks places of", () => {
     expect(findVersionGroupRegionMap("frlg")).toBeNull();
   });

@@ -10,6 +10,7 @@ import { SheetSection } from "@/shared/components/overlays/sheet-section";
 import { Button } from "@/shared/components/ui/button";
 import { Card } from "@/shared/components/ui/card";
 
+import type { StoryPlaceVisit } from "../../data/story-map-model";
 import type { StoryMatchupBattle } from "../../data/story-matchups-model";
 import { getStoryMilestoneHandovers } from "../../data/story-place-pokemon";
 import type { StoryMilestone, StoryPlace, StoryScope } from "../../types";
@@ -55,6 +56,8 @@ export type StoryDetailTarget =
       place: StoryPlace;
       /* The milestone the route reaches next from the place. */
       toward: StoryMilestone | null;
+      /* Every visit of a place the map opened, when the story comes there more than once. */
+      visits?: StoryPlaceVisit[] | null;
     };
 
 /*
@@ -312,6 +315,7 @@ export const StoryDetail = ({
       onBattleSelect={showBattle}
       place={target.place}
       pokemon={scope.placePokemon.get(target.place.id) ?? []}
+      visits={target.visits}
     />
   ) : null;
   const actions = (inHead: boolean) =>

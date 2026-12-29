@@ -203,7 +203,7 @@ export const tourParts: readonly TourPart[] = [
       {
         target: "story-map",
         title: "Your story on the map",
-        text: "Open a town, a road or a cave to see what's there. List shows the whole story in order.",
+        text: "Open a town, a road or a cave to see what's there. The list has the whole story in order.",
       },
       {
         target: "story-next",

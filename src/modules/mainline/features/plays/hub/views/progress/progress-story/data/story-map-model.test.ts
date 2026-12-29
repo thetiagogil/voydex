@@ -12,8 +12,8 @@ import type {
 import {
   buildStoryMap,
   getStoryMapAccess,
+  getStoryPlaceVisits,
   isStoryMapFirst,
-  isStoryMapTopMilestone,
 } from "./story-map-model";
 import type { StoryPlacePokemonGroup } from "./story-place-pokemon";
 
@@ -314,6 +314,48 @@ describe("getStoryMapAccess", () => {
   });
 });
 
+/* Route 1 opened from the map showed one of its visits as if it were the place. */
+describe("getStoryPlaceVisits", () => {
+  const build = (isCompleted: boolean) =>
+    buildStoryMap(
+      scope({
+        milestones: [milestone(1, { isCompleted, place: gym })],
+        steps: [town, road, town, road, city],
+      }),
+      slugs,
+      [map],
+    );
+
+  it("lists every time the story comes to a place, the next one marked", () => {
+    const storyMap = build(false);
+    const found = storyMap ? getStoryPlaceVisits(storyMap, road.id) : null;
+
+    expect(found?.visits.map((visit) => visit.state)).toEqual([
+      "next",
+      "later",
+    ]);
+    expect(new Set(found?.visits.map((visit) => visit.key)).size).toBe(2);
+  });
+
+  it("says a visit is passed once the milestone it leads to is recorded", () => {
+    const storyMap = build(true);
+    const found = storyMap ? getStoryPlaceVisits(storyMap, road.id) : null;
+
+    expect(found?.visits.map((visit) => visit.state)).toEqual([
+      "passed",
+      "passed",
+    ]);
+  });
+
+  it("gives nothing for a place the story comes to once, which opens as that visit", () => {
+    const storyMap = build(false);
+
+    expect(
+      storyMap ? getStoryPlaceVisits(storyMap, city.id) : "none",
+    ).toBeNull();
+  });
+});
+
 describe("isStoryMapFirst", () => {
   const build = (drawing: RegionMap) =>
     buildStoryMap(
@@ -337,21 +379,5 @@ describe("isStoryMapFirst", () => {
         .filter(({ look }) => look === "charted")
         .flatMap(({ versionGroupSlugs }) => versionGroupSlugs),
     ).toEqual(["rb", "yellow"]);
-  });
-});
-
-describe("isStoryMapTopMilestone", () => {
-  it("is a badge or the League", () => {
-    expect(
-      isStoryMapTopMilestone(
-        milestone(1, {
-          badge: { imageUrl: null, type: "rock" },
-        }),
-      ),
-    ).toBe(true);
-    expect(isStoryMapTopMilestone(milestone(2, { typeSlug: "champion" }))).toBe(
-      true,
-    );
-    expect(isStoryMapTopMilestone(milestone(3))).toBe(false);
   });
 });
