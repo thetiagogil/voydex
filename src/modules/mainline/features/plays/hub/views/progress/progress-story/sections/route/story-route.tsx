@@ -219,7 +219,10 @@ export const StoryRoute = <TItem,>({
           roll.onOpenChange(!roll.open);
         }}
         /* Over the list, so the reach of its tap on a phone is not under it. */
-        className="focus-ring group relative z-10 flex w-full items-center gap-3 rounded-lg py-1.5 pr-2 pl-1.5 text-left"
+        className={cn(
+          "focus-ring group relative z-10 flex w-full items-center gap-3 rounded-lg pr-2 pl-1.5 text-left",
+          !roll.open && "py-1.5",
+        )}
       >
         {/* Its line starts at the marker's centre, where a stop's does, and runs off its foot into the list. */}
         <svg
@@ -228,12 +231,26 @@ export const StoryRoute = <TItem,>({
         >
           <line x1="0" y1="0" x2="0" y2="100%" {...stub} />
         </svg>
-        {/* A light hover, as a stop's: the stack grows a little. */}
-        <span className="relative flex h-14 shrink-0 items-center transition-[scale] duration-150 group-hover:scale-105">
-          {roll.marker}
-        </span>
+        {roll.open ? (
+          /* Unrolled, they stand under it themselves: it is a dot on the line, as a place you passed. */
+          <span className="grid min-h-10 w-14 shrink-0 place-items-center max-md:min-h-11">
+            <span className="bg-progress size-3.5 rounded-full transition-[scale] duration-150 group-hover:scale-125" />
+          </span>
+        ) : (
+          /* A light hover, as a stop's: the stack grows a little. */
+          <span className="relative flex h-14 shrink-0 items-center transition-[scale] duration-150 group-hover:scale-105">
+            {roll.marker}
+          </span>
+        )}
         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <span className="copy-strong text-ink inline-flex items-center gap-1 leading-tight">
+          <span
+            className={cn(
+              "inline-flex items-center gap-1 leading-tight",
+              roll.open
+                ? "copy-note text-ink-2 group-hover:text-ink transition-colors"
+                : "copy-strong text-ink",
+            )}
+          >
             {roll.label}
             <AppIcon
               icon={appIcons.actions.expand}
@@ -244,9 +261,11 @@ export const StoryRoute = <TItem,>({
               )}
             />
           </span>
-          <span className="text-ink-3 copy-meta truncate leading-tight">
-            {roll.detail}
-          </span>
+          {roll.open ? null : (
+            <span className="text-ink-3 copy-meta truncate leading-tight">
+              {roll.detail}
+            </span>
+          )}
         </span>
       </button>
       {/*
