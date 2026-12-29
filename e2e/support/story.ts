@@ -65,12 +65,20 @@ export const confirmRecording = (page: Page) =>
 
 /*
  * Red, Blue and Yellow open Story on the map (#698). A test about the list
- * starts on a device that picked List, which wins over it.
+ * starts on a device that picked List, which wins over it below 1024px. From
+ * 1024px those games have the list beside the map whatever was picked (#702).
  */
 export const pickStoryList = (page: Page) =>
   page.addInitScript(() => {
     window.localStorage.setItem("voydex-story-view", "list");
   });
+
+/*
+ * Beside the map (#702) a step or place opens where the list was: this is the
+ * way back to the list.
+ */
+export const showAllSteps = (page: Page) =>
+  page.getByRole("button", { name: "All steps" }).click();
 
 /*
  * Story on its map or as a list: the switch beside its head on a computer, in

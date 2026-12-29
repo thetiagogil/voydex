@@ -17,6 +17,7 @@ import { findOffCentreIcons, measureBaselines } from "../support/icon-centres";
 import {
   confirmRecording,
   pickStoryList,
+  showAllSteps,
   showEveryPlace,
   showRecorded,
   storyDetail,
@@ -55,6 +56,7 @@ test.describe("Progress", () => {
     await expect(page.getByText("2 of 19 milestones")).toBeVisible();
     /* It reads recorded and the route moves on: Boulder Badge is next. */
     await expect(sheet).toContainText("Recorded");
+    await showAllSteps(page);
     await expect(
       page.getByRole("button", { name: /^Boulder Badge.*Next objective/ }),
     ).toBeVisible();
@@ -157,8 +159,10 @@ test.describe("Progress", () => {
     await expect(page.getByText("3 of 19 milestones")).toBeVisible();
     await showRecorded(page);
 
+    /* The step opens where the list was, and stays open under each confirm. */
+    await page.getByRole("button", { name: /^Receive Pokédex/ }).click();
+
     const openConfirm = async () => {
-      await page.getByRole("button", { name: /^Receive Pokédex/ }).click();
       await page.getByRole("button", { name: "Edit" }).click();
       await page.getByRole("menuitem", { name: "Mark incomplete" }).click();
       return page.getByRole("alertdialog", {
@@ -230,9 +234,11 @@ test.describe("Progress", () => {
       .click();
     await saved;
 
-    /* On a phone, recording closes the sheet. */
+    /* On a phone, recording closes the sheet. Beside the map, the list is a step back. */
     if (phone) {
       await expect(panel).toBeHidden();
+    } else {
+      await showAllSteps(page);
     }
 
     /* What you record on this visit stays where it is. */
@@ -378,6 +384,7 @@ test.describe("Progress", () => {
     await expect(details).toBeHidden();
     await expectAccessible(page);
 
+    await showAllSteps(page);
     await route
       .getByRole("button", { name: /^Boulder Badge Pewter Gym/ })
       .click();
@@ -404,8 +411,8 @@ test.describe("Progress", () => {
     await expect
       .poll(() => page.evaluate(() => window.scrollY))
       .toBeGreaterThan(400);
-    /* Under the open sheet the panel is hidden from the roles, so it is found by its part. */
-    const panel = page.locator('[data-slot="list-with-panel-panel"]');
+    /* Under the open sheet the step is hidden from the roles, so it is found by its part. */
+    const panel = page.locator('[data-slot="list-with-panel-over"]');
     const before = await panel.boundingBox();
 
     await badge.getByRole("button", { name: /^Brock/ }).click();
