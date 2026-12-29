@@ -52,6 +52,12 @@ export const findAccessibilityProblems = async (page: Page) => {
      * by the owner's choice (2026-10-17); see the Design System.
      */
     .exclude("[data-type-chip]")
+    /*
+     * Story's steps past the next objective are a light grey, under 4.5:1,
+     * by the owner's choice (2026-12-29); see the Design System. Only their
+     * words are left out: the row itself is still checked.
+     */
+    .exclude("[data-later-words]")
     .analyze();
 
   return violations.map(

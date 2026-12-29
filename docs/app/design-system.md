@@ -912,10 +912,12 @@ text-select-ink` (a mode switch or scope picker takes `bg-calm`); tips that expl
   on the line, "9 recorded" with a small arrow, and from where to where
   under it. Unrolled, they stand under it themselves, so it is a small
   ring on the line with the arrow in it and its words (a dot read as a place or a milestone). Everything past your next objective steps back, in its chapter and in every chapter after it (never a chapter played in any order beside it, nor what you recorded out of turn); a later chapter's own head and folded bar step back with it, unless one of its stops is open (`later` on the stop and the place, `isLater` on the route): the
-  row and the stretch that reaches it lose their colour, a milestone's name
-  is lighter and less bold (600, still 4.5:1 on the card), and what is drawn
-  in its marker is at 30% with the marker's disc still solid, so the line
-  never shows through. Pointing at a row, focusing it or opening it brings it
+  row and the stretch that reaches it lose their colour, its words are at
+  60% (a milestone's name less bold, 600) and what's at a place at 70% of
+  that, and its marker is at half strength over a white disc of its own size,
+  so the line never shows through. The words fall under 4.5:1 on purpose (the
+  owner's call, 2026-12-29, as light as he wanted what he can't do yet): they
+  carry `data-later-words`, which the browser contrast check leaves out. Pointing at a row, focusing it or opening it brings it
   back. Pressing it unrolls them down from under it (cut by the
   `roll-fade` mask) and rolls them back, the page staying where it is, and
   the line runs on from it unbroken. It is a stop on the line, never a

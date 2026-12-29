@@ -172,7 +172,7 @@ export const StoryRoute = <TItem,>({
                 {...look}
                 className={cn(
                   look.className,
-                  isLater?.(items[index + 1]) && "opacity-70 grayscale",
+                  isLater?.(items[index + 1]) && "opacity-55 grayscale",
                 )}
               />
             );

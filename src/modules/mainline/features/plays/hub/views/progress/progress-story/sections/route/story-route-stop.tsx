@@ -19,15 +19,17 @@ const selectedRing =
   "ring-select-ink ring-offset-surface ring-[3px] ring-offset-[3px]";
 
 /*
- * Past your next objective a row steps back: no colour, and its words a
- * little lighter (still 4.5:1 on the card), until you point at it, focus it
- * or open it. The filter sits on the whole row, never an opacity, so the
- * line never shows through its marker.
+ * Past your next objective a row steps back: no colour, and its words and
+ * marker much lighter, until you point at it, focus it or open it. The
+ * words fall under 4.5:1 by the owner's choice (2026-12-29, see the Design
+ * System), so they carry `data-later-words` for the contrast check. The
+ * colour comes off with a filter on the whole row and the marker fades over
+ * a white disc of its own size, so the line never shows through it.
  */
 const laterRow =
   "grayscale transition-[filter] duration-150 hover:grayscale-0 focus-visible:grayscale-0";
 const laterWords =
-  "opacity-90 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100";
+  "opacity-60 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100";
 
 /*
  * One milestone on the Story route: its marker on the line, its name and one
@@ -59,9 +61,9 @@ export const StoryRouteStop = ({
 }: {
   id: string;
   /*
-   * Past your next objective: the row loses its colour, its name is lighter
-   * and less bold and what is drawn in its marker fades, until you point at
-   * it, focus it or open it, so what you can do now stands out.
+   * Past your next objective: the row loses its colour and its name (less
+   * bold) and marker go much lighter, until you point at it, focus it or
+   * open it, so what you can do now stands out.
    */
   later?: boolean;
   marker: ReactNode;
@@ -111,12 +113,12 @@ export const StoryRouteStop = ({
           /* Not yet recorded: the place's light hover, its marker grows a little. */
           !tint && "group-hover:scale-105",
           /*
-           * Only what is drawn in the marker fades: its disc stays solid, so
-           * the line never shows through it.
+           * The marker fades over a white disc of its own size, so the line
+           * never shows through it.
            */
           later &&
             !selected &&
-            "[&>*>*]:opacity-30 [&>*>*]:transition-opacity group-hover:[&>*>*]:opacity-100 group-focus-visible:[&>*>*]:opacity-100",
+            "bg-surface *:opacity-50 *:transition-opacity group-hover:*:opacity-100 group-focus-visible:*:opacity-100",
           selected && selectedRing,
         )}
       >
@@ -125,6 +127,7 @@ export const StoryRouteStop = ({
     </span>
     {/* Takes what's left, so a long place line wraps here and never pushes the memento under. */}
     <span
+      data-later-words={later && !selected ? "" : undefined}
       className={cn(
         "flex min-w-0 flex-1 flex-col gap-0.5",
         later && !selected && laterWords,
@@ -264,6 +267,7 @@ export const StoryRoutePlace = ({
     </span>
     {/* Its name, and on the same line, what's there. Its note is in its detail. */}
     <span
+      data-later-words={later && !selected ? "" : undefined}
       className={cn(
         "flex min-w-0 flex-1 items-baseline gap-3 py-1",
         later && !selected && laterWords,
@@ -283,7 +287,15 @@ export const StoryRoutePlace = ({
         {reached ? <span className="sr-only">, passed</span> : null}
       </span>
       {battleCount || giftCount || tradeCount ? (
-        <span className="text-ink-3 copy-meta ml-auto inline-flex shrink-0 items-center gap-3">
+        <span
+          className={cn(
+            "text-ink-3 copy-meta ml-auto inline-flex shrink-0 items-center gap-3",
+            /* What's there steps back further: its icons are solid, so they read darker than words. */
+            later &&
+              !selected &&
+              "opacity-70 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100",
+          )}
+        >
           {battleCount ? (
             <PlaceMark
               count={battleCount}
