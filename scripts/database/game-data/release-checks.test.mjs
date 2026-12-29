@@ -5,11 +5,15 @@ import {
   findAddedMilestoneProblems,
   findIdChangeProblems,
   findIdProblems,
+  findRecordProblems,
+  findSavedDataProblems,
   findSchemaProblems,
+  readChangedSavedTables,
   readDroppableTables,
   readMilestones,
   readMilestoneVersionGroups,
   readReleaseIds,
+  readSavedData,
   readUserLinks,
 } from "./release-checks.mjs";
 
@@ -19,7 +23,6 @@ const lastRelease = {
     "reference.moves": { 1: "pound", 2: "karate-chop" },
     "reference.game_content_scopes": { "31:18": "" },
   },
-  releasedAt: "2027-01-01T00:00:00.000Z",
   schemaHash: "a".repeat(64),
 };
 
@@ -47,6 +50,16 @@ describe("findIdProblems", () => {
         lastRelease,
       }),
     ).toEqual(["reference.game_content_scopes 31:18 (no slug) is gone."]);
+  });
+
+  it("leaves a table user data no longer points at to the saved data check", () => {
+    expect(
+      findIdProblems({
+        idChanges: [],
+        ids: { "reference.moves": ids["reference.moves"] },
+        lastRelease,
+      }),
+    ).toEqual([]);
   });
 
   it("fails when an ID is reused for something else", () => {
@@ -446,6 +459,27 @@ describe("readReleaseIds", () => {
   });
 });
 
+describe("readReleaseIds with a link that carries more", () => {
+  it("keeps the carried columns beside the slug", async () => {
+    const db = await PGlite.create();
+
+    await db.exec(`
+      CREATE SCHEMA reference;
+      CREATE SCHEMA gameplay;
+      CREATE TABLE reference.forms (id integer PRIMARY KEY, slug text NOT NULL,
+        species_id integer NOT NULL, UNIQUE (id, species_id));
+      CREATE TABLE gameplay.picks (form_id integer, species_id integer,
+        FOREIGN KEY (form_id, species_id) REFERENCES reference.forms (id, species_id));
+      INSERT INTO reference.forms VALUES (100, 'bulbasaur', 1);
+    `);
+
+    await expect(readReleaseIds(db)).resolves.toEqual({
+      "reference.forms": { 100: "bulbasaur, species_id 1" },
+    });
+    await db.close();
+  });
+});
+
 describe("readMilestones", () => {
   it("reads each milestone's game and whether it counts", async () => {
     const db = await PGlite.create();
@@ -523,5 +557,252 @@ describe("readUserLinks", () => {
       },
     ]);
     await db.close();
+  });
+});
+
+describe("findSavedDataProblems", () => {
+  const plays = {
+    columns: {
+      id: { missing: "default", type: "uuid" },
+      name: { missing: "required", type: "text" },
+      notes: { missing: "empty", type: "text" },
+    },
+    rules: { "CHECK ((name <> ''::text))": ["name"] },
+  };
+  const before = { backupFormat: 3, savedData: { "gameplay.plays": plays } };
+  const find = (now) =>
+    findSavedDataProblems({
+      backupFormat: 3,
+      lastRelease: before,
+      newUpdates: [],
+      savedData: before.savedData,
+      ...now,
+    });
+  const withPlays = (change) => ({
+    savedData: { "gameplay.plays": { ...plays, ...change } },
+  });
+
+  it("passes when nothing changed", () => {
+    expect(find({})).toEqual([]);
+  });
+
+  it("passes a new table and a new column a backup may lack", () => {
+    expect(
+      find({
+        savedData: {
+          "gameplay.plays": {
+            columns: {
+              ...plays.columns,
+              place: { missing: "empty", type: "integer" },
+            },
+            rules: {
+              ...plays.rules,
+              "FOREIGN KEY (place) REFERENCES reference.places(id)": ["place"],
+            },
+          },
+          "gameplay.ribbons": {
+            columns: { id: { missing: "required", type: "uuid" } },
+            rules: {},
+          },
+        },
+      }),
+    ).toEqual([]);
+  });
+
+  it.each([
+    ["a table that goes", { savedData: {} }, "gameplay.plays is gone."],
+    [
+      "a column that goes",
+      withPlays({
+        columns: { id: plays.columns.id, name: plays.columns.name },
+      }),
+      "gameplay.plays.notes is gone.",
+    ],
+    [
+      "a column that changes type",
+      withPlays({
+        columns: {
+          ...plays.columns,
+          notes: { missing: "empty", type: "jsonb" },
+        },
+      }),
+      "gameplay.plays.notes was text and is now jsonb.",
+    ],
+    [
+      "a column that may not be empty any more, even with a default",
+      withPlays({
+        columns: {
+          ...plays.columns,
+          notes: { missing: "default", type: "text" },
+        },
+      }),
+      "gameplay.plays.notes can't be left empty any more, and older backups may.",
+    ],
+    [
+      "a column that loses its default",
+      withPlays({
+        columns: {
+          ...plays.columns,
+          id: { missing: "required", type: "uuid" },
+        },
+      }),
+      "gameplay.plays.id can't be left out any more, and older backups may.",
+    ],
+    [
+      "a device update that fills a new table from older rows",
+      {
+        newUpdates: [
+          {
+            name: "0002-notes.sql",
+            sql: "INSERT INTO gameplay.notes SELECT id FROM gameplay.plays;",
+          },
+        ],
+        savedData: {
+          ...before.savedData,
+          "gameplay.notes": { columns: {}, rules: {} },
+        },
+      },
+      "Device update 0002-notes.sql changes saved rows of gameplay.notes.",
+    ],
+    [
+      "a new required column",
+      withPlays({
+        columns: {
+          ...plays.columns,
+          mode: { missing: "required", type: "text" },
+        },
+      }),
+      "gameplay.plays.mode is new and required, and older backups lack it.",
+    ],
+    [
+      "a new rule on a column older rows have",
+      withPlays({ rules: { ...plays.rules, "UNIQUE (notes)": ["notes"] } }),
+      "gameplay.plays has a new rule older rows may break: UNIQUE (notes).",
+    ],
+    [
+      "a device update that moves saved rows",
+      {
+        newUpdates: [
+          {
+            name: "0002-move.sql",
+            sql: "UPDATE gameplay.plays SET notes = 1;",
+          },
+        ],
+      },
+      "Device update 0002-move.sql changes saved rows of gameplay.plays.",
+    ],
+  ])("fails %s with no new backup format", (_, now, problem) => {
+    expect(find(now)).toEqual([
+      expect.stringContaining(`${problem} Raise backupFormat`),
+    ]);
+    expect(find({ ...now, backupFormat: 4 })).toEqual([]);
+  });
+
+  it("fails a backup format that goes back", () => {
+    expect(find({ backupFormat: 2 })).toEqual([
+      expect.stringContaining("went from 3 back to 2"),
+    ]);
+  });
+});
+
+describe("readChangedSavedTables", () => {
+  const tables = ["gameplay.plays", "gameplay.play_tags"];
+
+  it("finds the saved tables an update writes to, not longer names", () => {
+    expect(
+      readChangedSavedTables(
+        `UPDATE
+           gameplay.plays
+         SET name = '';
+         DELETE FROM gameplay.play_tags_old;`,
+        tables,
+      ),
+    ).toEqual(["gameplay.plays"]);
+  });
+
+  it("leaves out comments and what a function it makes would do", () => {
+    expect(
+      readChangedSavedTables(
+        `-- DELETE FROM gameplay.plays
+         CREATE FUNCTION gameplay.clear () RETURNS void LANGUAGE sql AS $$
+           DELETE FROM gameplay.plays;
+         $$;
+         ALTER TABLE gameplay.plays ADD COLUMN mode text;`,
+        tables,
+      ),
+    ).toEqual([]);
+  });
+
+  it("reads a block the update runs itself", () => {
+    expect(
+      readChangedSavedTables(
+        "DO $$ BEGIN DELETE FROM gameplay.play_tags; END $$;",
+        tables,
+      ),
+    ).toEqual(["gameplay.play_tags"]);
+  });
+});
+
+describe("readSavedData", () => {
+  it("reads each column and rule of the tables a backup holds", async () => {
+    const db = await PGlite.create();
+
+    await db.exec(`
+      CREATE SCHEMA gameplay;
+      CREATE TABLE gameplay.plays (
+        id uuid PRIMARY KEY DEFAULT gen_random_uuid (),
+        name text NOT NULL CHECK (name <> ''),
+        notes text,
+        length integer GENERATED ALWAYS AS (char_length(name)) STORED);
+      CREATE UNIQUE INDEX plays_one_name ON gameplay.plays (name) WHERE notes IS NULL;
+      CREATE TABLE gameplay.other (id integer);
+      CREATE TABLE public.settings (motion text);
+    `);
+
+    await expect(
+      readSavedData(db, ["public.settings", "gameplay.plays"]),
+    ).resolves.toEqual({
+      "public.settings": {
+        columns: { motion: { missing: "empty", type: "text" } },
+        rules: {},
+      },
+      "gameplay.plays": {
+        columns: {
+          id: { missing: "default", type: "uuid" },
+          name: { missing: "required", type: "text" },
+          notes: { missing: "empty", type: "text" },
+        },
+        rules: {
+          "CHECK ((name <> ''::text))": ["name"],
+          "UNIQUE USING btree (id)": ["id"],
+          "UNIQUE USING btree (name) WHERE (notes IS NULL)": ["name"],
+        },
+      },
+    });
+    await db.close();
+  });
+});
+
+describe("findRecordProblems", () => {
+  const release = {
+    ids: { "reference.moves": { 1: "pound" } },
+    schemaHash: "a",
+  };
+
+  it("passes when the last release holds what this one does", () => {
+    expect(findRecordProblems({ recorded: release, release })).toEqual([]);
+  });
+
+  it("fails when an ID went live without being recorded", () => {
+    expect(
+      findRecordProblems({
+        recorded: { ...release, ids: { "reference.moves": {} } },
+        release,
+      }),
+    ).toEqual([expect.stringContaining("is behind (ids)")]);
+  });
+
+  it("fails when no release is recorded", () => {
+    expect(findRecordProblems({ recorded: null, release })).toHaveLength(1);
   });
 });

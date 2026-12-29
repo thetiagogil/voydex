@@ -16,18 +16,21 @@ concurrency:
   group: quality-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
-# GitHub runs only the quick checks (about 3 minutes). The slow gates (the
+# GitHub runs only the quick checks (about 8 minutes). The slow gates (the
 # build, `db:verify`, the browser tests) run on the Mac before merging; see
 # docs/app/verification.md.
 jobs:
   quality:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
 
     steps:
+      # Two commits: the change merged into `main`, and the `main` it goes to.
       - name: Check out repository
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
 
       - name: Set up Node.js
         uses: actions/setup-node@v7
@@ -72,6 +75,13 @@ jobs:
 
       - name: Check for unused files, exports and packages
         run: npm run knip
+
+      # Compared with what is live: older backups must still open, with
+      # everything in them.
+      - name: Check IDs, saved data and older backups
+        env:
+          RELEASE_BASE: HEAD^1
+        run: npm run game-data:check
 
       - name: Run unit tests
         run: npm run test

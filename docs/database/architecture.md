@@ -187,9 +187,7 @@ the device swaps all its game data for the new release in one transaction
   rows would point at game data that isn't there or can't follow an ID
   change, and doesn't download that release again unless you pick Try again
   (the same files with a longer ID changes list count as a new release).
-  Before launch the ID check doesn't run, so a seed edit that removes an ID
-  something saved uses, with no ID change entry, keeps that device on its
-  release until the ID is back.
+  The ID check stops a release that would do that before it merges.
 - The background downloads a new release while you use the app
   (`next-game-data.ts`; it asks for the list on opening and at most every 30
   minutes after), and the next open puts it in before the screens, with
@@ -351,15 +349,24 @@ file in the browser; no page reads a database for game data it only shows.
 
 ### Release Checks
 
-`npm run game-data:check` runs them alone; `npm run game-data:build` runs
-them before writing, so `npm run verify` (which builds the files) runs them,
-and GitHub's quality checks do not. Both compare against the last release, recorded in
-`database/game-data/last-release.json` by `npm run game-data:build --
---release`. Until launch nothing is recorded and both pass, so IDs and the
-schema change freely; the first `--release` is run at launch.
+`npm run game-data:check` runs them alone, on every pull request too
+(GitHub's quality check). `npm run game-data:build` runs them before writing,
+so `npm run verify` and the deploy do. They compare against the last release,
+recorded in `database/game-data/last-release.json`: its IDs, device schema,
+saved tables and backup format.
+
+Every merge to `main` goes live, so every change to one of those is a
+release. After such a change, run `npm run game-data:build -- --release` and
+commit the file it updates. It records nothing while a check fails, and the
+checks fail while the file is behind.
+
+A branch is compared with the record on the `main` it left (GitHub: the `main`
+it merges into), not with its own, so recording twice on a branch is fine and
+a conflict in the file is solved by taking either side and recording again.
 
 - **ID check:** every seeded ID that a user table points at (a foreign key
-  from `public`, `gameplay` or `planning`) must stay and keep its slug. An ID
+  from `public`, `gameplay` or `planning`) must stay and keep its slug, and
+  the columns a link carries with it (a form's species). An ID
   that goes or is reused needs an entry in
   `database/game-data/id-changes.json` (`{ table, id, becomes, reason }`,
   where `becomes` is the new ID or `null`). The list ships in
@@ -379,11 +386,19 @@ schema change freely; the first `--release` is run at launch.
   need none, and neither does a new ID a shipped milestone moved to.
 - **Schema check:** a device schema that changed since the last release
   needs a new device update in `database/device-updates/` (a `.sql` file,
-  run in name order), and a shipped device update is never removed. An
-  update that moves or renumbers saved data changes only the device's own
-  rows: the same change needs a new backup format with its upgrade step
-  (`backup-file.ts`), and an ID changes entry for each new number, so
-  backups saved before it still open.
+  run in name order), and a shipped device update is never removed.
+- **Saved data check:** a device update changes only the device's own rows,
+  so a change that older backups wouldn't fit needs a new `backupFormat` with
+  an upgrade step that does the same to a file (`backup-file.ts`), and an ID
+  changes entry for each new number. That is a saved table or column that
+  goes or changes type, a column that may no longer be empty, a new required
+  column, a new rule on a column older rows have, or a device update that
+  writes to saved rows. A new table, and
+  a new column that may stay empty or has a default, need none.
+- **Backup samples:** files older versions of the app saved, in
+  [`database/backup-samples/`](../../database/backup-samples/README.md), are
+  opened and must bring back what they held. Every backup format has at least
+  one, and `--release` saves the ones a new format needs.
 
 ## Schema Responsibilities
 
@@ -428,7 +443,8 @@ database built from them alone must match every environment.
   restores it on failure, and is tested against an old backup. A game data ID
   never disappears or changes meaning silently: the change goes in the
   ordered ID changes list shipped with the game data, and the release check
-  fails without it. Until launch, IDs may change freely.
+  fails without it. The device, backup and ID parts of this hold already,
+  since the live site has saved data (see [Release Checks](#release-checks)).
 
 Every data fix adds a pgTAP check that failed before it (see
 `database/supabase/tests/080_reference_data_regressions.sql`).
