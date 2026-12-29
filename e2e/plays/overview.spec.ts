@@ -7,6 +7,7 @@ import {
   startPlay,
   uniquePlayName,
 } from "../support/plays";
+import { confirmRecording, pickStoryList } from "../support/story";
 
 test.describe("Overview", () => {
   test("records a gym from the journey card and stamps its badge @phone", async ({
@@ -126,7 +127,8 @@ test.describe("Overview", () => {
       /^(.+) (\d+ of \d+)$/,
     )!;
 
-    /* Story heads that chapter with the same name and the same count. */
+    /* Story's list heads that chapter with the same name and the same count. */
+    await pickStoryList(page);
     await page.goto(`/app/plays/play/progress/story?id=${playId}`, {
       waitUntil: "networkidle",
     });
@@ -456,6 +458,7 @@ test.describe("Overview on a phone", () => {
     const recorded = waitForAction(page);
 
     await sheet.getByRole("button", { name: "Record Cascade Badge" }).click();
+    await confirmRecording(page);
     await recorded;
 
     /* Story's own toast and count, and both badges on the card. */

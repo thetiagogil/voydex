@@ -52,7 +52,9 @@ export type RegionMapPlace =
       league?: true;
       name: string;
       roads?: never;
+      corners?: never;
       tagSide?: never;
+      tapAt?: never;
     }
   | {
       at: MapPoint;
@@ -65,7 +67,9 @@ export type RegionMapPlace =
       label?: MapLabelSide;
       name: string;
       roads?: MapRoad[];
+      corners?: never;
       tagSide?: never;
+      tapAt?: never;
     }
   | {
       at?: MapPoint;
@@ -78,10 +82,20 @@ export type RegionMapPlace =
       name: string;
       roads: MapRoad[];
       /*
+       * On a charted map, the corners it shares with the next road that are
+       * its own ground, as in the games: that road starts at its edge.
+       */
+      corners?: readonly MapPoint[];
+      /*
        * The side of a road running down that its name tag stands on, when
        * the right would cover a town's name.
        */
       tagSide?: "left";
+      /*
+       * The middle of a tap square of its own, for a road too short to leave
+       * its own line room for one between its neighbours.
+       */
+      tapAt?: MapPoint;
     }
   | {
       at?: never;
@@ -93,7 +107,9 @@ export type RegionMapPlace =
       label?: never;
       name: string;
       roads: MapRoad[];
+      corners?: never;
       tagSide?: never;
+      tapAt?: never;
     }
   | { inside: string; kind: "inside" };
 

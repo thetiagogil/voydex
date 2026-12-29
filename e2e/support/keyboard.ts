@@ -39,7 +39,22 @@ const readStop = (page: Page): Promise<Stop | null> =>
       around.push(parent);
     }
 
-    const box = focused.getBoundingClientRect();
+    /*
+     * A road on a region's map is as thin as its line: it is where a piece
+     * laid along it is, the one that shows if one does.
+     */
+    const pieces =
+      focused.closest("[data-map-place]") &&
+      getComputedStyle(focused).pointerEvents === "none"
+        ? [...focused.children]
+        : [];
+    const shownPiece = pieces.find((piece) => {
+      const { height, left, top, width } = piece.getBoundingClientRect();
+      const hit = document.elementFromPoint(left + width / 2, top + height / 2);
+
+      return hit !== null && focused.contains(hit);
+    });
+    const box = (shownPiece ?? pieces[0] ?? focused).getBoundingClientRect();
     const isOff =
       box.width < 4 ||
       box.height < 4 ||

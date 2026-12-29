@@ -32,9 +32,8 @@ recorded`, not zero.
 
 Story progression is game/version-group-specific milestone tracking.
 
-Story opens inside the Progress context as one route, read as a roadmap: the
-stamp card (a small row of stamps beside Hide recorded from 1024px, on a
-line of its own below), then every milestone of the open journey as a stop down one
+Story opens inside the Progress context as one route, read as a roadmap:
+every milestone of the open journey as a stop down one
 line that runs through the chapters in order (each chapter a sign on the
 line), with chapters played in any order (Scarlet / Violet's three paths) as
 bands the line turns into. Where Voydex has a game's roadmap (its
@@ -42,17 +41,20 @@ walkthrough's places and milestones in order, `tracking.mainline_roadmap_steps`)
 the route follows it: the places the story passes sit between the milestones
 as quiet stops (Route 1, Viridian City, back to Pallet Town for the Pokédex),
 a place coming back as often as the story returns to it, and side content
-where the walkthrough meets it. Each chapter is its own card that folds; only
+where the walkthrough meets it. The whole list is one card with one line down
+it: each chapter is a sign on that line that folds, only
 the one you're in starts open, and a folded one shows how far along it is as
-a bar, with a line for its optional milestones. One Hide recorded switch for
-the whole Story (beside its count on a computer, in Story options on a
-phone), kept on the device, takes recorded milestones and the places before
-them off every chapter's route: a chapter's head then says how many are
-left ("2 optional left" when only optional ones are) and its folded card
-drops its optional recorded line, a chapter with nothing left leaves the page, and a Story with nothing
-left says so with a Show recorded button. One just recorded leaves once its
-stamp lands. The line is solid behind you and dashed ahead; stops still
-ahead are quieter, so how far you've come reads at a glance. The page head shows normalized Story
+a percent, with a line for its optional milestones. The list opens on what
+comes next: the rows that were behind you when you came are rolled up into
+one stop at the head of the line ("9 recorded", from the first of them to
+the last), and pressing it unrolls them above where you are (the next step
+stays where it was on screen, and you scroll up to the earlier ones) and
+rolls them back. The roll stops at the first row still to do, so a milestone you
+skipped never hides, what you record on this visit stays where it is, a
+stop opened from the map unrolls the rows it is under, and a chapter with
+nothing left shows whole. There is no switch to hide recorded milestones.
+The line is solid behind you and dashed ahead; stops still
+ahead are quieter, and everything past your next objective, in its chapter and the chapters after it, is grey and lighter until you point at a row or open it, so how far you've come and what comes next read at a glance. The page head shows normalized Story
 completion, and a game with DLC switches journeys there. A stop or place
 opens beside the route from 1024px (your next objective until you pick
 another), with Record or Edit across from its name, and in a bottom sheet
@@ -71,10 +73,12 @@ anywhere.
 
 Where a journey's region has a map (Kanto for Red / Blue, Yellow and Let's
 Go, Johto for Gold / Silver, Crystal and HeartGold / SoulSilver, Hoenn for
-Ruby / Sapphire and Emerald; a region joins when its map is drawn), List and
-Map switch Story between
-the route and the same journey on the map (`RegionMap`), the choice kept on
-the device. The map is Voydex's own drawing, kept in code
+Ruby / Sapphire and Emerald; a region joins when its map is drawn), Map and
+List switch Story between the same journey on the map (`RegionMap`) and the
+route, the choice kept on the device. The switch stands beside the Story's
+count on a computer and in Story options on a phone, so the map gets the room. Until you pick one, a journey whose
+map is drawn in the charted look (Red / Blue and Yellow so far) opens on the
+map, and the others open on the list (#698). The map is Voydex's own drawing, kept in code
 (`src/modules/reference/features/maps`) and keyed by each location's slug,
 and a journey gets it only when the map has every one of its places
 (FireRed / LeafGreen wait for the Sevii Islands). One region's games share
@@ -90,10 +94,14 @@ Kanto of Generation I (Red / Blue and Yellow) is the first. It sits on the
 squares of the region's in-game map, and its land is that map's own
 background with the roads taken off, nothing added or moved. The towns,
 places and roads are that generation's own. On it a town is a block, big for
-a city, cream until you've been there and blue after, a road is grey until
+a city, white with a grey edge until you've been there and blue after, a road is grey until
 you walk it and ends at a town, a way over the water is dots, Viridian
-Forest is an area, and a red ring round a town with your partner on its
-corner says where you are. A place entered through a town (the S.S. Anne in
+Forest is an area, and your partner stands where you
+are, as in the games: in a town in its picture's place, on a cave's mark, in
+the middle of a road. Red is only what is open. Your next badge waits on the
+corner of its town. Every road starts and ends where it does in the games, and
+the square two roads turn on belongs to one of them (`corners`), so the other
+stops straight at its edge. A place entered through a town (the S.S. Anne in
 Vermilion City, the Safari Zone in Fuchsia City) has no mark of its own: the
 open town lists it under "Access to", and the place opened from there shows
 the town under its name, with an arrow back to it. Only a place with its own
@@ -102,11 +110,19 @@ The other maps keep the first look until each is drawn again. The Milestones
 button on the map's corner, off at first and kept on the device, puts the
 story on the drawing: each place's milestones as marks in a white pill, a
 badge or the League a little bigger than a rival or a boss (a choice or a
-legendary you may skip is in the list only). Off, a place's tip, its panel
-and the list still name them.
+legendary you may skip has no mark). On a charted map a mark is a small
+block, as its towns are: white with a grey edge ahead, your next one edged
+blue, and solid blue once recorded, so what is done reads as strongly as a
+town you've been to. The mark you opened stands over its neighbours. Off, a
+place's tip, its panel and the list still name them.
 Names are off at first, so only where you are, the open place and a lit one
 are named; the Names button on the map's corner shows every name, and the
-device remembers it. At a phone's width the two buttons are icons (a flag,
+device remembers it. On a charted map a town's name stands over it unless
+another place is in the way, and the drawing leaves room at its edges, so no
+name is cut. A cave at the end of a dotted way (Cerulean Cave) opens alone:
+only the cave turns red, not the way to it. A cave with two mouths (Diglett's
+Cave) shows a faint dashed line between them while it is open, for the
+tunnel. At a phone's width the two buttons are icons (a flag,
 a tag). Pointing at a place shows a tip with its name, how many
 Pokémon are found there, what happens there (recorded, next or ahead) and
 what is inside it. Roads and places you've passed are blue, a tunnel is
@@ -117,6 +133,15 @@ tower, its Safari Zone) in its detail, each a row that opens. The map stays
 on the story: where a
 Pokémon is found is not asked here. Below 640px of room the map keeps its
 size, opens centred on where you are and drags, with a button back to you.
+Below 1024px no panel stands beside the map, so the story's steps stand
+under it as a row of cards in the list's order, choices and legendaries you
+may skip included, and the map is kept short enough for both to fit the
+screen. The row opens on your next objective, a swipe settles on a card and
+the map moves to where it happens, and a card opens its milestone's sheet.
+Recording a step moves the row on to the next objective.
+From 1024px the panel beside the map starts with two buttons that name the
+steps before and after, in the same order, and from a place there is one,
+back to the step you were on.
 
 Story holds story beats, not one milestone per battle. A beat is a required
 visit where the story stops you: a Gym, trial or League match; a confrontation
@@ -133,8 +158,8 @@ Silver at Cherrygrove, Ho-Oh at the Bell Tower), shows on that visit of the
 place and no other, and counts toward the next required beat (past the last
 one, the next beat of any kind, as Tapu Koko after the League). A battle step
 that doesn't follow its place is a place on the route of its own (Petrel at
-the Radio Tower, before Silver in the Underground). The stamp card and badge
-case keep the game's badge order even where the walkthrough reaches the gyms
+the Radio Tower, before Silver in the Underground). Overview's badge
+case keeps the game's badge order even where the walkthrough reaches the gyms
 in another. A beat with no fight of its own never carries later battles, a
 rematch is never a Story battle, and a character fought twice before one beat
 is one opponent with a battle each time.
@@ -161,13 +186,15 @@ legendaries stay out, unless a re-release hands them out in normal play
 (FireRed / LeafGreen's island tickets on Switch, Crystal's GS Ball on 3DS); the
 seed header says so.
 
-Story's stamp card, like Overview's badge case, stamps every Gym badge in its
+Overview's badge case stamps every Gym badge in its
 type and then the League in gold. Alola has no Gyms, so Sun / Moon (7 trials,
 4 Grand Trials) and Ultra Sun / Ultra Moon (8 and 4) stamp each island trial
 and Grand Trial with its Z-Crystal's picture on its type's wash, as a gym's
 stamp wears its badge, a Grand Trial with a gold ring. Stamps carry no
 words under them; each names itself to a pointer and a screen reader. A trial that hands out no Z-Crystal (Ilima's
 bonus trial) gets no stamp. Recording one stamps it as it does a badge.
+Story has no stamp card of its own: its badges are the stops of its list and
+the blocks of its map.
 
 A stop shows completion state, identity and one quiet line (the date it was
 recorded, Next objective, Locked or Optional). The sheet owns the
@@ -222,9 +249,12 @@ Dialog before the correction is submitted.
 **Catching up in a linear game.** Recording a milestone also records the
 required milestones and choices (Choose Fossil) before it that are still open,
 by default: its detail
-says so ("Recording it also records the 3 before it"), and the Record arrow
+says so ("Recording it also records the 3 before it"). Only your next step
+wears the red Record. One further on has a quiet Record, on the map's panel
+and the list alike, that asks first and says how many ("Record 4
+milestones?", Cancel or Record 4), and the Record arrow
 offers `Record only this one` for the rare out-of-order case (a choice
-milestone's form has `Also record the N before it`, ticked). One database call
+milestone's form asks in its place, with `Also record the N before it`, ticked). One database call
 records them all; only the milestone you picked becomes a moment, the earlier
 ones get no moment or note, a choice's decision stays `Not recorded`, and an
 optional milestone that isn't a choice is never recorded this way. The toast's Undo clears the whole set. `Mark incomplete`

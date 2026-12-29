@@ -3,6 +3,7 @@ import { expect, test, type Page } from "../support/test";
 import { measureListWithPanel } from "../support/boxes";
 import { startPlay, uniquePlayName } from "../support/plays";
 import { forTheAnswer, waitForAction } from "../support/actions";
+import { pickStoryList } from "../support/story";
 
 /*
  * A list with its detail panel beside it (Team's roster, Story's route):
@@ -49,6 +50,7 @@ for (const width of [1024, 1440]) {
     let playId: string;
 
     test.beforeEach(async ({ page }) => {
+      await pickStoryList(page);
       playId = await startPlay(page, {
         game: "Pokémon Red, 1996",
         name: uniquePlayName("Panel run"),
@@ -83,7 +85,7 @@ for (const width of [1024, 1440]) {
       await expectPanelLevel(page, { hasHead: true });
     });
 
-    test("starts on Story's first chapter card", async ({ page }) => {
+    test("starts on Story's list card", async ({ page }) => {
       await page.goto(`/app/plays/play/progress/story?id=${playId}`, {
         waitUntil: "networkidle",
       });

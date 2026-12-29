@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { regionMaps } from "@/modules/reference/features/maps/data/region-maps";
 import type { RegionMap } from "@/modules/reference/features/maps/types";
 
 import type {
@@ -11,6 +12,7 @@ import type {
 import {
   buildStoryMap,
   getStoryMapAccess,
+  isStoryMapFirst,
   isStoryMapTopMilestone,
 } from "./story-map-model";
 import type { StoryPlacePokemonGroup } from "./story-place-pokemon";
@@ -309,6 +311,32 @@ describe("getStoryMapAccess", () => {
 
   it("gives nothing for a place the map does not have", () => {
     expect(getStoryMapAccess(storyMap, 99)).toBeNull();
+  });
+});
+
+describe("isStoryMapFirst", () => {
+  const build = (drawing: RegionMap) =>
+    buildStoryMap(
+      scope({ milestones: [milestone(1, { place: city })] }),
+      slugs,
+      [drawing],
+    );
+
+  it("opens Story on a map drawn for its own generation", () => {
+    expect(isStoryMapFirst(build({ ...map, look: "charted" }))).toBe(true);
+  });
+
+  it("keeps the list first on an older map, and with no map", () => {
+    expect(isStoryMapFirst(build(map))).toBe(false);
+    expect(isStoryMapFirst(null)).toBe(false);
+  });
+
+  it("is only Red, Blue and Yellow's Kanto so far", () => {
+    expect(
+      regionMaps
+        .filter(({ look }) => look === "charted")
+        .flatMap(({ versionGroupSlugs }) => versionGroupSlugs),
+    ).toEqual(["rb", "yellow"]);
   });
 });
 

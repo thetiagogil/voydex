@@ -16,7 +16,7 @@ import type { Locator, Page } from "@playwright/test";
  * pinned bar) is measured by its box and its reach.
  *
  * Either way a row of small marks (`data-small-marks`: the activity
- * squares) keeps its marks small.
+ * squares) keeps its marks small, and a road on a map takes a 24px tap.
  */
 export const findSmallTaps = (
   page: Page,
@@ -29,6 +29,9 @@ export const findSmallTaps = (
     const { scrollX, scrollY } = window;
     /* Walked in quarter pixels: a 44px tap reads at least 43.5. */
     const step = 0.25;
+
+    const isMadeOfPieces = (style: CSSStyleDeclaration) =>
+      style.pointerEvents === "none";
 
     /* The box and its `::after` reach, placed from inside the control's outline. */
     const measureByBox = (element: HTMLElement) => {
@@ -121,6 +124,21 @@ export const findSmallTaps = (
           style.borderTopWidth === "0px";
 
       if (looksLikeText) continue;
+
+      /*
+       * A road on a region's map is as thin as its line and takes its taps
+       * from the pieces laid along it. Its size is the map's own rule, a
+       * square of 24px (`region-map-taps.ts`).
+       */
+      if (element.closest("[data-map-place]") && isMadeOfPieces(style)) {
+        const takesATap = [...element.children].some((piece) => {
+          const { height, width } = piece.getBoundingClientRect();
+
+          return height >= 23.5 && width >= 23.5;
+        });
+
+        if (takesATap) continue;
+      }
 
       const { height, width } = hitTest
         ? measureByHits(element)

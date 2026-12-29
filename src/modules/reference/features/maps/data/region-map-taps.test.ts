@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { RegionMap } from "../types";
 import { getMapReadingWidth, getMapSheet, toSheet } from "./region-map-drawing";
 import { getRoadTapRoom, mapTapSize } from "./region-map-taps";
+import { kantoGen1Map } from "./kanto-gen-1-map";
 import { regionMaps } from "./region-maps";
 
 /* A map ten squares wide and ten tall: a square is 64 pixels at its narrowest. */
@@ -177,5 +178,21 @@ describe("every map", () => {
     );
 
     expect([...tooShort].filter((slug) => !short.has(slug))).toEqual([]);
+  });
+});
+
+describe("a road with a tap square of its own", () => {
+  it("has it clear of its neighbour's dot, as Route 10 of Rock Tunnel's", () => {
+    const room = getRoadTapRoom(kantoGen1Map).get("kanto-route-10");
+    const tunnel = kantoGen1Map.places["kanto-rock-tunnel"];
+
+    if (tunnel?.kind !== "spot") throw new Error("Rock Tunnel is a spot");
+
+    const pixel =
+      getMapSheet(kantoGen1Map).width / getMapReadingWidth(kantoGen1Map);
+    const dotTop = toSheet(kantoGen1Map, tunnel.at)[1] - 12 * pixel;
+
+    expect(room?.size).toBeGreaterThanOrEqual(mapTapSize);
+    expect(room?.spot?.bottom).toBeLessThanOrEqual(dotTop);
   });
 });

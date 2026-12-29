@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "../support/test";
 
 import { expectAccessible } from "../support/accessibility";
-import { openAllChapters } from "../support/story";
+import { openAllChapters, pickStoryList } from "../support/story";
 import { forTheAnswer } from "../support/actions";
 import { startPlay, uniquePlayName } from "../support/plays";
 
@@ -46,6 +46,8 @@ const openBattle = async (
 };
 
 test.describe("Story battles", () => {
+  test.beforeEach(({ page }) => pickStoryList(page));
+
   test("reads a legendary as one Pokémon, apart from the battles won", async ({
     page,
   }) => {

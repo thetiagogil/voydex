@@ -67,7 +67,8 @@ export type StoryDetailTarget =
  * foot. A place shows the milestone it leads to, its battles and the
  * Pokémon found there. A place entered through another (the Safari Zone
  * in its city) has the way back in its mark's place and says where it is
- * under its name. A battle opens its report in a sheet of its own
+ * under its name. Beside the map the panel starts with the steps before and
+ * after (`steps`). A battle opens its report in a sheet of its own
  * beside the route, or in the same sheet below 1024px with a way back, so
  * the route behind never changes. Focus follows: onto the
  * report's title when it opens, back onto the battle's row on the way back.
@@ -85,6 +86,7 @@ export const StoryDetail = ({
   returnsFocus,
   savingMilestoneId = null,
   scope,
+  steps,
   target,
 }: {
   /* Where the open place leads, when it was opened from the map. */
@@ -112,6 +114,8 @@ export const StoryDetail = ({
   /* The milestone whose Record is being saved, if any. */
   savingMilestoneId?: number | null;
   scope: StoryScope;
+  /* The way to the steps before and after, first in the panel beside the map. */
+  steps?: ReactNode;
   target: StoryDetailTarget | null;
 }) => {
   const targetKey =
@@ -323,6 +327,7 @@ export const StoryDetail = ({
   if (layout === "panel") {
     return (
       <Card data-story-panel role="region" aria-label={name} className="gap-0">
+        {steps}
         {/* Its actions across from its name, first to hand (#547). */}
         <div className="flex items-center gap-4">
           {marker}

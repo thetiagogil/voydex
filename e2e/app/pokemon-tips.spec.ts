@@ -11,6 +11,7 @@ import {
   findPokemonWithoutTip,
   listPokemonPictureKinds,
 } from "../support/pokemon-tips";
+import { pickStoryList } from "../support/story";
 
 /*
  * Hovering a Pokémon, anywhere, shows its Pokémon tip (#428): its picture,
@@ -20,10 +21,16 @@ import {
 const tip = (page: Page) =>
   page.locator('[data-slot="tooltip-content"] [data-pokemon-tip]');
 
-const checkPages = async (page: Page, paths: readonly string[]) => {
+const checkPages = async (
+  page: Page,
+  paths: readonly string[],
+  /* Brings out what the page keeps folded, before it is read. */
+  show?: () => Promise<void>,
+) => {
   for (const path of paths) {
     await test.step(path, async () => {
       await page.goto(path, { waitUntil: "networkidle" });
+      await show?.();
       /* The page has drawn its Pokémon before it is read, so none is missed. */
       await expect
         .poll(
@@ -95,6 +102,9 @@ const addRattata = async (page: Page) => {
 test.describe("Every Pokémon opens its tip", () => {
   test("in a Play and round it", async ({ page }) => {
     test.setTimeout(240_000);
+    /* Story's Pokémon are in its list, and Red opens on the map. */
+    await pickStoryList(page);
+    const roll = page.locator("[data-route-roll]");
 
     const playId = await startPlay(page, {
       game: "Pokémon Red, 1996",
@@ -107,10 +117,14 @@ test.describe("Every Pokémon opens its tip", () => {
     await checkPages(page, [
       "/app",
       "/app/plays",
-      ...["", "/team/analysis", "/progress", "/history"].map(
+      ...["", "/team/analysis", "/history"].map(
         (view) => `/app/plays/play${view}?id=${playId}`,
       ),
     ]);
+    /* The partner you chose is on a recorded step, rolled up until asked for. */
+    await checkPages(page, [`/app/plays/play/progress?id=${playId}`], () =>
+      roll.click(),
+    );
   });
 
   test("a Play's team on its card shows the species and its types", async ({

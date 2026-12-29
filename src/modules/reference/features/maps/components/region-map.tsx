@@ -36,7 +36,9 @@ import {
   getMapSheet,
   getMapTownBlock,
   isMapCity,
+  mapRoadEdge,
   mapRoadWidth as roadWidth,
+  type MapRoadDrawing,
   toSheet,
   toSheetShare,
 } from "../data/region-map-drawing";
@@ -67,6 +69,8 @@ export type RegionMapTag = {
 };
 
 export type RegionMapPlaceView = {
+  /* One small picture on the corner of a charted map's town, as the next badge on its town. Its marks take its place. */
+  corner?: { label: string; node: ReactNode };
   /* Its button's id, so focus can come back to it. */
   id?: string;
   marks?: RegionMapMark[];
@@ -152,6 +156,15 @@ const nameMargins = {
   right: "marginLeft",
 } as const satisfies Record<MapLabelSide, string>;
 const nameGapClassNames = {
+  /* You stand on it, a little wider than its dot. */
+  here: {
+    above: "mb-1.5",
+    below: "mt-1.5",
+    "below-left": "mt-1.5 mr-1.5",
+    "below-right": "mt-1.5 ml-1.5",
+    left: "mr-2",
+    right: "ml-2",
+  },
   dot: {
     above: "-mb-px",
     below: "-mt-px",
@@ -169,6 +182,78 @@ const nameGapClassNames = {
     right: "ml-1.5",
   },
 } as const satisfies Record<string, Record<MapLabelSide, string>>;
+
+/* You on the map: your first Pokémon in a small round picture. Red is only for what is open. */
+const MapYou = ({
+  node,
+  selected = false,
+  slug,
+}: {
+  node: ReactNode;
+  selected?: boolean;
+  slug: string;
+}) => (
+  <span
+    aria-hidden
+    data-map-here={slug}
+    className={cn(
+      "border-surface bg-surface relative grid size-8 shrink-0 place-items-center overflow-hidden rounded-full border-2",
+      selected && "outline-action outline-[3px] outline-offset-1",
+    )}
+  >
+    <span className="absolute top-1/2 left-1/2 -translate-1/2 scale-80">
+      {node}
+    </span>
+  </span>
+);
+
+/*
+ * One band of the open road: its glow, its white edge or its red. `past` is
+ * how far it runs over the road's ends.
+ */
+const OpenRoadLayer = ({
+  charted,
+  className,
+  corner,
+  opacity,
+  past,
+  road,
+  width,
+}: {
+  charted: boolean;
+  className: string;
+  corner: number;
+  opacity?: number;
+  past: number;
+  road: MapRoadDrawing;
+  width: number;
+}) => (
+  <g className={className} opacity={opacity}>
+    <path
+      d={charted ? road.bodyPath : road.path}
+      fill="none"
+      strokeWidth={width}
+      strokeLinecap={charted ? "butt" : "round"}
+    />
+    {road.ends.map(({ at: [x, y], turn }) => (
+      <rect
+        key={`${x}/${y}`}
+        data-road-end="soft"
+        stroke="none"
+        /* Its inner corners lie under the body. */
+        x={-4 - corner}
+        y={-width / 2}
+        width={4 + corner + past}
+        height={width}
+        rx={corner}
+        transform={`translate(${x} ${y}) rotate(${turn})`}
+      />
+    ))}
+    {road.openEnds.map(([x, y]) => (
+      <circle key={`${x}/${y}`} stroke="none" cx={x} cy={y} r={width / 2} />
+    ))}
+  </g>
+);
 
 const getTownIcon = (town: { league?: true; name: string }) =>
   town.league
@@ -281,6 +366,10 @@ const MapLayerToggle = ({
  * region with more squares across, `getMapReadingWidth`): in less room
  * (a phone) it opens centred on `here`, or with no `here` on the lit
  * places, you drag it to move, and a round button brings you back.
+ * On a page a thin line ends it, since its sea is nearly the page's blue. In
+ * a sheet it has none.
+ * A page that stands something under it below 1024px sets
+ * `--region-map-height`, so both fit the screen.
  * `shownSlug` moves it to a place picked outside it (in a list under the
  * map). A `plain` place is only drawn, for a map that shows where things
  * are and opens nothing else.
@@ -413,9 +502,23 @@ export const RegionMap = ({
 
     return drawn ? getMapPlaceAnchor(drawn.place).at : null;
   };
+  /* The dots that only lead to a cave: open, the cave is red and not its way. A cave with two mouths is its dots too. */
+  const isWayTo = (slug: string) => {
+    const place = map.places[slug];
+
+    return place?.kind === "spot" && !place.doors;
+  };
+  /* A cave with two mouths and no road between them (Diglett's Cave) shows how they join while it is open. */
+  const openCave = selectedSlug ? map.places[selectedSlug] : null;
+  const underground =
+    openCave?.kind === "spot" && !openCave.roads && openCave.doors
+      ? openCave.doors.map((door) => [openCave.at, door] as const)
+      : [];
   const hereAt = here ? getDrawnMapPlace(map, here.slug) : null;
   const herePoint = hereAt ? getMapPlaceAnchor(hereAt.place).at : null;
-  const hereOnBlock = charted && hereAt?.place.kind === "town";
+  /* With marks on its place you are first in their pill, else you stand on it. */
+  const hereInPill =
+    marksOn && Boolean(hereAt && bySlug.get(hereAt.slug)?.marks?.length);
   /* Lit roads wear their names while they are few enough to read apart. */
   const namesLit = (lit?.size ?? 0) <= maxNamedLit;
 
@@ -617,7 +720,7 @@ export const RegionMap = ({
         onWheel={() => {
           slidingTo.current = null;
         }}
-        className="bg-band no-scrollbar overflow-auto overscroll-x-contain rounded-2xl max-md:max-h-[min(30rem,62svh)]"
+        className="bg-band no-scrollbar scroll-p-14 overflow-auto overscroll-x-contain rounded-2xl max-md:max-h-(--region-map-height,min(30rem,62svh)) md:max-lg:max-h-(--region-map-height,none)"
       >
         {/* Its layers stay its own, so nothing on the sheet lies over the buttons round it. */}
         <div
@@ -772,6 +875,21 @@ export const RegionMap = ({
                   />
                 );
               })}
+              {/* A tunnel under the land, below every road. */}
+              {underground.map(([from, to]) => {
+                const [a, b] = [toSheet(map, from), toSheet(map, to)];
+
+                return (
+                  <path
+                    key={to.join("/")}
+                    data-map-underground={selectedSlug}
+                    d={`M${a.join(" ")}L${b.join(" ")}`}
+                    className="stroke-action/45 fill-none"
+                    strokeWidth={3}
+                    strokeDasharray="9 7"
+                  />
+                );
+              })}
               {/*
                * Every road in white, then the walked ones in blue over them.
                * On a charted map a road is grey on a white bed and ends
@@ -782,7 +900,7 @@ export const RegionMap = ({
                     road.dots ? null : (
                       <path
                         key={`${road.slug}/${road.path}`}
-                        d={road.path}
+                        d={road.bedPath}
                         className="stroke-surface fill-none"
                         strokeWidth={roadWidth + 5}
                       />
@@ -920,31 +1038,49 @@ export const RegionMap = ({
                 )}
               </g>
             ) : null}
-            {/* The one that is open, in the action red. */}
+            {/*
+             * The one that is open, in the action red. On a charted map its
+             * ends have the soft corners of a cave's mark, and one that
+             * reaches nothing is round, as in blue.
+             */}
             {roads.map((road) =>
-              road.slug === selectedSlug ? (
+              road.slug === selectedSlug && !isWayTo(road.slug) ? (
                 <g key={`${road.slug}/${road.path}`} data-picked={road.slug}>
-                  <path
-                    d={road.path}
-                    className="stroke-action/18 fill-none"
-                    strokeWidth={roadWidth + 16}
-                    strokeLinecap="round"
+                  <OpenRoadLayer
+                    charted={charted}
+                    className="stroke-action fill-action"
+                    corner={6}
+                    opacity={0.18}
+                    past={7}
+                    road={road}
+                    width={roadWidth + 16}
                   />
-                  <path
-                    d={road.path}
-                    className="stroke-surface fill-none"
-                    strokeWidth={roadWidth + 6}
-                    strokeLinecap="round"
+                  <OpenRoadLayer
+                    charted={charted}
+                    className="stroke-surface fill-surface"
+                    corner={3}
+                    past={mapRoadEdge}
+                    road={road}
+                    width={roadWidth + 6}
                   />
-                  <path
-                    d={road.dotsPath ?? road.path}
-                    className="stroke-action fill-none"
-                    strokeWidth={roadWidth + 1}
-                    strokeLinecap="round"
-                    strokeDasharray={
-                      road.dots && !road.dotsPath ? tunnelDash : undefined
-                    }
-                  />
+                  {road.dots ? (
+                    <path
+                      d={road.dotsPath ?? road.path}
+                      className="stroke-action fill-none"
+                      strokeWidth={roadWidth + 1}
+                      strokeLinecap="round"
+                      strokeDasharray={road.dotsPath ? undefined : tunnelDash}
+                    />
+                  ) : (
+                    <OpenRoadLayer
+                      charted={charted}
+                      className="stroke-action fill-action"
+                      corner={1.5}
+                      past={0}
+                      road={road}
+                      width={roadWidth + 1}
+                    />
+                  )}
                 </g>
               ) : null,
             )}
@@ -980,18 +1116,17 @@ export const RegionMap = ({
             const block =
               charted && place.kind === "town" ? getMapTownBlock(place) : null;
             const blockCorner = squares(isMapCity(place) ? 0.31 : 0.22);
-            /*
-             * Where its name stands from its dot or pill. You stand over the
-             * place you are at, so its name goes under it. On a town's
-             * block you are a ring round it, and its name keeps its side.
-             */
-            const side =
-              place.label === "above" && isHere && !block
-                ? "below"
-                : (place.label ?? "below");
+            /* Where its name stands from its dot or pill. */
+            const side = place.label ?? "below";
             const nameSide = cn(
               nameSideClassNames[side],
-              nameGapClassNames[isDotButton ? "dot" : "mark"][side],
+              nameGapClassNames[
+                isHere && !block && !marks.length
+                  ? "here"
+                  : isDotButton
+                    ? "dot"
+                    : "mark"
+              ][side],
             );
             /* A name stands past its place's ground, not on it: the ground's reach, less the half of its button. */
             const groundReach = getMapGroundReach(place, side);
@@ -1019,9 +1154,12 @@ export const RegionMap = ({
               namesOn || selected || isLit || hereAt?.slug === view.slug;
             const name = (
               <span
+                data-map-name={view.slug}
                 className={cn(
                   !named && "sr-only",
-                  "bg-surface/80 block rounded-full px-1.5 leading-tight whitespace-nowrap",
+                  "block rounded-full px-1.5 leading-tight whitespace-nowrap",
+                  /* A charted map's names may lie on a road, so none shows through. */
+                  charted ? "bg-surface" : "bg-surface/80",
                   place.kind === "spot" ? "copy-number" : "copy-mark",
                   selected || isLit
                     ? "text-link"
@@ -1038,6 +1176,9 @@ export const RegionMap = ({
                     ) : null}
                     {here && isHere ? (
                       <span className="sr-only">, {here.label}</span>
+                    ) : null}
+                    {view.corner && block && !marks.length ? (
+                      <span className="sr-only">, {view.corner.label}</span>
                     ) : null}
                   </>
                 )}
@@ -1064,7 +1205,7 @@ export const RegionMap = ({
                   pale && "grayscale",
                   view.walked
                     ? "bg-progress border-surface text-white"
-                    : "bg-map-town border-map-town-edge text-map-road",
+                    : "bg-surface border-map-road text-map-road",
                   selected && "outline-action outline-[3px] outline-offset-2",
                 )}
                 style={{
@@ -1073,30 +1214,28 @@ export const RegionMap = ({
                   width: squares(block[0]),
                 }}
               >
-                <AppIcon
-                  icon={getTownIcon(place)}
-                  className={cn("transition-opacity", pale && "opacity-55")}
-                  style={{
-                    height: squares(block[1] * 0.5),
-                    width: squares(block[1] * 0.5),
-                  }}
-                />
-                {/* You: a ring round the block, your picture small on its corner. */}
-                {here && isHere ? (
+                {/* You stand where its picture is. */}
+                {isHere ? null : (
+                  <AppIcon
+                    icon={getTownIcon(place)}
+                    className={cn("transition-opacity", pale && "opacity-55")}
+                    style={{
+                      height: squares(block[1] * 0.5),
+                      width: squares(block[1] * 0.5),
+                    }}
+                  />
+                )}
+                {view.corner ? (
                   <span
                     aria-hidden
-                    data-map-here={view.slug}
+                    data-map-corner={view.slug}
                     className={cn(
-                      "border-action pointer-events-none absolute -inset-1.75 border-2 transition-opacity",
-                      lit && "opacity-55",
+                      "bg-surface outline-line absolute -right-4 grid place-items-center rounded-full p-0.5 outline-1",
+                      /* Clear of a name over the town. */
+                      side === "above" ? "-bottom-4" : "-top-4",
                     )}
-                    style={{ borderRadius: `calc(${blockCorner} + 5px)` }}
                   >
-                    <span className="border-action bg-surface absolute -top-3 -right-3 grid size-6 place-items-center overflow-hidden rounded-full border-2">
-                      <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 scale-60">
-                        {here.node}
-                      </span>
-                    </span>
+                    {view.corner.node}
                   </span>
                 ) : null}
                 {isLit ? (
@@ -1208,10 +1347,23 @@ export const RegionMap = ({
                     className={cn(
                       "copy-mark pointer-events-none absolute z-10 grid min-h-6 place-items-center rounded-full px-2 whitespace-nowrap",
                       anchor.along !== "down"
-                        ? "-translate-x-1/2 -translate-y-[calc(100%+0.625rem)]"
+                        ? cn(
+                            "-translate-x-1/2",
+                            isHere
+                              ? "-translate-y-[calc(100%+1.25rem)]"
+                              : "-translate-y-[calc(100%+0.625rem)]",
+                          )
                         : place.tagSide === "left"
-                          ? "-translate-x-[calc(100%+0.75rem)] -translate-y-1/2"
-                          : "translate-x-3 -translate-y-1/2",
+                          ? cn(
+                              "-translate-y-1/2",
+                              isHere
+                                ? "-translate-x-[calc(100%+1.375rem)]"
+                                : "-translate-x-[calc(100%+0.75rem)]",
+                            )
+                          : cn(
+                              "-translate-y-1/2",
+                              isHere ? "translate-x-5.5" : "translate-x-3",
+                            ),
                       selected
                         ? "bg-action text-white"
                         : "bg-surface text-link inset-ring-action/25 inset-ring",
@@ -1228,13 +1380,18 @@ export const RegionMap = ({
                     {marks.length ? (
                       <span
                         className={cn(
-                          "bg-surface bubble relative flex items-center gap-0.5 rounded-full p-0.75 transition-opacity",
+                          "bg-surface bubble relative flex items-center gap-0.5 p-0.75 transition-opacity",
+                          /* Round its marks' corners (6px), as far out as it stands (3px). */
+                          charted ? "rounded-[0.5625rem]" : "rounded-full",
                           paleClassName,
                           selected &&
                             !marks.some((mark) => mark.selected) &&
                             "outline-action outline-[3px] outline-offset-1",
                         )}
                       >
+                        {here && isHere ? (
+                          <MapYou node={here.node} slug={view.slug} />
+                        ) : null}
                         {marks.map((mark) => (
                           <button
                             key={mark.key}
@@ -1245,9 +1402,11 @@ export const RegionMap = ({
                             aria-label={mark.label}
                             onClick={mark.onSelect}
                             className={cn(
-                              "focus-ring relative grid place-items-center rounded-full transition-[scale] duration-150 hover:scale-108 max-md:after:absolute max-md:after:-inset-x-0.5 max-md:after:-inset-y-2",
+                              "focus-ring relative grid place-items-center transition-[scale] duration-150 hover:scale-108 max-md:after:absolute max-md:after:-inset-x-0.5 max-md:after:-inset-y-2",
+                              charted ? "rounded-xs" : "rounded-full",
+                              /* Over its neighbours, so they never cut its ring. */
                               mark.selected &&
-                                "outline-action outline-[3px] outline-offset-1",
+                                "outline-action z-10 outline-[3px] outline-offset-1",
                             )}
                           >
                             {mark.node}
@@ -1353,35 +1512,33 @@ export const RegionMap = ({
             );
           })}
 
-          {/* You: over the place you are at, clear of its dot or pill. On a charted map's town you are the ring round its block. */}
-          {here && herePoint && !hereOnBlock ? (
+          {/* You: on the place you are at, as in the games: over a town's picture or a cave's dot, or in the middle of a road. */}
+          {here && hereAt && herePoint && !hereInPill ? (
             <span
-              aria-hidden
-              data-map-here={hereAt?.slug}
               className={cn(
-                "pointer-events-none absolute z-10 -translate-x-1/2 transition-opacity",
-                charted
-                  ? "-translate-y-[calc(100%+0.75rem)]"
-                  : "-translate-y-[calc(100%+1.25rem)]",
+                "pointer-events-none absolute z-10 -translate-1/2 transition-opacity",
                 lit && "opacity-55",
               )}
               style={toSheetShare(map, herePoint)}
             >
-              {charted ? (
-                <span className="border-action bg-surface grid size-6 place-items-center overflow-hidden rounded-full border-2">
-                  <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 scale-60">
-                    {here.node}
-                  </span>
-                </span>
-              ) : (
-                <span className="border-action bg-surface bubble grid rounded-full border-2 p-0.5">
-                  {here.node}
-                </span>
-              )}
+              <MapYou
+                node={here.node}
+                /* A block and a road show it themselves. */
+                selected={
+                  hereAt.slug === selectedSlug &&
+                  (hereAt.place.kind === "spot" ||
+                    (hereAt.place.kind === "town" && !charted))
+                }
+                slug={hereAt.slug}
+              />
             </span>
           ) : null}
         </div>
       </div>
+      <span
+        aria-hidden
+        className="border-lip pointer-events-none absolute inset-0 rounded-2xl border-[1.5px] in-data-[slot=sheet-content]:hidden"
+      />
 
       {areas.length > 1 || notice ? (
         <div

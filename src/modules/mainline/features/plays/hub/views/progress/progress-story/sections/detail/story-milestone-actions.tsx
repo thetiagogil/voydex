@@ -1,7 +1,10 @@
 "use client";
 
+import { useState } from "react";
+
 import { tourTarget } from "@/config/tour";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { ConfirmDialog } from "@/shared/components/overlays/confirm-dialog";
 import { Button } from "@/shared/components/ui/button";
 import { ButtonGroup } from "@/shared/components/ui/button-group";
 import {
@@ -25,8 +28,10 @@ import {
 /*
  * A milestone still ahead offers the main button to record it, the same
  * size for every milestone. In a linear story it also records the required
- * milestones before it still open; the round arrow beside it offers "Record
- * with your team" and, when there are some, "Record only this one".
+ * milestones before it still open, so there it is a quiet button that asks
+ * first and says how many (only your next step has the red one); the round
+ * arrow beside it offers "Record with your team" and, when there are some,
+ * "Record only this one".
  * A recorded one keeps its extras behind one quiet Edit menu: the note,
  * the team snapshot, the decision, and marking it incomplete. Adding wears
  * a plus, updating the pencil. Beside the route they sit in the panel's
@@ -48,9 +53,18 @@ export const StoryMilestoneActions = ({
   /* Its Record is being saved. */
   saving?: boolean;
 }) => {
+  /* The way to record waiting for a yes, where it records the ones before it too. */
+  const [asking, setAsking] = useState<StoryMilestoneChoice | null>(null);
+
   if (!milestone.isCompleted) {
     const keepsTeam = milestone.snapshotPolicySlug !== "none";
     const earlierCount = milestone.earlierToRecord.length;
+    const total = earlierCount + 1;
+    /* Recording many asks first. A choice's own form asks there, with its tick. */
+    const record = (choice: "complete" | "complete-with-team") =>
+      earlierCount && !milestone.decisionOptions.length
+        ? setAsking(choice)
+        : onAction(choice);
 
     /*
      * The main button. It hugs its words in the panel's head, and fills the
@@ -67,7 +81,8 @@ export const StoryMilestoneActions = ({
         <RecordMilestoneButton
           disabled={!milestone.isAvailable}
           pending={saving}
-          onClick={() => onAction("complete")}
+          quiet={earlierCount > 0}
+          onClick={() => record("complete")}
           label={inHead ? "Record" : `Record ${milestone.name}`}
           aria-label={inHead ? `Record ${milestone.name}` : undefined}
           className={inHead ? undefined : "min-w-0 flex-1 sm:whitespace-normal"}
@@ -79,6 +94,7 @@ export const StoryMilestoneActions = ({
                 <Button
                   type="button"
                   size="icon"
+                  variant={earlierCount ? "secondary" : "default"}
                   disabled={!milestone.isAvailable}
                   aria-label="More ways to record"
                 />
@@ -87,14 +103,12 @@ export const StoryMilestoneActions = ({
               <AppIcon icon={appIcons.actions.expand} />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-auto min-w-60">
-              <DropdownMenuItem onClick={() => onAction("complete")}>
+              <DropdownMenuItem onClick={() => record("complete")}>
                 <AppIcon icon={appIcons.product.completion} />
                 Record
               </DropdownMenuItem>
               {keepsTeam ? (
-                <DropdownMenuItem
-                  onClick={() => onAction("complete-with-team")}
-                >
+                <DropdownMenuItem onClick={() => record("complete-with-team")}>
                   <AppIcon icon={appIcons.product.teamSnapshot} />
                   Record with your team
                 </DropdownMenuItem>
@@ -108,6 +122,25 @@ export const StoryMilestoneActions = ({
             </DropdownMenuContent>
           </DropdownMenu>
         ) : null}
+        <ConfirmDialog
+          open={asking !== null}
+          onOpenChange={(open) => {
+            if (!open) {
+              setAsking(null);
+            }
+          }}
+          tone="default"
+          title={`Record ${total} milestones?`}
+          description={`${milestone.name} and the ${earlierCount === 1 ? "one" : earlierCount} before it will be recorded.`}
+          cancelLabel="Cancel"
+          confirmLabel={`Record ${total}`}
+          icon={<AppIcon icon={appIcons.status.active} />}
+          onConfirm={() => {
+            if (asking) {
+              onAction(asking);
+            }
+          }}
+        />
       </ButtonGroup>
     );
   }

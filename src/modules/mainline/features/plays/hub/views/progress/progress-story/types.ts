@@ -3,10 +3,7 @@ import type {
   MainlinePlayMilestone,
   MainlinePlayMilestoneCategorySummary,
 } from "@/modules/mainline/features/plays/hub/types";
-import type {
-  MilestoneBadge,
-  PlayStamp,
-} from "@/modules/mainline/features/plays/shared/data/play-stamps";
+import type { MilestoneBadge } from "@/modules/mainline/features/plays/shared/data/play-stamps";
 import type { MomentMilestoneSubject } from "@/modules/mainline/features/plays/shared/data/play-moment-milestones";
 import type { PlayTeamSnapshotMember } from "@/modules/mainline/features/plays/shared/data/play-team-snapshot";
 import type { PokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
@@ -225,8 +222,6 @@ export type StoryScope = {
   /* Its roadmap from the walkthrough; empty where Voydex has none for it. */
   steps: StoryRoadmapStep[];
   sections: StorySection[];
-  /* The badges (or Alola's trials) and the League; null when there are none. */
-  stamps: PlayStamp[] | null;
   /* Required milestones: the one count Story, Overview and the toasts use. */
   totalCount: number;
 };

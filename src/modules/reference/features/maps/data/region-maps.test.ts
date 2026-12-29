@@ -3,6 +3,7 @@ import path from "node:path";
 
 import { describe, expect, it } from "vitest";
 
+import type { MapPoint } from "../types";
 import { johtoCrystalMap, johtoHgssMap, johtoMap } from "./johto-map";
 import {
   getDrawnMapPlace,
@@ -502,7 +503,10 @@ describe("regionMaps", () => {
       const places = Object.entries(map.places);
       const tunnelPoints = new Set(
         places.flatMap(([, place]) =>
-          place.kind === "tunnel" ? place.roads.flat().map(String) : [],
+          /* A cave you walk through joins them too, as Rock Tunnel does Route 10. */
+          place.kind === "tunnel" || (place.kind === "spot" && place.doors)
+            ? (place.roads ?? []).flat().map(String)
+            : [],
         ),
       );
 
@@ -604,4 +608,109 @@ describe("regionMaps", () => {
       }
     },
   );
+});
+
+/*
+ * Where each road of Kanto starts and ends in Red, Blue and Yellow, as the
+ * games join their maps: the place or road at each end, and for a square two
+ * roads turn on, whose ground it is.
+ */
+describe("the roads of Generation I's Kanto", () => {
+  const ends: Record<string, readonly [string, string]> = {
+    "1": ["pallet-town", "viridian-city"],
+    "2": ["viridian-city", "pewter-city"],
+    "3": ["pewter-city", "route-4"],
+    "4": ["route-3", "cerulean-city"],
+    "5": ["cerulean-city", "saffron-city"],
+    "6": ["saffron-city", "vermilion-city"],
+    "7": ["celadon-city", "saffron-city"],
+    "8": ["saffron-city", "lavender-town"],
+    "9": ["cerulean-city", "route-10"],
+    "10": ["route-9", "lavender-town"],
+    "11": ["vermilion-city", "route-12"],
+    "12": ["lavender-town", "route-13"],
+    "13": ["route-12", "route-14"],
+    "14": ["route-13", "route-15"],
+    "15": ["route-14", "fuchsia-city"],
+    "16": ["celadon-city", "route-17"],
+    "17": ["route-16", "route-18"],
+    "18": ["route-17", "fuchsia-city"],
+    "19": ["fuchsia-city", "route-20"],
+    "20": ["route-19", "cinnabar-island"],
+    "21": ["cinnabar-island", "pallet-town"],
+    "22": ["viridian-city", "route-23"],
+    "23": ["route-22", "indigo-plateau"],
+  };
+  const corners = [
+    ["4", "3"],
+    ["13", "12"],
+    ["14", "13"],
+    ["14", "15"],
+    ["16", "17"],
+    ["18", "17"],
+    ["19", "20"],
+    ["22", "23"],
+    ["24", "25"],
+  ] as const;
+  const { places } = kantoGen1Map;
+  const getRoute = (number: string) => {
+    const place = places[`kanto-route-${number}`];
+
+    if (place?.kind !== "route") throw new Error(`Route ${number}`);
+
+    return place;
+  };
+  const isOn = ([x, y]: MapPoint, road: readonly MapPoint[]) =>
+    road.slice(1).some(([bx, by], index) => {
+      const [ax, ay] = road[index];
+
+      return (
+        (x === ax && x === bx && (y - ay) * (y - by) <= 0) ||
+        (y === ay && y === by && (x - ax) * (x - bx) <= 0)
+      );
+    });
+
+  it.each(Object.entries(ends))("Route %s", (number, [from, to]) => {
+    const { roads } = getRoute(number);
+    const [first, last] = [roads[0][0], roads.at(-1)!.at(-1)!];
+
+    for (const [end, slug] of [
+      [first, from],
+      [last, to],
+    ] as const) {
+      const place = places[`kanto-${slug}`];
+
+      if (place?.kind === "route") {
+        expect(place.roads.some((road) => isOn(end, road))).toBe(true);
+      } else {
+        expect(place?.kind === "town" && place.at).toEqual(end);
+      }
+    }
+  });
+
+  it.each(corners)(
+    "gives Route %s its corner with Route %s",
+    (owner, other) => {
+      const shared = getRoute(owner).corners?.filter((corner) =>
+        getRoute(other).roads.some((road) => isOn(corner, road)),
+      );
+
+      expect(shared).toHaveLength(1);
+    },
+  );
+
+  it("opens Mt. Moon on Route 4 and Rock Tunnel twice on Route 10", () => {
+    const moon = places["kanto-mt-moon"];
+    const tunnel = places["kanto-rock-tunnel"];
+
+    if (moon?.kind !== "spot" || tunnel?.kind !== "spot") {
+      throw new Error("Both are spots");
+    }
+
+    expect(getRoute("4").roads.some((road) => isOn(moon.at, road))).toBe(true);
+
+    for (const mouth of [tunnel.at, ...(tunnel.doors ?? [])]) {
+      expect(getRoute("10").roads.some((road) => isOn(mouth, road))).toBe(true);
+    }
+  });
 });
