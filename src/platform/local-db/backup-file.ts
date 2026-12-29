@@ -3,14 +3,14 @@ import { z } from "zod";
 import { gzipText, readMaybeGzippedText } from "@/platform/local-db/gzip";
 import type { VersionedSnapshot } from "@/platform/local-db/id-changes";
 import type { ChangeRecord } from "@/platform/local-db/user-snapshot";
-import type { UserData } from "@/platform/local-db/user-data";
+import type { UserData, UserRow } from "@/platform/local-db/user-data";
 
 /*
  * A backup: every row of yours as one gzipped JSON file. `format` moves on
  * when the file's shape changes; an older file is upgraded step by step
  * before it is read, and a newer one asks for a newer Voydex.
  */
-export const backupFormat = 3;
+export const backupFormat = 4;
 
 export type BackupFile = {
   app: "voydex";
@@ -63,6 +63,122 @@ const backupSchema = z.object({
 
 type Upgrade = (file: Record<string, unknown>) => Record<string, unknown>;
 
+type OlderTables = Record<string, UserRow[] | undefined>;
+
+const playsTable = "gameplay.mainline_plays";
+const playSettingsTable = "gameplay.mainline_play_settings";
+const plansTable = "planning.mainline_team_plans";
+
+/* A Play's settings before format 4, with what one without a row had. */
+const playSettingDefaults: UserRow = {
+  collectibles_tracking_enabled: true,
+  include_collectibles_in_completion: true,
+  include_optional_pokedex_entries_in_completion: true,
+  include_optional_pokedexes_in_completion: false,
+  include_pokedex_in_completion: true,
+  pokedex_mode: "caught_and_seen",
+  pokedex_tracking_enabled: true,
+  story_tracking_enabled: true,
+};
+
+/* The status an archived Plan had before format 4. */
+const archivedPlanStatus = 3;
+
+/* Saved data no screen showed, gone since format 4: whole tables, or columns. */
+const goneTables = new Set([
+  "gameplay.mainline_play_pokemon_tags",
+  "gameplay.user_game_library_entries",
+]);
+const goneColumns = new Set([
+  "gameplay.mainline_play_pokemon.final_status",
+  "gameplay.mainline_play_pokemon.is_mvp",
+  "gameplay.mainline_play_pokedex_species_progress.is_seen",
+  "planning.mainline_play_plan_links.created_from_plan",
+]);
+
+/* Where a change record from before format 4 belongs now; null when nowhere. */
+const moveOlderRecord = (change: ChangeRecord): ChangeRecord | null => {
+  if (change.table === playSettingsTable) {
+    return change.column in playSettingDefaults
+      ? { ...change, table: playsTable }
+      : null;
+  }
+
+  if (change.table === plansTable && change.column === "status_id") {
+    return { ...change, column: "archived_at" };
+  }
+
+  return goneTables.has(change.table) ||
+    goneColumns.has(`${change.table}.${change.column}`)
+    ? null
+    : change;
+};
+
+/*
+ * What device update 0018-simpler-saved-data.sql did to the rows on a
+ * device, for the rows in a file: a Play keeps its own settings and an
+ * archived Plan its date, and their change records move with them. Files
+ * saved after that update and before format 4 already have the new shape,
+ * so only rows still in the old one change.
+ */
+const simplifySavedData = (file: Record<string, unknown>) => {
+  const { [playSettingsTable]: settings, ...tables } = (file.tables ??
+    {}) as OlderTables;
+  const settingsByPlay = new Map(settings?.map((row) => [row.play_id, row]));
+  const plays = tables[playsTable];
+  const plans = tables[plansTable];
+
+  if (settings && plays) {
+    tables[playsTable] = plays.map((play) => {
+      const own = settingsByPlay.get(play.id);
+
+      return {
+        ...play,
+        ...Object.fromEntries(
+          Object.entries(playSettingDefaults).map(([column, value]) => [
+            column,
+            own?.[column] ?? value,
+          ]),
+        ),
+      };
+    });
+  }
+
+  if (plans) {
+    tables[plansTable] = plans.map((plan) => {
+      if (!("status_id" in plan)) return plan;
+
+      const { status_id: status, ...kept } = plan;
+
+      return {
+        ...kept,
+        archived_at: status === archivedPlanStatus ? plan.updated_at : null,
+      };
+    });
+  }
+
+  const changes = new Map<string, ChangeRecord>();
+
+  for (const change of (file.changes ?? []) as ChangeRecord[]) {
+    const moved = moveOlderRecord(change);
+
+    if (!moved) continue;
+
+    /*
+     * A device that restored an old file kept the old record beside the one
+     * its next edit made: a device takes one per column, the latest.
+     */
+    const id = [moved.table, moved.key, moved.column].join("\u0000");
+    const other = changes.get(id);
+
+    if (!other || Date.parse(other.changedAt) <= Date.parse(moved.changedAt)) {
+      changes.set(id, moved);
+    }
+  }
+
+  return { ...file, changes: [...changes.values()], tables };
+};
+
 /*
  * One step per older format: `upgrades[n]` turns a format n file into
  * format n + 1.
@@ -75,6 +191,8 @@ const upgrades: Record<number, Upgrade> = {
    * before it, so a format 2 file's rows have had none.
    */
   2: (file) => ({ ...file, idChanges: 0 }),
+  /* Format 4 has a Play's settings and a Plan's archived date on their rows. */
+  3: simplifySavedData,
 };
 
 const brokenFile = (cause?: unknown) =>
@@ -110,7 +228,11 @@ export const upgradeBackup = (value: unknown): BackupFile => {
 
     if (!upgrade) throw brokenFile();
 
-    file = { ...upgrade(file), format: format + 1 };
+    try {
+      file = { ...upgrade(file), format: format + 1 };
+    } catch (error) {
+      throw brokenFile(error);
+    }
   }
 
   const result = backupSchema.safeParse(file);
