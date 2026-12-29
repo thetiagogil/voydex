@@ -183,10 +183,10 @@ describe("StoryRoadmap with stops behind you", () => {
     const markup = render([], null, { stamped: [], storyScope: further });
     const rows = markup.split("<li").slice(1);
 
-    expect(markup).toContain('data-slot="route-roll"');
+    expect(markup).toContain("data-route-roll");
     expect(markup).toContain("3 recorded");
     expect(markup).toMatch(
-      /aria-expanded="false"[^>]*data-slot="route-roll"|data-slot="route-roll"[^>]*aria-expanded="false"/,
+      /aria-expanded="false"[^>]*data-route-roll|data-route-roll[^>]*aria-expanded="false"/,
     );
     /* Rolled up, the keyboard skips them. The next one is there to press. */
     expect(rows.map((row) => /^[^>]*\sinert=""/.test(row))).toEqual([
@@ -203,7 +203,7 @@ describe("StoryRoadmap with stops behind you", () => {
     const markup = render([], null, { stamped: [], storyScope: fresh });
 
     expect(markup).toContain("Thunder Badge");
-    expect(markup).not.toContain("route-roll");
+    expect(markup).not.toContain("data-route-roll");
     expect(markup).not.toContain("inert");
   });
 
@@ -211,7 +211,7 @@ describe("StoryRoadmap with stops behind you", () => {
     const markup = render([], 2, { stamped: [], storyScope: further });
 
     expect(markup).toMatch(
-      /aria-expanded="true"[^>]*data-slot="route-roll"|data-slot="route-roll"[^>]*aria-expanded="true"/,
+      /aria-expanded="true"[^>]*data-route-roll|data-route-roll[^>]*aria-expanded="true"/,
     );
     expect(markup).not.toContain("inert");
   });

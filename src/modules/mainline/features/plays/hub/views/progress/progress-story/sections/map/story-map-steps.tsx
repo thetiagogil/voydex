@@ -87,20 +87,18 @@ export const StoryMapSteps = ({
   };
 
   return (
-    <div className="min-w-0 [--carousel-arrow-offset:-3px]">
+    <div className="min-w-0">
       <Carousel
         ref={row}
         render={<ul />}
         aria-label="Story steps"
         /* Room above for a card's focus ring, given back so the gap stays. */
         className="-mx-4 -mt-1.5 items-stretch px-4 pt-1.5 pb-3 max-sm:[--scroll-fade-size:0px] sm:-mx-6 sm:px-6 sm:pt-1.5"
-        earlierLabel="Earlier steps"
         fadeEdges
         initialEdges={{
           canScrollEnd: currentIndex < milestones.length - 1,
           canScrollStart: currentIndex > 0,
         }}
-        laterLabel="Later steps"
         onScroll={() => {
           window.clearTimeout(settling.current);
           settling.current = window.setTimeout(readCurrent, settleMs);

@@ -16,8 +16,12 @@ type CarouselProps = useRender.ComponentProps<"div"> & {
    * covers, `roomy` for Home's Plays, which carry a sticker each.
    */
   density?: "compact" | "roomy";
-  /* Names the arrows, such as "Earlier games" and "Later games". */
-  earlierLabel: string;
+  /*
+   * Names the arrows, such as "Earlier games" and "Later games". A row with
+   * neither has no arrows: one whose items are each a tap or a swipe away
+   * and carry words the arrows would sit over (Story's steps).
+   */
+  earlierLabel?: string;
   /*
    * Fades an end of the row while there is more that way (`scroll-fade`),
    * as the game picker does.
@@ -29,7 +33,7 @@ type CarouselProps = useRender.ComponentProps<"div"> & {
    * middle shows both.
    */
   initialEdges: ScrollEdges;
-  laterLabel: string;
+  laterLabel?: string;
   /* After an arrow pages the row, such as to let the reader's scroll lead. */
   onPage?: (direction: -1 | 1) => void;
   /* Each item settles centred after a swipe. */
@@ -43,13 +47,9 @@ const densityClassNames = {
   roomy: "gap-4 px-6 sm:gap-6 sm:px-16",
 } as const;
 
-/*
- * v3 .hh-arr: a round quiet button floating over the row's ends, centred on
- * the items. A row with less room above them says how far off its middle
- * they are (`--carousel-arrow-offset`, set round it).
- */
+// v3 .hh-arr: a round quiet button floating over the row's ends.
 const arrowClassName =
-  "absolute top-[calc(50%+var(--carousel-arrow-offset,12px))] z-20 -translate-y-1/2 max-sm:hidden";
+  "absolute top-[calc(50%+12px)] z-20 -translate-y-1/2 max-sm:hidden";
 
 /*
  * v3's sideways shelf for every row of covers (the game picker, Home's
@@ -172,7 +172,7 @@ export const Carousel = ({
 
   return (
     <div className="relative">
-      {edges.canScrollStart ? (
+      {edges.canScrollStart && earlierLabel ? (
         <Button
           ref={earlierRef}
           type="button"
@@ -186,7 +186,7 @@ export const Carousel = ({
         </Button>
       ) : null}
       {scroller}
-      {edges.canScrollEnd ? (
+      {edges.canScrollEnd && laterLabel ? (
         <Button
           ref={laterRef}
           type="button"

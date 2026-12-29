@@ -46,7 +46,7 @@ export const showEveryPlace = async (page: Page) => {
  * rolled up above it. This unrolls it, so a recorded stop can be pressed.
  */
 export const showRecorded = async (page: Page) => {
-  const roll = page.locator('[data-slot="route-roll"][aria-expanded="false"]');
+  const roll = page.locator('[data-route-roll][aria-expanded="false"]');
 
   while ((await roll.count()) > 0) {
     await roll.first().click();

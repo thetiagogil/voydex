@@ -125,6 +125,13 @@ test.describe("Story map", () => {
     await expect(after).toHaveText(/Boulder Badge/);
     await expectAccessible(page);
 
+    /* Recorded, it stays in the panel, and the ways still go from it. */
+    await panel.getByRole("button", { name: "Record Receive Pokédex" }).click();
+    await expect(panel.getByText(/^Recorded /)).toBeVisible(forTheAnswer);
+    await expect(panel).toHaveAccessibleName("Receive Pokédex");
+    await expect(before).toHaveText(/Choose Starter/);
+    await expect(after).toHaveText(/Boulder Badge/);
+
     /* A step on keeps focus on the same way, so it can be pressed again. */
     await after.click();
     await expect(panel).toHaveAccessibleName("Boulder Badge");

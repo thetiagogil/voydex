@@ -803,7 +803,14 @@ export const MainlinePlayProgressStory = ({
               steps={
                 mapStep ? (
                   <StoryMapWalk
-                    current={mapStep}
+                    /* From the step the panel shows, which stays on one you just recorded. */
+                    current={
+                      (panelTarget?.kind === "milestone"
+                        ? mapSteps.find(
+                            ({ id }) => id === panelTarget.milestone.id,
+                          )
+                        : undefined) ?? mapStep
+                    }
                     isOpen={panelTarget?.kind !== "place"}
                     milestones={mapSteps}
                     onOpen={(milestone, focusId) => {

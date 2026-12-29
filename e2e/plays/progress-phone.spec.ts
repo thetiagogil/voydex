@@ -241,9 +241,9 @@ test.describe("Progress on a phone", () => {
     await expect(next).toBeInViewport({ ratio: 1 });
 
     /* What's behind it waits above, rolled up under its button, not to be pressed. */
-    await expect(
-      page.locator('[data-slot="route-roll"]').first(),
-    ).toBeInViewport({ ratio: 1 });
+    await expect(page.locator("[data-route-roll]").first()).toBeInViewport({
+      ratio: 1,
+    });
     expect(
       await page
         .getByRole("region", { name: "Main Story" })

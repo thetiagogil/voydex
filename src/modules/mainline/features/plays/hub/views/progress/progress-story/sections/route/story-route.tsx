@@ -9,8 +9,7 @@ import {
 } from "react";
 
 import { tourTarget } from "@/config/tour";
-import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
-import { Button } from "@/shared/components/ui/button";
+import { TextLink } from "@/shared/components/actions/text-link";
 import { cn } from "@/shared/utils/cn";
 
 /* A stop's centre on the line. */
@@ -192,10 +191,12 @@ export const StoryRoute = <TItem,>({
 
   return (
     <div className="grid">
-      <Button
-        type="button"
-        variant="quiet"
-        data-slot="route-roll"
+      <TextLink
+        tone="quiet"
+        /* On a line of its own: 36px tall, a full target for a pointer. */
+        standalone
+        arrow={roll.open ? "up" : "down"}
+        data-route-roll
         {...tourTarget("story-recorded")}
         /* Over the list, so the reach of its tap on a phone is not under it. */
         className="z-10 justify-self-center"
@@ -207,15 +208,7 @@ export const StoryRoute = <TItem,>({
         }}
       >
         {roll.label}
-        <AppIcon
-          icon={appIcons.actions.expand}
-          inline="end"
-          className={cn(
-            "transition-transform motion-reduce:transition-none",
-            roll.open && "rotate-180",
-          )}
-        />
-      </Button>
+      </TextLink>
       {/*
        * A grid, so the list's pull up stays inside it. Rolled up or rolling,
        * its top fades or cuts (`roll-fade`), with room at the sides and foot
