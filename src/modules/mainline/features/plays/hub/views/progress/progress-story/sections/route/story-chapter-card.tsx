@@ -16,10 +16,13 @@ import {
  * of side content counts what it shows), with a quiet arrow that folds or opens
  * it, and the whole head as its button. Folded, a bar says how far along
  * it is, with a line for its optional milestones; open, its route of
- * milestones and places.
+ * milestones and places. A chapter past your next objective's (`later`)
+ * steps back as its stops do: no colour and a lighter name, until you point
+ * at its head or reach it with the keyboard.
  */
 export const StoryChapterCard = ({
   children,
+  later = false,
   name,
   onToggle,
   open,
@@ -27,6 +30,8 @@ export const StoryChapterCard = ({
 }: {
   /* Its route, shown while it's open. */
   children: ReactNode;
+  /* Past your next objective's chapter, with none of its stops open. */
+  later?: boolean;
   name: string;
   onToggle: () => void;
   open: boolean;
@@ -47,9 +52,21 @@ export const StoryChapterCard = ({
        * The whole head opens and folds the chapter: its button reaches over
        * it, and the ring shows round the head.
        */}
-      <div className="relative -m-2 flex min-h-13 items-center gap-3 rounded-lg p-2 has-[[data-slot=chapter-toggle]:focus-visible]:outline-3 has-[[data-slot=chapter-toggle]:focus-visible]:outline-(--focus)">
+      <div
+        className={cn(
+          "group relative -m-2 flex min-h-13 items-center gap-3 rounded-lg p-2 has-[[data-slot=chapter-toggle]:focus-visible]:outline-3 has-[[data-slot=chapter-toggle]:focus-visible]:outline-(--focus)",
+          later &&
+            "grayscale transition-[filter] duration-150 hover:grayscale-0 has-[[data-slot=chapter-toggle]:focus-visible]:grayscale-0",
+        )}
+      >
         <span className="flex min-w-0 flex-wrap items-baseline gap-x-2">
-          <h3 className="title-card">
+          <h3
+            className={cn(
+              "title-card",
+              later &&
+                "text-ink-3 group-hover:text-ink group-has-[[data-slot=chapter-toggle]:focus-visible]:text-ink transition-colors",
+            )}
+          >
             <button
               type="button"
               data-slot="chapter-toggle"
@@ -81,7 +98,7 @@ export const StoryChapterCard = ({
         {open ? (
           children
         ) : total ? (
-          <div className="grid gap-1.5">
+          <div className={cn("grid gap-1.5", later && "grayscale")}>
             <div className="flex items-center gap-2">
               <Progress
                 value={done}

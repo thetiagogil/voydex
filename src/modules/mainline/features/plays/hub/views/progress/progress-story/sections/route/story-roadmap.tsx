@@ -409,6 +409,10 @@ export const StoryRoadmap = ({
     return (
       <StoryChapterCard
         key={chapter.key}
+        later={
+          laterChapterKeys.has(chapter.key) &&
+          !entries.some((entry) => entry.key === selectedKey)
+        }
         name={chapter.sign.name}
         onToggle={() => toggleChapter(chapter.key)}
         open={isOpen}
