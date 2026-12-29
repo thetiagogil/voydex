@@ -59,6 +59,7 @@ const stretchLook = (travelled: boolean, quiet: boolean) => ({
  */
 export const StoryRoute = <TItem,>({
   getKey,
+  isLater,
   isQuiet,
   isTravelled,
   items,
@@ -67,6 +68,8 @@ export const StoryRoute = <TItem,>({
   roll = null,
 }: {
   getKey: (item: TItem) => string;
+  /* Past your next objective: the stretch that reaches it greys and pales. */
+  isLater?: (item: TItem) => boolean;
   /* An optional stop, reached by a dotted stretch. */
   isQuiet: (item: TItem) => boolean;
   /* The stretch from it to the next is walked: both are behind you. */
@@ -157,13 +160,19 @@ export const StoryRoute = <TItem,>({
           {/* Points from before a chapter folded or opened wait for the next measure. */}
           {points.slice(1, items.length).map((to, index) => {
             const from = points[index];
+            const look = stretchLook(
+              isTravelled(items[index], items[index + 1]),
+              isQuiet(items[index]) || isQuiet(items[index + 1]),
+            );
+
             return (
               <path
                 key={`${getKey(items[index])}-line`}
                 d={`M ${from.x} ${from.y} L ${to.x} ${to.y}`}
-                {...stretchLook(
-                  isTravelled(items[index], items[index + 1]),
-                  isQuiet(items[index]) || isQuiet(items[index + 1]),
+                {...look}
+                className={cn(
+                  look.className,
+                  isLater?.(items[index + 1]) && "opacity-70 grayscale",
                 )}
               />
             );

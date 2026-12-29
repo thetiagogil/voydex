@@ -206,6 +206,7 @@ export const StoryRoadmap = ({
           name={item.place.name}
           onSelect={() => onPlaceSelect(item)}
           opensSheet={opensSheet}
+          later={later && !item.reached}
           reached={item.reached}
           selected={item.key === selectedKey}
         />
@@ -406,6 +407,7 @@ export const StoryRoadmap = ({
             label={label}
             items={entries}
             getKey={(item) => item.key}
+            isLater={(item) => laterKeys.has(item.key)}
             isQuiet={(item) => item.optional}
             isTravelled={(item, next) =>
               isStoryRouteEntryDone(item) && isStoryRouteEntryDone(next)
