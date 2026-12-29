@@ -910,8 +910,11 @@ text-select-ink` (a mode switch or scope picker takes `bg-calm`); tips that expl
   folds. The rows behind you when you came are rolled up into one stop at the
   head of the line (`StoryRoute`'s `roll`): the last three markers stacked
   on the line, "9 recorded" with a small arrow, and from where to where
-  under it. Unrolled, they stand under it themselves, so it is only a dot
-  on the line with its words, as a place you passed. Pressing it unrolls them down from under it (cut by the
+  under it. Unrolled, they stand under it themselves, so it is a small
+  ring on the line with the arrow in it and its words (a dot read as a place or a milestone). A milestone past your next objective
+  steps back (`later`): grey, with what is drawn in its marker at half strength
+  and the marker's disc still solid so the line never shows through, until
+  you point at it, focus it or open it. Pressing it unrolls them down from under it (cut by the
   `roll-fade` mask) and rolls them back, the page staying where it is, and
   the line runs on from it unbroken. It is a stop on the line, never a
   second fold under the chapter's head. A stop is its `MilestoneMarker`

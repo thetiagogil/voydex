@@ -48,8 +48,9 @@ export const StoryRouteStop = ({
 }: {
   id: string;
   /*
-   * Past your next objective: its marker greys and fades until you point at
-   * it, focus it or open it, so what you can do now stands out.
+   * Past your next objective: its marker greys and what is drawn in it fades
+   * until you point at it, focus it or open it, so what you can do now
+   * stands out.
    */
   later?: boolean;
   marker: ReactNode;
@@ -97,9 +98,13 @@ export const StoryRouteStop = ({
           "grid place-items-center rounded-full transition-[box-shadow,scale] duration-150",
           /* Not yet recorded: the place's light hover, its marker grows a little. */
           !tint && "group-hover:scale-105",
+          /*
+           * Only what is drawn in the marker fades: its disc stays solid, so
+           * the line never shows through it.
+           */
           later &&
             !selected &&
-            "opacity-55 grayscale transition-[box-shadow,scale,opacity,filter] group-hover:opacity-100 group-hover:grayscale-0 group-focus-visible:opacity-100 group-focus-visible:grayscale-0",
+            "grayscale transition-[box-shadow,scale,filter] group-hover:grayscale-0 group-focus-visible:grayscale-0 [&>*>*]:opacity-50 [&>*>*]:transition-opacity group-hover:[&>*>*]:opacity-100 group-focus-visible:[&>*>*]:opacity-100",
           selected && selectedRing,
         )}
       >

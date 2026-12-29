@@ -49,10 +49,10 @@ one stop at the head of the line ("9 recorded", from the first of them to
 the last), and pressing it unrolls them down from there and rolls them
 back. The roll stops at the first row still to do, so a milestone you
 skipped never hides, what you record on this visit stays where it is, a
-stop opened from a stamp unrolls the rows it is under, and a chapter with
+stop opened from the map unrolls the rows it is under, and a chapter with
 nothing left shows whole. There is no switch to hide recorded milestones.
 The line is solid behind you and dashed ahead; stops still
-ahead are quieter, so how far you've come reads at a glance. The page head shows normalized Story
+ahead are quieter, and the milestones past your next objective are grey until you point at one or open it, so how far you've come and what comes next read at a glance. The page head shows normalized Story
 completion, and a game with DLC switches journeys there. A stop or place
 opens beside the route from 1024px (your next objective until you pick
 another), with Record or Edit across from its name, and in a bottom sheet
