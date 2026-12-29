@@ -324,15 +324,14 @@ export const StoryRoute = <TItem,>({
         {leadIn ? <StoryRouteLine className="top-0 h-1/2" kind="done" /> : null}
         {roll.open ? (
           /*
-           * Unrolled, they stand under it themselves: it is a small ring on
-           * the line with the mark for hiding in it, so it is never taken
-           * for a place or a milestone.
+           * Unrolled, they stand under it themselves: it is a button, not a
+           * step, so it has no mark on the line. The line runs straight past
+           * its words (chosen 2026-12-29: a ring there read as a stop).
            */
-          <span className="grid min-h-10 w-14 shrink-0 place-items-center max-md:min-h-11">
-            <span className="bg-surface text-progress inset-ring-progress grid size-6 place-items-center rounded-full inset-ring-2 transition-[scale] duration-150 group-hover:scale-110">
-              <AppIcon icon={appIcons.actions.hide} size="sm" />
-            </span>
-          </span>
+          <span
+            aria-hidden
+            className="min-h-10 w-14 shrink-0 max-md:min-h-11"
+          />
         ) : (
           /* A light hover, as a stop's: the stack grows a little. */
           <span className="relative flex h-14 shrink-0 items-center transition-[scale] duration-150 group-hover:scale-105">

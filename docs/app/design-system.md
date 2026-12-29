@@ -915,8 +915,7 @@ text-select-ink` (a mode switch or scope picker takes `bg-calm`); tips that expl
   folds. The rows behind you when you came are rolled up into one stop at the
   head of the line (`StoryRoute`'s `roll`): the last three markers stacked
   on the line, "9 recorded", from where to where under it, and the
-  accordion's quiet arrow at the row's end, as a chapter's sign. Unrolled, they stand under it themselves, so it is a small
-  ring on the line with the hide mark in it and "Hide recorded", what pressing it does, the arrow at the row's end turned up (a dot read as a place or a milestone, and the arrow is never the mark on the line). Everything past your next objective steps back, in its chapter and in every chapter after it (never a chapter played in any order beside it, nor what you recorded out of turn); a later chapter's own sign steps back with it, unless one of its stops is open (`later` on the stop and the place, `isLater` on the route): the
+  accordion's quiet arrow at the row's end, as a chapter's sign. Unrolled, they stand under it themselves, so it is a button and not a step: no mark on the line, which runs straight past its quiet words, "Hide recorded" (what pressing it does), with the arrow at the row's end turned up (chosen 2026-12-29: a dot, an arrow in a ring and a hide mark in a ring each read as a stop on the line). Everything past your next objective steps back, in its chapter and in every chapter after it (never a chapter played in any order beside it, nor what you recorded out of turn); a later chapter's own sign steps back with it, unless one of its stops is open (`later` on the stop and the place, `isLater` on the route): the
   row and the stretch that reaches it lose their colour, its words are at
   60% (a milestone's name less bold, 600) and what's at a place at 70% of
   that, and its marker is at half strength over a white disc of its own size,

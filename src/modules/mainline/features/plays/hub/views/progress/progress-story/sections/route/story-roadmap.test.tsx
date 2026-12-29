@@ -254,6 +254,10 @@ describe("StoryRoadmap with stops behind you", () => {
     expect(markup).not.toContain("inert");
     /* Open, it says what pressing it does, never how many. */
     expect(markup).toContain("Hide recorded");
+    /* A button beside the line, with no mark on it to read as a stop. */
+    expect(
+      markup.split("data-route-roll")[1].split("</button>")[0],
+    ).not.toContain("rounded-full");
     expect(markup).not.toContain("3 recorded");
   });
 });
