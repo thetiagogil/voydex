@@ -41,4 +41,36 @@ describe("ListWithPanel", () => {
     expect(html).not.toContain('data-slot="list-with-panel-head"');
     expect(panelClass(html)).toContain("lg:row-start-1");
   });
+
+  it("stands a part over the list, which keeps its room out of sight and out of reach", () => {
+    const html = renderToStaticMarkup(
+      <ListWithPanel
+        list={<ol />}
+        listWidth="mapPanel"
+        over={<p>Boulder Badge</p>}
+        panel={<p>Kanto</p>}
+      />,
+    );
+    const list =
+      html.match(/<div[^>]*data-slot="list-with-panel-list"[^>]*>/)?.[0] ?? "";
+    const over =
+      html.match(/<div[^>]*data-slot="list-with-panel-over"[^>]*>/)?.[0] ?? "";
+
+    expect(list).toContain("inert");
+    expect(list).toContain("invisible");
+    /* In the list's own cell, stuck to the screen as the panel is. */
+    expect(over).toContain("lg:col-start-1");
+    expect(over).toContain("lg:row-start-1");
+    expect(over).toContain("sticky-panel");
+  });
+
+  it("leaves the list in reach with nothing over it", () => {
+    const html = renderToStaticMarkup(
+      <ListWithPanel list={<ol />} listWidth="mapPanel" panel={<p>Kanto</p>} />,
+    );
+
+    expect(html).not.toContain('data-slot="list-with-panel-over"');
+    expect(html).not.toContain("inert");
+    expect(html).not.toContain("invisible");
+  });
 });

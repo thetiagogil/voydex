@@ -476,6 +476,58 @@ const ListWithPanelSample = () => {
   );
 };
 
+/* The pick in the list's place, while the panel holds something else. */
+const ListWithPanelOverSample = () => {
+  const [picked, setPicked] = useState<string | null>(null);
+
+  return (
+    <Specimen
+      label="ListWithPanel, mapPanel with over"
+      note="The pick stands where the list was. The panel stays"
+      ground="ground"
+      className="flex-col flex-nowrap items-stretch"
+    >
+      <ListWithPanel
+        listWidth="mapPanel"
+        list={
+          <div className="grid gap-2">
+            {["Pallet Town", "Route 1", "Viridian City"].map((name) => (
+              <Button
+                key={name}
+                variant="secondary"
+                onClick={() => setPicked(name)}
+              >
+                {name}
+              </Button>
+            ))}
+          </div>
+        }
+        over={
+          picked ? (
+            <Card>
+              <CardContent className="grid justify-items-start gap-3">
+                <Button variant="secondary" onClick={() => setPicked(null)}>
+                  <AppIcon icon={appIcons.actions.back} inline="start" />
+                  All places
+                </Button>
+                <p className="title-card">{picked}</p>
+              </CardContent>
+            </Card>
+          ) : null
+        }
+        panel={
+          <Card>
+            <CardContent>
+              <p className="title-card">Kanto</p>
+              <p className="text-ink-2 copy-note">The map stays here.</p>
+            </CardContent>
+          </Card>
+        }
+      />
+    </Specimen>
+  );
+};
+
 const ScrollRowSample = () => (
   <Specimen
     label="ScrollRow"
@@ -546,7 +598,14 @@ export const surfaceSamples: GallerySamples = {
   "labelled-fact": { Sample: LabelledFactSample },
   "fold-section": { Sample: FoldSectionSample },
   "fold-panel": { Sample: FoldPanelSample },
-  "list-with-panel": { Sample: ListWithPanelSample },
+  "list-with-panel": {
+    Sample: () => (
+      <>
+        <ListWithPanelSample />
+        <ListWithPanelOverSample />
+      </>
+    ),
+  },
   "pending-data": { Sample: PendingDataSample },
   "scroll-row": { Sample: ScrollRowSample },
   table: { Sample: TableSample },

@@ -10,14 +10,17 @@ import type { StoryMilestone } from "../../types";
  * phone only the Pokémon you chose shows: the team wrapped under the words
  * and made every badge's row half as tall again, and the step's own sheet
  * shows it (chosen 2026-12-29). With a team alone it says so
- * (`data-team-only`), and the stop leaves it out there.
+ * (`data-team-only`), and the stop leaves it out there. Beside the map
+ * the list is as narrow at any width, so `teamHidden` does the same (#702).
  */
 export const StoryMilestoneMemento = ({
   milestone,
+  teamHidden = false,
 }: {
   milestone: StoryMilestone;
+  teamHidden?: boolean;
 }) => {
-  const team = milestone.snapshotMembers;
+  const team = teamHidden ? [] : milestone.snapshotMembers;
   const choice = milestone.decisionOptions.find(
     (option) => option.id === milestone.selectedDecisionId,
   );

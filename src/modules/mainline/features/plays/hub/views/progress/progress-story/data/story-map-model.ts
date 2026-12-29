@@ -45,6 +45,43 @@ export type StoryMap = {
   places: StoryMapPlace[];
   /* The drawn place each location is found at, by location id. */
   slugByPlaceId: ReadonlyMap<number, string>;
+  /* Every time the route comes to each place, in story order, by location id. */
+  visitsByPlaceId: ReadonlyMap<number, StoryMapPlaceEntry[]>;
+};
+
+/* One time the story comes to a place, as the place's detail lists it. */
+export type StoryPlaceVisit = {
+  key: string;
+  /* What happens there that time; null where nothing does. */
+  note: string | null;
+  /* Behind you, the one you come to next, or one after that. */
+  state: "later" | "next" | "passed";
+};
+
+/*
+ * A place the story comes to more than once (Route 1, three times before the
+ * first badge), as the map opens it (#702): every visit in order, the next
+ * one marked, and the battles of them all. The map stands for the place, not
+ * for one of its visits as a row of the list does. Null for a place the
+ * story comes to once or not at all, which opens as its one visit.
+ */
+export const getStoryPlaceVisits = (
+  storyMap: StoryMap,
+  placeId: number,
+): { battleIds: number[]; visits: StoryPlaceVisit[] } | null => {
+  const entries = storyMap.visitsByPlaceId.get(placeId) ?? [];
+  const next = entries.find((entry) => !entry.reached);
+
+  return entries.length > 1
+    ? {
+        battleIds: [...new Set(entries.flatMap((entry) => entry.battleIds))],
+        visits: entries.map((entry) => ({
+          key: entry.key,
+          note: entry.note,
+          state: entry.reached ? "passed" : entry === next ? "next" : "later",
+        })),
+      }
+    : null;
 };
 
 /*
@@ -72,10 +109,6 @@ export const getStoryMapAccess = (storyMap: StoryMap, placeId: number) => {
  */
 export const isStoryMapFirst = (storyMap: StoryMap | null) =>
   storyMap?.map.look === "charted";
-
-/* A badge or the League: the moments the map draws at full size. */
-export const isStoryMapTopMilestone = (milestone: StoryMilestone) =>
-  milestone.badge !== null || milestone.typeSlug === "champion";
 
 const getPlaceEntries = (scope: StoryScope) =>
   buildStoryRoute(scope)
@@ -215,5 +248,6 @@ export const buildStoryMap = (
       (a, b) => (rank.get(a.place.id) ?? 0) - (rank.get(b.place.id) ?? 0),
     ),
     slugByPlaceId,
+    visitsByPlaceId: entriesByPlaceId,
   };
 };

@@ -159,40 +159,30 @@ export const kantoGen1Map: RegionMap = {
       name: "Cerulean City",
     },
     "kanto-cerulean-gym": { inside: "kanto-cerulean-city", kind: "inside" },
-    /* Nugget Bridge, east of the city's middle. */
+    /* Nugget Bridge, straight up from the city as on the in-game map: one column with Routes 5 and 6. */
     "kanto-route-24": {
-      corners: [[15.115, 2.77]],
+      corners: [on(13, 2)],
       kind: "route",
       name: "Route 24",
-      roads: [
-        [
-          [15.115, 4.37],
-          [15.115, 2.77],
-        ],
-      ],
+      roads: [[cerulean, on(13, 2)]],
     },
     "kanto-route-25": {
-      at: [16.475, 2.77],
+      at: on(15, 2),
       kind: "route",
       name: "Route 25",
-      roads: [
-        [
-          [15.115, 2.77],
-          [16.475, 2.77],
-        ],
-      ],
+      roads: [[on(13, 2), on(15, 2)]],
     },
-    /* West off Route 24, where the in-game map's inlet meets the road. */
+    /* West off Route 24, where the in-game map's inlet meets the road: three dots from it. */
     "kanto-cerulean-cave": {
-      at: [14.15, 3.4],
+      at: [13.91, 3.4],
       dots: true,
       kind: "spot",
       label: "left",
       name: "Cerulean Cave",
       roads: [
         [
-          [15.115, 3.4],
-          [14.15, 3.4],
+          [cerulean[0], 3.4],
+          [13.91, 3.4],
         ],
       ],
     },

@@ -123,6 +123,37 @@
 }
 
 /*
+ * The same landing on an item that is its own shape, with no card inside (a
+ * row of Story's list you come back to from its step): the flash on the row
+ * itself, lifted above its neighbours as a focused row is. A row the
+ * keyboard is on keeps the keyboard's ring instead, which stays.
+ */
+@utility landed-ring-own {
+  &[data-landed]:not(:focus-visible) {
+    outline: 2.5px solid transparent;
+    outline-offset: 2px;
+    animation: landed-flash 900ms ease-out;
+    z-index: 20;
+  }
+
+  &[data-landed]:not(:focus-visible, .absolute, .fixed, .relative, .sticky) {
+    position: relative;
+  }
+
+  :root[data-motion="none"] &[data-landed]:not(:focus-visible) {
+    outline-color: var(--calm);
+    animation: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &[data-landed]:not(:focus-visible) {
+      outline-color: var(--calm);
+      animation: none;
+    }
+  }
+}
+
+/*
  * A card that is yours turning toward the pointer (src/shared/utils/
  * card-tilt.ts writes --tilt-x and --tilt-y). Only while it is turned
  * (`data-tilt`), so a card at rest has no transform and its text stays
@@ -320,12 +351,27 @@
   min-height: 4.5rem;
   transition: background-color 120ms ease-out;
 
-  &:hover {
+  /* Lit from elsewhere (its place under the pointer on a map), as under the pointer. */
+  &:hover,
+  &[data-lit] {
     background-color: color-mix(
       in oklab,
       var(--t, var(--mute)) 20%,
       var(--surface)
     );
+  }
+}
+
+/*
+ * A plain row of a list (a step still ahead on Story's route) lit from
+ * elsewhere, as its place is under the pointer on the map beside it: the
+ * hover fill on the row's own corner, while `data-lit` is on it.
+ */
+@utility row-lit {
+  transition: background-color 120ms ease-out;
+
+  &[data-lit] {
+    background-color: var(--hover);
   }
 }
 

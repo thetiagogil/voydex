@@ -106,12 +106,19 @@ const render = (
   waiting: number[],
   selected: number | null = null,
   {
+    beside = {},
     stamped = [1, 2],
     storyScope = scope,
-  }: { stamped?: number[]; storyScope?: typeof scope } = {},
+  }: {
+    /* What the list gets beside the map (#702). */
+    beside?: Pick<Parameters<typeof StoryRoadmap>[0], "linked" | "nextAction">;
+    stamped?: number[];
+    storyScope?: typeof scope;
+  } = {},
 ) =>
   renderToStaticMarkup(
     <StoryRoadmap
+      {...beside}
       fadingMilestoneIds={new Set()}
       getPlaceBattleCount={() => 0}
       onMilestoneSelect={() => {}}
@@ -259,5 +266,72 @@ describe("StoryRoadmap with stops behind you", () => {
       markup.split("data-route-roll")[1].split("</button>")[0],
     ).not.toContain("rounded-full");
     expect(markup).not.toContain("3 recorded");
+  });
+});
+
+describe("StoryRoadmap beside the map", () => {
+  it("puts what records your next objective on its row, beside the stop", () => {
+    const markup = render([], null, {
+      beside: {
+        nextAction: ({ name }) => <button type="button">Record {name}</button>,
+      },
+    });
+    const next = stop(markup, "Thunder Badge");
+
+    expect(markup.match(/Record Thunder Badge/g)).toHaveLength(1);
+    /* After the stop's own button, never inside it. */
+    expect(next.indexOf("</button>")).toBeLessThan(
+      next.indexOf("Record Thunder Badge"),
+    );
+    expect(stop(markup, "Boulder Badge")).not.toContain("Record Boulder");
+  });
+
+  it("lights the rows the map points at", () => {
+    const cascadePlaceId = 12;
+    const markup = render([], null, {
+      storyScope: buildScope([
+        milestone({}),
+        milestone({
+          location_id: cascadePlaceId,
+          location_name: "Cerulean City",
+          milestone_id: 2,
+          milestone_name: "Cascade Badge",
+          sort_order: 2,
+        }),
+        thunderAhead,
+      ]),
+      beside: {
+        linked: {
+          isLanded: () => false,
+          isLit: (placeId) => placeId === cascadePlaceId,
+          onPoint: () => {},
+        },
+      },
+    });
+
+    expect(stop(markup, "Cascade Badge")).toContain('data-lit=""');
+    expect(stop(markup, "Boulder Badge")).not.toContain("data-lit");
+    expect(markup).not.toContain("data-landed");
+  });
+
+  it("marks the row you come back to with the landing ring, not the hover fill", () => {
+    const markup = render([], null, {
+      beside: {
+        linked: {
+          isLanded: (key) => key === "stop-2",
+          isLit: () => false,
+          onPoint: () => {},
+        },
+      },
+    });
+
+    expect(stop(markup, "Cascade Badge")).toContain('data-landed=""');
+    expect(stop(markup, "Cascade Badge")).toContain("landed-ring-own");
+    expect(stop(markup, "Boulder Badge")).not.toContain("data-landed");
+    expect(markup).not.toContain("data-lit=");
+  });
+
+  it("lights no row away from the map", () => {
+    expect(render([])).not.toContain("data-lit=");
   });
 });

@@ -10,17 +10,7 @@ import {
 } from "@/modules/reference/features/maps/components/region-map";
 
 import {
-  TipBody,
-  TipCard,
-  TipHead,
-  TipRow,
-  TipRows,
-} from "@/shared/components/tips/tip-parts";
-
-import {
-  isStoryMapTopMilestone,
   type StoryMap as StoryMapModel,
-  type StoryMapPlace,
   type StoryMapPlaceEntry,
 } from "../../data/story-map-model";
 import type { StoryMilestone, StoryPlace, StoryScope } from "../../types";
@@ -41,74 +31,6 @@ const getMarkLabel = (milestone: StoryMilestone, isNext: boolean) =>
         : "not recorded yet"
   }`;
 
-/* How many different Pokémon are found at a place and inside it. */
-const countFound = (drawn: StoryMapPlace, scope: StoryScope) =>
-  new Set(
-    [drawn.place, ...drawn.inner.map(({ place }) => place)].flatMap((place) =>
-      (scope.placePokemon.get(place.id) ?? []).flatMap((group) =>
-        group.pokemon.map((pokemon) => pokemon.name),
-      ),
-    ),
-  ).size;
-
-/*
- * A place's tip on the map: its name, how many Pokémon are found there,
- * what happens there and whether you've recorded it, and what is inside.
- */
-const StoryMapPlaceTip = ({
-  drawn,
-  nextMilestoneId,
-  scope,
-}: {
-  drawn: StoryMapPlace;
-  nextMilestoneId: number | null;
-  scope: StoryScope;
-}) => {
-  const found = countFound(drawn, scope);
-
-  return (
-    <TipCard width="fit">
-      <TipHead
-        name={drawn.place.name}
-        sub={
-          found
-            ? `${found} Pokémon found here`
-            : drawn.walked
-              ? "Passed"
-              : undefined
-        }
-      />
-      {drawn.milestones.length || drawn.inner.length ? (
-        <TipBody>
-          <TipRows>
-            {drawn.milestones.map((milestone) => (
-              <TipRow
-                key={milestone.id}
-                chip={
-                  milestone.isCompleted
-                    ? "Recorded"
-                    : milestone.id === nextMilestoneId
-                      ? "Next"
-                      : "Ahead"
-                }
-                name={milestone.name}
-                tone="plain"
-              />
-            ))}
-            {drawn.inner.map(({ place }) => (
-              <TipRow
-                key={`in-${place.id}`}
-                detail="Inside"
-                name={place.name}
-              />
-            ))}
-          </TipRows>
-        </TipBody>
-      ) : null}
-    </TipCard>
-  );
-};
-
 /*
  * Story on its region's map (#109): the same journey as the list, drawn
  * where it happens. Each town is a small picture, the roads and places
@@ -116,16 +38,19 @@ const StoryMapPlaceTip = ({
  * badge waits on its town. The
  * Milestones button puts what happens on the map: a badge on its town and
  * the League's crown at full size, a rival or a boss smaller beside them
- * (a choice or a legendary you may skip has no mark). Off, a
- * place's tip still names them. A road, a town or a cave opens as it does
+ * (a choice or a legendary you may skip has no mark). A place
+ * under the pointer shows its name and nothing more: what happens there is
+ * in the list and in its detail. A road, a town or a cave opens as it does
  * from the list, and so does a mark. What is entered through a town (its
  * tower, its Safari Zone) is not on the map: the open town's detail lists it.
  */
 export const StoryMap = ({
   here,
   onMilestoneSelect,
+  onPlacePoint,
   onPlaceSelect,
   opensSheet,
+  pointedSlug = null,
   scope,
   selectedMilestoneId,
   selectedPlaceId,
@@ -135,9 +60,13 @@ export const StoryMap = ({
   /* Your partner's picture, or a pin: what stands where you are. */
   here: ReactNode;
   onMilestoneSelect: (milestone: StoryMilestone) => void;
+  /* The drawn place under the pointer or the keyboard, for the list beside the map (#702). */
+  onPlacePoint?: (slug: string | null) => void;
   /* A place opened from the map, with the visit to show when the route has one. */
   onPlaceSelect: (place: StoryPlace, entry: StoryMapPlaceEntry | null) => void;
   opensSheet: boolean;
+  /* The place of the row pointed at in the list beside the map: drawn as the open one. */
+  pointedSlug?: string | null;
   scope: StoryScope;
   selectedMilestoneId: number | null;
   /* The open place's location, which may be one inside a drawn place. */
@@ -198,8 +127,9 @@ export const StoryMap = ({
               ahead="art"
               badge={milestone.badge}
               sequence={milestone.sequence}
-              shape={storyMap.map.look === "charted" ? "block" : "round"}
-              size={isStoryMapTopMilestone(milestone) ? "md" : "sm"}
+              shape={storyMap.map.look === "charted" ? "disc" : "ring"}
+              /* Every mark one size, the small one: a badge reads by its picture, not by being bigger. */
+              size="sm"
               state={milestone.isCompleted ? "done" : isNext ? "next" : "todo"}
               subject={milestone.subject}
               typeSlug={milestone.typeSlug}
@@ -211,13 +141,6 @@ export const StoryMap = ({
       }),
       name: drawn.place.name,
       slug: drawn.slug,
-      tip: (
-        <StoryMapPlaceTip
-          drawn={drawn}
-          nextMilestoneId={nextMilestoneId}
-          scope={scope}
-        />
-      ),
       walked: drawn.walked,
     };
   });
@@ -234,6 +157,8 @@ export const StoryMap = ({
         label={`${storyMap.map.name} map`}
         map={storyMap.map}
         marksName="Milestones"
+        onPlacePoint={onPlacePoint}
+        pointedSlug={pointedSlug}
         onPlaceSelect={(slug) => {
           const drawn = bySlug.get(slug);
 
