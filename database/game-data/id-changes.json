@@ -760,5 +760,755 @@
     "id": "220019",
     "becomes": "220023",
     "reason": "Legends: Arceus: Incarnate Forces split into Tornadus, Thundurus, Landorus and Enamorus, one milestone each"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "1",
+    "becomes": "1000101",
+    "reason": "Story choices got written IDs: bulbasaur"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "2",
+    "becomes": "1000102",
+    "reason": "Story choices got written IDs: charmander"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "3",
+    "becomes": "1000103",
+    "reason": "Story choices got written IDs: squirtle"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "4",
+    "becomes": "1000401",
+    "reason": "Story choices got written IDs: helix-fossil"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "5",
+    "becomes": "1000402",
+    "reason": "Story choices got written IDs: dome-fossil"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "6",
+    "becomes": "1001001",
+    "reason": "Story choices got written IDs: hitmonlee"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "7",
+    "becomes": "1001002",
+    "reason": "Story choices got written IDs: hitmonchan"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "8",
+    "becomes": "2000401",
+    "reason": "Story choices got written IDs: helix-fossil"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "9",
+    "becomes": "2000402",
+    "reason": "Story choices got written IDs: dome-fossil"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "10",
+    "becomes": "2001001",
+    "reason": "Story choices got written IDs: hitmonlee"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "11",
+    "becomes": "2001002",
+    "reason": "Story choices got written IDs: hitmonchan"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "12",
+    "becomes": "3000101",
+    "reason": "Story choices got written IDs: chikorita"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "13",
+    "becomes": "3000102",
+    "reason": "Story choices got written IDs: cyndaquil"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "14",
+    "becomes": "3000103",
+    "reason": "Story choices got written IDs: totodile"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "15",
+    "becomes": "4000101",
+    "reason": "Story choices got written IDs: chikorita"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "16",
+    "becomes": "4000102",
+    "reason": "Story choices got written IDs: cyndaquil"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "17",
+    "becomes": "4000103",
+    "reason": "Story choices got written IDs: totodile"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "18",
+    "becomes": "5000101",
+    "reason": "Story choices got written IDs: treecko"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "19",
+    "becomes": "5000102",
+    "reason": "Story choices got written IDs: torchic"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "20",
+    "becomes": "5000103",
+    "reason": "Story choices got written IDs: mudkip"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "21",
+    "becomes": "5000601",
+    "reason": "Story choices got written IDs: root-fossil"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "22",
+    "becomes": "5000602",
+    "reason": "Story choices got written IDs: claw-fossil"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "23",
+    "becomes": "6000101",
+    "reason": "Story choices got written IDs: bulbasaur"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "24",
+    "becomes": "6000102",
+    "reason": "Story choices got written IDs: charmander"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "25",
+    "becomes": "6000103",
+    "reason": "Story choices got written IDs: squirtle"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "26",
+    "becomes": "6000401",
+    "reason": "Story choices got written IDs: helix-fossil"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "27",
+    "becomes": "6000402",
+    "reason": "Story choices got written IDs: dome-fossil"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "28",
+    "becomes": "6001001",
+    "reason": "Story choices got written IDs: hitmonlee"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "29",
+    "becomes": "6001002",
+    "reason": "Story choices got written IDs: hitmonchan"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "30",
+    "becomes": "7000101",
+    "reason": "Story choices got written IDs: treecko"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "31",
+    "becomes": "7000102",
+    "reason": "Story choices got written IDs: torchic"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "32",
+    "becomes": "7000103",
+    "reason": "Story choices got written IDs: mudkip"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "33",
+    "becomes": "7000601",
+    "reason": "Story choices got written IDs: root-fossil"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "34",
+    "becomes": "7000602",
+    "reason": "Story choices got written IDs: claw-fossil"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "35",
+    "becomes": "7001801",
+    "reason": "Story choices got written IDs: latias"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "36",
+    "becomes": "7001802",
+    "reason": "Story choices got written IDs: latios"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "37",
+    "becomes": "8000101",
+    "reason": "Story choices got written IDs: turtwig"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "38",
+    "becomes": "8000102",
+    "reason": "Story choices got written IDs: chimchar"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "39",
+    "becomes": "8000103",
+    "reason": "Story choices got written IDs: piplup"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "40",
+    "becomes": "9000101",
+    "reason": "Story choices got written IDs: turtwig"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "41",
+    "becomes": "9000102",
+    "reason": "Story choices got written IDs: chimchar"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "42",
+    "becomes": "9000103",
+    "reason": "Story choices got written IDs: piplup"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "43",
+    "becomes": "10000101",
+    "reason": "Story choices got written IDs: chikorita"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "44",
+    "becomes": "10000102",
+    "reason": "Story choices got written IDs: cyndaquil"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "45",
+    "becomes": "10000103",
+    "reason": "Story choices got written IDs: totodile"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "46",
+    "becomes": "10002601",
+    "reason": "Story choices got written IDs: bulbasaur"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "47",
+    "becomes": "10002602",
+    "reason": "Story choices got written IDs: charmander"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "48",
+    "becomes": "10002603",
+    "reason": "Story choices got written IDs: squirtle"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "49",
+    "becomes": "10002701",
+    "reason": "Story choices got written IDs: treecko"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "50",
+    "becomes": "10002702",
+    "reason": "Story choices got written IDs: torchic"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "51",
+    "becomes": "10002703",
+    "reason": "Story choices got written IDs: mudkip"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "52",
+    "becomes": "11000101",
+    "reason": "Story choices got written IDs: snivy"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "53",
+    "becomes": "11000102",
+    "reason": "Story choices got written IDs: tepig"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "54",
+    "becomes": "11000103",
+    "reason": "Story choices got written IDs: oshawott"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "55",
+    "becomes": "12000101",
+    "reason": "Story choices got written IDs: snivy"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "56",
+    "becomes": "12000102",
+    "reason": "Story choices got written IDs: tepig"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "57",
+    "becomes": "12000103",
+    "reason": "Story choices got written IDs: oshawott"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "58",
+    "becomes": "13000101",
+    "reason": "Story choices got written IDs: chespin"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "59",
+    "becomes": "13000102",
+    "reason": "Story choices got written IDs: fennekin"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "60",
+    "becomes": "13000103",
+    "reason": "Story choices got written IDs: froakie"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "61",
+    "becomes": "13000401",
+    "reason": "Story choices got written IDs: bulbasaur"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "62",
+    "becomes": "13000402",
+    "reason": "Story choices got written IDs: charmander"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "63",
+    "becomes": "13000403",
+    "reason": "Story choices got written IDs: squirtle"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "64",
+    "becomes": "13000501",
+    "reason": "Story choices got written IDs: jaw-fossil"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "65",
+    "becomes": "13000502",
+    "reason": "Story choices got written IDs: sail-fossil"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "66",
+    "becomes": "14000101",
+    "reason": "Story choices got written IDs: treecko"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "67",
+    "becomes": "14000102",
+    "reason": "Story choices got written IDs: torchic"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "68",
+    "becomes": "14000103",
+    "reason": "Story choices got written IDs: mudkip"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "69",
+    "becomes": "14000601",
+    "reason": "Story choices got written IDs: root-fossil"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "70",
+    "becomes": "14000602",
+    "reason": "Story choices got written IDs: claw-fossil"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "71",
+    "becomes": "15000101",
+    "reason": "Story choices got written IDs: rowlet"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "72",
+    "becomes": "15000102",
+    "reason": "Story choices got written IDs: litten"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "73",
+    "becomes": "15000103",
+    "reason": "Story choices got written IDs: popplio"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "74",
+    "becomes": "16000101",
+    "reason": "Story choices got written IDs: rowlet"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "75",
+    "becomes": "16000102",
+    "reason": "Story choices got written IDs: litten"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "76",
+    "becomes": "16000103",
+    "reason": "Story choices got written IDs: popplio"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "77",
+    "becomes": "18000101",
+    "reason": "Story choices got written IDs: grookey"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "78",
+    "becomes": "18000102",
+    "reason": "Story choices got written IDs: scorbunny"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "79",
+    "becomes": "18000103",
+    "reason": "Story choices got written IDs: sobble"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "80",
+    "becomes": "19000301",
+    "reason": "Story choices got written IDs: bulbasaur"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "81",
+    "becomes": "19000302",
+    "reason": "Story choices got written IDs: squirtle"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "82",
+    "becomes": "19000501",
+    "reason": "Story choices got written IDs: tower-of-darkness"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "83",
+    "becomes": "19000502",
+    "reason": "Story choices got written IDs: tower-of-waters"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "84",
+    "becomes": "20000301",
+    "reason": "Story choices got written IDs: glastrier"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "85",
+    "becomes": "20000302",
+    "reason": "Story choices got written IDs: spectrier"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "86",
+    "becomes": "20000501",
+    "reason": "Story choices got written IDs: regieleki"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "87",
+    "becomes": "20000502",
+    "reason": "Story choices got written IDs: regidrago"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "88",
+    "becomes": "21000101",
+    "reason": "Story choices got written IDs: turtwig"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "89",
+    "becomes": "21000102",
+    "reason": "Story choices got written IDs: chimchar"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "90",
+    "becomes": "21000103",
+    "reason": "Story choices got written IDs: piplup"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "91",
+    "becomes": "22000101",
+    "reason": "Story choices got written IDs: rowlet"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "92",
+    "becomes": "22000102",
+    "reason": "Story choices got written IDs: cyndaquil"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "93",
+    "becomes": "22000103",
+    "reason": "Story choices got written IDs: oshawott"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "94",
+    "becomes": "22000801",
+    "reason": "Story choices got written IDs: adaman"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "95",
+    "becomes": "22000802",
+    "reason": "Story choices got written IDs: irida"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "96",
+    "becomes": "23000101",
+    "reason": "Story choices got written IDs: sprigatito"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "97",
+    "becomes": "23000102",
+    "reason": "Story choices got written IDs: fuecoco"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "98",
+    "becomes": "23000103",
+    "reason": "Story choices got written IDs: quaxly"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "99",
+    "becomes": "26000101",
+    "reason": "Story choices got written IDs: chikorita"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "100",
+    "becomes": "26000102",
+    "reason": "Story choices got written IDs: tepig"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "101",
+    "becomes": "26000103",
+    "reason": "Story choices got written IDs: totodile"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "102",
+    "becomes": "7003801",
+    "reason": "Story choices got written IDs: chikorita"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "103",
+    "becomes": "7003802",
+    "reason": "Story choices got written IDs: cyndaquil"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "104",
+    "becomes": "7003803",
+    "reason": "Story choices got written IDs: totodile"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "105",
+    "becomes": "14005801",
+    "reason": "Story choices got written IDs: chikorita"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "106",
+    "becomes": "14005802",
+    "reason": "Story choices got written IDs: cyndaquil"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "107",
+    "becomes": "14005803",
+    "reason": "Story choices got written IDs: totodile"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "108",
+    "becomes": "14005901",
+    "reason": "Story choices got written IDs: snivy"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "109",
+    "becomes": "14005902",
+    "reason": "Story choices got written IDs: tepig"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "110",
+    "becomes": "14005903",
+    "reason": "Story choices got written IDs: oshawott"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "111",
+    "becomes": "14006001",
+    "reason": "Story choices got written IDs: turtwig"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "112",
+    "becomes": "14006002",
+    "reason": "Story choices got written IDs: chimchar"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "113",
+    "becomes": "14006003",
+    "reason": "Story choices got written IDs: piplup"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "114",
+    "becomes": "17003101",
+    "reason": "Story choices got written IDs: hitmonlee"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "115",
+    "becomes": "17003102",
+    "reason": "Story choices got written IDs: hitmonchan"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "116",
+    "becomes": "26003701",
+    "reason": "Story choices got written IDs: bulbasaur"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "117",
+    "becomes": "26003702",
+    "reason": "Story choices got written IDs: charmander"
+  },
+  {
+    "table": "tracking.mainline_milestone_decision_options",
+    "id": "118",
+    "becomes": "26003703",
+    "reason": "Story choices got written IDs: squirtle"
+  },
+  {
+    "table": "gameplay.mainline_play_event_types",
+    "id": "7",
+    "becomes": "1",
+    "reason": "The Hall of Fame moment became the League milestone's own moment."
+  },
+  {
+    "table": "gameplay.mainline_play_event_origins",
+    "id": "4",
+    "becomes": "3",
+    "reason": "The Hall of Fame moment became the League milestone's own moment."
+  },
+  {
+    "table": "tracking.mainline_milestones",
+    "id": "10013",
+    "becomes": "10017",
+    "reason": "Red/Blue: Elite Four Lorelei merged into the Pokémon League milestone"
+  },
+  {
+    "table": "tracking.mainline_milestones",
+    "id": "10014",
+    "becomes": "10017",
+    "reason": "Red/Blue: Elite Four Bruno merged into the Pokémon League milestone"
+  },
+  {
+    "table": "tracking.mainline_milestones",
+    "id": "10015",
+    "becomes": "10017",
+    "reason": "Red/Blue: Elite Four Agatha merged into the Pokémon League milestone"
+  },
+  {
+    "table": "tracking.mainline_milestones",
+    "id": "10016",
+    "becomes": "10017",
+    "reason": "Red/Blue: Elite Four Lance merged into the Pokémon League milestone"
+  },
+  {
+    "table": "tracking.mainline_milestones",
+    "id": "10018",
+    "becomes": "10017",
+    "reason": "Red/Blue: Hall of Fame merged into the Pokémon League milestone"
   }
 ]

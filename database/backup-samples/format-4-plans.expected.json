@@ -1,0 +1,1569 @@
+{
+  "rows": {
+    "public.tags": 0,
+    "public.profiles": 1,
+    "gameplay.mainline_plays": 3,
+    "public.user_preferences": 1,
+    "gameplay.mainline_play_tags": 0,
+    "planning.mainline_team_plans": 6,
+    "gameplay.mainline_play_events": 64,
+    "gameplay.mainline_play_pokemon": 23,
+    "gameplay.user_favourite_pokemon": 6,
+    "gameplay.mainline_challenge_rules": 0,
+    "planning.mainline_play_plan_links": 2,
+    "planning.mainline_team_plan_members": 26,
+    "gameplay.mainline_play_pokemon_moves": 92,
+    "gameplay.mainline_challenge_rule_sets": 0,
+    "gameplay.mainline_play_challenge_rules": 0,
+    "planning.mainline_team_plan_member_moves": 16,
+    "gameplay.mainline_play_event_pokemon_refs": 26,
+    "gameplay.mainline_play_milestone_progress": 38,
+    "gameplay.mainline_challenge_rule_set_rules": 0,
+    "gameplay.mainline_play_milestone_decisions": 4,
+    "gameplay.mainline_play_event_team_snapshots": 18,
+    "gameplay.mainline_play_optional_content_scopes": 0,
+    "gameplay.mainline_play_pokedex_species_progress": 391,
+    "gameplay.mainline_play_event_team_snapshot_moves": 72,
+    "gameplay.mainline_play_collectible_entry_progress": 0,
+    "planning.mainline_team_plan_optional_content_scopes": 0
+  },
+  "plans": [
+    {
+      "game": "platinum",
+      "name": "Backup team",
+      "notes": null,
+      "pokemon": [
+        {
+          "form": "roserade",
+          "item": null,
+          "moves": null,
+          "nature": null,
+          "ability": null
+        },
+        {
+          "form": "lucario",
+          "item": null,
+          "moves": null,
+          "nature": null,
+          "ability": null
+        },
+        {
+          "form": "floatzel",
+          "item": null,
+          "moves": null,
+          "nature": null,
+          "ability": null
+        }
+      ],
+      "archived": true,
+      "followedBy": null
+    },
+    {
+      "game": "red",
+      "name": "Kanto idea",
+      "notes": null,
+      "pokemon": [
+        {
+          "form": "lapras",
+          "item": null,
+          "moves": null,
+          "nature": null,
+          "ability": null
+        },
+        {
+          "form": "jolteon",
+          "item": null,
+          "moves": null,
+          "nature": null,
+          "ability": null
+        }
+      ],
+      "archived": false,
+      "followedBy": null
+    },
+    {
+      "game": "red",
+      "name": "Old Kanto team",
+      "notes": null,
+      "pokemon": [
+        {
+          "form": "charizard",
+          "item": null,
+          "moves": null,
+          "nature": null,
+          "ability": null
+        },
+        {
+          "form": "pidgeot",
+          "item": null,
+          "moves": null,
+          "nature": null,
+          "ability": null
+        },
+        {
+          "form": "snorlax",
+          "item": null,
+          "moves": null,
+          "nature": null,
+          "ability": null
+        },
+        {
+          "form": "nidoking",
+          "item": null,
+          "moves": null,
+          "nature": null,
+          "ability": null
+        },
+        {
+          "form": "alakazam",
+          "item": null,
+          "moves": null,
+          "nature": null,
+          "ability": null
+        },
+        {
+          "form": "gengar",
+          "item": null,
+          "moves": null,
+          "nature": null,
+          "ability": null
+        }
+      ],
+      "archived": true,
+      "followedBy": null
+    },
+    {
+      "game": "platinum",
+      "name": "Platinum League team",
+      "notes": "Kept for the record after the League.",
+      "pokemon": [
+        {
+          "form": "infernape",
+          "item": "charcoal",
+          "moves": [
+            "flame-wheel",
+            "protect",
+            "earthquake",
+            "swagger"
+          ],
+          "nature": "relaxed",
+          "ability": "blaze"
+        },
+        {
+          "form": "gardevoir",
+          "item": null,
+          "moves": null,
+          "nature": null,
+          "ability": null
+        },
+        {
+          "form": "garchomp",
+          "item": "life-orb",
+          "moves": [
+            "frustration",
+            "substitute",
+            "outrage",
+            "dragon-claw"
+          ],
+          "nature": "lax",
+          "ability": "sand-veil"
+        },
+        {
+          "form": "luxray",
+          "item": null,
+          "moves": null,
+          "nature": null,
+          "ability": null
+        },
+        {
+          "form": "staraptor",
+          "item": null,
+          "moves": null,
+          "nature": null,
+          "ability": null
+        },
+        {
+          "form": "togekiss",
+          "item": null,
+          "moves": null,
+          "nature": null,
+          "ability": null
+        }
+      ],
+      "archived": true,
+      "followedBy": [
+        "Platinum - Champion"
+      ]
+    },
+    {
+      "game": "sword",
+      "name": "Rain team idea",
+      "notes": null,
+      "pokemon": [
+        {
+          "form": "drednaw",
+          "item": null,
+          "moves": null,
+          "nature": null,
+          "ability": null
+        },
+        {
+          "form": "pelipper",
+          "item": null,
+          "moves": null,
+          "nature": null,
+          "ability": null
+        },
+        {
+          "form": "barraskewda",
+          "item": null,
+          "moves": null,
+          "nature": null,
+          "ability": null
+        }
+      ],
+      "archived": false,
+      "followedBy": null
+    },
+    {
+      "game": "sword",
+      "name": "Sword main team",
+      "notes": "The team for the Champion Cup.",
+      "pokemon": [
+        {
+          "form": "rillaboom",
+          "item": "miracle-seed",
+          "moves": [
+            "screech",
+            "bullet-seed",
+            "u-turn",
+            "grass-knot"
+          ],
+          "nature": "bashful",
+          "ability": "overgrow"
+        },
+        {
+          "form": "corviknight",
+          "item": "rocky-helmet",
+          "moves": [
+            "agility",
+            "taunt",
+            "revenge",
+            "fly"
+          ],
+          "nature": "bashful",
+          "ability": "pressure"
+        },
+        {
+          "form": "drednaw",
+          "item": null,
+          "moves": null,
+          "nature": null,
+          "ability": null
+        },
+        {
+          "form": "morgrem",
+          "item": null,
+          "moves": null,
+          "nature": null,
+          "ability": null
+        },
+        {
+          "form": "toxtricity",
+          "item": null,
+          "moves": null,
+          "nature": null,
+          "ability": null
+        },
+        {
+          "form": "dragapult",
+          "item": null,
+          "moves": null,
+          "nature": null,
+          "ability": null
+        }
+      ],
+      "archived": false,
+      "followedBy": [
+        "Sword - Following the Plan"
+      ]
+    }
+  ],
+  "plays": [
+    {
+      "game": "platinum",
+      "name": "Platinum - Champion",
+      "tags": null,
+      "notes": "Changed after the first save.",
+      "rules": null,
+      "caught": "abra absol aipom alakazam altaria azumarill azurill barboach beautifly bibarel bidoof blissey cascoon chansey chimchar chimecho clefable clefairy cleffa crobat dusclops duskull dustox eevee electabuzz elekid empoleon espeon feebas flareon gardevoir gastly gengar geodude girafarig glalie gligar golbat goldeen golduck golem graveler grotle gyarados haunter heracross hoothoot houndoom houndour infernape jolteon kadabra kirlia kricketot kricketune lickitung machamp machoke machop magby magikarp magmar magnemite magneton mantine marill medicham meditite milotic misdreavus monferno mr-mime murkrow noctowl nosepass octillery onix pelipper pichu pikachu piloswine piplup ponyta porygon porygon2 prinplup psyduck quagsire raichu ralts rapidash remoraid rhydon rhyhorn roselia scizor scyther seaking silcoon sneasel snorlax snorunt staraptor staravia starly steelix sudowoodo swablu swinub tangela tentacool tentacruel togepi togetic torterra tropius turtwig umbreon unown vaporeon whiscash wingull wooper wurmple yanma zubat",
+      "status": "completed",
+      "choices": {
+        "choose-starter": "turtwig"
+      },
+      "history": [
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Choose Starter",
+          "pinned": true,
+          "happenedAt": "2026-03-01T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "pokemon_added",
+          "team": null,
+          "about": "subject infernape 56",
+          "title": "Added Infernape",
+          "pinned": false,
+          "happenedAt": "2026-03-01T14:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Receive Pokédex",
+          "pinned": false,
+          "happenedAt": "2026-03-02T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Coal Badge",
+          "pinned": false,
+          "happenedAt": "2026-03-03T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "pokemon_added",
+          "team": null,
+          "about": "subject gallade 52",
+          "title": "Added Gallade",
+          "pinned": false,
+          "happenedAt": "2026-03-03T14:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Valley Windworks",
+          "pinned": false,
+          "happenedAt": "2026-03-04T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Forest Badge",
+          "pinned": false,
+          "happenedAt": "2026-03-05T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "pokemon_added",
+          "team": null,
+          "about": "subject garchomp 55",
+          "title": "Added Garchomp",
+          "pinned": false,
+          "happenedAt": "2026-03-05T14:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Team Galactic Eterna Building",
+          "pinned": false,
+          "happenedAt": "2026-03-06T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Relic Badge",
+          "pinned": false,
+          "happenedAt": "2026-03-07T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "pokemon_added",
+          "team": null,
+          "about": "subject rotom-wash 50",
+          "title": "Added Rotom",
+          "pinned": false,
+          "happenedAt": "2026-03-07T14:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Cobble Badge",
+          "pinned": false,
+          "happenedAt": "2026-03-08T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Fen Badge",
+          "pinned": false,
+          "happenedAt": "2026-03-09T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "pokemon_added",
+          "team": null,
+          "about": "subject floatzel 50",
+          "title": "Added Floatzel",
+          "pinned": false,
+          "happenedAt": "2026-03-09T14:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Celestic Town",
+          "pinned": false,
+          "happenedAt": "2026-03-10T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Mine Badge",
+          "pinned": false,
+          "happenedAt": "2026-03-11T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "pokemon_added",
+          "team": null,
+          "about": "subject lucario 53",
+          "title": "Added Lucario",
+          "pinned": false,
+          "happenedAt": "2026-03-11T14:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Lake Valor",
+          "pinned": false,
+          "happenedAt": "2026-03-12T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Lake Verity",
+          "pinned": false,
+          "happenedAt": "2026-03-13T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Icicle Badge",
+          "pinned": false,
+          "happenedAt": "2026-03-14T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Team Galactic HQ",
+          "pinned": false,
+          "happenedAt": "2026-03-15T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Distortion World",
+          "pinned": false,
+          "happenedAt": "2026-03-16T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Beacon Badge",
+          "pinned": false,
+          "happenedAt": "2026-03-17T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Pokémon League",
+          "pinned": false,
+          "happenedAt": "2026-03-18T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Stark Mountain",
+          "pinned": false,
+          "happenedAt": "2026-03-19T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Heatran",
+          "pinned": false,
+          "happenedAt": "2026-03-20T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Uxie",
+          "pinned": false,
+          "happenedAt": "2026-03-21T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Azelf",
+          "pinned": false,
+          "happenedAt": "2026-03-22T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Roaming Mesprit",
+          "pinned": false,
+          "happenedAt": "2026-03-23T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "pokemon_retired",
+          "team": null,
+          "about": "subject luxray 45",
+          "title": "Retired Luxray",
+          "pinned": false,
+          "happenedAt": "2026-03-23T18:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Roaming Cresselia",
+          "pinned": false,
+          "happenedAt": "2026-03-24T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": "infernape 52 charcoal flame-wheel/protect/earthquake/swagger, gallade 48 bulk-up/double-team/zen-headbutt/snatch, garchomp 51 dragon-fang frustration/substitute/outrage/slash, rotom-wash 46 reflect/rain-dance/facade/hidden-power, floatzel 46 taunt/payback/torment/blizzard, lucario 49 blaze-kick/metal-claw/sleep-talk/dragon-pulse",
+          "about": null,
+          "title": "Regigigas",
+          "pinned": false,
+          "happenedAt": "2026-03-25T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "pokemon_replaced",
+          "team": null,
+          "about": "replaced staraptor 48, replacement lucario 53",
+          "title": "Replaced Staraptor with Lucario",
+          "pinned": false,
+          "happenedAt": "2026-03-31T18:00:00"
+        },
+        {
+          "body": null,
+          "kind": "pokemon_form_changed",
+          "team": null,
+          "about": "from rotom 50, to rotom-wash 50",
+          "title": "Rotom changed form",
+          "pinned": false,
+          "happenedAt": "2026-04-04T18:00:00"
+        },
+        {
+          "body": null,
+          "kind": "status_change",
+          "team": null,
+          "about": null,
+          "title": "Completed",
+          "pinned": false,
+          "happenedAt": "2026-05-10T21:00:00"
+        }
+      ],
+      "pokemon": [
+        {
+          "ball": "poke-ball",
+          "form": "infernape",
+          "item": "charcoal",
+          "slot": 1,
+          "level": 56,
+          "metAt": "First partner",
+          "moves": [
+            "flame-wheel",
+            "protect",
+            "earthquake",
+            "swagger"
+          ],
+          "notes": null,
+          "shiny": false,
+          "gender": "male",
+          "nature": "relaxed",
+          "roster": "active",
+          "ability": "blaze",
+          "metLevel": 5,
+          "nickname": null,
+          "teraType": null
+        },
+        {
+          "ball": "poke-ball",
+          "form": "gallade",
+          "item": null,
+          "slot": 2,
+          "level": 52,
+          "metAt": null,
+          "moves": [
+            "bulk-up",
+            "double-team",
+            "zen-headbutt",
+            "snatch"
+          ],
+          "notes": null,
+          "shiny": false,
+          "gender": "male",
+          "nature": "naughty",
+          "roster": "active",
+          "ability": "steadfast",
+          "metLevel": null,
+          "nickname": null,
+          "teraType": null
+        },
+        {
+          "ball": "ultra-ball",
+          "form": "garchomp",
+          "item": "dragon-fang",
+          "slot": 3,
+          "level": 55,
+          "metAt": null,
+          "moves": [
+            "frustration",
+            "substitute",
+            "outrage",
+            "slash"
+          ],
+          "notes": null,
+          "shiny": false,
+          "gender": "male",
+          "nature": "impish",
+          "roster": "active",
+          "ability": "sand-veil",
+          "metLevel": null,
+          "nickname": null,
+          "teraType": null
+        },
+        {
+          "ball": "dusk-ball",
+          "form": "rotom-wash",
+          "item": null,
+          "slot": 4,
+          "level": 50,
+          "metAt": null,
+          "moves": [
+            "reflect",
+            "rain-dance",
+            "facade",
+            "hidden-power"
+          ],
+          "notes": null,
+          "shiny": false,
+          "gender": "genderless",
+          "nature": "naughty",
+          "roster": "active",
+          "ability": "levitate",
+          "metLevel": null,
+          "nickname": null,
+          "teraType": null
+        },
+        {
+          "ball": "great-ball",
+          "form": "floatzel",
+          "item": null,
+          "slot": 5,
+          "level": 50,
+          "metAt": null,
+          "moves": [
+            "taunt",
+            "payback",
+            "torment",
+            "blizzard"
+          ],
+          "notes": null,
+          "shiny": false,
+          "gender": "male",
+          "nature": "bold",
+          "roster": "active",
+          "ability": "swift-swim",
+          "metLevel": null,
+          "nickname": null,
+          "teraType": null
+        },
+        {
+          "ball": "poke-ball",
+          "form": "lucario",
+          "item": null,
+          "slot": 6,
+          "level": 53,
+          "metAt": null,
+          "moves": [
+            "blaze-kick",
+            "metal-claw",
+            "sleep-talk",
+            "dragon-pulse"
+          ],
+          "notes": null,
+          "shiny": false,
+          "gender": "female",
+          "nature": "lax",
+          "roster": "active",
+          "ability": "steadfast",
+          "metLevel": null,
+          "nickname": null,
+          "teraType": null
+        },
+        {
+          "ball": "poke-ball",
+          "form": "staraptor",
+          "item": null,
+          "slot": null,
+          "level": 48,
+          "metAt": null,
+          "moves": [
+            "secret-power",
+            "toxic",
+            "agility",
+            "frustration"
+          ],
+          "notes": null,
+          "shiny": false,
+          "gender": "female",
+          "nature": "lonely",
+          "roster": "replaced",
+          "ability": "intimidate",
+          "metLevel": null,
+          "nickname": null,
+          "teraType": null
+        },
+        {
+          "ball": "poke-ball",
+          "form": "luxray",
+          "item": null,
+          "slot": null,
+          "level": 45,
+          "metAt": null,
+          "moves": [
+            "rain-dance",
+            "rest",
+            "fury-cutter",
+            "sleep-talk"
+          ],
+          "notes": null,
+          "shiny": false,
+          "gender": "female",
+          "nature": "careful",
+          "roster": "retired",
+          "ability": "rivalry",
+          "metLevel": null,
+          "nickname": null,
+          "teraType": null
+        }
+      ],
+      "platform": "nintendo-ds",
+      "seenOnly": "ambipom bastiodon budew buizel buneary burmy cherrim cherubi chingling combee cranidos drifblim drifloon floatzel gastrodon glameow honchkrow lopunny luxio luxray mismagius mothim pachirisu purugly rampardos roserade shellos shieldon shinx stunky vespiquen wormadam",
+      "settings": {
+        "story": true,
+        "pokedex": true,
+        "pokedexMode": "caught_only",
+        "collectibles": false,
+        "pokedexCounts": true,
+        "collectiblesCount": false,
+        "optionalEntriesCount": true,
+        "optionalPokedexesCount": false
+      },
+      "createdAt": "2026-03-01T10:00:00",
+      "startedOn": "2026-03-01",
+      "archivedAt": null,
+      "milestones": {
+        "uxie 9": "2026-03-21 12:00:00",
+        "azelf 9": "2026-03-22 12:00:00",
+        "heatran 9": "2026-03-20 12:00:00",
+        "fen-badge 9": "2026-03-09 12:00:00",
+        "regigigas 9": "2026-03-25 12:00:00",
+        "coal-badge 9": "2026-03-03 12:00:00",
+        "lake-valor 9": "2026-03-12 12:00:00",
+        "mine-badge 9": "2026-03-11 12:00:00",
+        "galactic-hq 9": "2026-03-15 12:00:00",
+        "lake-verity 9": "2026-03-13 12:00:00",
+        "relic-badge 9": "2026-03-07 12:00:00",
+        "beacon-badge 9": "2026-03-17 12:00:00",
+        "cobble-badge 9": "2026-03-08 12:00:00",
+        "forest-badge 9": "2026-03-05 12:00:00",
+        "icicle-badge 9": "2026-03-14 12:00:00",
+        "celestic-town 9": "2026-03-10 12:00:00",
+        "choose-starter 9": "2026-03-01 12:00:00",
+        "pokemon-league 9": "2026-03-18 12:00:00",
+        "stark-mountain 9": "2026-03-19 12:00:00",
+        "receive-pokedex 9": "2026-03-02 12:00:00",
+        "roaming-mesprit 9": "2026-03-23 12:00:00",
+        "distortion-world 9": "2026-03-16 12:00:00",
+        "valley-windworks 9": "2026-03-04 12:00:00",
+        "roaming-cresselia 9": "2026-03-24 12:00:00",
+        "galactic-eterna-building 9": "2026-03-06 12:00:00"
+      },
+      "completedOn": "2026-05-10",
+      "trainerName": "Pat",
+      "collectibles": null,
+      "playtimeMinutes": 2820
+    },
+    {
+      "game": "red",
+      "name": "Red - No Plan",
+      "tags": null,
+      "notes": null,
+      "rules": null,
+      "caught": "arbok beedrill blastoise bulbasaur butterfree caterpie charizard charmander charmeleon ekans fearow ivysaur kakuna metapod nidoqueen nidoran-f nidorina pidgeot pidgeotto pidgey pikachu raichu raticate rattata sandshrew sandslash spearow squirtle venusaur wartortle weedle",
+      "status": "paused",
+      "choices": {
+        "choose-fossil": "helix-fossil",
+        "choose-starter": "bulbasaur"
+      },
+      "history": [
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Choose Starter",
+          "pinned": true,
+          "happenedAt": "2026-11-01T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "pokemon_added",
+          "team": null,
+          "about": "subject charizard 40",
+          "title": "Added Charizard",
+          "pinned": false,
+          "happenedAt": "2026-11-01T14:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Receive Pokédex",
+          "pinned": false,
+          "happenedAt": "2026-11-02T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Boulder Badge",
+          "pinned": false,
+          "happenedAt": "2026-11-03T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "pokemon_added",
+          "team": null,
+          "about": "subject pidgeot 38",
+          "title": "Added Pidgeot",
+          "pinned": false,
+          "happenedAt": "2026-11-03T14:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Choose Fossil",
+          "pinned": false,
+          "happenedAt": "2026-11-04T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Cascade Badge",
+          "pinned": false,
+          "happenedAt": "2026-11-05T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "pokemon_added",
+          "team": null,
+          "about": "subject snorlax 37",
+          "title": "Added Snorlax",
+          "pinned": false,
+          "happenedAt": "2026-11-05T14:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": "charizard 36 scratch/rage/hyper-beam/fire-blast, pidgeot 34 hyper-beam/double-team/mimic/rage, snorlax 33 bubble-beam/toxic/strength/rock-slide, nidoking 33 ice-beam/mimic/thunderbolt/take-down, jolteon 31 tackle/rage/thunder-shock/thunder-wave, lapras 31 bubble-beam/psywave/double-team/thunderbolt",
+          "about": null,
+          "title": "Bill's Sea Cottage",
+          "pinned": false,
+          "happenedAt": "2026-11-06T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "pokemon_added",
+          "team": null,
+          "about": "subject nidoking 37",
+          "title": "Added Nidoking",
+          "pinned": false,
+          "happenedAt": "2026-11-07T14:00:00"
+        },
+        {
+          "body": null,
+          "kind": "pokemon_added",
+          "team": null,
+          "about": "subject jolteon 35",
+          "title": "Added Jolteon",
+          "pinned": false,
+          "happenedAt": "2026-11-09T14:00:00"
+        },
+        {
+          "body": null,
+          "kind": "pokemon_added",
+          "team": null,
+          "about": "subject lapras 35",
+          "title": "Added Lapras",
+          "pinned": false,
+          "happenedAt": "2026-11-11T14:00:00"
+        },
+        {
+          "body": null,
+          "kind": "status_change",
+          "team": null,
+          "about": null,
+          "title": "Paused",
+          "pinned": false,
+          "happenedAt": "2027-01-01T21:00:00"
+        }
+      ],
+      "pokemon": [
+        {
+          "ball": "poke-ball",
+          "form": "charizard",
+          "item": null,
+          "slot": 1,
+          "level": 40,
+          "metAt": "First partner",
+          "moves": [
+            "scratch",
+            "rage",
+            "hyper-beam",
+            "fire-blast"
+          ],
+          "notes": null,
+          "shiny": false,
+          "gender": "unknown",
+          "nature": null,
+          "roster": "active",
+          "ability": null,
+          "metLevel": 5,
+          "nickname": null,
+          "teraType": null
+        },
+        {
+          "ball": "poke-ball",
+          "form": "pidgeot",
+          "item": null,
+          "slot": 2,
+          "level": 38,
+          "metAt": null,
+          "moves": [
+            "hyper-beam",
+            "double-team",
+            "mimic",
+            "rage"
+          ],
+          "notes": null,
+          "shiny": false,
+          "gender": "unknown",
+          "nature": null,
+          "roster": "active",
+          "ability": null,
+          "metLevel": null,
+          "nickname": null,
+          "teraType": null
+        },
+        {
+          "ball": "great-ball",
+          "form": "snorlax",
+          "item": null,
+          "slot": 3,
+          "level": 37,
+          "metAt": null,
+          "moves": [
+            "bubble-beam",
+            "toxic",
+            "strength",
+            "rock-slide"
+          ],
+          "notes": null,
+          "shiny": false,
+          "gender": "unknown",
+          "nature": null,
+          "roster": "active",
+          "ability": null,
+          "metLevel": null,
+          "nickname": null,
+          "teraType": null
+        },
+        {
+          "ball": "poke-ball",
+          "form": "nidoking",
+          "item": null,
+          "slot": 4,
+          "level": 37,
+          "metAt": null,
+          "moves": [
+            "ice-beam",
+            "mimic",
+            "thunderbolt",
+            "take-down"
+          ],
+          "notes": null,
+          "shiny": false,
+          "gender": "unknown",
+          "nature": null,
+          "roster": "active",
+          "ability": null,
+          "metLevel": null,
+          "nickname": null,
+          "teraType": null
+        },
+        {
+          "ball": "poke-ball",
+          "form": "jolteon",
+          "item": null,
+          "slot": 5,
+          "level": 35,
+          "metAt": null,
+          "moves": [
+            "tackle",
+            "rage",
+            "thunder-shock",
+            "thunder-wave"
+          ],
+          "notes": null,
+          "shiny": false,
+          "gender": "unknown",
+          "nature": null,
+          "roster": "active",
+          "ability": null,
+          "metLevel": null,
+          "nickname": null,
+          "teraType": null
+        },
+        {
+          "ball": "poke-ball",
+          "form": "lapras",
+          "item": null,
+          "slot": 6,
+          "level": 35,
+          "metAt": null,
+          "moves": [
+            "bubble-beam",
+            "psywave",
+            "double-team",
+            "thunderbolt"
+          ],
+          "notes": null,
+          "shiny": false,
+          "gender": "unknown",
+          "nature": null,
+          "roster": "active",
+          "ability": null,
+          "metLevel": null,
+          "nickname": null,
+          "teraType": null
+        }
+      ],
+      "platform": "game-boy",
+      "seenOnly": "clefable clefairy diglett dugtrio gloom golbat jigglypuff meowth nidoking nidoran-m nidorino ninetales oddish paras parasect persian venomoth venonat vileplume vulpix wigglytuff zubat",
+      "settings": {
+        "story": true,
+        "pokedex": true,
+        "pokedexMode": "caught_and_seen",
+        "collectibles": true,
+        "pokedexCounts": true,
+        "collectiblesCount": true,
+        "optionalEntriesCount": true,
+        "optionalPokedexesCount": false
+      },
+      "createdAt": "2026-11-01T10:00:00",
+      "startedOn": "2026-11-01",
+      "archivedAt": null,
+      "milestones": {
+        "boulder-badge 1": "2026-11-03 12:00:00",
+        "cascade-badge 1": "2026-11-05 12:00:00",
+        "choose-fossil 1": "2026-11-04 12:00:00",
+        "choose-starter 1": "2026-11-01 12:00:00",
+        "receive-pokedex 1": "2026-11-02 12:00:00",
+        "bills-sea-cottage 1": "2026-11-06 12:00:00"
+      },
+      "completedOn": null,
+      "trainerName": "Pat",
+      "collectibles": null,
+      "playtimeMinutes": 420
+    },
+    {
+      "game": "sword",
+      "name": "Sword - Following the Plan",
+      "tags": null,
+      "notes": null,
+      "rules": null,
+      "caught": "arcanine baltoy barboach bellossom butterfree caterpie charizard charmander charmeleon chinchou clefable clefairy cleffa cloyster corphish corsola crawdaunt delibird diglett ditto dugtrio eevee electrike espeon farfetchd flareon flygon gardevoir gastly gengar gloom goldeen growlithe gyarados haunter hitmonchan hitmonlee hitmontop hoothoot jolteon kingler kirlia koffing krabby lanturn lapras larvitar linoone lombre lotad ludicolo lunatone machamp machoke machop magikarp manectric mantine mawile meowth metapod mr-mime natu nincada ninetales ninjask noctowl nuzleaf octillery oddish onix pelipper persian pichu pikachu piloswine ponyta pupitar quagsire qwilfish raichu ralts rapidash remoraid rhydon rhyhorn roselia sableye seaking seedot shedinja shellder shiftry shuckle sneasel snorlax solrock steelix sudowoodo swinub togepi togetic torkoal trapinch tyranitar tyrogue umbreon vaporeon vibrava vileplume vulpix wailmer wailord weezing whiscash wingull wobbuffet wooper xatu zigzagoon",
+      "status": "playing",
+      "choices": {
+        "choose-starter": "grookey"
+      },
+      "history": [
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Choose Starter",
+          "pinned": true,
+          "happenedAt": "2026-09-01T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "pokemon_added",
+          "team": null,
+          "about": "subject rillaboom 42",
+          "title": "Added Rillaboom",
+          "pinned": false,
+          "happenedAt": "2026-09-01T14:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Receive Pokédex",
+          "pinned": false,
+          "happenedAt": "2026-09-02T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Grass Badge",
+          "pinned": false,
+          "happenedAt": "2026-09-03T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "pokemon_added",
+          "team": null,
+          "about": "subject corviknight 40",
+          "title": "Added Corviknight",
+          "pinned": false,
+          "happenedAt": "2026-09-03T14:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Water Badge",
+          "pinned": false,
+          "happenedAt": "2026-09-04T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Fire Badge",
+          "pinned": false,
+          "happenedAt": "2026-09-05T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "pokemon_added",
+          "team": null,
+          "about": "subject chewtle 21",
+          "title": "Added Chewtle",
+          "pinned": false,
+          "happenedAt": "2026-09-05T14:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": "rillaboom 38 miracle-seed screech/bullet-seed/u-turn/grass-knot, corviknight 36 leftovers agility/taunt/revenge/heavy-slam, chewtle 17 skull-bash/attract/gastro-acid/liquidation, grimmsnarl 40 body-press/endure/reflect/false-surrender, toxtricity-low-key 34 magnet tearful-look/flail/belch/swift, centiskorch 33 sleep-talk/snore/protect/rollout",
+          "about": null,
+          "title": "Fighting Badge",
+          "pinned": false,
+          "happenedAt": "2026-09-06T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "pokemon_added",
+          "team": null,
+          "about": "subject grimmsnarl 44",
+          "title": "Added Grimmsnarl",
+          "pinned": false,
+          "happenedAt": "2026-09-07T14:00:00"
+        },
+        {
+          "body": null,
+          "kind": "pokemon_added",
+          "team": null,
+          "about": "subject toxtricity-low-key 38",
+          "title": "Added Toxtricity",
+          "pinned": false,
+          "happenedAt": "2026-09-09T14:00:00"
+        },
+        {
+          "body": null,
+          "kind": "pokemon_added",
+          "team": null,
+          "about": "subject centiskorch 37",
+          "title": "Added Centiskorch",
+          "pinned": false,
+          "happenedAt": "2026-09-11T14:00:00"
+        },
+        {
+          "body": null,
+          "kind": "pokemon_retired",
+          "team": null,
+          "about": "subject eldegoss 30",
+          "title": "Retired Eldegoss",
+          "pinned": false,
+          "happenedAt": "2026-09-11T18:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Post-Game Episode",
+          "pinned": false,
+          "happenedAt": "2026-09-14T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "pokemon_replaced",
+          "team": null,
+          "about": "replaced boltund 33, replacement centiskorch 37",
+          "title": "Replaced Boltund with Centiskorch",
+          "pinned": false,
+          "happenedAt": "2026-09-19T18:00:00"
+        },
+        {
+          "body": null,
+          "kind": "status_change",
+          "team": null,
+          "about": null,
+          "title": "Playing",
+          "pinned": false,
+          "happenedAt": "2026-11-01T21:00:00"
+        }
+      ],
+      "pokemon": [
+        {
+          "ball": "poke-ball",
+          "form": "rillaboom",
+          "item": "miracle-seed",
+          "slot": 1,
+          "level": 42,
+          "metAt": "First partner",
+          "moves": [
+            "screech",
+            "bullet-seed",
+            "u-turn",
+            "grass-knot"
+          ],
+          "notes": null,
+          "shiny": false,
+          "gender": "male",
+          "nature": "bashful",
+          "roster": "active",
+          "ability": "overgrow",
+          "metLevel": 5,
+          "nickname": null,
+          "teraType": null
+        },
+        {
+          "ball": "great-ball",
+          "form": "corviknight",
+          "item": "leftovers",
+          "slot": 2,
+          "level": 40,
+          "metAt": null,
+          "moves": [
+            "agility",
+            "taunt",
+            "revenge",
+            "heavy-slam"
+          ],
+          "notes": null,
+          "shiny": false,
+          "gender": "female",
+          "nature": "quiet",
+          "roster": "active",
+          "ability": "pressure",
+          "metLevel": null,
+          "nickname": null,
+          "teraType": null
+        },
+        {
+          "ball": "poke-ball",
+          "form": "chewtle",
+          "item": null,
+          "slot": 3,
+          "level": 21,
+          "metAt": null,
+          "moves": [
+            "skull-bash",
+            "attract",
+            "gastro-acid",
+            "liquidation"
+          ],
+          "notes": null,
+          "shiny": false,
+          "gender": "male",
+          "nature": "quirky",
+          "roster": "active",
+          "ability": "strong-jaw",
+          "metLevel": null,
+          "nickname": null,
+          "teraType": null
+        },
+        {
+          "ball": "ultra-ball",
+          "form": "grimmsnarl",
+          "item": null,
+          "slot": 4,
+          "level": 44,
+          "metAt": null,
+          "moves": [
+            "body-press",
+            "endure",
+            "reflect",
+            "false-surrender"
+          ],
+          "notes": null,
+          "shiny": false,
+          "gender": "male",
+          "nature": "careful",
+          "roster": "active",
+          "ability": "prankster",
+          "metLevel": null,
+          "nickname": null,
+          "teraType": null
+        },
+        {
+          "ball": "poke-ball",
+          "form": "toxtricity-low-key",
+          "item": "magnet",
+          "slot": 5,
+          "level": 38,
+          "metAt": null,
+          "moves": [
+            "tearful-look",
+            "flail",
+            "belch",
+            "swift"
+          ],
+          "notes": null,
+          "shiny": false,
+          "gender": "male",
+          "nature": "bashful",
+          "roster": "active",
+          "ability": "punk-rock",
+          "metLevel": null,
+          "nickname": null,
+          "teraType": null
+        },
+        {
+          "ball": "great-ball",
+          "form": "centiskorch",
+          "item": null,
+          "slot": 6,
+          "level": 37,
+          "metAt": null,
+          "moves": [
+            "sleep-talk",
+            "snore",
+            "protect",
+            "rollout"
+          ],
+          "notes": null,
+          "shiny": false,
+          "gender": "female",
+          "nature": "bashful",
+          "roster": "active",
+          "ability": "flash-fire",
+          "metLevel": null,
+          "nickname": null,
+          "teraType": null
+        },
+        {
+          "ball": "poke-ball",
+          "form": "boltund",
+          "item": null,
+          "slot": null,
+          "level": 33,
+          "metAt": null,
+          "moves": [
+            "discharge",
+            "spark",
+            "psychic-fangs",
+            "thunderbolt"
+          ],
+          "notes": null,
+          "shiny": false,
+          "gender": "female",
+          "nature": "hasty",
+          "roster": "replaced",
+          "ability": "strong-jaw",
+          "metLevel": null,
+          "nickname": null,
+          "teraType": null
+        },
+        {
+          "ball": "poke-ball",
+          "form": "wooloo",
+          "item": null,
+          "slot": 7,
+          "level": 15,
+          "metAt": null,
+          "moves": [
+            "agility",
+            "attract",
+            "substitute",
+            "round"
+          ],
+          "notes": null,
+          "shiny": false,
+          "gender": "male",
+          "nature": "sassy",
+          "roster": "reserve",
+          "ability": "fluffy",
+          "metLevel": null,
+          "nickname": null,
+          "teraType": null
+        },
+        {
+          "ball": "poke-ball",
+          "form": "eldegoss",
+          "item": null,
+          "slot": null,
+          "level": 30,
+          "metAt": null,
+          "moves": [
+            "sing",
+            "stun-spore",
+            "growth",
+            "giga-drain"
+          ],
+          "notes": null,
+          "shiny": false,
+          "gender": "female",
+          "nature": "impish",
+          "roster": "retired",
+          "ability": "cotton-down",
+          "metLevel": null,
+          "nickname": null,
+          "teraType": null
+        }
+      ],
+      "platform": null,
+      "seenOnly": "abomasnow boldore bonsly bronzong bronzor budew cherrim cherubi claydol combee croagunk drapion drifblim drifloon drilbur dusclops dusknoir duskull excadrill feebas froslass gallade gastrodon gigalith glaceon glalie hippopotas hippowdon leafeon liepard lucario mamoswine mantyke milotic mime-jr munchlax munna musharna pidove purrloin rhyperior riolu roggenrola roserade rotom shellos skorupi skuntank snorunt snover stunky swoobat togekiss toxicroak tranquill unfezant vespiquen weavile woobat wynaut",
+      "settings": {
+        "story": true,
+        "pokedex": true,
+        "pokedexMode": "caught_and_seen",
+        "collectibles": true,
+        "pokedexCounts": true,
+        "collectiblesCount": true,
+        "optionalEntriesCount": true,
+        "optionalPokedexesCount": false
+      },
+      "createdAt": "2026-09-01T10:00:00",
+      "startedOn": "2026-09-01",
+      "archivedAt": null,
+      "milestones": {
+        "fire-badge 18": "2026-09-05 12:00:00",
+        "grass-badge 18": "2026-09-03 12:00:00",
+        "water-badge 18": "2026-09-04 12:00:00",
+        "choose-starter 18": "2026-09-01 12:00:00",
+        "fighting-badge 18": "2026-09-06 12:00:00",
+        "receive-pokedex 18": "2026-09-02 12:00:00",
+        "post-game-episode 18": "2026-09-14 12:00:00"
+      },
+      "completedOn": null,
+      "trainerName": null,
+      "collectibles": null,
+      "playtimeMinutes": null
+    }
+  ],
+  "profile": {
+    "icon": "chespin",
+    "name": "Pat",
+    "trainerName": "Rowan"
+  },
+  "favourites": [
+    "alolan-raichu",
+    "garchomp",
+    "lucario",
+    "rillaboom",
+    "rotom-wash",
+    "toxtricity-low-key"
+  ],
+  "preferences": {
+    "motion": "none",
+    "default_track_story": false,
+    "search_filters_open": true,
+    "default_pokedex_mode": "caught_only",
+    "default_track_collectibles": false
+  }
+}

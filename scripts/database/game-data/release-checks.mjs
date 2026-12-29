@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -16,11 +17,16 @@ import { databaseDir, rootDir } from "../context.mjs";
  *   ticked and stay complete.
  * - Schema: a schema change since the last release ships with a device
  *   update, which moves each device's existing data to the new schema.
+ * - Saved data: a change that a backup saved before it wouldn't fit ships
+ *   with a new backup format, whose upgrade step does to a file what the
+ *   device update does to a device (src/platform/local-db/backup-file.ts).
  *
- * Both compare against the last release, recorded in
+ * All compare against the last release, recorded in
  * database/game-data/last-release.json by `npm run game-data:build --
- * --release`. Until launch nothing is recorded, so IDs and the schema change
- * freely.
+ * --release`. Every merge to `main` goes live, so every change that moves
+ * what it records is a release: it records itself, or the checks fail. A
+ * branch is compared with the record on the `main` it left, not its own, so
+ * recording again never hides a change and never counts one that isn't live.
  */
 
 export const gameDataDir = path.join(databaseDir, "game-data");
@@ -40,8 +46,50 @@ const userSchemas = ["public", "gameplay", "planning"];
 
 const readJson = (filePath) => JSON.parse(fs.readFileSync(filePath, "utf8"));
 
-export function readLastRelease() {
+/* What this checkout says the last release was; null when it says nothing. */
+export function readRecordedRelease() {
   return fs.existsSync(lastReleasePath) ? readJson(lastReleasePath) : null;
+}
+
+const git = (...args) =>
+  execFileSync("git", args, {
+    cwd: rootDir,
+    encoding: "utf8",
+    maxBuffer: 64 * 1024 * 1024,
+    stdio: ["ignore", "pipe", "ignore"],
+  }).trim();
+
+/*
+ * The release that is live: the record on the `main` this branch left, which
+ * GitHub names in RELEASE_BASE. This checkout's own record where git can't
+ * say, or where `main` has none yet.
+ */
+export function readLastRelease() {
+  const base = process.env.RELEASE_BASE;
+  let commit;
+
+  try {
+    commit = base
+      ? git("rev-parse", "--verify", `${base}^{commit}`)
+      : git("merge-base", "HEAD", "origin/main");
+  } catch (error) {
+    if (base) {
+      throw new Error(`RELEASE_BASE ${base} isn't a commit here.`, {
+        cause: error,
+      });
+    }
+
+    return readRecordedRelease();
+  }
+
+  const file = path
+    .relative(rootDir, lastReleasePath)
+    .split(path.sep)
+    .join("/");
+
+  return git("ls-tree", "--name-only", commit, "--", file)
+    ? JSON.parse(git("show", `${commit}:${file}`))
+    : readRecordedRelease();
 }
 
 /* An entry for a new milestone that counts, rather than a changed ID. */
@@ -93,6 +141,8 @@ export function readDeviceUpdates() {
  * Every seeded ID that user data can point at (a foreign key from a public,
  * gameplay or planning table), with its slug where the table has one:
  * `{ "reference.moves": { "1": "pound" } }`. Composite keys join with ":".
+ * Columns a link also carries (a form's species) follow the slug, since a
+ * saved row on the ID holds them too: "bulbasaur, species_id 1".
  */
 export async function readReleaseIds(db) {
   const { rows: tables } = await db.query(
@@ -103,7 +153,16 @@ export async function readReleaseIds(db) {
           JOIN pg_attribute a ON a.attrelid = pk.conrelid AND a.attnum = k.attnum
           WHERE pk.conrelid = c.confrelid AND pk.contype = 'p') AS key_columns,
        EXISTS (SELECT 1 FROM pg_attribute a
-          WHERE a.attrelid = c.confrelid AND a.attname = 'slug' AND NOT a.attisdropped) AS has_slug
+          WHERE a.attrelid = c.confrelid AND a.attname = 'slug' AND NOT a.attisdropped) AS has_slug,
+       (SELECT array_agg(DISTINCT a.attname::text ORDER BY a.attname::text)
+          FROM pg_constraint link
+          JOIN pg_class linked ON linked.oid = link.conrelid
+          JOIN pg_namespace schemas ON schemas.oid = linked.relnamespace
+          JOIN pg_attribute a ON a.attrelid = link.confrelid AND a.attnum = ANY (link.confkey)
+          WHERE link.confrelid = c.confrelid AND link.contype = 'f'
+            AND schemas.nspname = ANY ($1)
+            AND NOT EXISTS (SELECT 1 FROM pg_constraint pk
+              WHERE pk.conrelid = link.confrelid AND pk.contype = 'p' AND a.attnum = ANY (pk.conkey))) AS carried
      FROM pg_constraint c
      JOIN pg_class child ON child.oid = c.conrelid
      JOIN pg_namespace n ON n.oid = child.relnamespace
@@ -117,17 +176,19 @@ export async function readReleaseIds(db) {
     if (!table.key_columns) continue;
 
     const key = table.key_columns.map((column) => `${column}::text`);
+    const identity = [
+      ...(table.has_slug ? ["slug"] : []),
+      ...(table.carried ?? []).map((column) => `'${column} ' || ${column}`),
+    ];
     const { rows } = await db.query(
       `SELECT concat_ws(':', ${key.join(", ")}) AS key,
-         ${table.has_slug ? "slug" : "''"} AS identity
+         concat_ws(', ', ${identity.join(", ") || "''"}) AS identity
        FROM ${table.name} ORDER BY ${table.key_columns.join(", ")}`,
     );
 
-    if (rows.length) {
-      ids[table.name] = Object.fromEntries(
-        rows.map((row) => [row.key, row.identity]),
-      );
-    }
+    ids[table.name] = Object.fromEntries(
+      rows.map((row) => [row.key, row.identity]),
+    );
   }
 
   return ids;
@@ -145,7 +206,10 @@ export function findIdProblems({ idChanges, ids, lastRelease }) {
   const problems = [];
 
   for (const [table, previous] of Object.entries(lastRelease.ids)) {
-    const current = ids[table] ?? {};
+    const current = ids[table];
+
+    /* User data no longer points at it: the saved data check covers that. */
+    if (!current) continue;
 
     for (const [id, identity] of Object.entries(previous)) {
       if (explained.has(`${table} ${id}`)) continue;
@@ -542,4 +606,205 @@ export function findSchemaProblems({ deviceUpdates, lastRelease, schemaHash }) {
   }
 
   return problems;
+}
+
+/*
+ * What a device update does to saved rows (not in a function it makes, which
+ * only runs later): the saved tables it adds to, changes or deletes from.
+ */
+export function readChangedSavedTables(sql, tables) {
+  const statements = sql
+    .replace(/--.*$/gm, "")
+    .replace(/\bAS\s+(\$\w*\$)[\s\S]*?\1/g, "");
+
+  return tables.filter((table) =>
+    new RegExp(
+      `\\b(?:UPDATE(?:\\s+ONLY)?|INSERT\\s+INTO|DELETE\\s+FROM|MERGE\\s+INTO|TRUNCATE(?:\\s+TABLE)?)\\s+${table.replace(".", "\\.")}\\b`,
+      "i",
+    ).test(statements),
+  );
+}
+
+/*
+ * The shape of the tables a backup holds (`tables`, userTables' names): each
+ * column with its type and what a row without it gets, and each rule on them
+ * with the columns it looks at.
+ */
+export async function readSavedData(db, tables) {
+  /* Names with their schema: regclass leaves "public" out. */
+  const nameOf = (oid) =>
+    `(SELECT n.nspname || '.' || r.relname FROM pg_class r
+        JOIN pg_namespace n ON n.oid = r.relnamespace WHERE r.oid = ${oid})`;
+  const { rows: columns } = await db.query(
+    `SELECT ${nameOf("a.attrelid")} AS table_name, a.attname AS name,
+       format_type(a.atttypid, a.atttypmod) AS type,
+       CASE WHEN NOT a.attnotnull THEN 'empty'
+         WHEN a.atthasdef OR a.attidentity <> '' THEN 'default'
+         ELSE 'required' END AS missing
+     FROM pg_attribute a
+     WHERE a.attrelid = ANY ($1::text[]::regclass[]) AND a.attnum > 0
+       AND NOT a.attisdropped AND a.attgenerated = ''
+     ORDER BY 1, a.attname`,
+    [tables],
+  );
+  const { rows: rules } = await db.query(
+    `SELECT ${nameOf("c.conrelid")} AS table_name, pg_get_constraintdef(c.oid) AS rule,
+       (SELECT array_agg(a.attname::text ORDER BY a.attname) FROM pg_attribute a
+          WHERE a.attrelid = c.conrelid AND a.attnum = ANY (c.conkey)) AS columns
+     FROM pg_constraint c
+     WHERE c.conrelid = ANY ($1::text[]::regclass[]) AND c.contype IN ('c', 'f')
+     UNION ALL
+     SELECT ${nameOf("i.indrelid")},
+       regexp_replace(pg_get_indexdef(i.indexrelid), '^CREATE UNIQUE INDEX \\S+ ON \\S+', 'UNIQUE'),
+       (SELECT array_agg(a.attname::text ORDER BY a.attname) FROM pg_attribute a
+          WHERE a.attrelid = i.indrelid AND a.attnum = ANY (i.indkey::int2[]))
+     FROM pg_index i
+     WHERE i.indrelid = ANY ($1::text[]::regclass[]) AND i.indisunique
+     ORDER BY 1, 2`,
+    [tables],
+  );
+
+  return Object.fromEntries(
+    [...tables].sort().map((table) => {
+      const own = columns.filter((column) => column.table_name === table);
+
+      if (!own.length) throw new Error(`${table} has no columns to record.`);
+
+      return [
+        table,
+        {
+          columns: Object.fromEntries(
+            own.map(({ missing, name, type }) => [name, { missing, type }]),
+          ),
+          rules: Object.fromEntries(
+            rules
+              .filter((rule) => rule.table_name === table)
+              .map((rule) => [rule.rule, rule.columns ?? []]),
+          ),
+        },
+      ];
+    }),
+  );
+}
+
+/* What a row that lacks a column gets, from the easiest on older rows on. */
+const strictness = ["empty", "default", "required"];
+
+const isStricter = (now, before) =>
+  strictness.indexOf(now.missing) > strictness.indexOf(before.missing);
+
+/*
+ * What the saved data check reports: a change since the last release that a
+ * backup saved before it wouldn't fit, or would lose something by, with no
+ * new backup format. A new table, and a new column that may stay empty or
+ * has a default, need none.
+ */
+export function findSavedDataProblems({
+  backupFormat,
+  lastRelease,
+  newUpdates,
+  savedData,
+}) {
+  if (!lastRelease) return [];
+
+  if (backupFormat < lastRelease.backupFormat) {
+    return [
+      `The backup format went from ${lastRelease.backupFormat} back to ${backupFormat}; backups saved since then wouldn't open.`,
+    ];
+  }
+
+  if (backupFormat > lastRelease.backupFormat) return [];
+
+  const problems = [];
+
+  for (const [table, before] of Object.entries(lastRelease.savedData)) {
+    const now = savedData[table];
+
+    if (!now) {
+      problems.push(`${table} is gone.`);
+      continue;
+    }
+
+    for (const [name, column] of Object.entries(before.columns)) {
+      const current = now.columns[name];
+
+      if (!current) {
+        problems.push(`${table}.${name} is gone.`);
+      } else if (current.type !== column.type) {
+        problems.push(
+          `${table}.${name} was ${column.type} and is now ${current.type}.`,
+        );
+      } else if (isStricter(current, column)) {
+        problems.push(
+          `${table}.${name} can't be left ${column.missing === "empty" ? "empty" : "out"} any more, and older backups may.`,
+        );
+      }
+    }
+
+    for (const [name, column] of Object.entries(now.columns)) {
+      if (!(name in before.columns) && column.missing === "required") {
+        problems.push(
+          `${table}.${name} is new and required, and older backups lack it.`,
+        );
+      }
+    }
+
+    for (const [rule, columns] of Object.entries(now.rules)) {
+      if (
+        !(rule in before.rules) &&
+        columns.some((column) => column in before.columns)
+      ) {
+        problems.push(`${table} has a new rule older rows may break: ${rule}.`);
+      }
+    }
+  }
+
+  /* New tables too: rows an update puts there from older ones. */
+  const tables = [
+    ...new Set([
+      ...Object.keys(lastRelease.savedData),
+      ...Object.keys(savedData),
+    ]),
+  ];
+
+  for (const { name, sql } of newUpdates) {
+    for (const table of readChangedSavedTables(sql, tables)) {
+      problems.push(`Device update ${name} changes saved rows of ${table}.`);
+    }
+  }
+
+  return problems.map(
+    (problem) =>
+      `${problem} Raise backupFormat in src/platform/local-db/backup-file.ts, with an upgrade step that does the same to a backup.`,
+  );
+}
+
+/* The device updates added since the last release, with their SQL. */
+export function readNewUpdates(deviceUpdates, lastRelease) {
+  return deviceUpdates
+    .filter((name) => name > (lastRelease?.deviceUpdate ?? ""))
+    .map((name) => ({
+      name,
+      sql: fs.readFileSync(path.join(deviceUpdatesDir, name), "utf8"),
+    }));
+}
+
+/*
+ * What the record check reports: a change this checkout's record leaves out.
+ * An ID that goes live unrecorded could later go with nothing noticing.
+ */
+export function findRecordProblems({ recorded, release }) {
+  if (!recorded) {
+    return ["No release is recorded in database/game-data/last-release.json."];
+  }
+
+  const behind = Object.keys(release).filter(
+    (part) => JSON.stringify(release[part]) !== JSON.stringify(recorded[part]),
+  );
+
+  return behind.length
+    ? [
+        `database/game-data/last-release.json is behind (${behind.join(", ")}). Run npm run game-data:build -- --release and commit it.`,
+      ]
+    : [];
 }

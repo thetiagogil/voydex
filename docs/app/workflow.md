@@ -16,8 +16,9 @@ the owner reports, reviews and merges.
    and the browser tests for the area it touched (the full suite before a
    deploy batch; see [Verification](./verification.md#browser-tests)), and
    opens a pull request that closes the issue.
-5. GitHub runs only the quick `quality` check (about 3 minutes: docs, design
-   guard, format, lint, types, architecture, Knip, unit tests). The build, the
+5. GitHub runs only the quick `quality` check (about 8 minutes: docs, design
+   guard, format, lint, types, architecture, Knip, saved data and older backups,
+   unit tests). The build, the
    database gate and the browser tests stay on the Mac to save Actions minutes.
 6. The owner reviews (on a local `npm run build && npm run start` when it
    helps) and presses Merge.
