@@ -219,7 +219,7 @@ export const surfaces: CatalogueFamily = {
       options: [
         "Widths matched to the card grids",
         "`listWidth` `full` with no panel, for a list that shows it all",
-        "`listWidth` `map`: the list takes the room, beside a panel of a fixed width",
+        "`listWidth` `map`: the list takes the room, beside a panel of a fixed width (Story, as its map and as its list)",
       ],
       phone:
         "Below 1024px only the list shows. The page opens the picked item in a sheet.",

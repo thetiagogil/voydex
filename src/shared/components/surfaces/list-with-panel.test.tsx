@@ -33,7 +33,7 @@ describe("ListWithPanel", () => {
     const html = renderToStaticMarkup(
       <ListWithPanel
         list={<ol />}
-        listWidth="route"
+        listWidth="map"
         panel={<p>Boulder Badge</p>}
       />,
     );
