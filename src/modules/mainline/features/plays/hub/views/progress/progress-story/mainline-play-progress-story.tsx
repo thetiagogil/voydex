@@ -751,8 +751,7 @@ export const MainlinePlayProgressStory = ({
             />
           )
         }
-        /* The map and the list take the same room, so the panel never moves between them. */
-        listWidth="map"
+        listWidth={onMap ? "map" : "route"}
         panel={
           usesDetailSheet ? null : (
             <StoryDetail

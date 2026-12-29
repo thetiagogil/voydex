@@ -767,7 +767,7 @@ version's exclusives, a game a Pokémon isn't in) while its words stay
 readable; it comes back on hover or focus. A list with a detail panel
 beside it (Team's roster, Story's route) is one `ListWithPanel`: the
 list's own title (`head`) takes a row above the list, so the panel's top
-is level with the list's first card, never with the title. Story's map and its list take the same column (`listWidth` `map`: the list takes the room beside a panel of a fixed width, 22rem and 26rem from 1280px), so the panel stands in one place whichever shows and a recorded step has room for the whole team (chosen 2026-12-29, the list used to be the narrow column). Its panel takes
+is level with the list's first card, never with the title. Its panel takes
 `sticky-panel` with `useStickyPanel`: it
 sticks under the docked bar when it fits, and when it is taller than the
 screen it scrolls with the page and sticks at its bottom, never scrolling on
