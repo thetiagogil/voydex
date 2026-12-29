@@ -1,0 +1,651 @@
+{
+  "rows": {
+    "public.tags": 3,
+    "public.profiles": 1,
+    "gameplay.mainline_plays": 1,
+    "public.user_preferences": 1,
+    "gameplay.mainline_play_tags": 2,
+    "planning.mainline_team_plans": 1,
+    "gameplay.mainline_play_events": 28,
+    "gameplay.mainline_play_pokemon": 10,
+    "gameplay.user_favourite_pokemon": 3,
+    "gameplay.mainline_challenge_rules": 1,
+    "planning.mainline_play_plan_links": 1,
+    "planning.mainline_team_plan_members": 6,
+    "gameplay.mainline_play_pokemon_moves": 40,
+    "gameplay.mainline_challenge_rule_sets": 1,
+    "gameplay.mainline_play_challenge_rules": 4,
+    "planning.mainline_team_plan_member_moves": 4,
+    "gameplay.mainline_play_event_pokemon_refs": 11,
+    "gameplay.mainline_play_milestone_progress": 15,
+    "gameplay.mainline_challenge_rule_set_rules": 2,
+    "gameplay.mainline_play_milestone_decisions": 1,
+    "gameplay.mainline_play_event_team_snapshots": 6,
+    "gameplay.mainline_play_optional_content_scopes": 0,
+    "gameplay.mainline_play_pokedex_species_progress": 220,
+    "gameplay.mainline_play_event_team_snapshot_moves": 24,
+    "gameplay.mainline_play_collectible_entry_progress": 10,
+    "planning.mainline_team_plan_optional_content_scopes": 0
+  },
+  "plans": [
+    {
+      "game": "scarlet",
+      "name": "Scarlet final team",
+      "notes": "Everyone fully evolved before the Elite Four.",
+      "pokemon": [
+        {
+          "form": "skeledirge",
+          "item": null,
+          "moves": null,
+          "nature": null,
+          "ability": null
+        },
+        {
+          "form": "pawmot",
+          "item": null,
+          "moves": null,
+          "nature": null,
+          "ability": null
+        },
+        {
+          "form": "tinkaton",
+          "item": null,
+          "moves": null,
+          "nature": null,
+          "ability": null
+        },
+        {
+          "form": "armarouge",
+          "item": "life-orb",
+          "moves": [
+            "destiny-bond",
+            "helping-hand",
+            "sunny-day",
+            "psyshock"
+          ],
+          "nature": "modest",
+          "ability": "flash-fire"
+        },
+        {
+          "form": "lokix",
+          "item": null,
+          "moves": null,
+          "nature": null,
+          "ability": null
+        },
+        {
+          "form": "baxcalibur",
+          "item": null,
+          "moves": null,
+          "nature": null,
+          "ability": null
+        }
+      ],
+      "archived": true,
+      "followedBy": [
+        "Scarlet - First run"
+      ]
+    }
+  ],
+  "plays": [
+    {
+      "game": "scarlet",
+      "name": "Scarlet - First run",
+      "tags": [
+        "Blind run",
+        "Main save"
+      ],
+      "notes": "Changed after the first save.",
+      "rules": [
+        "Level caps",
+        "No battle items",
+        "No healing in battle",
+        "Set battle mode"
+      ],
+      "caught": "altaria ampharos arcanine azumarill azurill bagon banette barboach blissey bonsly breloom bronzong bronzor buizel cacnea cacturne camerupt chansey cloyster combee croagunk delibird diglett ditto donphan dragonair dragonite dratini drifblim drifloon drowzee dugtrio dunsparce eevee electrode espeon flaaffy flareon floatzel forretress gabite garchomp gardevoir gastly gastrodon gengar gible girafarig glalie golduck grimer growlithe grumpig gulpin gyarados happiny hariyama haunter heracross hippopotas hippowdon honchkrow hoppip houndoom houndour hypno igglybuff jigglypuff jolteon jumpluff kirlia kricketot kricketune larvitar lucario luvdisc luxio luxray magikarp magnemite magneton makuhita mankey mareep marill masquerain medicham meditite meowth misdreavus mismagius muk murkrow numel pachirisu pelipper persian phanpy pichu pikachu pineco primeape psyduck pupitar qwilfish raichu ralts riolu sableye salamence scizor scyther seviper shelgon shellder shellos shinx shroomish shuppet skiploom skuntank slaking slakoth slowbro slowking slowpoke sneasel snorunt spiritomb spoink stantler staraptor staravia starly stunky sudowoodo sunflora sunkern surskit swablu swalot tauros teddiursa torkoal toxicroak tropius tyranitar umbreon ursaring vaporeon venomoth venonat vespiquen vigoroth voltorb whiscash wigglytuff wingull wooper zangoose",
+      "status": "playing",
+      "choices": {
+        "choose-starter": "sprigatito"
+      },
+      "history": [
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Choose Starter",
+          "pinned": true,
+          "happenedAt": "2026-10-01T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "pokemon_added",
+          "team": null,
+          "about": "subject crocalor Salsa 35",
+          "title": "Added Crocalor",
+          "pinned": false,
+          "happenedAt": "2026-10-01T14:00:00"
+        },
+        {
+          "body": "Picked Fuecoco\nIt was the one that looked hungriest.",
+          "kind": "journal_note",
+          "team": null,
+          "about": null,
+          "title": "Picked Fuecoco",
+          "pinned": false,
+          "happenedAt": "2026-10-01T18:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Treasure Hunt",
+          "pinned": false,
+          "happenedAt": "2026-10-02T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Bug Badge",
+          "pinned": false,
+          "happenedAt": "2026-10-03T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "pokemon_added",
+          "team": null,
+          "about": "subject pawmo 33",
+          "title": "Added Pawmo",
+          "pinned": false,
+          "happenedAt": "2026-10-03T14:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Stony Cliff Titan",
+          "pinned": false,
+          "happenedAt": "2026-10-04T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Grass Badge",
+          "pinned": false,
+          "happenedAt": "2026-10-05T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "pokemon_added",
+          "team": null,
+          "about": "subject tinkatuff Hammer 34",
+          "title": "Added Tinkatuff",
+          "pinned": false,
+          "happenedAt": "2026-10-05T14:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Open Sky Titan",
+          "pinned": false,
+          "happenedAt": "2026-10-06T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Dark Crew",
+          "pinned": false,
+          "happenedAt": "2026-10-07T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "pokemon_added",
+          "team": null,
+          "about": "subject armarouge 36",
+          "title": "Added Armarouge",
+          "pinned": false,
+          "happenedAt": "2026-10-07T14:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Electric Badge",
+          "pinned": false,
+          "happenedAt": "2026-10-08T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Fire Crew",
+          "pinned": false,
+          "happenedAt": "2026-10-09T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "pokemon_added",
+          "team": null,
+          "about": "subject lokix 33",
+          "title": "Added Lokix",
+          "pinned": false,
+          "happenedAt": "2026-10-09T14:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Lurking Steel Titan",
+          "pinned": false,
+          "happenedAt": "2026-10-10T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Water Badge",
+          "pinned": false,
+          "happenedAt": "2026-10-11T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "pokemon_added",
+          "team": null,
+          "about": "subject flamigo 32",
+          "title": "Added Flamigo",
+          "pinned": false,
+          "happenedAt": "2026-10-11T14:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Poison Crew",
+          "pinned": false,
+          "happenedAt": "2026-10-12T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Normal Badge",
+          "pinned": false,
+          "happenedAt": "2026-10-13T12:00:00"
+        },
+        {
+          "body": "Thanks for the first gym.",
+          "kind": "pokemon_retired",
+          "team": null,
+          "about": "subject lechonk 12",
+          "title": "Retired Lechonk",
+          "pinned": false,
+          "happenedAt": "2026-10-13T18:00:00"
+        },
+        {
+          "body": null,
+          "kind": "pokemon_evolved",
+          "team": null,
+          "about": "from fuecoco, to crocalor Salsa 35",
+          "title": "Fuecoco evolved into Crocalor",
+          "pinned": false,
+          "happenedAt": "2026-10-15T18:00:00"
+        },
+        {
+          "body": "Shiny Flamigo in South Province\nAlmost ran from it.",
+          "kind": "journal_note",
+          "team": null,
+          "about": null,
+          "title": "Shiny Flamigo in South Province",
+          "pinned": false,
+          "happenedAt": "2026-10-21T18:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Academy Ace Tournament",
+          "pinned": false,
+          "happenedAt": "2026-10-26T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": "crocalor Salsa 31 charcoal curse/disarming-voice/fire-spin/will-o-wisp, pawmo 29 magnet fake-out/sweet-kiss/helping-hand/scratch, tinkatuff Hammer 30 metal-coat flash-cannon/baby-doll-eyes/feint/play-rough, armarouge 32 life-orb destiny-bond/helping-hand/sunny-day/psyshock, lokix 29 black-belt tera-blast/bug-buzz/assurance/thief, flamigo 28 focus-sash air-cutter/wing-attack/acrobatics/thief",
+          "about": null,
+          "title": "Chien-Pao",
+          "pinned": false,
+          "happenedAt": "2026-10-27T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "pokemon_replaced",
+          "team": null,
+          "about": "replaced squawkabilly 27, replacement armarouge 36",
+          "title": "Replaced Squawkabilly with Armarouge",
+          "pinned": false,
+          "happenedAt": "2026-10-27T18:00:00"
+        },
+        {
+          "body": null,
+          "kind": "journal_note",
+          "team": null,
+          "about": null,
+          "title": "Saved at the Pokémon Center in Levincia.",
+          "pinned": true,
+          "happenedAt": "2026-11-30T21:00:00"
+        },
+        {
+          "body": null,
+          "kind": "status_change",
+          "team": null,
+          "about": null,
+          "title": "Playing",
+          "pinned": false,
+          "happenedAt": "2026-12-01T21:00:00"
+        }
+      ],
+      "pokemon": [
+        {
+          "ball": "poke-ball",
+          "form": "crocalor",
+          "item": "charcoal",
+          "slot": 1,
+          "level": 35,
+          "metAt": "Cabo Poco",
+          "moves": [
+            "curse",
+            "disarming-voice",
+            "fire-spin",
+            "will-o-wisp"
+          ],
+          "notes": "The starter. Carries every gym so far.",
+          "shiny": false,
+          "gender": "male",
+          "nature": "hasty",
+          "roster": "active",
+          "ability": "blaze",
+          "metLevel": 5,
+          "nickname": "Salsa",
+          "teraType": "fire"
+        },
+        {
+          "ball": "quick-ball",
+          "form": "pawmo",
+          "item": "magnet",
+          "slot": 2,
+          "level": 33,
+          "metAt": "South Province (Area One)",
+          "moves": [
+            "fake-out",
+            "sweet-kiss",
+            "helping-hand",
+            "scratch"
+          ],
+          "notes": null,
+          "shiny": false,
+          "gender": "female",
+          "nature": "timid",
+          "roster": "active",
+          "ability": "volt-absorb",
+          "metLevel": 2,
+          "nickname": null,
+          "teraType": "electric"
+        },
+        {
+          "ball": "great-ball",
+          "form": "tinkatuff",
+          "item": "metal-coat",
+          "slot": 3,
+          "level": 34,
+          "metAt": "South Province (Area Three)",
+          "moves": [
+            "flash-cannon",
+            "baby-doll-eyes",
+            "feint",
+            "play-rough"
+          ],
+          "notes": null,
+          "shiny": false,
+          "gender": "female",
+          "nature": "serious",
+          "roster": "active",
+          "ability": "mold-breaker",
+          "metLevel": 10,
+          "nickname": "Hammer",
+          "teraType": "fairy"
+        },
+        {
+          "ball": "great-ball",
+          "form": "armarouge",
+          "item": "life-orb",
+          "slot": 4,
+          "level": 36,
+          "metAt": "South Province (Area Three)",
+          "moves": [
+            "destiny-bond",
+            "helping-hand",
+            "sunny-day",
+            "psyshock"
+          ],
+          "notes": "Joined after the Squawkabilly fight.",
+          "shiny": false,
+          "gender": "female",
+          "nature": "modest",
+          "roster": "active",
+          "ability": "flash-fire",
+          "metLevel": 13,
+          "nickname": null,
+          "teraType": "psychic"
+        },
+        {
+          "ball": "poke-ball",
+          "form": "lokix",
+          "item": "black-belt",
+          "slot": 5,
+          "level": 33,
+          "metAt": "South Province (Area Three)",
+          "moves": [
+            "tera-blast",
+            "bug-buzz",
+            "assurance",
+            "thief"
+          ],
+          "notes": null,
+          "shiny": false,
+          "gender": "male",
+          "nature": "jolly",
+          "roster": "active",
+          "ability": "swarm",
+          "metLevel": 14,
+          "nickname": null,
+          "teraType": "bug"
+        },
+        {
+          "ball": "ultra-ball",
+          "form": "flamigo",
+          "item": "focus-sash",
+          "slot": 6,
+          "level": 32,
+          "metAt": "South Province (Area One)",
+          "moves": [
+            "air-cutter",
+            "wing-attack",
+            "acrobatics",
+            "thief"
+          ],
+          "notes": "Shiny, met in South Province.",
+          "shiny": true,
+          "gender": "female",
+          "nature": "jolly",
+          "roster": "active",
+          "ability": "scrappy",
+          "metLevel": 4,
+          "nickname": null,
+          "teraType": "flying"
+        },
+        {
+          "ball": "poke-ball",
+          "form": "squawkabilly",
+          "item": "silk-scarf",
+          "slot": null,
+          "level": 27,
+          "metAt": "Cabo Poco",
+          "moves": [
+            "hyper-voice",
+            "giga-impact",
+            "uproar",
+            "rest"
+          ],
+          "notes": "Replaced by Armarouge.",
+          "shiny": false,
+          "gender": "female",
+          "nature": "bold",
+          "roster": "replaced",
+          "ability": "intimidate",
+          "metLevel": 2,
+          "nickname": null,
+          "teraType": "normal"
+        },
+        {
+          "ball": "dusk-ball",
+          "form": "gyarados",
+          "item": "leftovers",
+          "slot": 7,
+          "level": 38,
+          "metAt": "Poco Path",
+          "moves": [
+            "avalanche",
+            "bite",
+            "protect",
+            "sunny-day"
+          ],
+          "notes": null,
+          "shiny": false,
+          "gender": "male",
+          "nature": "calm",
+          "roster": "reserve",
+          "ability": "intimidate",
+          "metLevel": 2,
+          "nickname": null,
+          "teraType": "water"
+        },
+        {
+          "ball": "quick-ball",
+          "form": "wattrel",
+          "item": "sharp-beak",
+          "slot": 8,
+          "level": 31,
+          "metAt": "East Paldean Sea",
+          "moves": [
+            "rest",
+            "tailwind",
+            "thunder-shock",
+            "spark"
+          ],
+          "notes": null,
+          "shiny": false,
+          "gender": "female",
+          "nature": "naive",
+          "roster": "reserve",
+          "ability": "wind-power",
+          "metLevel": 14,
+          "nickname": null,
+          "teraType": "electric"
+        },
+        {
+          "ball": "poke-ball",
+          "form": "lechonk",
+          "item": "oran-berry",
+          "slot": null,
+          "level": 12,
+          "metAt": "Poco Path",
+          "moves": [
+            "echoed-voice",
+            "endeavor",
+            "rest",
+            "hyper-voice"
+          ],
+          "notes": "First catch. Retired after the first gym.",
+          "shiny": false,
+          "gender": "female",
+          "nature": "modest",
+          "roster": "retired",
+          "ability": "aroma-veil",
+          "metLevel": 2,
+          "nickname": null,
+          "teraType": "normal"
+        }
+      ],
+      "platform": null,
+      "seenOnly": "abomasnow alomomola amoonguss axew basculin beartic bisharp braviary cryogonal cubchoo deerling deino dragalge eelektrik eelektross finneon flabebe fletchinder fletchling floette florges foongus fraxure froslass gallade glaceon gogoat gothita gothitelle gothorita haxorus hydreigon krokorok krookodile larvesta leafeon lilligant litleo lumineon magnezone pawniard petilil pyroar rotom rufflet sandile sawsbuck scatterbug skiddo skrelp snover spewpa talonflame tynamo vivillon volcarona weavile zoroark zorua zweilous",
+      "settings": {
+        "story": true,
+        "pokedex": true,
+        "pokedexMode": "caught_only",
+        "collectibles": false,
+        "pokedexCounts": true,
+        "collectiblesCount": false,
+        "optionalEntriesCount": true,
+        "optionalPokedexesCount": false
+      },
+      "createdAt": "2026-10-01T10:00:00",
+      "startedOn": "2026-10-01",
+      "archivedAt": null,
+      "milestones": {
+        "bug-badge 23": "2026-10-03 12:00:00",
+        "chien-pao 23": "2026-10-27 12:00:00",
+        "dark-crew 23": "2026-10-07 12:00:00",
+        "fire-crew 23": "2026-10-09 12:00:00",
+        "grass-badge 23": "2026-10-05 12:00:00",
+        "poison-crew 23": "2026-10-12 12:00:00",
+        "water-badge 23": "2026-10-11 12:00:00",
+        "normal-badge 23": "2026-10-13 12:00:00",
+        "treasure-hunt 23": "2026-10-02 12:00:00",
+        "choose-starter 23": "2026-10-01 12:00:00",
+        "electric-badge 23": "2026-10-08 12:00:00",
+        "open-sky-titan 23": "2026-10-06 12:00:00",
+        "stony-cliff-titan 23": "2026-10-04 12:00:00",
+        "lurking-steel-titan 23": "2026-10-10 12:00:00",
+        "academy-ace-tournament 23": "2026-10-26 12:00:00"
+      },
+      "completedOn": null,
+      "trainerName": null,
+      "collectibles": "23001/purple-stake-1 23001/purple-stake-2 23001/purple-stake-3 23001/purple-stake-4 23001/purple-stake-5 23001/purple-stake-6 23001/purple-stake-7 23001/purple-stake-8 23002/yellow-stake-1 23002/yellow-stake-2",
+      "playtimeMinutes": null
+    }
+  ],
+  "profile": {
+    "icon": "totodile",
+    "name": "Ana",
+    "trainerName": "Rowan"
+  },
+  "favourites": [
+    "flamigo",
+    "fuecoco",
+    "tinkaton"
+  ],
+  "preferences": {
+    "motion": "none",
+    "default_track_story": false,
+    "search_filters_open": true,
+    "default_pokedex_mode": "caught_only",
+    "default_track_collectibles": false
+  }
+}

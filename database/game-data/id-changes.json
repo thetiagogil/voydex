@@ -1468,5 +1468,47 @@
     "id": "118",
     "becomes": "26003703",
     "reason": "Story choices got written IDs: squirtle"
+  },
+  {
+    "table": "gameplay.mainline_play_event_types",
+    "id": "7",
+    "becomes": "1",
+    "reason": "The Hall of Fame moment became the League milestone's own moment."
+  },
+  {
+    "table": "gameplay.mainline_play_event_origins",
+    "id": "4",
+    "becomes": "3",
+    "reason": "The Hall of Fame moment became the League milestone's own moment."
+  },
+  {
+    "table": "tracking.mainline_milestones",
+    "id": "10013",
+    "becomes": "10017",
+    "reason": "Red/Blue: Elite Four Lorelei merged into the Pokémon League milestone"
+  },
+  {
+    "table": "tracking.mainline_milestones",
+    "id": "10014",
+    "becomes": "10017",
+    "reason": "Red/Blue: Elite Four Bruno merged into the Pokémon League milestone"
+  },
+  {
+    "table": "tracking.mainline_milestones",
+    "id": "10015",
+    "becomes": "10017",
+    "reason": "Red/Blue: Elite Four Agatha merged into the Pokémon League milestone"
+  },
+  {
+    "table": "tracking.mainline_milestones",
+    "id": "10016",
+    "becomes": "10017",
+    "reason": "Red/Blue: Elite Four Lance merged into the Pokémon League milestone"
+  },
+  {
+    "table": "tracking.mainline_milestones",
+    "id": "10018",
+    "becomes": "10017",
+    "reason": "Red/Blue: Hall of Fame merged into the Pokémon League milestone"
   }
 ]
