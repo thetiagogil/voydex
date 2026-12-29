@@ -1006,6 +1006,7 @@ const mapPlaces: RegionMapPlaceView[] = getRegionMapPlaceNames(
             <MilestoneMarker
               badge={null}
               sequence={mapMarks[slug].sequence}
+              shape="block"
               state={mapWalked.has(slug) ? "done" : "next"}
               typeSlug="gym"
             />

@@ -578,6 +578,25 @@
   }
 }
 
+/*
+ * A list with its first rows rolled up above it (Story's route, `StoryRoute`):
+ * its top melts away over `--roll-fade`, so the last of them shows under it
+ * and reads as more behind. A mask, not a colour, as `scroll-fade` is. At 0
+ * it is a clean cut at the top, which the rows unroll from under, and the
+ * fade comes and goes with them (at once when motion is off). A mask cuts at
+ * its box's edge, so give the box room for a focus ring round its rows.
+ */
+@property --roll-fade {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@utility roll-fade {
+  mask-image: linear-gradient(to bottom, transparent, #000 var(--roll-fade));
+  transition: --roll-fade 300ms ease-out;
+}
+
 /* Outside the theme so the stamp slap below always has it. */
 @keyframes slap {
   0% {

@@ -2,7 +2,7 @@ import { expect, test, type Locator, type Page } from "../support/test";
 
 import { forTheAnswer } from "../support/actions";
 import { startPlay, uniquePlayName } from "../support/plays";
-import { openAllChapters } from "../support/story";
+import { openAllChapters, pickStoryList } from "../support/story";
 import { findUnfadedScrollers } from "../support/sideways";
 
 /*
@@ -341,6 +341,7 @@ test.describe("Rows that scroll sideways", () => {
     page,
   }) => {
     await page.setViewportSize({ width: 360, height: 800 });
+    await pickStoryList(page);
     const playId = await startPlay(page, {
       game: "Pokémon Red, 1996",
       name: uniquePlayName("Battle row"),

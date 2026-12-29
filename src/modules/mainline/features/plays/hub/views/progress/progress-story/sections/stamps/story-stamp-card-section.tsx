@@ -7,7 +7,7 @@ import { cn } from "@/shared/utils/cn";
 
 /*
  * The stamp card: every badge and the League in one small row, tilted like
- * stamps, beside Hide recorded from 1024px and on a line of its own below.
+ * stamps, beside the Story's switch from 1024px and on a line of its own below.
  * The stamps name it, so its title is for screen readers only. A row longer
  * than the card scrolls sideways rather than wrapping, so it never takes
  * more than one row of height. Each stamp opens its milestone; recording

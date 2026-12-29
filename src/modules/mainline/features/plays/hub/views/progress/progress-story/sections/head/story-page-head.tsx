@@ -14,7 +14,6 @@ import { Button } from "@/shared/components/ui/button";
 import { Switch } from "@/shared/components/ui/switch";
 
 import type { StoryScope } from "../../types";
-import { useStoryHidesRecorded } from "../route/use-story-hides-recorded";
 import type { StoryView } from "../map/use-story-view";
 import { FactRow } from "@/shared/components/surfaces/fact-row";
 
@@ -31,12 +30,12 @@ type StoryPageHeadProps = {
   scopes: StoryScope[];
   showsPlaces?: boolean;
   /*
-   * The List and Map switch (#109), where the scope's region has a map. On
-   * the map Hide recorded has nothing to hide, so it steps aside.
+   * The Map and List switch (#109), where the scope's region has a map. A
+   * phone has it in its Story options, so the map gets the line.
    */
   view?: { onChange: (view: StoryView) => void; value: StoryView } | null;
   /*
-   * The stamp card, beside Hide recorded from 1024px up. The line never wraps
+   * The stamp card, beside the switch from 1024px up. The line never wraps
    * there: a long row of stamps scrolls inside its card instead.
    */
   stamps?: ReactNode;
@@ -44,9 +43,9 @@ type StoryPageHeadProps = {
 
 /*
  * A phone's Story options, behind one button at the end of the views' row
- * so the route gets the screen: which story when the game has DLC,
- * whether recorded milestones hide, and whether the places with nothing
- * to do there show.
+ * so the route gets the screen: the map or the list, which story when the
+ * game has DLC, and on the list whether the places with nothing to do there
+ * show.
  */
 const StoryPhoneOptions = ({
   onScopeChange,
@@ -54,9 +53,9 @@ const StoryPhoneOptions = ({
   scope,
   scopes,
   showsPlaces = false,
+  view,
 }: StoryPageHeadProps) => {
   const [isOpen, setIsOpen] = useState(false);
-  const [hidesRecorded, setHidesRecorded] = useStoryHidesRecorded();
 
   return (
     <>
@@ -106,24 +105,35 @@ const StoryPhoneOptions = ({
                 />
               </FilterSheetRow>
             ) : null}
-            <FilterSheetRow label="Hide recorded">
-              <Switch
-                aria-label="Hide recorded"
-                checked={hidesRecorded}
-                onCheckedChange={setHidesRecorded}
-              />
-            </FilterSheetRow>
-            <FilterSheetRow label="Show every place on the way">
-              <Switch
-                aria-label="Show every place on the way"
-                checked={showsPlaces}
-                onCheckedChange={(checked) => onShowsPlacesChange?.(checked)}
-              />
-            </FilterSheetRow>
-            <p className="text-ink-3 copy-meta">
-              Off, the route keeps its milestones and the places with a battle,
-              a gift or a trade.
-            </p>
+            {view ? (
+              <FilterSheetRow label="View">
+                <StoryViewSwitch
+                  onChange={(next) => {
+                    view.onChange(next);
+                    setIsOpen(false);
+                  }}
+                  size="md"
+                  value={view.value}
+                />
+              </FilterSheetRow>
+            ) : null}
+            {view?.value === "map" ? null : (
+              <>
+                <FilterSheetRow label="Show every place on the way">
+                  <Switch
+                    aria-label="Show every place on the way"
+                    checked={showsPlaces}
+                    onCheckedChange={(checked) =>
+                      onShowsPlacesChange?.(checked)
+                    }
+                  />
+                </FilterSheetRow>
+                <p className="text-ink-3 copy-meta">
+                  Off, the route keeps its milestones and the places with a
+                  battle, a gift or a trade.
+                </p>
+              </>
+            )}
           </div>
         </OverlaySheet>
       </PlayViewTool>
@@ -131,37 +141,36 @@ const StoryPhoneOptions = ({
   );
 };
 
-/* Story as a list or on the map, as one switch. */
-export const StoryViewSwitch = ({
+/* Story on the map or as a list, as one switch. */
+const StoryViewSwitch = ({
   className,
-  fullWidth = false,
   onChange,
+  size = "sm",
   value,
 }: {
   className?: string;
-  fullWidth?: boolean;
   onChange: (view: StoryView) => void;
+  /* In a phone's options it is a full 44px tap. Beside the count it stays small. */
+  size?: "md" | "sm";
   value: StoryView;
 }) => (
   <SegmentedControl
     ariaLabel="Story view"
     className={className}
-    fullWidth={fullWidth}
     onValueChange={onChange}
     options={[
-      {
-        icon: <AppIcon icon={appIcons.views.display.list} />,
-        label: "List",
-        value: "list",
-      },
       {
         icon: <AppIcon icon={appIcons.views.display.map} />,
         label: "Map",
         value: "map",
       },
+      {
+        icon: <AppIcon icon={appIcons.views.display.list} />,
+        label: "List",
+        value: "list",
+      },
     ]}
-    /* A phone's own line is a full 44px tap. Beside the count it stays small. */
-    size={fullWidth ? "md" : "sm"}
+    size={size}
     value={value}
     variant="segment"
   />
@@ -174,7 +183,6 @@ export const StoryViewSwitch = ({
  */
 export const StoryPageHead = (props: StoryPageHeadProps) => {
   const { onScopeChange, phone = false, scope, scopes } = props;
-  const [hidesRecorded, setHidesRecorded] = useStoryHidesRecorded();
 
   if (phone) {
     return <StoryPhoneOptions {...props} />;
@@ -203,19 +211,6 @@ export const StoryPageHead = (props: StoryPageHeadProps) => {
       action={
         <div className="flex min-w-0 flex-wrap items-center gap-6 sm:ml-auto lg:flex-nowrap">
           {props.stamps}
-          {props.view?.value === "map" ? null : (
-            <label
-              className="text-ink-2 copy-meta flex shrink-0 cursor-pointer items-center gap-2"
-              {...tourTarget("story-hide")}
-            >
-              <Switch
-                size="sm"
-                checked={hidesRecorded}
-                onCheckedChange={setHidesRecorded}
-              />
-              Hide recorded
-            </label>
-          )}
           {props.view ? (
             <StoryViewSwitch
               className="shrink-0"

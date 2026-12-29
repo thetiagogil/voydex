@@ -42,30 +42,57 @@ export const showEveryPlace = async (page: Page) => {
 };
 
 /*
- * Story's one Hide recorded switch: beside the Story's count on a computer,
- * in Story options on a phone. Returns the switch, still on screen on a
- * computer and inside the open options on a phone.
+ * The list opens at your next step, with what you had recorded when you came
+ * rolled up above it. This unrolls it, so a recorded stop can be pressed.
  */
-export const openHideRecorded = async (page: Page, phone: boolean) => {
-  if (!phone) {
-    return page.getByRole("switch", { name: "Hide recorded" });
+export const showRecorded = async (page: Page) => {
+  const roll = page.locator('[data-slot="route-roll"][aria-expanded="false"]');
+
+  while ((await roll.count()) > 0) {
+    await roll.first().click();
   }
-
-  await page.getByRole("button", { name: "Story options" }).click();
-
-  return page
-    .getByRole("dialog", { name: "Story options" })
-    .getByRole("switch", { name: "Hide recorded" });
 };
 
-/* Closes Story options on a phone; nothing to close on a computer. */
-export const closeStoryOptions = async (page: Page, phone: boolean) => {
-  if (!phone) {
-    return;
+/*
+ * Record on a milestone further on records the ones before it too, so it
+ * asks first: this says yes.
+ */
+export const confirmRecording = (page: Page) =>
+  page
+    .getByRole("alertdialog", { name: /^Record \d+ milestones\?$/ })
+    .getByRole("button", { name: /^Record \d+$/ })
+    .click();
+
+/*
+ * Red, Blue and Yellow open Story on the map (#698). A test about the list
+ * starts on a device that picked List, which wins over it.
+ */
+export const pickStoryList = (page: Page) =>
+  page.addInitScript(() => {
+    window.localStorage.setItem("voydex-story-view", "list");
+  });
+
+/*
+ * Story on its map or as a list: the switch beside its head on a computer, in
+ * Story options on a phone, which close once you pick.
+ */
+export const switchStoryView = async (
+  page: Page,
+  view: "List" | "Map",
+  phone: boolean,
+) => {
+  if (phone) {
+    await page.getByRole("button", { name: "Story options" }).click();
   }
 
-  const options = page.getByRole("dialog", { name: "Story options" });
+  await page
+    .getByRole("group", { name: "Story view" })
+    .getByRole("button", { name: view })
+    .click();
 
-  await options.getByRole("button", { name: "Done" }).click();
-  await options.waitFor({ state: "hidden" });
+  if (phone) {
+    await page
+      .getByRole("dialog", { name: "Story options" })
+      .waitFor({ state: "hidden" });
+  }
 };

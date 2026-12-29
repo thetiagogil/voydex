@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 
+import { tourTarget } from "@/config/tour";
 import { MilestoneMarker } from "@/modules/mainline/features/plays/shared/components/milestone-marker";
 import {
   RegionMap,
@@ -111,10 +112,11 @@ const StoryMapPlaceTip = ({
 /*
  * Story on its region's map (#109): the same journey as the list, drawn
  * where it happens. Each town is a small picture, the roads and places
- * you've passed are blue, and your partner stands where you are. The
+ * you've passed are blue, your partner stands where you are and the next
+ * badge waits on its town. The
  * Milestones button puts what happens on the map: a badge on its town and
  * the League's crown at full size, a rival or a boss smaller beside them
- * (a choice or a legendary you may skip is in the list only). Off, a
+ * (a choice or a legendary you may skip has no mark). Off, a
  * place's tip still names them. A road, a town or a cave opens as it does
  * from the list, and so does a mark. What is entered through a town (its
  * tower, its Safari Zone) is not on the map: the open town's detail lists it.
@@ -127,6 +129,7 @@ export const StoryMap = ({
   scope,
   selectedMilestoneId,
   selectedPlaceId,
+  stepMilestoneId,
   storyMap,
 }: {
   /* Your partner's picture, or a pin: what stands where you are. */
@@ -139,24 +142,49 @@ export const StoryMap = ({
   selectedMilestoneId: number | null;
   /* The open place's location, which may be one inside a drawn place. */
   selectedPlaceId: number | null;
+  /* The step in the middle of the row under the map: the map moves to it. */
+  stepMilestoneId: number | null;
   storyMap: StoryMapModel;
 }) => {
   const nextMilestoneId = scope.nextMilestone?.id ?? null;
-  const selectedMilestone =
-    selectedMilestoneId === null
-      ? null
-      : (storyMap.places
-          .flatMap((place) => place.milestones)
-          .find((milestone) => milestone.id === selectedMilestoneId) ?? null);
+  /* The drawn place a milestone happens at, one with no mark of its own too. */
+  const findSlug = (milestoneId: number | null) => {
+    const place = scope.sections
+      .flatMap((section) => section.milestones)
+      .find((milestone) => milestone.id === milestoneId)?.place;
+
+    return (place && storyMap.slugByPlaceId.get(place.id)) ?? null;
+  };
   const selectedSlug =
     (selectedPlaceId === null
-      ? selectedMilestone?.place
-        ? storyMap.slugByPlaceId.get(selectedMilestone.place.id)
-        : null
+      ? findSlug(selectedMilestoneId)
       : storyMap.slugByPlaceId.get(selectedPlaceId)) ?? null;
+
+  /* The next badge waits on its town, so the map says where you are going. */
+  const nextBadge = scope.sections
+    .flatMap((section) => section.milestones)
+    .find((milestone) => milestone.badge && !milestone.isCompleted);
+  const nextBadgeSlug = findSlug(nextBadge?.id ?? null);
 
   const places: RegionMapPlaceView[] = storyMap.places.map((drawn) => {
     return {
+      corner:
+        nextBadge && nextBadgeSlug === drawn.slug
+          ? {
+              label: `your next badge, ${nextBadge.name}`,
+              node: (
+                <MilestoneMarker
+                  ahead="art"
+                  badge={nextBadge.badge}
+                  sequence={nextBadge.sequence}
+                  size="sm"
+                  state="todo"
+                  subject={nextBadge.subject}
+                  typeSlug={nextBadge.typeSlug}
+                />
+              ),
+            }
+          : undefined,
       id: getStoryMapPlaceId(drawn.slug),
       marks: drawn.milestones.map((milestone) => {
         const isNext = milestone.id === nextMilestoneId;
@@ -170,6 +198,7 @@ export const StoryMap = ({
               ahead="art"
               badge={milestone.badge}
               sequence={milestone.sequence}
+              shape={storyMap.map.look === "charted" ? "block" : "round"}
               size={isStoryMapTopMilestone(milestone) ? "md" : "sm"}
               state={milestone.isCompleted ? "done" : isNext ? "next" : "todo"}
               subject={milestone.subject}
@@ -195,25 +224,28 @@ export const StoryMap = ({
   const bySlug = new Map(storyMap.places.map((place) => [place.slug, place]));
 
   return (
-    <RegionMap
-      here={
-        storyMap.hereSlug
-          ? { label: "you are here", node: here, slug: storyMap.hereSlug }
-          : null
-      }
-      label={`${storyMap.map.name} map`}
-      map={storyMap.map}
-      marksName="Milestones"
-      onPlaceSelect={(slug) => {
-        const drawn = bySlug.get(slug);
-
-        if (drawn) {
-          onPlaceSelect(drawn.place, drawn.entry);
+    <div className="min-w-0" {...tourTarget("story-map")}>
+      <RegionMap
+        here={
+          storyMap.hereSlug
+            ? { label: "you are here", node: here, slug: storyMap.hereSlug }
+            : null
         }
-      }}
-      opensSheet={opensSheet}
-      places={places}
-      selectedSlug={selectedSlug}
-    />
+        label={`${storyMap.map.name} map`}
+        map={storyMap.map}
+        marksName="Milestones"
+        onPlaceSelect={(slug) => {
+          const drawn = bySlug.get(slug);
+
+          if (drawn) {
+            onPlaceSelect(drawn.place, drawn.entry);
+          }
+        }}
+        opensSheet={opensSheet}
+        places={places}
+        selectedSlug={selectedSlug}
+        shownSlug={findSlug(stepMilestoneId)}
+      />
+    </div>
   );
 };

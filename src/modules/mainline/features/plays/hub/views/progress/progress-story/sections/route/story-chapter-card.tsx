@@ -16,12 +16,10 @@ import {
  * of side content counts what it shows), with a quiet arrow that folds or opens
  * it, and the whole head as its button. Folded, a bar says how far along
  * it is, with a line for its optional milestones; open, its route of
- * milestones and places. While Story hides what you've recorded (#556),
- * its head counts what is left.
+ * milestones and places.
  */
 export const StoryChapterCard = ({
   children,
-  hidesRecorded,
   name,
   onToggle,
   open,
@@ -29,8 +27,6 @@ export const StoryChapterCard = ({
 }: {
   /* Its route, shown while it's open. */
   children: ReactNode;
-  /* Story's Hide recorded is on: the head counts what is left. */
-  hidesRecorded: boolean;
   name: string;
   onToggle: () => void;
   open: boolean;
@@ -39,15 +35,6 @@ export const StoryChapterCard = ({
   const bodyId = useId();
   const { done, optionalDone, optionalTotal, total } = countStoryChapter(stops);
   const percent = total ? Math.round((done / total) * 100) : 0;
-  const leftStops = stops.filter((stop) => !stop.milestone.isCompleted);
-  /*
-   * Only optional ones left beside a full bar: said so, so the head and the
-   * bar under it agree.
-   */
-  const leftWord =
-    optionalTotal && leftStops.every((stop) => stop.optional)
-      ? "optional left"
-      : "left";
 
   return (
     <Card
@@ -75,11 +62,7 @@ export const StoryChapterCard = ({
               {name}
             </button>
           </h3>
-          {hidesRecorded ? (
-            <span className="text-ink-3 copy-meta">
-              {leftStops.length} {leftWord}
-            </span>
-          ) : total ? (
+          {total ? (
             <span className="text-ink-3 copy-meta">
               {done} of {total}
             </span>
@@ -114,8 +97,7 @@ export const StoryChapterCard = ({
                 {percent}%
               </span>
             </div>
-            {/* Hiding what's recorded, the head says what's left instead. */}
-            {optionalTotal && !hidesRecorded ? (
+            {optionalTotal ? (
               <p className="text-ink-3 copy-meta">
                 {optionalDone} of {optionalTotal} optional recorded
               </p>

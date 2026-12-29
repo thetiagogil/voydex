@@ -27,8 +27,10 @@ import {
 import {
   buildStoryMap,
   getStoryMapAccess,
+  isStoryMapFirst,
   type StoryMapPlaceEntry,
 } from "./data/story-map-model";
+import { getStoryRouteMilestones } from "./data/story-route-model";
 import { getStoryPlacePokemonByForm } from "./data/story-place-pokemon";
 import { buildStoryProgressModel } from "./data/story-progress-model";
 import {
@@ -52,15 +54,17 @@ import {
   storyAccessBackId,
   type StoryPlaceAccess,
 } from "./sections/detail/story-place-detail";
-import {
-  StoryPageHead,
-  StoryViewSwitch,
-} from "./sections/head/story-page-head";
+import { StoryPageHead } from "./sections/head/story-page-head";
 import {
   getStoryMapPlaceId,
   getStoryMapStopId,
   StoryMap,
 } from "./sections/map/story-map";
+import {
+  getStoryMapStepId,
+  StoryMapSteps,
+  StoryMapWalk,
+} from "./sections/map/story-map-steps";
 import { useStoryView } from "./sections/map/use-story-view";
 import { StoryRoadmap } from "./sections/route/story-roadmap";
 import { getStoryRouteStopId } from "./sections/route/story-route-stop";
@@ -114,10 +118,13 @@ const getChapterName = (scope: StoryScope, milestone: StoryMilestone | null) =>
  * bottom sheet below that, with its battles inside. A game with DLC switches
  * scopes in the page head. Where the scope's region has a map (#109), List
  * and Map switch the route for the same journey drawn where it happens, with
- * the same detail beside it. A phone opens on your next objective with the
- * empty places folded away (its options bring them back; one with a battle,
- * a gift or a trade stays). The objective's sheet records it, as the red +
- * does from anywhere.
+ * the same detail beside it. Red, Blue and Yellow open on the map until you
+ * pick a view (#698). Below 1024px the story's steps stand under the map as
+ * cards you swipe, open on your next objective, and the map moves to each.
+ * From 1024px the panel beside the map starts with the steps before and after.
+ * A phone opens on your next objective with the empty places folded away (its
+ * options bring them back; one with a battle, a gift or a trade stays). The
+ * objective's sheet records it, as the red + does from anywhere.
  */
 export const MainlinePlayProgressStory = ({
   data,
@@ -196,7 +203,8 @@ export const MainlinePlayProgressStory = ({
   const isPhone = useIsMobile();
   /* A phone folds the places with nothing to do there until its options show them. */
   const [showsPlaces, setShowsPlaces] = useState(false);
-  const [storedView, setView] = useStoryView();
+  /* The step you picked or swiped to; null stands on the next objective. */
+  const [mapStepId, setMapStepId] = useState<number | null>(null);
   /* Where focus goes once the page has drawn what a tap changed. */
   const pendingFocusId = useRef<string | null>(null);
 
@@ -262,6 +270,7 @@ export const MainlinePlayProgressStory = ({
     () => (activeScope ? buildStoryMap(activeScope, placeSlugs) : null),
     [activeScope, placeSlugs],
   );
+  const [storedView, setView] = useStoryView(isStoryMapFirst(storyMap));
   const view = storyMap ? storedView : "list";
   /*
    * A phone opens on the next objective, once, on arrival, unless Record
@@ -282,35 +291,40 @@ export const MainlinePlayProgressStory = ({
       return;
     }
 
-    const stop = document.getElementById(getStoryRouteStopId(milestoneId));
-    const row = stop?.closest("li");
+    /* A frame on, once the list has rolled up what you've recorded. */
+    window.requestAnimationFrame(() => {
+      const stop = document.getElementById(getStoryRouteStopId(milestoneId));
+      const row = stop?.closest("li");
 
-    if (!row) {
-      return;
-    }
+      if (!row) {
+        return;
+      }
 
-    const before =
-      row.previousElementSibling instanceof HTMLLIElement
-        ? row.previousElementSibling
-        : null;
-    /* What the bars cover is the page's scroll padding (app-base.css). */
-    const page = getComputedStyle(document.documentElement);
-    const target = getStoryArrivalTarget({
-      before: before?.getBoundingClientRect() ?? null,
-      stop: row.getBoundingClientRect(),
-      view: {
-        bottom:
-          window.innerHeight -
-          (Number.parseFloat(page.scrollPaddingBottom) || 0),
-        top: Number.parseFloat(page.scrollPaddingTop) || 0,
-      },
-    });
-
-    if (target) {
-      (target === "before" && before ? before : row).scrollIntoView({
-        block: "start",
+      /* The stop before it, unless it is rolled up with what you've recorded. */
+      const before =
+        row.previousElementSibling instanceof HTMLLIElement &&
+        !row.previousElementSibling.inert
+          ? row.previousElementSibling
+          : null;
+      /* What the bars cover is the page's scroll padding (app-base.css). */
+      const page = getComputedStyle(document.documentElement);
+      const target = getStoryArrivalTarget({
+        before: before?.getBoundingClientRect() ?? null,
+        stop: row.getBoundingClientRect(),
+        view: {
+          bottom:
+            window.innerHeight -
+            (Number.parseFloat(page.scrollPaddingBottom) || 0),
+          top: Number.parseFloat(page.scrollPaddingTop) || 0,
+        },
       });
-    }
+
+      if (target) {
+        (target === "before" && before ? before : row).scrollIntoView({
+          block: "start",
+        });
+      }
+    });
   }, [isPhone, recordMilestoneId]);
 
   if (!activeScope) {
@@ -328,6 +342,17 @@ export const MainlinePlayProgressStory = ({
   /* A milestone's stop or mark, whichever the open view draws. */
   const getStopId = (milestoneId: number) =>
     onMap ? getStoryMapStopId(milestoneId) : getStoryRouteStopId(milestoneId);
+  /*
+   * The story's steps, and the one you are on: the one you picked or swiped
+   * to, else the next objective, else the last. Below 1024px they stand under
+   * the map, and beside it the panel has the ways to the ones before and after.
+   */
+  const mapSteps = onMap ? getStoryRouteMilestones(activeScope) : [];
+  const mapStep =
+    mapSteps.find(({ id }) => id === mapStepId) ??
+    mapSteps.find(({ id }) => id === activeScope.nextMilestone?.id) ??
+    mapSteps.at(-1) ??
+    null;
   const toTarget = (
     picked: StorySelection | null,
   ): StoryDetailTarget | null => {
@@ -392,6 +417,7 @@ export const MainlinePlayProgressStory = ({
   const selectMilestone = (milestone: StoryMilestone) => {
     setActiveScopeId(findScope(milestone.id)?.id ?? activeScope.id);
     setSelection({ id: milestone.id, kind: "milestone" });
+    setMapStepId(milestone.id);
     /* Beside the route the panel shows it; only below 1024px is it a sheet. */
     setIsDetailSheetOpen(usesDetailSheet);
   };
@@ -415,6 +441,7 @@ export const MainlinePlayProgressStory = ({
     endRecordingReward();
     setActiveScopeId(scopeId);
     setSelection(null);
+    setMapStepId(null);
     setIsDetailSheetOpen(false);
   };
 
@@ -422,6 +449,7 @@ export const MainlinePlayProgressStory = ({
   const selectView = (next: "list" | "map") => {
     setView(next);
     setSelection(null);
+    setMapStepId(null);
     setIsDetailSheetOpen(false);
   };
 
@@ -495,15 +523,16 @@ export const MainlinePlayProgressStory = ({
         }
       : null;
   };
-  /* Back onto what opened the sheet: on the map, its mark or place. */
+  /* Back onto what opened the sheet: on the map, its step, mark or place. */
   const getSheetReturn = () => {
     if (!onMap || !storyMap || !sheetTarget) {
       return null;
     }
 
     if (sheetTarget.kind === "milestone") {
-      return document.getElementById(
-        getStoryMapStopId(sheetTarget.milestone.id),
+      return (
+        document.getElementById(getStoryMapStepId(sheetTarget.milestone.id)) ??
+        document.getElementById(getStoryMapStopId(sheetTarget.milestone.id))
       );
     }
 
@@ -524,6 +553,8 @@ export const MainlinePlayProgressStory = ({
     setRowStampOrder(order);
     setWaitingMilestoneIds([...order.keys()].slice(1));
     setFadingMilestoneIds(noFades);
+    /* The steps under the map move on to the next objective. */
+    setMapStepId(null);
   };
 
   /* Shows saved milestones recorded or not, with the reward or the fade. */
@@ -638,7 +669,7 @@ export const MainlinePlayProgressStory = ({
         }
       />
 
-      {/* Below 1024px the head has no room beside Hide recorded, so the stamps take their own line. */}
+      {/* Below 1024px the head has no room beside its switch, so the stamps take their own line. */}
       {activeScope.stamps ? (
         <StoryStampCardSection
           className="lg:hidden"
@@ -647,46 +678,55 @@ export const MainlinePlayProgressStory = ({
         />
       ) : null}
 
-      {/* A phone's head is one button, so its switch takes a line here. */}
-      {isPhone && storyMap ? (
-        <StoryViewSwitch fullWidth onChange={selectView} value={view} />
-      ) : null}
-
       <ListWithPanel
         list={
           onMap ? (
-            <StoryMap
-              here={
-                partner ? (
-                  <PokemonAvatar
-                    className="size-9"
-                    decorative
-                    noTip="covered"
-                    {...getPlayTeamMemberTip(partner)}
-                  />
-                ) : (
-                  <IconDisc tone="band">
-                    <AppIcon icon={appIcons.product.location} />
-                  </IconDisc>
-                )
-              }
-              onMilestoneSelect={selectMilestone}
-              onPlaceSelect={(place, entry) => {
-                openMapPlace(place, entry);
-                setIsDetailSheetOpen(usesDetailSheet);
-              }}
-              opensSheet={usesDetailSheet}
-              scope={activeScope}
-              selectedMilestoneId={
-                shownTarget?.kind === "milestone"
-                  ? shownTarget.milestone.id
-                  : null
-              }
-              selectedPlaceId={
-                shownTarget?.kind === "place" ? shownTarget.place.id : null
-              }
-              storyMap={storyMap}
-            />
+            <div className="grid min-w-0 grid-cols-1 gap-3 [--region-map-height:clamp(14rem,calc(100svh-24.75rem),32rem)] md:[--region-map-height:clamp(24rem,calc(100svh-39rem),60rem)]">
+              <StoryMap
+                here={
+                  partner ? (
+                    <PokemonAvatar
+                      className="size-9"
+                      decorative
+                      noTip="covered"
+                      {...getPlayTeamMemberTip(partner)}
+                    />
+                  ) : (
+                    <IconDisc tone="band">
+                      <AppIcon icon={appIcons.product.location} />
+                    </IconDisc>
+                  )
+                }
+                onMilestoneSelect={selectMilestone}
+                onPlaceSelect={(place, entry) => {
+                  openMapPlace(place, entry);
+                  setIsDetailSheetOpen(usesDetailSheet);
+                }}
+                opensSheet={usesDetailSheet}
+                scope={activeScope}
+                selectedMilestoneId={
+                  shownTarget?.kind === "milestone"
+                    ? shownTarget.milestone.id
+                    : shownTarget
+                      ? null
+                      : (mapStep?.id ?? null)
+                }
+                selectedPlaceId={
+                  shownTarget?.kind === "place" ? shownTarget.place.id : null
+                }
+                stepMilestoneId={usesDetailSheet ? (mapStep?.id ?? null) : null}
+                storyMap={storyMap}
+              />
+              {mapStep && usesDetailSheet ? (
+                <StoryMapSteps
+                  currentId={mapStep.id}
+                  milestones={mapSteps}
+                  nextId={activeScope.nextMilestone?.id ?? null}
+                  onCurrentChange={setMapStepId}
+                  onOpen={selectMilestone}
+                />
+              ) : null}
+            </div>
           ) : (
             <StoryRoadmap
               fadingMilestoneIds={fadingMilestoneIds}
@@ -760,6 +800,19 @@ export const MainlinePlayProgressStory = ({
                 recording.isPending ? recording.pendingMilestoneId : null
               }
               scope={activeScope}
+              steps={
+                mapStep ? (
+                  <StoryMapWalk
+                    current={mapStep}
+                    isOpen={panelTarget?.kind !== "place"}
+                    milestones={mapSteps}
+                    onOpen={(milestone, focusId) => {
+                      pendingFocusId.current = focusId;
+                      selectMilestone(milestone);
+                    }}
+                  />
+                ) : null
+              }
               target={panelTarget}
             />
           )

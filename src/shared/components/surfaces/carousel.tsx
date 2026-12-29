@@ -43,9 +43,13 @@ const densityClassNames = {
   roomy: "gap-4 px-6 sm:gap-6 sm:px-16",
 } as const;
 
-// v3 .hh-arr: a round quiet button floating over the row's ends.
+/*
+ * v3 .hh-arr: a round quiet button floating over the row's ends, centred on
+ * the items. A row with less room above them says how far off its middle
+ * they are (`--carousel-arrow-offset`, set round it).
+ */
 const arrowClassName =
-  "absolute top-[calc(50%+12px)] z-20 -translate-y-1/2 max-sm:hidden";
+  "absolute top-[calc(50%+var(--carousel-arrow-offset,12px))] z-20 -translate-y-1/2 max-sm:hidden";
 
 /*
  * v3's sideways shelf for every row of covers (the game picker, Home's

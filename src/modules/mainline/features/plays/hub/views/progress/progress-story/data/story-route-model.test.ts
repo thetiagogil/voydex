@@ -6,7 +6,13 @@ import type {
   StoryScope,
   StorySection,
 } from "../types";
-import { buildStoryRoute, getStoryStepsForGame } from "./story-route-model";
+import {
+  buildStoryRoute,
+  getStoryRouteMilestones,
+  getStoryRouteRoll,
+  getStoryStepsForGame,
+  isStoryRouteEntryDone,
+} from "./story-route-model";
 
 const milestone = (
   id: number,
@@ -500,5 +506,100 @@ describe("getStoryStepsForGame", () => {
     expect(
       getStoryStepsForGame(shared, 8, gameNotes).map((each) => each.note),
     ).toEqual(["Archie takes his submarine.", "A port town."]);
+  });
+});
+
+describe("getStoryRouteMilestones", () => {
+  it("gives every milestone once, an optional one after the beat that opens it", () => {
+    const milestones = getStoryRouteMilestones(
+      scope([
+        section(1, "main-story", [milestone(1), milestone(2)]),
+        section(2, "side-content", [optional(9, opensAfter(1)), optional(8)]),
+      ]),
+    );
+
+    expect(milestones.map(({ id }) => id)).toEqual([1, 9, 2, 8]);
+  });
+
+  it("keeps the chapters played in any order one after another", () => {
+    const milestones = getStoryRouteMilestones(
+      scope([
+        section(1, "one", [milestone(1), milestone(2)], {
+          playsInAnyOrder: true,
+        }),
+        section(2, "two", [milestone(3)], { playsInAnyOrder: true }),
+      ]),
+    );
+
+    expect(milestones.map(({ id }) => id)).toEqual([1, 2, 3]);
+  });
+});
+
+describe("getStoryRouteRoll", () => {
+  const entriesOf = (milestones: StoryMilestone[]) => {
+    const [block] = buildStoryRoute(
+      scope([section(1, "main-story", milestones)]),
+    );
+
+    return block?.kind === "route"
+      ? block.entries.filter((entry) => entry.kind !== "sign")
+      : [];
+  };
+  const doneKeys = (entries: ReturnType<typeof entriesOf>) =>
+    new Set(entries.filter(isStoryRouteEntryDone).map(({ key }) => key));
+  const recorded = { isCompleted: true };
+
+  it("rolls up the rows behind you, as far as the first one still to do", () => {
+    const entries = entriesOf([
+      milestone(1, recorded),
+      milestone(2, recorded),
+      milestone(3),
+      milestone(4),
+    ]);
+
+    expect(getStoryRouteRoll(entries, doneKeys(entries))).toEqual({
+      rows: 2,
+      stops: 2,
+    });
+  });
+
+  it("stops at one you skipped, so what is left to do never hides", () => {
+    const entries = entriesOf([
+      milestone(1, recorded),
+      optional(9, opensAfter(1)),
+      milestone(2, recorded),
+      milestone(3),
+    ]);
+
+    expect(getStoryRouteRoll(entries, doneKeys(entries))).toEqual({
+      rows: 1,
+      stops: 1,
+    });
+  });
+
+  it("leaves what you record on this visit where it is", () => {
+    const before = entriesOf([milestone(1, recorded), milestone(2)]);
+    const after = entriesOf([milestone(1, recorded), milestone(2, recorded)]);
+
+    expect(
+      getStoryRouteRoll(
+        [...after, ...entriesOf([milestone(3)])],
+        doneKeys(before),
+      ),
+    ).toEqual({
+      rows: 1,
+      stops: 1,
+    });
+  });
+
+  it("rolls nothing up with nothing recorded, or with nothing left", () => {
+    const fresh = entriesOf([milestone(1), milestone(2)]);
+    const finished = entriesOf([
+      milestone(1, recorded),
+      milestone(2, recorded),
+    ]);
+
+    expect(getStoryRouteRoll(fresh, doneKeys(fresh))).toBeNull();
+    expect(getStoryRouteRoll(finished, doneKeys(finished))).toBeNull();
   });
 });

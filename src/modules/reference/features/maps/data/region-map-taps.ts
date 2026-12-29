@@ -132,7 +132,12 @@ export const getRoadTapRoom = (
     halfDown: number;
     halfAcross: number;
   }[] = [];
-  const roads: { slug: string; stretches: Stretch[]; taps: boolean }[] = [];
+  const roads: {
+    slug: string;
+    stretches: Stretch[];
+    tapAt: readonly [number, number] | null;
+    taps: boolean;
+  }[] = [];
 
   for (const [slug, place] of Object.entries(map.places)) {
     if (place.kind === "inside") {
@@ -181,6 +186,7 @@ export const getRoadTapRoom = (
       roads.push({
         slug,
         stretches,
+        tapAt: place.tapAt ? toSheet(map, place.tapAt) : null,
         /* A cave's own road is only drawn: it is no button. */
         taps: place.kind === "route" || place.kind === "tunnel",
       });
@@ -234,6 +240,13 @@ export const getRoadTapRoom = (
 
         if (free >= tapRoom * pixel) {
           return [road.slug, { size: free / pixel, spot: null }];
+        }
+
+        if (road.tapAt) {
+          return [
+            road.slug,
+            { size: tapRoom, spot: boxRound(road.tapAt, spotHalf) },
+          ];
         }
 
         /* Its own spot: the longest piece of it clear of every dot. */

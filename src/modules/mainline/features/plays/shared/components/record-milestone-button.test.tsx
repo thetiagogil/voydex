@@ -45,4 +45,13 @@ describe("RecordMilestoneButton", () => {
       '<span class="max-md:sr-only">Record Choose Starter</span>',
     );
   });
+
+  it("is the red button, and a quiet one where it is not your next step", () => {
+    expect(
+      renderToStaticMarkup(<RecordMilestoneButton label="Record" />),
+    ).toContain('data-variant="default"');
+    expect(
+      renderToStaticMarkup(<RecordMilestoneButton label="Record" quiet />),
+    ).toContain('data-variant="secondary"');
+  });
 });

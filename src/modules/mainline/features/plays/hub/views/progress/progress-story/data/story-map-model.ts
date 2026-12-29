@@ -65,6 +65,14 @@ export const getStoryMapAccess = (storyMap: StoryMap, placeId: number) => {
     : { inner: [], within: holder };
 };
 
+/*
+ * Whether Story opens on this map until you pick a view: on one drawn for
+ * its own generation (the charted look, #690). The maps still to be drawn
+ * again stay behind the Map and List switch.
+ */
+export const isStoryMapFirst = (storyMap: StoryMap | null) =>
+  storyMap?.map.look === "charted";
+
 /* A badge or the League: the moments the map draws at full size. */
 export const isStoryMapTopMilestone = (milestone: StoryMilestone) =>
   milestone.badge !== null || milestone.typeSlug === "champion";

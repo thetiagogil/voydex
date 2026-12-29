@@ -191,4 +191,33 @@ describe("MilestoneMarker", () => {
       render({ state: "done", subject: place, typeSlug: "story" }),
     ).toContain("lucide-ghost");
   });
+
+  it("is a block on a charted map, as its towns are: white ahead, your next one edged blue", () => {
+    const ahead = render({ shape: "block" });
+
+    expect(ahead).toContain("rounded-xs");
+    expect(ahead).toContain("border-map-road");
+    expect(ahead).not.toContain("rounded-full");
+    expect(render({ shape: "block", state: "next" })).toContain("border-calm");
+  });
+
+  it("fills a recorded block with the blue of a town you've been to", () => {
+    const icon = render({ shape: "block", state: "done", typeSlug: "story" });
+    const badge = render({
+      badge: {
+        imageUrl: "https://assets.test/badges/boulder.webp",
+        type: "rock",
+      },
+      shape: "block",
+      state: "done",
+    });
+
+    /* No picture: its icon in white, straight on the blue. */
+    expect(icon).toContain("bg-progress");
+    expect(icon).toContain("text-white");
+    expect(icon).not.toContain("--mf:");
+    /* A badge keeps its own round ground inside the block. */
+    expect(badge).toContain("bg-progress");
+    expect(badge).toContain("boulder.webp");
+  });
 });

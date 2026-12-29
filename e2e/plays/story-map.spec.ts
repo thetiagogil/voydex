@@ -3,11 +3,13 @@ import { expect, test } from "../support/test";
 import { expectAccessible } from "../support/accessibility";
 import { forTheAnswer } from "../support/actions";
 import { startPlay, uniquePlayName } from "../support/plays";
+import { switchStoryView } from "../support/story";
 
 /*
  * Story on its region's map (#109): the same journey as the list, drawn
  * where it happens. These run on a computer and on a phone, where the map
- * opens on where you are and a place opens in a sheet.
+ * opens on where you are and a place opens in a sheet. Red, Blue and Yellow
+ * open on it (#698), the other games once you pick Map.
  */
 test.describe("Story map", () => {
   test("draws a Kanto journey and opens a road @phone", async ({
@@ -23,10 +25,6 @@ test.describe("Story map", () => {
     await page.goto(`/app/plays/play/progress/story?id=${playId}`, {
       waitUntil: "networkidle",
     });
-    await page
-      .getByRole("group", { name: "Story view" })
-      .getByRole("button", { name: "Map" })
-      .click();
 
     const map = page.getByRole("group", { name: "Kanto map" });
     /* The drawing itself, which an open sheet hides from the roles. */
@@ -51,10 +49,150 @@ test.describe("Story map", () => {
     );
     await expect(drawn.locator('[data-picked="kanto-route-1"]')).toHaveCount(1);
     await expectAccessible(page);
+  });
 
-    /* The view you picked is the one Story opens on next time. */
+  test("opens on the map until you pick List, which it keeps @phone", async ({
+    isMobile,
+    page,
+  }) => {
+    const playId = await startPlay(page, {
+      game: "Pokémon Blue, 1996",
+      name: uniquePlayName("First view run"),
+      partner: "Squirtle",
+    });
+
+    await page.goto(`/app/plays/play/progress/story?id=${playId}`, {
+      waitUntil: "networkidle",
+    });
+
+    const map = page.getByRole("group", { name: "Kanto map" });
+
+    /* The next badge waits on its town. */
+    await expect(
+      map.getByRole("button", { name: /^Pewter City.*your next badge/ }),
+    ).toBeVisible(forTheAnswer);
+
+    /* No name runs out of the map. */
+    const drawn = page.locator('[data-slot="region-map"]');
+
+    await drawn.getByRole("button", { name: "Names" }).click();
+    expect(
+      await map.evaluate((frame) => {
+        const { left } = frame.getBoundingClientRect();
+
+        return [...frame.querySelectorAll("[data-map-name]")].flatMap(
+          (name) => {
+            const box = name.getBoundingClientRect();
+            const start = box.left - left + frame.scrollLeft;
+
+            return start < 0 || start + box.width > frame.scrollWidth
+              ? [name.textContent]
+              : [];
+          },
+        );
+      }),
+    ).toEqual([]);
+
+    await switchStoryView(page, "List", isMobile);
+    await expect(map).toHaveCount(0);
     await page.reload({ waitUntil: "networkidle" });
-    await expect(map).toBeVisible(forTheAnswer);
+    await expect(
+      page.locator('[data-slot="chapter-toggle"]').first(),
+    ).toBeVisible(forTheAnswer);
+    await expect(map).toHaveCount(0);
+  });
+
+  test("walks the story's steps in the panel beside the map", async ({
+    page,
+  }) => {
+    const playId = await startPlay(page, {
+      game: "Pokémon Red, 1996",
+      name: uniquePlayName("Map walk run"),
+      partner: "Bulbasaur",
+    });
+
+    await page.goto(`/app/plays/play/progress/story?id=${playId}`, {
+      waitUntil: "networkidle",
+    });
+
+    const panel = page.locator("[data-story-panel]");
+    const before = panel.getByRole("button", { name: /^Step before: / });
+    const after = panel.getByRole("button", { name: /^Step after: / });
+
+    /* It opens on your next objective, the steps round it named. */
+    await expect(panel).toHaveAccessibleName("Receive Pokédex", forTheAnswer);
+    await expect(before).toHaveText(/Choose Starter/);
+    await expect(after).toHaveText(/Boulder Badge/);
+    await expectAccessible(page);
+
+    /* A step on keeps focus on the same way, so it can be pressed again. */
+    await after.click();
+    await expect(panel).toHaveAccessibleName("Boulder Badge");
+    await expect(after).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(panel).toHaveAccessibleName("Choose Fossil");
+
+    /* From a place there is one way: back to the step you were on. */
+    await page
+      .getByRole("group", { name: "Kanto map" })
+      .getByRole("button", { name: /^Viridian City/ })
+      .click();
+    await expect(after).toHaveCount(0);
+    await panel.getByRole("button", { name: "Back to Choose Fossil" }).click();
+    await expect(panel).toHaveAccessibleName("Choose Fossil");
+
+    /* At the first step focus goes to the only way left. */
+    await before.click();
+    await before.click();
+    await before.click();
+    await expect(before).toHaveCount(0);
+    await expect(after).toBeFocused();
+  });
+
+  test("walks the story's steps under the map on a phone @phone", async ({
+    isMobile,
+    page,
+  }) => {
+    test.skip(!isMobile, "Beside the map the panel says what comes next.");
+    const playId = await startPlay(page, {
+      game: "Pokémon Red, 1996",
+      name: uniquePlayName("Map steps run"),
+      partner: "Bulbasaur",
+    });
+
+    await page.goto(`/app/plays/play/progress/story?id=${playId}`, {
+      waitUntil: "networkidle",
+    });
+
+    const steps = page.getByRole("list", { name: "Story steps" });
+    const current = steps.locator('[aria-current="step"]');
+    const drawn = page.locator('[data-slot="region-map"]');
+
+    /* Your next objective stands under the map, on the first screen. */
+    await expect(current).toContainText("Next objective", forTheAnswer);
+    await expect(current).toContainText("Receive Pokédex");
+    await expect(current).toBeInViewport({ ratio: 1 });
+
+    /* A choice is one of the steps, and the map moves to where it happens. */
+    await steps
+      .getByRole("button", { name: /^Choose Fossil/ })
+      .evaluate((card) =>
+        card.scrollIntoView({ block: "nearest", inline: "center" }),
+      );
+    await expect(current).toContainText("Choose Fossil");
+    await expect(
+      drawn.locator('[data-map-place="kanto-mt-moon"]'),
+    ).toBeInViewport();
+    await expectAccessible(page);
+
+    /* Its card opens it, and closing it comes back to the card. */
+    await current.click();
+    const sheet = page.getByRole("dialog", { name: "Choose Fossil" });
+
+    await expect(sheet).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(sheet).toBeHidden();
+    await expect(current).toBeFocused();
   });
 
   test("shows towns as pictures, and a badge on its town once Milestones is on", async ({
@@ -69,10 +207,6 @@ test.describe("Story map", () => {
     await page.goto(`/app/plays/play/progress/story?id=${playId}`, {
       waitUntil: "networkidle",
     });
-    await page
-      .getByRole("group", { name: "Story view" })
-      .getByRole("button", { name: "Map" })
-      .click();
 
     const map = page.getByRole("group", { name: "Kanto map" });
     const drawn = page.locator('[data-slot="region-map"]');
@@ -110,10 +244,6 @@ test.describe("Story map", () => {
     await page.goto(`/app/plays/play/progress/story?id=${playId}`, {
       waitUntil: "networkidle",
     });
-    await page
-      .getByRole("group", { name: "Story view" })
-      .getByRole("button", { name: "Map" })
-      .click();
 
     const map = page.getByRole("group", { name: "Kanto map" });
     const drawn = page.locator('[data-slot="region-map"]');
@@ -169,10 +299,7 @@ test.describe("Story map", () => {
     await page.goto(`/app/plays/play/progress/story?id=${playId}`, {
       waitUntil: "networkidle",
     });
-    await page
-      .getByRole("group", { name: "Story view" })
-      .getByRole("button", { name: "Map" })
-      .click();
+    await switchStoryView(page, "Map", isMobile);
 
     const drawn = page.locator('[data-slot="region-map"]');
     const map = page.getByRole("group", { name: "Johto map", exact: true });
