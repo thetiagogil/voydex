@@ -908,11 +908,13 @@ text-select-ink` (a mode switch or scope picker takes `bg-calm`); tips that expl
   with no outline round it (an accent outline reads as an error), and a
   folded one shows a thin `Progress` bar with its percent, the same count
   as its head, and a line for its optional milestones. The head only
-  folds. The rows behind you when you came are rolled up above the list
-  (`StoryRoute`'s `roll`): the last of them shows under a fade (the
-  `roll-fade` mask, never a colour), and quiet words with the fold's arrow
-  (`TextLink` `arrow`, "9 recorded", never a pill) unroll them down from under it and roll them
-  back, the page staying where it is. A stop is its `MilestoneMarker`
+  folds. The rows behind you when you came are rolled up into one stop at the
+  head of the line (`StoryRoute`'s `roll`): the last three markers stacked
+  on the line, "9 recorded" with a small arrow, and from where to where
+  under it. Pressing it unrolls them down from under it (cut by the
+  `roll-fade` mask) and rolls them back, the page staying where it is, and
+  the line runs on from it unbroken. It is a stop on the line, never a
+  second fold under the chapter's head. A stop is its `MilestoneMarker`
   (`lg`) with its name and one quiet line beside it (its place, then where
   it stands); a recorded one is a row of its own, loud where you remember:
   flat, in a soft tint of its badge's type with a thin line a step deeper,

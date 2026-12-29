@@ -9,6 +9,7 @@ import type { StampOrder } from "@/modules/mainline/features/plays/shared/data/p
 import type { PlayMilestoneState } from "@/modules/mainline/features/plays/shared/data/play-milestones";
 import { getPokemonTypeCssVariables } from "@/modules/reference/features/pokemon/components/pokemon-type-styles";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { cn } from "@/shared/utils/cn";
 
 import {
   findStopChapterKey,
@@ -321,10 +322,40 @@ export const StoryRoadmap = ({
         showPlaces || entry.kind === "stop" || hasSomethingThere(entry),
     );
     const rolled = getStoryRouteRoll(entries, arrival.doneKeys);
+    const rolledStops = rolled
+      ? entries
+          .slice(0, rolled.rows)
+          .flatMap((entry) => (entry.kind === "stop" ? [entry.milestone] : []))
+      : [];
     const roll: StoryRouteRoll | null = rolled
       ? {
           count: rolled.rows,
+          detail:
+            rolledStops.length > 1
+              ? `${rolledStops[0].name} to ${rolledStops.at(-1)?.name}`
+              : rolledStops[0].name,
           label: `${rolled.stops} recorded`,
+          /* The last three, the newest in front and the two before it peeking out behind. */
+          marker: rolledStops
+            .slice(-3)
+            .reverse()
+            .map((milestone, index) => (
+              <span
+                key={milestone.id}
+                style={{ zIndex: 3 - index }}
+                className={cn("relative", index > 0 && "-ml-9")}
+              >
+                <MilestoneMarker
+                  badge={milestone.badge}
+                  ahead="art"
+                  sequence={milestone.sequence}
+                  size="lg"
+                  state="done"
+                  subject={milestone.subject}
+                  typeSlug={milestone.typeSlug}
+                />
+              </span>
+            )),
           onOpenChange: (open) =>
             setUnrolled((current) => {
               const next = new Set(current);

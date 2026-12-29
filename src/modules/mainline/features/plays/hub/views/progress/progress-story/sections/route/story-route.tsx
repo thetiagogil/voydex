@@ -9,30 +9,46 @@ import {
 } from "react";
 
 import { tourTarget } from "@/config/tour";
-import { TextLink } from "@/shared/components/actions/text-link";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { cn } from "@/shared/utils/cn";
 
 /* A stop's centre on the line. */
 type Point = { x: number; y: number };
 
-/* How much of the last rolled-up stop shows under the fade, in pixels. */
-const ROLL_PEEK = 30;
 /* How long the roll takes, so it stops clipping once it is open. */
 const ROLL_MS = 300;
 
 /*
- * The stops behind you, rolled up above the list so it opens on what comes
- * next: the last of them shows under a fade, and the button over it unrolls
- * them down from there, as a scroll opens, and rolls them back.
+ * The stops behind you, rolled up into one stop at the head of the line so
+ * the list opens on what comes next: the last of them stacked on the line,
+ * how many they are and from where to where. Pressing it unrolls them down
+ * from under it, as a scroll opens, and rolls them back.
  */
 export type StoryRouteRoll = {
   /* How many of the first stops are rolled up. */
   count: number;
-  /* What the button says: "6 recorded". */
+  /* From where to where: "Choose Starter to Thunder Badge". */
+  detail: string;
+  /* What the stop says: "6 recorded". */
   label: string;
+  /* The last of them, stacked: the newest in front, on the line. */
+  marker: ReactNode;
   onOpenChange: (open: boolean) => void;
   open: boolean;
 };
+
+/* One stretch of the line, drawn as the stops either side of it stand. */
+const stretchLook = (travelled: boolean, quiet: boolean) => ({
+  className: travelled
+    ? "stroke-progress"
+    : quiet
+      ? "stroke-mute"
+      : "stroke-dash",
+  fill: "none",
+  strokeDasharray: quiet ? "0.5 9" : travelled ? undefined : "5 11",
+  strokeLinecap: "round" as const,
+  strokeWidth: 4,
+});
 
 /*
  * A Story route (#108, #199): its stops in order down one line, each beside
@@ -94,9 +110,7 @@ export const StoryRoute = <TItem,>({
         ? list.querySelector<HTMLElement>(`[data-route-stop="${rollCount}"]`)
         : null;
 
-      setRollShift(
-        firstShown ? Math.max(firstShown.offsetTop - ROLL_PEEK, 0) : 0,
-      );
+      setRollShift(firstShown?.offsetTop ?? 0);
 
       setPoints(
         [...list.querySelectorAll<HTMLElement>("[data-route-stop]")]
@@ -143,29 +157,24 @@ export const StoryRoute = <TItem,>({
           {/* Points from before a chapter folded or opened wait for the next measure. */}
           {points.slice(1, items.length).map((to, index) => {
             const from = points[index];
-            const travelled = isTravelled(items[index], items[index + 1]);
-            const quiet = isQuiet(items[index]) || isQuiet(items[index + 1]);
-
             return (
               <path
                 key={`${getKey(items[index])}-line`}
                 d={`M ${from.x} ${from.y} L ${to.x} ${to.y}`}
-                fill="none"
-                strokeLinecap="round"
-                strokeWidth={4}
-                strokeDasharray={
-                  quiet ? "0.5 9" : travelled ? undefined : "5 11"
-                }
-                className={
-                  travelled
-                    ? "stroke-progress"
-                    : quiet
-                      ? "stroke-mute"
-                      : "stroke-dash"
-                }
+                {...stretchLook(
+                  isTravelled(items[index], items[index + 1]),
+                  isQuiet(items[index]) || isQuiet(items[index + 1]),
+                )}
               />
             );
           })}
+          {/* Unrolled, the line comes down from the stop that held them. */}
+          {rollCount && !isRolledUp && points[0] ? (
+            <path
+              d={`M ${points[0].x} 0 L ${points[0].x} ${points[0].y}`}
+              {...stretchLook(true, false)}
+            />
+          ) : null}
         </svg>
       ) : null}
       {items.map((item, index) => (
@@ -189,36 +198,66 @@ export const StoryRoute = <TItem,>({
     return list;
   }
 
+  /* The stretch under the stop: to the next one rolled up, to the first of them unrolled. */
+  const stub = isRolledUp
+    ? stretchLook(
+        isTravelled(items[rollCount - 1], items[rollCount]),
+        isQuiet(items[rollCount - 1]) || isQuiet(items[rollCount]),
+      )
+    : stretchLook(true, false);
+
   return (
     <div className="grid">
-      <TextLink
-        tone="quiet"
-        /* On a line of its own: 36px tall, a full target for a pointer. */
-        standalone
-        arrow={roll.open ? "up" : "down"}
+      <button
+        type="button"
         data-route-roll
         {...tourTarget("story-recorded")}
-        /* Over the list, so the reach of its tap on a phone is not under it. */
-        className="z-10 justify-self-center"
         aria-expanded={roll.open}
         aria-controls={listId}
         onClick={() => {
           setIsRolling(true);
           roll.onOpenChange(!roll.open);
         }}
+        /* Over the list, so the reach of its tap on a phone is not under it. */
+        className="focus-ring group relative z-10 flex w-full items-center gap-3 rounded-lg py-1.5 pr-2 pl-1.5 text-left"
       >
-        {roll.label}
-      </TextLink>
+        {/* Its line starts at the marker's centre, where a stop's does, and runs off its foot into the list. */}
+        <svg
+          aria-hidden
+          className="pointer-events-none absolute top-1/2 bottom-0 left-8.5 w-0 overflow-visible"
+        >
+          <line x1="0" y1="0" x2="0" y2="100%" {...stub} />
+        </svg>
+        {/* A light hover, as a stop's: the stack grows a little. */}
+        <span className="relative flex h-14 shrink-0 items-center transition-[scale] duration-150 group-hover:scale-105">
+          {roll.marker}
+        </span>
+        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+          <span className="copy-strong text-ink inline-flex items-center gap-1 leading-tight">
+            {roll.label}
+            <AppIcon
+              icon={appIcons.actions.expand}
+              size="sm"
+              className={cn(
+                "text-ink-3 transition-transform duration-200",
+                roll.open && "rotate-180",
+              )}
+            />
+          </span>
+          <span className="text-ink-3 copy-meta truncate leading-tight">
+            {roll.detail}
+          </span>
+        </span>
+      </button>
       {/*
        * A grid, so the list's pull up stays inside it. Rolled up or rolling,
-       * its top fades or cuts (`roll-fade`), with room at the sides and foot
-       * for a row's focus ring. Open, nothing cuts.
+       * its top cuts under the stop (`roll-fade`), with room at the sides and
+       * foot for a row's focus ring. Open, nothing cuts.
        */}
       <div
         className={cn(
           "grid",
           (isRolledUp || isRolling) && "roll-fade -mx-3 -mb-3 px-3 pb-3",
-          isRolledUp && "[--roll-fade:2.25rem]",
         )}
       >
         {list}

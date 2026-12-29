@@ -45,9 +45,9 @@ a place coming back as often as the story returns to it, and side content
 where the walkthrough meets it. Each chapter is its own card that folds; only
 the one you're in starts open, and a folded one shows how far along it is as
 a bar, with a line for its optional milestones. The list opens on what
-comes next: the rows that were behind you when you came are rolled up above
-it, the last of them showing under a fade, and quiet words over them
-("9 recorded", with an arrow) unroll them down from there and roll them
+comes next: the rows that were behind you when you came are rolled up into
+one stop at the head of the line ("9 recorded", from the first of them to
+the last), and pressing it unrolls them down from there and rolls them
 back. The roll stops at the first row still to do, so a milestone you
 skipped never hides, what you record on this visit stays where it is, a
 stop opened from a stamp unrolls the rows it is under, and a chapter with

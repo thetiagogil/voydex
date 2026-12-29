@@ -125,9 +125,12 @@ const render = (
     />,
   );
 
+/* The list's rows: what comes before the first is its head and the rolled-up stop. */
+const rowsOf = (markup: string) => markup.split("<li ").slice(1);
+
 /* The markup of one stop, by the milestone's name. */
 const stop = (markup: string, name: string) =>
-  markup.split("<li").find((part) => part.includes(name)) ?? "";
+  rowsOf(markup).find((part) => part.includes(name)) ?? "";
 
 describe("StoryRoadmap cascade", () => {
   it("shows a stop still waiting its turn as it was", () => {
@@ -181,15 +184,17 @@ describe("StoryRoadmap", () => {
 describe("StoryRoadmap with stops behind you", () => {
   it("rolls up what was recorded when you came, so the list opens on what is next", () => {
     const markup = render([], null, { stamped: [], storyScope: further });
-    const rows = markup.split("<li").slice(1);
+    const rows = rowsOf(markup);
 
+    /* One stop at the head of the line: how many, and from where to where. */
     expect(markup).toContain("data-route-roll");
     expect(markup).toContain("3 recorded");
+    expect(markup).toContain("Boulder Badge to ");
     expect(markup).toMatch(
       /aria-expanded="false"[^>]*data-route-roll|data-route-roll[^>]*aria-expanded="false"/,
     );
     /* Rolled up, the keyboard skips them. The next one is there to press. */
-    expect(rows.map((row) => /^[^>]*\sinert=""/.test(row))).toEqual([
+    expect(rows.map((row) => /^[^>]*inert=""/.test(row))).toEqual([
       true,
       true,
       true,
