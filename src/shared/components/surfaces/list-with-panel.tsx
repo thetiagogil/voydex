@@ -16,6 +16,9 @@ const listWidths = {
   half: "lg:grid-cols-[calc(50%-0.5rem)_minmax(0,1fr)]",
   /* A map: it takes the room, beside a panel of a fixed width. */
   map: "lg:grid-cols-[minmax(0,1fr)_22rem] xl:grid-cols-[minmax(0,1fr)_26rem]",
+  /* The same two widths the other way round: a list beside a map in the panel's place. */
+  mapPanel:
+    "lg:grid-cols-[22rem_minmax(0,1fr)] xl:grid-cols-[26rem_minmax(0,1fr)]",
   /* A route of rows: a fixed width, the panel takes the rest. */
   route:
     "lg:grid-cols-[26rem_minmax(0,1fr)] xl:grid-cols-[30rem_minmax(0,1fr)]",
@@ -31,6 +34,12 @@ type ListWithPanelProps = {
   list: ReactNode;
   listWidth: keyof typeof listWidths;
   /*
+   * What the picked item shows in the list's place, from 1024px, where the
+   * panel holds something else (a map). The list keeps its room and its
+   * place in the scroll under it, so closing it finds the list as it was.
+   */
+  over?: ReactNode;
+  /*
    * What the list's picked item shows, from 1024px (a sheet below that);
    * null for the list alone.
    */
@@ -43,14 +52,19 @@ type ListWithPanelProps = {
  * stands beside the list, its top level with the list's first card, and
  * follows the scroll (`sticky-panel` with `useStickyPanel`). Below that
  * the panel is hidden and the page opens the picked item in a sheet.
+ * With `over`, the picked item stands where the list was and follows the
+ * scroll as the panel does, and the list waits under it, out of sight and
+ * out of reach.
  */
 export const ListWithPanel = ({
   head,
   list,
   listWidth,
+  over = null,
   panel,
 }: ListWithPanelProps) => {
   const [panelStyle, bindPanel] = useStickyPanel<HTMLDivElement>();
+  const [overStyle, bindOver] = useStickyPanel<HTMLDivElement>();
 
   return (
     <div
@@ -70,10 +84,28 @@ export const ListWithPanel = ({
       ) : null}
       <div
         data-slot="list-with-panel-list"
-        className="grid min-w-0 content-start gap-6 lg:col-start-1"
+        inert={Boolean(over)}
+        className={cn(
+          "grid min-w-0 content-start gap-6 lg:col-start-1",
+          head ? "lg:row-start-2" : "lg:row-start-1",
+          over && "invisible",
+        )}
       >
         {list}
       </div>
+      {over ? (
+        <div
+          ref={bindOver}
+          data-slot="list-with-panel-over"
+          style={overStyle}
+          className={cn(
+            "sticky-panel min-w-0 lg:col-start-1",
+            head ? "lg:row-start-2" : "lg:row-start-1",
+          )}
+        >
+          {over}
+        </div>
+      ) : null}
       {panel ? (
         <div
           ref={bindPanel}

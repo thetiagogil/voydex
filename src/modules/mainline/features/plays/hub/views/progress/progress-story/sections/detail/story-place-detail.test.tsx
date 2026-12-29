@@ -51,6 +51,65 @@ describe("StoryPlaceDetail", () => {
   });
 });
 
+/* Route 1 opened from the map showed its second visit alone, as if it were the place. */
+describe("a place the story comes to more than once, opened from the map", () => {
+  const html = renderToStaticMarkup(
+    <StoryPlaceDetail
+      battles={[]}
+      compact
+      note="North again."
+      onBattleSelect={() => {}}
+      place={{ id: 2, name: "Route 1" }}
+      pokemon={[]}
+      visits={[
+        { key: "place-3", note: "The first route out.", state: "passed" },
+        { key: "place-5", note: "Back south.", state: "next" },
+        { key: "place-8", note: null, state: "later" },
+      ]}
+    />,
+  );
+
+  it("lists every visit in order, numbered", () => {
+    expect(html).toContain("Visits");
+    expect(html.indexOf("The first route out.")).toBeLessThan(
+      html.indexOf("Back south."),
+    );
+    expect(html.indexOf("Back south.")).toBeLessThan(
+      html.indexOf("Passing through."),
+    );
+    expect(html.match(/data-slot="step-number"/g)).toHaveLength(3);
+    /* Not the one visit's note on its own. */
+    expect(html).not.toContain("North again.");
+  });
+
+  it("marks the next visit, and says which are behind you", () => {
+    const [, next] =
+      html.match(/<li aria-current="step"[^>]*>(.*?)<\/li>/) ?? [];
+
+    expect(html.match(/aria-current="step"/g)).toHaveLength(1);
+    expect(next).toContain("Next");
+    expect(next).toContain("Back south.");
+    expect(html).toContain("Visit 1, passed:");
+    expect(html).not.toContain("Visit 2, passed:");
+  });
+
+  it("keeps the one note for a place opened from the list", () => {
+    const one = renderToStaticMarkup(
+      <StoryPlaceDetail
+        battles={[]}
+        compact
+        note="North again."
+        onBattleSelect={() => {}}
+        place={{ id: 2, name: "Route 1" }}
+        pokemon={[]}
+      />,
+    );
+
+    expect(one).toContain("North again.");
+    expect(one).not.toContain("Visits");
+  });
+});
+
 describe("StoryAccessBack", () => {
   it("names the place it goes back to", () => {
     const html = renderToStaticMarkup(

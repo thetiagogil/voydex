@@ -34,11 +34,11 @@ type MilestoneMarkerProps = {
    */
   popIn?: boolean;
   /*
-   * `block` on a map: a square with round corners, as a town's block is,
+   * `disc` on a map: round, as a badge is, and as bold as a town's block:
    * solid blue once it's recorded as a town you've passed is, white with a
-   * grey edge until then.
+   * grey edge until then. `ring` everywhere else.
    */
-  shape?: "block" | "round";
+  shape?: "disc" | "ring";
   /* `lg` on Story's route (58px); `md` 30px (34px from `sm`); `sm` in short lists (28px). */
   size?: "lg" | "md" | "sm";
   state: PlayMilestoneState;
@@ -51,11 +51,11 @@ type MilestoneMarkerProps = {
   typeSlug: string | null;
 };
 
-/* A block is as big as the ring it stands for, its corners a town's. */
-const blockSizeClassNames = {
-  lg: "size-14.5 rounded-sm",
-  md: "size-7.5 rounded-xs sm:size-8.5",
-  sm: "size-7 rounded-xs",
+/* A disc is as big as the ring it stands for. */
+const discSizeClassNames = {
+  lg: "size-14.5 rounded-full",
+  md: "size-7.5 rounded-full sm:size-8.5",
+  sm: "size-7 rounded-full",
 };
 
 const ringSizeClassNames = {
@@ -81,16 +81,16 @@ export const MilestoneMarker = ({
   className,
   popIn = false,
   sequence,
-  shape = "round",
+  shape = "ring",
   size = "md",
   state,
   subject = null,
   typeSlug,
 }: MilestoneMarkerProps) => {
   const icon = getMilestoneIcon(typeSlug ?? "");
-  const block = shape === "block";
+  const disc = shape === "disc";
 
-  if (state === "done" && block) {
+  if (state === "done" && disc) {
     const content = getMilestoneMedallion({
       badge,
       icon,
@@ -103,14 +103,14 @@ export const MilestoneMarker = ({
         aria-hidden
         className={cn(
           "bg-progress border-surface grid shrink-0 place-items-center border-2 text-white",
-          blockSizeClassNames[size],
+          discSizeClassNames[size],
           popIn && "animate-stamp-slap",
           className,
         )}
       >
         {/*
          * A picture keeps its own round ground with the blue showing round
-         * it, and no ring of its own: the block frames it. An icon is white
+         * it, and no ring of its own: the disc frames it. An icon is white
          * on the blue.
          */}
         {content.kind === "calm" ? (
@@ -159,17 +159,17 @@ export const MilestoneMarker = ({
       aria-hidden
       className={cn(
         "grid shrink-0 place-items-center font-extrabold tabular-nums",
-        block
-          ? cn("border-2", blockSizeClassNames[size])
+        disc
+          ? cn("border-2", discSizeClassNames[size])
           : cn("rounded-full", ringSizeClassNames[size]),
         state === "next"
           ? cn(
               "bg-surface text-calm-ink",
-              block ? "border-calm" : "inset-ring-calm inset-ring-2",
+              disc ? "border-calm" : "inset-ring-calm inset-ring-2",
             )
           : cn(
               "bg-surface text-ink-3",
-              block ? "border-map-road" : "inset-ring-line inset-ring",
+              disc ? "border-map-road" : "inset-ring-line inset-ring",
             ),
         popIn && "animate-marker-in",
         className,

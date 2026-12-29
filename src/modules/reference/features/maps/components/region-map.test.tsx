@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
-import { joinMapDrawings } from "../data/region-map-drawing";
+import { getMapRoads, joinMapDrawings } from "../data/region-map-drawing";
 import type { RegionMap as RegionMapData } from "../types";
 import { RegionMap, type RegionMapPlaceView } from "./region-map";
 
@@ -132,6 +132,18 @@ describe("RegionMap", () => {
     expect(markup).toContain('data-picked="route-2"');
     expect(markup).toContain('data-map-tag="route-2"');
     expect(markup).not.toContain('data-map-tag="route-1"');
+  });
+
+  it("marks a name that stands over its road, to move it clear of the map's buttons", () => {
+    const tag = (slug: string) =>
+      render({ selectedSlug: slug }).match(
+        new RegExp(`<span[^>]*data-map-tag="${slug}"[^>]*>`),
+      )?.[0];
+
+    /* Route 1 runs across, Route 2 down, with its name beside it. */
+    expect(tag("route-1")).toContain('data-map-tag-over=""');
+    expect(tag("route-1")).toContain("data-under:translate-y-2.5");
+    expect(tag("route-2")).not.toContain("data-map-tag-over");
   });
 
   it("lights a Pokémon's places and names the lit roads", () => {
@@ -363,19 +375,53 @@ describe("RegionMap", () => {
       expect(markup.match(/data-map-road-end="open"/g)).toHaveLength(1);
     });
 
-    it("gives the open road's ends soft corners, not round or cut ones", () => {
+    it("draws a charted map's open road as the road itself in red, with nothing round it", () => {
       const getPicked = (drawing: RegionMapData) =>
         render({ map: drawing, selectedSlug: "route-2" }, shown).match(
-          /<g data-picked="route-2".*?<\/g><\/g>/,
+          /<g data-picked="route-2".*?<\/svg>/,
         )?.[0];
+      const road = getMapRoads(charted).find(({ slug }) => slug === "route-2");
 
       expect(getPicked(map)).toContain('stroke-linecap="round"');
-      expect(getPicked(map)).not.toContain('data-road-end="soft"');
-      /* Its glow, its white edge and its red, at both ends. */
-      expect(getPicked(charted)?.match(/data-road-end="soft"/g)).toHaveLength(
-        6,
-      );
+      expect(getPicked(map)).toContain('opacity="0.18"');
+      /* Square ends, flush with what it meets: the same path as the road under it. */
       expect(getPicked(charted)).not.toContain('stroke-linecap="round"');
+      expect(getPicked(charted)).toContain(
+        `<path d="${road?.path}" class="stroke-action fill-none"`,
+      );
+      /* No glow and no white edge of its own. */
+      expect(getPicked(charted)).not.toContain("opacity=");
+      expect(getPicked(charted)).not.toContain("stroke-surface");
+    });
+
+    /* Route 9 into Route 10 showed a hairline where the two roads touched. */
+    it("draws a charted map's roads as one shape, so no line shows where two touch", () => {
+      const markup = render({ map: charted }, shown);
+      const solid = getMapRoads(charted).filter((road) => !road.dots);
+      const [, grey] =
+        markup.match(/<path data-map-roads="" d="([^"]*)"/) ?? [];
+
+      expect(solid.length).toBeGreaterThan(1);
+      expect(grey).toBe(solid.map((road) => road.path).join(""));
+      expect(markup).toContain(
+        `<path d="${solid.map((road) => road.bedPath).join("")}" class="stroke-surface fill-none"`,
+      );
+      expect(markup.match(/class="stroke-map-road fill-none"/g)).toHaveLength(
+        1,
+      );
+    });
+
+    /* The open road was a little wider than the grey one it met, so the two looked out of line. */
+    it("keeps a charted road one width, grey, walked or open", () => {
+      const markup = render({ map: charted, selectedSlug: "route-2" }, shown);
+      const widths = [
+        ...markup.matchAll(
+          /class="stroke-(?:map-road|progress|action) fill-none" stroke-width="([^"]*)"/g,
+        ),
+      ].map(([, width]) => width);
+
+      expect(widths.length).toBeGreaterThanOrEqual(3);
+      expect(new Set(widths).size).toBe(1);
     });
 
     it("stands you in the town you are in, in its picture's place", () => {
@@ -432,6 +478,38 @@ describe("RegionMap", () => {
       expect(markup).toMatch(/your next badge/);
       expect(withMarks).not.toContain("data-map-corner");
       expect(withMarks).not.toMatch(/your next badge/);
+    });
+
+    it("stands a charted map's marks on the map itself, with no white tray", () => {
+      const tray =
+        /class="[^"]*\bbubble\b[^"]*"><button[^>]*aria-label="First Badge, recorded"/;
+
+      expect(render({ map: charted })).toContain(
+        'aria-label="First Badge, recorded"',
+      );
+      expect(render({ map: charted })).not.toMatch(tray);
+      expect(render()).toMatch(tray);
+    });
+
+    it("joins a place's marks in one capsule, grey ahead and blue once you've been there", () => {
+      const mark = (key: string) => ({
+        key,
+        label: key,
+        node: <i>{key}</i>,
+        onSelect: () => {},
+        selected: false,
+      });
+      const group = (marks: string[], walked: boolean) =>
+        render({ map: charted }, [
+          { marks: marks.map(mark), name: "Far City", slug: "city", walked },
+        ]).match(/<span data-map-marks="city" class="([^"]*)"/)?.[1];
+
+      expect(group(["gym", "tower"], false)).toContain("bg-map-road");
+      expect(group(["gym", "tower"], true)).toContain("bg-progress");
+      expect(group(["gym", "tower"], true)).toContain("rounded-full");
+      /* One mark stands alone: nothing to join. */
+      expect(group(["gym"], true)).not.toContain("bg-progress");
+      expect(group(["gym"], false)).not.toContain("bg-map-road");
     });
 
     it("opens a cave without its way there, and joins one's two mouths", () => {

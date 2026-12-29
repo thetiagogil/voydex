@@ -93,6 +93,18 @@ test.describe("Story map", () => {
       }),
     ).toEqual([]);
 
+    /* On a computer the list stands beside it, so there is nothing to pick (#702). */
+    if (!isMobile) {
+      await expect(
+        page.locator('[data-slot="chapter-toggle"]').first(),
+      ).toBeVisible();
+      await expect(page.getByRole("group", { name: "Story view" })).toHaveCount(
+        0,
+      );
+
+      return;
+    }
+
     await switchStoryView(page, "List", isMobile);
     await expect(map).toHaveCount(0);
     await page.reload({ waitUntil: "networkidle" });
@@ -102,18 +114,20 @@ test.describe("Story map", () => {
     await expect(map).toHaveCount(0);
   });
 
+  /* A map still behind the switch: Red, Blue and Yellow have the list there (#702). */
   test("walks the story's steps in the panel beside the map", async ({
     page,
   }) => {
     const playId = await startPlay(page, {
-      game: "Pokémon Red, 1996",
+      game: "Pokémon Gold, 1999",
       name: uniquePlayName("Map walk run"),
-      partner: "Bulbasaur",
+      partner: "Totodile",
     });
 
     await page.goto(`/app/plays/play/progress/story?id=${playId}`, {
       waitUntil: "networkidle",
     });
+    await switchStoryView(page, "Map", false);
 
     const panel = page.locator("[data-story-panel]");
     const before = panel.getByRole("button", { name: /^Step before: / });
@@ -121,32 +135,32 @@ test.describe("Story map", () => {
 
     /* It opens on your next objective, the steps round it named. */
     await expect(panel).toHaveAccessibleName("Receive Pokédex", forTheAnswer);
-    await expect(before).toHaveText(/Choose Starter/);
-    await expect(after).toHaveText(/Boulder Badge/);
+    await expect(before).toHaveAccessibleName(/Choose Starter/);
+    await expect(after).toHaveAccessibleName(/Zephyr Badge/);
     await expectAccessible(page);
 
     /* Recorded, it stays in the panel, and the ways still go from it. */
     await panel.getByRole("button", { name: "Record Receive Pokédex" }).click();
     await expect(panel.getByText(/^Recorded /)).toBeVisible(forTheAnswer);
     await expect(panel).toHaveAccessibleName("Receive Pokédex");
-    await expect(before).toHaveText(/Choose Starter/);
-    await expect(after).toHaveText(/Boulder Badge/);
+    await expect(before).toHaveAccessibleName(/Choose Starter/);
+    await expect(after).toHaveAccessibleName(/Zephyr Badge/);
 
     /* A step on keeps focus on the same way, so it can be pressed again. */
     await after.click();
-    await expect(panel).toHaveAccessibleName("Boulder Badge");
+    await expect(panel).toHaveAccessibleName("Zephyr Badge");
     await expect(after).toBeFocused();
     await page.keyboard.press("Enter");
-    await expect(panel).toHaveAccessibleName("Choose Fossil");
+    await expect(panel).toHaveAccessibleName("Slowpoke Well");
 
     /* From a place there is one way: back to the step you were on. */
     await page
-      .getByRole("group", { name: "Kanto map" })
-      .getByRole("button", { name: /^Viridian City/ })
+      .getByRole("group", { name: "Johto map", exact: true })
+      .getByRole("button", { name: /^Cherrygrove City/ })
       .click();
     await expect(after).toHaveCount(0);
-    await panel.getByRole("button", { name: "Back to Choose Fossil" }).click();
-    await expect(panel).toHaveAccessibleName("Choose Fossil");
+    await panel.getByRole("button", { name: "Back to Slowpoke Well" }).click();
+    await expect(panel).toHaveAccessibleName("Slowpoke Well");
 
     /* At the first step focus goes to the only way left. */
     await before.click();

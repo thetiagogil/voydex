@@ -192,23 +192,26 @@ describe("MilestoneMarker", () => {
     ).toContain("lucide-ghost");
   });
 
-  it("is a block on a charted map, as its towns are: white ahead, your next one edged blue", () => {
-    const ahead = render({ shape: "block" });
+  it("is a round disc on a charted map, as a badge is: white ahead, your next one edged blue", () => {
+    const ahead = render({ shape: "disc" });
 
-    expect(ahead).toContain("rounded-xs");
+    expect(ahead).toContain("rounded-full");
     expect(ahead).toContain("border-map-road");
-    expect(ahead).not.toContain("rounded-full");
-    expect(render({ shape: "block", state: "next" })).toContain("border-calm");
+    expect(ahead).not.toContain("rounded-xs");
+    expect(render({ shape: "disc", state: "next" })).toContain("border-calm");
   });
 
-  it("fills a recorded block with the blue of a town you've been to", () => {
-    const icon = render({ shape: "block", state: "done", typeSlug: "story" });
+  it("fills a recorded disc with the blue of a town you've been to", () => {
+    const icon = render({ shape: "disc", state: "done", typeSlug: "story" });
+
+    expect(icon).toContain("rounded-full");
+    expect(icon).not.toContain("rounded-xs");
     const badge = render({
       badge: {
         imageUrl: "https://assets.test/badges/boulder.webp",
         type: "rock",
       },
-      shape: "block",
+      shape: "disc",
       state: "done",
     });
 
@@ -216,7 +219,7 @@ describe("MilestoneMarker", () => {
     expect(icon).toContain("bg-progress");
     expect(icon).toContain("text-white");
     expect(icon).not.toContain("--mf:");
-    /* A badge keeps its own round ground inside the block. */
+    /* A badge keeps its own round ground inside the disc. */
     expect(badge).toContain("bg-progress");
     expect(badge).toContain("boulder.webp");
   });

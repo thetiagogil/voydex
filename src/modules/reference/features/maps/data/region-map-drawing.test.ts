@@ -559,18 +559,6 @@ describe("getMapRoads", () => {
       ]);
     });
 
-    it("gives the end that meets something, and the way it points", () => {
-      const charted: RegionMap = { ...map(places), look: "charted" };
-      const [open, side] = ["open", "side"].map((slug) =>
-        getMapRoads(charted).find((road) => road.slug === slug),
-      );
-
-      expect(open?.ends).toEqual([{ at: toSheet(map({}), [1, 5]), turn: 180 }]);
-      expect(side?.ends).toHaveLength(1);
-      expect(side?.ends[0].turn).toBe(90);
-      expect(getMapRoads(map(places))[0].ends).toEqual([]);
-    });
-
     it("names none on any other map, where every road ends round", () => {
       expect(openEnds(map(places), "open")).toEqual([]);
     });

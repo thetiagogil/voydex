@@ -2,7 +2,7 @@ import { cn } from "@/shared/utils/cn";
 
 /*
  * The number of a step, wherever steps are counted (the front page's How it
- * works and Install, New Play): one 24px disc in the blue that counts and
+ * works and Install, New Play, a place's visits in Story): one 24px disc in the blue that counts and
  * says where you are. A step still ahead of you in a flow is `quiet`.
  */
 export const StepNumber = ({
