@@ -7,6 +7,7 @@ import {
   deleteAccountOnline,
   wasAccountDeleted,
 } from "@/platform/local-db/account-deletion";
+import { BackupFileError } from "@/platform/local-db/backup-file";
 import {
   forgetDeviceCopy,
   ownDataStore,
@@ -23,7 +24,9 @@ import {
   type UploadNote,
   type UploadNotes,
 } from "@/platform/local-db/device-account";
+import { GameDataNeedsReloadError } from "@/platform/local-db/game-data";
 import { ensureVersionGroupData } from "@/platform/local-db/game-downloads";
+import { IdChangeError } from "@/platform/local-db/id-changes";
 import { LocalDbError, runQuery } from "@/platform/local-db/local-db";
 import {
   notifyLocalSave,
@@ -35,7 +38,9 @@ import {
   bringOwnDataBack,
   setOwnDataAside,
 } from "@/platform/local-db/own-data-aside";
+import { BackupMismatchError } from "@/platform/local-db/user-data";
 import { MovedOnError } from "@/platform/local-db/user-snapshot";
+import { reloadNewest } from "@/platform/offline/release-copy";
 import { getBrowserSupabaseClient } from "@/platform/supabase/browser-client";
 
 /*
@@ -144,6 +149,15 @@ let openSince = 0;
 let openProgress: AccountOpenProgress = null;
 /* Why opening the account is stuck (it failed, or takes long), for its step. */
 let openProblem: string | null = null;
+/* The account doesn't fit the Voydex in this tab: only a newer one opens it. */
+let openNeedsNewest = false;
+
+const needsNewestApp = (error: unknown) =>
+  error instanceof BackupFileError ||
+  error instanceof BackupMismatchError ||
+  error instanceof GameDataNeedsReloadError ||
+  error instanceof IdChangeError;
+
 let openTimer: ReturnType<typeof setTimeout> | null = null;
 let openStall: ReturnType<typeof setTimeout> | null = null;
 /* Counts each wait, so a slow finish of an earlier one can't end a later one. */
@@ -218,7 +232,12 @@ const openSteps = ["reading", "games", "applying", "pages"] as const;
 const stepIndex = (progress: AccountOpenProgress) =>
   progress ? openSteps.indexOf(progress.step) : -1;
 
-const setOpenProblem = (problem: string | null) => {
+const setOpenProblem = (
+  problem: string | null,
+  { needsNewest = false }: { needsNewest?: boolean } = {},
+) => {
+  openNeedsNewest = needsNewest;
+
   if (openProblem === problem) return;
 
   openProblem = problem;
@@ -513,7 +532,7 @@ const run = async ({
     }
 
     const message =
-      error instanceof LocalDbError
+      error instanceof LocalDbError || error instanceof BackupFileError
         ? error.message
         : opening
           ? "Your account didn't open. Check your connection, then try again."
@@ -522,7 +541,7 @@ const run = async ({
     setStatus({ message, status: "failed" });
 
     if (opening) {
-      setOpenProblem(message);
+      setOpenProblem(message, { needsNewest: needsNewestApp(error) });
 
       return "unopened";
     }
@@ -567,6 +586,15 @@ export const backUpNow = (): Promise<void> => {
 
   return done;
 };
+
+/*
+ * Try again on the opening step. An account that didn't fit fails the same
+ * way in this tab every time, so the page loads again with the newest
+ * Voydex and comes back to the step (the open note). Offline, or when the
+ * connection was the problem, it tries again here.
+ */
+export const openAccountAgain = () =>
+  openNeedsNewest && navigator.onLine ? reloadNewest() : backUpNow();
 
 const schedule = (delayMs: number) => {
   if (timer !== null) window.clearTimeout(timer);

@@ -199,6 +199,19 @@ export const writeUserData = async (tx: Transaction, data: UserData) => {
   await switchTriggers(tx, triggers, "ENABLE");
 };
 
+/* A backup's rows this version of the app can't hold; nothing changed. */
+export class BackupMismatchError extends LocalDbError {
+  constructor(error: unknown) {
+    const cause = toLocalDbError(error);
+
+    super(
+      "This backup doesn't fit this version of Voydex, so nothing changed.",
+      { cause, code: cause.code },
+    );
+    this.name = "BackupMismatchError";
+  }
+}
+
 /*
  * Replaces every row of yours with `data` (see `writeUserData`), in one
  * transaction: on any failure (a row that breaks a rule, a game that isn't
@@ -233,14 +246,6 @@ export const replaceUserData = async (
   } catch (error) {
     if (error instanceof LocalDbError) throw error;
 
-    const cause = toLocalDbError(error);
-
-    throw new LocalDbError(
-      "This backup doesn't fit this version of Voydex, so nothing changed.",
-      {
-        cause,
-        code: cause.code,
-      },
-    );
+    throw new BackupMismatchError(error);
   }
 };
