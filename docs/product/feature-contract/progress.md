@@ -52,7 +52,7 @@ skipped never hides, what you record on this visit stays where it is, a
 stop opened from the map unrolls the rows it is under, and a chapter with
 nothing left shows whole. There is no switch to hide recorded milestones.
 The line is solid behind you and dashed ahead; stops still
-ahead are quieter, and everything past your next objective is grey and lighter until you point at a row or open it, so how far you've come and what comes next read at a glance. The page head shows normalized Story
+ahead are quieter, and everything past your next objective, in its chapter and the chapters after it, is grey and lighter until you point at a row or open it, so how far you've come and what comes next read at a glance. The page head shows normalized Story
 completion, and a game with DLC switches journeys there. A stop or place
 opens beside the route from 1024px (your next objective until you pick
 another), with Record or Edit across from its name, and in a bottom sheet

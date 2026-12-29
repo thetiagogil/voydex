@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { StoryMilestone, StoryScope, StorySection } from "../types";
 import {
   countStoryChapter,
+  findLaterChapterKeys,
   findStopChapterKey,
   getCurrentChapterKey,
   splitStoryRouteChapters,
@@ -125,6 +126,52 @@ describe("splitStoryRouteChapters", () => {
     expect(findStopChapterKey(blocks, 31)).toBe("sign-3");
     expect(findStopChapterKey(blocks, 99)).toBeNull();
     expect(findStopChapterKey(blocks, null)).toBeNull();
+  });
+});
+
+describe("findLaterChapterKeys", () => {
+  const sign = (id: number) =>
+    ({ key: `sign-${id}`, kind: "sign" }) as StoryRouteEntry;
+  const stop = (id: number) =>
+    ({
+      key: `stop-${id}`,
+      kind: "stop",
+      milestone: milestone(id),
+    }) as StoryRouteEntry;
+  const blocks: StoryRouteBlock[] = [
+    {
+      entries: [sign(1), stop(11), sign(2), stop(21), sign(3), stop(31)],
+      key: "a",
+      kind: "route",
+    },
+    {
+      key: "b",
+      kind: "anyOrder",
+      routes: [
+        [sign(4), stop(41), sign(5), stop(51)],
+        [sign(6), stop(61)],
+      ],
+    },
+    { entries: [sign(7), stop(71)], key: "c", kind: "route" },
+  ];
+
+  it("is every chapter after the one holding the milestone", () => {
+    expect([...findLaterChapterKeys(blocks, 21)]).toEqual([
+      "sign-3",
+      "sign-4",
+      "sign-5",
+      "sign-6",
+      "sign-7",
+    ]);
+  });
+
+  it("leaves the chapters played in any order beside it", () => {
+    expect([...findLaterChapterKeys(blocks, 41)]).toEqual(["sign-5", "sign-7"]);
+  });
+
+  it("is none with no next objective, or one no card shows", () => {
+    expect(findLaterChapterKeys(blocks, null).size).toBe(0);
+    expect(findLaterChapterKeys(blocks, 99).size).toBe(0);
   });
 });
 

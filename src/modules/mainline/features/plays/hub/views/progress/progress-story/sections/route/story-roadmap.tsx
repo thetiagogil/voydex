@@ -12,6 +12,7 @@ import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { cn } from "@/shared/utils/cn";
 
 import {
+  findLaterChapterKeys,
   findStopChapterKey,
   getCurrentChapterKey,
   splitStoryRouteChapters,
@@ -306,6 +307,8 @@ export const StoryRoadmap = ({
     );
   };
 
+  const laterChapterKeys = findLaterChapterKeys(blocks, nextMilestoneId);
+
   const chapterCard = (chapter: StoryRouteChapter, label: string) => {
     const stops = chapter.entries.flatMap((entry) =>
       entry.kind === "stop"
@@ -323,15 +326,24 @@ export const StoryRoadmap = ({
       (entry) =>
         showPlaces || entry.kind === "stop" || hasSomethingThere(entry),
     );
-    /* Where your next objective stands in this chapter: what comes after it steps back. */
+    /*
+     * What comes after your next objective steps back: the rest of its
+     * chapter, and every chapter after it. What you recorded out of turn
+     * there keeps its colour.
+     */
     const nextIndex = entries.findIndex(
       (entry) =>
         entry.kind === "stop" && entry.milestone.id === nextMilestoneId,
     );
     const laterKeys = new Set(
-      nextIndex < 0
-        ? []
-        : entries.slice(nextIndex + 1).map((entry) => entry.key),
+      (laterChapterKeys.has(chapter.key)
+        ? entries
+        : nextIndex < 0
+          ? []
+          : entries.slice(nextIndex + 1)
+      )
+        .filter((entry) => !isStoryRouteEntryDone(entry))
+        .map((entry) => entry.key),
     );
     const rolled = getStoryRouteRoll(entries, arrival.doneKeys);
     const rolledStops = rolled

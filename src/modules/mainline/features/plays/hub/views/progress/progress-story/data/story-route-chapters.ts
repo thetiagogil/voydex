@@ -88,6 +88,48 @@ export const findStopChapterKey = (
   return null;
 };
 
+/*
+ * The chapter cards that come after the one a milestone's stop is drawn in
+ * (your next objective's), by key: the rest of its route, then every later
+ * block. Chapters played in any order beside it are not after it. None when
+ * no card shows the milestone.
+ */
+export const findLaterChapterKeys = (
+  blocks: StoryRouteBlock[],
+  milestoneId: number | null,
+): Set<string> => {
+  const later = new Set<string>();
+  let isPast = false;
+
+  for (const block of blocks) {
+    const routes = block.kind === "route" ? [block.entries] : block.routes;
+    let isInBlock = false;
+
+    for (const entries of routes) {
+      let isInRoute = false;
+
+      for (const chapter of splitStoryRouteChapters(entries)) {
+        if (isPast || isInRoute) {
+          later.add(chapter.key);
+        } else if (
+          milestoneId !== null &&
+          chapter.entries.some(
+            (entry) =>
+              entry.kind === "stop" && entry.milestone.id === milestoneId,
+          )
+        ) {
+          isInRoute = true;
+          isInBlock = true;
+        }
+      }
+    }
+
+    isPast ||= isInBlock;
+  }
+
+  return later;
+};
+
 /* A chapter's milestone and whether the Story needs it. */
 export type StoryChapterStop = {
   milestone: StoryMilestone;

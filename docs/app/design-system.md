@@ -911,8 +911,7 @@ text-select-ink` (a mode switch or scope picker takes `bg-calm`); tips that expl
   head of the line (`StoryRoute`'s `roll`): the last three markers stacked
   on the line, "9 recorded" with a small arrow, and from where to where
   under it. Unrolled, they stand under it themselves, so it is a small
-  ring on the line with the arrow in it and its words (a dot read as a place or a milestone). Everything past your next objective in its chapter
-  steps back (`later` on the stop and the place, `isLater` on the route): the
+  ring on the line with the arrow in it and its words (a dot read as a place or a milestone). Everything past your next objective steps back, in its chapter and in every chapter after it (never a chapter played in any order beside it, nor what you recorded out of turn) (`later` on the stop and the place, `isLater` on the route): the
   row and the stretch that reaches it lose their colour, a milestone's name
   is lighter and less bold (600, still 4.5:1 on the card), and what is drawn
   in its marker is at 30% with the marker's disc still solid, so the line
