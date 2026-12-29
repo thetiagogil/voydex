@@ -1,16 +1,14 @@
-#!/usr/bin/env node
-
 /*
  * Builds the game data files a device downloads, from the seeds:
  *
  *   npm run game-data:build                 checks, then writes the files
  *   npm run game-data:check                 only the release checks
  *   npm run game-data:build -- --release    also records this release, which
- *                                           the checks compare against (from
- *                                           launch on)
+ *                                           the checks compare against
  *
  * It loads the device schema and the seeds (no development fixtures) into an
- * in-memory PGlite, runs the ID, added milestone and schema checks, and writes to
+ * in-memory PGlite, runs the release checks (IDs, added milestones, schema,
+ * saved data), opens every backup sample (backup-samples.mts), and writes to
  * public/game-data/ one shared base file, one file per game (a version group
  * with its expansions), one learnsets file per game and the version list,
  * versions.json. File names carry a hash of their content, so a device
@@ -22,13 +20,26 @@ import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";
 
+import { backupFormat } from "@/platform/local-db/backup-file";
+import { userTables } from "@/platform/local-db/user-data";
+
 import { rootDir } from "../context.mjs";
 import { hashDeviceSchemaSql, readDeviceSchemaSql } from "../device-schema.mjs";
 import { relativePath } from "../files.mjs";
 import {
+  findBackupSampleProblems,
+  findMissingFormats,
+  makeBackupSamples,
+  prepareSampleDevice,
+  readBackupSamples,
+  writeBackupSamples,
+} from "./backup-samples.mts";
+import {
   findAddedMilestoneProblems,
   findIdChangeProblems,
   findIdProblems,
+  findRecordProblems,
+  findSavedDataProblems,
   findSchemaProblems,
   lastReleasePath,
   readDeviceUpdates,
@@ -37,7 +48,10 @@ import {
   readLastRelease,
   readMilestones,
   readMilestoneVersionGroups,
+  readNewUpdates,
+  readRecordedRelease,
   readReleaseIds,
+  readSavedData,
   readUserLinks,
 } from "./release-checks.mjs";
 import { loadSeededDb } from "./seeded-db.mjs";
@@ -49,9 +63,12 @@ const args = new Set(process.argv.slice(2));
 const checkOnly = args.has("--check");
 const release = args.has("--release");
 
-if ([...args].some((arg) => arg !== "--check" && arg !== "--release")) {
+if (
+  [...args].some((arg) => arg !== "--check" && arg !== "--release") ||
+  (checkOnly && release)
+) {
   console.error(
-    "Usage: node scripts/database/game-data/build-game-data.mjs [--check] [--release]",
+    "Usage: tsx scripts/database/game-data/build-game-data.mjs [--check | --release]",
   );
   process.exit(1);
 }
@@ -76,6 +93,20 @@ try {
   const deviceUpdates = readDeviceUpdates();
   const ids = await readReleaseIds(db);
   const milestones = await readMilestones(db);
+  const savedData = await readSavedData(
+    db,
+    userTables.map((table) => table.name),
+  );
+  /* What this release puts in people's hands, as the next one needs it. */
+  const thisRelease = {
+    backupFormat,
+    deviceUpdate: deviceUpdates.at(-1) ?? null,
+    idChanges,
+    ids,
+    milestoneVersionGroups: readMilestoneVersionGroups(milestones),
+    savedData,
+    schemaHash,
+  };
   const problems = [
     ...findIdProblems({ idChanges, ids, lastRelease }),
     ...findIdChangeProblems({
@@ -91,7 +122,47 @@ try {
       milestones,
     }),
     ...findSchemaProblems({ deviceUpdates, lastRelease, schemaHash }),
+    ...findSavedDataProblems({
+      backupFormat,
+      lastRelease,
+      newUpdates: readNewUpdates(deviceUpdates, lastRelease),
+      savedData,
+    }),
   ];
+
+  /* Only a release that passes the checks above can be recorded. */
+  if (!problems.length && !release) {
+    problems.push(
+      ...findRecordProblems({
+        recorded: readRecordedRelease(),
+        release: thisRelease,
+      }),
+    );
+  }
+
+  /* Read before the samples go in, which replace your tables' rows. */
+  const files =
+    checkOnly || problems.length
+      ? null
+      : await step("Split", () => splitGameData(db));
+  const samples = readBackupSamples();
+  const newSamples = [];
+
+  await step("Backup samples", async () => {
+    await prepareSampleDevice(db, idChanges);
+
+    const broken = await findBackupSampleProblems(db, samples);
+
+    if (release && !problems.length && !broken.length) {
+      newSamples.push(...(await makeBackupSamples(db, samples)));
+      broken.push(...(await findBackupSampleProblems(db, newSamples)));
+    }
+
+    problems.push(
+      ...broken,
+      ...findMissingFormats([...samples, ...newSamples]),
+    );
+  });
 
   if (problems.length) {
     console.error(`\nThe release checks failed (${problems.length}):`);
@@ -100,19 +171,15 @@ try {
       console.error(`  ...and ${problems.length - 40} more.`);
     }
     console.error(
-      "\nAdd each removed or reused ID, and each new milestone that counts, to database/game-data/id-changes.json, and each schema change to database/device-updates/.",
+      "\nEach removed or reused ID, and each new milestone that counts, goes in database/game-data/id-changes.json, and each schema change in database/device-updates/. See Release Checks in docs/database/architecture.md.",
     );
     process.exitCode = 1;
   } else {
-    console.log(
-      lastRelease
-        ? `Release checks passed against the release of ${lastRelease.releasedAt}.`
-        : "Release checks passed: no release recorded yet, so IDs and the schema may still change freely.",
-    );
+    console.log("Release checks passed against the last release.");
   }
 
-  if (!checkOnly && !process.exitCode) {
-    const { base, games } = await step("Split", () => splitGameData(db));
+  if (files && !problems.length) {
+    const { base, games } = files;
 
     fs.rmSync(outputDir, { force: true, recursive: true });
     fs.mkdirSync(outputDir, { recursive: true });
@@ -163,13 +230,13 @@ try {
       `${JSON.stringify(versions, null, 2)}\n`,
     );
 
-    const files = [
+    const written = [
       versions.base,
       ...versions.games.flatMap((game) => [game.data, game.learnsets]),
     ];
 
     console.log(
-      `\nWrote ${files.length} files and versions.json to ${relativePath(rootDir, outputDir)}: ${formatMegabytes(files.reduce((sum, file) => sum + file.bytes, 0))} gzipped.`,
+      `\nWrote ${written.length} files and versions.json to ${relativePath(rootDir, outputDir)}: ${formatMegabytes(written.reduce((sum, file) => sum + file.bytes, 0))} gzipped.`,
     );
     console.log(
       `  base: ${formatMegabytes(versions.base.bytes)}, ${versions.base.rows} rows`,
@@ -181,23 +248,13 @@ try {
     }
 
     if (release) {
+      writeBackupSamples(newSamples);
       fs.writeFileSync(
         lastReleasePath,
-        `${JSON.stringify(
-          {
-            deviceUpdate: deviceUpdates.at(-1) ?? null,
-            idChanges,
-            ids,
-            milestoneVersionGroups: readMilestoneVersionGroups(milestones),
-            releasedAt: versions.builtAt,
-            schemaHash,
-          },
-          null,
-          2,
-        )}\n`,
+        `${JSON.stringify(thisRelease, null, 2)}\n`,
       );
       console.log(
-        `\nRecorded this release in ${relativePath(rootDir, lastReleasePath)}; commit it.`,
+        `\nRecorded this release in ${relativePath(rootDir, lastReleasePath)}${newSamples.length ? `, with ${newSamples.map((sample) => sample.name).join(" and ")} in database/backup-samples/` : ""}; commit it.`,
       );
     }
   }

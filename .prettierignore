@@ -13,3 +13,5 @@ legacy
 e2e/.auth
 e2e/.report
 e2e/.results
+database/backup-samples/*.json
+database/game-data/last-release.json

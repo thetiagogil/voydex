@@ -1,0 +1,2573 @@
+{
+  "rows": {
+    "public.tags": 8,
+    "public.profiles": 1,
+    "gameplay.mainline_plays": 5,
+    "public.user_preferences": 1,
+    "gameplay.mainline_play_tags": 6,
+    "planning.mainline_team_plans": 6,
+    "gameplay.mainline_play_events": 128,
+    "gameplay.mainline_play_pokemon": 25,
+    "gameplay.user_favourite_pokemon": 5,
+    "gameplay.mainline_challenge_rules": 2,
+    "planning.mainline_play_plan_links": 4,
+    "planning.mainline_team_plan_members": 36,
+    "gameplay.mainline_play_pokemon_moves": 100,
+    "gameplay.mainline_challenge_rule_sets": 1,
+    "gameplay.mainline_play_challenge_rules": 2,
+    "planning.mainline_team_plan_member_moves": 144,
+    "gameplay.mainline_play_event_pokemon_refs": 26,
+    "gameplay.mainline_play_milestone_progress": 98,
+    "gameplay.mainline_challenge_rule_set_rules": 3,
+    "gameplay.mainline_play_milestone_decisions": 11,
+    "gameplay.mainline_play_event_team_snapshots": 36,
+    "gameplay.mainline_play_optional_content_scopes": 2,
+    "gameplay.mainline_play_pokedex_species_progress": 1673,
+    "gameplay.mainline_play_event_team_snapshot_moves": 144,
+    "gameplay.mainline_play_collectible_entry_progress": 210,
+    "planning.mainline_team_plan_optional_content_scopes": 2
+  },
+  "plans": [
+    {
+      "game": "brilliant-diamond",
+      "name": "Brilliant Diamond - Story Complete team plan",
+      "notes": "Archived championship plan retained with the completed story run.",
+      "pokemon": [
+        {
+          "form": "empoleon",
+          "item": null,
+          "moves": [
+            "icy-wind",
+            "hyper-beam",
+            "waterfall",
+            "growl"
+          ],
+          "nature": "calm",
+          "ability": "torrent"
+        },
+        {
+          "form": "staraptor",
+          "item": null,
+          "moves": [
+            "roost",
+            "endure",
+            "steel-wing",
+            "rain-dance"
+          ],
+          "nature": "gentle",
+          "ability": "intimidate"
+        },
+        {
+          "form": "luxray",
+          "item": null,
+          "moves": [
+            "rain-dance",
+            "tackle",
+            "thunder",
+            "substitute"
+          ],
+          "nature": "sassy",
+          "ability": "rivalry"
+        },
+        {
+          "form": "roserade",
+          "item": null,
+          "moves": [
+            "stun-spore",
+            "rest",
+            "toxic",
+            "double-team"
+          ],
+          "nature": "careful",
+          "ability": "natural-cure"
+        },
+        {
+          "form": "houndoom",
+          "item": null,
+          "moves": [
+            "inferno",
+            "rock-smash",
+            "foul-play",
+            "fire-spin"
+          ],
+          "nature": "quirky",
+          "ability": "early-bird"
+        },
+        {
+          "form": "garchomp",
+          "item": null,
+          "moves": [
+            "surf",
+            "brick-break",
+            "giga-impact",
+            "rain-dance"
+          ],
+          "nature": "hardy",
+          "ability": "sand-veil"
+        }
+      ],
+      "archived": true,
+      "followedBy": null
+    },
+    {
+      "game": "crystal",
+      "name": "Crystal - Story Complete team plan",
+      "notes": "Archived championship plan retained with the completed story run.",
+      "pokemon": [
+        {
+          "form": "feraligatr",
+          "item": null,
+          "moves": [
+            "rage",
+            "double-team",
+            "protect",
+            "detect"
+          ],
+          "nature": "adamant",
+          "ability": null
+        },
+        {
+          "form": "arcanine",
+          "item": null,
+          "moves": [
+            "rock-smash",
+            "dragon-breath",
+            "fire-blast",
+            "flamethrower"
+          ],
+          "nature": "naughty",
+          "ability": null
+        },
+        {
+          "form": "espeon",
+          "item": null,
+          "moves": [
+            "confusion",
+            "endure",
+            "psychic",
+            "frustration"
+          ],
+          "nature": "bold",
+          "ability": null
+        },
+        {
+          "form": "scizor",
+          "item": null,
+          "moves": [
+            "snore",
+            "pursuit",
+            "fury-cutter",
+            "false-swipe"
+          ],
+          "nature": "docile",
+          "ability": null
+        },
+        {
+          "form": "donphan",
+          "item": null,
+          "moves": [
+            "sunny-day",
+            "double-team",
+            "fury-attack",
+            "earthquake"
+          ],
+          "nature": "relaxed",
+          "ability": null
+        },
+        {
+          "form": "dragonite",
+          "item": null,
+          "moves": [
+            "wrap",
+            "icy-wind",
+            "dynamic-punch",
+            "ice-punch"
+          ],
+          "nature": "impish",
+          "ability": null
+        }
+      ],
+      "archived": true,
+      "followedBy": null
+    },
+    {
+      "game": "heartgold",
+      "name": "HeartGold - Postgame Cleanup team plan",
+      "notes": "Archived postgame plan with the final intended roster documented.",
+      "pokemon": [
+        {
+          "form": "typhlosion",
+          "item": null,
+          "moves": [
+            "flame-wheel",
+            "aerial-ace",
+            "earthquake",
+            "mud-slap"
+          ],
+          "nature": "lax",
+          "ability": "blaze"
+        },
+        {
+          "form": "ampharos",
+          "item": null,
+          "moves": [
+            "hyper-beam",
+            "growl",
+            "charge",
+            "rain-dance"
+          ],
+          "nature": "timid",
+          "ability": "static"
+        },
+        {
+          "form": "crobat",
+          "item": null,
+          "moves": [
+            "sleep-talk",
+            "x-scissor",
+            "natural-gift",
+            "endure"
+          ],
+          "nature": "hasty",
+          "ability": "inner-focus"
+        },
+        {
+          "form": "heracross",
+          "item": null,
+          "moves": [
+            "counter",
+            "snore",
+            "hyper-beam",
+            "close-combat"
+          ],
+          "nature": "serious",
+          "ability": "swarm"
+        },
+        {
+          "form": "mamoswine",
+          "item": null,
+          "moves": [
+            "strength",
+            "hidden-power",
+            "facade",
+            "ice-fang"
+          ],
+          "nature": "jolly",
+          "ability": "oblivious"
+        },
+        {
+          "form": "dragonite",
+          "item": null,
+          "moves": [
+            "headbutt",
+            "roost",
+            "brick-break",
+            "protect"
+          ],
+          "nature": "naive",
+          "ability": "inner-focus"
+        }
+      ],
+      "archived": true,
+      "followedBy": [
+        "HeartGold - Postgame Cleanup"
+      ]
+    },
+    {
+      "game": "legends-arceus",
+      "name": "Legends: Arceus - Postgame Cleanup team plan",
+      "notes": "Archived postgame plan with the final intended roster documented.",
+      "pokemon": [
+        {
+          "form": "hisuian-typhlosion",
+          "item": null,
+          "moves": [
+            "flame-wheel",
+            "calm-mind",
+            "overheat",
+            "rollout"
+          ],
+          "nature": "gentle",
+          "ability": "blaze"
+        },
+        {
+          "form": "staraptor",
+          "item": null,
+          "moves": [
+            "air-slash",
+            "rest",
+            "aerial-ace",
+            "swift"
+          ],
+          "nature": "sassy",
+          "ability": "intimidate"
+        },
+        {
+          "form": "luxray",
+          "item": null,
+          "moves": [
+            "rest",
+            "iron-tail",
+            "thunderbolt",
+            "thunder-shock"
+          ],
+          "nature": "careful",
+          "ability": "rivalry"
+        },
+        {
+          "form": "kleavor",
+          "item": null,
+          "moves": [
+            "swords-dance",
+            "aerial-ace",
+            "rest",
+            "calm-mind"
+          ],
+          "nature": "quirky",
+          "ability": "swarm"
+        },
+        {
+          "form": "basculegion",
+          "item": null,
+          "moves": [
+            "psychic",
+            "hyper-beam",
+            "zen-headbutt",
+            "ominous-wind"
+          ],
+          "nature": "hardy",
+          "ability": "rattled"
+        },
+        {
+          "form": "hisuian-goodra",
+          "item": null,
+          "moves": [
+            "rest",
+            "rock-smash",
+            "flamethrower",
+            "ice-beam"
+          ],
+          "nature": "lonely",
+          "ability": "sap-sipper"
+        }
+      ],
+      "archived": true,
+      "followedBy": [
+        "Legends: Arceus - Postgame Cleanup"
+      ]
+    },
+    {
+      "game": "sword",
+      "name": "Sword - Late Journey team plan",
+      "notes": "Active late-game plan with most members realized.",
+      "pokemon": [
+        {
+          "form": "rillaboom",
+          "item": null,
+          "moves": [
+            "scary-face",
+            "growl",
+            "grass-knot",
+            "swift"
+          ],
+          "nature": "quiet",
+          "ability": "overgrow"
+        },
+        {
+          "form": "corviknight",
+          "item": null,
+          "moves": [
+            "iron-defense",
+            "steel-wing",
+            "reflect",
+            "attract"
+          ],
+          "nature": "bashful",
+          "ability": "pressure"
+        },
+        {
+          "form": "drednaw",
+          "item": null,
+          "moves": [
+            "rock-polish",
+            "liquidation",
+            "revenge",
+            "jaw-lock"
+          ],
+          "nature": "rash",
+          "ability": "strong-jaw"
+        },
+        {
+          "form": "toxtricity",
+          "item": null,
+          "moves": [
+            "shock-wave",
+            "round",
+            "charge",
+            "noble-roar"
+          ],
+          "nature": "calm",
+          "ability": "punk-rock"
+        },
+        {
+          "form": "grimmsnarl",
+          "item": null,
+          "moves": [
+            "shadow-claw",
+            "foul-play",
+            "round",
+            "fake-tears"
+          ],
+          "nature": "gentle",
+          "ability": "prankster"
+        },
+        {
+          "form": "dragapult",
+          "item": null,
+          "moves": [
+            "thunder",
+            "endure",
+            "hyper-beam",
+            "fire-blast"
+          ],
+          "nature": "sassy",
+          "ability": "clear-body"
+        }
+      ],
+      "archived": false,
+      "followedBy": [
+        "Sword - Late Journey"
+      ]
+    },
+    {
+      "game": "x",
+      "name": "X - Late Journey team plan",
+      "notes": "Active late-game plan with most members realized.",
+      "pokemon": [
+        {
+          "form": "greninja",
+          "item": null,
+          "moves": [
+            "spikes",
+            "hidden-power",
+            "hydro-cannon",
+            "attract"
+          ],
+          "nature": "serious",
+          "ability": "torrent"
+        },
+        {
+          "form": "talonflame",
+          "item": null,
+          "moves": [
+            "taunt",
+            "protect",
+            "u-turn",
+            "thief"
+          ],
+          "nature": "jolly",
+          "ability": "flame-body"
+        },
+        {
+          "form": "venusaur",
+          "item": null,
+          "moves": [
+            "grass-knot",
+            "giga-impact",
+            "earthquake",
+            "sleep-powder"
+          ],
+          "nature": "naive",
+          "ability": "overgrow"
+        },
+        {
+          "form": "aegislash",
+          "item": null,
+          "moves": [
+            "false-swipe",
+            "iron-head",
+            "shadow-ball",
+            "facade"
+          ],
+          "nature": "modest",
+          "ability": "stance-change"
+        },
+        {
+          "form": "heliolisk",
+          "item": null,
+          "moves": [
+            "cut",
+            "quick-attack",
+            "sandstorm",
+            "sleep-talk"
+          ],
+          "nature": "mild",
+          "ability": "dry-skin"
+        },
+        {
+          "form": "goodra",
+          "item": null,
+          "moves": [
+            "frustration",
+            "hyper-beam",
+            "giga-impact",
+            "outrage"
+          ],
+          "nature": "quiet",
+          "ability": "sap-sipper"
+        }
+      ],
+      "archived": false,
+      "followedBy": [
+        "X - Late Journey"
+      ]
+    }
+  ],
+  "plays": [
+    {
+      "game": "blue",
+      "name": "Blue - Blank Slate",
+      "tags": null,
+      "notes": "Changed after the first save.",
+      "rules": null,
+      "caught": null,
+      "status": "not_started",
+      "choices": null,
+      "history": null,
+      "pokemon": null,
+      "platform": null,
+      "seenOnly": null,
+      "settings": {
+        "story": true,
+        "pokedex": true,
+        "pokedexMode": "caught_and_seen",
+        "collectibles": true,
+        "pokedexCounts": true,
+        "collectiblesCount": true,
+        "optionalEntriesCount": true,
+        "optionalPokedexesCount": false
+      },
+      "createdAt": "2026-07-01T11:00:00",
+      "startedOn": null,
+      "archivedAt": null,
+      "milestones": {
+        "soul-badge 1": "2026-11-01 12:00:00",
+        "earth-badge 1": "2026-11-01 12:00:00",
+        "marsh-badge 1": "2026-11-01 12:00:00",
+        "boulder-badge 1": "2026-11-01 12:00:00",
+        "cascade-badge 1": "2026-11-01 12:00:00",
+        "choose-fossil 1": "2026-11-01 12:00:00",
+        "rainbow-badge 1": "2026-11-01 12:00:00",
+        "thunder-badge 1": "2026-11-01 12:00:00",
+        "volcano-badge 1": "2026-11-01 12:00:00",
+        "choose-starter 1": "2026-11-01 12:00:00",
+        "pokemon-league 1": "2026-11-01 12:00:00",
+        "receive-pokedex 1": "2026-11-01 12:00:00",
+        "choose-dojo-pokemon 1": "2026-11-01 12:00:00"
+      },
+      "completedOn": null,
+      "trainerName": null,
+      "collectibles": null,
+      "playtimeMinutes": null
+    },
+    {
+      "game": "heartgold",
+      "name": "HeartGold - Postgame Cleanup",
+      "tags": [
+        "Postgame"
+      ],
+      "notes": "Postgame fixture with near-complete collection progress, a Hall of Fame snapshot, and remaining cleanup.",
+      "rules": null,
+      "caught": "abra absol aerodactyl aggron aipom alakazam altaria ambipom ampharos anorith arbok arcanine ariados armaldo aron articuno azumarill azurill bagon baltoy banette barboach bastiodon bayleef beautifly beedrill beldum bellossom bellsprout bibarel bidoof blastoise blaziken blissey bonsly breloom bronzong bronzor budew buizel bulbasaur buneary burmy butterfree cacnea cacturne camerupt carvanha cascoon castform caterpie celebi chansey charizard charmander charmeleon chatot cherrim cherubi chikorita chimchar chimecho chinchou chingling clamperl claydol clefable clefairy cleffa cloyster combee combusken corphish corsola cradily cranidos crawdaunt croagunk crobat croconaw cubone cyndaquil delcatty delibird deoxys dewgong diglett ditto dodrio doduo donphan dragonair dragonite drapion dratini drifblim drifloon drowzee dugtrio dunsparce dusclops duskull dustox eevee ekans electabuzz electrike electrode elekid empoleon entei espeon exeggcute exeggutor exploud farfetchd fearow feebas feraligatr flaaffy flareon floatzel flygon forretress furret gabite garchomp gardevoir gastly gastrodon gengar geodude gible girafarig glalie glameow gligar gloom golbat goldeen golduck golem gorebyss granbull graveler grimer grotle groudon grovyle growlithe grumpig gulpin gyarados happiny hariyama haunter heracross hippopotas hippowdon hitmonchan hitmonlee hitmontop ho-oh honchkrow hoothoot hoppip horsea houndoom houndour huntail hypno igglybuff illumise infernape ivysaur jigglypuff jirachi jolteon jumpluff jynx kabuto kabutops kadabra kakuna kangaskhan kecleon kingdra kingler kirlia koffing krabby kricketot kricketune kyogre lairon lanturn lapras larvitar latias latios ledian ledyba lickitung lileep linoone lombre lopunny lotad loudred lucario ludicolo lugia lunatone luvdisc luxio luxray machamp machoke machop magby magcargo magikarp magmar magnemite magneton makuhita manectric mankey mantine mareep marill marowak marshtomp masquerain mawile medicham meditite meganium meowth metagross metang metapod mew mewtwo mightyena milotic miltank mime-jr minun misdreavus mismagius moltres monferno mothim mr-mime mudkip muk munchlax murkrow natu nidoking nidoqueen nidoran-f nidoran-m nidorina nidorino nincada ninetales ninjask noctowl nosepass numel nuzleaf octillery oddish omanyte omastar onix pachirisu paras parasect pelipper persian phanpy pichu pidgeot pidgeotto pidgey pikachu piloswine pineco pinsir piplup plusle politoed poliwag poliwhirl poliwrath ponyta poochyena porygon porygon2 primeape prinplup psyduck pupitar purugly quagsire quilava qwilfish raichu raikou ralts rampardos rapidash raticate rattata rayquaza regice regirock registeel relicanth remoraid rhydon rhyhorn riolu roselia roserade sableye salamence sandshrew sandslash sceptile scizor scyther seadra seaking sealeo seedot seel sentret seviper sharpedo shedinja shelgon shellder shellos shieldon shiftry shinx shroomish shuckle shuppet silcoon skarmory skiploom skitty skorupi skuntank slaking slakoth slowbro slowking slowpoke slugma smeargle smoochum sneasel snorlax snorunt snubbull solrock spearow spheal spinarak spinda spiritomb spoink squirtle stantler staraptor staravia starly starmie staryu steelix stunky sudowoodo suicune sunflora sunkern surskit swablu swalot swampert swellow swinub taillow tangela tauros teddiursa tentacool tentacruel togepi togetic torchic torkoal torterra totodile toxicroak trapinch treecko tropius turtwig typhlosion tyranitar tyrogue umbreon unown ursaring vaporeon venomoth venonat venusaur vespiquen vibrava victreebel vigoroth vileplume volbeat voltorb vulpix wailmer wailord walrein wartortle weedle weepinbell weezing whiscash whismur wigglytuff wingull wobbuffet wooper wormadam wurmple wynaut xatu yanma zangoose zapdos zigzagoon zubat",
+      "status": "completed",
+      "choices": {
+        "choose-hoenn-starter": "treecko",
+        "choose-johto-starter": "chikorita",
+        "choose-kanto-starter": "bulbasaur"
+      },
+      "history": [
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Choose Johto Starter",
+          "pinned": true,
+          "happenedAt": "2025-03-12T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "pokemon_added",
+          "team": null,
+          "about": "subject typhlosion Buddy 70",
+          "title": "Added Typhlosion",
+          "pinned": false,
+          "happenedAt": "2025-03-12T14:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Receive Pokedex",
+          "pinned": false,
+          "happenedAt": "2025-03-13T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Zephyr Badge",
+          "pinned": false,
+          "happenedAt": "2025-03-14T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "pokemon_added",
+          "team": null,
+          "about": "subject ampharos 71",
+          "title": "Added Ampharos",
+          "pinned": false,
+          "happenedAt": "2025-03-14T14:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Hive Badge",
+          "pinned": false,
+          "happenedAt": "2025-03-15T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Plain Badge",
+          "pinned": false,
+          "happenedAt": "2025-03-16T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "pokemon_added",
+          "team": null,
+          "about": "subject crobat 72",
+          "title": "Added Crobat",
+          "pinned": false,
+          "happenedAt": "2025-03-16T14:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Burned Tower",
+          "pinned": false,
+          "happenedAt": "2025-03-17T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Fog Badge",
+          "pinned": false,
+          "happenedAt": "2025-03-18T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "pokemon_added",
+          "team": null,
+          "about": "subject heracross 73",
+          "title": "Added Heracross",
+          "pinned": false,
+          "happenedAt": "2025-03-18T14:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Storm Badge",
+          "pinned": false,
+          "happenedAt": "2025-03-19T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Mineral Badge",
+          "pinned": false,
+          "happenedAt": "2025-03-20T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "pokemon_added",
+          "team": null,
+          "about": "subject mamoswine 74",
+          "title": "Added Mamoswine",
+          "pinned": false,
+          "happenedAt": "2025-03-20T14:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Glacier Badge",
+          "pinned": false,
+          "happenedAt": "2025-03-21T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Radio Tower",
+          "pinned": false,
+          "happenedAt": "2025-03-22T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "pokemon_added",
+          "team": null,
+          "about": "subject dragonite 75",
+          "title": "Added Dragonite",
+          "pinned": false,
+          "happenedAt": "2025-03-22T14:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Rising Badge",
+          "pinned": false,
+          "happenedAt": "2025-03-23T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Kimono Girls' Ritual",
+          "pinned": false,
+          "happenedAt": "2025-03-24T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Elite Four Will",
+          "pinned": false,
+          "happenedAt": "2025-03-25T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Elite Four Koga",
+          "pinned": false,
+          "happenedAt": "2025-03-26T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Elite Four Bruno",
+          "pinned": false,
+          "happenedAt": "2025-03-27T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Elite Four Karen",
+          "pinned": false,
+          "happenedAt": "2025-03-28T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Champion Lance",
+          "pinned": false,
+          "happenedAt": "2025-03-29T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Hall of Fame",
+          "pinned": false,
+          "happenedAt": "2025-03-30T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Boulder Badge",
+          "pinned": false,
+          "happenedAt": "2025-03-31T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Cascade Badge",
+          "pinned": false,
+          "happenedAt": "2025-04-01T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Thunder Badge",
+          "pinned": false,
+          "happenedAt": "2025-04-02T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Rainbow Badge",
+          "pinned": false,
+          "happenedAt": "2025-04-03T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Soul Badge",
+          "pinned": false,
+          "happenedAt": "2025-04-04T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Marsh Badge",
+          "pinned": false,
+          "happenedAt": "2025-04-05T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Volcano Badge",
+          "pinned": false,
+          "happenedAt": "2025-04-06T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Earth Badge",
+          "pinned": false,
+          "happenedAt": "2025-04-07T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Defeat Red",
+          "pinned": false,
+          "happenedAt": "2025-04-08T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Choose Kanto Starter",
+          "pinned": false,
+          "happenedAt": "2025-04-09T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Choose Hoenn Starter",
+          "pinned": false,
+          "happenedAt": "2025-04-10T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Roaming Raikou",
+          "pinned": false,
+          "happenedAt": "2025-04-11T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Roaming Entei",
+          "pinned": false,
+          "happenedAt": "2025-04-12T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Roaming Latias or Latios",
+          "pinned": false,
+          "happenedAt": "2025-04-13T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Route 25",
+          "pinned": false,
+          "happenedAt": "2025-04-14T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Power Plant",
+          "pinned": false,
+          "happenedAt": "2025-04-15T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": "typhlosion Buddy 66 flame-wheel/aerial-ace/earthquake/mud-slap, ampharos 67 hyper-beam/growl/charge/rain-dance, crobat 68 sleep-talk/x-scissor/natural-gift/endure, heracross 69 counter/snore/hyper-beam/close-combat, mamoswine 70 strength/hidden-power/facade/ice-fang, dragonite 71 headbutt/roost/brick-break/protect",
+          "about": null,
+          "title": "Seafoam Islands",
+          "pinned": false,
+          "happenedAt": "2025-04-16T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": "typhlosion Buddy 70 flame-wheel/aerial-ace/earthquake/mud-slap, ampharos 71 hyper-beam/growl/charge/rain-dance, crobat 72 sleep-talk/x-scissor/natural-gift/endure, heracross 73 counter/snore/hyper-beam/close-combat, mamoswine 74 strength/hidden-power/facade/ice-fang, dragonite 75 headbutt/roost/brick-break/protect",
+          "about": null,
+          "title": "Hall of Fame",
+          "pinned": true,
+          "happenedAt": "2025-04-26T20:00:00"
+        },
+        {
+          "body": null,
+          "kind": "journal_note",
+          "team": null,
+          "about": null,
+          "title": "Only the last completion tasks remain.",
+          "pinned": true,
+          "happenedAt": "2026-12-29T19:19:10.845"
+        },
+        {
+          "body": null,
+          "kind": "status_change",
+          "team": null,
+          "about": null,
+          "title": "Completed",
+          "pinned": false,
+          "happenedAt": "2026-12-29T21:19:10.845"
+        }
+      ],
+      "pokemon": [
+        {
+          "ball": "zap-plate",
+          "form": "typhlosion",
+          "item": null,
+          "slot": 1,
+          "level": 70,
+          "metAt": "First partner",
+          "moves": [
+            "flame-wheel",
+            "aerial-ace",
+            "earthquake",
+            "mud-slap"
+          ],
+          "notes": "Team lead and fixture MVP.",
+          "shiny": false,
+          "gender": "male",
+          "nature": "lax",
+          "roster": "active",
+          "ability": "blaze",
+          "metLevel": 25,
+          "nickname": "Buddy",
+          "teraType": null
+        },
+        {
+          "ball": "zap-plate",
+          "form": "ampharos",
+          "item": null,
+          "slot": 2,
+          "level": 71,
+          "metAt": "Journey encounter 2",
+          "moves": [
+            "hyper-beam",
+            "growl",
+            "charge",
+            "rain-dance"
+          ],
+          "notes": "Reliable physical coverage.",
+          "shiny": false,
+          "gender": "female",
+          "nature": "timid",
+          "roster": "active",
+          "ability": "static",
+          "metLevel": 25,
+          "nickname": null,
+          "teraType": null
+        },
+        {
+          "ball": "zap-plate",
+          "form": "crobat",
+          "item": null,
+          "slot": 3,
+          "level": 72,
+          "metAt": "Journey encounter 3",
+          "moves": [
+            "sleep-talk",
+            "x-scissor",
+            "natural-gift",
+            "endure"
+          ],
+          "notes": "Defensive pivot for difficult matchups.",
+          "shiny": false,
+          "gender": "male",
+          "nature": "hasty",
+          "roster": "active",
+          "ability": "inner-focus",
+          "metLevel": 25,
+          "nickname": null,
+          "teraType": null
+        },
+        {
+          "ball": "zap-plate",
+          "form": "heracross",
+          "item": null,
+          "slot": 4,
+          "level": 73,
+          "metAt": "Journey encounter 4",
+          "moves": [
+            "counter",
+            "snore",
+            "hyper-beam",
+            "close-combat"
+          ],
+          "notes": "Special coverage and utility.",
+          "shiny": false,
+          "gender": "female",
+          "nature": "serious",
+          "roster": "active",
+          "ability": "swarm",
+          "metLevel": 25,
+          "nickname": null,
+          "teraType": null
+        },
+        {
+          "ball": "zap-plate",
+          "form": "mamoswine",
+          "item": null,
+          "slot": 5,
+          "level": 74,
+          "metAt": "Journey encounter 5",
+          "moves": [
+            "strength",
+            "hidden-power",
+            "facade",
+            "ice-fang"
+          ],
+          "notes": "Late-route specialist.",
+          "shiny": false,
+          "gender": "male",
+          "nature": "jolly",
+          "roster": "active",
+          "ability": "oblivious",
+          "metLevel": 25,
+          "nickname": null,
+          "teraType": null
+        },
+        {
+          "ball": "zap-plate",
+          "form": "dragonite",
+          "item": null,
+          "slot": 6,
+          "level": 75,
+          "metAt": "Journey encounter 6",
+          "moves": [
+            "headbutt",
+            "roost",
+            "brick-break",
+            "protect"
+          ],
+          "notes": "Flexible sixth member and snapshot coverage.",
+          "shiny": false,
+          "gender": "female",
+          "nature": "naive",
+          "roster": "active",
+          "ability": "inner-focus",
+          "metLevel": 25,
+          "nickname": null,
+          "teraType": null
+        }
+      ],
+      "platform": "nintendo-ds",
+      "seenOnly": "abomasnow arceus azelf carnivine cresselia darkrai dialga dusknoir electivire finneon froslass gallade giratina glaceon gliscor heatran leafeon lickilicky lumineon magmortar magnezone mamoswine manaphy mantyke mesprit palkia phione porygon-z probopass regigigas rhyperior rotom shaymin snover tangrowth togekiss uxie weavile yanmega",
+      "settings": {
+        "story": true,
+        "pokedex": true,
+        "pokedexMode": "caught_and_seen",
+        "collectibles": true,
+        "pokedexCounts": true,
+        "collectiblesCount": true,
+        "optionalEntriesCount": true,
+        "optionalPokedexesCount": true
+      },
+      "createdAt": "2025-01-11T10:00:00",
+      "startedOn": "2025-03-12",
+      "archivedAt": null,
+      "milestones": {
+        "red 10": "2025-04-08 12:00:00, Required story progress seeded for the staged fixture.",
+        "zapdos 10": "2025-04-15 12:00:00, Optional milestone completed during exploration.",
+        "suicune 10": "2025-04-14 12:00:00, Optional milestone completed during exploration.",
+        "articuno 10": "2025-04-16 12:00:00, Optional milestone completed during exploration.",
+        "fog-badge 10": "2025-03-18 12:00:00, Required story progress seeded for the staged fixture.",
+        "hive-badge 10": "2025-03-15 12:00:00, Required story progress seeded for the staged fixture.",
+        "soul-badge 10": "2025-04-04 12:00:00, Required story progress seeded for the staged fixture.",
+        "earth-badge 10": "2025-04-07 12:00:00, Required story progress seeded for the staged fixture.",
+        "marsh-badge 10": "2025-04-05 12:00:00, Required story progress seeded for the staged fixture.",
+        "plain-badge 10": "2025-03-16 12:00:00, Required story progress seeded for the staged fixture.",
+        "radio-tower 10": "2025-03-22 12:00:00, Required story progress seeded for the staged fixture.",
+        "storm-badge 10": "2025-03-19 12:00:00, Required story progress seeded for the staged fixture.",
+        "burned-tower 10": "2025-03-17 12:00:00, Required story progress seeded for the staged fixture.",
+        "kimono-girls 10": "2025-03-24 12:00:00, Required story progress seeded for the staged fixture.",
+        "rising-badge 10": "2025-03-23 12:00:00, Required story progress seeded for the staged fixture.",
+        "zephyr-badge 10": "2025-03-14 12:00:00, Required story progress seeded for the staged fixture.",
+        "boulder-badge 10": "2025-03-31 12:00:00, Required story progress seeded for the staged fixture.",
+        "cascade-badge 10": "2025-04-01 12:00:00, Required story progress seeded for the staged fixture.",
+        "glacier-badge 10": "2025-03-21 12:00:00, Required story progress seeded for the staged fixture.",
+        "mineral-badge 10": "2025-03-20 12:00:00, Required story progress seeded for the staged fixture.",
+        "rainbow-badge 10": "2025-04-03 12:00:00, Required story progress seeded for the staged fixture.",
+        "roaming-entei 10": "2025-04-12 12:00:00, Optional milestone completed during exploration.",
+        "thunder-badge 10": "2025-04-02 12:00:00, Required story progress seeded for the staged fixture.",
+        "volcano-badge 10": "2025-04-06 12:00:00, Required story progress seeded for the staged fixture.",
+        "pokemon-league 10": "2025-03-29 12:00:00, Required story progress seeded for the staged fixture.",
+        "roaming-raikou 10": "2025-04-11 12:00:00, Optional milestone completed during exploration.",
+        "receive-pokedex 10": "2025-03-13 12:00:00, Required story progress seeded for the staged fixture.",
+        "choose-hoenn-starter 10": "2025-04-10 12:00:00, Optional milestone completed during exploration.",
+        "choose-johto-starter 10": "2025-03-12 12:00:00, Required story progress seeded for the staged fixture.",
+        "choose-kanto-starter 10": "2025-04-09 12:00:00, Optional milestone completed during exploration.",
+        "roaming-latias-or-latios 10": "2025-04-13 12:00:00, Optional milestone completed during exploration."
+      },
+      "completedOn": "2025-04-26",
+      "trainerName": "Bea",
+      "collectibles": null,
+      "playtimeMinutes": 3930
+    },
+    {
+      "game": "legends-arceus",
+      "name": "Legends: Arceus - Postgame Cleanup",
+      "tags": [
+        "Archived",
+        "Postgame"
+      ],
+      "notes": "Postgame fixture with near-complete collection progress, a Hall of Fame snapshot, and remaining cleanup.",
+      "rules": null,
+      "caught": "abomasnow abra aipom alakazam ambipom arcanine arceus azelf barboach basculin bastiodon beautifly bibarel bidoof blissey bonsly braviary bronzong bronzor budew buizel buneary burmy carnivine cascoon chansey chatot cherrim cherubi chimchar chimecho chingling clefable clefairy cleffa combee cranidos cresselia croagunk crobat cyndaquil darkrai dewott dialga drapion drifblim drifloon dusclops dusknoir duskull dustox eevee electabuzz electivire electrode elekid empoleon espeon finneon flareon floatzel froslass gabite gallade garchomp gardevoir gastly gastrodon gengar geodude gible giratina glaceon glalie glameow gligar gliscor golbat golduck golem graveler grotle growlithe gyarados happiny haunter heatran heracross hippopotas hippowdon honchkrow infernape jolteon kadabra kirlia kricketot kricketune leafeon lickilicky lickitung lilligant lopunny lucario lumineon luxio luxray machamp machoke machop magby magikarp magmar magmortar magnemite magneton magnezone mamoswine manaphy mantine mantyke mesprit mime-jr misdreavus mismagius monferno mothim mr-mime munchlax murkrow ninetales nosepass octillery onix oshawott pachirisu palkia paras parasect petilil phione pichu pikachu piloswine piplup ponyta porygon porygon-z porygon2 prinplup probopass psyduck purugly quilava qwilfish raichu ralts rampardos rapidash regigigas remoraid rhydon rhyhorn rhyperior riolu roselia roserade rotom rufflet samurott scizor scyther sealeo shaymin shellos shieldon shinx silcoon skorupi skuntank sneasel snorlax snorunt snover spheal spiritomb stantler staraptor staravia starly steelix stunky sudowoodo swinub tangela tangrowth teddiursa tentacool tentacruel togekiss togepi togetic torterra toxicroak turtwig typhlosion umbreon unown ursaring uxie vaporeon vespiquen voltorb vulpix walrein weavile whiscash wormadam wurmple yanma yanmega zoroark zorua zubat",
+      "status": "completed",
+      "choices": {
+        "choose-starter": "rowlet",
+        "choose-clan-leader": "adaman"
+      },
+      "history": [
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Choose Starter",
+          "pinned": true,
+          "happenedAt": "2025-05-21T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "pokemon_added",
+          "team": null,
+          "about": "subject hisuian-typhlosion Buddy 70",
+          "title": "Added Typhlosion",
+          "pinned": false,
+          "happenedAt": "2025-05-21T14:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Receive Pokedex",
+          "pinned": false,
+          "happenedAt": "2025-05-22T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Noble Kleavor",
+          "pinned": false,
+          "happenedAt": "2025-05-23T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "pokemon_added",
+          "team": null,
+          "about": "subject staraptor 71",
+          "title": "Added Staraptor",
+          "pinned": false,
+          "happenedAt": "2025-05-23T14:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Noble Lilligant",
+          "pinned": false,
+          "happenedAt": "2025-05-24T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Noble Arcanine",
+          "pinned": false,
+          "happenedAt": "2025-05-25T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "pokemon_added",
+          "team": null,
+          "about": "subject luxray 72",
+          "title": "Added Luxray",
+          "pinned": false,
+          "happenedAt": "2025-05-25T14:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Noble Electrode",
+          "pinned": false,
+          "happenedAt": "2025-05-26T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Noble Avalugg",
+          "pinned": false,
+          "happenedAt": "2025-05-27T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "pokemon_added",
+          "team": null,
+          "about": "subject kleavor 73",
+          "title": "Added Kleavor",
+          "pinned": false,
+          "happenedAt": "2025-05-27T14:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Choose Clan Leader",
+          "pinned": false,
+          "happenedAt": "2025-05-28T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Commander Kamado",
+          "pinned": false,
+          "happenedAt": "2025-05-29T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "pokemon_added",
+          "team": null,
+          "about": "subject basculegion 74",
+          "title": "Added Basculegion",
+          "pinned": false,
+          "happenedAt": "2025-05-29T14:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Origin Pokémon",
+          "pinned": false,
+          "happenedAt": "2025-05-30T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "The Plate of the Lakes",
+          "pinned": false,
+          "happenedAt": "2025-05-31T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "pokemon_added",
+          "team": null,
+          "about": "subject hisuian-goodra 75",
+          "title": "Added Goodra",
+          "pinned": false,
+          "happenedAt": "2025-05-31T14:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "The Plate of Firespit Island",
+          "pinned": false,
+          "happenedAt": "2025-06-01T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "The Plate of Moonview Arena",
+          "pinned": false,
+          "happenedAt": "2025-06-02T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "The Plate of Snowpoint Temple",
+          "pinned": false,
+          "happenedAt": "2025-06-03T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": "hisuian-typhlosion Buddy 66 flame-wheel/calm-mind/overheat/rollout, staraptor 67 air-slash/rest/aerial-ace/swift, luxray 68 rest/iron-tail/thunderbolt/thunder-shock, kleavor 69 swords-dance/aerial-ace/rest/calm-mind, basculegion 70 psychic/hyper-beam/zen-headbutt/ominous-wind, hisuian-goodra 71 rest/rock-smash/flamethrower/ice-beam",
+          "about": null,
+          "title": "Defeat Volo",
+          "pinned": false,
+          "happenedAt": "2025-06-04T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": "hisuian-typhlosion Buddy 70 flame-wheel/calm-mind/overheat/rollout, staraptor 71 air-slash/rest/aerial-ace/swift, luxray 72 rest/iron-tail/thunderbolt/thunder-shock, kleavor 73 swords-dance/aerial-ace/rest/calm-mind, basculegion 74 psychic/hyper-beam/zen-headbutt/ominous-wind, hisuian-goodra 75 rest/rock-smash/flamethrower/ice-beam",
+          "about": null,
+          "title": "Hall of Fame",
+          "pinned": true,
+          "happenedAt": "2025-07-05T20:00:00"
+        },
+        {
+          "body": null,
+          "kind": "journal_note",
+          "team": null,
+          "about": null,
+          "title": "Only the last completion tasks remain.",
+          "pinned": true,
+          "happenedAt": "2026-12-29T19:19:10.845"
+        },
+        {
+          "body": null,
+          "kind": "status_change",
+          "team": null,
+          "about": null,
+          "title": "Completed",
+          "pinned": false,
+          "happenedAt": "2026-12-29T21:19:10.845"
+        }
+      ],
+      "pokemon": [
+        {
+          "ball": "zap-plate",
+          "form": "hisuian-typhlosion",
+          "item": null,
+          "slot": 1,
+          "level": 70,
+          "metAt": "First partner",
+          "moves": [
+            "flame-wheel",
+            "calm-mind",
+            "overheat",
+            "rollout"
+          ],
+          "notes": "Team lead and fixture MVP.",
+          "shiny": false,
+          "gender": "male",
+          "nature": "gentle",
+          "roster": "active",
+          "ability": "blaze",
+          "metLevel": 25,
+          "nickname": "Buddy",
+          "teraType": null
+        },
+        {
+          "ball": "zap-plate",
+          "form": "staraptor",
+          "item": null,
+          "slot": 2,
+          "level": 71,
+          "metAt": "Journey encounter 2",
+          "moves": [
+            "air-slash",
+            "rest",
+            "aerial-ace",
+            "swift"
+          ],
+          "notes": "Reliable physical coverage.",
+          "shiny": false,
+          "gender": "female",
+          "nature": "sassy",
+          "roster": "active",
+          "ability": "intimidate",
+          "metLevel": 25,
+          "nickname": null,
+          "teraType": null
+        },
+        {
+          "ball": "zap-plate",
+          "form": "luxray",
+          "item": null,
+          "slot": 3,
+          "level": 72,
+          "metAt": "Journey encounter 3",
+          "moves": [
+            "rest",
+            "iron-tail",
+            "thunderbolt",
+            "thunder-shock"
+          ],
+          "notes": "Defensive pivot for difficult matchups.",
+          "shiny": false,
+          "gender": "male",
+          "nature": "careful",
+          "roster": "active",
+          "ability": "rivalry",
+          "metLevel": 25,
+          "nickname": null,
+          "teraType": null
+        },
+        {
+          "ball": "zap-plate",
+          "form": "kleavor",
+          "item": null,
+          "slot": 4,
+          "level": 73,
+          "metAt": "Journey encounter 4",
+          "moves": [
+            "swords-dance",
+            "aerial-ace",
+            "rest",
+            "calm-mind"
+          ],
+          "notes": "Special coverage and utility.",
+          "shiny": false,
+          "gender": "female",
+          "nature": "quirky",
+          "roster": "active",
+          "ability": "swarm",
+          "metLevel": 25,
+          "nickname": null,
+          "teraType": null
+        },
+        {
+          "ball": "zap-plate",
+          "form": "basculegion",
+          "item": null,
+          "slot": 5,
+          "level": 74,
+          "metAt": "Journey encounter 5",
+          "moves": [
+            "psychic",
+            "hyper-beam",
+            "zen-headbutt",
+            "ominous-wind"
+          ],
+          "notes": "Late-route specialist.",
+          "shiny": false,
+          "gender": "male",
+          "nature": "hardy",
+          "roster": "active",
+          "ability": "rattled",
+          "metLevel": 25,
+          "nickname": null,
+          "teraType": null
+        },
+        {
+          "ball": "zap-plate",
+          "form": "hisuian-goodra",
+          "item": null,
+          "slot": 6,
+          "level": 75,
+          "metAt": "Journey encounter 6",
+          "moves": [
+            "rest",
+            "rock-smash",
+            "flamethrower",
+            "ice-beam"
+          ],
+          "notes": "Flexible sixth member and snapshot coverage.",
+          "shiny": true,
+          "gender": "female",
+          "nature": "lonely",
+          "roster": "active",
+          "ability": "sap-sipper",
+          "metLevel": 25,
+          "nickname": null,
+          "teraType": null
+        }
+      ],
+      "platform": "nintendo-switch",
+      "seenOnly": "avalugg basculegion bergmite dartrix decidueye enamorus goodra goomy kleavor landorus overqwil rowlet sliggoo sneasler sylveon thundurus tornadus ursaluna wyrdeer",
+      "settings": {
+        "story": true,
+        "pokedex": true,
+        "pokedexMode": "caught_and_seen",
+        "collectibles": true,
+        "pokedexCounts": true,
+        "collectiblesCount": true,
+        "optionalEntriesCount": true,
+        "optionalPokedexesCount": true
+      },
+      "createdAt": "2025-01-21T10:00:00",
+      "startedOn": "2025-05-21",
+      "archivedAt": "2026-06-20T12:00:00",
+      "milestones": {
+        "uxie 22": "2025-05-31 12:00:00, Optional milestone completed during exploration.",
+        "volo 22": "2025-06-04 12:00:00, Optional milestone completed during exploration.",
+        "heatran 22": "2025-06-01 12:00:00, Optional milestone completed during exploration.",
+        "cresselia 22": "2025-06-02 12:00:00, Optional milestone completed during exploration.",
+        "regigigas 22": "2025-06-03 12:00:00, Optional milestone completed during exploration.",
+        "lord-avalugg 22": "2025-05-27 12:00:00, Required story progress seeded for the staged fixture.",
+        "lord-kleavor 22": "2025-05-23 12:00:00, Required story progress seeded for the staged fixture.",
+        "lord-arcanine 22": "2025-05-25 12:00:00, Required story progress seeded for the staged fixture.",
+        "choose-starter 22": "2025-05-21 12:00:00, Required story progress seeded for the staged fixture.",
+        "lady-lilligant 22": "2025-05-24 12:00:00, Required story progress seeded for the staged fixture.",
+        "lord-electrode 22": "2025-05-26 12:00:00, Required story progress seeded for the staged fixture.",
+        "receive-pokedex 22": "2025-05-22 12:00:00, Required story progress seeded for the staged fixture.",
+        "commander-kamado 22": "2025-05-29 12:00:00, Required story progress seeded for the staged fixture.",
+        "choose-clan-leader 22": "2025-05-28 12:00:00, Required story progress seeded for the staged fixture.",
+        "origin-dialga-or-origin-palkia 22": "2025-05-30 12:00:00, Required story progress seeded for the staged fixture."
+      },
+      "completedOn": "2025-07-05",
+      "trainerName": "Dawn",
+      "collectibles": "22001/wisp-001 22001/wisp-002 22001/wisp-003 22001/wisp-004 22001/wisp-005 22001/wisp-006 22001/wisp-007 22001/wisp-008 22001/wisp-009 22001/wisp-010 22001/wisp-011 22001/wisp-012 22001/wisp-013 22001/wisp-014 22001/wisp-015 22001/wisp-016 22001/wisp-017 22001/wisp-018 22001/wisp-019 22001/wisp-020 22001/wisp-021 22001/wisp-022 22001/wisp-023 22001/wisp-024 22001/wisp-025 22001/wisp-026 22001/wisp-027 22001/wisp-028 22001/wisp-029 22001/wisp-030 22001/wisp-031 22001/wisp-032 22001/wisp-033 22001/wisp-034 22001/wisp-035 22001/wisp-036 22001/wisp-037 22001/wisp-038 22001/wisp-039 22001/wisp-040 22001/wisp-041 22001/wisp-042 22001/wisp-043 22001/wisp-044 22001/wisp-045 22001/wisp-046 22001/wisp-047 22001/wisp-048 22001/wisp-049 22001/wisp-050 22001/wisp-051 22001/wisp-052 22001/wisp-053 22001/wisp-054 22001/wisp-055 22001/wisp-056 22001/wisp-057 22001/wisp-058 22001/wisp-059 22001/wisp-060 22001/wisp-061 22001/wisp-062 22001/wisp-063 22001/wisp-064 22001/wisp-065 22001/wisp-066 22001/wisp-067 22001/wisp-068 22001/wisp-069 22001/wisp-070 22001/wisp-071 22001/wisp-072 22001/wisp-073 22001/wisp-074 22001/wisp-075 22001/wisp-076 22001/wisp-077 22001/wisp-078 22001/wisp-079 22001/wisp-080 22001/wisp-081 22001/wisp-082 22001/wisp-083 22001/wisp-084 22001/wisp-085 22001/wisp-086 22001/wisp-087 22001/wisp-088 22001/wisp-089 22001/wisp-090 22001/wisp-091 22001/wisp-092 22001/wisp-093 22001/wisp-094 22001/wisp-095 22001/wisp-096 22001/wisp-097",
+      "playtimeMinutes": 4300
+    },
+    {
+      "game": "sword",
+      "name": "Sword - Late Journey",
+      "tags": [
+        "Challenge Run",
+        "Late Journey"
+      ],
+      "notes": "Late-game fixture approaching the final required story milestones with a complete active team.",
+      "rules": [
+        "No Poké Center healing",
+        "No battle items"
+      ],
+      "caught": "abomasnow abra absol accelgor aegislash aerodactyl aggron alakazam altaria amaura amoonguss anorith arcanine archen archeops armaldo aromatisse aron articuno audino aurorus axew azumarill azurill bagon baltoy barbaracle barboach basculin beartic beheeyem beldum bellossom binacle bisharp blastoise blissey boldore bonsly bouffalant braviary bronzong bronzor budew bulbasaur buneary bunnelby butterfree carracosta carvanha caterpie chandelure chansey charizard charmander charmeleon cherrim cherubi chinchou cinccino clauncher clawitzer claydol clefable clefairy cleffa cloyster cobalion cofagrigus combee conkeldurr corphish corsola cottonee cradily crawdaunt croagunk crobat crustle cryogonal cubchoo cubone darmanitan darumaka deino delibird diggersby diglett ditto doublade dragalge dragonair dragonite drapion dratini drifblim drifloon drilbur druddigon dugtrio dunsparce duosion durant dusclops dusknoir duskull dwebble eevee electabuzz electivire electrike elekid elgyem emolga escavalier espeon espurr excadrill exeggcute exeggutor exploud farfetchd feebas ferroseed ferrothorn flareon fletchinder fletchling flygon foongus fraxure frillish froslass gabite gallade galvantula garbodor garchomp gardevoir gastly gastrodon gengar gible gigalith glaceon glalie gloom golbat goldeen golduck golett golurk gothita gothitelle gothorita growlithe gurdurr gyarados happiny haunter hawlucha haxorus heatmor heliolisk helioptile heracross herdier hippopotas hippowdon hitmonchan hitmonlee hitmontop honedge hoothoot horsea hydreigon igglybuff inkay ivysaur jellicent jigglypuff jolteon joltik jynx kabuto kabutops kadabra kangaskhan karrablast kingdra kingler kirlia klang klink klinklang koffing krabby krokorok krookodile lairon lampent lanturn lapras larvesta larvitar leafeon lickilicky lickitung liepard lileep lilligant lillipup linoone litwick lombre lopunny lotad loudred lucario ludicolo lunatone luxio luxray machamp machoke machop magby magikarp magmar magmortar magnemite magneton magnezone malamar mamoswine mandibuzz manectric mantine mantyke maractus marill marowak mawile meowstic meowth metagross metang metapod mienfoo mienshao milotic miltank mime-jr minccino moltres mr-mime munchlax munna musharna natu nidoking nidoqueen nidoran-f nidoran-m nidorina nidorino nincada ninetales ninjask noctowl nuzleaf octillery oddish omanyte omastar onix palpitoad pancham pangoro pawniard pelipper persian petilil pichu pidove pikachu piloswine pinsir politoed poliwag poliwhirl poliwrath ponyta porygon porygon-z porygon2 psyduck pupitar purrloin quagsire qwilfish raichu ralts rapidash regice regirock registeel relicanth remoraid reuniclus rhydon rhyhorn rhyperior riolu roggenrola roselia roserade rotom rufflet sableye salamence sandile sandshrew sandslash sawk scizor scolipede scrafty scraggy scyther seadra seaking sealeo seedot seismitoad sharpedo shedinja shelgon shellder shellos shelmet shiftry shinx shuckle sigilyph skarmory skorupi skrelp skuntank slowbro slowking slowpoke slurpuff smoochum sneasel snorlax snorunt snover solosis solrock spheal spiritomb spritzee squirtle starmie staryu steelix stoutland stunfisk stunky sudowoodo swablu swinub swirlix swoobat sylveon talonflame tangela tangrowth tauros tentacool tentacruel terrakion throh timburr tirtouga togekiss togepi togetic torkoal toxicroak tranquill trapinch trubbish tympole tyranitar tyrantrum tyrogue tyrunt umbreon unfezant vanillish vanillite vanilluxe vaporeon venipede venusaur vespiquen vibrava vileplume virizion volcarona vullaby vulpix wailmer wailord walrein wartortle weavile weezing whimsicott whirlipede whiscash whismur wigglytuff wingull wobbuffet woobat wooper wynaut xatu yamask zapdos zigzagoon zoroark zorua zubat zweilous",
+      "status": "paused",
+      "choices": {
+        "choose-tower": "tower-of-darkness",
+        "choose-starter": "grookey",
+        "choose-dojo-starter": "bulbasaur"
+      },
+      "history": [
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Choose Starter",
+          "pinned": true,
+          "happenedAt": "2025-05-07T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "pokemon_added",
+          "team": null,
+          "about": "subject rillaboom Buddy 48",
+          "title": "Added Rillaboom",
+          "pinned": false,
+          "happenedAt": "2025-05-07T14:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Receive Pokedex",
+          "pinned": false,
+          "happenedAt": "2025-05-08T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Grass Badge",
+          "pinned": false,
+          "happenedAt": "2025-05-09T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "pokemon_added",
+          "team": null,
+          "about": "subject corviknight 49",
+          "title": "Added Corviknight",
+          "pinned": false,
+          "happenedAt": "2025-05-09T14:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Water Badge",
+          "pinned": false,
+          "happenedAt": "2025-05-10T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Fire Badge",
+          "pinned": false,
+          "happenedAt": "2025-05-11T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "pokemon_added",
+          "team": null,
+          "about": "subject drednaw 50",
+          "title": "Added Drednaw",
+          "pinned": false,
+          "happenedAt": "2025-05-11T14:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Fighting Badge",
+          "pinned": false,
+          "happenedAt": "2025-05-12T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Fairy Badge",
+          "pinned": false,
+          "happenedAt": "2025-05-13T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "pokemon_added",
+          "team": null,
+          "about": "subject toxtricity 51",
+          "title": "Added Toxtricity",
+          "pinned": false,
+          "happenedAt": "2025-05-13T14:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Rock Badge",
+          "pinned": false,
+          "happenedAt": "2025-05-14T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Dark Badge",
+          "pinned": false,
+          "happenedAt": "2025-05-15T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "pokemon_added",
+          "team": null,
+          "about": "subject grimmsnarl 52",
+          "title": "Added Grimmsnarl",
+          "pinned": false,
+          "happenedAt": "2025-05-15T14:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Dragon Badge",
+          "pinned": false,
+          "happenedAt": "2025-05-16T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Champion Cup",
+          "pinned": false,
+          "happenedAt": "2025-05-17T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "pokemon_added",
+          "team": null,
+          "about": "subject dragapult 53",
+          "title": "Added Dragapult",
+          "pinned": false,
+          "happenedAt": "2025-05-17T14:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Defeat Eternatus",
+          "pinned": false,
+          "happenedAt": "2025-05-18T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Champion Leon",
+          "pinned": false,
+          "happenedAt": "2025-05-19T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Hall of Fame",
+          "pinned": false,
+          "happenedAt": "2025-05-20T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Post-Game Episode",
+          "pinned": false,
+          "happenedAt": "2025-05-21T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Arrive at the Isle of Armor",
+          "pinned": false,
+          "happenedAt": "2025-05-22T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Dojo Trials",
+          "pinned": false,
+          "happenedAt": "2025-05-23T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Choose Dojo Starter",
+          "pinned": false,
+          "happenedAt": "2025-05-24T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Receive Kubfu",
+          "pinned": false,
+          "happenedAt": "2025-05-25T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Tower Choice",
+          "pinned": false,
+          "happenedAt": "2025-05-26T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Tower of Two Fists",
+          "pinned": false,
+          "happenedAt": "2025-05-27T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Final Mustard Battle",
+          "pinned": false,
+          "happenedAt": "2025-05-28T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": "rillaboom Buddy 44 scary-face/growl/grass-knot/swift, corviknight 45 iron-defense/steel-wing/reflect/attract, drednaw 46 rock-polish/liquidation/revenge/jaw-lock, toxtricity 47 shock-wave/round/charge/noble-roar, grimmsnarl 48 shadow-claw/foul-play/round/fake-tears, dragapult 49 thunder/endure/hyper-beam/fire-blast",
+          "about": null,
+          "title": "Arrive at the Crown Tundra",
+          "pinned": false,
+          "happenedAt": "2025-05-29T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "pokemon_form_changed",
+          "team": null,
+          "about": "from toxtricity 51, to toxtricity-low-key 51",
+          "title": "Toxtricity changed form",
+          "pinned": false,
+          "happenedAt": "2025-06-16T18:01:00"
+        },
+        {
+          "body": null,
+          "kind": "journal_note",
+          "team": null,
+          "about": null,
+          "title": "Final preparations are underway.",
+          "pinned": true,
+          "happenedAt": "2026-12-29T19:19:10.845"
+        },
+        {
+          "body": null,
+          "kind": "status_change",
+          "team": null,
+          "about": null,
+          "title": "Paused",
+          "pinned": false,
+          "happenedAt": "2026-12-29T21:19:10.845"
+        }
+      ],
+      "pokemon": [
+        {
+          "ball": "zap-plate",
+          "form": "rillaboom",
+          "item": null,
+          "slot": 1,
+          "level": 48,
+          "metAt": "First partner",
+          "moves": [
+            "scary-face",
+            "growl",
+            "grass-knot",
+            "swift"
+          ],
+          "notes": "Team lead and fixture MVP.",
+          "shiny": false,
+          "gender": "male",
+          "nature": "quiet",
+          "roster": "active",
+          "ability": "overgrow",
+          "metLevel": 20,
+          "nickname": "Buddy",
+          "teraType": null
+        },
+        {
+          "ball": "zap-plate",
+          "form": "corviknight",
+          "item": null,
+          "slot": 2,
+          "level": 49,
+          "metAt": "Journey encounter 2",
+          "moves": [
+            "iron-defense",
+            "steel-wing",
+            "reflect",
+            "attract"
+          ],
+          "notes": "Reliable physical coverage.",
+          "shiny": false,
+          "gender": "female",
+          "nature": "bashful",
+          "roster": "active",
+          "ability": "pressure",
+          "metLevel": 20,
+          "nickname": null,
+          "teraType": null
+        },
+        {
+          "ball": "zap-plate",
+          "form": "drednaw",
+          "item": null,
+          "slot": 3,
+          "level": 50,
+          "metAt": "Journey encounter 3",
+          "moves": [
+            "rock-polish",
+            "liquidation",
+            "revenge",
+            "jaw-lock"
+          ],
+          "notes": "Defensive pivot for difficult matchups.",
+          "shiny": false,
+          "gender": "male",
+          "nature": "rash",
+          "roster": "active",
+          "ability": "strong-jaw",
+          "metLevel": 20,
+          "nickname": null,
+          "teraType": null
+        },
+        {
+          "ball": "zap-plate",
+          "form": "toxtricity",
+          "item": null,
+          "slot": 4,
+          "level": 51,
+          "metAt": "Journey encounter 4",
+          "moves": [
+            "shock-wave",
+            "round",
+            "charge",
+            "noble-roar"
+          ],
+          "notes": "Special coverage and utility.",
+          "shiny": false,
+          "gender": "female",
+          "nature": "calm",
+          "roster": "active",
+          "ability": "punk-rock",
+          "metLevel": 20,
+          "nickname": null,
+          "teraType": null
+        },
+        {
+          "ball": "zap-plate",
+          "form": "grimmsnarl",
+          "item": null,
+          "slot": 5,
+          "level": 52,
+          "metAt": "Journey encounter 5",
+          "moves": [
+            "shadow-claw",
+            "foul-play",
+            "round",
+            "fake-tears"
+          ],
+          "notes": "Late-route specialist.",
+          "shiny": false,
+          "gender": "male",
+          "nature": "gentle",
+          "roster": "active",
+          "ability": "prankster",
+          "metLevel": 20,
+          "nickname": null,
+          "teraType": null
+        },
+        {
+          "ball": "zap-plate",
+          "form": "dragapult",
+          "item": null,
+          "slot": 6,
+          "level": 53,
+          "metAt": "Journey encounter 6",
+          "moves": [
+            "thunder",
+            "endure",
+            "hyper-beam",
+            "fire-blast"
+          ],
+          "notes": "Flexible sixth member and snapshot coverage.",
+          "shiny": false,
+          "gender": "female",
+          "nature": "sassy",
+          "roster": "active",
+          "ability": "clear-body",
+          "metLevel": 20,
+          "nickname": null,
+          "teraType": null
+        },
+        {
+          "ball": "zap-plate",
+          "form": "orbeetle",
+          "item": null,
+          "slot": 7,
+          "level": 45,
+          "metAt": "Historical fixture encounter",
+          "moves": [
+            "shadow-ball",
+            "light-screen",
+            "confuse-ray",
+            "psycho-cut"
+          ],
+          "notes": "Reserve member kept ready for coverage changes.",
+          "shiny": false,
+          "gender": "male",
+          "nature": "hasty",
+          "roster": "reserve",
+          "ability": "swarm",
+          "metLevel": 27,
+          "nickname": null,
+          "teraType": null
+        }
+      ],
+      "platform": "nintendo-switch",
+      "seenOnly": "applin araquanid avalugg bergmite bewear blipbug boltund bounsweet carbink carkol charjabug chewtle cinderace coalossal comfey corviknight corvisquire cutiefly dedenne dewpider dhelmise dottler drampa drednaw drizzile dubwool eldegoss fomantis golisopod goodra goomy gossifleur gourgeist greedent grookey grubbin hakamo-o inteleon jangmo-o klefki kommo-o lurantis lycanroc mareanie mimikyu morelull mudbray mudsdale nickit noibat noivern oranguru orbeetle palossand passimian phantump pumpkaboo pyukumuku raboot ribombee rillaboom rockruff rolycoly rookidee salandit salazzle sandygast scorbunny shiinotic silvally skwovet sliggoo sobble steenee stufful thievul thwackey togedemaru toxapex trevenant tsareena turtonator type-null vikavolt wimpod wishiwashi wooloo yamper",
+      "settings": {
+        "story": true,
+        "pokedex": true,
+        "pokedexMode": "caught_and_seen",
+        "collectibles": true,
+        "pokedexCounts": true,
+        "collectiblesCount": true,
+        "optionalEntriesCount": true,
+        "optionalPokedexesCount": true
+      },
+      "createdAt": "2025-01-19T10:00:00",
+      "startedOn": "2025-05-07",
+      "archivedAt": null,
+      "milestones": {
+        "mustard 19": "2025-05-28 12:00:00, Required story progress seeded for the staged fixture.",
+        "eternatus 18": "2025-05-18 12:00:00, Required story progress seeded for the staged fixture.",
+        "dark-badge 18": "2025-05-15 12:00:00, Required story progress seeded for the staged fixture.",
+        "fire-badge 18": "2025-05-11 12:00:00, Required story progress seeded for the staged fixture.",
+        "rock-badge 18": "2025-05-14 12:00:00, Required story progress seeded for the staged fixture.",
+        "dojo-trials 19": "2025-05-23 12:00:00, Required story progress seeded for the staged fixture.",
+        "fairy-badge 18": "2025-05-13 12:00:00, Required story progress seeded for the staged fixture.",
+        "grass-badge 18": "2025-05-09 12:00:00, Required story progress seeded for the staged fixture.",
+        "water-badge 18": "2025-05-10 12:00:00, Required story progress seeded for the staged fixture.",
+        "champion-cup 18": "2025-05-17 12:00:00, Required story progress seeded for the staged fixture.",
+        "choose-tower 19": "2025-05-26 12:00:00, Required story progress seeded for the staged fixture.",
+        "dragon-badge 18": "2025-05-16 12:00:00, Required story progress seeded for the staged fixture.",
+        "champion-leon 18": "2025-05-19 12:00:00, Required story progress seeded for the staged fixture.",
+        "choose-starter 18": "2025-05-07 12:00:00, Required story progress seeded for the staged fixture.",
+        "fighting-badge 18": "2025-05-12 12:00:00, Required story progress seeded for the staged fixture.",
+        "receive-pokedex 18": "2025-05-08 12:00:00, Required story progress seeded for the staged fixture.",
+        "post-game-episode 18": "2025-05-21 12:00:00, Optional milestone completed during exploration.",
+        "tower-of-two-fists 19": "2025-05-27 12:00:00, Required story progress seeded for the staged fixture.",
+        "arrive-crown-tundra 20": "2025-05-29 12:00:00, Required story progress seeded for the staged fixture.",
+        "choose-dojo-starter 19": "2025-05-24 12:00:00, Optional milestone completed during exploration.",
+        "arrive-isle-of-armor 19": "2025-05-22 12:00:00, Required story progress seeded for the staged fixture."
+      },
+      "completedOn": null,
+      "trainerName": "Bea",
+      "collectibles": "19001/diglett-001 19001/diglett-002 19001/diglett-003 19001/diglett-004 19001/diglett-005 19001/diglett-006 19001/diglett-007 19001/diglett-008 19001/diglett-009 19001/diglett-010 19001/diglett-011 19001/diglett-012 19001/diglett-013 19001/diglett-014 19001/diglett-015 19001/diglett-016 19001/diglett-017 19001/diglett-018 19001/diglett-019 19001/diglett-020 19001/diglett-021 19001/diglett-022 19001/diglett-023 19001/diglett-024 19001/diglett-025 19001/diglett-026 19001/diglett-027 19001/diglett-028 19001/diglett-029 19001/diglett-030 19001/diglett-031 19001/diglett-032 19001/diglett-033 19001/diglett-034 19001/diglett-035 19001/diglett-036 19001/diglett-037 19001/diglett-038 19001/diglett-039 19001/diglett-040 19001/diglett-041 19001/diglett-042 19001/diglett-043 19001/diglett-044 19001/diglett-045 19001/diglett-046 19001/diglett-047 19001/diglett-048 19001/diglett-049 19001/diglett-050 19001/diglett-051 19001/diglett-052 19001/diglett-053 19001/diglett-054 19001/diglett-055 19001/diglett-056 19001/diglett-057 19001/diglett-058 19001/diglett-059 19001/diglett-060 19001/diglett-061 19001/diglett-062 19001/diglett-063 19001/diglett-064 19001/diglett-065 19001/diglett-066 19001/diglett-067 19001/diglett-068 19001/diglett-069 19001/diglett-070 19001/diglett-071 19001/diglett-072 19001/diglett-073 19001/diglett-074 19001/diglett-075 19001/diglett-076 19001/diglett-077 19001/diglett-078 19001/diglett-079 19001/diglett-080 19001/diglett-081 19001/diglett-082 19001/diglett-083 19001/diglett-084 19001/diglett-085 19001/diglett-086 19001/diglett-087 19001/diglett-088 19001/diglett-089 19001/diglett-090 19001/diglett-091 19001/diglett-092 19001/diglett-093 19001/diglett-094 19001/diglett-095 19001/diglett-096 19001/diglett-097 19001/diglett-098 19001/diglett-099 19001/diglett-100 19001/diglett-101 19001/diglett-102 19001/diglett-103 19001/diglett-104 19001/diglett-105 19001/diglett-106 19001/diglett-107 19001/diglett-108 19001/diglett-109 19001/diglett-110 19001/diglett-111 19001/diglett-112 19001/diglett-113",
+      "playtimeMinutes": 1974
+    },
+    {
+      "game": "x",
+      "name": "X - Late Journey",
+      "tags": [
+        "Late Journey"
+      ],
+      "notes": "Late-game fixture approaching the final required story milestones with a complete active team.",
+      "rules": null,
+      "caught": "abomasnow abra absol aerodactyl aggron alakazam altaria ampharos arbok ariados aron articuno audino azumarill azurill bagon banette barboach basculin beedrill bellossom bellsprout bibarel bidoof blastoise boldore bonsly budew buizel bulbasaur burmy butterfree carnivine carvanha caterpie charizard charmander charmeleon chatot chimecho chinchou chingling clamperl cloyster combee conkeldurr corphish corsola crawdaunt croagunk crobat crustle cubone delcatty delibird diglett ditto dodrio doduo dragonair dragonite drapion dratini drifblim drifloon dugtrio dunsparce dwebble eevee ekans electrike electrode espeon exeggcute exeggutor exploud farfetchd fearow flaaffy flareon floatzel flygon furret gabite gallade garbodor garchomp gardevoir gastly gengar geodude gible gigalith glaceon gligar gliscor gloom golbat goldeen golduck golem gorebyss gothita granbull graveler grumpig gulpin gurdurr gyarados hariyama haunter heracross hippopotas hippowdon honchkrow hoothoot hoppip horsea houndoom houndour huntail igglybuff illumise ivysaur jigglypuff jolteon jumpluff jynx kadabra kakuna kangaskhan kecleon kingdra kirlia krokorok krookodile lairon lanturn lapras larvitar leafeon ledian ledyba lickilicky lickitung liepard linoone lombre lotad loudred lucario ludicolo lunatone luvdisc machamp machoke machop magcargo magikarp magnemite magneton magnezone makuhita mamoswine manectric mantine mantyke mareep marill marowak masquerain mawile medicham meditite metapod mewtwo mightyena miltank mime-jr minun moltres mothim mr-mime munchlax murkrow nidoking nidoqueen nidoran-f nidoran-m nidorina nidorino nincada ninjask noctowl nosepass octillery oddish onix pachirisu panpour pansage pansear patrat pelipper pichu pidgeot pidgeotto pidgey pikachu piloswine pinsir plusle politoed poliwag poliwhirl poliwrath poochyena probopass psyduck pupitar purrloin quagsire qwilfish raichu ralts relicanth remoraid rhydon rhyhorn rhyperior riolu roggenrola roselia roserade rotom sableye salamence sandile sandshrew sandslash sawk scizor scolipede scrafty scraggy scyther seadra seaking sentret seviper sharpedo shedinja shelgon shellder shuckle shuppet sigilyph simipour simisage simisear skarmory skiploom skitty skorupi skuntank slowbro slowking slowpoke slugma smeargle smoochum sneasel snorlax snover snubbull solrock spearow spinarak spinda spoink squirtle staraptor staravia starly starmie staryu steelix stunky sudowoodo surskit swablu swalot swellow swinub swoobat taillow tauros teddiursa tentacool tentacruel throh timburr torkoal toxicroak trapinch trubbish tyranitar umbreon ursaring vaporeon venipede venusaur vespiquen vibrava victreebel vileplume volbeat voltorb wailmer wailord wartortle watchog weavile weedle weepinbell whirlipede whiscash whismur wigglytuff wingull wobbuffet woobat wooper wormadam wynaut yanma yanmega zangoose zapdos zigzagoon zoroark zorua zubat",
+      "status": "paused",
+      "choices": {
+        "choose-fossil": "jaw-fossil",
+        "choose-kalos-starter": "chespin",
+        "choose-kanto-starter": "bulbasaur"
+      },
+      "history": [
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Choose Kalos Starter",
+          "pinned": true,
+          "happenedAt": "2025-04-02T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "pokemon_added",
+          "team": null,
+          "about": "subject greninja Ace 48",
+          "title": "Added Greninja",
+          "pinned": false,
+          "happenedAt": "2025-04-02T14:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Receive Pokedex",
+          "pinned": false,
+          "happenedAt": "2025-04-03T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Bug Badge",
+          "pinned": false,
+          "happenedAt": "2025-04-04T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "pokemon_added",
+          "team": null,
+          "about": "subject talonflame 49",
+          "title": "Added Talonflame",
+          "pinned": false,
+          "happenedAt": "2025-04-04T14:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Choose Kanto Starter",
+          "pinned": false,
+          "happenedAt": "2025-04-05T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Fossil Choice",
+          "pinned": false,
+          "happenedAt": "2025-04-06T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "pokemon_added",
+          "team": null,
+          "about": "subject venusaur 50",
+          "title": "Added Venusaur",
+          "pinned": false,
+          "happenedAt": "2025-04-06T14:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Cliff Badge",
+          "pinned": false,
+          "happenedAt": "2025-04-07T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Rumble Badge",
+          "pinned": false,
+          "happenedAt": "2025-04-08T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "pokemon_added",
+          "team": null,
+          "about": "subject aegislash 51",
+          "title": "Added Aegislash",
+          "pinned": false,
+          "happenedAt": "2025-04-08T14:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Plant Badge",
+          "pinned": false,
+          "happenedAt": "2025-04-09T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Voltage Badge",
+          "pinned": false,
+          "happenedAt": "2025-04-10T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "pokemon_added",
+          "team": null,
+          "about": "subject heliolisk 52",
+          "title": "Added Heliolisk",
+          "pinned": false,
+          "happenedAt": "2025-04-10T14:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Fairy Badge",
+          "pinned": false,
+          "happenedAt": "2025-04-11T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Psychic Badge",
+          "pinned": false,
+          "happenedAt": "2025-04-12T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "pokemon_added",
+          "team": null,
+          "about": "subject goodra 53",
+          "title": "Added Goodra",
+          "pinned": false,
+          "happenedAt": "2025-04-12T14:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Lysandre Labs",
+          "pinned": false,
+          "happenedAt": "2025-04-13T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Team Flare Secret HQ",
+          "pinned": false,
+          "happenedAt": "2025-04-14T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Iceberg Badge",
+          "pinned": false,
+          "happenedAt": "2025-04-15T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Elite Four Malva",
+          "pinned": false,
+          "happenedAt": "2025-04-16T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Elite Four Siebold",
+          "pinned": false,
+          "happenedAt": "2025-04-17T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Kiloude City",
+          "pinned": false,
+          "happenedAt": "2025-04-23T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": null,
+          "about": null,
+          "title": "Looker Bureau",
+          "pinned": false,
+          "happenedAt": "2025-04-24T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "story_milestone",
+          "team": "greninja Ace 44 spikes/hidden-power/hydro-cannon/attract, talonflame 45 taunt/protect/u-turn/thief, venusaur 46 grass-knot/giga-impact/earthquake/sleep-powder, aegislash 47 false-swipe/iron-head/shadow-ball/facade, heliolisk 48 cut/quick-attack/sandstorm/sleep-talk, goodra 49 frustration/hyper-beam/giga-impact/outrage",
+          "about": null,
+          "title": "Terminus Cave",
+          "pinned": false,
+          "happenedAt": "2025-04-25T12:00:00"
+        },
+        {
+          "body": null,
+          "kind": "journal_note",
+          "team": null,
+          "about": null,
+          "title": "Final preparations are underway.",
+          "pinned": true,
+          "happenedAt": "2026-12-29T19:19:10.845"
+        },
+        {
+          "body": null,
+          "kind": "status_change",
+          "team": null,
+          "about": null,
+          "title": "Paused",
+          "pinned": false,
+          "happenedAt": "2026-12-29T21:19:10.845"
+        }
+      ],
+      "pokemon": [
+        {
+          "ball": "zap-plate",
+          "form": "greninja",
+          "item": null,
+          "slot": 1,
+          "level": 48,
+          "metAt": "First partner",
+          "moves": [
+            "spikes",
+            "hidden-power",
+            "hydro-cannon",
+            "attract"
+          ],
+          "notes": "Team lead and fixture MVP.",
+          "shiny": false,
+          "gender": "male",
+          "nature": "serious",
+          "roster": "active",
+          "ability": "torrent",
+          "metLevel": 20,
+          "nickname": "Ace",
+          "teraType": null
+        },
+        {
+          "ball": "zap-plate",
+          "form": "talonflame",
+          "item": null,
+          "slot": 2,
+          "level": 49,
+          "metAt": "Journey encounter 2",
+          "moves": [
+            "taunt",
+            "protect",
+            "u-turn",
+            "thief"
+          ],
+          "notes": "Reliable physical coverage.",
+          "shiny": false,
+          "gender": "female",
+          "nature": "jolly",
+          "roster": "active",
+          "ability": "flame-body",
+          "metLevel": 20,
+          "nickname": null,
+          "teraType": null
+        },
+        {
+          "ball": "zap-plate",
+          "form": "venusaur",
+          "item": null,
+          "slot": 3,
+          "level": 50,
+          "metAt": "Journey encounter 3",
+          "moves": [
+            "grass-knot",
+            "giga-impact",
+            "earthquake",
+            "sleep-powder"
+          ],
+          "notes": "Defensive pivot for difficult matchups.",
+          "shiny": false,
+          "gender": "male",
+          "nature": "naive",
+          "roster": "active",
+          "ability": "overgrow",
+          "metLevel": 20,
+          "nickname": null,
+          "teraType": null
+        },
+        {
+          "ball": "zap-plate",
+          "form": "aegislash",
+          "item": null,
+          "slot": 4,
+          "level": 51,
+          "metAt": "Journey encounter 4",
+          "moves": [
+            "false-swipe",
+            "iron-head",
+            "shadow-ball",
+            "facade"
+          ],
+          "notes": "Special coverage and utility.",
+          "shiny": false,
+          "gender": "female",
+          "nature": "modest",
+          "roster": "active",
+          "ability": "stance-change",
+          "metLevel": 20,
+          "nickname": null,
+          "teraType": null
+        },
+        {
+          "ball": "zap-plate",
+          "form": "heliolisk",
+          "item": null,
+          "slot": 5,
+          "level": 52,
+          "metAt": "Journey encounter 5",
+          "moves": [
+            "cut",
+            "quick-attack",
+            "sandstorm",
+            "sleep-talk"
+          ],
+          "notes": "Late-route specialist.",
+          "shiny": false,
+          "gender": "male",
+          "nature": "mild",
+          "roster": "active",
+          "ability": "dry-skin",
+          "metLevel": 20,
+          "nickname": null,
+          "teraType": null
+        },
+        {
+          "ball": "zap-plate",
+          "form": "goodra",
+          "item": null,
+          "slot": 6,
+          "level": 53,
+          "metAt": "Journey encounter 6",
+          "moves": [
+            "frustration",
+            "hyper-beam",
+            "giga-impact",
+            "outrage"
+          ],
+          "notes": "Flexible sixth member and snapshot coverage.",
+          "shiny": false,
+          "gender": "female",
+          "nature": "quiet",
+          "roster": "active",
+          "ability": "sap-sipper",
+          "metLevel": 20,
+          "nickname": null,
+          "teraType": null
+        }
+      ],
+      "platform": null,
+      "seenOnly": "accelgor alomomola amoonguss axew beartic bisharp braixen bunnelby chandelure chesnaught chespin cryogonal cubchoo deino delphox diggersby druddigon ducklett duosion durant emolga escavalier fennekin ferroseed ferrothorn flabebe fletchinder fletchling floette florges foongus fraxure froakie frogadier furfrou gogoat golett golurk gothitelle gothorita greninja haxorus heatmor hydreigon karrablast lampent litleo litwick mienfoo mienshao pancham pangoro pawniard pyroar quilladin reuniclus scatterbug shelmet skiddo solosis spewpa stunfisk swanna talonflame vanillish vanillite vanilluxe vivillon zweilous",
+      "settings": {
+        "story": true,
+        "pokedex": true,
+        "pokedexMode": "caught_and_seen",
+        "collectibles": true,
+        "pokedexCounts": true,
+        "collectiblesCount": true,
+        "optionalEntriesCount": true,
+        "optionalPokedexesCount": false
+      },
+      "createdAt": "2025-01-14T10:00:00",
+      "startedOn": "2025-04-02",
+      "archivedAt": null,
+      "milestones": {
+        "zygarde 13": "2025-04-25 12:00:00, Optional milestone completed during exploration.",
+        "bug-badge 13": "2025-04-04 12:00:00, Required story progress seeded for the staged fixture.",
+        "cliff-badge 13": "2025-04-07 12:00:00, Required story progress seeded for the staged fixture.",
+        "fairy-badge 13": "2025-04-11 12:00:00, Required story progress seeded for the staged fixture.",
+        "plant-badge 13": "2025-04-09 12:00:00, Required story progress seeded for the staged fixture.",
+        "kiloude-city 13": "2025-04-23 12:00:00, Optional milestone completed during exploration.",
+        "rumble-badge 13": "2025-04-08 12:00:00, Required story progress seeded for the staged fixture.",
+        "choose-fossil 13": "2025-04-06 12:00:00, Required story progress seeded for the staged fixture.",
+        "iceberg-badge 13": "2025-04-15 12:00:00, Required story progress seeded for the staged fixture.",
+        "looker-bureau 13": "2025-04-24 12:00:00, Optional milestone completed during exploration.",
+        "lysandre-labs 13": "2025-04-13 12:00:00, Required story progress seeded for the staged fixture.",
+        "psychic-badge 13": "2025-04-12 12:00:00, Required story progress seeded for the staged fixture.",
+        "voltage-badge 13": "2025-04-10 12:00:00, Required story progress seeded for the staged fixture.",
+        "pokemon-league 13": "2025-04-16 12:00:00, Required story progress seeded for the staged fixture.",
+        "receive-pokedex 13": "2025-04-03 12:00:00, Required story progress seeded for the staged fixture.",
+        "choose-kalos-starter 13": "2025-04-02 12:00:00, Required story progress seeded for the staged fixture.",
+        "choose-kanto-starter 13": "2025-04-05 12:00:00, Required story progress seeded for the staged fixture.",
+        "team-flare-secret-hq 13": "2025-04-14 12:00:00, Required story progress seeded for the staged fixture."
+      },
+      "completedOn": null,
+      "trainerName": null,
+      "collectibles": null,
+      "playtimeMinutes": null
+    }
+  ],
+  "profile": {
+    "icon": null,
+    "name": null,
+    "trainerName": "Rowan"
+  },
+  "favourites": [
+    "eevee",
+    "garchomp",
+    "gengar",
+    "lucario",
+    "pikachu"
+  ],
+  "preferences": {
+    "motion": "none",
+    "default_track_story": false,
+    "search_filters_open": true,
+    "default_pokedex_mode": "caught_only",
+    "default_track_collectibles": false
+  }
+}
