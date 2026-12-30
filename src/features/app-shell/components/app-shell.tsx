@@ -68,6 +68,7 @@ export const AppShell = ({
         isApp
           ? "pb-[calc(4.25rem+env(safe-area-inset-bottom))] [--toast-bottom:4.75rem] md:pb-0 md:[--toast-bottom:1.5rem]"
           : "[--toast-bottom:1.5rem]",
+        bar === "front" && "front-frame",
       )}
     >
       {isApp ? <MotionPreferenceMark /> : null}

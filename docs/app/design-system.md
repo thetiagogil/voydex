@@ -87,8 +87,8 @@ ends on a straight foot from edge to edge (2026-12-25, it was round), yet
 stays calm on a tall band (the front page,
 Statistics on a phone). `ink-3` holds 4.5:1 on a band down to `#D3E2F8`, so
 anything deeper needs a darker `ink-3` first. The band carries
-no mark: the faint Poké Ball at its right edge is the front page's alone,
-and a Specialist's type stands in that place on Statistics.
+no mark, the front page's included (2026-12-30): only a Specialist's type
+stands at its right edge, on Statistics.
 
 - **Lists** (Plays, Plans, Collection, the Codex's games and Pokémon, a
   game's Pokédex): the title, its one line, the main button, the toolbar and
@@ -135,7 +135,8 @@ and calm meanings (settled 2026-10-19).
   shared steps in `app-utilities.css`, never its own size, line height or
   tracking: `title-display` (a celebration or a front door: a trainer
   title, Welcome back, the front page's title; 36, 52 from 640px, 64 from
-  1024px),
+  1024px, where the front page's also grows or shrinks with the window, as
+  that whole page does: `front-fit` and `front-grow`, for it alone),
   `title-hero` (a subject's head: a Pokémon, a Play, a game, the next
   objective; 36, then 48), `title-page` (a page's head: the lists, a Plan, an
   error page, a sheet's subject; 28, then 36), `title-section` (a section, a
@@ -261,7 +262,7 @@ and calm meanings (settled 2026-10-19).
   width, so changing section never flickers or nudges the other links. The
   bar sits on the red strip (2026-11-20, `page-band-strip` in `band-deep`,
   the Center's roof, on the site as in the app), which covers
-  the top of the Poké Ball mark and steps down only round the logo, like a
+  the top of the band and steps down only round the logo, like a
   tab. The band leaves room under the strip before its title and ends on a
   straight edge. Its words are white, the V tile is white with a red V, the
   current section is a white tab with red words, the Codex sits with the
@@ -403,12 +404,13 @@ once-per-visit reveals on Statistics: its title rises in, its covers fade
 up and a title's Pokémon pop in (`animate-pop-in`), once per browser tab. A reveal takes its name from
 `useFirstVisit` as `data-first-visit`, and `FirstVisitGuard` in the root
 layout keeps one the tab has seen still from first paint, so a reload never
-starts it. Lists of cards appear at once as you scroll, with no fade, the same in every list. Controls don't bounce, and nothing loops but three quiet
-exceptions: the front page's shelf of covers drifting by
-(`animate-shelf-drift`), a Team Planner slot wiggling while it waits to
+starts it. Lists of cards appear at once as you scroll, with no fade, the same in every list. Controls don't bounce, and nothing loops but two quiet
+exceptions: a Team Planner slot wiggling while it waits to
 be swapped (`animate-wiggle`), and the places lit on a region's map fading out
 and back while you ask for them (`animate-map-glow`), as the
-games' own Pokédex map blinks them; all keep still under reduced motion. `app-base.css` honours
+games' own Pokédex map blinks them; both keep still under reduced motion. The
+front page's example Play goes from game to game by itself for one round, then
+rests (`FrontPlays`). `app-base.css` honours
 reduced motion. A page change carries the band (#67): the bars stay put,
 the band's blue eases (200ms) from the old page's band to the new one's
 height, and the old page melts into the new one (200ms, the two always adding

@@ -26,7 +26,7 @@ export const samplePlayProgress = [
 
 export const samplePlayTeam: readonly PublicPokemon[] = [
   { name: "Charizard", slug: "charizard", types: ["fire", "flying"] },
-  { name: "Pikachu", slug: "pikachu", types: ["electric"] },
+  { name: "Jolteon", slug: "jolteon", types: ["electric"] },
   { name: "Lapras", slug: "lapras", types: ["water", "ice"] },
   { name: "Snorlax", slug: "snorlax", types: ["normal"] },
   { name: "Gengar", slug: "gengar", types: ["ghost", "poison"] },
