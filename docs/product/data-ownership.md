@@ -62,7 +62,9 @@ above as the source of truth but moves where they live:
   for a newer backup another device saved: with nothing new here it comes
   down by itself; when both changed, a dialog asks which to keep (this
   device's goes up as the newest, or the other's replaces this one's) and
-  nothing backs up until you answer. **Restore from account** puts one of
+  nothing backs up until you answer. Offline nothing is asked of the
+  network: the Account backup row says it backs up when you're back
+  online, and it does by itself. **Restore from account** puts one of
   those 3 backups in place of the device's data; it then goes up as the
   newest. Importing a file while logged in does the same.
 - **Two worlds on a device**: its own data, made without an account, and the
