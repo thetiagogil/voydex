@@ -61,7 +61,7 @@ vi.mock("@/modules/mainline/features/plays/hub/client/play-page-reads", () => ({
   }),
 }));
 
-const { prepareMainlineTabs } =
+const { prepareMainlineTabs, readPlayAhead } =
   await import("@/modules/mainline/public-page-reads");
 const { currentPageReadRevision, movePageReadRevision, startPageRead } =
   await import("@/platform/local-db/page-reads");
@@ -157,5 +157,37 @@ describe("prepareMainlineTabs", () => {
 
     showStory();
     await vi.waitFor(() => expect(started).toEqual(["home:", "plays"]));
+  });
+});
+
+describe("readPlayAhead", () => {
+  it("reads the Play's head and Overview side by side, and keeps them for when it opens", async () => {
+    const db = {} as LocalDb;
+    const { overview, shell } = (
+      await import("@/modules/mainline/features/plays/hub/client/play-page-reads")
+    ).playPageReads("pressed");
+    const before = started.length;
+
+    readPlayAhead(db, "pressed");
+
+    /* Neither waits for the other. */
+    await vi.waitFor(() =>
+      expect(started.slice(before).sort()).toEqual([
+        "overview:pressed",
+        "shell:pressed",
+      ]),
+    );
+    finish("shell:pressed");
+    finish("overview:pressed");
+    await new Promise((resolve) => setTimeout(resolve, 20));
+
+    /* The Play opening now asks for nothing: its reads are in. */
+    const at = currentPageReadRevision();
+
+    await Promise.all([
+      startPageRead(db, shell.key, at, shell.read),
+      startPageRead(db, overview.key, at, overview.read),
+    ]);
+    expect(started.slice(before)).toHaveLength(2);
   });
 });

@@ -9,6 +9,7 @@ import { PlayCardProgress } from "@/modules/mainline/features/plays/shared/compo
 import { PlayCardTeam } from "@/modules/mainline/features/plays/shared/components/play-card-team";
 import { PlayCardStatus } from "@/modules/mainline/features/plays/shared/components/play-card-status";
 import { PlayToken } from "@/modules/mainline/features/plays/shared/components/play-token";
+import { usePlayReadAhead } from "@/modules/mainline/features/plays/shared/client/use-play-read-ahead";
 import { PlayCardHeading } from "@/modules/mainline/features/plays/shared/components/play-card-heading";
 import type { PlayBrowseItem } from "@/modules/mainline/features/plays/shared/types";
 import { formatPlayMinutes } from "@/modules/mainline/features/plays/shared/utils/play-formatters";
@@ -59,6 +60,7 @@ const PlayCardFacts = ({ play }: Pick<PlayCardProps, "play">) => (
 export const PlayCard = ({ actions, eyebrow, play }: PlayCardProps) => {
   const gameName = play.game_name ?? "Unknown game";
   const withActions = Boolean(actions && play.play_id);
+  const readAhead = usePlayReadAhead(play.play_id);
   /*
    * The box that holds the padding is the measure, so a card with a "⋯"
    * and one without change form at the same width.
@@ -110,6 +112,7 @@ export const PlayCard = ({ actions, eyebrow, play }: PlayCardProps) => {
       <Link
         href={appRoutes.mainlinePlay(play.play_id)}
         data-slot="card-open"
+        onPointerDown={readAhead}
         className={cn(
           layoutClassName,
           "rounded-[inherit] p-(--card-spacing) outline-none",
@@ -123,6 +126,7 @@ export const PlayCard = ({ actions, eyebrow, play }: PlayCardProps) => {
     <Link
       href={appRoutes.mainlinePlay(play.play_id)}
       className="group/card-link block h-full rounded-lg outline-none"
+      onPointerDown={readAhead}
     >
       <Card size="sm" variant="interactive" className={layoutClassName}>
         {content}
