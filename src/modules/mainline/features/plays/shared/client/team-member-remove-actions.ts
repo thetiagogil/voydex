@@ -98,7 +98,7 @@ export const replaceMainlinePlayPokemonAction = async ({
       throw new Error("Unable to replace it.");
     }
 
-    notifyLocalSave();
+    notifyLocalSave({ removes: true });
 
     return { message: "Replaced", status: "success" };
   } catch (error) {
@@ -133,7 +133,7 @@ export const removeMainlinePlayPokemonAction = async ({
       throw new Error("Unable to delete it.");
     }
 
-    notifyLocalSave();
+    notifyLocalSave({ removes: true });
 
     return { message: "Deleted", status: "success" };
   } catch (error) {

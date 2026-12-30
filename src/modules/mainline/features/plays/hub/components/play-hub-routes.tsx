@@ -21,7 +21,10 @@ import { MainlinePlayTeamAnalysis } from "@/modules/mainline/features/plays/hub/
 import { MainlinePlayTeamPlan } from "@/modules/mainline/features/plays/hub/views/team/team-plan/mainline-play-team-plan";
 import { MainlinePlayTeamRoster } from "@/modules/mainline/features/plays/hub/views/team/team-roster/mainline-play-team-roster";
 import { useLocalPageData } from "@/modules/mainline/shared/client/use-local-page-data";
-import { useKeepPageReadsReady } from "@/platform/local-db/local-db-context";
+import {
+  PageReadScope,
+  useKeepPageReadsReady,
+} from "@/platform/local-db/local-db-context";
 
 /*
  * The Play hub's routes, read on the device. Each route file stays thin and
@@ -47,7 +50,8 @@ export const PlayShellRoute = ({
       editing={data.editing ?? undefined}
       playId={playId}
     >
-      {children}
+      {/* A section whose data changed starts over without the Play's head. */}
+      <PageReadScope>{children}</PageReadScope>
     </MainlinePlayShell>
   );
 };

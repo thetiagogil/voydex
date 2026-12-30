@@ -92,6 +92,22 @@ test.describe("Play settings", () => {
       name: `Delete ${playName}?`,
     });
     await expectAccessible(page);
+    /* From here on, Plays never shows it again, not even while it reads. */
+    await page.evaluate((name) => {
+      const seen = window as unknown as { sawDeletedPlay: boolean };
+
+      seen.sawDeletedPlay = false;
+      new MutationObserver(() => {
+        if (
+          location.pathname === "/app/plays" &&
+          document
+            .querySelector("main [aria-label='Play library']")
+            ?.textContent?.includes(name)
+        ) {
+          seen.sawDeletedPlay = true;
+        }
+      }).observe(document.body, { childList: true, subtree: true });
+    }, playName);
     /* The message comes with the save and may be gone once Plays loads. */
     const saved = waitForAction(page);
     await confirm.getByRole("button", { name: "Delete Play" }).click();
@@ -101,6 +117,12 @@ test.describe("Play settings", () => {
     );
 
     await page.waitForURL("**/app/plays");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Plays");
+    expect(
+      await page.evaluate(
+        () => (window as unknown as { sawDeletedPlay: boolean }).sawDeletedPlay,
+      ),
+    ).toBe(false);
 
     await page.goto(`/app/plays/play?id=${playId}`);
     await expect(

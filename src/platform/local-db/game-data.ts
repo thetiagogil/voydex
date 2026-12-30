@@ -678,11 +678,13 @@ const installFiles = async (
   { quiet = false, update = true }: InstallFilesOptions = {},
 ): Promise<GameDataInstall> => {
   let changed = true;
+  let updated = false;
 
   try {
     const result = await installFilesOnce(db, entries, options, { update });
 
     changed = result.status !== "already-installed";
+    updated = result.status === "updated";
 
     /* The tables grew: the device looks at them again (`table-stats`). */
     if (changed && !quiet) await refreshTableStats(db, "game");
@@ -693,7 +695,7 @@ const installFiles = async (
      * Pages read before the game was on the device read it again; so do
      * they after a failure, which may have put in some files.
      */
-    if (changed && !quiet) movePageReadRevision();
+    if (changed && !quiet) movePageReadRevision({ forgets: updated });
   }
 };
 
