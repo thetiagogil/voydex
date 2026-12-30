@@ -11,6 +11,7 @@ import {
   GameDataRefusedError,
   hasGameFile,
   installGame,
+  installGames,
   installGameBase,
   installGameLearnsets,
   parseGameDataVersions,
@@ -366,6 +367,49 @@ describe("installGame", () => {
     await expect(readInstalledGameData(db)).resolves.toEqual(
       new Map([["base", base.entry.hash]]),
     );
+  });
+});
+
+describe("installGames", () => {
+  it("puts several games in together, the rows of each table in one copy", async () => {
+    const db = await createDevice();
+    const exec = vi.spyOn(db, "exec");
+    const before = currentPageReadRevision();
+
+    await installGames(db, ["swsh", "sv"], {
+      download: createDownload(),
+      versions,
+    });
+
+    await expect(readInstalledGameData(db)).resolves.toEqual(
+      new Map([
+        ["base", base.entry.hash],
+        ["sv", sv.entry.hash],
+        ["swsh", swsh.entry.hash],
+      ]),
+    );
+    /* One write out for the base and one for the games. */
+    expect(
+      exec.mock.calls.filter(([sql]) => sql === "CHECKPOINT"),
+    ).toHaveLength(2);
+    /* The caller tells the screens. */
+    expect(currentPageReadRevision()).toBe(before);
+  });
+
+  it("puts none of them in when one fails", async () => {
+    const db = await createDevice();
+
+    await expect(
+      installGames(db, ["swsh", "sv"], {
+        download: vi.fn(async (path: string, onBytes) => {
+          if (path === sv.entry.path) throw new Error("offline");
+
+          return createDownload()(path, onBytes);
+        }),
+        versions,
+      }),
+    ).rejects.toThrow("offline");
+    await expect(readInstalledGameData(db)).resolves.toEqual(new Map());
   });
 });
 

@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import type { PGlite } from "@electric-sql/pglite";
 
+import { makeBackupFile } from "@/platform/local-db/backups";
 import type { OwnDataStore } from "@/platform/local-db/device-copy";
 import {
   backUpDevice,
@@ -190,6 +191,28 @@ describe("a friend's device, and an account logged in on it for a while", () => 
     await expect(readPlayNames(friend)).resolves.toEqual([
       "Made while logged in",
     ]);
+  });
+
+  it("goes on when a reload cut logging in short after the copy was kept", async () => {
+    const { account } = createAccount();
+    const { holds, store } = createStore();
+
+    /* Kept, then the page went before the cleared device was written. */
+    await store.save(
+      (await makeBackupFile(friend, new Date("2026-11-22T10:00:00Z"))).bytes,
+    );
+
+    await logIn(friend, account, store);
+    expect(await readPlayNames(friend)).toEqual([]);
+    expect((await readDeviceAccount(friend)).accountId).toBe(accountId);
+    expect(holds()).toBe(true);
+
+    /* The copy is the device's own data, whole: it comes back at log out. */
+    await clearAccountData(friend);
+    await expect(
+      bringOwnDataBack(friend, store, { ensureGames }),
+    ).resolves.toBe(true);
+    await expect(readPlayNames(friend)).resolves.toEqual(["Friend's run"]);
   });
 
   it("never puts the kept data over an account's, or over newer data of the device's own", async () => {
