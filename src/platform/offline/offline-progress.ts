@@ -10,7 +10,8 @@ import { z } from "zod";
  * bar's status (`OfflineStatus`) shows it. Null parts aren't known yet.
  *
  * The device remembers the last counts it saw, so after a reload the bar
- * shows where things stood at once, before the device is read again.
+ * shows where things stood at once, before the device is read again, and
+ * a second tab follows the one that downloads.
  */
 
 /*
@@ -111,17 +112,35 @@ export const setOfflineProgress = (change: Partial<OfflineProgress>) => {
   for (const listener of listeners) listener();
 };
 
-const subscribe = (listener: () => void) => {
+/*
+ * Only one tab downloads at a time (`game-downloads.ts`), and it stores its
+ * counts as they change. The other tabs take them from there, so every
+ * tab's bar says the same figure. The tab that downloads keeps its own.
+ */
+const onStored = (event: StorageEvent) => {
+  if (event.key !== storageKey || progress.running) return;
+
+  progress = { ...progress, ...readStoredProgress() };
+
+  for (const listener of listeners) listener();
+};
+
+/* Hears every change, this tab's and another tab's, until its return is called. */
+export const watchOfflineProgress = (listener: () => void) => {
+  if (!listeners.size) window.addEventListener("storage", onStored);
+
   listeners.add(listener);
 
   return () => {
     listeners.delete(listener);
+
+    if (!listeners.size) window.removeEventListener("storage", onStored);
   };
 };
 
 export const useOfflineProgress = () =>
   useSyncExternalStore(
-    subscribe,
+    watchOfflineProgress,
     () => progress,
     () => initial,
   );
