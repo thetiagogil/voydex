@@ -15,7 +15,10 @@ import {
   useAccountOpenProgress,
   type AccountOpenProgress,
 } from "@/platform/local-db/account-runner";
+import { beganOnNewDevice } from "@/platform/local-db/open-early";
 import {
+  getStartupPercent,
+  getStartupShares,
   getStartupSteps,
   getStartupTitle,
   startupStepLabels,
@@ -52,15 +55,15 @@ const describeProgress = (progress: AccountOpenProgress) => {
     case "games":
       return {
         detail: `${progress.done} of ${progress.total} ${progress.total === 1 ? "game" : "games"}`,
-        fraction: progress.total ? progress.done / progress.total : null,
+        fraction: progress.total ? progress.done / progress.total : 0,
         key: "games" as const,
       };
     case "applying":
-      return { detail: null, fraction: null, key: "applying" as const };
+      return { detail: null, fraction: 0, key: "applying" as const };
     case "pages":
-      return { detail: null, fraction: null, key: "pages" as const };
+      return { detail: null, fraction: 0, key: "pages" as const };
     default:
-      return { detail: null, fraction: null, key: "account" as const };
+      return { detail: null, fraction: 0, key: "account" as const };
   }
 };
 
@@ -75,6 +78,8 @@ const OpenStep = ({ onLogOut }: { onLogOut: () => Promise<void> }) => {
   const [leaving, setLeaving] = useState(false);
   const [retrying, setRetrying] = useState(false);
   const steps = getStartupSteps(true);
+  /* The device's own share came first, on the start screen. */
+  const [shares] = useState(() => getStartupShares(true, beganOnNewDevice()));
 
   const logOut = async () => {
     setLeaving(true);
@@ -100,9 +105,13 @@ const OpenStep = ({ onLogOut }: { onLogOut: () => Promise<void> }) => {
     <div className="flex flex-col items-center gap-4">
       <LoadingSteps
         title={getStartupTitle(true)}
-        steps={steps.map((stepKey) => startupStepLabels[stepKey])}
-        current={steps.indexOf(key)}
-        fraction={fraction}
+        step={startupStepLabels[key]}
+        percent={getStartupPercent({
+          current: steps.indexOf(key),
+          fraction,
+          shares,
+        })}
+        showFigure
         detail={detail}
       />
       {/*
@@ -237,10 +246,12 @@ export const AccountGate = ({
         <GateFrame>
           <LoadingSteps
             title={getStartupTitle(false)}
-            steps={getStartupSteps(false).map(
-              (stepKey) => startupStepLabels[stepKey],
-            )}
-            current={getStartupSteps(false).indexOf("pages")}
+            step={startupStepLabels.pages}
+            percent={getStartupPercent({
+              current: getStartupSteps(false).indexOf("pages"),
+              fraction: 0,
+              shares: getStartupShares(false, false),
+            })}
           />
         </GateFrame>
       ) : (

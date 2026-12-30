@@ -273,25 +273,31 @@ const BarLinkSample = () => (
   </Specimen>
 );
 
-const openingSteps = ["Your device", "Game data", "Your Plays"];
-
 const LoadingStepsSample = () => (
   <>
     <Specimen
-      label="how far it is"
-      note="The step fills as it goes"
+      label="a long wait"
+      note="The figure is how much of the whole wait is behind you"
       ground="ground"
     >
       <LoadingSteps
-        title="Opening Voydex"
-        steps={openingSteps}
-        current={1}
-        fraction={0.45}
-        detail="10 of 22 games"
+        title="Opening your Plays"
+        step="Downloading Voydex, 2.4 of 5.6 MB"
+        percent={43}
+        showFigure
+        detail="Setting up Voydex on this device. This happens once."
       />
     </Specimen>
-    <Specimen label="can't tell" note="The step at hand pulses" ground="ground">
-      <LoadingSteps title="Opening Voydex" steps={openingSteps} current={2} />
+    <Specimen
+      label="a moment"
+      note="Too short to read a figure: the bar alone"
+      ground="ground"
+    >
+      <LoadingSteps
+        title="Opening your Plays"
+        step="Getting your pages ready"
+        percent={60}
+      />
     </Specimen>
   </>
 );

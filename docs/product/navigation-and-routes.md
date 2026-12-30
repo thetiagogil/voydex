@@ -171,11 +171,13 @@ log-in pages beside it. Everything else is the app.
   tabs get ready right after, behind Home, so changing tabs rarely waits.
   Opened on another page (a Play's Story, a Plan), it waits for that page
   only, and Home gets ready behind it. It is the app's one loading
-  screen: a progress bar with a part for every step, from opening the
+  screen: one progress bar for the whole wait, from opening the
   device to the pages being ready, and right after Log in the account's
   steps in between (reading your account, downloading game data with
-  a count, putting your Plays on this device), as one bar from start to
-  end on the same screen (`startup-steps.ts`). It shows once per visit, only
+  a count, putting your Plays on this device), each step a share of the
+  bar by how long it takes (`startup-steps.ts`). A new device downloads
+  the database's own files first, the longest wait there is: the bar
+  follows the megabytes as they arrive and its line says how many are in. It shows once per visit, only
   for as long as opening takes: going
   out to the front page or Log in and back in again shows the app at
   once, with no start screen (`useOpenLocalDb`). The Log in page opens the
