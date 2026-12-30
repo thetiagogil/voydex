@@ -128,4 +128,57 @@ test.describe("Offline", () => {
       page.getByRole("heading", { level: 1, name: "Mewtwo" }),
     ).toBeVisible();
   });
+
+  test("a Codex Pokémon opened before opens from its kept copy, with no download", async ({
+    context,
+    page,
+  }) => {
+    const pikachu = page.getByRole("heading", { level: 1, name: "Pikachu" });
+
+    await page.goto("/app/codex/pokemon/pikachu");
+    await expect(pikachu).toBeVisible();
+    await waitForOfflineCopy(page);
+    /* Kept once the worker runs the page: open it again. */
+    await page.reload();
+    await expect(pikachu).toBeVisible();
+
+    /*
+     * What the worker itself asks the network for, from here on: this app's
+     * own files (pictures come from the images site). A link's prefetch
+     * isn't the page being opened, and is never kept.
+     */
+    const asked: Promise<string | null>[] = [];
+
+    context.on("request", (request) => {
+      const { origin, pathname } = new URL(request.url());
+
+      if (
+        !request.serviceWorker() ||
+        origin !== new URL(page.url()).origin ||
+        !pathname.includes("pikachu")
+      ) {
+        return;
+      }
+
+      asked.push(
+        request.allHeaders().then(
+          (headers) =>
+            "next-router-prefetch" in headers ||
+            "next-router-segment-prefetch" in headers
+              ? null
+              : pathname,
+          () => pathname,
+        ),
+      );
+    });
+
+    /* After a reload, and coming back to it from another page. */
+    await page.reload();
+    await expect(pikachu).toBeVisible();
+    await page.goto("/app/codex/pokemon");
+    await page.goto("/app/codex/pokemon/pikachu");
+    await expect(pikachu).toBeVisible();
+
+    expect((await Promise.all(asked)).filter(Boolean)).toEqual([]);
+  });
 });
