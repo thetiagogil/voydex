@@ -318,6 +318,67 @@ test.describe("Ready tabs", () => {
     await expect(page.getByText("Unsaved changes")).toBeHidden();
   });
 
+  test("a Play not opened in this visit reads as its card is pressed, and opens without waiting", async ({
+    page,
+  }) => {
+    await countQueries(page);
+
+    const first = await startPlay(page, {
+      game: "Pokémon Blue, 1996",
+      name: uniquePlayName("Pressed"),
+      partner: null,
+    });
+
+    /* A newer Play takes Continue, the one Play the app reads by itself. */
+    await startPlay(page, {
+      game: "Pokémon Blue, 1996",
+      name: uniquePlayName("Newer"),
+      partner: null,
+    });
+    await page.goto("/app/plays", { waitUntil: "networkidle" });
+    await waitForQuiet(page);
+
+    const card = page.locator(`main a[href$="/app/plays/play?id=${first}"]`);
+    const before = await queries(page);
+
+    await card.scrollIntoViewIfNeeded();
+    await page.evaluate(() => {
+      const seen = window as unknown as { voydexWaited: boolean };
+
+      seen.voydexWaited = false;
+      new MutationObserver(() => {
+        if (
+          document.querySelector(
+            "main [aria-busy='true']:not([data-slot='button'])",
+          )
+        ) {
+          seen.voydexWaited = true;
+        }
+      }).observe(document.body, {
+        attributeFilter: ["aria-busy"],
+        attributes: true,
+        childList: true,
+        subtree: true,
+      });
+    });
+
+    /* A press, held as long as a slow click: the read starts with it. */
+    await card.hover();
+    await page.mouse.down();
+    await expect.poll(() => queries(page)).toBeGreaterThan(before);
+    await waitForQuiet(page);
+    await page.mouse.up();
+
+    await expect(page).toHaveURL(new RegExp(`/app/plays/play\\?id=${first}$`));
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    expect(
+      await page.evaluate(
+        () => (window as unknown as { voydexWaited: boolean }).voydexWaited,
+      ),
+      "the Play waited on the device",
+    ).toBe(false);
+  });
+
   test("the Library is ready the first time you open it", async ({ page }) => {
     await countQueries(page);
     await page.goto("/app", { waitUntil: "networkidle" });

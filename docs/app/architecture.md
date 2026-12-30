@@ -676,7 +676,9 @@ and the app opened on any page but Home and Plays shows that page first and
 gets the tabs ready behind it (`opensOnFirstPage`). Rows two pages need at
 the same moment are read once (`shareRead`). A Play
 does the same for its sections (`playSectionReads`, kept ready by
-`useKeepPageReadsReady` while the Play is open). A page that does wait shows
+`useKeepPageReadsReady` while the Play is open), and a Play's card reads
+its head and Overview the moment a press on it starts (`usePlayReadAhead`),
+so a Play not opened before in the visit opens with its data in. A page that does wait shows
 its loading state for at least 300 ms (React holds a fallback that long), so
 getting pages ready ahead is what makes them instant. Right after a change
 no read is ready, so a page opened then shows what it had last while it
