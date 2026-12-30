@@ -405,8 +405,8 @@ up and a title's Pokémon pop in (`animate-pop-in`), once per browser tab. A rev
 `useFirstVisit` as `data-first-visit`, and `FirstVisitGuard` in the root
 layout keeps one the tab has seen still from first paint, so a reload never
 starts it. Lists of cards appear at once as you scroll, with no fade, the same in every list. Controls don't bounce, and nothing loops but three quiet
-exceptions: the front page's shelf of covers drifting by
-(`animate-shelf-drift`), a Team Planner slot wiggling while it waits to
+exceptions: the front page's example Play going from game to game until
+someone picks, scrolls or tabs to a cover (`FrontPlays`), a Team Planner slot wiggling while it waits to
 be swapped (`animate-wiggle`), and the places lit on a region's map fading out
 and back while you ask for them (`animate-map-glow`), as the
 games' own Pokédex map blinks them; all keep still under reduced motion. `app-base.css` honours

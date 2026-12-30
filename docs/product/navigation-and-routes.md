@@ -107,8 +107,14 @@ log-in pages beside it. Everything else is the app.
   one of Voydex's own cards (cover, status, progress, team, badges), over
   the shelf of every game's cover, as wide as the page. From 1024px the
   whole page grows with the window, up to twice its size, so a big screen
-  shows what a laptop does, only larger, and the title, the example Play
-  and the shelf shrink a little to fit a short window (#723). Its
+  shows what a laptop does, only larger, and the title and the example Play
+  shrink a little to fit a short window (#723). From 640px the example
+  Play changes game every five seconds, one game of each generation, and the
+  shelf glides along with that game's cover lit. A pointer on either holds
+  it. The shelf scrolls sideways, by swipe or with its arrows, and any of its
+  covers shows an example Play of that game. Picking, scrolling or tabbing
+  to a cover ends the changes, and with reduced motion there are none. A
+  phone hides the shelf and keeps the Red run. Its
   button reads Start a Play and opens the app (`/app`), whose empty Home
   offers Start a Play. Under the band: How it works
   (`/#how-it-works`): three numbered steps, with one Play followed through

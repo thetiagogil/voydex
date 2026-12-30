@@ -13,9 +13,10 @@ import { getScrollBehavior } from "@/shared/utils/motion";
 type CarouselProps = useRender.ComponentProps<"div"> & {
   /*
    * The spacing between and around the items: `compact` for the game picker's
-   * covers, `roomy` for Home's Plays, which carry a sticker each.
+   * covers, `roomy` for Home's Plays, which carry a sticker each, `flush`
+   * for a row whose first and last items line up with the page around it.
    */
-  density?: "compact" | "roomy";
+  density?: "compact" | "flush" | "roomy";
   /*
    * Names the arrows, such as "Earlier games" and "Later games". A row with
    * neither has no arrows: one whose items are each a tap or a swipe away
@@ -44,6 +45,8 @@ const FOCUSABLE_SELECTOR = "a[href], button:not(:disabled), [tabindex]";
 
 const densityClassNames = {
   compact: "gap-3 px-4.5 sm:gap-4 sm:px-16",
+  /* The room a lit item needs, given back on both sides. */
+  flush: "gap-3 -mx-3 px-3",
   roomy: "gap-4 px-6 sm:gap-6 sm:px-16",
 } as const;
 

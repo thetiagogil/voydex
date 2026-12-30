@@ -1,5 +1,6 @@
-import type { PublicArt, PublicPlayArt } from "@/config/public-art";
+import type { PublicArt, PublicGame, PublicPlayArt } from "@/config/public-art";
 import { ExamplePlay } from "@/features/site/components/example-play";
+import { FrontPlays } from "@/features/site/components/front-plays";
 import { HowItWorksSection } from "@/features/site/components/how-it-works-section";
 import { InstallSection } from "@/features/site/components/install-section";
 import { PokemonRender } from "@/features/site/components/pokemon-render";
@@ -8,12 +9,9 @@ import {
   StartNote,
 } from "@/features/site/components/start-action";
 import { frontShelfGames } from "@/features/site/data/front-shelf";
-import { samplePlayTeam } from "@/features/site/data/sample-play";
+import { examplePlays, frontTurns } from "@/features/site/data/example-plays";
 import { PageBand } from "@/shared/components/page/page-band";
 import { Badge } from "@/shared/components/ui/badge";
-
-/* The example Play's partner, the game's own face. */
-const heroPartner = samplePlayTeam[0];
 
 type FrontPageProps = {
   art: PublicArt;
@@ -27,7 +25,7 @@ const frontFacts = ["38 games", "1,025 Pokémon", "Works offline"];
  * The shelf's covers that are in view as the page opens, with a few to spare:
  * they load at once, so they are drawn with the page. The shelf is as wide
  * as the page and grows with it, so no window shows more. The rest load as
- * they drift in.
+ * the shelf scrolls to them.
  */
 const SHELF_COVERS_IN_VIEW = 20;
 
@@ -36,46 +34,29 @@ const blankPicture =
   "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
 
 /*
- * The shelf of the first screen, close under the words and the Play and as
- * wide as they are (a tablet has it along the bottom, edge to edge): every
- * game's cover in a row that drifts slowly past, so the page shows how far
- * Voydex reaches without saying it. Two copies of the row make the drift
- * endless. It is a moving picture, not a control: hidden from a screen
- * reader, and still when motion is turned off. A phone hides the shelf, so
- * there the covers that load at once load a blank picture instead of art no
- * one sees.
+ * A game's cover on the shelf. A phone hides the shelf, so there the covers
+ * that load at once load a blank picture instead of art no one sees.
  */
-const FrontShelf = ({ art }: { art: PublicArt }) => (
-  <div
-    aria-hidden
-    data-front-shelf
-    inert
-    className="lg:front-fit absolute inset-x-0 bottom-6 overflow-hidden mask-x-from-85% max-sm:hidden lg:static lg:col-span-2 lg:mt-13 lg:mask-x-from-95%"
-  >
-    <div className="animate-shelf-drift flex w-max items-end motion-reduce:animate-none">
-      {[0, 1].map((copy) => (
-        <div key={copy} className="flex shrink-0 items-end gap-3 pr-3">
-          {frontShelfGames.map((game, index) => {
-            const className = "h-18 lg:h-21";
+const ShelfCover = ({
+  art,
+  game,
+  index,
+}: {
+  art: PublicArt;
+  game: PublicGame;
+  index: number;
+}) => {
+  const className = "h-18 lg:h-21";
 
-            return (
-              <span key={game.slug} className="shrink-0">
-                {copy === 0 && index < SHELF_COVERS_IN_VIEW ? (
-                  <picture className="contents">
-                    <source media="(width < 40rem)" srcSet={blankPicture} />
-                    {art.gameCover({ className, eager: true, game })}
-                  </picture>
-                ) : (
-                  art.gameCover({ className, game })
-                )}
-              </span>
-            );
-          })}
-        </div>
-      ))}
-    </div>
-  </div>
-);
+  return index < SHELF_COVERS_IN_VIEW ? (
+    <picture className="contents">
+      <source media="(width < 40rem)" srcSet={blankPicture} />
+      {art.gameCover({ className, eager: true, game })}
+    </picture>
+  ) : (
+    art.gameCover({ className, game })
+  );
+};
 
 /*
  * The front page's band, as tall as the screen: the same band every page of
@@ -85,7 +66,7 @@ const FrontShelf = ({ art }: { art: PublicArt }) => (
  * page waits below, a scroll or a link in the bar away.
  */
 const FrontBand = ({ art, playArt }: FrontPageProps) => (
-  <PageBand className="grid min-h-[calc(100svh-var(--bar-h)-var(--band-step))] content-center items-center gap-x-14 gap-y-20 pt-6 pb-16 sm:pt-10 sm:pb-40 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-y-0 lg:pt-5 lg:pb-6">
+  <PageBand className="grid min-h-[calc(100svh-var(--bar-h)-var(--band-step))] content-center items-center gap-x-14 gap-y-20 pt-6 pb-16 sm:pt-10 sm:pb-40 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-y-0 lg:pt-6 lg:pb-2">
     <div className="flex flex-col items-start">
       <h1 id="front-title" className="title-display front-fit max-w-[12em]">
         A Pokédex for your playthroughs.
@@ -108,25 +89,26 @@ const FrontBand = ({ art, playArt }: FrontPageProps) => (
         </ul>
       </div>
     </div>
-    {/*
-     * The partner grows with the window, from 7rem on a small phone to
-     * 13rem, and is smaller on a short window. It rises out of the card by
-     * most of its height. Beside the words the column keeps that room above
-     * the card, so a short window never pushes it into the bar. Stacked, the
-     * gap above the card holds it. From 1024px the card and the partner
-     * then grow or shrink together (`front-fit`).
-     */}
-    <div className="front-fit relative [--partner-rise:calc(var(--partner-size)*0.85)] [--partner-size:clamp(7rem,min(28vw,25svh),13rem)] sm:[--partner-rise:calc(var(--partner-size)*0.7)] lg:w-xl lg:pt-(--partner-rise)">
-      {/* The Play's partner stands on its card, as on a step below. */}
-      <PokemonRender
-        art={art}
-        pokemon={heroPartner}
-        loading="eager"
-        className="absolute -top-(--partner-rise) right-2 z-1 size-(--partner-size) object-contain sm:right-3 lg:top-0"
-      />
-      <ExamplePlay art={art} playArt={playArt} />
-    </div>
-    <FrontShelf art={art} />
+    <FrontPlays
+      turns={frontTurns}
+      covers={frontShelfGames.map((game, index) => ({
+        cover: <ShelfCover art={art} game={game} index={index} />,
+        name: game.name,
+        slug: game.slug,
+      }))}
+      plays={examplePlays.map((example) => ({
+        card: <ExamplePlay art={art} example={example} playArt={playArt} />,
+        partner: (
+          <PokemonRender
+            art={art}
+            pokemon={example.team[0]}
+            loading="eager"
+            className="size-(--partner-size) object-contain"
+          />
+        ),
+        slug: example.play.game.slug,
+      }))}
+    />
   </PageBand>
 );
 

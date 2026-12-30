@@ -550,12 +550,16 @@ const ScrollRowSample = () => (
 
 const CarouselSample = () => (
   <>
-    {(["compact", "roomy"] as const).map((density) => (
+    {(["compact", "roomy", "flush"] as const).map((density) => (
       <Specimen
         key={density}
         label={density}
         note={
-          density === "compact" ? "The game picker's covers" : "Home's Plays"
+          {
+            compact: "The game picker's covers",
+            flush: "The front page's shelf",
+            roomy: "Home's Plays",
+          }[density]
         }
         ground="band"
         className={column}

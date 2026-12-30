@@ -240,7 +240,7 @@ export const surfaces: CatalogueFamily = {
       level: "special",
       job: "Things in a sliding row",
       names: ["Carousel"],
-      options: ["`compact` or `roomy`"],
+      options: ["`compact`, `roomy`, or `flush` to line up with the page"],
       phone: "Swipes, with no arrows and tighter gaps below 640px.",
       never: ["A hand-built slider"],
     },

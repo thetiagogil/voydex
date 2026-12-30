@@ -50,10 +50,10 @@ describe("the front page's first screen", () => {
     expect(marks(band, "cover")[0]).toBe("yes");
   });
 
-  it("loads the shelf's covers in view at once and leaves the rest until they drift in", () => {
+  it("loads the shelf's covers in view at once and leaves the rest until the shelf reaches them", () => {
     const shelf = marks(band, "cover").slice(1);
 
-    expect(shelf).toHaveLength(frontShelfGames.length * 2);
+    expect(shelf).toHaveLength(frontShelfGames.length);
     expect(shelf.filter((eager) => eager === "yes")).toHaveLength(20);
     expect(shelf.slice(0, 20)).not.toContain("no");
   });

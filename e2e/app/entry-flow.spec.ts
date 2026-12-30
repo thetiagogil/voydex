@@ -495,6 +495,7 @@ test.describe("Entry flow", () => {
         return {
           logIn: box(document.querySelector('header a[href^="/login"]')),
           play: box(document.querySelector('[aria-label^="An example Play"]')),
+          cover: box(document.querySelector("[data-front-shelf] [data-game]")),
           shelf: box(document.querySelector("[data-front-shelf]")),
           steps: box(document.getElementById("how-it-works")),
           title: box(document.getElementById("front-title")),
@@ -529,11 +530,74 @@ test.describe("Entry flow", () => {
       expect(boxes.titleLines, at).toBe(2);
       expect(boxes.title.right, at).toBeLessThan(boxes.play.left);
       /* The shelf sits close under the Play, whole and in the window. */
-      expect(boxes.shelf.top - boxes.play.bottom, at).toBeGreaterThan(24);
-      expect(boxes.shelf.top - boxes.play.bottom, at).toBeLessThan(110);
-      expect(boxes.shelf.bottom, at).toBeLessThan(height);
+      expect(boxes.cover.top - boxes.play.bottom, at).toBeGreaterThan(24);
+      expect(boxes.cover.top - boxes.play.bottom, at).toBeLessThan(110);
+      expect(boxes.cover.bottom, at).toBeLessThan(height);
       expect(boxes.pageWidth, at).toBe(boxes.windowWidth);
     }
+  });
+
+  test("the example Play goes from game to game until someone takes the shelf", async ({
+    page,
+  }) => {
+    await page.goto("/");
+
+    const shelf = page.getByRole("listbox", {
+      name: "See an example Play of each game",
+    });
+    const lit = shelf.getByRole("option", { selected: true });
+    const play = page.locator('[aria-label^="An example Play"]:visible');
+    const later = page.getByRole("button", { name: "Later games" });
+
+    /* By itself, to the next generation. */
+    await expect(lit).toHaveAccessibleName("Pokémon Red");
+    await expect(lit).toHaveAccessibleName("Pokémon Gold", { timeout: 10_000 });
+    await expect(play).toHaveAccessibleName(/Johto playthrough/);
+
+    /* The arrows show the other games without picking one. */
+    await later.click();
+    await expect
+      .poll(() => shelf.evaluate((row) => row.scrollLeft))
+      .toBeGreaterThan(300);
+    await expect(lit).toHaveAccessibleName("Pokémon Gold");
+
+    /* Any cover shows its game, one without gym badges too. */
+    await shelf.getByRole("option", { name: "Pokémon Moon" }).click();
+    await expect(play).toHaveAccessibleName(/Alola playthrough.+Z-Crystals/);
+
+    /* It stays there, however long the pointer is away. */
+    await page.mouse.move(0, 0);
+    await page.waitForTimeout(6_000);
+    await expect(lit).toHaveAccessibleName("Pokémon Moon");
+
+    /* The shelf is one tab stop, and the arrow keys walk it. */
+    await page.keyboard.press("ArrowRight");
+    await expect(
+      shelf.getByRole("option", { name: "Pokémon Ultra Sun" }),
+    ).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(lit).toHaveAccessibleName("Pokémon Ultra Sun");
+    await expectAccessible(page);
+  });
+
+  test("the example Play keeps still with reduced motion, and a pick still shows", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+
+    const shelf = page.getByRole("listbox", {
+      name: "See an example Play of each game",
+    });
+
+    await page.waitForTimeout(6_000);
+    await expect(
+      shelf.getByRole("option", { selected: true }),
+    ).toHaveAccessibleName("Pokémon Red");
+    await shelf.getByRole("option", { name: "Pokémon Crystal" }).click();
+    await expect(
+      page.locator('[aria-label^="An example Play"]:visible'),
+    ).toHaveAccessibleName(/Feraligatr/);
   });
 
   test("Settings offers Log in when signed out, and comes back @phone", async ({
