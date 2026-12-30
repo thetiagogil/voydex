@@ -10,8 +10,9 @@ import {
 } from "@/platform/local-db/older-local-db";
 import { connectWorkerQueries } from "@/platform/local-db/worker-queries";
 import {
+  restoreQuietLimit,
+  startInWorker,
   watchEngineProgress,
-  watchWorkerStart,
 } from "@/platform/local-db/worker-start";
 
 /*
@@ -45,45 +46,41 @@ export type StartLocalDbOptions = {
 };
 
 /* Starts the device database in its worker; resolves once it can be queried. */
-export const startLocalDb = async ({
+export const startLocalDb = ({
   onEngineProgress,
   relaxedDurability = false,
   restoreFrom,
-}: StartLocalDbOptions = {}): Promise<LocalDbHandle> => {
-  const worker = new Worker(new URL("./local-db-worker.ts", import.meta.url), {
-    type: "module",
-  });
-
-  const started = watchWorkerStart(worker);
-
-  if (onEngineProgress) watchEngineProgress(worker, onEngineProgress);
-
-  const withWorkerQueries = connectWorkerQueries(worker);
-
-  try {
-    const db = await started(
-      PGliteWorker.create(worker, {
-        dataDir,
-        loadDataDir: restoreFrom,
-        relaxedDurability,
+}: StartLocalDbOptions = {}): Promise<LocalDbHandle> =>
+  startInWorker({
+    makeWorker: () =>
+      new Worker(new URL("./local-db-worker.ts", import.meta.url), {
+        type: "module",
       }),
-    );
+    quiet: restoreFrom ? restoreQuietLimit : undefined,
+    start: async (worker, started) => {
+      if (onEngineProgress) watchEngineProgress(worker, onEngineProgress);
 
-    await started(db.waitReady);
+      const withWorkerQueries = connectWorkerQueries(worker);
+      const db = await started(
+        PGliteWorker.create(worker, {
+          dataDir,
+          loadDataDir: restoreFrom,
+          relaxedDurability,
+        }),
+      );
 
-    return {
-      db,
-      localDb: withWorkerQueries(db),
-      stop: async () => {
-        await db.close().catch(() => undefined);
-        worker.terminate();
-      },
-    };
-  } catch (error) {
-    worker.terminate();
-    throw error;
-  }
-};
+      await started(db.waitReady);
+
+      return {
+        db,
+        localDb: withWorkerQueries(db),
+        stop: async () => {
+          await db.close().catch(() => undefined);
+          worker.terminate();
+        },
+      };
+    },
+  });
 
 export const hasLocalDb = () => databaseExists(indexedDbName);
 

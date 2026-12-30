@@ -15,6 +15,7 @@ import {
 } from "@/platform/local-db/game-data";
 import { LocalDbError, toLocalDbError } from "@/platform/local-db/local-db";
 import {
+  createLocks,
   createTestDb,
   readKnownRowCount,
 } from "@/platform/local-db/local-db-test-support";
@@ -81,6 +82,7 @@ const openDbs: PGlite[] = [];
 
 afterEach(async () => {
   vi.restoreAllMocks();
+  vi.unstubAllGlobals();
   await Promise.all(openDbs.splice(0).map((db) => db.close()));
 });
 
@@ -410,6 +412,36 @@ describe("prepareDevice", () => {
 
     expect(rows).toEqual([{ schema_hash: schemaHash }]);
     expect(steps).toContain("updating");
+  });
+
+  it("runs a device update once when several tabs open together", async () => {
+    const db = await setUpDevice();
+    const saveCopy = vi.fn(() => Promise.resolve());
+
+    vi.stubGlobal("navigator", { locks: createLocks() });
+    await db.query("UPDATE device.installs SET schema_hash = 'older'");
+
+    const open = () =>
+      prepareDevice(
+        db,
+        sources({
+          fetchUpdates: () =>
+            Promise.resolve([
+              {
+                name: "0001-add-tag-colour.sql",
+                sql: "ALTER TABLE public.tags ADD COLUMN colour text;",
+              },
+            ]),
+          saveCopy,
+        }),
+      );
+
+    await expect(Promise.all([open(), open(), open()])).resolves.toEqual([
+      versions,
+      versions,
+      versions,
+    ]);
+    expect(saveCopy).toHaveBeenCalledTimes(1);
   });
 
   it("asks for a fresh start when the schema changed with no update", async () => {

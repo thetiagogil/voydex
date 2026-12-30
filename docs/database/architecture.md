@@ -96,8 +96,11 @@ three places:
   rows now. Everyday saves don't need it.
 - The database runs in a worker (`local-db-worker.ts`) stored in IndexedDB as
   `/pglite/voydex-pg19`; one tab leads and the others send their queries to
-  it. A database that can't start says so on screen
-  (`worker-start.ts`), never a start screen that stays.
+  it. A worker that never says a word is replaced by a new one (after 10,
+  then 20, then 30 seconds), and a database that can't start, or goes quiet
+  for a minute, says so on screen with Try again (`worker-start.ts`), never a
+  start screen that stays. Tabs get the device ready one at a time
+  (`prepareDevice`, a browser lock), so a device update runs once.
 - PGlite's file system bundle (`pglite.data`, 6 MB, which the host sends
   uncompressed) is read from a gzipped copy the build writes to
   `/local-db/engine/` (`scripts/database/pglite-bundle.mjs`, about 2 MB),
