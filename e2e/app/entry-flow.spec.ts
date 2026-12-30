@@ -278,7 +278,8 @@ test.describe("Entry flow", () => {
     );
 
     await page.goto(wide ? "/app" : "/app/you");
-    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    /* The app's bar, not a title: the trainer step has a title of its own. */
+    await expect(page.getByRole("navigation").first()).toBeVisible();
     await logInFetchedAhead;
 
     /* A whole load asks for a document and wipes what the page held. */
