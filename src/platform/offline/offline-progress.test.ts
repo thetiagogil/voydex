@@ -144,6 +144,57 @@ describe("the last counts on the device", () => {
     expect(shown.storageFull).toBe(false);
   });
 
+  it("follows the counts of another tab that downloads", async () => {
+    const heard = new Map<string, (event: { key: string | null }) => void>();
+
+    stubStorage();
+    vi.stubGlobal("window", {
+      ...window,
+      addEventListener: (
+        name: string,
+        handler: (event: { key: string | null }) => void,
+      ) => heard.set(name, handler),
+      removeEventListener: (name: string) => heard.delete(name),
+    });
+    vi.resetModules();
+
+    const tab = await import("@/platform/offline/offline-progress");
+    const changed = vi.fn();
+    const stop = tab.watchOfflineProgress(changed);
+
+    /* The other tab got further and stored it. */
+    storage.set(
+      "voydex-offline-progress",
+      JSON.stringify({
+        games: games(22),
+        images: images(1125),
+        learnsets: learnsets(22),
+      }),
+    );
+    heard.get("storage")?.({ key: "something-else" });
+    expect(changed).not.toHaveBeenCalled();
+
+    heard.get("storage")?.({ key: "voydex-offline-progress" });
+    expect(changed).toHaveBeenCalledTimes(1);
+    expect(tab.readOfflineProgress().images).toEqual(images(1125));
+
+    /* The tab that downloads keeps its own, newer counts. */
+    tab.setOfflineProgress({ images: images(1200), running: true });
+    storage.set(
+      "voydex-offline-progress",
+      JSON.stringify({
+        games: games(22),
+        images: images(1130),
+        learnsets: learnsets(22),
+      }),
+    );
+    heard.get("storage")?.({ key: "voydex-offline-progress" });
+    expect(tab.readOfflineProgress().images).toEqual(images(1200));
+
+    stop();
+    expect(heard.has("storage")).toBe(false);
+  });
+
   it("starts from nothing when what's kept is broken or missing", () => {
     stubStorage();
     expect(readStoredProgress()).toEqual({});

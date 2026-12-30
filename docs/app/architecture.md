@@ -644,6 +644,8 @@ in the built app only, never under `next dev`.
   only once all of it is in. The device keeps the last counts in
   `localStorage` and the bar reads the device as soon as it opens, so after a
   reload the pill shows with the bar, not after the first background run.
+  Only one tab downloads at a time: the other tabs follow its stored counts
+  (`watchOfflineProgress`), so every tab says the same figure.
 
 ## Reads, Writes, And File Responsibilities
 
