@@ -281,7 +281,7 @@ export const replaceUserData = async (
      * again, and pages read before it read again.
      */
     await refreshTableStats(db, "yours");
-    movePageReadRevision();
+    movePageReadRevision({ forgets: true });
   } catch (error) {
     if (error instanceof LocalDbError) throw error;
 

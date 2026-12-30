@@ -76,7 +76,7 @@ export const MainlinePlaysPage = ({
   view,
 }: MainlinePlaysPageProps) => {
   const { key, read } = playsPageRead(view);
-  const data = useLocalPageRead(key, read);
+  const data = useLocalPageRead(key, read, undefined, { showsLast: true });
   const isPhone = useIsMobile();
 
   return (

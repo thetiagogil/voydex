@@ -252,7 +252,7 @@ export const addBackup = async (
       };
     });
     await refreshTableStats(db, "yours");
-    movePageReadRevision();
+    movePageReadRevision({ forgets: true });
   } catch (error) {
     if (error instanceof LocalDbError) throw error;
 

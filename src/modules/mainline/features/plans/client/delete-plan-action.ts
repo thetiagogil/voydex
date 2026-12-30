@@ -51,7 +51,7 @@ export const deletePlanAction = async (
     return { message: "That Plan couldn't be found.", status: "error" };
   }
 
-  notifyLocalSave();
+  notifyLocalSave({ removes: true });
 
   return { status: "success" };
 };

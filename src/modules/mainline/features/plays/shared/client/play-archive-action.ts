@@ -56,7 +56,7 @@ export const setPlayArchivedAction = async (input: {
     return { message: failureMessage, status: "error" };
   }
 
-  notifyLocalSave();
+  notifyLocalSave({ removes: true });
 
   return {
     message: archived ? "Play archived" : "Play restored",

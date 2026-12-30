@@ -39,7 +39,8 @@ const OpenedTeamMemberSheet = ({
   playPokemonId: string;
 }) => {
   const { key, read } = playPageReads(playId).team(null);
-  const data = useLocalPageData(key, read);
+  /* A sheet: it waits for its read (`showsLast`). */
+  const data = useLocalPageData(key, read, undefined, { showsLast: false });
   const { moveMember, roster } = useRosterMoves(playId, data.roster);
   const [askedState, setAskedState] = useState<TeamMemberSheetState | null>(
     null,

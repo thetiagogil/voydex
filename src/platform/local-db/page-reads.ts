@@ -35,6 +35,46 @@ const keptReads = new Map<PageRead, { forget: () => void; key: string }>();
 /* Enough for the pages you move between; each is a page's worth of rows. */
 export const keptPageReadLimit = 40;
 
+/*
+ * What each page showed last, by database, then key, oldest first. A page
+ * opened again after a change shows it while it reads anew, instead of its
+ * loading state (`useLocalPageRead`). Not after a change that `forgets` it:
+ * other data took its place (Log in, Log out, Restore, Import, a game data
+ * update), or something it lists is gone (a deleted Play).
+ */
+type LastRead = { data: unknown; promise: Promise<unknown>; revision: number };
+
+let lastReads = new WeakMap<object, Map<string, LastRead>>();
+/* Reads of an earlier revision than this are forgotten, also once they end. */
+let lastReadsSince = 0;
+
+const forgetLastReads = () => {
+  lastReads = new WeakMap();
+  lastReadsSince = revision;
+};
+
+const rememberLastRead = (owner: object, key: string, last: LastRead) => {
+  const byKey = lastReads.get(owner) ?? new Map<string, LastRead>();
+
+  /* A slower read of older data never takes a newer one's place. */
+  if (
+    last.revision < lastReadsSince ||
+    last.revision < (byKey.get(key)?.revision ?? 0)
+  ) {
+    return;
+  }
+
+  byKey.delete(key);
+  byKey.set(key, last);
+  lastReads.set(owner, byKey);
+
+  if (byKey.size > keptPageReadLimit) {
+    const [oldest] = byKey.keys();
+
+    byKey.delete(oldest);
+  }
+};
+
 let revision = 0;
 const revisionListeners = new Set<() => void>();
 
@@ -140,8 +180,11 @@ export const currentPageReadRevision = () => revision;
 const channelName = "voydex-local-db-changes";
 let channel: BroadcastChannel | null = null;
 
-const moveOn = () => {
+const moveOn = (forgets: boolean) => {
   revision += 1;
+
+  if (forgets) forgetLastReads();
+
   forgetKept(() => true);
   /* Even with nothing kept: a page held on screen read the old data too. */
   tellForgotten();
@@ -153,8 +196,10 @@ const openChannel = () => {
   if (channel || typeof window === "undefined") return channel;
 
   channel = new BroadcastChannel(channelName);
-  channel.onmessage = ({ data }: MessageEvent<{ type?: string }>) => {
-    if (data?.type === "changed") moveOn();
+  channel.onmessage = ({
+    data,
+  }: MessageEvent<{ forgets?: boolean; type?: string }>) => {
+    if (data?.type === "changed") moveOn(data.forgets === true);
   };
 
   return channel;
@@ -162,11 +207,12 @@ const openChannel = () => {
 
 /*
  * The device's data changed: every kept read is let go, the screens read
- * again, and the other tabs do the same.
+ * again, and the other tabs do the same. With `forgets`, a page opened next
+ * doesn't show what it had meanwhile (`readLastPageRead`).
  */
-export const movePageReadRevision = () => {
-  moveOn();
-  openChannel()?.postMessage({ type: "changed" });
+export const movePageReadRevision = ({ forgets = false } = {}) => {
+  moveOn(forgets);
+  openChannel()?.postMessage({ forgets, type: "changed" });
 };
 
 /* Runs `listener` whenever the revision moves on; returns the way to stop. */
@@ -229,6 +275,10 @@ const startRead = <Data>(
 
       /* Still shared by this visit's renders; let go when the page leaves. */
       if (!keep(data)) entry.keep = false;
+      /* Nothing to show (a page not found) is never a page's last. */
+      else if (data !== null && data !== undefined) {
+        rememberLastRead(owner, key, { data, promise, revision });
+      }
     },
     (reason: unknown) => {
       markSettled(promise, { reason, status: "rejected" });
@@ -241,6 +291,26 @@ const startRead = <Data>(
 
   return promise;
 };
+
+/*
+ * What the page of `key` showed last, with its read (already in), for
+ * while it reads again; null when it has shown nothing yet, or what it
+ * showed is forgotten.
+ */
+export const readLastPageRead = <Data>(
+  owner: object,
+  key: string,
+): { data: Data; promise: Promise<Data> } | null =>
+  (lastReads.get(owner)?.get(key) as
+    { data: Data; promise: Promise<Data> } | undefined) ?? null;
+
+/* Whether a page's read has settled, so the page draws without waiting. */
+export const isPageReadIn = (promise: Promise<unknown>) =>
+  (promise as SettledPromise<unknown>).status !== undefined;
+
+/* What a read that is in came back with; nothing for one that failed. */
+export const readPageReadData = (promise: Promise<unknown>) =>
+  (promise as SettledPromise<unknown>).value;
 
 /* Reads two pages need at the same time, by name, while they run. */
 const sharedReads = new Map<string, Promise<unknown>>();

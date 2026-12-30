@@ -27,6 +27,8 @@ export const SettingsRoute = () => {
         readUserPreferences(),
         readProfileIconChoices(client),
       ]),
+    undefined,
+    { showsLast: true },
   );
 
   return (

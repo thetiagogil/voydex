@@ -47,7 +47,8 @@ export const StoryMilestoneSheet = ({
   returnTo: () => HTMLElement | null;
 }) => {
   const { key, read } = playPageReads(playId).story;
-  const data = useLocalPageData(key, read);
+  /* A sheet: it waits for its read (`showsLast`). */
+  const data = useLocalPageData(key, read, undefined, { showsLast: false });
   const model = useMemo(
     () => buildStoryProgressModel(data.story),
     [data.story],

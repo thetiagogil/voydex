@@ -1,5 +1,6 @@
 import { FrontDoorMark } from "@/features/app-shell/components/front-door-mark";
 import { AppShell } from "@/features/app-shell/components/app-shell";
+import { PageReadScope } from "@/platform/local-db/local-db-context";
 import { SearchEverything } from "@/modules/mainline/features/search/components/search-everything";
 
 import { AppAccountGate } from "./app-account-gate";
@@ -16,7 +17,8 @@ import { AppTrainerGate } from "./app-trainer-gate";
  * account's newest backup is on the device (it asks nothing). A trainer
  * with no name or icon yet picks them on the trainer step before the app
  * opens. Search, which finds everything from any page, is drawn beside the
- * frame, whose bars open it.
+ * frame, whose bars open it. A page that showed what it had last starts
+ * over inside the frame when its new read differs (`PageReadScope`).
  */
 export default function AppLayout({
   children,
@@ -27,7 +29,9 @@ export default function AppLayout({
     <AppDeviceGate>
       <AppAccountGate>
         <AppTrainerGate>
-          <AppShell frame="app">{children}</AppShell>
+          <AppShell frame="app">
+            <PageReadScope>{children}</PageReadScope>
+          </AppShell>
           <SearchEverything />
         </AppTrainerGate>
       </AppAccountGate>
