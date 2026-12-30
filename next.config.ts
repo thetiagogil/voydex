@@ -3,6 +3,7 @@ import type { NextConfig } from "next";
 import {
   olderPgliteBundleAddress,
   pgliteBundleAddress,
+  pgliteEngineSizes,
 } from "./scripts/database/pglite-bundle.mjs";
 
 const nextConfig: NextConfig = {
@@ -19,6 +20,8 @@ const nextConfig: NextConfig = {
     define: {
       __OLDER_PGLITE_BUNDLE__: olderPgliteBundleAddress(),
       __PGLITE_BUNDLE__: pgliteBundleAddress(),
+      /* And how big its downloads are, for the start screen's bar. */
+      __PGLITE_ENGINE__: JSON.stringify(pgliteEngineSizes()),
     },
   },
   /* Images come from the voydex-assets site as they are. */

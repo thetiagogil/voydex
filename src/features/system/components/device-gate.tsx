@@ -90,12 +90,17 @@ export const DeviceGate = ({
   );
   /* Its step is still to answer. */
   const [isNew, setIsNew] = useState(false);
+  /* The visit began on a new device, whose opening is a long download. */
+  const [beganNew, setBeganNew] = useState(false);
   /* Logged in, the account brings its own trainer: nothing to ask. */
   const isLoggedOut = useAuthSession() === null;
 
   /* Before `useOpenLocalDb`: opening the device makes its database. */
   useEffect(() => {
-    void isFirstVisit().then(setIsNew);
+    void isFirstVisit().then((first) => {
+      setIsNew(first);
+      setBeganNew(first);
+    });
   }, []);
 
   const { retry, startFresh, state } = useOpenLocalDb({
@@ -114,6 +119,7 @@ export const DeviceGate = ({
 
   const startScreen = (
     <DeviceStartState
+      isNew={beganNew}
       pages={
         state.status === "open" || (state.status === "opening" && state.pages)
       }

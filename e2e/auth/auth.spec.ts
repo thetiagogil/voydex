@@ -147,7 +147,7 @@ test.describe("Log in", () => {
 
     /* The step says how far it has got while the games come down. */
     await expect(
-      page.getByText("Step 3 of 5: Downloading game data"),
+      page.getByText("Downloading game data", { exact: true }),
     ).toBeVisible({ timeout: 60_000 });
     await expect(page.getByText(/^\d+ of \d+ games$/)).toBeVisible();
 

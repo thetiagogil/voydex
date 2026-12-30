@@ -495,7 +495,10 @@ export type GameDataProgress = {
 };
 
 /* How far a download or install is, 0 to 100, for a progress bar. */
-export const getGameDataPercent = ({ done, total }: GameDataProgress) =>
+export const getGameDataPercent = ({
+  done,
+  total,
+}: Pick<GameDataProgress, "done" | "total">) =>
   total > 0 ? Math.min(100, Math.round((done / total) * 100)) : 0;
 
 /* Downloads one file; reports each chunk's size as it arrives. */

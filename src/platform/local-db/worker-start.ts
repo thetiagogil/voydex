@@ -1,3 +1,5 @@
+import type { EngineProgress } from "@/platform/local-db/engine-download";
+
 /*
  * A device database that can't start has to say so. PGlite's worker client
  * waits for its worker to say it is ready and hears nothing when it fails,
@@ -24,6 +26,28 @@ export const tellingFailure = async <Result>(
     throw error;
   }
 };
+
+const engineType = "voydex-engine-progress";
+
+type EngineMessage = { progress: EngineProgress; type: typeof engineType };
+
+/* In the worker: tells the page how far the database's own download is. */
+export const tellEngineProgress =
+  (port: { postMessage: (message: unknown) => void }) =>
+  (progress: EngineProgress) =>
+    port.postMessage({ progress, type: engineType } satisfies EngineMessage);
+
+/* On the page: hears it. */
+export const watchEngineProgress = (
+  worker: Pick<Worker, "addEventListener">,
+  onProgress: (progress: EngineProgress) => void,
+) =>
+  worker.addEventListener(
+    "message",
+    ({ data }: MessageEvent<EngineMessage>) => {
+      if (data?.type === engineType) onProgress(data.progress);
+    },
+  );
 
 /*
  * On the page, before PGlite's client starts: returns what waits for a

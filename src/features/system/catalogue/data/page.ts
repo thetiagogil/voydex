@@ -211,9 +211,11 @@ export const page: CatalogueFamily = {
       level: "special",
       job: "Several loading steps",
       names: ["LoadingSteps"],
-      options: ["The step at hand, its detail and how far"],
+      options: [
+        "One thick bar for the whole wait, what the step at hand does under it, the figure in the bar when the wait is long",
+      ],
       phone: "Same on a phone.",
-      never: ["A list of steps by hand"],
+      never: ["A list of steps by hand", "A bar per step"],
     },
     {
       id: "needs-internet",

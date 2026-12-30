@@ -8,7 +8,8 @@ import { cn } from "@/shared/utils/cn";
  * is the thick bar (20px) with its figure written inside the fill, or just
  * past it while the fill is too short to hold it, so a row needs no column
  * of numbers beside its bars. `emptyLabel` is what an empty bar says
- * instead of 0%, such as "Off" for a part a Play doesn't track.
+ * instead of 0%, such as "Off" for a part a Play doesn't track. `thick` is
+ * the same bar without its figure, for a wait too short to read one.
  */
 const Progress = ({
   className,
@@ -16,11 +17,13 @@ const Progress = ({
   emptyLabel,
   max = 100,
   showValue = false,
+  thick = showValue,
   value,
   ...props
 }: ProgressPrimitive.Root.Props & {
   emptyLabel?: string;
   showValue?: boolean;
+  thick?: boolean;
 }) => {
   const percent =
     typeof value === "number" && max > 0
@@ -38,7 +41,7 @@ const Progress = ({
       {...props}
     >
       {children}
-      <ProgressTrack className={showValue ? "h-5" : undefined}>
+      <ProgressTrack className={thick ? "h-5" : undefined}>
         <ProgressIndicator />
         {showValue ? (
           <span

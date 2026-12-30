@@ -13,6 +13,8 @@ import { subscribeLeaving } from "@/platform/local-db/account-runner";
 import { useAuthSession } from "@/platform/local-db/account-session";
 import { subscribeLocalSaves } from "@/platform/local-db/local-db-context";
 import {
+  getStartupPercent,
+  getStartupShares,
   getStartupSteps,
   getStartupTitle,
   startupStepLabels,
@@ -190,10 +192,12 @@ export const TrainerGate = ({
     <GateFrame>
       <LoadingSteps
         title={getStartupTitle(false)}
-        steps={getStartupSteps(false).map(
-          (stepKey) => startupStepLabels[stepKey],
-        )}
-        current={getStartupSteps(false).indexOf("pages")}
+        step={startupStepLabels.pages}
+        percent={getStartupPercent({
+          current: getStartupSteps(false).indexOf("pages"),
+          fraction: 0,
+          shares: getStartupShares(false, false),
+        })}
       />
     </GateFrame>
   );

@@ -20,8 +20,24 @@ export const openDeviceEarly = async () => {
   await openLocalDb().catch(() => undefined);
 };
 
+/* Stays once seen: the visit began on a new device, trainer picked or not. */
+let beganNew = false;
+
 /* Whether this is a new device, also when it was opened early. */
-export const isFirstVisit = async () => openedNew || (await isDeviceNew());
+export const isFirstVisit = async () => {
+  const first = openedNew || (await isDeviceNew());
+
+  if (first) beganNew = true;
+
+  return first;
+};
+
+/*
+ * Whether this visit began on a new device, which then downloads the
+ * database's own files: the start bar gives that wait its share
+ * (`startup-steps.ts`). True from the first `isFirstVisit` that saw it.
+ */
+export const beganOnNewDevice = () => beganNew;
 
 /* The trainer is picked: the device is new no more. */
 export const endFirstVisit = () => {

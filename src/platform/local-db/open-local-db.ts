@@ -71,7 +71,11 @@ const current = {
   exists: hasLocalDb,
   remove: deleteCurrentLocalDb,
   start: (restoreFrom?: Blob) =>
-    startLocalDb({ relaxedDurability: true, restoreFrom }),
+    startLocalDb({
+      onEngineProgress: (progress) => tellStep({ progress, step: "engine" }),
+      relaxedDurability: true,
+      restoreFrom,
+    }),
 };
 const older = {
   exists: hasOlderLocalDb,
