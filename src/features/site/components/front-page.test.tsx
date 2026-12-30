@@ -54,14 +54,14 @@ describe("the front page's first screen", () => {
     const shelf = marks(band, "cover").slice(1);
 
     expect(shelf).toHaveLength(frontShelfGames.length * 2);
-    expect(shelf.filter((eager) => eager === "yes")).toHaveLength(24);
-    expect(shelf.slice(0, 24)).not.toContain("no");
+    expect(shelf.filter((eager) => eager === "yes")).toHaveLength(20);
+    expect(shelf.slice(0, 20)).not.toContain("no");
   });
 
   it("gives a phone, which hides the shelf, a blank picture for its covers", () => {
     const pictures = band.match(/<picture[^>]*><source[^>]*>/g) ?? [];
 
-    expect(pictures).toHaveLength(24);
+    expect(pictures).toHaveLength(20);
     expect(pictures[0]).toContain('media="(width &lt; 40rem)"');
     expect(pictures[0]).toContain('srcSet="data:image/gif');
   });

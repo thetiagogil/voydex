@@ -423,6 +423,42 @@
   }
 }
 
+/*
+ * The front page grows with the window, so a big screen shows the page a
+ * laptop does, only larger (#723). `--front-fit` is how much bigger the
+ * window is than the 1440 by 820 the page is drawn for: down to 0.8 on a
+ * short or narrow one, up to 2. `front-frame`, on the page's root, widens
+ * the column to match, so the bar and the footer stay in line with it.
+ * `front-grow` is for what is read or pressed, which never gets smaller, and
+ * `front-fit` for the title and the pictures, which also shrink to fit.
+ * Under 1024px nothing changes. The angle's tangent is one length over the
+ * other as a plain number; a browser that can't work it out keeps 1.
+ */
+@property --front-fit {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+@utility front-frame {
+  @media (width >= 64rem) {
+    --front-fit: clamp(
+      0.8,
+      min(tan(atan2(100vw, 1440px)), tan(atan2(100svh, 820px))),
+      2
+    );
+    --page-width: calc(80rem * max(1, var(--front-fit)));
+  }
+}
+
+@utility front-grow {
+  zoom: max(1, var(--front-fit));
+}
+
+@utility front-fit {
+  zoom: var(--front-fit);
+}
+
 /* The page column: the frame's width, centred, with its side gutter. */
 @utility page-column {
   width: 100%;

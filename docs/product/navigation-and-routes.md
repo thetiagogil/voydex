@@ -104,7 +104,11 @@ log-in pages beside it. Everything else is the app.
   (the door is red, the app is quiet). The band holds what Voydex is as
   its title ("A Pokédex for your playthroughs."), one paragraph and one
   white button beside an example Play, drawn as
-  one of Voydex's own cards (cover, status, progress, team, badges). Its
+  one of Voydex's own cards (cover, status, progress, team, badges), over
+  the shelf of every game's cover, as wide as the page. From 1024px the
+  whole page grows with the window, up to twice its size, so a big screen
+  shows what a laptop does, only larger, and the title, the example Play
+  and the shelf shrink a little to fit a short window (#723). Its
   button reads Start a Play and opens the app (`/app`), whose empty Home
   offers Start a Play. Under the band: How it works
   (`/#how-it-works`): three numbered steps, with one Play followed through

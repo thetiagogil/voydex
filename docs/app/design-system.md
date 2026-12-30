@@ -135,7 +135,8 @@ and calm meanings (settled 2026-10-19).
   shared steps in `app-utilities.css`, never its own size, line height or
   tracking: `title-display` (a celebration or a front door: a trainer
   title, Welcome back, the front page's title; 36, 52 from 640px, 64 from
-  1024px),
+  1024px, where the front page's also grows or shrinks with the window, as
+  that whole page does: `front-fit` and `front-grow`, for it alone),
   `title-hero` (a subject's head: a Pokémon, a Play, a game, the next
   objective; 36, then 48), `title-page` (a page's head: the lists, a Plan, an
   error page, a sheet's subject; 28, then 36), `title-section` (a section, a

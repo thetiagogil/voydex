@@ -89,15 +89,23 @@ const readControls = (page: Page) =>
           3
         );
       };
+      /*
+       * The front page's example Play is a picture, drawn smaller on a short
+       * window (#723): what is in it is measured as if at full size.
+       * Anything you can press is measured as it shows.
+       */
+      const drawnAt = (element: Element) =>
+        element.closest("[inert][role='img']") ? element.currentCSSZoom : 1;
       const measure = (element: Element, slot: string) => {
-        const box = element.getBoundingClientRect();
+        const height =
+          element.getBoundingClientRect().height / drawnAt(element);
         const radius = parseFloat(
           getComputedStyle(element).borderTopLeftRadius,
         );
         found.push({
-          height: round(Math.max(box.height, asked(element, slot))),
+          height: round(Math.max(height, asked(element, slot))),
           name: nameOf(element),
-          pill: radius >= box.height / 2 - 0.5,
+          pill: radius >= height / 2 - 0.5,
           size: element.getAttribute("data-size") ?? "",
           slot,
           variant: element.getAttribute("data-variant") ?? "",
