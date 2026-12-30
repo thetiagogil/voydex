@@ -20,7 +20,7 @@ import {
 
 /*
  * This device and the account logged in on it. Nothing is ever merged:
- * the account keeps backups of your data (the last 3), the device takes
+ * the account keeps backups of your data (at most 3), the device takes
  * the newest when you log in, and backs up after each change. A newer
  * backup another device saved comes down by itself only while this device
  * has nothing new of its own; otherwise you choose which to keep. The
@@ -32,7 +32,11 @@ import {
 export type BackupDevice = { name: string | null; savedAt: string };
 
 /* One of the account's backups, as its list shows it. */
-export type AccountBackupEntry = BackupDevice & { id: string };
+export type AccountBackupEntry = BackupDevice & {
+  id: string;
+  /* The last one saved before the app moved your data to a newer version. */
+  isOriginal: boolean;
+};
 
 export type AccountBackups = {
   /* The account's backups, newest first (at most 3). */

@@ -11,7 +11,9 @@ vi.mock("@/platform/local-db/open-local-db", () => ({
   openLocalDb: async () => ({ db: {} }),
 }));
 vi.mock("@/platform/local-db/account-backups", () => ({
-  createAccountBackups: () => ({ list: async () => [{ id: "newest" }] }),
+  createAccountBackups: () => ({
+    list: async () => [{ id: "newest", isOriginal: false }],
+  }),
 }));
 vi.mock("@/platform/local-db/device-account", () => ({
   hasOwnData: async () => false,

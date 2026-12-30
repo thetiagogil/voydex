@@ -45,7 +45,7 @@ import { SettingsRow } from "@/shared/components/rows/settings-row";
 import { Button } from "@/shared/components/ui/button";
 
 const keptLine =
-  "It backs up by itself after each change, and your account keeps the last 3.";
+  "It backs up by itself after each change, and your account keeps 3 backups.";
 
 /*
  * Signed in: when this device last backed up to your account, a newer
@@ -100,14 +100,14 @@ const AccountBackupRow = () => {
   );
 };
 
-/* Signed in: puts one of the account's last 3 backups in place of this device's data. */
+/* Signed in: puts one of the account's backups in place of this device's data. */
 const AccountRestoreRow = () => {
   const [open, setOpen] = useState(false);
 
   return (
     <SettingsRow
       title="Restore from account"
-      description="Puts one of your account's last 3 backups in place of what's on this device"
+      description="Puts one of your account's 3 backups in place of what's on this device"
     >
       {/* Reading the account's backups needs the internet too. */}
       <NeedsInternet>
