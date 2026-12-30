@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import type { PGlite } from "@electric-sql/pglite";
 
 import { localUserId } from "@/platform/local-db/device-schema";
@@ -193,6 +193,19 @@ describe("createLocalQueryClient", () => {
         .single();
 
       expect(data).toEqual({ generation: { sort_order: 2 }, slug: "dark" });
+    });
+
+    it("looks up how two tables join once", async () => {
+      const query = vi.spyOn(db, "query");
+      const read = () =>
+        reference().from("types").select("slug, generations(name)");
+
+      await read();
+      query.mockClear();
+      await read();
+
+      expect(query).toHaveBeenCalledOnce();
+      query.mockRestore();
     });
 
     it("reads the rows that point back as a list", async () => {

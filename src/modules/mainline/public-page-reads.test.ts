@@ -63,7 +63,8 @@ vi.mock("@/modules/mainline/features/plays/hub/client/play-page-reads", () => ({
 
 const { prepareMainlineTabs } =
   await import("@/modules/mainline/public-page-reads");
-const { movePageReadRevision } = await import("@/platform/local-db/page-reads");
+const { currentPageReadRevision, movePageReadRevision, startPageRead } =
+  await import("@/platform/local-db/page-reads");
 
 const settles = async (promise: Promise<unknown>) => {
   let settled = false;
@@ -82,7 +83,7 @@ describe("prepareMainlineTabs", () => {
     const ready = prepareMainlineTabs(db);
 
     /* A computer opens on Home, a phone on its Plays tab: both are read. */
-    expect(started).toEqual(["home:", "plays"]);
+    await vi.waitFor(() => expect(started).toEqual(["home:", "plays"]));
     await expect(settles(ready)).resolves.toBe(false);
 
     finish("home:");
@@ -113,6 +114,7 @@ describe("prepareMainlineTabs", () => {
     const db = {} as LocalDb;
     const ready = prepareMainlineTabs(db);
 
+    await vi.waitFor(() => expect(started).toHaveLength(2));
     finish("plays");
     await expect(settles(ready)).resolves.toBe(false);
     finish("home:");
@@ -125,6 +127,7 @@ describe("prepareMainlineTabs", () => {
     const db = {} as LocalDb;
 
     void prepareMainlineTabs(db);
+    await vi.waitFor(() => expect(started).toHaveLength(2));
     finish("home:");
     finish("plays");
     await vi.waitFor(() => expect(started.at(-1)).toBe("planner"));
@@ -133,5 +136,26 @@ describe("prepareMainlineTabs", () => {
 
     await new Promise((resolve) => setTimeout(resolve, 20));
     expect(started).not.toContain("shell:play-1");
+  });
+
+  it("reads Home only after the page you opened has its data", async () => {
+    started.length = 0;
+
+    const db = {} as LocalDb;
+    let showStory = () => {};
+
+    startPageRead(
+      db,
+      "play:play-1:story",
+      currentPageReadRevision(),
+      () => new Promise<void>((resolve) => (showStory = resolve)),
+    );
+    void prepareMainlineTabs(db);
+
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(started).toEqual([]);
+
+    showStory();
+    await vi.waitFor(() => expect(started).toEqual(["home:", "plays"]));
   });
 });

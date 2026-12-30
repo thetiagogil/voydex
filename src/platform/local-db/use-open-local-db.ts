@@ -106,8 +106,9 @@ export const useOpenLocalDb = ({
 }: {
   prepare?: PreparePages;
   /*
-   * Someone else reads the pages once the device is open (right after Log
-   * in, the account's step does, once the account is in): open without reading
+   * Something else reads the pages once the device is open (right after Log
+   * in, the account's step does, once the account is in; opened on a page of
+   * its own, that page reads first): open without reading
    * them, and count them as ready, so going back in later in the visit
    * still shows the app at once.
    */

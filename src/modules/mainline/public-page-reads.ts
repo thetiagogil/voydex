@@ -14,6 +14,7 @@ import {
 import {
   currentPageReadRevision,
   preparePageRead,
+  waitForAwaitedPageReads,
 } from "@/platform/local-db/page-reads";
 
 /*
@@ -59,9 +60,13 @@ const prepareBehindFirstPage = async (
  * screen gives way to it: Home from 768px, the Plays tab on a phone, whose
  * You reads Home's profile too. Both are read, so neither width waits on a
  * second screen. The other tabs get ready behind them. A tab opened before
- * its turn reads its own page then, ahead of the ones still to come.
+ * its turn reads its own page then, ahead of the ones still to come, and
+ * one already waiting on the device (a Play opened directly, or the page a
+ * save changed) goes first.
  */
 export const prepareMainlineTabs = async (db: LocalDb) => {
+  await waitForAwaitedPageReads();
+
   const at = currentPageReadRevision();
   const [home] = await Promise.all([
     preparePageRead(db, homeRead.key, homeRead.read),

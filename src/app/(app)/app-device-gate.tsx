@@ -6,6 +6,7 @@ import { DeviceGate } from "@/features/system/components/device-gate";
 import { NewDeviceTrainer } from "@/features/settings/components/trainer-gate";
 import type { LocalDb } from "@/platform/local-db/local-db";
 
+import { opensOnFirstPage } from "./first-page";
 import { prepareMainlineTabs as prepareTabsAgain } from "./prepare-mainline-tabs";
 
 /*
@@ -25,6 +26,7 @@ const prepareMainlineTabs = async (db: LocalDb) => {
  */
 export const AppDeviceGate = ({ children }: { children: ReactNode }) => (
   <DeviceGate
+    opensOnPrepared={() => opensOnFirstPage(window.location.pathname)}
     prepare={prepareMainlineTabs}
     newDeviceStep={({ onDone, start }) => (
       <NewDeviceTrainer
