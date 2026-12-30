@@ -656,7 +656,7 @@ export const keepThisDevice = async () => {
 
 /*
  * Puts one of the account's backups in place of this device's data: the
- * newer one another device saved ("Use those"), or any of the last 3 from
+ * newer one another device saved ("Use those"), or any of the backups from
  * Settings. An older one then goes up as the account's newest, since you
  * chose it.
  */

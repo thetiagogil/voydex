@@ -102,8 +102,8 @@ sends; the change takes effect once it is opened), Change password and Log
 out on this device. Your data is the one place data moves. Signed in it
 starts with Account backup (when this device last backed up, with Back up
 now, or Choose while a newer backup from another device waits) and Restore
-from account (your account's last 3 backups, newest first, each with the
-device that saved it and when; the one you pick replaces everything here
+from account (the 3 backups your account keeps, newest first, each with the
+device that saved it and when, and Before an update on the original; the one you pick replaces everything here
 and goes up as the newest). When another device saved a newer backup and
 this one changed things too, a dialog, wherever you are, asks which to
 keep: Keep this device's (it goes up as the newest) or Use the other

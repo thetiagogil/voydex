@@ -15,13 +15,13 @@ export type LegalText = {
 };
 
 /* When either text last changed; both pages show it. */
-export const legalUpdatedOn = "24 December 2026";
+export const legalUpdatedOn = "30 December 2026";
 
 const settings = <TextLink href={appRoutes.settings}>Settings</TextLink>;
 
 /*
  * Privacy and Terms, written from what Voydex really does: user data on the
- * device (ADR 0008), Supabase only for login and the last three backups,
+ * device (ADR 0008), Supabase only for login and an account's three backups,
  * Cloudflare for the app and images, nothing else. Change the text here
  * when any of that changes, and move `legalUpdatedOn` with it.
  */
@@ -79,8 +79,9 @@ export const legalTexts: Record<LegalPageKind, LegalText> = {
                 Backups of your data. A few seconds after each change, a copy of
                 everything on your device goes to your account, with the kind of
                 device it came from (such as &quot;iPhone&quot; or
-                &quot;Mac&quot;). Only the last three are kept. Older ones are
-                deleted. Only you can read them.
+                &quot;Mac&quot;). Only three are kept: the newest, and one from
+                before an update if an update changed how your data is saved.
+                Older ones are deleted. Only you can read them.
               </li>
               <li>
                 Sign-in records. The login service notes when you sign in and

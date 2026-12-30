@@ -23,7 +23,7 @@ import {
 const accountId = "a0000000-0000-4000-8000-000000000001";
 const playId = "10000000-0000-4000-8000-000000000001";
 
-/* The account: its backups in a list, the newest last, the last 3 kept. */
+/* The account: its backups in a list, the newest last, 3 kept. */
 const createAccount = () => {
   const backups: { id: string; name: string; snapshot: VersionedSnapshot }[] =
     [];
@@ -36,6 +36,7 @@ const createAccount = () => {
         .reverse()
         .map(({ id, name }) => ({
           id,
+          isOriginal: false,
           name,
           savedAt: "2026-11-22T10:00:00.000Z",
         })),

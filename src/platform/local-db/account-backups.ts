@@ -15,15 +15,59 @@ import type { BrowserSupabaseClient } from "@/platform/supabase/browser-client";
  * the files in the account's own folder of the private `backups` bucket.
  * The newest (by the server's clock) is the one a device takes when you
  * log in; a new one goes on top of it only through `add_user_backup`, so
- * a device never saves over another's newer backup without knowing. The last three are kept; the
- * server refuses a file over 5 MB and a sixth backup (database/schema/
- * 07_backups), so nobody can fill the hosted project.
+ * a device never saves over another's newer backup without knowing. Three
+ * are kept (`splitBackups`); the server refuses a file over 5 MB and a sixth
+ * backup (database/schema/07_backups), so nobody can fill the hosted project.
  */
 
 export const backupsBucket = "backups";
 
 /* How many backups an account keeps. */
 export const keptBackups = 3;
+
+export type BackupRow = { format: number; object_path: string };
+
+/*
+ * The data version a backup was saved with: its file format, and how many
+ * ID changes its rows had followed, which only the file's name says
+ * (`<time>-ids<count>-<uuid>.json.gz`; one from before names said it counts
+ * as 0).
+ */
+const backupPath = (folder: string, savedAt: Date, idChanges: number) =>
+  `${folder}/${savedAt.getTime()}-ids${idChanges}-${crypto.randomUUID()}.json.gz`;
+
+const readIdCount = (path: string) =>
+  Number(/\/\d+-ids(\d+)-[^/]+$/.exec(path)?.[1] ?? 0);
+
+const isFromOlderVersion = (row: BackupRow, newest: BackupRow) =>
+  row.format === newest.format
+    ? readIdCount(row.object_path) < readIdCount(newest.object_path)
+    : row.format < newest.format;
+
+/*
+ * The backups an account keeps, of `rows` newest first: the newest three,
+ * or, once the app has moved your data to a newer version, the newest two
+ * and the original: the last one saved before that. If the move ever turns
+ * out wrong, your data as it was is still there, however many backups came
+ * after.
+ */
+export const splitBackups = <Row extends BackupRow>(rows: Row[]) => {
+  const [newest] = rows;
+  const original =
+    (newest && rows.find((row) => isFromOlderVersion(row, newest))) ?? null;
+  const kept = new Set(
+    [
+      ...(original ? [original] : []),
+      ...rows.filter((row) => row !== original),
+    ].slice(0, keptBackups),
+  );
+
+  return {
+    kept: rows.filter((row) => kept.has(row)),
+    old: rows.filter((row) => !kept.has(row)),
+    original,
+  };
+};
 
 /* The backups bucket's file size limit. */
 export const maxBackupBytes = 5 * 1024 * 1024;
@@ -35,9 +79,9 @@ export const maxBackupBytes = 5 * 1024 * 1024;
  */
 const strayFileAge = 60 * 60 * 1000;
 
-/* The account's files to delete: the backups past the newest three and stray files. */
+/* The account's files to delete: the backups it no longer keeps and stray files. */
 export const backupFilesToRemove = (
-  rows: { object_path: string }[],
+  rows: BackupRow[],
   files: { created_at: string | null; name: string }[],
   { folder, now }: { folder: string; now: number },
 ) => {
@@ -52,7 +96,7 @@ export const backupFilesToRemove = (
     )
     .map((file) => file.path);
 
-  return [...rows.slice(keptBackups).map((row) => row.object_path), ...strays];
+  return [...splitBackups(rows).old.map((row) => row.object_path), ...strays];
 };
 
 /* "iPhone", "Android", "Mac" or "Windows", for the backup list. */
@@ -78,7 +122,7 @@ export const createAccountBackups = (
   const listNewest = async () => {
     const { data, error } = await supabase
       .from("user_backups")
-      .select("id, object_path, device_name, saved_at")
+      .select("id, object_path, format, device_name, saved_at")
       .order("created_at", { ascending: false })
       .order("id", { ascending: false });
 
@@ -88,13 +132,13 @@ export const createAccountBackups = (
   };
 
   /*
-   * Deletes all but the newest three, files first, and stray files. Runs
+   * Deletes the backups no longer kept, files first, and stray files. Runs
    * before an upload too, so a cleanup that failed can't leave the account
    * full.
    */
   const prune = async () => {
     const rows = await listNewest();
-    const old = rows.slice(keptBackups);
+    const { old } = splitBackups(rows);
     const { data: files } = await supabase.storage
       .from(backupsBucket)
       .list(userId);
@@ -116,12 +160,16 @@ export const createAccountBackups = (
   };
 
   return {
-    list: async () =>
-      (await listNewest()).slice(0, keptBackups).map((row) => ({
+    list: async () => {
+      const { kept, original } = splitBackups(await listNewest());
+
+      return kept.map((row) => ({
         id: row.id,
+        isOriginal: row === original,
         name: row.device_name,
         savedAt: row.saved_at,
-      })),
+      }));
+    },
     read: async (id) => {
       const row = (await listNewest()).find((item) => item.id === id);
       const { data, error } = row
@@ -157,7 +205,7 @@ export const createAccountBackups = (
 
       await prune().catch(() => undefined);
 
-      const objectPath = `${userId}/${savedAt.getTime()}-${crypto.randomUUID()}.json.gz`;
+      const objectPath = backupPath(userId, savedAt, snapshot.idChanges);
       const stored = await supabase.storage
         .from(backupsBucket)
         .upload(objectPath, bytes, { contentType: "application/gzip" });
