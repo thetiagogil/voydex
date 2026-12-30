@@ -58,8 +58,14 @@ const schemaUrl = "/local-db/schema.sql.gz";
 const schemaHashUrl = "/local-db/schema-hash.txt";
 const updatesUrl = "/local-db/updates.json";
 
+/* How long the small files opening asks for may take, their body included. */
+const fetchLimitMs = 30_000;
+
 const fetchOk = async (url: string) => {
-  const response = await fetch(url, { cache: "no-cache" });
+  const response = await fetch(url, {
+    cache: "no-cache",
+    signal: AbortSignal.timeout(fetchLimitMs),
+  });
 
   if (!response.ok) throw new Error(`${url} answered ${response.status}.`);
 

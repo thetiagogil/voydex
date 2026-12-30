@@ -7,6 +7,7 @@ import {
 } from "@/platform/local-db/carry-device";
 import { runQuery } from "@/platform/local-db/local-db";
 import {
+  createLocks,
   createOlderTestDb,
   createTestDb,
   createTestDevice,
@@ -41,21 +42,6 @@ const createStore = (make: () => Promise<PGlite>, kept?: PGlite) => {
 
       return { db, localDb: db, stop: async () => undefined };
     }),
-  };
-};
-
-/* The browser's locks, which not every Node has: one caller at a time. */
-const createLocks = () => {
-  let last: Promise<unknown> = Promise.resolve();
-
-  return {
-    request: (_name: string, run: () => Promise<unknown>) => {
-      const turn = last.then(run);
-
-      last = turn.catch(() => undefined);
-
-      return turn;
-    },
   };
 };
 

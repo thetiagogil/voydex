@@ -351,6 +351,17 @@ const prepareSchemaAndGameData = async (
 };
 
 /*
+ * One tab at a time: tabs share one database, and two opened at once would
+ * both find the same update, or an empty device, and run it twice. The
+ * second looks once the first is done and finds nothing left to do. A
+ * browser without locks goes straight on.
+ */
+const inTurn = <Result>(run: () => Promise<Result>): Promise<Result> =>
+  typeof navigator !== "undefined" && navigator.locks
+    ? navigator.locks.request("voydex-prepare-device", run)
+    : run();
+
+/*
  * Returns the game data list (null when there was none), for New Play to
  * download games with. A table the device never looked at (a device from
  * before it did, a device update that added one) is looked at before the
@@ -363,7 +374,9 @@ export const prepareDevice = async (
 ): Promise<GameDataVersions | null> => {
   onStep({ step: "checking" });
 
-  const versions = await prepareSchemaAndGameData(db, sources, onStep);
+  const versions = await inTurn(() =>
+    prepareSchemaAndGameData(db, sources, onStep),
+  );
 
   await ensureTableStats(db);
 
