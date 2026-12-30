@@ -3,7 +3,7 @@
 /*
  * Writes the service worker, out/sw.js, after `next build` (npm runs it as
  * `postbuild`). It lists the files in out/ the app keeps for offline use
- * (`keptAddressFor`), names the release by a hash of their content, and
+ * (`keptAddressFor`), without the older PGlite's, names the release by a hash of their content, and
  * bundles `src/platform/offline/service-worker.ts` with that list. See #274.
  */
 
@@ -18,6 +18,11 @@ import {
   keptAddressFor,
   type OfflineRelease,
 } from "@/platform/offline/offline-rules";
+
+import {
+  findOlderPgliteFiles,
+  olderPgliteFileCount,
+} from "../database/pglite-bundle.mjs";
 
 const root = process.cwd();
 const outDirectory = path.join(root, "out");
@@ -36,17 +41,38 @@ if (!fs.existsSync(outDirectory)) {
   throw new Error("out/ is missing: run npm run build first.");
 }
 
-const hash = createHash("sha256");
-let bytes = 0;
-const files: string[] = [];
-const hashes: Record<string, string> = {};
+const kept = new Map<string, string>();
 
 for (const full of listFiles(outDirectory).sort()) {
   const relative = path.relative(outDirectory, full).split(path.sep).join("/");
   const address = keptAddressFor(relative);
 
-  if (!address) continue;
+  if (address) kept.set(address, full);
+}
 
+/*
+ * The older PGlite stays out of the copy: a new device would download 6 MB
+ * it never runs, on the same line as the one it waits for. A device from
+ * before the last PGlite downloads it the one time it brings its data over.
+ */
+const olderPglite = findOlderPgliteFiles([...kept.keys()], (address: string) =>
+  fs.readFileSync(kept.get(address) ?? ""),
+);
+
+if (olderPglite.length !== olderPgliteFileCount) {
+  throw new Error(
+    `Found ${olderPglite.length} of the older PGlite's ${olderPgliteFileCount} files in out/, so the offline copy would hold the rest.`,
+  );
+}
+
+for (const address of olderPglite) kept.delete(address);
+
+const hash = createHash("sha256");
+let bytes = 0;
+const files: string[] = [];
+const hashes: Record<string, string> = {};
+
+for (const [address, full] of kept) {
   const content = fs.readFileSync(full);
 
   hash.update(`${address}\n`).update(content);

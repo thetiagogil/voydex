@@ -108,7 +108,8 @@ three places:
   (`carry-device.ts`). The older library brings its database (`/pglite/voydex`)
   up to the app's schema and reads every table out as text, then the newer one
   takes it all in, in one transaction (`carry-data.ts`): your data, the game
-  data and the device's own notes, with nothing downloaded again. The older
+  data and the device's own notes. Only the older library itself downloads (about
+  6 MB, left out of the offline copy), so that visit needs the internet. The older
   database is kept until a later visit finds the new one complete. When the
   move fails, the older one stays as it was and the screen offers Try again
   and a backup file, then a fresh start once you have the file.
