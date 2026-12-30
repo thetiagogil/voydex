@@ -200,22 +200,18 @@ const markSettled = <Data>(
   Object.assign(promise, settled);
 };
 
-/*
- * The read for `key` at `revision`, started now if nothing has started it.
- * `keep` says whether its data may be shown again on a later visit (not a
- * page that came back without a part it could read later).
- */
-export const startPageRead = <Data>(
+/* The read for `key` at `revision`, started now if nothing has started it. */
+const startRead = <Data>(
   owner: object,
   key: string,
   revision: number,
   read: () => Promise<Data>,
   keep: (data: Data) => boolean = () => true,
-): Promise<Data> => {
+): SettledPromise<Data> => {
   const { forget, reads } = readsFor(owner, key);
   const existing = reads.get(revision);
 
-  if (existing) return existing.promise as Promise<Data>;
+  if (existing) return existing.promise as SettledPromise<Data>;
 
   for (const entry of [...reads.values()]) {
     if (entry.users === 0) forget(entry);
@@ -243,7 +239,98 @@ export const startPageRead = <Data>(
   );
   reads.set(revision, entry);
 
-  return entry.promise as Promise<Data>;
+  return promise;
+};
+
+/* Reads two pages need at the same time, by name, while they run. */
+const sharedReads = new Map<string, Promise<unknown>>();
+
+/*
+ * One read for the pages that need the same rows at the same moment (Home
+ * and Plays both list the library, and get ready together). Shared only
+ * while it runs and while nothing changed, so it is never older than a read
+ * of its own would be.
+ */
+export const shareRead = <Data>(
+  name: string,
+  read: () => Promise<Data>,
+): Promise<Data> => {
+  const key = `${name}@${revision}.${forgetCount}`;
+  const running = sharedReads.get(key);
+
+  if (running) return running as Promise<Data>;
+
+  const promise = read();
+  const settled = () => sharedReads.delete(key);
+
+  sharedReads.set(key, promise);
+  promise.then(settled, settled);
+
+  return promise;
+};
+
+/* The reads a page on screen waits on now. */
+const awaitedReads = new Set<Promise<unknown>>();
+
+/*
+ * The read a page shows, started now if nothing has started it. `keep` says
+ * whether its data may be shown again on a later visit (not a page that came
+ * back without a part it could read later).
+ */
+export const startPageRead = <Data>(
+  owner: object,
+  key: string,
+  revision: number,
+  read: () => Promise<Data>,
+  keep?: (data: Data) => boolean,
+): Promise<Data> => {
+  const promise: SettledPromise<Data> = startRead(
+    owner,
+    key,
+    revision,
+    read,
+    keep,
+  );
+
+  if (!promise.status && !awaitedReads.has(promise)) {
+    const settled = () => awaitedReads.delete(promise);
+
+    awaitedReads.add(promise);
+    promise.then(settled, settled);
+  }
+
+  return promise;
+};
+
+/*
+ * How long a page has to ask for its next read once one is in: a Play's
+ * section reads only after the Play's head did.
+ */
+export const nextPageReadMs = 100;
+
+/* The longest the others wait: a page's read can be waiting on a download. */
+export const awaitedPageReadsLimitMs = 5000;
+
+/*
+ * Waits until no page on screen is waiting on its read (at most the limit).
+ * The device answers one question at a time, so a page getting ready behind
+ * the one you opened would hold it up.
+ */
+export const waitForAwaitedPageReads = async () => {
+  const until = Date.now() + awaitedPageReadsLimitMs;
+
+  while (awaitedReads.size && Date.now() < until) {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+
+    await Promise.race([
+      Promise.allSettled(awaitedReads),
+      new Promise((resolve) => {
+        timer = setTimeout(resolve, until - Date.now());
+      }),
+    ]);
+    clearTimeout(timer);
+    await new Promise((resolve) => setTimeout(resolve, nextPageReadMs));
+  }
 };
 
 /*
@@ -304,7 +391,7 @@ export const preparePageRead = async <Data>(
 ): Promise<Data | undefined> => {
   const at = currentPageReadRevision();
   const since = forgetCount;
-  const promise = startPageRead(owner, key, at, read, keep);
+  const promise = startRead(owner, key, at, read, keep);
   const release = holdPageRead(owner, key, at, promise);
 
   try {

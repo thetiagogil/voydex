@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
   currentPageReadRevision,
@@ -10,6 +10,7 @@ import {
   keptPageReadLimit,
   movePageReadRevision,
   preparePageRead,
+  shareRead,
   startPageRead,
   subscribeForgottenPageReads,
   subscribePageReadRevision,
@@ -419,5 +420,103 @@ describe("page reads", () => {
     startPageRead(db, "home:", currentPageReadRevision(), read);
     expect(read).toHaveBeenCalledTimes(2);
     stop();
+  });
+});
+
+/* Its own copy of the module: the tests above leave pages waiting. */
+describe("waitForAwaitedPageReads", () => {
+  let reads: typeof import("@/platform/local-db/page-reads");
+
+  beforeEach(async () => {
+    vi.resetModules();
+    vi.useFakeTimers();
+    reads = await import("@/platform/local-db/page-reads");
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  /* A page on screen asking for `key`; the function gives it its data. */
+  const openPage = (db: object, key: string) => {
+    let show = () => {};
+
+    void reads.startPageRead(
+      db,
+      key,
+      reads.currentPageReadRevision(),
+      () => new Promise<void>((resolve) => (show = resolve)),
+    );
+
+    return () => show();
+  };
+
+  it("waits for the page on screen, and the read it asks for next", async () => {
+    const db = {};
+    const done = vi.fn();
+    const showHead = openPage(db, "head");
+
+    void reads.waitForAwaitedPageReads().then(done);
+    showHead();
+    await vi.advanceTimersByTimeAsync(reads.nextPageReadMs / 2);
+
+    const showSection = openPage(db, "section");
+
+    await vi.advanceTimersByTimeAsync(reads.nextPageReadMs * 2);
+    expect(done).not.toHaveBeenCalled();
+
+    showSection();
+    await vi.advanceTimersByTimeAsync(reads.nextPageReadMs);
+    expect(done).toHaveBeenCalledOnce();
+  });
+
+  it("stops waiting for a page that takes too long", async () => {
+    const done = vi.fn();
+
+    openPage({}, "waits on a download");
+    void reads.waitForAwaitedPageReads().then(done);
+    await vi.advanceTimersByTimeAsync(reads.awaitedPageReadsLimitMs - 1);
+    expect(done).not.toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(reads.nextPageReadMs + 1);
+    expect(done).toHaveBeenCalledOnce();
+  });
+
+  it("doesn't wait for a page getting ready, or one that failed", async () => {
+    const db = {};
+
+    void reads.preparePageRead(db, "ahead", () => new Promise(() => {}));
+    await reads
+      .startPageRead(db, "failed", reads.currentPageReadRevision(), () =>
+        Promise.reject(new Error("No.")),
+      )
+      .catch(() => undefined);
+
+    await expect(reads.waitForAwaitedPageReads()).resolves.toBeUndefined();
+  });
+});
+
+describe("shareRead", () => {
+  it("shares a read while it runs, until something changed", async () => {
+    let finish = () => {};
+    const read = vi.fn(
+      () => new Promise<void>((resolve) => (finish = resolve)),
+    );
+    const first = shareRead("library", read);
+
+    expect(shareRead("library", read)).toBe(first);
+    expect(read).toHaveBeenCalledOnce();
+
+    /* A save, or a Play opened, makes the running one old. */
+    movePageReadRevision();
+    void shareRead("library", read);
+    expect(read).toHaveBeenCalledTimes(2);
+    forgetKeptPageReads((key) => key === "home:");
+    void shareRead("library", read);
+    expect(read).toHaveBeenCalledTimes(3);
+
+    finish();
+    await settle();
+    void shareRead("library", read);
+    expect(read).toHaveBeenCalledTimes(4);
   });
 });

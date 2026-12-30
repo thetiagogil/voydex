@@ -161,7 +161,7 @@ type ForeignKey = {
   ref_columns: string[];
 };
 
-const findRelation = async (
+const readRelation = async (
   db: LocalDb,
   base: string,
   schema: string,
@@ -201,6 +201,37 @@ const findRelation = async (
   );
 
   return { condition: pairs.join(" AND "), many: !key.from_base };
+};
+
+/* How tables join, by database, then by the two tables and the hint. */
+const knownRelations = new WeakMap<LocalDb, Map<string, Promise<Relation>>>();
+
+/*
+ * A relation, looked up once per database: how tables join is set before the
+ * app opens, and a long read asks for the same join once per chunk of rows.
+ */
+const findRelation = (
+  db: LocalDb,
+  base: string,
+  schema: string,
+  embed: Embed,
+): Promise<Relation> => {
+  const known = knownRelations.get(db) ?? new Map<string, Promise<Relation>>();
+
+  knownRelations.set(db, known);
+
+  const key = `${base} ${schema}.${embed.table} ${embed.hint ?? ""}`;
+  const found = known.get(key);
+
+  if (found) return found;
+
+  const relation = readRelation(db, base, schema, embed);
+
+  known.set(key, relation);
+  /* A failed lookup is asked again next time. */
+  relation.catch(() => known.delete(key));
+
+  return relation;
 };
 
 /* One `or` condition, like "is_legendary.eq.true" or "id.is.null". */

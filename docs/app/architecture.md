@@ -661,7 +661,11 @@ names its read once (a `PageReadPlan`, such as `statsPageRead`), Mainline
 lists them in `public-page-reads.ts`, and the device gate reads Home behind
 the start screen, the other tabs right after it, and all of them again in
 the background whenever kept reads go (`preparePageReads`), so changing tabs
-rarely waits on the device. A Play
+rarely waits on the device. The device answers one question at a time, so a
+page getting ready waits for the one on screen (`waitForAwaitedPageReads`),
+and the app opened on any page but Home and Plays shows that page first and
+gets the tabs ready behind it (`opensOnFirstPage`). Rows two pages need at
+the same moment are read once (`shareRead`). A Play
 does the same for its sections (`playSectionReads`, kept ready by
 `useKeepPageReadsReady` while the Play is open). A page that does wait shows
 its loading state for at least 300 ms (React holds a fallback that long), so

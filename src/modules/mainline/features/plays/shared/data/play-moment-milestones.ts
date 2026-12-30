@@ -359,22 +359,6 @@ export const getMomentMilestoneFormIds = (
   ]),
 ];
 
-/* Every opponent (or battle) a set of milestones names, for one read of them. */
-export const getMomentMilestoneRefIds = (
-  milestones: readonly MomentMilestoneRow[],
-  field: "battle_id" | "opponent_id",
-): number[] => [
-  ...new Set(
-    milestones.flatMap((row) =>
-      toRecords(row.opponent_refs).flatMap((ref) => {
-        const id = asNumber(ref[field]);
-
-        return id === null ? [] : [id];
-      }),
-    ),
-  ),
-];
-
 /* What each milestone moment shows, by milestone id. */
 export const buildMomentMilestones = (
   source: MomentMilestoneSource,

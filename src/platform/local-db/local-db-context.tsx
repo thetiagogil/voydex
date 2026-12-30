@@ -25,6 +25,7 @@ import {
   preparePageRead,
   startPageRead,
   subscribePageReadRevision,
+  waitForAwaitedPageReads,
 } from "@/platform/local-db/page-reads";
 import type { ServerSupabaseClient } from "@/platform/supabase/server-client";
 import { useOpenLocalDb } from "@/platform/local-db/use-open-local-db";
@@ -321,8 +322,8 @@ const giveWay = () =>
 
 /*
  * Gets pages ready before they open: each read runs, one after another so
- * a page you open meanwhile isn't kept waiting long, and is kept like a
- * page you left. Resolves once all have settled, or early when the device's
+ * a page you open meanwhile isn't kept waiting long (its own read goes first),
+ * and is kept like a page you left. Resolves once all have settled, or early when the device's
  * data changes meanwhile (the round after it reads them anew).
  */
 export const preparePageReads = async (
@@ -333,6 +334,8 @@ export const preparePageReads = async (
   const at = currentPageReadRevision();
 
   for (const { keep, key, read } of plans) {
+    await waitForAwaitedPageReads();
+
     /* The data changed meanwhile: the next round reads the rest anew. */
     if (currentPageReadRevision() !== at) return;
 
