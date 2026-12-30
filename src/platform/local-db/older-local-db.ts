@@ -1,7 +1,10 @@
 import { databaseExists, deleteDatabase } from "@/platform/local-db/indexed-db";
 import type { LocalDbHandle } from "@/platform/local-db/start-local-db";
 import { connectWorkerQueries } from "@/platform/local-db/worker-queries";
-import { watchWorkerStart } from "@/platform/local-db/worker-start";
+import {
+  restoreQuietLimit,
+  startInWorker,
+} from "@/platform/local-db/worker-start";
 
 /*
  * The device database as the PGlite before this one left it (Postgres 18,
@@ -36,33 +39,32 @@ export const startOlderLocalDb = async (
   restoreFrom?: Blob,
 ): Promise<LocalDbHandle> => {
   const { PGliteWorker } = await import("pglite-postgres-18/worker");
-  const worker = new Worker(
-    new URL("./older-local-db-worker.ts", import.meta.url),
-    { type: "module" },
-  );
-  const started = watchWorkerStart(worker);
-  const withWorkerQueries = connectWorkerQueries(worker);
 
-  try {
-    const db = await started(
-      PGliteWorker.create(worker, {
-        dataDir: olderDataDir,
-        loadDataDir: restoreFrom,
+  return startInWorker({
+    makeWorker: () =>
+      new Worker(new URL("./older-local-db-worker.ts", import.meta.url), {
+        type: "module",
       }),
-    );
+    quiet: restoreFrom ? restoreQuietLimit : undefined,
+    start: async (worker, started) => {
+      const withWorkerQueries = connectWorkerQueries(worker);
+      const db = await started(
+        PGliteWorker.create(worker, {
+          dataDir: olderDataDir,
+          loadDataDir: restoreFrom,
+        }),
+      );
 
-    await started(db.waitReady);
+      await started(db.waitReady);
 
-    return {
-      db,
-      localDb: withWorkerQueries(db),
-      stop: async () => {
-        await db.close().catch(() => undefined);
-        worker.terminate();
-      },
-    };
-  } catch (error) {
-    worker.terminate();
-    throw error;
-  }
+      return {
+        db,
+        localDb: withWorkerQueries(db),
+        stop: async () => {
+          await db.close().catch(() => undefined);
+          worker.terminate();
+        },
+      };
+    },
+  });
 };

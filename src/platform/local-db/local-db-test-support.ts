@@ -130,3 +130,18 @@ export const readKnownRowCount = async (
 
   return rows[0]?.known;
 };
+
+/* The browser's locks, which not every Node has: one caller at a time. */
+export const createLocks = () => {
+  let last: Promise<unknown> = Promise.resolve();
+
+  return {
+    request: (_name: string, run: () => Promise<unknown>) => {
+      const turn = last.then(run);
+
+      last = turn.catch(() => undefined);
+
+      return turn;
+    },
+  };
+};
