@@ -601,8 +601,12 @@ in the built app only, never under `next dev`.
   the app never waits for the network. A deploy installs in the background
   while you use the app and shows the next time it opens or reloads.
 - **Codex entries and Codex files** aren't in the release: they come from
-  the network first and are kept as they are opened (the newest
-  400 per release). An offline page never opened shows `/offline`.
+  the network the first time and are kept as they are opened (the newest
+  400 per release). Opened again under the same release they come from
+  that copy, with no download: a release's files don't change. A new
+  release starts with none kept, which is how it brings new data; the
+  copies of the release before it answer only offline. An offline page
+  never opened shows `/offline`.
 - **A new release** takes over open tabs as soon as its copy is complete.
   The release before it is kept, so a tab still on it can load its scripts;
   older ones are deleted. The app checks for a new release when it comes

@@ -433,13 +433,38 @@ describe("pages", () => {
     expect(fetchCalls).toContain("/app");
   });
 
-  it("outside the release come from the network first", async () => {
+  it("outside the release come from the network once, then from the kept copy", async () => {
     await install(release("r1"));
     await (
       await request("/app/codex/pokemon/pikachu", { mode: "navigate" })
     )?.text();
     await flush();
     network.set("/app/codex/pokemon/pikachu", "pikachu page v2");
+    fetchCalls.length = 0;
+
+    const answer = await request("/app/codex/pokemon/pikachu", {
+      mode: "navigate",
+    });
+    /* A reload asks the same way, and opens from the copy too. */
+    const reloaded = await request("/app/codex/pokemon/pikachu", {
+      cache: "no-cache",
+      mode: "navigate",
+    });
+
+    expect(await answer?.text()).toBe("pikachu page");
+    expect(await reloaded?.text()).toBe("pikachu page");
+    expect(fetchCalls).toEqual([]);
+  });
+
+  it("outside the release come from the network again once a new release took over", async () => {
+    await install(release("r1"));
+    await (
+      await request("/app/codex/pokemon/pikachu", { mode: "navigate" })
+    )?.text();
+    await flush();
+
+    network.set("/app/codex/pokemon/pikachu", "pikachu page v2");
+    await install(release("r2"));
 
     const answer = await request("/app/codex/pokemon/pikachu", {
       mode: "navigate",
@@ -604,6 +629,27 @@ describe("files", () => {
     const answer = await request("/codex-data/pokemon/pikachu.json.gz");
 
     expect(await answer?.text()).toBe("pikachu data");
+  });
+
+  it("answers an opened Codex file from its kept copy, with no download", async () => {
+    await install(release("r1"));
+
+    await (await request("/codex-data/pokemon/pikachu.json.gz"))?.text();
+    await flush();
+    network.set("/codex-data/pokemon/pikachu.json.gz", "pikachu data v2");
+    fetchCalls.length = 0;
+
+    const answer = await request("/codex-data/pokemon/pikachu.json.gz");
+
+    expect(await answer?.text()).toBe("pikachu data");
+    expect(fetchCalls).toEqual([]);
+
+    /* Asked for fresh, the server's own copy. */
+    const fresh = await request("/codex-data/pokemon/pikachu.json.gz", {
+      cache: "no-cache",
+    });
+
+    expect(await fresh?.text()).toBe("pikachu data v2");
   });
 
   it("fails offline for a file it never kept, like the network would", async () => {
