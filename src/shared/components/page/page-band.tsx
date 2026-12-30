@@ -12,8 +12,8 @@ type PageBandProps = {
   fill?: boolean;
   /*
    * A large, faint mark at the band's right edge, filling its box, only
-   * where it says something: the front page's Poké Ball, a Specialist's
-   * type. Other pages' bands carry none.
+   * where it says something: a Specialist's type on Statistics. Other
+   * pages' bands carry none.
    */
   mark?: ReactNode;
   /*

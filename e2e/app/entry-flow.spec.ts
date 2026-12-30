@@ -278,7 +278,8 @@ test.describe("Entry flow", () => {
     );
 
     await page.goto(wide ? "/app" : "/app/you");
-    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    /* The app's bar, not a title: the trainer step has a title of its own. */
+    await expect(page.getByRole("navigation").first()).toBeVisible();
     await logInFetchedAhead;
 
     /* A whole load asks for a document and wipes what the page held. */
@@ -432,10 +433,10 @@ test.describe("Entry flow", () => {
     const windows = [
       { width: 390, height: 844, size: 112 },
       { width: 768, height: 1024, size: 208 },
-      { width: 1024, height: 600, size: 150 },
-      { width: 1280, height: 600, size: 150 },
-      { width: 1366, height: 768, size: 192 },
-      { width: 1920, height: 1080, size: 208 },
+      { width: 1024, height: 600, size: 120 },
+      { width: 1280, height: 600, size: 120 },
+      { width: 1366, height: 768, size: 180 },
+      { width: 1920, height: 1080, size: 274 },
     ];
 
     await page.goto("/");
@@ -457,6 +458,181 @@ test.describe("Entry flow", () => {
         `${width}×${height}`,
       ).toBeGreaterThanOrEqual(40);
     }
+  });
+
+  test("the first screen is one block that fits any window and grows on a big one", async ({
+    page,
+  }) => {
+    /*
+     * How wide the page is, its gutters included: 1280px on a laptop, more
+     * on a big screen, up to twice that (#723).
+     */
+    const windows = [
+      { width: 1024, height: 768, pageWidth: 1024 },
+      { width: 1280, height: 720, pageWidth: 1280 },
+      { width: 1440, height: 900, pageWidth: 1280 },
+      { width: 1920, height: 600, pageWidth: 1280 },
+      { width: 1920, height: 1080, pageWidth: 1686 },
+      { width: 2560, height: 1440, pageWidth: 2248 },
+      { width: 3440, height: 1440, pageWidth: 2248 },
+      { width: 3840, height: 2160, pageWidth: 2560 },
+    ];
+    const gutter = 32;
+
+    await page.goto("/");
+
+    for (const { width, height, pageWidth } of windows) {
+      const at = `${width}×${height}`;
+
+      await page.setViewportSize({ width, height });
+      await page.evaluate(() => window.scrollTo(0, 0));
+
+      const boxes = await page.evaluate(() => {
+        const box = (element: Element | null | undefined) => {
+          const { bottom, left, right, top } = element!.getBoundingClientRect();
+          return { bottom, left, right, top };
+        };
+
+        return {
+          logIn: box(document.querySelector('header a[href^="/login"]')),
+          play: box(document.querySelector('[aria-label^="An example Play"]')),
+          cover: box(document.querySelector("[data-front-shelf] [data-game]")),
+          shelf: box(document.querySelector("[data-front-shelf]")),
+          steps: box(document.getElementById("how-it-works")),
+          title: box(document.getElementById("front-title")),
+          titleLines: Math.round(
+            document.getElementById("front-title")!.offsetHeight /
+              Number.parseFloat(
+                getComputedStyle(document.getElementById("front-title")!)
+                  .lineHeight,
+              ),
+          ),
+          windowWidth: document.documentElement.clientWidth,
+          pageWidth: document.documentElement.scrollWidth,
+        };
+      });
+      const start = (width - pageWidth) / 2 + gutter;
+      const end = (width + pageWidth) / 2 - gutter;
+
+      /* The bar, the words, the Play, the shelf and the page below line up. */
+      for (const [name, edge, wanted] of [
+        ["title", boxes.title.left, start],
+        ["shelf's start", boxes.shelf.left, start],
+        ["How it works' start", boxes.steps.left, start],
+        ["Log in", boxes.logIn.right, end],
+        ["Play", boxes.play.right, end],
+        ["shelf's end", boxes.shelf.right, end],
+        ["How it works' end", boxes.steps.right, end],
+      ] as const) {
+        expect(Math.abs(edge - wanted), `${at}: ${name}`).toBeLessThan(2);
+      }
+
+      /* The title keeps to two lines, clear of the Play beside it. */
+      expect(boxes.titleLines, at).toBe(2);
+      expect(boxes.title.right, at).toBeLessThan(boxes.play.left);
+      /* The shelf sits close under the Play, whole and in the window. */
+      expect(boxes.cover.top - boxes.play.bottom, at).toBeGreaterThan(24);
+      expect(boxes.cover.top - boxes.play.bottom, at).toBeLessThan(110);
+      expect(boxes.cover.bottom, at).toBeLessThan(height);
+      expect(boxes.pageWidth, at).toBe(boxes.windowWidth);
+    }
+  });
+
+  test("the example Play goes from game to game until someone takes the shelf", async ({
+    page,
+  }) => {
+    await page.goto("/");
+
+    const shelf = page.getByRole("listbox", {
+      name: "See an example Play of each game",
+    });
+    const lit = shelf.getByRole("option", { selected: true });
+    const play = page.locator('[aria-label^="An example Play"]:visible');
+    const later = page.getByRole("button", { name: "Later games" });
+
+    /* By itself, to the next generation. */
+    await expect(lit).toHaveAccessibleName("Pokémon Red");
+    await expect(lit).toHaveAccessibleName("Pokémon Gold", { timeout: 10_000 });
+    await expect(play).toHaveAccessibleName(/Johto playthrough/);
+
+    /* The arrows show the other games without picking one. */
+    await later.click();
+    await expect
+      .poll(() => shelf.evaluate((row) => row.scrollLeft))
+      .toBeGreaterThan(300);
+    await expect(lit).toHaveAccessibleName("Pokémon Gold");
+
+    /* Any cover shows its game, one without gym badges too. */
+    await shelf.getByRole("option", { name: "Pokémon Moon" }).click();
+    await expect(play).toHaveAccessibleName(/Alola playthrough.+Z-Crystals/);
+
+    /* It stays there, however long the pointer is away. */
+    await page.mouse.move(0, 0);
+    await page.waitForTimeout(6_000);
+    await expect(lit).toHaveAccessibleName("Pokémon Moon");
+
+    /* The shelf is one tab stop, and the arrow keys walk it. */
+    await page.keyboard.press("ArrowRight");
+    await expect(
+      shelf.getByRole("option", { name: "Pokémon Ultra Sun" }),
+    ).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(lit).toHaveAccessibleName("Pokémon Ultra Sun");
+    await expectAccessible(page);
+  });
+
+  test("the example Play goes round once and rests on the first game", async ({
+    page,
+  }) => {
+    await page.clock.install();
+    await page.goto("/");
+
+    const lit = page
+      .getByRole("listbox", { name: "See an example Play of each game" })
+      .getByRole("option", { selected: true });
+
+    await expect(lit).toHaveAccessibleName("Pokémon Red");
+
+    for (const game of [
+      "Gold",
+      "Emerald",
+      "Platinum",
+      "Black",
+      "X",
+      "Sun",
+      "Sword",
+      "Scarlet",
+      "Red",
+    ]) {
+      await page.clock.runFor(5_000);
+      await expect(lit).toHaveAccessibleName(`Pokémon ${game}`);
+    }
+
+    await page.clock.runFor(20_000);
+    await expect(lit).toHaveAccessibleName("Pokémon Red");
+    await expect(
+      page.locator('[aria-label^="An example Play"]:visible'),
+    ).toHaveAccessibleName(/Charizard/);
+  });
+
+  test("the example Play keeps still with reduced motion, and a pick still shows", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+
+    const shelf = page.getByRole("listbox", {
+      name: "See an example Play of each game",
+    });
+
+    await page.waitForTimeout(6_000);
+    await expect(
+      shelf.getByRole("option", { selected: true }),
+    ).toHaveAccessibleName("Pokémon Red");
+    await shelf.getByRole("option", { name: "Pokémon Crystal" }).click();
+    await expect(
+      page.locator('[aria-label^="An example Play"]:visible'),
+    ).toHaveAccessibleName(/Feraligatr/);
   });
 
   test("Settings offers Log in when signed out, and comes back @phone", async ({
