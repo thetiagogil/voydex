@@ -66,6 +66,26 @@ const toCarryProblem = (error: unknown) => {
       );
 };
 
+/*
+ * Starts the older library, which downloads now: the offline copy leaves it
+ * out, since only a device like this one needs it.
+ */
+const startOlder = async (older: OlderDeviceStore) => {
+  try {
+    return await older.start();
+  } catch (error) {
+    if (navigator.onLine === false && !isStorageFullError(error)) {
+      throw new DeviceProblemError(
+        "offline",
+        "Voydex needs the internet to update the data on this device.",
+        error,
+      );
+    }
+
+    throw error;
+  }
+};
+
 /* Everything in the older database; null when it was never set up. */
 const readOlder = async ({
   older,
@@ -74,7 +94,7 @@ const readOlder = async ({
   data: CarriedData;
   schema: DeviceSchemaSql;
 } | null> => {
-  const handle = await older.start();
+  const handle = await startOlder(older);
 
   try {
     if ((await readInstalledSchemaHash(handle.localDb)) === null) return null;

@@ -19,6 +19,7 @@ import {
   useOpenLocalDb,
   type PreparePages,
 } from "@/platform/local-db/use-open-local-db";
+import { tellAppOpened } from "@/platform/offline/offline-copy";
 
 /*
  * The start screen and a device problem stand alone on the wall: the app's
@@ -92,8 +93,12 @@ export const DeviceGate = ({
   });
 
   const opened = state.status === "open";
+  const settled = state.status !== "opening";
 
   useEffect(listenForInstallPrompt, []);
+  useEffect(() => {
+    if (settled) tellAppOpened();
+  }, [settled]);
   useEffect(() => (opened ? watchBackgroundDownloads() : undefined), [opened]);
 
   const startScreen = (
