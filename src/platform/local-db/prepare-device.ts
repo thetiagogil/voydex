@@ -6,6 +6,7 @@ import {
   runDeviceUpdates,
   type DeviceUpdate,
 } from "@/platform/local-db/device-updates";
+import type { EngineProgress } from "@/platform/local-db/engine-download";
 import {
   GameDataDownloadError,
   GameDataNeedsReloadError,
@@ -29,6 +30,8 @@ import { ensureTableStats } from "@/platform/local-db/table-stats";
  */
 
 export type PrepareStep =
+  /* PGlite's own files download: all a new device waits long for. */
+  | { progress: EngineProgress; step: "engine" }
   | { step: "checking" }
   | { step: "updating" }
   /* The data moves to a newer database library (`carry-device.ts`). */

@@ -111,7 +111,9 @@ test.describe("Trainer step", () => {
     await step.getByRole("button", { name: "Continue" }).click();
 
     /* Too early: the start screen takes over until it is ready. */
-    const start = page.getByRole("status").filter({ hasText: "Step 1 of 2" });
+    const start = page
+      .getByRole("status")
+      .filter({ has: page.getByRole("progressbar") });
 
     await expect(start).toBeVisible();
     await expect(step).toBeHidden();
