@@ -11,6 +11,7 @@ import {
   ruleFor,
   visitedCacheName,
   visitedLimit,
+  wantsFresh,
   type OfflineRelease,
   type OfflineRequest,
   type Releases,
@@ -333,6 +334,22 @@ const matchRelease = async (key: string) => {
   return kept && asAnswer(kept);
 };
 
+/*
+ * A page or file outside the release (a Codex entry) that was opened under
+ * this release, from its kept copy: the release's files don't change, so
+ * the copy is still right and nothing is downloaded again. A new release
+ * starts with none kept, which is how it brings new data. A file the page
+ * asked for fresh (`cache: "no-cache"`) is never answered from here.
+ */
+const matchOpened = async (key: string, info: OfflineRequest) => {
+  if (wantsFresh(info)) return undefined;
+
+  const cache = await caches.open(visitedCacheName(release.id));
+  const kept = await cache.match(key);
+
+  return kept && asAnswer(kept);
+};
+
 const answerFromNetworkFirst = async (
   request: Request,
   key: string,
@@ -391,6 +408,7 @@ const answer = async (
 
   return (
     (await matchRelease(key)) ??
+    (await matchOpened(key, info)) ??
     answerFromNetworkFirst(request, key, info, rule)
   );
 };

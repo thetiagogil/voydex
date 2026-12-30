@@ -109,6 +109,15 @@ export const isPrefetch = (headers: Pick<Headers, "get">) =>
   /prefetch/i.test(headers.get("Sec-Purpose") ?? headers.get("Purpose") ?? "");
 
 /*
+ * Whether the page asked for the server's own copy of a file (`fetch` with
+ * `cache: "no-cache"`, `"no-store"` or `"reload"`). Opening a page is never
+ * that, a reload neither: its kept copy is as good as the server's.
+ */
+export const wantsFresh = ({ cache, mode }: OfflineRequest) =>
+  mode !== "navigate" &&
+  (cache === "no-cache" || cache === "no-store" || cache === "reload");
+
+/*
  * Build files: their names change with their content. PGlite's gzipped
  * bundle (`/local-db/engine/`) is named the same way.
  */
@@ -121,8 +130,9 @@ export const isBuildFile = (path: string) =>
  * - `script`: a build file whose name changes with its content, so a kept
  *   copy is always right: kept copy first, network if there is none.
  * - `page`: a page; the release's copy first. A page outside the release
- *   (a Codex entry) comes from the network, then its kept copy offline, then
- *   the offline page.
+ *   (a Codex entry) comes from the network the first time and from its kept
+ *   copy after that, until a new release takes over; offline, from the copy
+ *   the release before kept, then the offline page.
  * - `file`: any other file of the app (page data, icons, Codex files, the
  *   device schema in /local-db/), answered the same way without the offline
  *   page.
