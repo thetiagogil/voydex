@@ -73,6 +73,33 @@ test("data that couldn't come over can be saved, and tried again @phone", async 
   });
 });
 
+test("a device with no connection is asked for one, then opens", async ({
+  page,
+}) => {
+  await keepOlderDevice(page, device);
+  await page.addInitScript(() =>
+    Object.defineProperty(navigator, "onLine", {
+      configurable: true,
+      value: false,
+    }),
+  );
+  /* The older library isn't in the offline copy, so it can't load. */
+  await page.route("**/local-db/engine/*.data.gz", (route) => route.abort());
+  await page.goto("/app/plays");
+  await expect(
+    page.getByRole("heading", { name: "You're offline" }),
+  ).toBeVisible({ timeout: 45_000 });
+
+  await page.unroute("**/local-db/engine/*.data.gz");
+  await page.evaluate(() =>
+    Object.defineProperty(navigator, "onLine", { value: true }),
+  );
+  await page.getByRole("button", { name: "Try again" }).click();
+  await expect(page.getByText(playName).first()).toBeVisible({
+    timeout: 45_000,
+  });
+});
+
 test("a database that can't open says so instead of loading for good", async ({
   page,
 }) => {

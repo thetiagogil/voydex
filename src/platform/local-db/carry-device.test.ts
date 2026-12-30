@@ -159,6 +159,14 @@ describe("startCarriedDevice", () => {
     expect(current.start).not.toHaveBeenCalled();
   });
 
+  it("asks for the internet when the older library can't download", async () => {
+    vi.stubGlobal("navigator", { locks: createLocks(), onLine: false });
+    older.start.mockRejectedValueOnce(new Error("Failed to fetch"));
+
+    await expect(open()).rejects.toMatchObject({ problem: "offline" });
+    expect(current.start).not.toHaveBeenCalled();
+  });
+
   it("says when the device has no room for it", async () => {
     waitForWrites.mockRejectedValueOnce(new Error("QuotaExceededError"));
 

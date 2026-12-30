@@ -21,10 +21,10 @@ const folder = "local-db/engine";
 const currentPackage = "@electric-sql/pglite";
 const olderPackage = "pglite-postgres-18";
 
-const readBundle = (packageName) =>
-  fs.readFileSync(
-    path.join(path.dirname(require.resolve(packageName)), "pglite.data"),
-  );
+const readPackageFile = (packageName, file) =>
+  fs.readFileSync(path.join(path.dirname(require.resolve(packageName)), file));
+
+const readBundle = (packageName) => readPackageFile(packageName, "pglite.data");
 
 /* The address the app reads a bundle from, named by its content. */
 const addressOf = (bundle) => {
@@ -36,6 +36,32 @@ const addressOf = (bundle) => {
 export const pgliteBundleAddress = () => addressOf(readBundle(currentPackage));
 export const olderPgliteBundleAddress = () =>
   addressOf(readBundle(olderPackage));
+
+/* The WebAssembly files a PGlite downloads beside its bundle. */
+const engineFiles = ["initdb.wasm", "pglite.wasm"];
+
+/* How many files of the build `findOlderPgliteFiles` finds. */
+export const olderPgliteFileCount = engineFiles.length + 1;
+
+/*
+ * The older PGlite's downloads among a build's files, 6 MB that only a device
+ * from before the last one ever needs: its bundle by address, its
+ * WebAssembly by content, since the build renames it. `read` gives a file's
+ * content by address.
+ */
+export const findOlderPgliteFiles = (addresses, read) => {
+  const bundleAddress = olderPgliteBundleAddress();
+  const engines = engineFiles.map((file) =>
+    readPackageFile(olderPackage, file),
+  );
+
+  return addresses.filter(
+    (address) =>
+      address === bundleAddress ||
+      (address.endsWith(".wasm") &&
+        engines.some((engine) => engine.equals(read(address)))),
+  );
+};
 
 /* Writes both gzipped bundles under `publicDir`, replacing any others. */
 export function writePgliteBundles(publicDir) {

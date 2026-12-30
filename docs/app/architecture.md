@@ -584,9 +584,12 @@ in the built app only, never under `next dev`.
 
 - **A release** is one build: every page except the Codex's thousands of
   entries, the data files Next.js reads to move between pages, the build's
-  scripts (PGlite included, with the older one that brings a device's data
-  over, their bundles as gzipped copies in `/local-db/engine/`) and the app's own
-  small files, about 33 MB. The
+  scripts (PGlite included, its bundle as a gzipped copy in
+  `/local-db/engine/`) and the app's own small files, about 23 MB. The older
+  PGlite that brings a device's data over stays out, and the build stops if
+  it would get in. A new device starts the download once the app has opened
+  (`offline-copy.ts`), so on a slow connection it never competes with the
+  files the app is waiting for. The
   worker downloads all of it into one cache and takes over only once the
   copy is complete, so pages and scripts always come from one build.
 - **The release's files come from the copy first**, online too, so opening
