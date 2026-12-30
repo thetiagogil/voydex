@@ -38,15 +38,17 @@ export type ExampleTrophies =
     }
   | { kind: "pokemon"; pokemon: readonly PublicPokemon[]; said: string };
 
-/* A Pokémon by its slug and types, the first its colour. */
-type Written = `${string}:${string}`;
+/* The names a slug can't spell. */
+const names: Record<string, string> = { sirfetchd: "Sirfetch’d" };
 
 const toWords = (slug: string) =>
+  names[slug] ??
   slug
     .replace(/^(hisuian|mega)-/, "$1 ")
     .replace(/(^| )[a-z]/g, (letter) => letter.toUpperCase());
 
-const toPokemon = (written: Written): PublicPokemon => {
+/* A Pokémon by its slug and types, such as `gengar:ghost/poison`. */
+const toPokemon = (written: string): PublicPokemon => {
   const [slug, types] = written.split(":");
 
   return {
@@ -101,251 +103,314 @@ const alolaCrystals: ExampleTrophies = {
 };
 
 type Region = {
-  /*
-   * Each game's partner, which stands on its Play and leads its team, then
-   * its hours and minutes played, its Story and its Pokédex.
-   */
-  games: Record<string, [Written, number, number, number, number]>;
+  games: Record<
+    string,
+    {
+      /* Hours and minutes. */
+      played: [number, number];
+      pokedex: number;
+      story: number;
+      /*
+       * Six Pokémon by their slugs and types, the partner that stands on the
+       * Play first. No other game here has them, but for the Pikachu that
+       * Yellow and Let's Go, Pikachu! are named for.
+       */
+      team: string;
+    }
+  >;
   region: string;
-  /* The rest of the team, the same in each of these games. */
-  team: readonly Written[];
   trophies: ExampleTrophies;
 };
 
 const regions: readonly Region[] = [
   {
     games: {
-      blue: ["blastoise:water", 31, 5, 91, 58],
-      yellow: ["pikachu:electric", 26, 40, 86, 64],
-      firered: ["arcanine:fire", 33, 18, 88, 55],
-      leafgreen: ["venusaur:grass/poison", 35, 2, 92, 61],
+      blue: {
+        played: [31, 5],
+        pokedex: 58,
+        story: 91,
+        team: "blastoise:water nidoking:poison/ground hypno:psychic ninetales:fire victreebel:grass/poison aerodactyl:rock/flying",
+      },
+      yellow: {
+        played: [26, 40],
+        pokedex: 64,
+        story: 86,
+        team: "pikachu:electric vileplume:grass/poison starmie:water/psychic primeape:fighting scyther:bug/flying kangaskhan:normal",
+      },
+      firered: {
+        played: [33, 18],
+        pokedex: 55,
+        story: 88,
+        team: "arcanine:fire electabuzz:electric cloyster:water/ice nidoqueen:poison/ground fearow:normal/flying rhydon:ground/rock",
+      },
+      leafgreen: {
+        played: [35, 2],
+        pokedex: 61,
+        story: 92,
+        team: "venusaur:grass/poison slowbro:water/psychic magmar:fire pinsir:bug sandslash:ground gyarados:water/flying",
+      },
+      "lets-go-pikachu": {
+        played: [24, 36],
+        pokedex: 72,
+        story: 87,
+        team: "pikachu:electric golduck:water dugtrio:ground dodrio:normal/flying marowak:ground tangela:grass",
+      },
+      "lets-go-eevee": {
+        played: [27, 11],
+        pokedex: 69,
+        story: 90,
+        team: "eevee:normal rapidash:fire weezing:poison kingler:water electrode:electric clefable:fairy",
+      },
     },
     region: "Kanto",
-    team: [
-      "nidoking:poison/ground",
-      "lapras:water/ice",
-      "snorlax:normal",
-      "gengar:ghost/poison",
-      "dragonite:dragon/flying",
-    ],
     trophies: kantoBadges,
   },
   {
     games: {
-      "lets-go-pikachu": ["pikachu:electric", 24, 36, 87, 72],
-      "lets-go-eevee": ["eevee:normal", 27, 11, 90, 69],
-    },
-    region: "Kanto",
-    team: [
-      "nidoking:poison/ground",
-      "lapras:water/ice",
-      "snorlax:normal",
-      "starmie:water/psychic",
-      "dragonite:dragon/flying",
-    ],
-    trophies: kantoBadges,
-  },
-  {
-    games: {
-      gold: ["typhlosion:fire", 34, 5, 88, 48],
-      silver: ["meganium:grass", 30, 52, 85, 51],
-      heartgold: ["togekiss:normal/flying", 42, 20, 91, 57],
-      soulsilver: ["umbreon:dark", 39, 44, 89, 60],
+      gold: {
+        played: [34, 5],
+        pokedex: 48,
+        story: 88,
+        team: "typhlosion:fire ampharos:electric heracross:bug/fighting mantine:water/flying espeon:psychic ursaring:normal",
+      },
+      silver: {
+        played: [30, 52],
+        pokedex: 51,
+        story: 85,
+        team: "meganium:grass umbreon:dark skarmory:steel/flying donphan:ground misdreavus:ghost quagsire:water/ground",
+      },
+      heartgold: {
+        played: [42, 20],
+        pokedex: 57,
+        story: 91,
+        team: "togekiss:normal/flying azumarill:water houndoom:dark/fire forretress:bug/steel mamoswine:ice/ground miltank:normal",
+      },
+      soulsilver: {
+        played: [39, 44],
+        pokedex: 60,
+        story: 89,
+        team: "tyranitar:rock/dark noctowl:normal/flying poliwrath:water/fighting hitmontop:fighting jynx:ice/psychic magneton:electric/steel",
+      },
+      crystal: {
+        played: [36, 28],
+        pokedex: 54,
+        story: 90,
+        team: "feraligatr:water suicune:water crobat:poison/flying jumpluff:grass/flying sudowoodo:rock granbull:normal",
+      },
     },
     region: "Johto",
-    team: [
-      "ampharos:electric",
-      "espeon:psychic",
-      "heracross:bug/fighting",
-      "lapras:water/ice",
-      "dragonite:dragon/flying",
-    ],
-    trophies: johtoBadges,
-  },
-  {
-    games: { crystal: ["feraligatr:water", 36, 28, 90, 54] },
-    region: "Johto",
-    team: [
-      "suicune:water",
-      "espeon:psychic",
-      "heracross:bug/fighting",
-      "crobat:poison/flying",
-      "dragonite:dragon/flying",
-    ],
     trophies: johtoBadges,
   },
   {
     games: {
-      ruby: ["blaziken:fire/fighting", 32, 47, 86, 49],
-      sapphire: ["swampert:water/ground", 35, 16, 88, 52],
-      emerald: ["sceptile:grass", 41, 30, 93, 71],
+      ruby: {
+        played: [32, 47],
+        pokedex: 49,
+        story: 86,
+        team: "blaziken:fire/fighting gardevoir:psychic mawile:steel zangoose:normal solrock:rock/psychic walrein:ice/water",
+      },
+      sapphire: {
+        played: [35, 16],
+        pokedex: 52,
+        story: 88,
+        team: "swampert:water/ground sableye:dark/ghost aggron:steel/rock altaria:dragon/flying lunatone:rock/psychic seviper:poison",
+      },
+      emerald: {
+        played: [41, 30],
+        pokedex: 71,
+        story: 93,
+        team: "sceptile:grass flygon:ground/dragon manectric:electric milotic:water absol:dark slaking:normal",
+      },
+      "omega-ruby": {
+        played: [37, 9],
+        pokedex: 66,
+        story: 87,
+        team: "latios:dragon/psychic salamence:dragon/flying camerupt:fire/ground breloom:grass/fighting cradily:rock/grass crawdaunt:water/dark",
+      },
+      "alpha-sapphire": {
+        played: [38, 55],
+        pokedex: 63,
+        story: 90,
+        team: "latias:dragon/psychic wailord:water armaldo:rock/bug claydol:ground/psychic ludicolo:water/grass banette:ghost",
+      },
     },
     region: "Hoenn",
-    team: [
-      "gardevoir:psychic",
-      "aggron:steel/rock",
-      "milotic:water",
-      "flygon:ground/dragon",
-      "manectric:electric",
-    ],
     trophies: hoennBadges,
   },
   {
     games: {
-      "omega-ruby": ["blaziken:fire/fighting", 37, 9, 87, 66],
-      "alpha-sapphire": ["swampert:water/ground", 38, 55, 90, 63],
-    },
-    region: "Hoenn",
-    team: [
-      "gardevoir:psychic/fairy",
-      "aggron:steel/rock",
-      "milotic:water",
-      "flygon:ground/dragon",
-      "manectric:electric",
-    ],
-    trophies: hoennBadges,
-  },
-  {
-    games: {
-      diamond: ["torterra:grass/ground", 40, 12, 87, 53],
-      pearl: ["empoleon:water/steel", 43, 38, 89, 56],
-      "brilliant-diamond": ["torterra:grass/ground", 33, 25, 91, 67],
-      "shining-pearl": ["empoleon:water/steel", 34, 50, 88, 62],
+      diamond: {
+        played: [40, 12],
+        pokedex: 53,
+        story: 87,
+        team: "torterra:grass/ground luxray:electric rampardos:rock honchkrow:dark/flying gastrodon:water/ground medicham:fighting/psychic",
+      },
+      pearl: {
+        played: [43, 38],
+        pokedex: 56,
+        story: 89,
+        team: "empoleon:water/steel staraptor:normal/flying bastiodon:rock/steel mismagius:ghost lopunny:normal drapion:poison/dark",
+      },
+      "brilliant-diamond": {
+        played: [33, 25],
+        pokedex: 67,
+        story: 91,
+        team: "gallade:psychic/fighting skuntank:poison/dark floatzel:water vespiquen:bug/flying hippowdon:ground leafeon:grass",
+      },
+      "shining-pearl": {
+        played: [34, 50],
+        pokedex: 62,
+        story: 88,
+        team: "glaceon:ice purugly:normal gliscor:ground/flying carnivine:grass toxicroak:poison/fighting bronzong:steel/psychic",
+      },
     },
     region: "Sinnoh",
-    team: [
-      "luxray:electric",
-      "garchomp:dragon/ground",
-      "lucario:fighting/steel",
-      "roserade:grass/poison",
-      "floatzel:water",
-    ],
     trophies: badges(
       "coal:rock forest:grass cobble:fighting fen:water relic:ghost mine:steel icicle:ice beacon:electric",
     ),
   },
   {
-    games: { platinum: ["infernape:fire/fighting", 46, 48, 92, 59] },
+    games: {
+      platinum: {
+        played: [46, 48],
+        pokedex: 59,
+        story: 92,
+        team: "infernape:fire/fighting garchomp:dragon/ground lucario:fighting/steel roserade:grass/poison weavile:dark/ice froslass:ice/ghost",
+      },
+    },
     region: "Sinnoh",
-    team: [
-      "luxray:electric",
-      "garchomp:dragon/ground",
-      "lucario:fighting/steel",
-      "roserade:grass/poison",
-      "floatzel:water",
-    ],
     trophies: badges(
       "coal:rock forest:grass relic:ghost cobble:fighting fen:water mine:steel icicle:ice beacon:electric",
     ),
   },
   {
     games: {
-      black: ["samurott:water", 36, 14, 89, 58],
-      white: ["serperior:grass", 34, 41, 86, 55],
+      black: {
+        played: [36, 14],
+        pokedex: 58,
+        story: 89,
+        team: "samurott:water excadrill:ground/steel mandibuzz:dark/flying chandelure:ghost/fire haxorus:dragon leavanny:bug/grass",
+      },
+      white: {
+        played: [34, 41],
+        pokedex: 55,
+        story: 86,
+        team: "serperior:grass krookodile:ground/dark braviary:normal/flying archeops:rock/flying jellicent:water/ghost galvantula:bug/electric",
+      },
     },
     region: "Unova",
-    team: [
-      "excadrill:ground/steel",
-      "chandelure:ghost/fire",
-      "krookodile:ground/dark",
-      "haxorus:dragon",
-      "archeops:rock/flying",
-    ],
     trophies: badges(
       "trio:normal basic:normal insect:bug bolt:electric quake:ground jet:flying freeze:ice legend:dragon",
     ),
   },
   {
     games: {
-      "black-2": ["zoroark:dark", 38, 33, 91, 61],
-      "white-2": ["emboar:fire/fighting", 40, 7, 88, 64],
+      "black-2": {
+        played: [38, 33],
+        pokedex: 61,
+        story: 91,
+        team: "zoroark:dark eelektross:electric volcarona:bug/fire swanna:water/flying cofagrigus:ghost vanilluxe:ice",
+      },
+      "white-2": {
+        played: [40, 7],
+        pokedex: 64,
+        story: 88,
+        team: "emboar:fire/fighting reuniclus:psychic sawsbuck:normal/grass seismitoad:water/ground bisharp:dark/steel scolipede:bug/poison",
+      },
     },
     region: "Unova",
-    team: [
-      "excadrill:ground/steel",
-      "chandelure:ghost/fire",
-      "krookodile:ground/dark",
-      "haxorus:dragon",
-      "archeops:rock/flying",
-    ],
     trophies: badges(
       "basic:normal toxic:poison insect:bug bolt:electric quake:ground jet:flying legend:dragon wave:water",
     ),
   },
   {
     games: {
-      x: ["greninja:water/dark", 32, 26, 90, 47],
-      y: ["delphox:fire/psychic", 30, 19, 87, 50],
+      x: {
+        played: [32, 26],
+        pokedex: 47,
+        story: 90,
+        team: "greninja:water/dark talonflame:fire/flying tyrantrum:rock/dragon florges:fairy heliolisk:electric/normal clawitzer:water",
+      },
+      y: {
+        played: [30, 19],
+        pokedex: 50,
+        story: 87,
+        team: "delphox:fire/psychic sylveon:fairy goodra:dragon aurorus:rock/ice pangoro:fighting/dark noivern:flying/dragon",
+      },
     },
     region: "Kalos",
-    team: [
-      "talonflame:fire/flying",
-      "sylveon:fairy",
-      "goodra:dragon",
-      "tyrantrum:rock/dragon",
-      "noivern:flying/dragon",
-    ],
     trophies: badges(
       "bug:bug cliff:rock rumble:fighting plant:grass voltage:electric fairy:fairy psychic:psychic iceberg:ice",
     ),
   },
   {
     games: {
-      sun: ["incineroar:fire/dark", 35, 57, 82, 56],
-      moon: ["decidueye:grass/ghost", 37, 22, 84, 59],
-      "ultra-sun": ["primarina:water/fairy", 41, 8, 81, 62],
-      "ultra-moon": ["incineroar:fire/dark", 39, 46, 83, 65],
+      sun: {
+        played: [35, 57],
+        pokedex: 56,
+        story: 82,
+        team: "incineroar:fire/dark vikavolt:bug/electric turtonator:fire/dragon passimian:fighting ribombee:bug/fairy toxapex:poison/water",
+      },
+      moon: {
+        played: [37, 22],
+        pokedex: 59,
+        story: 84,
+        team: "decidueye:grass/ghost salazzle:poison/fire drampa:normal/dragon oranguru:normal/psychic mudsdale:ground bruxish:water/psychic",
+      },
+      "ultra-sun": {
+        played: [41, 8],
+        pokedex: 62,
+        story: 81,
+        team: "primarina:water/fairy kommo-o:dragon/fighting palossand:ghost/ground bewear:normal/fighting golisopod:bug/water tsareena:grass",
+      },
+      "ultra-moon": {
+        played: [39, 46],
+        pokedex: 65,
+        story: 83,
+        team: "mimikyu:ghost/fairy lurantis:grass crabominable:fighting/ice araquanid:water/bug toucannon:normal/flying togedemaru:electric/steel",
+      },
     },
     region: "Alola",
-    team: [
-      "vikavolt:bug/electric",
-      "salazzle:poison/fire",
-      "tsareena:grass",
-      "kommo-o:dragon/fighting",
-      "palossand:ghost/ground",
-    ],
     trophies: alolaCrystals,
   },
   {
-    games: { sword: ["cinderace:fire", 29, 34, 88, 60] },
+    games: {
+      sword: {
+        played: [29, 34],
+        pokedex: 60,
+        story: 88,
+        team: "cinderace:fire corviknight:flying/steel flapple:grass/dragon sirfetchd:fighting copperajah:steel boltund:electric",
+      },
+    },
     region: "Galar",
-    team: [
-      "corviknight:flying/steel",
-      "dragapult:dragon/ghost",
-      "toxtricity:electric/poison",
-      "grimmsnarl:dark/fairy",
-      "hatterene:psychic/fairy",
-    ],
     trophies: badges(
       "galar-grass:grass galar-water:water galar-fire:fire galar-fighting:fighting galar-fairy:fairy galar-rock:rock galar-dark:dark galar-dragon:dragon",
     ),
   },
   {
-    games: { shield: ["inteleon:water", 31, 49, 90, 57] },
+    games: {
+      shield: {
+        played: [31, 49],
+        pokedex: 57,
+        story: 90,
+        team: "inteleon:water appletun:grass/dragon toxtricity:electric/poison grimmsnarl:dark/fairy dragapult:dragon/ghost frosmoth:ice/bug",
+      },
+    },
     region: "Galar",
-    team: [
-      "corviknight:flying/steel",
-      "dragapult:dragon/ghost",
-      "toxtricity:electric/poison",
-      "grimmsnarl:dark/fairy",
-      "hatterene:psychic/fairy",
-    ],
     trophies: badges(
       "galar-grass:grass galar-water:water galar-fire:fire galar-ghost:ghost galar-fairy:fairy galar-ice:ice galar-dark:dark galar-dragon:dragon",
     ),
   },
   {
     games: {
-      "legends-arceus": ["hisuian-samurott:water/dark", 44, 15, 86, 74],
+      "legends-arceus": {
+        played: [44, 15],
+        pokedex: 74,
+        story: 86,
+        team: "hisuian-samurott:water/dark wyrdeer:normal/psychic ursaluna:ground/normal hisuian-goodra:steel/dragon hisuian-zoroark:normal/ghost hisuian-braviary:psychic/flying",
+      },
     },
     region: "Hisui",
-    team: [
-      "wyrdeer:normal/psychic",
-      "ursaluna:ground/normal",
-      "hisuian-goodra:steel/dragon",
-      "hisuian-zoroark:normal/ghost",
-      "luxray:electric",
-    ],
     trophies: {
       kind: "pokemon",
       pokemon: (
@@ -362,29 +427,32 @@ const regions: readonly Region[] = [
   },
   {
     games: {
-      scarlet: ["meowscarada:grass/dark", 45, 30, 87, 63],
-      violet: ["skeledirge:fire/ghost", 47, 3, 90, 66],
+      scarlet: {
+        played: [45, 30],
+        pokedex: 63,
+        story: 87,
+        team: "meowscarada:grass/dark tinkaton:fairy/steel armarouge:fire/psychic garganacl:rock pawmot:electric/fighting cetitan:ice",
+      },
+      violet: {
+        played: [47, 3],
+        pokedex: 66,
+        story: 90,
+        team: "skeledirge:fire/ghost baxcalibur:dragon/ice kingambit:dark/steel kilowattrel:electric/flying clodsire:poison/ground glimmora:rock/poison",
+      },
     },
     region: "Paldea",
-    team: [
-      "tinkaton:fairy/steel",
-      "baxcalibur:dragon/ice",
-      "kingambit:dark/steel",
-      "garganacl:rock",
-      "pawmot:electric/fighting",
-    ],
     trophies: paldeaBadges,
   },
   {
-    games: { "legends-za": ["emboar:fire/fighting", 38, 27, 85, 68] },
+    games: {
+      "legends-za": {
+        played: [38, 27],
+        pokedex: 68,
+        story: 85,
+        team: "chesnaught:grass/fighting aegislash:steel/ghost malamar:dark/psychic pyroar:fire/normal dragalge:poison/dragon emolga:electric/flying",
+      },
+    },
     region: "Kalos",
-    team: [
-      "lucario:fighting/steel",
-      "gardevoir:psychic/fairy",
-      "tyranitar:rock/dark",
-      "gyarados:water/flying",
-      "ampharos:electric",
-    ],
     trophies: {
       kind: "pokemon",
       pokemon: (
@@ -424,7 +492,8 @@ const findExamplePlay = (game: (typeof frontShelfGames)[number]) => {
     throw new Error(`The front page has no example Play of ${game.name}`);
   }
 
-  const [partner, hours, minutes, story, pokedex] = region.games[game.slug];
+  const { played, pokedex, story, team } = region.games[game.slug];
+  const [hours, minutes] = played;
 
   return {
     play: {
@@ -437,7 +506,7 @@ const findExamplePlay = (game: (typeof frontShelfGames)[number]) => {
       { label: "Story", percent: story },
       { label: "Pokédex", percent: pokedex },
     ],
-    team: [partner, ...region.team].map(toPokemon),
+    team: team.split(" ").map(toPokemon),
     trophies: region.trophies,
   } satisfies ExamplePlay;
 };
