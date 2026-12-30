@@ -87,8 +87,8 @@ ends on a straight foot from edge to edge (2026-12-25, it was round), yet
 stays calm on a tall band (the front page,
 Statistics on a phone). `ink-3` holds 4.5:1 on a band down to `#D3E2F8`, so
 anything deeper needs a darker `ink-3` first. The band carries
-no mark: the faint Poké Ball at its right edge is the front page's alone,
-and a Specialist's type stands in that place on Statistics.
+no mark, the front page's included (2026-12-30): only a Specialist's type
+stands at its right edge, on Statistics.
 
 - **Lists** (Plays, Plans, Collection, the Codex's games and Pokémon, a
   game's Pokédex): the title, its one line, the main button, the toolbar and
@@ -262,7 +262,7 @@ and calm meanings (settled 2026-10-19).
   width, so changing section never flickers or nudges the other links. The
   bar sits on the red strip (2026-11-20, `page-band-strip` in `band-deep`,
   the Center's roof, on the site as in the app), which covers
-  the top of the Poké Ball mark and steps down only round the logo, like a
+  the top of the band and steps down only round the logo, like a
   tab. The band leaves room under the strip before its title and ends on a
   straight edge. Its words are white, the V tile is white with a red V, the
   current section is a white tab with red words, the Codex sits with the

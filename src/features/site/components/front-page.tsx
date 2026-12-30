@@ -9,7 +9,6 @@ import {
 } from "@/features/site/components/start-action";
 import { frontShelfGames } from "@/features/site/data/front-shelf";
 import { samplePlayTeam } from "@/features/site/data/sample-play";
-import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { PageBand } from "@/shared/components/page/page-band";
 import { Badge } from "@/shared/components/ui/badge";
 
@@ -83,20 +82,10 @@ const FrontShelf = ({ art }: { art: PublicArt }) => (
  * the app opens on. It holds only what a first visit needs: what Voydex is,
  * one line, the one way in and three facts, beside an example Play with its
  * partner standing on it, over the shelf of every game. The rest of the
- * page waits below, a scroll or a link in the bar away. Only this band wears
- * the faint Poké Ball: it is the front door's mark, not every page's.
+ * page waits below, a scroll or a link in the bar away.
  */
 const FrontBand = ({ art, playArt }: FrontPageProps) => (
-  <PageBand
-    mark={
-      <AppIcon
-        icon={appIcons.product.caught}
-        strokeWidth={1.25}
-        className="size-full"
-      />
-    }
-    className="grid min-h-[calc(100svh-var(--bar-h)-var(--band-step))] content-center items-center gap-x-14 gap-y-20 pt-6 pb-16 sm:pt-10 sm:pb-40 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-y-0 lg:pt-5 lg:pb-6"
-  >
+  <PageBand className="grid min-h-[calc(100svh-var(--bar-h)-var(--band-step))] content-center items-center gap-x-14 gap-y-20 pt-6 pb-16 sm:pt-10 sm:pb-40 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-y-0 lg:pt-5 lg:pb-6">
     <div className="flex flex-col items-start">
       <h1 id="front-title" className="title-display front-fit max-w-[12em]">
         A Pokédex for your playthroughs.
