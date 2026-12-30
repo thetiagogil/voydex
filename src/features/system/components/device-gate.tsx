@@ -54,10 +54,13 @@ const StartFrame = ({ children }: { children: ReactNode }) => (
  * other tabs behind it), so changing tabs rarely waits on the device. It
  * runs once when the database opens and again whenever the device's data
  * changes (a save, an account backup coming in, a game added), in the background.
+ * Opened on a page `prepare` doesn't get ready first (`opensOnPrepared` says
+ * no), the start screen waits for that page's own read instead.
  */
 export const DeviceGate = ({
   children,
   newDeviceStep,
+  opensOnPrepared,
   prepare,
 }: {
   children: ReactNode;
@@ -69,6 +72,7 @@ export const DeviceGate = ({
     onDone: () => void;
     start: { opening: boolean; screen: ReactNode };
   }) => ReactNode;
+  opensOnPrepared?: () => boolean;
   prepare?: PreparePages;
 }) => {
   /*
@@ -77,6 +81,13 @@ export const DeviceGate = ({
    * bar, not here too.
    */
   const [withAccount] = useState(isAccountOpenPending);
+  /* Only the browser knows the address: the server draws the start screen. */
+  const [readsOwnPage] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      opensOnPrepared !== undefined &&
+      !opensOnPrepared(),
+  );
   /* Its step is still to answer. */
   const [isNew, setIsNew] = useState(false);
   /* Logged in, the account brings its own trainer: nothing to ask. */
@@ -89,7 +100,7 @@ export const DeviceGate = ({
 
   const { retry, startFresh, state } = useOpenLocalDb({
     prepare,
-    readPagesLater: withAccount,
+    readPagesLater: withAccount || readsOwnPage,
   });
 
   const opened = state.status === "open";

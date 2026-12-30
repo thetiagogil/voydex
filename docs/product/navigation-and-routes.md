@@ -168,7 +168,9 @@ log-in pages beside it. Everything else is the app.
   and everything under them) open on this device's data behind one short
   start screen, alone on the page with no bars, while its database opens
   and Home gets ready, so the bars appear with a working app. The other
-  tabs get ready right after, behind Home, so changing tabs rarely waits. It is the app's one loading
+  tabs get ready right after, behind Home, so changing tabs rarely waits.
+  Opened on another page (a Play's Story, a Plan), it waits for that page
+  only, and Home gets ready behind it. It is the app's one loading
   screen: a progress bar with a part for every step, from opening the
   device to the pages being ready, and right after Log in the account's
   steps in between (reading your account, downloading game data with

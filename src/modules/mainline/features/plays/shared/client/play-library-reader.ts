@@ -11,6 +11,7 @@ import type {
   PlayBrowseItem,
   PlayBrowseTag,
 } from "@/modules/mainline/features/plays/shared/types";
+import { shareRead } from "@/platform/local-db/page-reads";
 import type { ServerSupabaseClient } from "@/platform/supabase/server-client";
 import type { Game } from "@/modules/reference/types";
 import { uniqueNumberIds } from "@/shared/utils/collections";
@@ -153,21 +154,12 @@ export const readPlayTags = async (
   return tagsByPlayId;
 };
 
-/*
- * The trainer's library of Plays, newest activity first, as the Plays page
- * and Home list them: archived ones left out, or only those for the Plays
- * page's Archived list. `withTags` also reads each Play's tags, for the Plays
- * page's Tag filter. Throws when the Plays themselves can't be read; their
- * games, progress, team and story position each degrade on their own.
- */
-export const readMainlinePlayLibrary = async (
+/* The library's rows, before they become the cards of a page. */
+const readLibraryRows = async (
   supabase: ServerSupabaseClient,
   userId: string,
-  {
-    archived = false,
-    withTags = false,
-  }: { archived?: boolean; withTags?: boolean } = {},
-): Promise<PlayBrowseItem[]> => {
+  archived: boolean,
+) => {
   const playsQuery = supabase
     .schema("views")
     .from("mainline_play_summary")
@@ -187,29 +179,27 @@ export const readMainlinePlayLibrary = async (
   const playIds = plays.flatMap((play) => (play.play_id ? [play.play_id] : []));
   const gameIds = uniqueNumberIds(plays.map((play) => play.game_id));
 
-  const [gameRows, progressResult, teamResult, storyRows, tagsByPlayId] =
-    await Promise.all([
-      readPlayGames(supabase, gameIds),
-      playIds.length
-        ? supabase
-            .schema("views")
-            .from("mainline_play_overview")
-            .select("*")
-            .eq("user_id", userId)
-            .in("play_id", playIds)
-        : null,
-      playIds.length
-        ? supabase
-            .schema("views")
-            .from("mainline_play_team_detail")
-            .select("*")
-            .in("play_id", playIds)
-            .eq("roster_state_slug", "active")
-            .order("slot", { ascending: true })
-        : null,
-      readPlayStoryRows(supabase, playIds),
-      withTags ? readPlayTags(supabase, playIds) : undefined,
-    ]);
+  const [gameRows, progressResult, teamResult, storyRows] = await Promise.all([
+    readPlayGames(supabase, gameIds),
+    playIds.length
+      ? supabase
+          .schema("views")
+          .from("mainline_play_overview")
+          .select("*")
+          .eq("user_id", userId)
+          .in("play_id", playIds)
+      : null,
+    playIds.length
+      ? supabase
+          .schema("views")
+          .from("mainline_play_team_detail")
+          .select("*")
+          .in("play_id", playIds)
+          .eq("roster_state_slug", "active")
+          .order("slot", { ascending: true })
+      : null,
+    readPlayStoryRows(supabase, playIds),
+  ]);
 
   const teamMembers = teamResult?.error ? [] : (teamResult?.data ?? []);
   const teamTypes = await readFormTypeSource(
@@ -217,7 +207,7 @@ export const readMainlinePlayLibrary = async (
     teamMembers.map((member) => member.form_id),
   );
 
-  return buildMainlinePlayBrowseItems({
+  return {
     availability: {
       progress: !progressResult?.error,
       story: storyRows !== null,
@@ -225,12 +215,39 @@ export const readMainlinePlayLibrary = async (
     },
     games: gameRows.games,
     overviews: progressResult?.error ? [] : (progressResult?.data ?? []),
+    playIds,
     plays,
     regions: gameRows.regions,
     storyRows: storyRows ?? { categories: [], milestones: [] },
-    tagsByPlayId,
     teamMembers,
     teamTypes,
+  };
+};
+
+/*
+ * The trainer's library of Plays, newest activity first, as the Plays page
+ * and Home list them: archived ones left out, or only those for the Plays
+ * page's Archived list. `withTags` also reads each Play's tags, for the Plays
+ * page's Tag filter. Throws when the Plays themselves can't be read; their
+ * games, progress, team and story position each degrade on their own. Home
+ * and Plays get ready together, so they share one read of the rows.
+ */
+export const readMainlinePlayLibrary = async (
+  supabase: ServerSupabaseClient,
+  userId: string,
+  {
+    archived = false,
+    withTags = false,
+  }: { archived?: boolean; withTags?: boolean } = {},
+): Promise<PlayBrowseItem[]> => {
+  const { playIds, ...rows } = await shareRead(
+    `play-library:${userId}:${archived}`,
+    () => readLibraryRows(supabase, userId, archived),
+  );
+
+  return buildMainlinePlayBrowseItems({
+    ...rows,
+    tagsByPlayId: withTags ? await readPlayTags(supabase, playIds) : undefined,
   });
 };
 

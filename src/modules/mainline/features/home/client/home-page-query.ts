@@ -5,7 +5,7 @@ import type {
   HomePageData,
   HomeProfile,
 } from "@/modules/mainline/features/home/types";
-import { readMainlinePlayMomentContext } from "@/modules/mainline/features/plays/shared/client/play-moment-context-reader";
+import { readMainlinePlayMomentContexts } from "@/modules/mainline/features/plays/shared/client/play-moment-context-reader";
 import {
   readMainlineMomentsSince,
   readMainlineTimelineAcrossPlays,
@@ -34,34 +34,34 @@ const HOME_FAVOURITE_COUNT = 4;
 
 /*
  * What each Play with a moment here knows about it (its badges, who its
- * milestones were about, its team's types), read side by side, so a moment
- * on Home is drawn and worded as its Play's History has it.
+ * milestones were about, its team's types), so a moment on Home is drawn
+ * and worded as its Play's History has it.
  */
 const readHomeMomentContexts = async (
   supabase: ServerSupabaseClient,
   plays: PlayBrowseItem[],
   events: MainlinePlayTimelineEvent[],
-): Promise<HomeProfile["contextByPlayId"]> => {
-  const contexts = await Promise.all(
-    plays.flatMap((play) => {
-      const playEvents = events.filter(
-        (event) => event.play_id === play.play_id,
-      );
+): Promise<HomeProfile["contextByPlayId"]> =>
+  Object.fromEntries(
+    await readMainlinePlayMomentContexts(
+      supabase,
+      plays.flatMap((play) => {
+        const playEvents = events.filter(
+          (event) => event.play_id === play.play_id,
+        );
 
-      return play.play_id && playEvents.length
-        ? [
-            readMainlinePlayMomentContext(supabase, {
-              events: playEvents,
-              generationId: play.generation_id,
-              playId: play.play_id,
-            }).then((context) => [play.play_id, context] as const),
-          ]
-        : [];
-    }),
+        return play.play_id && playEvents.length
+          ? [
+              {
+                events: playEvents,
+                generationId: play.generation_id,
+                playId: play.play_id,
+              },
+            ]
+          : [];
+      }),
+    ),
   );
-
-  return Object.fromEntries(contexts);
-};
 
 /*
  * The latest moments and the activity history's, across every Play, with

@@ -190,4 +190,26 @@ describe("preparePageReads", () => {
     startPageRead(db, "stats", currentPageReadRevision(), stats);
     expect(stats).toHaveBeenCalledOnce();
   });
+
+  it("lets the page you opened read first", async () => {
+    const db = {} as Parameters<typeof preparePageReads>[0];
+    const stats = vi.fn(async () => "stats");
+    let showStory = () => {};
+
+    startPageRead(
+      db,
+      "story",
+      currentPageReadRevision(),
+      () => new Promise<void>((resolve) => (showStory = resolve)),
+    );
+
+    const ready = preparePageReads(db, [{ key: "stats", read: stats }]);
+
+    await flush();
+    expect(stats).not.toHaveBeenCalled();
+
+    showStory();
+    await ready;
+    expect(stats).toHaveBeenCalledOnce();
+  });
 });
