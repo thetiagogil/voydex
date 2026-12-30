@@ -745,3 +745,144 @@ describe("ensureVersionGroupMoves", () => {
     );
   });
 });
+
+describe("ensureVersionGroupsData", () => {
+  const slugs = ["rb", "gs", "swsh"];
+
+  /* A device with the shared file only; each game that goes in is kept. */
+  const openDevice = async () => {
+    const downloads = await load();
+    const gameData = await import("@/platform/local-db/game-data");
+    const localDb = await import("@/platform/local-db/local-db");
+    const pageReads = await import("@/platform/local-db/page-reads");
+    const stats = await import("@/platform/local-db/table-stats");
+    const files = [{ hash: "a", name: "base" }];
+    const versions = {
+      base: { hash: "a", name: "base" },
+      games: slugs.map((slug, index) => ({
+        data: { hash: slug, name: slug, path: `${slug}.json.gz` },
+        learnsets: { hash: "c", name: `${slug}-learnsets` },
+        slug,
+        versionGroupIds: [index + 1],
+      })),
+    };
+
+    state.versions = versions;
+    downloads.refreshVersions.mockResolvedValue(versions as never);
+    vi.mocked(localDb.runQuery).mockImplementation((async (
+      _db: unknown,
+      sql: string,
+      params: number[],
+    ) => {
+      if (sql.includes("game_data_files")) return files;
+
+      const id = params[0];
+
+      return [{ id, name: slugs[id - 1], slug: slugs[id - 1] }];
+    }) as unknown as typeof localDb.runQuery);
+
+    const install = vi
+      .spyOn(gameData, "installGame")
+      .mockImplementation(async (_db, slug, { download }) => {
+        await download?.(`${slug}.json.gz`, () => undefined);
+        files.push({ hash: slug, name: slug });
+
+        return { bytes: 1, files: [slug], rows: 1, status: "installed" };
+      });
+    const fetched: string[] = [];
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (path: string) => {
+        fetched.push(path);
+
+        return new Response("file");
+      }),
+    );
+
+    return {
+      ...downloads,
+      fetched,
+      install,
+      installLearnsets: vi
+        .mocked(gameData.installGameLearnsets)
+        .mockResolvedValue({ status: "already-installed" }),
+      look: vi.spyOn(stats, "refreshTableStats").mockResolvedValue(),
+      revision: pageReads.currentPageReadRevision,
+    };
+  };
+
+  it("puts every game in, then looks at the tables and tells the screens once", async () => {
+    const device = await openDevice();
+    const before = device.revision();
+    const onReady = vi.fn();
+
+    await device.ensureVersionGroupsData([1, 2, 3], onReady);
+
+    expect(device.install.mock.calls.map(([, slug]) => slug)).toEqual(slugs);
+    expect(onReady.mock.calls).toEqual([[1], [2], [3]]);
+    expect(device.look).toHaveBeenCalledExactlyOnceWith({}, "game");
+    expect(device.revision() - before).toBe(1);
+    expect(device.refreshVersions).toHaveBeenCalledOnce();
+  });
+
+  it("asks for every file at once, and for each only once", async () => {
+    const device = await openDevice();
+    let waiting = 0;
+
+    device.install.mockImplementationOnce(async (_db, slug, { download }) => {
+      waiting = device.fetched.length;
+      await download?.(`${slug}.json.gz`, () => undefined);
+
+      return { bytes: 1, files: [slug], rows: 1, status: "installed" };
+    });
+    await device.ensureVersionGroupsData([1, 2, 3]);
+
+    expect(waiting).toBe(3);
+    expect(device.fetched).toEqual(
+      slugs.map((slug) => `/game-data/${slug}.json.gz`),
+    );
+  });
+
+  it("leaves the learnsets to the background, except on data saver", async () => {
+    const device = await openDevice();
+
+    await device.ensureVersionGroupsData([1, 2]);
+    expect(device.installLearnsets).not.toHaveBeenCalled();
+
+    browser.navigator.connection = { saveData: true };
+    await device.ensureVersionGroupsData([1, 2]);
+    expect(device.installLearnsets).toHaveBeenCalledTimes(2);
+  });
+
+  it("does nothing more for games already on the device", async () => {
+    const device = await openDevice();
+
+    await device.ensureVersionGroupsData([1, 2]);
+    device.fetched.length = 0;
+    device.look.mockClear();
+    const before = device.revision();
+
+    await device.ensureVersionGroupsData([1, 2]);
+
+    expect(device.fetched).toEqual([]);
+    expect(device.look).not.toHaveBeenCalled();
+    expect(device.revision()).toBe(before);
+  });
+
+  it("still tells the screens of the games in when a later one fails", async () => {
+    const device = await openDevice();
+    const before = device.revision();
+
+    device.install.mockImplementationOnce(
+      device.install.getMockImplementation()!,
+    );
+    device.install.mockRejectedValueOnce(new Error("offline"));
+
+    await expect(device.ensureVersionGroupsData([1, 2, 3])).rejects.toThrow(
+      "offline",
+    );
+    expect(device.look).toHaveBeenCalledOnce();
+    expect(device.revision() - before).toBe(1);
+  });
+});

@@ -75,7 +75,7 @@ const createAccount = () => {
   };
 };
 
-const ensureGame = async () => undefined;
+const ensureGames = async () => undefined;
 
 const newDevice = async () => {
   const db = await createTestDevice();
@@ -113,7 +113,7 @@ const logIn = async (db: PGlite, account: AccountBackups) => {
     account,
     accountId,
     backupId: newest?.id ?? null,
-    ensureGame,
+    ensureGames,
   });
 };
 
@@ -124,7 +124,7 @@ const backUp = (db: PGlite, account: AccountBackups, keep = false) =>
   backUpDevice(db, {
     account,
     accountId,
-    ensureGame,
+    ensureGames,
     keep,
     uploads: {
       read: () => uploadNotes.get(db) ?? null,
@@ -248,7 +248,7 @@ describe("a device and its account, never merged", () => {
       account,
       accountId,
       backupId: backups.at(-1)!.id,
-      ensureGame,
+      ensureGames,
     });
 
     await expect(readPlayNames(phone)).resolves.toEqual(["Laptop name"]);
@@ -268,7 +268,7 @@ describe("a device and its account, never merged", () => {
       account,
       accountId,
       backupId: first,
-      ensureGame,
+      ensureGames,
       newestId: backups.at(-1)!.id,
     });
     await markReplaced(phone);
@@ -288,7 +288,7 @@ describe("a device and its account, never merged", () => {
     await renamePlay(laptop, "Laptop name");
     await backUp(laptop, account);
     await renamePlay(phone, "Phone name");
-    await restoreBackup(phone, backup, { ensureGame });
+    await restoreBackup(phone, backup, { ensureGames });
 
     await expect(backUp(phone, account)).resolves.toMatchObject({
       status: "saved",
@@ -347,7 +347,7 @@ describe("a device and its account, never merged", () => {
         account: slow,
         accountId,
         backupId: backups.at(-1)!.id,
-        ensureGame,
+        ensureGames,
       }),
     ).rejects.toThrow("tries again");
     await expect(readPlayNames(laptop)).resolves.toEqual(["Saved meanwhile"]);
@@ -500,7 +500,7 @@ describe("what a device knows of its own backups", () => {
       account,
       accountId,
       backupId: first,
-      ensureGame,
+      ensureGames,
       newestId: backups.at(-1)!.id,
       replaced: true,
     });

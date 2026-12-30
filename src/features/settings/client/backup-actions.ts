@@ -15,7 +15,7 @@ import {
   recordBackup,
   restoreBackup,
 } from "@/platform/local-db/backups";
-import { ensureVersionGroupData } from "@/platform/local-db/game-downloads";
+import { ensureVersionGroupsData } from "@/platform/local-db/game-downloads";
 import { LocalDbError, type LocalDb } from "@/platform/local-db/local-db";
 import { notifyLocalSave } from "@/platform/local-db/local-db-context";
 import { offerFile } from "@/platform/local-db/offer-file";
@@ -78,7 +78,7 @@ export const restoreBackupFile = async (
   try {
     /* No account backup runs while the file goes in; one runs after. */
     await withBackupsPaused(() =>
-      restoreBackup(db, backup, { ensureGame: ensureVersionGroupData }),
+      restoreBackup(db, backup, { ensureGames: ensureVersionGroupsData }),
     );
     notifyLocalSave();
 
@@ -105,7 +105,7 @@ export const addBackupFile = async (
 ): Promise<AddResult> => {
   try {
     const counts = await withBackupsPaused(() =>
-      addBackup(db, backup, { ensureGame: ensureVersionGroupData }),
+      addBackup(db, backup, { ensureGames: ensureVersionGroupsData }),
     );
 
     notifyLocalSave();

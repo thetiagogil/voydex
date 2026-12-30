@@ -8,6 +8,7 @@ import { markReplaced } from "@/platform/local-db/device-account";
 import {
   countAppliedIdChanges,
   prepareSnapshot,
+  type EnsureGames,
 } from "@/platform/local-db/device-id-changes";
 import { IdChangeError } from "@/platform/local-db/id-changes";
 import { runQuery, type LocalDb } from "@/platform/local-db/local-db";
@@ -128,7 +129,7 @@ const fillRecords = async (db: LocalDb, backup: BackupFile) => {
 
 /*
  * Puts a backup's data in place of this device's. The games its Plays and
- * Plans need are downloaded first (`ensureGame`), since your rows point at
+ * Plans need are downloaded first (`ensureGames`), since your rows point at
  * their data, and a backup saved before some of the game data's ID
  * changes follows them; then every row is replaced in one go, so a backup
  * that doesn't fit leaves the device as it was. Restoring is a deliberate
@@ -138,7 +139,7 @@ const fillRecords = async (db: LocalDb, backup: BackupFile) => {
 export const restoreBackup = async (
   db: LocalDb,
   backup: BackupFile,
-  { ensureGame }: { ensureGame: (versionGroupId: number) => Promise<void> },
+  { ensureGames }: { ensureGames: EnsureGames },
 ) => {
   const prepared = await prepareSnapshot(
     db,
@@ -147,7 +148,7 @@ export const restoreBackup = async (
       idChanges: backup.idChanges,
       tables: backup.tables,
     },
-    ensureGame,
+    ensureGames,
   );
 
   await replaceUserData(db, prepared.tables, {

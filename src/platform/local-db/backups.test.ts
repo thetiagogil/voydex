@@ -82,11 +82,11 @@ describe("backups on the device", () => {
     try {
       await addGameData(other);
 
-      const ensureGame = vi.fn().mockResolvedValue(undefined);
+      const ensureGames = vi.fn().mockResolvedValue(undefined);
 
-      await restoreBackup(other, await readBackupFile(bytes), { ensureGame });
+      await restoreBackup(other, await readBackupFile(bytes), { ensureGames });
 
-      expect(ensureGame).toHaveBeenCalledWith(1);
+      expect(ensureGames).toHaveBeenCalledWith([1]);
       await expect(readUserData(other)).resolves.toEqual(saved);
     } finally {
       await other.close();
@@ -97,7 +97,7 @@ describe("backups on the device", () => {
     const { backup } = await makeBackupFile(db);
 
     await addUserData(db);
-    await restoreBackup(db, backup, { ensureGame: async () => undefined });
+    await restoreBackup(db, backup, { ensureGames: async () => undefined });
 
     const data = await readUserData(db);
 
@@ -117,7 +117,7 @@ describe("backups on the device", () => {
     const { backup } = await makeBackupFile(db);
     const before = currentPageReadRevision();
 
-    await restoreBackup(db, backup, { ensureGame: async () => undefined });
+    await restoreBackup(db, backup, { ensureGames: async () => undefined });
 
     expect(currentPageReadRevision()).toBeGreaterThan(before);
   });
@@ -130,7 +130,9 @@ describe("backups on the device", () => {
 
     try {
       await addGameData(other);
-      await restoreBackup(other, backup, { ensureGame: async () => undefined });
+      await restoreBackup(other, backup, {
+        ensureGames: async () => undefined,
+      });
 
       await expect(
         readKnownRowCount(other, "gameplay.mainline_plays"),
@@ -157,7 +159,7 @@ describe("backups on the device", () => {
       },
     };
 
-    await restoreBackup(db, older, { ensureGame: async () => undefined });
+    await restoreBackup(db, older, { ensureGames: async () => undefined });
 
     const { rows } = await db.query<{ status_id: number }>(
       "SELECT status_id FROM gameplay.mainline_plays",
@@ -186,7 +188,7 @@ describe("backups on the device", () => {
     };
 
     await expect(
-      restoreBackup(db, broken, { ensureGame: async () => undefined }),
+      restoreBackup(db, broken, { ensureGames: async () => undefined }),
     ).rejects.toThrow("doesn't fit");
     await expect(readUserData(db)).resolves.toEqual(before);
   });
@@ -201,7 +203,7 @@ describe("backups on the device", () => {
 
     const { backup } = await makeBackupFile(db);
 
-    await restoreBackup(db, backup, { ensureGame: async () => undefined });
+    await restoreBackup(db, backup, { ensureGames: async () => undefined });
 
     const { rows } = await db.query<{ updated_at: Date }>(
       "SELECT updated_at FROM gameplay.mainline_plays",
@@ -232,9 +234,9 @@ describe("backups on the device", () => {
     };
 
     await expect(
-      restoreBackup(db, broken, { ensureGame: async () => undefined }),
+      restoreBackup(db, broken, { ensureGames: async () => undefined }),
     ).rejects.toThrow("doesn't fit");
-    await restoreBackup(db, backup, { ensureGame: async () => undefined });
+    await restoreBackup(db, backup, { ensureGames: async () => undefined });
 
     const { rows } = await db.query<{ off: number }>(
       `SELECT count(*)::int AS off FROM pg_trigger
@@ -254,7 +256,7 @@ describe("backups on the device", () => {
       await addGameData(other);
       await addTestIdChange(other);
       await restoreBackup(other, await readBackupFile(bytes), {
-        ensureGame: async () => undefined,
+        ensureGames: async () => undefined,
       });
 
       const { rows } = await other.query(
@@ -327,7 +329,7 @@ describe("backups on the device", () => {
     await restoreBackup(
       db,
       await readBackupFile(new TextEncoder().encode(JSON.stringify(older))),
-      { ensureGame: async () => undefined },
+      { ensureGames: async () => undefined },
     );
 
     await expect(
@@ -364,7 +366,7 @@ describe("backups on the device", () => {
       await addTestMilestones(other);
       await addTestAddedMilestone(other);
       await restoreBackup(other, await readBackupFile(bytes), {
-        ensureGame: async () => undefined,
+        ensureGames: async () => undefined,
       });
 
       const { rows } = await other.query(
@@ -414,12 +416,12 @@ describe("backups on the device", () => {
       await addGameData(older);
 
       const before = await readUserData(older);
-      const ensureGame = vi.fn().mockResolvedValue(undefined);
+      const ensureGames = vi.fn().mockResolvedValue(undefined);
 
       await expect(
-        restoreBackup(older, await readBackupFile(bytes), { ensureGame }),
+        restoreBackup(older, await readBackupFile(bytes), { ensureGames }),
       ).rejects.toThrow("newer game data");
-      expect(ensureGame).toHaveBeenCalledWith(1);
+      expect(ensureGames).toHaveBeenCalledWith([1]);
       await expect(readUserData(older)).resolves.toEqual(before);
     } finally {
       await older.close();

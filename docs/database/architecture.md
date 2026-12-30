@@ -286,15 +286,19 @@ starts it from the device gate.
   file it waits for any download someone is waiting for (New Play, the
   Planner) and for a quiet moment on the page, asks the browser for a low
   priority, and stops when the browser goes offline or data saver comes
-  on. The other games go in without telling the screens one by one: no
-  screen reads them yet, so the run says once, at its end, that the data
-  changed. A file that fails (or
+  on. Learnsets and the other games go in without telling the screens one by
+  one: the run says once that the data changed after the games in use, and
+  once at its end. A file that fails (or
   takes over two minutes) is left out, with its game's learnsets, until the
   connection comes back or the app opens anew; a full device stops the
   background for the visit. It brings its own version list, so a release
   that came out during the visit still waits for its update.
 - Learnsets a game download starts right after the game count as waited
   for too, so the background never fetches the same file beside them.
+- The games a backup needs (Log in, Restore, Import) go in together
+  (`ensureVersionGroupsData`): their files download at once, and the device
+  looks at its tables and tells the screens once, after the last. Their
+  learnsets are left to the background, except on data saver, which has none.
 - Only the games in use on mobile data or a 2G connection, where the
   browser says so (Chrome); Safari doesn't, so an iPhone on mobile data
   brings every game (about 1.7 MB).
