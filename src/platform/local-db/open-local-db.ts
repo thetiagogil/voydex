@@ -135,6 +135,15 @@ let handle: LocalDbHandle | null = null;
 let opening: Promise<OpenedLocalDb> | null = null;
 /* What this visit has opened, once it has. */
 let openedNow: OpenedLocalDb | null = null;
+/* The step opening is on, and who follows it. */
+let currentStep: PrepareStep | null = null;
+const stepListeners = new Set<(step: PrepareStep) => void>();
+
+const tellStep = (step: PrepareStep) => {
+  currentStep = step;
+
+  for (const listener of stepListeners) listener(step);
+};
 
 const open = async (
   onStep: (step: PrepareStep) => void,
@@ -218,21 +227,34 @@ const open = async (
   }
 };
 
-/* Opens the device database once per visit; a failed open can be retried. */
-export const openLocalDb = (
-  onStep: (step: PrepareStep) => void = () => undefined,
-) => {
-  opening ??= open(onStep).then(
-    (opened) => {
-      openedNow = opened;
+/*
+ * Opens the device database once per visit; a failed open can be retried.
+ * `onStep` hears how it goes, also when something else started it (the Log
+ * in page).
+ */
+export const openLocalDb = (onStep?: (step: PrepareStep) => void) => {
+  if (onStep && !openedNow) {
+    stepListeners.add(onStep);
 
-      return opened;
-    },
-    (error: unknown) => {
-      opening = null;
-      throw error;
-    },
-  );
+    if (currentStep) onStep(currentStep);
+  }
+
+  opening ??= open(tellStep)
+    .then(
+      (opened) => {
+        openedNow = opened;
+
+        return opened;
+      },
+      (error: unknown) => {
+        opening = null;
+        throw error;
+      },
+    )
+    .finally(() => {
+      currentStep = null;
+      stepListeners.clear();
+    });
 
   return opening;
 };

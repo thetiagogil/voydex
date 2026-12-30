@@ -782,12 +782,14 @@ describe("ensureVersionGroupsData", () => {
     }) as unknown as typeof localDb.runQuery);
 
     const install = vi
-      .spyOn(gameData, "installGame")
-      .mockImplementation(async (_db, slug, { download }) => {
-        await download?.(`${slug}.json.gz`, () => undefined);
-        files.push({ hash: slug, name: slug });
+      .spyOn(gameData, "installGames")
+      .mockImplementation(async (_db, games, { download }) => {
+        for (const slug of games) {
+          await download?.(`${slug}.json.gz`, () => undefined);
+          files.push({ hash: slug, name: slug });
+        }
 
-        return { bytes: 1, files: [slug], rows: 1, status: "installed" };
+        return { bytes: 1, files: games, rows: 1, status: "installed" };
       });
     const fetched: string[] = [];
 
@@ -812,14 +814,16 @@ describe("ensureVersionGroupsData", () => {
     };
   };
 
-  it("puts every game in, then looks at the tables and tells the screens once", async () => {
+  it("puts every game in at once, then looks at the tables and tells the screens once", async () => {
     const device = await openDevice();
     const before = device.revision();
     const onReady = vi.fn();
 
     await device.ensureVersionGroupsData([1, 2, 3], onReady);
 
-    expect(device.install.mock.calls.map(([, slug]) => slug)).toEqual(slugs);
+    expect(device.install.mock.calls.map(([, games]) => games)).toEqual([
+      slugs,
+    ]);
     expect(onReady.mock.calls).toEqual([[1], [2], [3]]);
     expect(device.look).toHaveBeenCalledExactlyOnceWith({}, "game");
     expect(device.revision() - before).toBe(1);
@@ -830,11 +834,14 @@ describe("ensureVersionGroupsData", () => {
     const device = await openDevice();
     let waiting = 0;
 
-    device.install.mockImplementationOnce(async (_db, slug, { download }) => {
+    device.install.mockImplementationOnce(async (_db, games, { download }) => {
       waiting = device.fetched.length;
-      await download?.(`${slug}.json.gz`, () => undefined);
 
-      return { bytes: 1, files: [slug], rows: 1, status: "installed" };
+      for (const slug of games) {
+        await download?.(`${slug}.json.gz`, () => undefined);
+      }
+
+      return { bytes: 1, files: games, rows: 1, status: "installed" };
     });
     await device.ensureVersionGroupsData([1, 2, 3]);
 
@@ -870,13 +877,29 @@ describe("ensureVersionGroupsData", () => {
     expect(device.revision()).toBe(before);
   });
 
-  it("still tells the screens of the games in when a later one fails", async () => {
+  it("fetches only the games the device lacks", async () => {
+    const device = await openDevice();
+    const onReady = vi.fn();
+
+    await device.ensureVersionGroupsData([2]);
+    device.fetched.length = 0;
+    device.install.mockClear();
+    await device.ensureVersionGroupsData([1, 2, 3], onReady);
+
+    expect(device.install.mock.calls.map(([, games]) => games)).toEqual([
+      ["rb", "swsh"],
+    ]);
+    expect(device.fetched).toEqual([
+      "/game-data/rb.json.gz",
+      "/game-data/swsh.json.gz",
+    ]);
+    expect(onReady.mock.calls).toEqual([[2], [1], [3]]);
+  });
+
+  it("tells the screens even when the games fail, as the shared file may be in", async () => {
     const device = await openDevice();
     const before = device.revision();
 
-    device.install.mockImplementationOnce(
-      device.install.getMockImplementation()!,
-    );
     device.install.mockRejectedValueOnce(new Error("offline"));
 
     await expect(device.ensureVersionGroupsData([1, 2, 3])).rejects.toThrow(

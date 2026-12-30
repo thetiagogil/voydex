@@ -289,8 +289,8 @@ const setOpenPending = (next: boolean) => {
   }
 
   /*
-   * The account is in: once it is saved on the device (a reload must find
-   * it there), read the app's pages again, then show the app.
+   * The account is in: save it on the device (a reload must find it there)
+   * and read the app's pages again, side by side, then show the app.
    */
   const round = openRound;
   const open = () => {
@@ -300,16 +300,9 @@ const setOpenPending = (next: boolean) => {
     showOpen(false);
   };
 
-  void waitForWrites()
-    .catch(() => undefined)
-    .then(async () => {
-      if (!prepareApp) return;
+  if (prepareApp) setOpenProgress({ step: "pages" });
 
-      setOpenProgress({ step: "pages" });
-      await prepareApp();
-    })
-    .catch(() => undefined)
-    .finally(open);
+  void Promise.allSettled([waitForWrites(), prepareApp?.()]).then(open);
 };
 
 /*

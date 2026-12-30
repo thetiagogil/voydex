@@ -212,6 +212,89 @@ describe("backups on the device", () => {
     expect(rows[0].updated_at.toISOString()).toBe("2026-10-01T10:00:00.000Z");
   });
 
+  describe("a Pokémon seen or caught", () => {
+    const progress = "gameplay.mainline_play_pokedex_species_progress";
+    const outside = "is not in an enabled Pokedex scope";
+
+    /* Red's Pokédex holds species 1, an expansion's species 2, no game's 3. */
+    beforeEach(async () => {
+      await addUserData(db);
+      await db.exec(`
+        SET session_replication_role = replica;
+        INSERT INTO reference.version_groups (id, slug, name, generation_id, description, sort_order)
+          VALUES (2, 'expansion', 'Expansion', 1, 'More.', 2);
+        INSERT INTO reference.pokedex (id, version_group_id, slug, name, pokedex_kind, sort_order)
+          VALUES (1, 1, 'kanto', 'Kanto', 'regional', 1), (2, 2, 'more', 'More', 'dlc', 1);
+        INSERT INTO reference.pokemon_species (id, national_number, slug, name, introduced_generation_id, evolution_family_id, category, egg_cycles)
+          VALUES (1, 1, 'one', 'One', 1, 1, 'Seed', 20), (2, 2, 'two', 'Two', 1, 1, 'Seed', 20),
+            (3, 3, 'three', 'Three', 1, 1, 'Seed', 20);
+        INSERT INTO reference.pokedex_entries (pokedex_id, species_id, pokedex_number)
+          VALUES (1, 1, 1), (2, 2, 1);
+        SET session_replication_role = origin;
+      `);
+    });
+
+    const restoreWith = async (speciesId: number) => {
+      const { backup } = await makeBackupFile(db);
+
+      return restoreBackup(
+        db,
+        {
+          ...backup,
+          tables: {
+            ...backup.tables,
+            [progress]: [
+              { is_caught: true, play_id: playId, species_id: speciesId },
+            ],
+          },
+        },
+        { ensureGames: async () => undefined },
+      );
+    };
+    const save = (speciesId: number) =>
+      db.query(
+        `INSERT INTO ${progress} (play_id, species_id) VALUES ($1, $2)`,
+        [playId, speciesId],
+      );
+
+    it("goes back in when the Play's game has it, as saving it does", async () => {
+      await restoreWith(1);
+
+      expect((await readUserData(db))[progress]).toHaveLength(1);
+      await db.exec(`DELETE FROM ${progress}`);
+      await expect(save(1)).resolves.toBeDefined();
+    });
+
+    it.each([2, 3])(
+      "is refused when it doesn't, as saving it is (species %i)",
+      async (speciesId) => {
+        const before = await readUserData(db);
+
+        await expect(restoreWith(speciesId)).rejects.toMatchObject({
+          cause: { message: expect.stringContaining(outside) },
+          code: "23514",
+        });
+        await expect(readUserData(db)).resolves.toEqual(before);
+        /* The row's own check is back on. */
+        await expect(save(speciesId)).rejects.toThrow(outside);
+      },
+    );
+
+    it("goes back in when an expansion of the Play has it", async () => {
+      await db.exec(`
+        SET session_replication_role = replica;
+        INSERT INTO reference.game_content_scopes (game_id, version_group_id, is_base_scope, sort_order)
+          VALUES (1, 2, FALSE, 2);
+        INSERT INTO gameplay.mainline_play_optional_content_scopes (game_id, play_id, version_group_id)
+          VALUES (1, '${playId}', 2);
+        SET session_replication_role = origin;
+      `);
+      await restoreWith(2);
+
+      expect((await readUserData(db))[progress]).toHaveLength(1);
+    });
+  });
+
   it("still checks rows against the game, and turns every trigger back on", async () => {
     await addUserData(db);
     await db.exec(`

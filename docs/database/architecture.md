@@ -296,7 +296,8 @@ starts it from the device gate.
 - Learnsets a game download starts right after the game count as waited
   for too, so the background never fetches the same file beside them.
 - The games a backup needs (Log in, Restore, Import) go in together
-  (`ensureVersionGroupsData`): their files download at once, and the device
+  (`ensureVersionGroupsData`): their files download at once and are put in
+  with one transaction (`installGames`), and the device
   looks at its tables and tells the screens once, after the last. Their
   learnsets are left to the background, except on data saver, which has none.
 - Only the games in use on mobile data or a 2G connection, where the
