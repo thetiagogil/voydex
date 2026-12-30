@@ -83,7 +83,9 @@ above as the source of truth but moves where they live:
   flashes. The app never opens before the account is in (a half-opened
   device would take saves that belong to nobody): a wait that fails, goes
   offline or stops moving for a minute says so on the step, with Try again
-  and Log out (which brings the device's own data back). Another account's
+  and Log out (which brings the device's own data back). When the backup
+  doesn't fit the Voydex open in that tab, Try again loads the newest one
+  and carries on, since the same version would fail every time. Another account's
   data left on the device (its session ended without Log out) gives way
   only when it has nothing that isn't in that account's backups; otherwise
   the step says to log in to that account first.
