@@ -119,6 +119,9 @@ export const createAccountBackups = (
   supabase: BrowserSupabaseClient,
   { userId }: { userId: string },
 ): AccountBackups => {
+  /* As last listed, so reading one of them doesn't ask for the list again. */
+  let listed: Awaited<ReturnType<typeof listNewest>> = [];
+
   const listNewest = async () => {
     const { data, error } = await supabase
       .from("user_backups")
@@ -161,7 +164,9 @@ export const createAccountBackups = (
 
   return {
     list: async () => {
-      const { kept, original } = splitBackups(await listNewest());
+      listed = await listNewest();
+
+      const { kept, original } = splitBackups(listed);
 
       return kept.map((row) => ({
         id: row.id,
@@ -171,7 +176,8 @@ export const createAccountBackups = (
       }));
     },
     read: async (id) => {
-      const row = (await listNewest()).find((item) => item.id === id);
+      const isWanted = (item: { id: string }) => item.id === id;
+      const row = listed.find(isWanted) ?? (await listNewest()).find(isWanted);
       const { data, error } = row
         ? await supabase.storage.from(backupsBucket).download(row.object_path)
         : { data: null, error: new Error("That backup is gone.") };

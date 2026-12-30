@@ -116,6 +116,39 @@ describe("backupFilesToRemove", () => {
   });
 });
 
+describe("account backups read", () => {
+  it("asks for the list once to list the backups and read the newest", async () => {
+    const order = vi.fn();
+    const query = { order };
+    const rows = [
+      {
+        device_name: "Mac",
+        format: 1,
+        id: "newest",
+        object_path: `${folder}/1-ids0-a.json.gz`,
+        saved_at: "2026-12-01T10:00:00Z",
+      },
+    ];
+
+    order.mockReturnValueOnce(query).mockResolvedValue({ data: rows });
+
+    const from = vi.fn(() => ({ select: () => query }));
+    const download = vi.fn(async () => ({ data: null, error: null }));
+    const backups = createAccountBackups(
+      {
+        from,
+        storage: { from: () => ({ download }) },
+      } as unknown as BrowserSupabaseClient,
+      { userId: folder },
+    );
+    const [newest] = await backups.list();
+
+    await expect(backups.read(newest.id)).rejects.toThrow("didn't download");
+    expect(download).toHaveBeenCalledExactlyOnceWith(rows[0].object_path);
+    expect(from).toHaveBeenCalledOnce();
+  });
+});
+
 describe("account backups upload", () => {
   it("refuses a backup over the bucket's limit before uploading", async () => {
     const upload = vi.fn();

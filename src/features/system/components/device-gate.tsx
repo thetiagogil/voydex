@@ -13,7 +13,7 @@ import {
   LocalDbProvider,
   useLocalDb,
 } from "@/platform/local-db/local-db-context";
-import { isDeviceNew } from "@/platform/local-db/start-local-db";
+import { isFirstVisit, endFirstVisit } from "@/platform/local-db/open-early";
 import { keepPagesReady } from "@/platform/local-db/page-reads";
 import {
   useOpenLocalDb,
@@ -95,7 +95,7 @@ export const DeviceGate = ({
 
   /* Before `useOpenLocalDb`: opening the device makes its database. */
   useEffect(() => {
-    void isDeviceNew().then(setIsNew);
+    void isFirstVisit().then(setIsNew);
   }, []);
 
   const { retry, startFresh, state } = useOpenLocalDb({
@@ -133,7 +133,10 @@ export const DeviceGate = ({
       {isNew && isLoggedOut && newDeviceStep && state.status !== "failed" ? (
         <StartFrame>
           {newDeviceStep({
-            onDone: () => setIsNew(false),
+            onDone: () => {
+              endFirstVisit();
+              setIsNew(false);
+            },
             start: { opening: !opened, screen: startScreen },
           })}
         </StartFrame>

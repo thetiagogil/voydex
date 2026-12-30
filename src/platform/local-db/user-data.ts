@@ -113,12 +113,50 @@ const readColumns = async (tx: Transaction, table: string) => {
 const quoteName = (name: string) => `"${name.replaceAll('"', '""')}"`;
 
 /*
- * The triggers that stamp a row (its updated_at, its Play's "last changed",
- * its change record) rather than check it: off while rows go back as they
- * were. The checks
- * (a form the game allows, a fixed Tera Type) stay on.
+ * A row's check that costs too much one row at a time, made once for all of
+ * them instead: is each species seen or caught in a Pokédex of its Play's
+ * game or expansions? An account with 44 Plays has thousands of these rows,
+ * and checking them one by one took 1.1 s of logging in. It refuses the same
+ * rows, with the same error, as the trigger it stands in for.
  */
-const stampingTriggers = async (tx: Transaction) => {
+const speciesCheckTrigger = "enforce_mainline_play_pokedex_species_scope";
+const checkSpeciesSql = `
+DO $$
+DECLARE
+    refused record;
+BEGIN
+    WITH scopes AS (
+        SELECT id AS play_id, version_group_id FROM gameplay.mainline_plays
+        UNION
+        SELECT play_id, version_group_id
+        FROM gameplay.mainline_play_optional_content_scopes
+    ), allowed AS (
+        SELECT DISTINCT scopes.play_id, entries.species_id
+        FROM scopes
+        JOIN reference.pokedex ON pokedex.version_group_id = scopes.version_group_id
+        JOIN reference.pokedex_entries entries ON entries.pokedex_id = pokedex.id
+    )
+    SELECT progress.species_id, progress.play_id INTO refused
+    FROM gameplay.mainline_play_pokedex_species_progress progress
+    LEFT JOIN allowed USING (play_id, species_id)
+    WHERE allowed.play_id IS NULL
+    LIMIT 1;
+
+    IF FOUND THEN
+        RAISE EXCEPTION 'Species % is not in an enabled Pokedex scope for play %',
+            refused.species_id, refused.play_id
+            USING ERRCODE = '23514';
+    END IF;
+END
+$$;`;
+
+/*
+ * The triggers that are off while rows go back as they were: those that
+ * stamp a row (its updated_at, its Play's "last changed", its change
+ * record) rather than check it, and the check above. The other checks (a
+ * form the game allows, a fixed Tera Type) stay on.
+ */
+const pausedTriggers = async (tx: Transaction) => {
   const { rows } = await tx.query<{ table_name: string; trigger: string }>(
     `SELECT schemas.nspname || '.' || tables.relname AS table_name,
        triggers.tgname AS trigger
@@ -127,9 +165,9 @@ const stampingTriggers = async (tx: Transaction) => {
      JOIN pg_namespace schemas ON schemas.oid = tables.relnamespace
      WHERE NOT triggers.tgisinternal
        AND (triggers.tgname LIKE 'set\\_%\\_updated\\_at'
-         OR triggers.tgname IN ('touch_play_after_change', 'record_device_change'))
+         OR triggers.tgname IN ('touch_play_after_change', 'record_device_change', $2))
        AND schemas.nspname || '.' || tables.relname = ANY ($1)`,
-    [userTables.map((table) => table.name)],
+    [userTables.map((table) => table.name), speciesCheckTrigger],
   );
 
   return rows;
@@ -180,7 +218,7 @@ export const insertUserRows = async (
  * takes its default; one the table lacks is left out.
  */
 export const writeUserData = async (tx: Transaction, data: UserData) => {
-  const triggers = await stampingTriggers(tx);
+  const triggers = await pausedTriggers(tx);
 
   await switchTriggers(tx, triggers, "DISABLE");
 
@@ -194,6 +232,7 @@ export const writeUserData = async (tx: Transaction, data: UserData) => {
     await insertUserRows(tx, name, data[name] ?? []);
   }
 
+  await tx.exec(checkSpeciesSql);
   /* Deferred checks run now, so the triggers can come back on. */
   await tx.exec("SET CONSTRAINTS ALL IMMEDIATE");
   await switchTriggers(tx, triggers, "ENABLE");

@@ -227,24 +227,34 @@ END
 $$;`;
 
 /*
- * Copies a file's rows in, with triggers and foreign key checks off (the
+ * Copies files' rows in, with triggers and foreign key checks off (the
  * release build already checked the rows), which is what makes a large
- * file fast. The caller turns the checks off for its transaction.
+ * file fast. The caller turns the checks off for its transaction. Several
+ * files' rows of one table go in together: 22 games are 530 copies one by
+ * one, and 36 this way.
  */
-const copyFile = async (
+const copyFiles = async (
   tx: Transaction,
-  file: GameDataFile,
+  files: GameDataFile[],
   onRows: (rows: number) => void,
 ) => {
-  for (const table of file.tables) {
+  const copies = new Map<string, { rows: number; texts: string[] }>();
+
+  for (const table of files.flatMap((file) => file.tables)) {
     if (!table.rows) continue;
 
+    const into = `${table.name} (${table.columns.join(", ")})`;
+    const copy = copies.get(into) ?? { rows: 0, texts: [] };
+
+    copy.rows += table.rows;
+    copy.texts.push(table.copy);
+    copies.set(into, copy);
+  }
+
+  for (const [into, { rows, texts }] of copies) {
     /* exec, not query: one round trip, so one IndexedDB write per table. */
-    await tx.exec(
-      `COPY ${table.name} (${table.columns.join(", ")}) FROM '/dev/blob'`,
-      { blob: new Blob([table.copy]) },
-    );
-    onRows(table.rows);
+    await tx.exec(`COPY ${into} FROM '/dev/blob'`, { blob: new Blob(texts) });
+    onRows(rows);
   }
 };
 
@@ -258,16 +268,17 @@ const recordFile = (
     [entry.name, entry.hash, format],
   );
 
+type ReadyFile = { entry: GameDataFileEntry; file: GameDataFile };
+
 /*
- * Installs one file in one transaction. A file another tab installed
- * meanwhile is left alone. Returns false, changing nothing, when another
- * tab moved the device to another release since: one release never mixes
- * with another.
+ * Installs downloaded files in one transaction. A file another tab
+ * installed meanwhile is left alone. Returns false, changing nothing, when
+ * another tab moved the device to another release since: one release never
+ * mixes with another.
  */
-const installFile = async (
+const installTogether = async (
   db: LocalDb,
-  entry: GameDataFileEntry,
-  file: GameDataFile,
+  ready: ReadyFile[],
   versions: GameDataVersions,
   onRows: (rows: number) => void,
 ) => {
@@ -279,12 +290,22 @@ const installFile = async (
       const installed = new Map(rows.map((row) => [row.name, row.hash]));
 
       if (isGameDataOutdated(installed, versions)) return false;
-      if (installed.has(entry.name)) return true;
+
+      const missing = ready.filter(({ entry }) => !installed.has(entry.name));
+
+      if (!missing.length) return true;
 
       await tx.exec("SET LOCAL session_replication_role = replica");
-      await copyFile(tx, file, onRows);
+      await copyFiles(
+        tx,
+        missing.map(({ file }) => file),
+        onRows,
+      );
       await tx.exec(resetSequencesSql);
-      await recordFile(tx, entry, file.format);
+
+      for (const { entry, file } of missing) {
+        await recordFile(tx, entry, file.format);
+      }
 
       return true;
     });
@@ -422,16 +443,16 @@ const replaceGameData = async (
       await tx.exec("SET LOCAL session_replication_role = replica");
       await deleteGameRows(tx);
       await tx.exec("DELETE FROM device.game_data_files");
+      await copyFiles(tx, files, (rows) => {
+        installedRows += rows;
+        options.onProgress?.({
+          done: installedRows,
+          step: "installing",
+          total: totalRows,
+        });
+      });
 
       for (const [index, entry] of entries.entries()) {
-        await copyFile(tx, files[index], (rows) => {
-          installedRows += rows;
-          options.onProgress?.({
-            done: installedRows,
-            step: "installing",
-            total: totalRows,
-          });
-        });
         await recordFile(tx, entry, files[index].format);
       }
 
@@ -585,7 +606,8 @@ const downloadFiles = async (
 };
 
 /*
- * Installs the files the device doesn't have; nothing on it changes.
+ * Installs the files the device doesn't have; nothing on it changes. The
+ * base goes in first, on its own, then the games together, all or none.
  * Returns null when another tab moved the device to another release.
  */
 const installMissing = async (
@@ -601,11 +623,18 @@ const installMissing = async (
 
   options.onProgress?.({ done: 0, step: "installing", total: totalRows });
 
-  for (const [index, entry] of missing.entries()) {
-    const installed = await installFile(
+  const ready = missing.map((entry, index) => ({ entry, file: files[index] }));
+  const isBase = ({ file }: ReadyFile) => file.kind === "base";
+
+  for (const part of [
+    ready.filter(isBase),
+    ready.filter((item) => !isBase(item)),
+  ]) {
+    if (!part.length) continue;
+
+    const installed = await installTogether(
       db,
-      entry,
-      files[index],
+      part,
       options.versions,
       (rows) => {
         installedRows += rows;
@@ -766,6 +795,23 @@ export const installGame = async (
   return installFiles(db, [options.versions.base, game.data], options, {
     quiet,
     update,
+  });
+};
+
+/*
+ * Several games at once, for a backup whose Plays need them: one
+ * transaction instead of one each, which is most of what each one costs.
+ * The screens are left be (`quiet`): the caller tells them once.
+ */
+export const installGames = async (
+  db: LocalDb,
+  slugs: string[],
+  options: InstallOptions,
+) => {
+  const games = slugs.map((slug) => findGame(options.versions, slug).data);
+
+  return installFiles(db, [options.versions.base, ...games], options, {
+    quiet: true,
   });
 };
 

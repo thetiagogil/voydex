@@ -16,6 +16,7 @@ import { DevAccountPicker } from "@/features/auth/components/dev-account-picker"
 import { useRememberedAuthEmail } from "@/features/auth/client/auth-email";
 import { readDevTestAccounts } from "@/features/auth/dev-test-accounts";
 import { useAuthSession } from "@/platform/local-db/account-session";
+import { openDeviceEarly } from "@/platform/local-db/open-early";
 import { ButtonLink } from "@/shared/components/actions/button-link";
 
 /*
@@ -37,6 +38,9 @@ export const LoginPage = () => {
   const rememberedEmail = useRememberedAuthEmail();
   const session = useAuthSession();
   const testAccounts = readDevTestAccounts();
+
+  /* Both ways on lead into the app: its database starts meanwhile. */
+  useEffect(() => void openDeviceEarly(), []);
 
   useEffect(() => {
     if (session) router.replace(landing);

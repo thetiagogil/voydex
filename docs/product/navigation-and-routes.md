@@ -178,7 +178,9 @@ log-in pages beside it. Everything else is the app.
   end on the same screen (`startup-steps.ts`). It shows once per visit, only
   for as long as opening takes: going
   out to the front page or Log in and back in again shows the app at
-  once, with no start screen (`useOpenLocalDb`). Every move between the
+  once, with no start screen (`useOpenLocalDb`). The Log in page opens the
+  device while you type (`openDeviceEarly`), so logging in, or going on
+  without an account, doesn't wait for it. Every move between the
   site and the app is a link, never a page load. Nothing sends you to log
   in.
 

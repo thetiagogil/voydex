@@ -130,6 +130,29 @@ test.describe("Trainer step", () => {
     ).toHaveValue("Misty");
   });
 
+  test("a new device that comes in through Log in still picks its trainer", async ({
+    page,
+  }) => {
+    await page.goto("/login");
+    /* The page opens the device: it is there before the app asks for it. */
+    await expect
+      .poll(() =>
+        page.evaluate(async () =>
+          (await indexedDB.databases()).some(({ name }) =>
+            name?.startsWith("/pglite/voydex"),
+          ),
+        ),
+      )
+      .toBe(true);
+    await page
+      .getByRole("link", { name: "Continue without an account" })
+      .click();
+    await finishStep(page);
+    await expect(
+      page.getByRole("heading", { name: "Your first Play starts here" }),
+    ).toBeVisible();
+  });
+
   test("the trainer name follows the display name until you change it", async ({
     page,
   }) => {
