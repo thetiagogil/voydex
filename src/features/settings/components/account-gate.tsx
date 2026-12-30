@@ -5,10 +5,10 @@ import { useEffect, useState, type ReactNode } from "react";
 import { AccountBackupRunner } from "@/features/settings/components/account-backup-runner";
 import { useAuthSession } from "@/platform/local-db/account-session";
 import {
-  backUpNow,
   endAccountOpen,
   expectAccountOpen,
   hasOpenedAccount,
+  openAccountAgain,
   prepareAppAfterAccountOpen,
   useAccountOpenPending,
   useAccountOpenProblem,
@@ -73,6 +73,7 @@ const OpenStep = ({ onLogOut }: { onLogOut: () => Promise<void> }) => {
   const { detail, fraction, key } = describeProgress(useAccountOpenProgress());
   const problem = useAccountOpenProblem();
   const [leaving, setLeaving] = useState(false);
+  const [retrying, setRetrying] = useState(false);
   const steps = getStartupSteps(true);
 
   const logOut = async () => {
@@ -82,6 +83,16 @@ const OpenStep = ({ onLogOut }: { onLogOut: () => Promise<void> }) => {
       await onLogOut();
     } finally {
       setLeaving(false);
+    }
+  };
+
+  const tryAgain = async () => {
+    setRetrying(true);
+
+    try {
+      await openAccountAgain();
+    } finally {
+      setRetrying(false);
     }
   };
 
@@ -114,8 +125,9 @@ const OpenStep = ({ onLogOut }: { onLogOut: () => Promise<void> }) => {
             </Button>
             <Button
               type="button"
+              pending={retrying}
               disabled={leaving}
-              onClick={() => void backUpNow()}
+              onClick={() => void tryAgain()}
             >
               Try again
             </Button>

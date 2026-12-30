@@ -6,7 +6,7 @@ import { SystemState } from "@/features/system/components/system-state";
 import { offerFile } from "@/platform/local-db/offer-file";
 import { makeOlderBackupFile } from "@/platform/local-db/open-local-db";
 import type { DeviceProblem } from "@/platform/local-db/prepare-device";
-import { forgetReleaseCopy } from "@/platform/offline/release-copy";
+import { reloadNewest } from "@/platform/offline/release-copy";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { ConfirmDialog } from "@/shared/components/overlays/confirm-dialog";
 import { Button } from "@/shared/components/ui/button";
@@ -55,12 +55,6 @@ const problemCopy: Record<
       "Voydex couldn't update the data on this device, and left it as it was. Try again.",
     title: "The update didn't finish",
   },
-};
-
-/* The reload comes from the server, not from the older copy on the device. */
-const reloadNewest = async () => {
-  await forgetReleaseCopy().catch(() => undefined);
-  window.location.reload();
 };
 
 /* Starting fresh deletes every Play on the device, so it asks first. */
