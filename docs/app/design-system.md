@@ -404,12 +404,13 @@ once-per-visit reveals on Statistics: its title rises in, its covers fade
 up and a title's Pokémon pop in (`animate-pop-in`), once per browser tab. A reveal takes its name from
 `useFirstVisit` as `data-first-visit`, and `FirstVisitGuard` in the root
 layout keeps one the tab has seen still from first paint, so a reload never
-starts it. Lists of cards appear at once as you scroll, with no fade, the same in every list. Controls don't bounce, and nothing loops but three quiet
-exceptions: the front page's example Play going from game to game until
-someone picks, scrolls or tabs to a cover (`FrontPlays`), a Team Planner slot wiggling while it waits to
+starts it. Lists of cards appear at once as you scroll, with no fade, the same in every list. Controls don't bounce, and nothing loops but two quiet
+exceptions: a Team Planner slot wiggling while it waits to
 be swapped (`animate-wiggle`), and the places lit on a region's map fading out
 and back while you ask for them (`animate-map-glow`), as the
-games' own Pokédex map blinks them; all keep still under reduced motion. `app-base.css` honours
+games' own Pokédex map blinks them; both keep still under reduced motion. The
+front page's example Play goes from game to game by itself for one round, then
+rests (`FrontPlays`). `app-base.css` honours
 reduced motion. A page change carries the band (#67): the bars stay put,
 the band's blue eases (200ms) from the old page's band to the new one's
 height, and the old page melts into the new one (200ms, the two always adding

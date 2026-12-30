@@ -31,10 +31,11 @@ const FADE_MS = 200;
 /*
  * The front page's example Play over the shelf of every game, joined: the
  * Play goes from game to game (`turns`) and the shelf glides along, its
- * cover lit. A pointer on either one holds it. Picking a cover, scrolling
- * the shelf or reaching it with the keyboard ends the turns, so nothing
- * moves under someone who is looking around. With reduced motion there are
- * no turns, and a picked game still shows.
+ * cover lit, for one round, then rests on the first. A pointer on either
+ * one holds it. Picking a cover, scrolling the shelf or reaching it with the
+ * keyboard ends the turns, so nothing moves under someone who is looking
+ * around. With reduced motion there are no turns, and a picked game still
+ * shows.
  *
  * The shelf is a horizontal listbox, as the game picker's: one tab stop,
  * the arrow keys (and Home, End) move between covers, Enter or Space picks.
@@ -123,6 +124,9 @@ export const FrontPlays = ({
 
       setChosen(following);
       glideTo(following);
+
+      /* Back where it began, it has made its point and rests. */
+      if (following === turns[0]) setIsLed(true);
     }, TURN_MS);
 
     return () => clearInterval(timer);

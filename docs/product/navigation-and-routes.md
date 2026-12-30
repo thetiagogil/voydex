@@ -110,7 +110,8 @@ log-in pages beside it. Everything else is the app.
   shows what a laptop does, only larger, and the title and the example Play
   shrink a little to fit a short window (#723). From 640px the example
   Play changes game every five seconds, one game of each generation, and the
-  shelf glides along with that game's cover lit. A pointer on either holds
+  shelf glides along with that game's cover lit. After one round it rests on
+  Red. A pointer on either holds
   it. The shelf scrolls sideways, by swipe or with its arrows, and any of its
   covers shows an example Play of that game. Picking, scrolling or tabbing
   to a cover ends the changes, and with reduced motion there are none. A

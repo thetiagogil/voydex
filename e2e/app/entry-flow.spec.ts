@@ -580,6 +580,40 @@ test.describe("Entry flow", () => {
     await expectAccessible(page);
   });
 
+  test("the example Play goes round once and rests on the first game", async ({
+    page,
+  }) => {
+    await page.clock.install();
+    await page.goto("/");
+
+    const lit = page
+      .getByRole("listbox", { name: "See an example Play of each game" })
+      .getByRole("option", { selected: true });
+
+    await expect(lit).toHaveAccessibleName("Pokémon Red");
+
+    for (const game of [
+      "Gold",
+      "Emerald",
+      "Platinum",
+      "Black",
+      "X",
+      "Sun",
+      "Sword",
+      "Scarlet",
+      "Red",
+    ]) {
+      await page.clock.runFor(5_000);
+      await expect(lit).toHaveAccessibleName(`Pokémon ${game}`);
+    }
+
+    await page.clock.runFor(20_000);
+    await expect(lit).toHaveAccessibleName("Pokémon Red");
+    await expect(
+      page.locator('[aria-label^="An example Play"]:visible'),
+    ).toHaveAccessibleName(/Charizard/);
+  });
+
   test("the example Play keeps still with reduced motion, and a pick still shows", async ({
     page,
   }) => {
