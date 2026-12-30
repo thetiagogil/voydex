@@ -2,6 +2,7 @@
 
 import {
   createContext,
+  Fragment,
   startTransition,
   use,
   useCallback,
@@ -20,15 +21,19 @@ import { createLocalQueryClient } from "@/platform/local-db/local-query-client";
 import {
   currentPageReadRevision,
   holdPageRead,
+  isPageReadIn,
   keepPagesReady,
   movePageReadRevision,
   preparePageRead,
+  readLastPageRead,
+  readPageReadData,
   startPageRead,
   subscribePageReadRevision,
   waitForAwaitedPageReads,
 } from "@/platform/local-db/page-reads";
 import type { ServerSupabaseClient } from "@/platform/supabase/server-client";
 import { useOpenLocalDb } from "@/platform/local-db/use-open-local-db";
+import { isSameData } from "@/shared/utils/same-data";
 
 /*
  * The opened device database, shared with every screen under the device
@@ -99,8 +104,8 @@ const keepSave = async (counted: boolean) => {
   }
 };
 
-const tellScreens = () => {
-  movePageReadRevision();
+const tellScreens = (forgets = false) => {
+  movePageReadRevision({ forgets });
 
   for (const listener of saveListeners) listener();
 };
@@ -113,11 +118,16 @@ const tellScreens = () => {
  * browser can ask.
  * `background` marks a save the app made on its own (an account backup taken),
  * which isn't counted: it lands at any moment, not after a tap.
+ * `removes` marks one that takes something off the lists (a Play deleted or
+ * archived): no page opened next shows it for a moment while it reads.
  */
-export const notifyLocalSave = ({ background = false } = {}) => {
+export const notifyLocalSave = ({
+  background = false,
+  removes = false,
+} = {}) => {
   if (typeof window !== "undefined") void keepSave(!background);
 
-  tellScreens();
+  tellScreens(removes);
 };
 
 /*
@@ -271,22 +281,51 @@ export const useLocalRead = <Data,>(
 };
 
 /*
+ * Where a page that showed what it had last starts over once its new read
+ * turns out different (`useLocalPageRead`): everything under the scope is
+ * made anew with the new data, so nothing keeps a value it took from the
+ * old (a form's fields, a picked row). The app puts one around its pages,
+ * and the Play hub one around its sections, so the bars and the Play's head
+ * stay as they are.
+ */
+const PageReadScopeContext = createContext<(() => void) | null>(null);
+
+export const PageReadScope = ({ children }: { children: ReactNode }) => {
+  const [round, setRound] = useState(0);
+  const startOver = useCallback(() => setRound((count) => count + 1), []);
+
+  return (
+    <PageReadScopeContext.Provider value={startOver}>
+      <Fragment key={round}>{children}</Fragment>
+    </PageReadScopeContext.Provider>
+  );
+};
+
+/*
  * A page's data from the device, read before the page shows. While it is
  * read after a link, the page's loading state shows (its `loading.tsx`);
  * after a save (a transition), the page keeps showing until the new data is
  * in. A read already in draws at once. Use it for what a whole page needs; a
- * piece of a page
- * that can show without its data uses `useLocalRead`. A failed read throws
- * to the page's error screen. `key` names everything the read depends on.
+ * piece of a page that can show without its data uses `useLocalRead`. A
+ * failed read throws to the page's error screen. `key` names everything the
+ * read depends on.
+ *
+ * With `showsLast`, under a `PageReadScope`: a page opened again while a
+ * change makes it read anew shows what it had last instead of its loading
+ * state. The device answers in a moment, and nearly always with the same
+ * data, which then changes nothing. Different data starts the scope over
+ * with it. Not for a sheet or a menu, which would close.
  */
 export const useLocalPageRead = <Data,>(
   key: string,
   read: (client: LocalQueryClient) => Promise<Data>,
   /* Whether a later visit may show this data again (see `startPageRead`). */
   keep?: (data: Data) => boolean,
+  { showsLast = false }: { showsLast?: boolean } = {},
 ): Data => {
   const { client, db } = useLocalDb();
   const revision = useContext(RevisionContext);
+  const startOver = useContext(PageReadScopeContext);
   /*
    * Kept by the database, not the query client: the provider is new on the
    * first open, and React makes a new client each time it retries a render
@@ -298,6 +337,54 @@ export const useLocalPageRead = <Data,>(
     () => holdPageRead(db, key, revision, promise),
     [db, key, promise, revision],
   );
+
+  /*
+   * What the page had last, from its first draw until its new read is in
+   * and checked against it. Held in state, never left to how React orders
+   * its work: a wait elsewhere on the screen must not bring the loading
+   * state back.
+   */
+  const [opened, setOpened] = useState(() => {
+    if (!showsLast || !startOver || isPageReadIn(promise)) return null;
+
+    const last = readLastPageRead<Data>(db, key);
+
+    return last && { data: last.data, key };
+  });
+  const [, drawAgain] = useState(0);
+  const showsOpened =
+    opened !== null && opened.key === key && !isPageReadIn(promise);
+
+  /* The new read is in: the page draws with it. */
+  useEffect(() => {
+    if (!showsOpened) return;
+
+    let current = true;
+    const draw = () => {
+      if (current) drawAgain((count) => count + 1);
+    };
+
+    promise.then(draw, draw);
+
+    return () => {
+      current = false;
+    };
+  }, [promise, showsOpened]);
+
+  const changed =
+    !showsOpened &&
+    opened !== null &&
+    opened.key === key &&
+    !isSameData(opened.data, readPageReadData(promise));
+
+  useEffect(() => {
+    if (changed) startOver?.();
+  }, [changed, startOver]);
+
+  if (showsOpened) return opened.data;
+
+  /* The same data, or another page's: it goes on as a page that read it itself. */
+  if (opened !== null && !changed) setOpened(null);
 
   return use(promise);
 };

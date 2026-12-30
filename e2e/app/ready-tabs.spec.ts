@@ -75,8 +75,13 @@ const waitsBeforeShowing = (page: Page, href: string) =>
         }
 
         const main = () => document.querySelector("main");
+        /* A button still busy on the page being left isn't the next page waiting. */
         const loading = () =>
-          Boolean(main()?.querySelector("[aria-busy='true']"));
+          Boolean(
+            main()?.querySelector(
+              "[aria-busy='true']:not([data-slot='button'])",
+            ),
+          );
         const shown = () => main()?.innerText.trim() ?? "";
         const left = shown();
         let waited = false;
@@ -221,6 +226,96 @@ test.describe("Ready tabs", () => {
         .getByRole("region", { name: "Play library" })
         .getByText("Paused", { exact: true }),
     ).toBeVisible();
+  });
+
+  test("right after a change a tab shows what it had, then the new data", async ({
+    page,
+  }) => {
+    await countQueries(page);
+    const name = uniquePlayName("Right after");
+    const playId = await startPlay(page, {
+      game: "Pokémon Blue, 1996",
+      name,
+      partner: null,
+    });
+
+    await page.goto(`/app/plays/play/settings?id=${playId}`, {
+      waitUntil: "networkidle",
+    });
+    await waitForQuiet(page);
+
+    /* Paused, and straight to Plays: its new read has only just started. */
+    const general = page.getByRole("region", { name: "General" });
+    const saved = waitForAction(page);
+
+    await general
+      .getByRole("group", { name: "Status" })
+      .getByRole("button", { name: "Paused" })
+      .click();
+    await general.getByRole("button", { name: "Save" }).click();
+    await saved;
+    /* A change in another tab, as this one hears of it. */
+    await page.evaluate(() => {
+      const channel = new BroadcastChannel("voydex-local-db-changes");
+
+      channel.postMessage({ type: "changed" });
+      channel.close();
+    });
+    expect(
+      await waitsBeforeShowing(page, "/app/plays"),
+      "Plays showed its loading state",
+    ).toBe(false);
+    await expect(
+      page
+        .getByRole("region", { name: "Play library" })
+        .getByText("Paused", { exact: true }),
+    ).toBeVisible();
+  });
+
+  test("a form opened right after a change starts from the new values", async ({
+    page,
+  }) => {
+    const name = uniquePlayName("Old name");
+    const renamed = uniquePlayName("New name");
+    const playId = await startPlay(page, {
+      game: "Pokémon Blue, 1996",
+      name,
+      partner: null,
+    });
+    const settings = `/app/plays/play/settings?id=${playId}`;
+    const playName = page
+      .getByRole("region", { name: "General" })
+      .getByRole("textbox", { name: "Play name" });
+
+    /* Its Settings were open once: the app has what they showed. */
+    await page.goto(settings, { waitUntil: "networkidle" });
+    await expect(playName).toHaveValue(name);
+
+    /* Renamed from the Plays list. */
+    await page
+      .getByRole("navigation", { name: "Main" })
+      .getByRole("link", { exact: true, name: "Plays" })
+      .click();
+    await page.getByRole("button", { name: `${name}: more actions` }).click();
+    await page.getByRole("menuitem", { name: "Rename" }).click();
+
+    const dialog = page.getByRole("dialog", { name: "Rename Play" });
+
+    await dialog.getByRole("textbox", { name: "Play name" }).fill(renamed);
+    await dialog.getByRole("button", { name: "Rename" }).click();
+    await expect(dialog).toBeHidden();
+
+    /* Straight back to its Settings, before the app read them again. */
+    await page.evaluate((href) => {
+      (
+        window as unknown as { next: { router: { push(to: string): void } } }
+      ).next.router.push(href);
+    }, settings);
+    await expect(playName).toHaveValue(renamed);
+    await expect(
+      page.getByRole("heading", { level: 1, name: renamed }),
+    ).toBeVisible();
+    await expect(page.getByText("Unsaved changes")).toBeHidden();
   });
 
   test("the Library is ready the first time you open it", async ({ page }) => {

@@ -669,7 +669,19 @@ the same moment are read once (`shareRead`). A Play
 does the same for its sections (`playSectionReads`, kept ready by
 `useKeepPageReadsReady` while the Play is open). A page that does wait shows
 its loading state for at least 300 ms (React holds a fallback that long), so
-getting pages ready ahead is what makes them instant. Queries
+getting pages ready ahead is what makes them instant. Right after a change
+no read is ready, so a page opened then shows what it had last while it
+reads again (`readLastPageRead`, the `showsLast` of `useLocalPageRead`, on by
+default in `useLocalPageData`). The new read nearly always holds the same
+data (`isSameData`) and then nothing changes. When it differs, the page
+starts over with it: the `PageReadScope` around it (one around the app's
+pages, one around a Play's sections) draws everything under it anew, so no
+form or picked row keeps a value it took from the old data. A sheet or a
+menu that reads this way says `showsLast: false` and waits, since starting
+over would close it. What a page had last is forgotten when other data
+takes its place (Log in, Log out, Restore, Import, a game data update) or
+something it lists is gone (`notifyLocalSave({ removes: true })`, for a
+deleted or archived Play or Plan and a removed Pokémon). Queries
 reach the device database's worker in one message each (`worker-queries.ts`),
 not PGlite's dozen. A piece of a page that can show without its
 data (a backup note, the account backup row) uses `useLocalRead`, which returns a loading

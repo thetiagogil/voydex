@@ -5,11 +5,13 @@ import {
   forgetFailedPageReads,
   forgetKeptPageReads,
   holdPageRead,
+  isPageReadIn,
   keepPagesReady,
   keepReadySettleMs,
   keptPageReadLimit,
   movePageReadRevision,
   preparePageRead,
+  readLastPageRead,
   shareRead,
   startPageRead,
   subscribeForgottenPageReads,
@@ -518,5 +520,118 @@ describe("shareRead", () => {
     await settle();
     void shareRead("library", read);
     expect(read).toHaveBeenCalledTimes(4);
+  });
+});
+
+describe("readLastPageRead", () => {
+  const show = async (owner: object, key: string, data: string) => {
+    const at = currentPageReadRevision();
+
+    await startPageRead(owner, key, at, async () => data);
+  };
+
+  it("has what a page showed last while it reads again after a change", async () => {
+    const owner = {};
+
+    expect(readLastPageRead(owner, "home")).toBeNull();
+
+    await show(owner, "home", "3 Plays");
+
+    movePageReadRevision();
+    expect(readLastPageRead(owner, "home")?.data).toBe("3 Plays");
+    /* Never another page's, nor another database's. */
+    expect(readLastPageRead(owner, "plays")).toBeNull();
+    expect(readLastPageRead({}, "home")).toBeNull();
+
+    await show(owner, "home", "4 Plays");
+
+    expect(readLastPageRead(owner, "home")?.data).toBe("4 Plays");
+  });
+
+  it("forgets it when other data took its place, also a read still running", async () => {
+    const owner = {};
+    let finish: (data: string) => void = () => undefined;
+
+    await show(owner, "home", "your Plays");
+
+    const running = startPageRead(
+      owner,
+      "plays",
+      currentPageReadRevision(),
+      () => new Promise<string>((resolve) => (finish = resolve)),
+    );
+
+    movePageReadRevision({ forgets: true });
+    finish("your Plays");
+    await running;
+
+    expect(readLastPageRead(owner, "home")).toBeNull();
+    expect(readLastPageRead(owner, "plays")).toBeNull();
+  });
+
+  it("never goes back to older data that came in late", async () => {
+    const owner = {};
+    let finish: (data: string) => void = () => undefined;
+    const late = startPageRead(
+      owner,
+      "home",
+      currentPageReadRevision(),
+      () => new Promise<string>((resolve) => (finish = resolve)),
+    );
+
+    movePageReadRevision();
+
+    await show(owner, "home", "4 Plays");
+
+    finish("3 Plays");
+    await late;
+
+    expect(readLastPageRead(owner, "home")?.data).toBe("4 Plays");
+  });
+
+  it("comes with its read, which is in, so the page draws at once", async () => {
+    const owner = {};
+
+    await show(owner, "home", "3 Plays");
+    movePageReadRevision();
+
+    const last = readLastPageRead<string>(owner, "home");
+    const again = startPageRead(
+      owner,
+      "home",
+      currentPageReadRevision(),
+      () => new Promise<string>(() => undefined),
+    );
+
+    expect(last && isPageReadIn(last.promise)).toBe(true);
+    expect(isPageReadIn(again)).toBe(false);
+    await expect(last?.promise).resolves.toBe("3 Plays");
+  });
+
+  it("has nothing for a page that wasn't found", async () => {
+    const owner = {};
+
+    await startPageRead(
+      owner,
+      "play",
+      currentPageReadRevision(),
+      async () => null,
+    );
+
+    expect(readLastPageRead(owner, "play")).toBeNull();
+  });
+
+  it("has nothing for a page that said not to keep what it read", async () => {
+    const owner = {};
+
+    await startPageRead(
+      owner,
+      "home",
+      currentPageReadRevision(),
+      async () => "half of it",
+      () => false,
+    );
+
+    expect(readLastPageRead(owner, "home")).toBeNull();
   });
 });

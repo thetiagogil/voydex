@@ -270,7 +270,7 @@ export const deletePlayAction = async ({
     const { supabase, userId } = await getOwnedPlay(playId);
 
     await deleteMainlinePlay(supabase, { playId, userId });
-    notifyLocalSave();
+    notifyLocalSave({ removes: true });
 
     return success("Play deleted");
   } catch (error) {
