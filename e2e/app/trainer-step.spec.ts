@@ -130,6 +130,41 @@ test.describe("Trainer step", () => {
     ).toHaveValue("Misty");
   });
 
+  test("a new device downloads what Home needs beside its database, each file once", async ({
+    page,
+  }) => {
+    /* The database's own files are the big ones: held, as a slow line would. */
+    let release = () => {};
+    const held = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const asked = { base: 0, games: 0, schema: 0 };
+
+    page.on("request", (request) => {
+      const { pathname } = new URL(request.url());
+
+      if (pathname === "/local-db/schema.sql.gz") asked.schema += 1;
+      if (/^\/game-data\/base\.[0-9a-f]+\.json\.gz$/.test(pathname)) {
+        asked.base += 1;
+      }
+      if (pathname === "/codex-data/game-catalogue.json.gz") asked.games += 1;
+    });
+    await page.route("**/local-db/engine/**", async (route) => {
+      await held;
+      await route.continue().catch(() => undefined);
+    });
+    await page.goto("/app", { waitUntil: "commit" });
+    await expect(trainerStep(page)).toBeVisible();
+
+    /* Asked for while the database is still on its way, not after it. */
+    await expect.poll(() => asked).toEqual({ base: 1, games: 1, schema: 1 });
+
+    release();
+    await finishStep(page);
+    await expect(page.getByRole("navigation").first()).toBeVisible();
+    expect(asked).toEqual({ base: 1, games: 1, schema: 1 });
+  });
+
   test("a new device that comes in through Log in still picks its trainer", async ({
     page,
   }) => {

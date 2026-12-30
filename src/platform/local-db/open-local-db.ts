@@ -5,12 +5,14 @@ import { readDeviceSchema } from "@/platform/local-db/device-schema";
 import { parseDeviceUpdates } from "@/platform/local-db/device-updates";
 import { waitForWrites } from "@/platform/local-db/durable-writes";
 import {
+  downloadGameDataFile,
   fetchGameDataVersions,
   readReleaseGameDataVersions,
   type GameDataVersions,
 } from "@/platform/local-db/game-data";
 import { readMaybeGzippedText } from "@/platform/local-db/gzip";
 import type { LocalDb } from "@/platform/local-db/local-db";
+import { startNewDeviceDownloads } from "@/platform/local-db/new-device-downloads";
 import { createLocalQueryClient } from "@/platform/local-db/local-query-client";
 import {
   forgetNextGameData,
@@ -33,6 +35,7 @@ import {
   deleteCurrentLocalDb,
   deleteLocalDb,
   hasLocalDb,
+  isDeviceNew,
   startLocalDb,
   type LocalDbHandle,
 } from "@/platform/local-db/start-local-db";
@@ -158,14 +161,19 @@ const open = async (
     () => null,
   );
   const versions = readReleaseGameDataVersions().catch(() => null);
+  /* A new device's schema and base game data, beside the database's files. */
+  const early = startNewDeviceDownloads({
+    download: downloadGameDataFile,
+    fetchSchema: async () =>
+      new Uint8Array(await (await fetchOk(schemaUrl)).arrayBuffer()),
+    isNew: isDeviceNew(),
+    versions,
+  });
   const schemaSources = {
     fetchSchemaHash: () => schemaHash,
     fetchUpdates: async () =>
       parseDeviceUpdates(await (await fetchOk(updatesUrl)).json()),
-    readSchemaSql: async () =>
-      readMaybeGzippedText(
-        new Uint8Array(await (await fetchOk(schemaUrl)).arrayBuffer()),
-      ),
+    readSchemaSql: async () => readMaybeGzippedText(await early.fetchSchema()),
   };
 
   const started = await startCarriedDevice({
@@ -207,6 +215,7 @@ const open = async (
         started.localDb,
         {
           ...schemaSources,
+          download: early.download,
           fetchLatestVersions: () => fetchGameDataVersions().catch(() => null),
           fetchVersions: () => versions,
           nextGameData: {
