@@ -526,6 +526,7 @@ the device:
 src/platform/local-db/
   open-local-db.ts       # opens it once per visit: schema, updates, base file
   prepare-device.ts      # what opening does, and the problems it can report
+  new-device-downloads.ts # a new device's schema and base game data, beside the engine
   device-updates.ts      # the device update runner
   carry-device.ts        # moves the data to a newer PGlite, once
   older-local-db.ts      # the older PGlite, only to read what it left
@@ -557,7 +558,11 @@ background), then the page; or a screen for offline on a new
 device, a full device, a failed update, data that didn't move to a newer PGlite
 (with a backup file to save), an app older than the device's data (a reload
 fetches the newest one), or a fresh start. Once a device is
-set up, opening asks the network for nothing. A game data
+set up, opening asks the network for nothing. A new device's biggest
+download is the database engine (about 6 MB), so everything else it needs
+starts beside it, not after it: the schema and the base game data
+(`new-device-downloads.ts`), and from the trainer step the code that reads
+the tabs and the list of games (`AppDeviceGate`). A game data
 update that doesn't go in (a file that doesn't download, a refused release) doesn't
 stop the app: the device keeps the release it has, the reason is logged as a
 console warning, and `OldGameDataNotice` shows a toast that its game data is out
