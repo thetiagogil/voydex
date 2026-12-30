@@ -6,15 +6,25 @@ import {
   createWriteQueue,
   spaceWrites,
 } from "@/platform/local-db/durable-writes";
+import {
+  countEngineDownload,
+  downloadEngineProgram,
+  type EngineSizes,
+} from "@/platform/local-db/engine-download";
 import { createFileWriter } from "@/platform/local-db/file-writes";
 import { readFsBundle } from "@/platform/local-db/fs-bundle";
 import { idbfsFiles } from "@/platform/local-db/idbfs-files";
 import { localDbOptions } from "@/platform/local-db/local-db-options";
 import { answerWorkerQueries } from "@/platform/local-db/worker-queries";
-import { tellingFailure } from "@/platform/local-db/worker-start";
+import {
+  tellEngineProgress,
+  tellingFailure,
+} from "@/platform/local-db/worker-start";
 
 /* Set by the build (`next.config.ts`): PGlite's gzipped bundle. */
 declare const __PGLITE_BUNDLE__: string;
+/* And the sizes of what a new device downloads to run PGlite, as JSON. */
+declare const __PGLITE_ENGINE__: string;
 
 /*
  * Every query asks PGlite to write its changes to IndexedDB; counting the
@@ -95,11 +105,24 @@ void worker({
       }
 
       const fs = new QueuedIdbFs(options.dataDir.slice(idbPrefix.length));
+      /* PGlite's two downloads, side by side and counted for the start bar. */
+      const count = countEngineDownload(
+        JSON.parse(__PGLITE_ENGINE__) as EngineSizes,
+        tellEngineProgress(self),
+      );
+      const [fsBundle, pgliteWasmModule] = await Promise.all([
+        readFsBundle(__PGLITE_BUNDLE__, count.onBundleBytes),
+        downloadEngineProgram(
+          new URL("@electric-sql/pglite/pglite.wasm", import.meta.url),
+          count.onWasmBytes,
+        ),
+      ]);
       /* `PGlite.create` would make a plain PGlite, so wait for it here. */
       const db = new CountedPGlite({
         ...localDbOptions,
         fs,
-        fsBundle: await readFsBundle(__PGLITE_BUNDLE__),
+        fsBundle,
+        pgliteWasmModule,
         /* A saved copy to start from, when restoring one. */
         loadDataDir: options.loadDataDir,
         relaxedDurability: options.relaxedDurability,

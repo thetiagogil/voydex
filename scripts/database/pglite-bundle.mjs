@@ -37,6 +37,22 @@ export const pgliteBundleAddress = () => addressOf(readBundle(currentPackage));
 export const olderPgliteBundleAddress = () =>
   addressOf(readBundle(olderPackage));
 
+/*
+ * What a new device downloads to run PGlite, in bytes, for the start
+ * screen's bar (`engine-download.ts`): the gzipped bundle as it is sent,
+ * and the WebAssembly unpacked (what the page reads) and packed (about what
+ * the host sends).
+ */
+export const pgliteEngineSizes = () => {
+  const wasm = readPackageFile(currentPackage, "pglite.wasm");
+
+  return {
+    bundle: zlib.gzipSync(readBundle(currentPackage), { level: 9 }).length,
+    wasm: wasm.length,
+    wasmDownload: zlib.gzipSync(wasm).length,
+  };
+};
+
 /* The WebAssembly files a PGlite downloads beside its bundle. */
 const engineFiles = ["initdb.wasm", "pglite.wasm"];
 

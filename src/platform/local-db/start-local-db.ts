@@ -1,6 +1,7 @@
 import type { PGliteInterface } from "@electric-sql/pglite";
 import { PGliteWorker } from "@electric-sql/pglite/worker";
 
+import type { EngineProgress } from "@/platform/local-db/engine-download";
 import { databaseExists, deleteDatabase } from "@/platform/local-db/indexed-db";
 import type { LocalDb } from "@/platform/local-db/local-db";
 import {
@@ -8,7 +9,10 @@ import {
   hasOlderLocalDb,
 } from "@/platform/local-db/older-local-db";
 import { connectWorkerQueries } from "@/platform/local-db/worker-queries";
-import { watchWorkerStart } from "@/platform/local-db/worker-start";
+import {
+  watchEngineProgress,
+  watchWorkerStart,
+} from "@/platform/local-db/worker-start";
 
 /*
  * The IndexedDB database PGlite keeps the device data in, named after its
@@ -28,6 +32,8 @@ export type LocalDbHandle = {
 };
 
 export type StartLocalDbOptions = {
+  /* How far PGlite's own download is, which a new device waits for. */
+  onEngineProgress?: (progress: EngineProgress) => void;
   /*
    * Relaxed durability answers a save before the data reaches IndexedDB, so
    * saves feel instant; the worker writes it right after, and
@@ -40,6 +46,7 @@ export type StartLocalDbOptions = {
 
 /* Starts the device database in its worker; resolves once it can be queried. */
 export const startLocalDb = async ({
+  onEngineProgress,
   relaxedDurability = false,
   restoreFrom,
 }: StartLocalDbOptions = {}): Promise<LocalDbHandle> => {
@@ -48,6 +55,9 @@ export const startLocalDb = async ({
   });
 
   const started = watchWorkerStart(worker);
+
+  if (onEngineProgress) watchEngineProgress(worker, onEngineProgress);
+
   const withWorkerQueries = connectWorkerQueries(worker);
 
   try {

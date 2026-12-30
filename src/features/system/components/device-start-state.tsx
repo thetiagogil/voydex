@@ -41,7 +41,11 @@ export const DeviceStartState = ({
 }) => {
   const steps = getStartupSteps(withAccount);
   const download =
-    step?.step === "base" || step?.step === "game-data" ? step.progress : null;
+    step?.step === "engine" ||
+    step?.step === "base" ||
+    step?.step === "game-data"
+      ? step.progress
+      : null;
   const key = pages ? "pages" : "device";
 
   return (
