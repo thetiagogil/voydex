@@ -19,7 +19,7 @@ type Pending = "keep" | "use" | null;
  * Another device saved a newer backup to your account, and this one
  * changed things too since its last backup. Nothing is merged: you keep
  * one side. Keeping this device's sends it up as the newest, and the other
- * stays among the account's last 3 backups. Using the other device's
+ * stays among the account's backups. Using the other device's
  * replaces what this one has, and its unsaved changes are lost. Closing it waits: no backup goes up until
  * you choose (Settings' Account backup row opens it again).
  */

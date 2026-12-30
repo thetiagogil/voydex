@@ -31,6 +31,7 @@ const createAccount = () => {
     list: async () =>
       [...backups].reverse().map(({ id }) => ({
         id,
+        isOriginal: false,
         name: "Mac",
         savedAt: "2026-11-22T10:00:00Z",
       })),

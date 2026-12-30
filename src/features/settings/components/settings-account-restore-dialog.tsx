@@ -30,9 +30,10 @@ const toMessage = (error: unknown, fallback: string) =>
   error instanceof LocalDbError ? error.message : fallback;
 
 /*
- * Restore from account: your account's last 3 backups, newest first, each
- * with the device that saved it and when. The one you pick replaces what
- * is on this device, then goes up as the account's newest backup.
+ * Restore from account: the backups your account keeps, newest first, each
+ * with the device that saved it and when, and which one is from before an
+ * update changed how your data is saved. The one you pick replaces what is
+ * on this device, then goes up as the account's newest backup.
  */
 export const SettingsAccountRestoreDialog = ({
   onClose,
@@ -162,6 +163,7 @@ export const SettingsAccountRestoreDialog = ({
                 <span className="flex items-center gap-2">
                   {describeBackupDevice(backup)}
                   {index === 0 ? <Badge>Newest</Badge> : null}
+                  {backup.isOriginal ? <Badge>Before an update</Badge> : null}
                 </span>
               }
               description={`Saved ${describeBackupTime(backup.savedAt)}`}

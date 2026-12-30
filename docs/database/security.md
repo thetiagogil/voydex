@@ -26,7 +26,7 @@ and `tracking` rules below hold on the local stack:
   The app keeps three; the other two leave room for the one being saved and
   another device saving at the same moment. Both counts take turns per
   account, so uploads at once can't slip past them. Before and after each
-  upload the app deletes the backups past the newest three and any file no
+  upload the app deletes the backups it no longer keeps and any file no
   backup points to once it is an hour old, so a failed cleanup can't leave
   an account full.
 - `public.keep_awake()` is the one thing signed-out visitors can run: it

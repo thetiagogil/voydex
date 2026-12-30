@@ -23,7 +23,8 @@ wants the flow simple enough to draw on one page.
   and the account's newest backup comes in, behind the one loading screen.
 - **Backups go one way.** While you're logged in, the device backs up to the
   account a few seconds after each change, and Settings has Back up now.
-  The account keeps the last 3. Nothing is merged: whatever goes up is the
+  The account keeps 3: the newest, or the newest 2 and the original (the
+  last one from before an update changed how data is saved). Nothing is merged: whatever goes up is the
   device's data as it is.
 - **Another device's newer backup** comes down by itself only when this
   device has nothing new since its own last backup. When both changed, you
@@ -35,7 +36,7 @@ wants the flow simple enough to draw on one page.
   Your data: Export saves everything as one file; Import either replaces
   everything or adds the file's Plays and Plans as copies (never merged: a
   Play imported twice is there twice). Restore from account puts one of the
-  last 3 account backups back.
+  3 account backups back.
 
 ## Consequences
 
@@ -44,7 +45,7 @@ wants the flow simple enough to draw on one page.
 - Change records stay: they tell whether a device has anything new since
   its last backup, and ID changes still move them with the rows.
 - Two devices used at the same time, both offline, can't be combined: you
-  keep one side, and the other stays among the account's last 3 backups
+  keep one side, and the other stays among the account's 3 backups
   for a while (Restore from account), or in an exported file.
 - A logged-out device holds none of the account's data, so a shared
   computer doesn't keep yours.

@@ -427,7 +427,7 @@ test.describe("Account backups: your Plays on every device, never merged", () =>
     }
   });
 
-  test("Restore from account puts back one of the last 3 backups", async ({
+  test("Restore from account puts back one of the account's backups", async ({
     page,
   }) => {
     test.setTimeout(120_000);

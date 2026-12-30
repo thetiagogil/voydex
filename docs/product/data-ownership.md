@@ -54,14 +54,16 @@ above as the source of truth but moves where they live:
 - **An account backs up one way** ([ADR 0010](../decisions/0010-account-backups-never-merged.md)).
   Logged in, the device uploads the same file to the account a few seconds
   after each change, and Settings' Back up now does it at once; hosted
-  Supabase keeps the last 3. Nothing is ever merged. Change records only
+  Supabase keeps 3: the newest, or the newest 2 and the original once an
+  update changed how your data is saved (the last one saved before it, so
+  your data as it was stays there whatever comes after). Nothing is ever merged. Change records only
   tell whether the device has anything new since its last backup (opening
   a Play doesn't count). When the app opens or comes to the front it looks
   for a newer backup another device saved: with nothing new here it comes
   down by itself; when both changed, a dialog asks which to keep (this
   device's goes up as the newest, or the other's replaces this one's) and
   nothing backs up until you answer. **Restore from account** puts one of
-  the last 3 backups in place of the device's data; it then goes up as the
+  those 3 backups in place of the device's data; it then goes up as the
   newest. Importing a file while logged in does the same.
 - **Two worlds on a device**: its own data, made without an account, and the
   account's. Logging in asks nothing: a copy of the device's own data

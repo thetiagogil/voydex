@@ -4,6 +4,7 @@ import {
   backupFilesToRemove,
   createAccountBackups,
   maxBackupBytes,
+  splitBackups,
 } from "@/platform/local-db/account-backups";
 import type { BrowserSupabaseClient } from "@/platform/supabase/browser-client";
 
@@ -16,11 +17,81 @@ const folder = "user-1";
 const now = Date.parse("2026-11-17T12:00:00Z");
 const minutesAgo = (minutes: number) =>
   new Date(now - minutes * 60 * 1000).toISOString();
-const row = (name: string) => ({ object_path: `${folder}/${name}` });
+const row = (name: string, format = 4) => ({
+  format,
+  object_path: `${folder}/${name}`,
+});
+const names = (rows: { object_path: string }[]) =>
+  rows.map((item) => item.object_path.slice(folder.length + 1));
+
+describe("splitBackups", () => {
+  it("keeps the newest three while the data version stays the same", () => {
+    const { kept, old, original } = splitBackups([
+      row("4-ids252-d"),
+      row("3-ids252-c"),
+      row("2-ids252-b"),
+      row("1-ids252-a"),
+    ]);
+
+    expect(names(kept)).toEqual(["4-ids252-d", "3-ids252-c", "2-ids252-b"]);
+    expect(names(old)).toEqual(["1-ids252-a"]);
+    expect(original).toBeNull();
+  });
+
+  it.each([
+    ["a new file format", row("1-a", 3), row("0-z", 3)],
+    ["ID changes", row("1-ids245-a"), row("0-ids245-z")],
+    ["a name that says no version yet", row("1-a"), row("0-z")],
+  ])(
+    "keeps the original after %s, however many backups come after",
+    (_, original, older) => {
+      const split = splitBackups([
+        row("4-ids252-d"),
+        row("3-ids252-c"),
+        row("2-ids252-b"),
+        original,
+        older,
+      ]);
+
+      expect(names(split.kept)).toEqual([
+        "4-ids252-d",
+        "3-ids252-c",
+        names([original])[0],
+      ]);
+      expect(names(split.old)).toEqual(["2-ids252-b", names([older])[0]]);
+      expect(split.original).toBe(original);
+    },
+  );
+
+  it("keeps three right after the update too", () => {
+    const { kept, original } = splitBackups([
+      row("4-ids252-d"),
+      row("3-ids245-c"),
+      row("2-ids245-b"),
+      row("1-ids245-a"),
+    ]);
+
+    expect(names(kept)).toEqual(["4-ids252-d", "3-ids245-c", "2-ids245-b"]);
+    expect(names(original ? [original] : [])).toEqual(["3-ids245-c"]);
+  });
+
+  it("never takes a backup from a newer version for the original", () => {
+    /* A tab still on the older version saved last. */
+    const { kept, original } = splitBackups([
+      row("4-ids252-d"),
+      row("3-ids260-c"),
+      row("2-ids260-b"),
+      row("1-ids260-a"),
+    ]);
+
+    expect(names(kept)).toEqual(["4-ids252-d", "3-ids260-c", "2-ids260-b"]);
+    expect(original).toBeNull();
+  });
+});
 
 describe("backupFilesToRemove", () => {
   it("removes the backups past the newest three", () => {
-    const rows = ["d", "c", "b", "a"].map(row);
+    const rows = ["d", "c", "b", "a"].map((name) => row(name));
     const files = ["a", "b", "c", "d"].map((name) => ({
       created_at: minutesAgo(5),
       name,
