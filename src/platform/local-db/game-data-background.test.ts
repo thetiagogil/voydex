@@ -361,6 +361,29 @@ describe("runBackgroundDownloads", () => {
     expect(download).not.toHaveBeenCalled();
   });
 
+  it("tells the screens once of every learnset the games in use were missing", async () => {
+    const db = await createDevice();
+
+    for (const slug of ["swsh", "sv"]) {
+      await installGame(db, slug, { download: createDownload(), versions });
+    }
+
+    await addPlay(db);
+    await addPlan(db);
+
+    const revisionBefore = currentPageReadRevision();
+
+    await expect(
+      runBackgroundDownloads(db, { download: createDownload(), versions }),
+    ).resolves.toMatchObject({
+      done: [
+        { file: "learnsets", slug: "swsh" },
+        { file: "learnsets", slug: "sv" },
+      ],
+    });
+    expect(currentPageReadRevision() - revisionBefore).toBe(1);
+  });
+
   it("looks at the tables again once spare games are in", async () => {
     const db = await createDevice();
 

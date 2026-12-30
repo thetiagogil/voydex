@@ -1,6 +1,7 @@
 import { readBackupFile } from "@/platform/local-db/backup-file";
 import { makeBackupFile, restoreBackup } from "@/platform/local-db/backups";
 import type { OwnDataStore } from "@/platform/local-db/device-copy";
+import type { EnsureGames } from "@/platform/local-db/device-id-changes";
 import {
   clearAccountData,
   hasOwnData,
@@ -46,10 +47,10 @@ export const bringOwnDataBack = async (
   db: LocalDb,
   store: OwnDataStore,
   {
-    ensureGame,
+    ensureGames,
     waitForWrites = async () => undefined,
   }: {
-    ensureGame: (versionGroupId: number) => Promise<void>;
+    ensureGames: EnsureGames;
     /*
      * Resolves once what was just put back is in the browser's storage.
      * The copy is let go only then: a page closed or reloaded a moment
@@ -65,7 +66,7 @@ export const bringOwnDataBack = async (
     return false;
   }
 
-  await restoreBackup(db, await readBackupFile(bytes), { ensureGame });
+  await restoreBackup(db, await readBackupFile(bytes), { ensureGames });
   /* Put back, not restored over an account: it waits to replace nothing. */
   await db.exec("DELETE FROM device.sync");
 

@@ -156,6 +156,15 @@ export type BackgroundDownloadOptions = BackgroundPlanOptions & {
   versions: GameDataVersions;
 };
 
+/*
+ * Spare games and learnsets go in quietly: the device looks at its tables
+ * again and the screens hear of them once for the games in use and once for
+ * the rest, not after each file, which had every page read again 22 times
+ * after a log in with 22 games.
+ */
+const isQuiet = ({ file, spare }: BackgroundDownload) =>
+  Boolean(spare) || file === "learnsets";
+
 export const runBackgroundDownloads = async (
   db: LocalDb,
   options: BackgroundDownloadOptions,
@@ -166,17 +175,21 @@ export const runBackgroundDownloads = async (
     status: "done",
   };
 
+  let quietFiles = 0;
+  const tellScreens = async () => {
+    const news = result.done.filter(isQuiet).length;
+
+    if (news === quietFiles) return;
+
+    quietFiles = news;
+    await refreshTableStats(db, "game");
+    movePageReadRevision();
+  };
+
   try {
-    return await runDownloads(db, result, options);
+    return await runDownloads(db, result, options, tellScreens);
   } finally {
-    /*
-     * Spare games and learnsets go in quietly; the device looks at its
-     * tables again and the screens hear of them once.
-     */
-    if (result.done.some((item) => item.spare)) {
-      await refreshTableStats(db, "game");
-      movePageReadRevision();
-    }
+    await tellScreens();
   }
 };
 
@@ -191,6 +204,7 @@ const runDownloads = async (
     versions,
     ...plan
   }: BackgroundDownloadOptions,
+  tellScreens: () => Promise<void>,
 ): Promise<BackgroundDownloadResult> => {
   if (isGameDataOutdated(await readInstalledGameData(db), versions)) {
     return { ...result, status: "waiting-for-update" };
@@ -200,9 +214,16 @@ const runDownloads = async (
     (item) => !skip(item),
   );
   const failedGames = new Set<string>();
+  let inUse = true;
 
   for (const item of downloads) {
     if (failedGames.has(item.slug)) continue;
+
+    /* The games in use are done: their move pickers can open now. */
+    if (item.spare && inUse) {
+      inUse = false;
+      await tellScreens();
+    }
 
     await beforeEach?.();
 
@@ -214,14 +235,14 @@ const runDownloads = async (
           db,
           item.slug,
           { download, versions },
-          { quiet: item.spare, update: false },
+          { quiet: isQuiet(item), update: false },
         );
       } else {
         await installGameLearnsets(
           db,
           item.slug,
           { download, versions },
-          { quiet: item.spare },
+          { quiet: isQuiet(item) },
         );
       }
 

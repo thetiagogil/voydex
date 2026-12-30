@@ -313,7 +313,7 @@ export const prepareSampleDevice = async (
 
 const openSample = async (db: PGlite, { bytes }: BackupSample) =>
   restoreBackup(db, await readBackupFile(bytes), {
-    ensureGame: () => Promise.resolve(),
+    ensureGames: () => Promise.resolve(),
   });
 
 /*

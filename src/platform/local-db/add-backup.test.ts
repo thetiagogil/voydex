@@ -11,7 +11,7 @@ import {
 } from "@/platform/local-db/local-db-test-support";
 import { readSchemaShape } from "@/platform/local-db/user-snapshot";
 
-const ensureGame = async () => undefined;
+const ensureGames = async () => undefined;
 const playId = "10000000-0000-4000-8000-000000000001";
 const otherPlayId = "10000000-0000-4000-8000-000000000002";
 const planId = "40000000-0000-4000-8000-000000000001";
@@ -120,7 +120,7 @@ describe("Import, added as new Plays", () => {
   it("adds the file's Plays and Plans beside yours, with what they use", async () => {
     const { backup } = await makeBackupFile(phone);
 
-    await expect(addBackup(laptop, backup, { ensureGame })).resolves.toEqual({
+    await expect(addBackup(laptop, backup, { ensureGames })).resolves.toEqual({
       plans: 1,
       plays: 1,
     });
@@ -158,7 +158,7 @@ describe("Import, added as new Plays", () => {
   it("looks at the tables again once the file's rows are in", async () => {
     const { backup } = await makeBackupFile(phone);
 
-    await addBackup(laptop, backup, { ensureGame });
+    await addBackup(laptop, backup, { ensureGames });
 
     await expect(
       readKnownRowCount(laptop, "gameplay.mainline_plays"),
@@ -168,8 +168,8 @@ describe("Import, added as new Plays", () => {
   it("never merges: the same file added twice is there twice", async () => {
     const { backup } = await makeBackupFile(phone);
 
-    await addBackup(laptop, backup, { ensureGame });
-    await addBackup(laptop, backup, { ensureGame });
+    await addBackup(laptop, backup, { ensureGames });
+    await addBackup(laptop, backup, { ensureGames });
 
     await expect(
       laptop.query<{ name: string }>(
@@ -196,7 +196,7 @@ describe("Import, added as new Plays", () => {
 
     broken.tables["gameplay.mainline_plays"]![0].game_id = 999;
 
-    await expect(addBackup(laptop, broken, { ensureGame })).rejects.toThrow(
+    await expect(addBackup(laptop, broken, { ensureGames })).rejects.toThrow(
       "nothing changed",
     );
     await expect(readPlays(laptop)).resolves.toEqual([
