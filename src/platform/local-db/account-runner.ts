@@ -85,6 +85,8 @@ export type AccountBackupStatus =
 const saveDelayMs = 5000;
 /* After a failure, try again this much later. */
 const retryDelayMs = 60_000;
+const offlineBackupMessage =
+  "You're offline. Your account backs up when you're back online.";
 /* After losing an upload race, look again soon. */
 const raceDelayMs = 2000;
 
@@ -437,7 +439,10 @@ const run = async ({
 
   if (!userId) return "failed";
 
-  setStatus({ status: "saving" });
+  /* Offline nothing goes up, so the row doesn't say it is saving. */
+  const offline = navigator.onLine === false;
+
+  if (!offline) setStatus({ status: "saving" });
 
   let opening = false;
 
@@ -484,6 +489,17 @@ const run = async ({
       setStatus({ status: "idle" });
 
       return "done";
+    }
+
+    /*
+     * Offline, a backup can't go up: it says so at once, where asking the
+     * network took many seconds to give up, every minute. Coming back
+     * online runs it again (`startAccountBackups`).
+     */
+    if (offline) {
+      setStatus({ message: offlineBackupMessage, status: "failed" });
+
+      return "failed";
     }
 
     const outcome = await backUpDevice(db, {

@@ -154,6 +154,38 @@ test.describe("Offline states", () => {
     await context.setOffline(true);
 
     for (const button of dataButtons) await expect(button).toBeDisabled();
+    /*
+     * A backup tried now (the app came back to the front) says at once that
+     * it waits for the connection, and never looks as if it were saving.
+     */
+    const busy = page.evaluate(
+      () =>
+        new Promise<boolean>((resolve) => {
+          const watcher = new MutationObserver(() => {
+            if (document.querySelector("main [aria-busy='true']")) {
+              resolve(true);
+            }
+          });
+
+          watcher.observe(document.body, {
+            attributeFilter: ["aria-busy"],
+            attributes: true,
+            subtree: true,
+          });
+          document.dispatchEvent(new Event("visibilitychange"));
+          setTimeout(() => {
+            watcher.disconnect();
+            resolve(false);
+          }, 1500);
+        }),
+    );
+
+    await expect(
+      yourData.getByText(
+        "You're offline. Your account backs up when you're back online.",
+      ),
+    ).toBeVisible({ timeout: 1500 });
+    expect(await busy).toBe(false);
     /* A file on this device needs no connection. */
     await expect(
       yourData.getByRole("button", { name: "Export", exact: true }),
@@ -170,6 +202,8 @@ test.describe("Offline states", () => {
     await context.setOffline(false);
 
     for (const button of dataButtons) await expect(button).toBeEnabled();
+    /* Back online it backs up by itself, and the row says when again. */
+    await expect(yourData.getByText(/Backed up today/)).toBeVisible();
 
     /* Then the Account's own buttons, the same way. */
     await page.goto("/app/settings?section=account", {
