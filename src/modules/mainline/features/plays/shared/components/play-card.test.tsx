@@ -1,5 +1,13 @@
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+
+/* The card reads its Play ahead on a press, which needs the device database. */
+vi.mock(
+  "@/modules/mainline/features/plays/shared/client/use-play-read-ahead",
+  () => ({
+    usePlayReadAhead: () => () => undefined,
+  }),
+);
 
 import type { PlayBrowseItem } from "@/modules/mainline/features/plays/shared/types";
 

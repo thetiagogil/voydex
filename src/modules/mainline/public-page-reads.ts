@@ -75,3 +75,15 @@ export const prepareMainlineTabs = async (db: LocalDb) => {
 
   void prepareBehindFirstPage(db, home?.data.journey?.play_id ?? null, at);
 };
+
+/*
+ * A Play's head and Overview, read ahead of opening it (a press on its card
+ * has started), each kept the way a page you left is. Side by side: the
+ * Play opens within a moment, and waits on both.
+ */
+export const readPlayAhead = (db: LocalDb, playId: string) => {
+  const { overview, shell } = playPageReads(playId);
+
+  void preparePageReads(db, [shell]);
+  void preparePageReads(db, [overview]);
+};
