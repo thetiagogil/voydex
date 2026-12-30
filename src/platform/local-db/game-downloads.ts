@@ -4,6 +4,7 @@ import { waitForWrites } from "@/platform/local-db/durable-writes";
 import { useSyncExternalStore } from "react";
 
 import {
+  downloadGameDataFile,
   downloadGameDataFileWithin,
   fetchGameDataVersions,
   findGameData,
@@ -14,6 +15,7 @@ import {
   isGameDataBehind,
   readInstalledGameData,
   updateGameData,
+  type DownloadGameDataFile,
   type GameDataProgress,
   type GameDataVersions,
 } from "@/platform/local-db/game-data";
@@ -24,6 +26,7 @@ import {
   type BackgroundDownload,
 } from "@/platform/local-db/game-data-background";
 import { subscribeLocalSaves } from "@/platform/local-db/local-db-context";
+import type { EnsureGames } from "@/platform/local-db/device-id-changes";
 import {
   LocalDbError,
   runQuery,
@@ -38,6 +41,7 @@ import {
   keepNextGameData,
 } from "@/platform/local-db/next-game-data";
 import { movePageReadRevision } from "@/platform/local-db/page-reads";
+import { refreshTableStats } from "@/platform/local-db/table-stats";
 import {
   hasGameDataUpdateFailed,
   isStorageFullError,
@@ -129,6 +133,124 @@ const installLearnsetsLater = (
   );
 };
 
+/* Several games on their way in for one thing, like a backup's. */
+type GameGroup = {
+  /* Takes a file from the ones on their way, or asks for it now. */
+  download: DownloadGameDataFile;
+  /* The list the server has now, asked for once. */
+  readVersions: () => Promise<GameDataVersions | null>;
+  /* The games it put in, or found, whose learnsets may still be missing. */
+  slugs: Set<string>;
+  /* A game went in: the device still has to look at its tables. */
+  grew: boolean;
+};
+
+/*
+ * Asks for every file at once, so the next game's is there by the time the
+ * one before it is in: one by one, a slow connection waits for each answer.
+ */
+const downloadTogether = (paths: string[]): DownloadGameDataFile => {
+  const onTheWay = new Map(
+    paths.map((path) => {
+      const file = downloadGameDataFile(path, () => undefined);
+
+      /* A failure counts once its game's turn comes. */
+      file.catch(() => undefined);
+
+      return [path, file];
+    }),
+  );
+
+  return async (path, onBytes) => {
+    const file = onTheWay.get(path);
+
+    if (!file) return downloadGameDataFile(path, onBytes);
+
+    /* Trying again asks anew. */
+    onTheWay.delete(path);
+
+    const bytes = await file;
+
+    onBytes(bytes.byteLength);
+
+    return bytes;
+  };
+};
+
+const createGameGroup = (
+  versionGroupIds: number[],
+  installed: Map<string, string>,
+): GameGroup => {
+  let versions: Promise<GameDataVersions | null> | null = null;
+  const group: GameGroup = {
+    download: downloadGameDataFile,
+    grew: false,
+    readVersions: () => (versions ??= readVersions()),
+    slugs: new Set(),
+  };
+  const readVersions = async () => {
+    const latest = await refreshGameDataVersions();
+    const files = versionGroupIds.flatMap(
+      (id) => (latest && findGameData(latest, id)?.data) ?? [],
+    );
+
+    group.download = downloadTogether([
+      ...new Set(
+        files
+          .filter((file) => installed.get(file.name) !== file.hash)
+          .map((file) => file.path),
+      ),
+    ]);
+
+    return latest;
+  };
+
+  return group;
+};
+
+/*
+ * Makes sure several version groups' games are on the device, for a backup
+ * whose Plays need them all. They go in one after the other, then the device
+ * looks at its tables and the screens hear of it once: doing both after each
+ * of 22 games made logging in take 19 s. Their learnsets come with the
+ * background downloads, once the backup is in; on data saver, which has
+ * none, they follow at once. `onReady` hears of each game as it's ready.
+ */
+export const ensureVersionGroupsData: EnsureGames = async (
+  versionGroupIds,
+  onReady,
+) => {
+  const { db } = await openLocalDb();
+  const group = createGameGroup(
+    versionGroupIds,
+    await readInstalledGameData(db),
+  );
+
+  waitedFor += 1;
+
+  try {
+    for (const versionGroupId of versionGroupIds) {
+      openedThisVisit.add(versionGroupId);
+      await ensureVersionGroup(versionGroupId, group);
+      onReady?.(versionGroupId);
+    }
+  } finally {
+    if (group.grew) {
+      await refreshTableStats(db, "game");
+      movePageReadRevision();
+    }
+
+    waitedFor -= 1;
+    notify();
+  }
+
+  const { versions } = await openLocalDb();
+
+  if (versions && savesData() && !downloadAnyway) {
+    for (const slug of group.slugs) installLearnsetsLater(db, slug, versions);
+  }
+};
+
 /*
  * Makes sure a version group's game is on the device, from the latest game
  * data release, downloading it (and the base file) when it isn't, then its
@@ -206,20 +328,27 @@ const findCurrentGameData = (
     : null;
 };
 
-const ensureVersionGroup = async (versionGroupId: number) => {
+const ensureVersionGroup = async (
+  versionGroupId: number,
+  group?: GameGroup,
+) => {
   const { db, versions: known } = await openLocalDb();
   const root = await readRootGame(db, versionGroupId);
   const installed = await readInstalledGameData(db);
   const current = findCurrentGameData(known, installed, root);
+  const followWithLearnsets = (slug: string, versions: GameDataVersions) => {
+    if (group) group.slugs.add(slug);
+    else installLearnsetsLater(db, slug, versions);
+  };
 
   if (known && current) {
-    installLearnsetsLater(db, current.slug, known);
+    followWithLearnsets(current.slug, known);
 
     return;
   }
 
   /* This visit may have started before a release: ask for the list again. */
-  const versions = await refreshGameDataVersions();
+  const versions = await (group?.readVersions ?? refreshGameDataVersions)();
 
   if (!versions) {
     if (installed.has(root.slug)) return;
@@ -234,11 +363,20 @@ const ensureVersionGroup = async (versionGroupId: number) => {
   if (!file) throw new LocalDbError("Voydex has no data for this game yet.");
 
   try {
-    await installGame(db, file.slug, {
-      onProgress: (progress) => setCurrent({ name: root.name, progress }),
-      versions,
-    });
-    installLearnsetsLater(db, file.slug, versions);
+    /* Even a failed one may have put the shared file in. */
+    if (group) group.grew = true;
+
+    await installGame(
+      db,
+      file.slug,
+      {
+        download: group?.download,
+        onProgress: (progress) => setCurrent({ name: root.name, progress }),
+        versions,
+      },
+      { quiet: Boolean(group) },
+    );
+    followWithLearnsets(file.slug, versions);
   } catch (error) {
     /*
      * A game already on the device keeps the release it has when the new

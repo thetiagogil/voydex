@@ -2,6 +2,7 @@ import type { BackupFile } from "@/platform/local-db/backup-file";
 import {
   countAppliedIdChanges,
   prepareSnapshot,
+  type EnsureGames,
 } from "@/platform/local-db/device-id-changes";
 import { IdChangeError } from "@/platform/local-db/id-changes";
 import {
@@ -216,12 +217,12 @@ export type AddedCounts = { plans: number; plays: number };
 export const addBackup = async (
   db: LocalDb,
   backup: BackupFile,
-  { ensureGame }: { ensureGame: (versionGroupId: number) => Promise<void> },
+  { ensureGames }: { ensureGames: EnsureGames },
 ): Promise<AddedCounts> => {
   const prepared = await prepareSnapshot(
     db,
     { changes: [], idChanges: backup.idChanges, tables: backup.tables },
-    ensureGame,
+    ensureGames,
   );
   const shape = await readSchemaShape(db);
   let counts: AddedCounts = { plans: 0, plays: 0 };

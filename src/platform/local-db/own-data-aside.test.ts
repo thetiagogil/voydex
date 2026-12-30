@@ -72,7 +72,7 @@ const createStore = () => {
   return { holds: () => kept !== null, store };
 };
 
-const ensureGame = async () => undefined;
+const ensureGames = async () => undefined;
 
 const addPlay = (db: PGlite, id: string, name: string) =>
   db.query(
@@ -109,7 +109,7 @@ const logIn = async (
     account,
     accountId,
     backupId: newest?.id ?? null,
-    ensureGame,
+    ensureGames,
   });
 };
 
@@ -142,7 +142,7 @@ describe("a friend's device, and an account logged in on it for a while", () => 
 
     await logIn(mine, account, createStore().store);
     await addPlay(mine, myPlayId, "My run");
-    await backUpDevice(mine, { account, accountId, ensureGame, uploads });
+    await backUpDevice(mine, { account, accountId, ensureGames, uploads });
 
     /* I log in on the friend's device: nothing is asked. */
     await logIn(friend, account, store);
@@ -154,7 +154,7 @@ describe("a friend's device, and an account logged in on it for a while", () => 
     await friend.query(
       "UPDATE public.profiles SET display_name = 'Sam' WHERE id = auth.uid()",
     );
-    await backUpDevice(friend, { account, accountId, ensureGame, uploads });
+    await backUpDevice(friend, { account, accountId, ensureGames, uploads });
     expect(
       backups
         .at(-1)!
@@ -163,9 +163,9 @@ describe("a friend's device, and an account logged in on it for a while", () => 
 
     /* I log out: my data leaves, the friend's comes back as it was. */
     await clearAccountData(friend);
-    await expect(bringOwnDataBack(friend, store, { ensureGame })).resolves.toBe(
-      true,
-    );
+    await expect(
+      bringOwnDataBack(friend, store, { ensureGames }),
+    ).resolves.toBe(true);
     await expect(readPlayNames(friend)).resolves.toEqual(["Friend's run"]);
     await expect(readName(friend)).resolves.toBe("Alex");
     expect(holds()).toBe(false);
@@ -200,17 +200,17 @@ describe("a friend's device, and an account logged in on it for a while", () => 
     await addPlay(friend, myPlayId, "My run");
 
     /* Still logged in. */
-    await expect(bringOwnDataBack(friend, store, { ensureGame })).resolves.toBe(
-      false,
-    );
+    await expect(
+      bringOwnDataBack(friend, store, { ensureGames }),
+    ).resolves.toBe(false);
     await expect(readPlayNames(friend)).resolves.toEqual(["My run"]);
 
     /* Cleared, then a new Play made before the copy came back. */
     await clearAccountData(friend);
     await addPlay(friend, myPlayId, "Made since");
-    await expect(bringOwnDataBack(friend, store, { ensureGame })).resolves.toBe(
-      false,
-    );
+    await expect(
+      bringOwnDataBack(friend, store, { ensureGames }),
+    ).resolves.toBe(false);
     await expect(readPlayNames(friend)).resolves.toEqual(["Made since"]);
     expect(holds()).toBe(true);
   });
@@ -225,7 +225,7 @@ describe("a friend's device, and an account logged in on it for a while", () => 
     /* The browser hasn't finished writing when the page goes away. */
     await expect(
       bringOwnDataBack(friend, store, {
-        ensureGame,
+        ensureGames,
         waitForWrites: () => Promise.reject(new Error("closed mid-write")),
       }),
     ).rejects.toThrow("closed mid-write");
@@ -233,9 +233,9 @@ describe("a friend's device, and an account logged in on it for a while", () => 
 
     /* Written: now it can go. */
     await clearAccountData(friend);
-    await expect(bringOwnDataBack(friend, store, { ensureGame })).resolves.toBe(
-      true,
-    );
+    await expect(
+      bringOwnDataBack(friend, store, { ensureGames }),
+    ).resolves.toBe(true);
     expect(holds()).toBe(false);
     await expect(readPlayNames(friend)).resolves.toEqual(["Friend's run"]);
   });
@@ -243,9 +243,9 @@ describe("a friend's device, and an account logged in on it for a while", () => 
   it("has nothing to bring back when nothing was set aside", async () => {
     const { store } = createStore();
 
-    await expect(bringOwnDataBack(friend, store, { ensureGame })).resolves.toBe(
-      false,
-    );
+    await expect(
+      bringOwnDataBack(friend, store, { ensureGames }),
+    ).resolves.toBe(false);
     await expect(readPlayNames(friend)).resolves.toEqual(["Friend's run"]);
   });
 });

@@ -306,9 +306,18 @@ export const bringSnapshotUpToDate = async (
 };
 
 /*
+ * Makes sure each version group's game is on the device; `onReady` hears of
+ * each one as it is.
+ */
+export type EnsureGames = (
+  versionGroupIds: number[],
+  onReady?: (versionGroupId: number) => void,
+) => Promise<void>;
+
+/*
  * Gets a snapshot from elsewhere (a backup file, the account's backup)
  * ready to go in on this device: the games its Plays and Plans need on the
- * device (`ensureGame`, which may take a newer release first), then its
+ * device (`ensureGames`, which may take a newer release first), then its
  * rows brought up to this device's ID changes, with those games' rows at
  * hand for the columns a link carries. The caller checks the count still
  * holds when it writes the rows.
@@ -316,7 +325,7 @@ export const bringSnapshotUpToDate = async (
 export const prepareSnapshot = async (
   db: LocalDb,
   snapshot: VersionedSnapshot,
-  ensureGame: (versionGroupId: number) => Promise<void>,
+  ensureGames: EnsureGames,
   /* Told which games a round still needs, before it gets them. */
   onNeeded?: (versionGroupIds: number[]) => void,
 ): Promise<VersionedSnapshot> => {
@@ -339,10 +348,9 @@ export const prepareSnapshot = async (
 
     onNeeded?.(needed);
 
-    for (const versionGroupId of needed) {
-      await ensureGame(versionGroupId);
-      ensured.add(versionGroupId);
-    }
+    if (needed.length) await ensureGames(needed);
+
+    for (const versionGroupId of needed) ensured.add(versionGroupId);
 
     if ((await countAppliedIdChanges(db)) !== applied.length) continue;
     if (needed.length && current !== snapshot) continue;

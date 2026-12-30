@@ -1,4 +1,7 @@
-import { prepareSnapshot } from "@/platform/local-db/device-id-changes";
+import {
+  prepareSnapshot,
+  type EnsureGames,
+} from "@/platform/local-db/device-id-changes";
 import type { VersionedSnapshot } from "@/platform/local-db/id-changes";
 import { localUserId } from "@/platform/local-db/device-schema";
 import { runQuery, type LocalDb } from "@/platform/local-db/local-db";
@@ -211,7 +214,7 @@ export const takeAccountBackup = async (
     account,
     accountId,
     backupId,
-    ensureGame,
+    ensureGames,
     newestId = backupId,
     onProgress,
     readSeq,
@@ -220,7 +223,7 @@ export const takeAccountBackup = async (
     account: AccountBackups;
     accountId: string;
     backupId: string | null;
-    ensureGame: (versionGroupId: number) => Promise<void>;
+    ensureGames: EnsureGames;
     newestId?: string | null;
     onProgress?: (progress: AccountProgress) => void;
     readSeq?: number | null;
@@ -251,11 +254,13 @@ export const takeAccountBackup = async (
   const gamesDone = new Set<number>();
   const reportGames = () =>
     onProgress?.({ done: gamesDone.size, step: "games", total: games.size });
-  const ensureCounted = async (versionGroupId: number) => {
-    games.add(versionGroupId);
-    await ensureGame(versionGroupId);
-    gamesDone.add(versionGroupId);
-    reportGames();
+  const ensureCounted = (versionGroupIds: number[]) => {
+    for (const id of versionGroupIds) games.add(id);
+
+    return ensureGames(versionGroupIds, (id) => {
+      gamesDone.add(id);
+      reportGames();
+    });
   };
 
   const taken = await account.read(backupId);
@@ -270,9 +275,7 @@ export const takeAccountBackup = async (
     },
   );
 
-  for (const versionGroupId of readNeededVersionGroups(backup.tables)) {
-    await ensureCounted(versionGroupId);
-  }
+  await ensureCounted(readNeededVersionGroups(backup.tables));
 
   onProgress?.({ step: "applying" });
   await applyUserSnapshot(db, asBackedUp(backup), seq, async (tx) => {
@@ -312,14 +315,14 @@ export const backUpDevice = async (
   {
     account,
     accountId,
-    ensureGame,
+    ensureGames,
     keep = false,
     onProgress,
     uploads,
   }: {
     account: AccountBackups;
     accountId: string;
-    ensureGame: (versionGroupId: number) => Promise<void>;
+    ensureGames: EnsureGames;
     /* "Keep this device's": it goes up over a newer backup from elsewhere. */
     keep?: boolean;
     onProgress?: (progress: AccountProgress) => void;
@@ -379,7 +382,7 @@ export const backUpDevice = async (
     account,
     accountId,
     backupId: newest.id,
-    ensureGame,
+    ensureGames,
     onProgress,
     readSeq: seq,
   });

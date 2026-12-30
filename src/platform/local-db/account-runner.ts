@@ -25,7 +25,7 @@ import {
   type UploadNotes,
 } from "@/platform/local-db/device-account";
 import { GameDataNeedsReloadError } from "@/platform/local-db/game-data";
-import { ensureVersionGroupData } from "@/platform/local-db/game-downloads";
+import { ensureVersionGroupsData } from "@/platform/local-db/game-downloads";
 import { IdChangeError } from "@/platform/local-db/id-changes";
 import { LocalDbError, runQuery } from "@/platform/local-db/local-db";
 import {
@@ -484,7 +484,7 @@ const run = async ({
         account,
         accountId: userId,
         backupId: newest?.id ?? null,
-        ensureGame: ensureVersionGroupData,
+        ensureGames: ensureVersionGroupsData,
         onProgress: setOpenProgress,
       });
       announce();
@@ -496,7 +496,7 @@ const run = async ({
     const outcome = await backUpDevice(db, {
       account,
       accountId: userId,
-      ensureGame: ensureVersionGroupData,
+      ensureGames: ensureVersionGroupsData,
       keep,
       uploads: uploadNotes,
     });
@@ -674,7 +674,7 @@ export const takeBackupFromAccount = async (backupId: string) => {
       account,
       accountId: userId,
       backupId,
-      ensureGame: ensureVersionGroupData,
+      ensureGames: ensureVersionGroupsData,
       newestId: newest?.id ?? backupId,
       replaced: newest !== null && newest.id !== backupId,
     });
@@ -704,7 +704,7 @@ export const bringOwnDataBackIfLeft = async () => {
 
   const { db } = await openLocalDb();
   const back = await bringOwnDataBack(db, ownDataStore, {
-    ensureGame: ensureVersionGroupData,
+    ensureGames: ensureVersionGroupsData,
     waitForWrites,
   }).catch(() => false);
 
@@ -759,7 +759,7 @@ const leave = async (userId: string, signOut: () => Promise<void>) => {
   await signOut();
   /* If it can't come back now, it does the next time the app opens. */
   await bringOwnDataBack(db, ownDataStore, {
-    ensureGame: ensureVersionGroupData,
+    ensureGames: ensureVersionGroupsData,
     waitForWrites,
   }).catch(() => false);
   /* Every screen reads again: the account's Plays are gone from this device. */
