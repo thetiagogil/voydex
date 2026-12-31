@@ -2,7 +2,10 @@ import {
   findRegionMap,
   regionMaps,
 } from "@/modules/reference/features/maps/data/region-maps";
-import { getDrawnMapPlace } from "@/modules/reference/features/maps/data/region-map-drawing";
+import {
+  getDrawnMapPlace,
+  getDrawnMapSlugs,
+} from "@/modules/reference/features/maps/data/region-map-drawing";
 import type { RegionMap } from "@/modules/reference/features/maps/types";
 
 import type { StoryMilestone, StoryPlace, StoryScope } from "../types";
@@ -20,13 +23,21 @@ const offMapTypeSlugs = new Set(["decision", "legendary"]);
 /* A place inside a drawn one (a tower in its town) with something to open. */
 export type StoryMapInnerPlace = {
   entry: StoryMapPlaceEntry | null;
+  /*
+   * What it opens when it has no visit and no Pokémon to show: the first big
+   * moment that happens there (the S.S. Anne's captain).
+   */
+  milestone: StoryMilestone | null;
   place: StoryPlace;
 };
 
 export type StoryMapPlace = {
   /* The visit the map opens: the next one still ahead, else the last. */
   entry: StoryMapPlaceEntry | null;
-  /* The places inside it with a visit or Pokémon of their own, in story order. */
+  /*
+   * The places inside it with a visit, Pokémon or a big moment of their own,
+   * in story order. Not a Gym, whose badge already stands on its town.
+   */
   inner: StoryMapInnerPlace[];
   /* The big moments that happen there or inside it, in story order. */
   milestones: StoryMilestone[];
@@ -41,10 +52,15 @@ export type StoryMap = {
   /* Where you are: your next objective's place, else the last one recorded. */
   hereSlug: string | null;
   map: RegionMap;
+  /* Each location's own slug, by location id. */
+  placeSlugs: ReadonlyMap<number, string>;
   /* Every place of the story the map draws, in story order. */
   places: StoryMapPlace[];
-  /* The drawn place each location is found at, by location id. */
-  slugByPlaceId: ReadonlyMap<number, string>;
+  /*
+   * The drawn places each location is entered from, by location id: one, or
+   * both routes an Underground Path joins. The first is where it is drawn.
+   */
+  slugsByPlaceId: ReadonlyMap<number, readonly string[]>;
   /* Every time the route comes to each place, in story order, by location id. */
   visitsByPlaceId: ReadonlyMap<number, StoryMapPlaceEntry[]>;
 };
@@ -87,11 +103,19 @@ export const getStoryPlaceVisits = (
 /*
  * What a place opened from the map leads to: the places entered through
  * it (a town's tower, its Safari Zone), or for one of those the drawn place
- * it is entered through. Nothing when the map does not have the place.
+ * it is entered through: the one you came from (`fromId`) where it has two
+ * ways in, else the first. Nothing when the map does not have the place.
  */
-export const getStoryMapAccess = (storyMap: StoryMap, placeId: number) => {
-  const slug = storyMap.slugByPlaceId.get(placeId);
-  const holder = storyMap.places.find((place) => place.slug === slug);
+export const getStoryMapAccess = (
+  storyMap: StoryMap,
+  placeId: number,
+  fromId: number | null = null,
+) => {
+  const holders = (storyMap.slugsByPlaceId.get(placeId) ?? []).flatMap(
+    (slug) => storyMap.places.find((place) => place.slug === slug) ?? [],
+  );
+  const holder =
+    holders.find((place) => place.place.id === fromId) ?? holders[0];
 
   if (!holder) {
     return null;
@@ -157,7 +181,7 @@ export const buildStoryMap = (
   }
 
   const drawn = new Map<string, StoryMapPlace>();
-  const slugByPlaceId = new Map<number, string>();
+  const slugsByPlaceId = new Map<number, string[]>();
   const entriesByPlaceId = new Map<number, StoryMapPlaceEntry[]>();
 
   for (const entry of entries) {
@@ -169,6 +193,18 @@ export const buildStoryMap = (
 
   const hasPokemon = (groups: StoryPlacePokemonGroup[] | undefined) =>
     Boolean(groups?.length);
+
+  /* The big moment a place is opened for; none at a Gym. */
+  const findOwnMilestone = (placeId: number) => {
+    const own = milestones.filter(
+      (milestone) => milestone.place?.id === placeId,
+    );
+
+    return own.some((milestone) => milestone.badge)
+      ? null
+      : (own.find((milestone) => !offMapTypeSlugs.has(milestone.typeSlug)) ??
+          null);
+  };
 
   /* Drawn places first, so a place inside one always finds its holder. */
   const ordered = [...places.values()].sort((a, b) => {
@@ -190,9 +226,9 @@ export const buildStoryMap = (
     const placeEntries = entriesByPlaceId.get(place.id) ?? [];
     const walked = placeEntries.some((entry) => entry.reached);
     const entry = pickEntry(placeEntries);
-    const holder = drawn.get(found.slug);
+    const holderSlugs = getDrawnMapSlugs(map, slug);
 
-    slugByPlaceId.set(place.id, found.slug);
+    slugsByPlaceId.set(place.id, holderSlugs);
 
     if (found.slug === slug) {
       drawn.set(slug, {
@@ -203,18 +239,32 @@ export const buildStoryMap = (
         slug,
         walked,
       });
-    } else if (holder) {
+      continue;
+    }
+
+    const opensAsPlace = Boolean(
+      entry || hasPokemon(scope.placePokemon.get(place.id)),
+    );
+    const milestone = opensAsPlace ? null : findOwnMilestone(place.id);
+
+    for (const holderSlug of holderSlugs) {
+      const holder = drawn.get(holderSlug);
+
+      if (!holder) {
+        continue;
+      }
+
       holder.walked ||= walked;
 
-      if (entry || hasPokemon(scope.placePokemon.get(place.id))) {
-        holder.inner.push({ entry, place });
+      if (opensAsPlace || milestone) {
+        holder.inner.push({ entry, milestone, place });
       }
     }
   }
 
   for (const milestone of milestones) {
     const holder = milestone.place
-      ? drawn.get(slugByPlaceId.get(milestone.place.id) ?? "")
+      ? drawn.get(slugsByPlaceId.get(milestone.place.id)?.[0] ?? "")
       : null;
 
     if (!holder) {
@@ -242,12 +292,15 @@ export const buildStoryMap = (
   const rank = new Map(order.map((id, index) => [id, index]));
 
   return {
-    hereSlug: herePlace ? (slugByPlaceId.get(herePlace.id) ?? null) : null,
+    hereSlug: herePlace
+      ? (slugsByPlaceId.get(herePlace.id)?.[0] ?? null)
+      : null,
     map,
+    placeSlugs,
     places: [...drawn.values()].sort(
       (a, b) => (rank.get(a.place.id) ?? 0) - (rank.get(b.place.id) ?? 0),
     ),
-    slugByPlaceId,
+    slugsByPlaceId,
     visitsByPlaceId: entriesByPlaceId,
   };
 };

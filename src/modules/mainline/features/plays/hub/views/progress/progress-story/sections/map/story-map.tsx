@@ -76,24 +76,26 @@ export const StoryMap = ({
   storyMap: StoryMapModel;
 }) => {
   const nextMilestoneId = scope.nextMilestone?.id ?? null;
-  /* The drawn place a milestone happens at, one with no mark of its own too. */
+  /* The place a milestone happens at, one with no mark of its own too. */
   const findSlug = (milestoneId: number | null) => {
     const place = scope.sections
       .flatMap((section) => section.milestones)
       .find((milestone) => milestone.id === milestoneId)?.place;
 
-    return (place && storyMap.slugByPlaceId.get(place.id)) ?? null;
+    return (place && storyMap.placeSlugs.get(place.id)) ?? null;
   };
   const selectedSlug =
     (selectedPlaceId === null
       ? findSlug(selectedMilestoneId)
-      : storyMap.slugByPlaceId.get(selectedPlaceId)) ?? null;
+      : storyMap.placeSlugs.get(selectedPlaceId)) ?? null;
 
   /* The next badge waits on its town, so the map says where you are going. */
   const nextBadge = scope.sections
     .flatMap((section) => section.milestones)
     .find((milestone) => milestone.badge && !milestone.isCompleted);
-  const nextBadgeSlug = findSlug(nextBadge?.id ?? null);
+  const nextBadgeSlug = nextBadge?.place
+    ? storyMap.slugsByPlaceId.get(nextBadge.place.id)?.[0]
+    : null;
 
   const places: RegionMapPlaceView[] = storyMap.places.map((drawn) => {
     return {

@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 
 import { landedMs } from "@/shared/utils/landing";
 
+import type { StoryMap } from "../data/story-map-model";
+
 /*
  * Story's list and the map beside it light each other (#702): a row pointed
  * at names its place, drawn on the map as the open one, and a place under
@@ -17,13 +19,13 @@ import { landedMs } from "@/shared/utils/landing";
 export const useStoryMapPointing = ({
   active,
   isStepOpen,
-  slugByPlaceId,
+  storyMap,
 }: {
   active: boolean;
   /* A step stands in the list's place: no row is under the pointer. */
   isStepOpen: boolean;
-  /* The drawn place of each of the route's places. */
-  slugByPlaceId: ReadonlyMap<number, string> | null;
+  /* Where each of the route's places is on the map. */
+  storyMap: Pick<StoryMap, "placeSlugs" | "slugsByPlaceId"> | null;
 }) => {
   const [listSlug, setListSlug] = useState<string | null>(null);
   const [mapSlug, setMapSlug] = useState<string | null>(null);
@@ -39,7 +41,7 @@ export const useStoryMapPointing = ({
     return () => window.clearTimeout(timer);
   }, [landedKey]);
 
-  if (!active || !slugByPlaceId) {
+  if (!active || !storyMap) {
     return null;
   }
 
@@ -53,10 +55,10 @@ export const useStoryMapPointing = ({
       isLit: (placeId: number | null) =>
         mapSlug !== null &&
         placeId !== null &&
-        slugByPlaceId.get(placeId) === mapSlug,
+        Boolean(storyMap.slugsByPlaceId.get(placeId)?.includes(mapSlug)),
       onPoint: (placeId: number | null) =>
         setListSlug(
-          placeId === null ? null : (slugByPlaceId.get(placeId) ?? null),
+          placeId === null ? null : (storyMap.placeSlugs.get(placeId) ?? null),
         ),
     },
     /* For the map: the place to draw as pointed at, and what it says back. */

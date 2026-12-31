@@ -167,7 +167,7 @@ export function assertLocationRows(context, tableRows) {
     {
       count: EXPECTED_LOCATION_ROWS,
       sha256:
-        "1c846d5c3252a96b72e705ff1f73fc7b80f801e2f21f572b9a690fa3a14f1c01",
+        "732dfbdba45f924f6033c20fdd256dfba11d1f1a1cf90cf266e6b1ce074138b7",
     },
   );
   for (const { row, filePath } of locations) {

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
+import { splitPlaceName } from "@/modules/reference/features/maps/utils/place-name";
 import { MilestoneMarker } from "@/modules/mainline/features/plays/shared/components/milestone-marker";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { IconDisc } from "@/shared/components/labels/icon-disc";
@@ -178,8 +179,9 @@ export const StoryDetail = ({
         milestone.handoverFormIds,
       )
     : [];
-  const name =
-    milestone?.name ?? (target.kind === "place" ? target.place.name : "");
+  const placeName =
+    target.kind === "place" ? splitPlaceName(target.place.name) : null;
+  const name = milestone?.name ?? placeName?.name ?? "";
 
   const showBattle = (battle: StoryMatchupBattle) => {
     if (layout === "sheet") {
@@ -252,9 +254,11 @@ export const StoryDetail = ({
     </div>
   ) : null;
   /* The place this one is entered through, when it was opened from there. */
-  const within = target.kind === "place" ? (access?.within ?? null) : null;
-  const whereabouts = within ? (
-    <span className="text-ink-3 copy-meta">In {within.name}</span>
+  const within = access?.within ?? null;
+  /* Where it is: the routes it joins, else the place it is inside. */
+  const whereName = placeName?.routes ?? within?.name;
+  const whereabouts = whereName ? (
+    <span className="text-ink-3 copy-meta">In {whereName}</span>
   ) : null;
   const marker = within ? (
     <StoryAccessBack

@@ -12,6 +12,7 @@ import {
   type PokemonDetailWhereToFindRow,
   type PokemonDetailWhereToFindWay,
 } from "@/modules/mainline/features/codex/pokemon/detail/sections/availability/pokemon-detail-availability-display";
+import { splitPlaceName } from "@/modules/reference/features/maps/utils/place-name";
 import {
   type PokemonDetailWhereMapPokemon,
   PokemonDetailWhereMapSheet,
@@ -270,6 +271,7 @@ const WideWhereToFindRow = ({
           <ul className="grid gap-x-8 gap-y-3 lg:grid-cols-2">
             {shown.map((place, index) => {
               const { className, ...placeProps } = getPlaceProps(index);
+              const { name, routes } = splitPlaceName(place.label);
 
               return (
                 <li
@@ -277,7 +279,10 @@ const WideWhereToFindRow = ({
                   {...placeProps}
                   className={cn("text-13 min-w-0 leading-snug", className)}
                 >
-                  <span className="block font-bold">{place.label}</span>
+                  <span className="block font-bold">{name}</span>
+                  {routes ? (
+                    <span className="text-ink-3 block">In {routes}</span>
+                  ) : null}
                   <PlaceWays ways={place.ways} />
                 </li>
               );

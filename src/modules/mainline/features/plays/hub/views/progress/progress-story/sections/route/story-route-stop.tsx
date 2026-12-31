@@ -7,6 +7,7 @@ import type {
 
 import { tourTarget } from "@/config/tour";
 import type { PlayMilestoneState } from "@/modules/mainline/features/plays/shared/data/play-milestones";
+import { splitPlaceName } from "@/modules/reference/features/maps/utils/place-name";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import type { AppIconComponent } from "@/shared/domain/icons/app-icons";
 import { cn } from "@/shared/utils/cn";
@@ -298,6 +299,7 @@ export const StoryRoutePlace = ({
   tradeCount: number;
 }) => {
   const later = comesLater && !lit && !landed;
+  const place = splitPlaceName(name);
 
   return (
     <button
@@ -352,7 +354,13 @@ export const StoryRoutePlace = ({
                 : "text-ink-2 group-hover:text-ink group-data-lit:text-ink",
           )}
         >
-          {name}
+          {place.name}
+          {place.routes ? (
+            <span className="text-ink-3 copy-meta block truncate">
+              <span className="sr-only">, </span>
+              {place.routes}
+            </span>
+          ) : null}
           {reached ? <span className="sr-only">, passed</span> : null}
         </span>
         {battleCount || giftCount || tradeCount ? (

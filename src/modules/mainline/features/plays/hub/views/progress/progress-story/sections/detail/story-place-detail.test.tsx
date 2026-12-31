@@ -28,6 +28,7 @@ describe("StoryPlaceDetail", () => {
       places: [
         { id: 5, name: "Old Tower", pokemon: 3 },
         { id: 7, name: "Harbour Ship", pokemon: 0 },
+        { id: 8, isMilestone: true, name: "Captain's Ship", pokemon: 0 },
       ],
       within: null,
     });
@@ -37,6 +38,7 @@ describe("StoryPlaceDetail", () => {
     expect(html).toContain("Old Tower");
     expect(html).toContain("3 Pokémon");
     expect(html).toContain("No wild Pokémon");
+    expect(html).toContain("Milestone");
     expect(html).not.toContain(storyAccessBackId);
   });
 
