@@ -10,8 +10,13 @@ import type {
 import { getPokemonDetailAbilitySlots } from "./pokemon-detail-abilities-model";
 
 const ability = (id: number, name: string) => ({ id, name }) as Ability;
-const versionGroup = (id: number, sortOrder: number) =>
-  ({ id, sort_order: sortOrder }) as VersionGroup;
+const versionGroup = (id: number, generationId: number, sortOrder: number) =>
+  ({
+    generation_id: generationId,
+    id,
+    parent_version_group_id: null,
+    sort_order: sortOrder,
+  }) as VersionGroup;
 const effect = (abilityId: number, from: number, summary: string) =>
   ({
     ability_id: abilityId,
@@ -19,9 +24,12 @@ const effect = (abilityId: number, from: number, summary: string) =>
     version_group_start_id: from,
   }) as AbilityAttribute;
 
-/* Diamond and Pearl, then Black and White; ids out of release order. */
-const dp = versionGroup(40, 8);
-const bw = versionGroup(30, 11);
+/*
+ * Diamond and Pearl, then Black and White: each the first of its generation,
+ * with ids out of release order.
+ */
+const dp = versionGroup(40, 4, 1);
+const bw = versionGroup(30, 5, 1);
 const versionGroups = [dp, bw];
 
 const overgrow = ability(65, "Overgrow");
@@ -70,7 +78,7 @@ describe("getPokemonDetailAbilitySlots", () => {
   });
 
   it("has no effect for a game before the ability's first", () => {
-    expect(slots(versionGroup(1, 1))).toEqual([
+    expect(slots(versionGroup(1, 1, 1))).toEqual([
       ["1", "Overgrow", null],
       ["H", "Chlorophyll", null],
     ]);
