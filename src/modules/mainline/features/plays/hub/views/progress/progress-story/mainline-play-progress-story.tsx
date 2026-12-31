@@ -769,7 +769,7 @@ export const MainlinePlayProgressStory = ({
         besideMap
           ? (milestone) => (
               <StoryMilestoneActions
-                inHead
+                onRow
                 milestone={milestone}
                 onAction={(choice) => openEditor(milestone, choice)}
                 saving={

@@ -4,7 +4,10 @@ import { describe, expect, it } from "vitest";
 import type { StoryMilestone } from "../../types";
 import { StoryMilestoneActions } from "./story-milestone-actions";
 
-const render = (overrides: Partial<StoryMilestone> = {}) =>
+const render = (
+  overrides: Partial<StoryMilestone> = {},
+  props: { inHead?: boolean; onRow?: boolean } = {},
+) =>
   renderToStaticMarkup(
     <StoryMilestoneActions
       inHead
@@ -20,6 +23,7 @@ const render = (overrides: Partial<StoryMilestone> = {}) =>
         } as StoryMilestone
       }
       onAction={() => {}}
+      {...props}
     />,
   );
 
@@ -29,6 +33,18 @@ describe("StoryMilestoneActions", () => {
 
     expect(markup).toContain('data-variant="default"');
     expect(markup).not.toContain('data-variant="secondary"');
+    expect(markup).not.toContain("More ways to record");
+  });
+
+  it("is only the round check on its row, the other ways left to the opened step", () => {
+    const markup = render(
+      { snapshotPolicySlug: "optional" } as Partial<StoryMilestone>,
+      { inHead: false, onRow: true },
+    );
+
+    expect(markup.match(/<button/g)).toHaveLength(1);
+    expect(markup).toContain('data-size="icon"');
+    expect(markup).toContain('aria-label="Record Soul Badge"');
     expect(markup).not.toContain("More ways to record");
   });
 
