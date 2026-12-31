@@ -29,6 +29,7 @@ import { cn } from "@/shared/utils/cn";
 import {
   getCoastPath,
   getDrawnMapPlace,
+  getDrawnMapSlugs,
   getMapAreaIndex,
   getMapPlaceAnchor,
   getMapReadingWidth,
@@ -390,7 +391,10 @@ export const RegionMap = ({
    * while its page is the one shown, and never turns the page.
    */
   pointedSlug?: string | null;
-  /* The open place. Its page is brought when it changes. */
+  /*
+   * The open place. Its page is brought when it changes. One inside another
+   * is drawn as the place it is entered from, or as both of them.
+   */
   selectedSlug: string | null;
   /* A place to bring into view when it changes: one picked in a list. */
   shownSlug?: string | null;
@@ -433,6 +437,10 @@ export const RegionMap = ({
     pointedSlug && getDrawnMapPlace(map, pointedSlug)
       ? pointedSlug
       : chosenSlug;
+  /* What is drawn as open: the place itself, or each one it is entered from. */
+  const picked = new Set(
+    selectedSlug ? getDrawnMapSlugs(map, selectedSlug) : [],
+  );
   const landId = useId();
   const roads = useMemo(() => getMapRoads(map), [map]);
   const tapRoom = useMemo(() => getRoadTapRoom(map), [map]);
@@ -474,7 +482,8 @@ export const RegionMap = ({
     return place?.kind === "spot" && !place.doors;
   };
   /* A cave with two mouths and no road between them (Diglett's Cave) shows how they join while it is open. */
-  const openCave = selectedSlug ? map.places[selectedSlug] : null;
+  const [pickedSlug] = picked;
+  const openCave = pickedSlug ? map.places[pickedSlug] : null;
   const underground =
     openCave?.kind === "spot" && !openCave.roads && openCave.doors
       ? openCave.doors.map((door) => [openCave.at, door] as const)
@@ -880,7 +889,7 @@ export const RegionMap = ({
                 return (
                   <path
                     key={to.join("/")}
-                    data-map-underground={selectedSlug}
+                    data-map-underground={pickedSlug}
                     d={`M${a.join(" ")}L${b.join(" ")}`}
                     className="stroke-action/45 fill-none"
                     strokeWidth={3}
@@ -1004,7 +1013,7 @@ export const RegionMap = ({
             </g>
             {/* Under the pointer: the road comes forward a little. */}
             {roads.map((road) =>
-              road.slug === hoveredSlug && road.slug !== selectedSlug ? (
+              road.slug === hoveredSlug && !picked.has(road.slug) ? (
                 <path
                   key={`${road.slug}/${road.path}`}
                   d={road.path}
@@ -1053,47 +1062,51 @@ export const RegionMap = ({
             {charted
               ? (() => {
                   const open = roads.filter(
-                    (road) => road.slug === selectedSlug && !isWayTo(road.slug),
+                    (road) => picked.has(road.slug) && !isWayTo(road.slug),
                   );
 
-                  return open.length ? (
-                    <g data-picked={selectedSlug}>
-                      {open.map((road) =>
-                        road.dots ? (
-                          <path
-                            key={road.path}
-                            d={road.dotsPath ?? road.path}
-                            className="stroke-action fill-none"
-                            strokeWidth={roadWidth}
-                            strokeLinecap="round"
-                            strokeDasharray={
-                              road.dotsPath ? undefined : tunnelDash
-                            }
-                          />
-                        ) : (
-                          <g key={road.path}>
-                            <path
-                              d={road.path}
-                              className="stroke-action fill-none"
-                              strokeWidth={roadWidth}
-                            />
-                            {road.openEnds.map(([x, y]) => (
-                              <circle
-                                key={`${x}/${y}`}
-                                className="fill-action"
-                                cx={x}
-                                cy={y}
-                                r={roadWidth / 2}
+                  return [...new Set(open.map((road) => road.slug))].map(
+                    (slug) => (
+                      <g key={slug} data-picked={slug}>
+                        {open
+                          .filter((road) => road.slug === slug)
+                          .map((road) =>
+                            road.dots ? (
+                              <path
+                                key={road.path}
+                                d={road.dotsPath ?? road.path}
+                                className="stroke-action fill-none"
+                                strokeWidth={roadWidth}
+                                strokeLinecap="round"
+                                strokeDasharray={
+                                  road.dotsPath ? undefined : tunnelDash
+                                }
                               />
-                            ))}
-                          </g>
-                        ),
-                      )}
-                    </g>
-                  ) : null;
+                            ) : (
+                              <g key={road.path}>
+                                <path
+                                  d={road.path}
+                                  className="stroke-action fill-none"
+                                  strokeWidth={roadWidth}
+                                />
+                                {road.openEnds.map(([x, y]) => (
+                                  <circle
+                                    key={`${x}/${y}`}
+                                    className="fill-action"
+                                    cx={x}
+                                    cy={y}
+                                    r={roadWidth / 2}
+                                  />
+                                ))}
+                              </g>
+                            ),
+                          )}
+                      </g>
+                    ),
+                  );
                 })()
               : roads.map((road) =>
-                  road.slug === selectedSlug && !isWayTo(road.slug) ? (
+                  picked.has(road.slug) && !isWayTo(road.slug) ? (
                     <g
                       key={`${road.slug}/${road.path}`}
                       data-picked={road.slug}
@@ -1131,7 +1144,7 @@ export const RegionMap = ({
               return null;
             }
 
-            const selected = view.slug === selectedSlug;
+            const selected = picked.has(view.slug);
             const isLit = Boolean(lit?.has(view.slug));
             /* Under the pointer or the keyboard with no tip to name it: its own name shows. */
             const pointed = view.slug === hoveredSlug && !view.tip;
@@ -1596,7 +1609,7 @@ export const RegionMap = ({
                 node={here.node}
                 /* A block and a road show it themselves. */
                 selected={
-                  hereAt.slug === selectedSlug &&
+                  picked.has(hereAt.slug) &&
                   (hereAt.place.kind === "spot" ||
                     (hereAt.place.kind === "town" && !charted))
                 }

@@ -34,7 +34,9 @@ export type MapGround = {
  * road of its own when one leads only to it. A `route` is a road you walk,
  * and `at` is where its mark stands when something happens on it (Bill's
  * cottage on Route 25). A `tunnel` runs under the ground and is drawn as
- * dots. A place `inside` another (a gym, a tower) shares its pill. Each
+ * dots. A place `inside` another (a gym, a tower) shares its pill, and one
+ * with a way in from a second place (the Underground Path between two
+ * routes) names that one in `alsoInside`. Each
  * drawn place carries its `name`, the same as its location's, so the map
  * can be shown where no game's places are loaded (the Codex). A route or a
  * spot with `dots` has its roads drawn as dots too: a way over the water,
@@ -111,7 +113,7 @@ export type RegionMapPlace =
       tagSide?: never;
       tapAt?: never;
     }
-  | { inside: string; kind: "inside" };
+  | { alsoInside?: string; inside: string; kind: "inside" };
 
 /* A place that takes room on the drawing: every kind but `inside`. */
 export type RegionMapDrawnPlace = Exclude<RegionMapPlace, { kind: "inside" }>;

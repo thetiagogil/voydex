@@ -5,9 +5,11 @@ import { useState } from "react";
 import { TextLink } from "@/shared/components/actions/text-link";
 import { OverlaySheet } from "@/shared/components/overlays/overlay-sheet";
 import { SheetSection } from "@/shared/components/overlays/sheet-section";
+import { splitPlaceName } from "@/modules/reference/features/maps/utils/place-name";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { IconDisc } from "@/shared/components/labels/icon-disc";
 import { StatusBadge } from "@/shared/components/labels/status-badge";
+import { FactRow } from "@/shared/components/surfaces/fact-row";
 import { StepNumber } from "@/shared/components/labels/step-number";
 import { Button } from "@/shared/components/ui/button";
 import { cn } from "@/shared/utils/cn";
@@ -27,12 +29,18 @@ import {
 
 /*
  * Where a place opened from the map leads (#690): the places entered
- * through it, each with how many Pokémon are found there, or for one of
- * those the place it is entered through, which its head says and goes
- * back to (`StoryAccessBack`).
+ * through it, each with how many Pokémon are found there or the milestone it
+ * is opened for (the S.S. Anne), or for one of those the place it is entered
+ * through, which its head says and goes back to (`StoryAccessBack`).
  */
 export type StoryPlaceAccess = {
-  places: { id: number; name: string; pokemon: number }[];
+  places: {
+    id: number;
+    /* It opens the milestone that happens there. */
+    isMilestone?: boolean;
+    name: string;
+    pokemon: number;
+  }[];
   within: { id: number; name: string } | null;
 };
 
@@ -151,33 +159,43 @@ export const StoryPlaceDetail = ({
       {access?.places.length ? (
         <SheetSection heading={compact ? "label" : "title"} title="Access to">
           <ul className="grid gap-3">
-            {access.places.map((item) => (
-              <li key={item.id}>
-                <button
-                  id={getStoryAccessRowId(item.id)}
-                  type="button"
-                  onClick={() => onAccessSelect?.(item.id)}
-                  className="focus-ring tile-link flex w-full items-center gap-3 text-left"
-                >
-                  <IconDisc>
-                    <AppIcon icon={appIcons.product.location} />
-                  </IconDisc>
-                  <span className="grid min-w-0 flex-1">
-                    <b className="text-ink copy-strong truncate">{item.name}</b>
-                    <span className="text-ink-3 copy-meta truncate">
-                      {item.pokemon
-                        ? `${item.pokemon} Pokémon`
-                        : "No wild Pokémon"}
+            {access.places.map((item) => {
+              const { name, routes } = splitPlaceName(item.name);
+
+              return (
+                <li key={item.id}>
+                  <button
+                    id={getStoryAccessRowId(item.id)}
+                    type="button"
+                    onClick={() => onAccessSelect?.(item.id)}
+                    className="focus-ring tile-link flex w-full items-center gap-3 text-left"
+                  >
+                    <IconDisc>
+                      <AppIcon icon={appIcons.product.location} />
+                    </IconDisc>
+                    <span className="grid min-w-0 flex-1">
+                      <b className="text-ink copy-strong truncate">{name}</b>
+                      <FactRow
+                        className="text-ink-3 copy-meta"
+                        facts={[
+                          routes,
+                          item.pokemon
+                            ? `${item.pokemon} Pokémon`
+                            : item.isMilestone
+                              ? "Milestone"
+                              : "No wild Pokémon",
+                        ]}
+                      />
                     </span>
-                  </span>
-                  <AppIcon
-                    icon={appIcons.actions.next}
-                    size="sm"
-                    className="text-ink-3 shrink-0"
-                  />
-                </button>
-              </li>
-            ))}
+                    <AppIcon
+                      icon={appIcons.actions.next}
+                      size="sm"
+                      className="text-ink-3 shrink-0"
+                    />
+                  </button>
+                </li>
+              );
+            })}
           </ul>
         </SheetSection>
       ) : null}

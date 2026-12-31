@@ -12,7 +12,7 @@ import {
 } from "@/modules/reference/features/maps/components/region-map";
 import { PokemonAvatar } from "@/modules/reference/features/pokemon/components/pokemon-avatar";
 import type { PokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
-import { getDrawnMapPlace } from "@/modules/reference/features/maps/data/region-map-drawing";
+import { getDrawnMapSlugs } from "@/modules/reference/features/maps/data/region-map-drawing";
 import { getRegionMapPlaceNames } from "@/modules/reference/features/maps/data/region-maps";
 import type { RegionMap as RegionMapData } from "@/modules/reference/features/maps/types";
 import {
@@ -50,9 +50,12 @@ type PokemonDetailWhereMapSheetProps = {
   pokemon: PokemonDetailWhereMapPokemon;
 };
 
-/* A place of the list with the place it is drawn as (a tower is its town). */
+/*
+ * A place of the list with the places it is drawn as: itself, a tower its
+ * town, an Underground Path both of its routes. Empty when it is not on the map.
+ */
 type WherePlace = {
-  drawnSlug: string | null;
+  drawnSlugs: string[];
   place: PokemonDetailWhereToFindPlace;
 };
 
@@ -85,13 +88,13 @@ const WherePlaceTip = ({
     {found.length ? (
       <TipBody>
         <TipRows>
-          {found.flatMap(({ drawnSlug, place }) =>
+          {found.flatMap(({ drawnSlugs, place }) =>
             place.finds.map((find) => (
               <TipRow
                 key={`${place.key}-${find.key}`}
                 detail={find.facts.join(", ")}
                 name={
-                  place.slug === drawnSlug
+                  drawnSlugs.includes(place.slug)
                     ? find.name
                     : `${find.name} in ${place.label}`
                 }
@@ -119,7 +122,9 @@ const WhereMap = ({
   map: RegionMapData;
   places: PokemonDetailWhereToFindPlace[];
 }) => {
+  /* A place picked on the map, or in the list its own slug. */
   const [pickedSlug, setPickedSlug] = useState<string | null>(null);
+  const pickedSlugs = pickedSlug ? getDrawnMapSlugs(map, pickedSlug) : [];
   /* Under the mouse in the list: shown on the map without being picked. */
   const [pointedSlug, setPointedSlug] = useState<string | null>(null);
   /* Picked in the list, so the map moves to it. */
@@ -127,16 +132,13 @@ const WhereMap = ({
   const wherePlaces = useMemo<WherePlace[]>(
     () =>
       places.map((place) => ({
-        drawnSlug: getDrawnMapPlace(map, place.slug)?.slug ?? null,
+        drawnSlugs: getDrawnMapSlugs(map, place.slug),
         place,
       })),
     [map, places],
   );
   const litSlugs = useMemo(
-    () =>
-      new Set(
-        wherePlaces.flatMap(({ drawnSlug }) => (drawnSlug ? [drawnSlug] : [])),
-      ),
+    () => new Set(wherePlaces.flatMap(({ drawnSlugs }) => drawnSlugs)),
     [wherePlaces],
   );
   const mapPlaces = useMemo<RegionMapPlaceView[]>(
@@ -145,7 +147,9 @@ const WhereMap = ({
         name,
         tip: (
           <WherePlaceTip
-            found={wherePlaces.filter(({ drawnSlug }) => drawnSlug === slug)}
+            found={wherePlaces.filter(({ drawnSlugs }) =>
+              drawnSlugs.includes(slug),
+            )}
             name={name}
           />
         ),
@@ -155,7 +159,8 @@ const WhereMap = ({
         /* What it is found in there, when that isn't the town itself. */
         tags: wherePlaces
           .filter(
-            ({ drawnSlug, place }) => drawnSlug === slug && place.slug !== slug,
+            ({ drawnSlugs, place }) =>
+              drawnSlugs.includes(slug) && place.slug !== slug,
           )
           .map(({ place }) => ({ key: place.key, label: place.label })),
         walked: false,
@@ -187,10 +192,10 @@ const WhereMap = ({
   }, [wherePlaces]);
 
   const pickOnMap = (slug: string) => {
-    const next = slug === pickedSlug ? null : slug;
+    const next = pickedSlugs.includes(slug) ? null : slug;
     const first = ways
       .flatMap((way) => way.places)
-      .find(({ drawnSlug }) => drawnSlug === next);
+      .find(({ drawnSlugs }) => next !== null && drawnSlugs.includes(next));
 
     setPickedSlug(next);
     setShownSlug(null);
@@ -226,36 +231,42 @@ const WhereMap = ({
           }
         >
           <ul className="flex flex-wrap gap-2">
-            {way.places.map(({ drawnSlug, find, place }) => (
-              <li key={`${place.key}-${find.key}`}>
-                {drawnSlug ? (
-                  <ChoiceChip
-                    id={getChipId(place, find)}
-                    pressed={drawnSlug === pickedSlug}
-                    onClick={() => {
-                      const next = drawnSlug === pickedSlug ? null : drawnSlug;
+            {way.places.map(({ drawnSlugs, find, place }) => {
+              const pressed = drawnSlugs.some((slug) =>
+                pickedSlugs.includes(slug),
+              );
 
-                      setPickedSlug(next);
-                      setShownSlug(next);
-                    }}
-                    onPointerEnter={(event) => {
-                      if (event.pointerType === "mouse") {
-                        setPointedSlug(drawnSlug);
-                      }
-                    }}
-                    onPointerLeave={() => setPointedSlug(null)}
-                  >
-                    {place.label}
-                    <FactRow className="opacity-70" facts={find.facts} />
-                  </ChoiceChip>
-                ) : (
-                  <Badge size="md">
-                    {place.label}
-                    <FactRow className="opacity-70" facts={find.facts} />
-                  </Badge>
-                )}
-              </li>
-            ))}
+              return (
+                <li key={`${place.key}-${find.key}`}>
+                  {drawnSlugs.length ? (
+                    <ChoiceChip
+                      id={getChipId(place, find)}
+                      pressed={pressed}
+                      onClick={() => {
+                        const next = pressed ? null : place.slug;
+
+                        setPickedSlug(next);
+                        setShownSlug(next);
+                      }}
+                      onPointerEnter={(event) => {
+                        if (event.pointerType === "mouse") {
+                          setPointedSlug(place.slug);
+                        }
+                      }}
+                      onPointerLeave={() => setPointedSlug(null)}
+                    >
+                      {place.label}
+                      <FactRow className="opacity-70" facts={find.facts} />
+                    </ChoiceChip>
+                  ) : (
+                    <Badge size="md">
+                      {place.label}
+                      <FactRow className="opacity-70" facts={find.facts} />
+                    </Badge>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </SheetSection>
       ))}

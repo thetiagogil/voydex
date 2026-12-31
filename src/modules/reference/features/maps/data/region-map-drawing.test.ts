@@ -7,6 +7,7 @@ import { kantoLetsGoMap } from "./kanto-map";
 import {
   getCoastPath,
   getDrawnMapPlace,
+  getDrawnMapSlugs,
   getJoinedPoint,
   getMapAreaIndex,
   getMapGroundReach,
@@ -605,6 +606,26 @@ describe("getDrawnMapPlace", () => {
   it("finds a drawn place at itself, and nothing for one off the map", () => {
     expect(getDrawnMapPlace(places, "town")?.slug).toBe("town");
     expect(getDrawnMapPlace(places, "elsewhere")).toBeNull();
+  });
+});
+
+/* Each Underground Path was entered from one of its two routes only. */
+describe("getDrawnMapSlugs", () => {
+  const places = map({
+    east: { at: [8, 5], kind: "spot", name: "East" },
+    gym: { inside: "west", kind: "inside" },
+    path: { alsoInside: "east", inside: "west", kind: "inside" },
+    west: { at: [2, 5], kind: "town", name: "West" },
+  });
+
+  it("finds a place with two ways in at both, the first it is drawn as", () => {
+    expect(getDrawnMapSlugs(places, "path")).toEqual(["west", "east"]);
+  });
+
+  it("finds any other place at the one it is drawn as", () => {
+    expect(getDrawnMapSlugs(places, "gym")).toEqual(["west"]);
+    expect(getDrawnMapSlugs(places, "west")).toEqual(["west"]);
+    expect(getDrawnMapSlugs(places, "elsewhere")).toEqual([]);
   });
 });
 

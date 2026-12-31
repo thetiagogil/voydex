@@ -134,6 +134,22 @@ describe("RegionMap", () => {
     expect(markup).not.toContain('data-map-tag="route-1"');
   });
 
+  it("marks both roads a place with two ways in is entered from", () => {
+    const markup = render({
+      map: {
+        ...map,
+        places: {
+          ...map.places,
+          path: { alsoInside: "route-2", inside: "route-1", kind: "inside" },
+        },
+      },
+      selectedSlug: "path",
+    });
+
+    expect(markup).toContain('data-picked="route-1"');
+    expect(markup).toContain('data-picked="route-2"');
+  });
+
   it("marks a name that stands over its road, to move it clear of the map's buttons", () => {
     const tag = (slug: string) =>
       render({ selectedSlug: slug }).match(
