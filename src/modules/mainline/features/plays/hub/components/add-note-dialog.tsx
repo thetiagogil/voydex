@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, useTransition, type ComponentProps } from "react";
+import { useId, useState, type ComponentProps } from "react";
 import { toast } from "sonner";
 
 import { tourTarget } from "@/config/tour";
@@ -48,10 +48,14 @@ export const AddNoteDialog = ({
   const setOpen = control ? control.onOpenChange : setOwnOpen;
   const [text, setText] = useState("");
   const [error, setError] = useState<string | null>(null);
-  const [isPending, startTransition] = useTransition();
+  /*
+   * Its own state, not a transition's: a transition also waits for History
+   * to be read again, and a note written meanwhile couldn't be saved.
+   */
+  const [isSaving, setIsSaving] = useState(false);
 
   const changeOpen = (nextOpen: boolean) => {
-    if (isPending) {
+    if (isSaving) {
       return;
     }
 
@@ -63,20 +67,21 @@ export const AddNoteDialog = ({
     }
   };
 
-  const save = () => {
-    startTransition(async () => {
-      const result = await addMainlinePlayNoteAction({ playId, text });
+  const save = async () => {
+    setIsSaving(true);
+    const result = await addMainlinePlayNoteAction({ playId, text });
 
-      if (result.status === "error") {
-        setError(result.message);
-        return;
-      }
+    setIsSaving(false);
 
-      setOpen(false);
-      setText("");
-      setError(null);
-      toast.success(result.message);
-    });
+    if (result.status === "error") {
+      setError(result.message);
+      return;
+    }
+
+    setOpen(false);
+    setText("");
+    setError(null);
+    toast.success(result.message);
   };
 
   return (
@@ -120,7 +125,7 @@ export const AddNoteDialog = ({
             <Button
               type="button"
               variant="secondary"
-              disabled={isPending}
+              disabled={isSaving}
               onClick={() => changeOpen(false)}
             >
               Cancel
@@ -129,7 +134,7 @@ export const AddNoteDialog = ({
               type="submit"
               form={`${fieldId}-form`}
               disabled={!text.trim()}
-              pending={isPending}
+              pending={isSaving}
             >
               Save note
             </Button>
@@ -140,7 +145,7 @@ export const AddNoteDialog = ({
           id={`${fieldId}-form`}
           onSubmit={(event) => {
             event.preventDefault();
-            save();
+            void save();
           }}
         >
           <Field data-invalid={error ? true : undefined}>
