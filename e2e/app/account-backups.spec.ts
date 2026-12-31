@@ -10,6 +10,7 @@ import { newTestEmail, newDevice, testPassword } from "../support/accounts";
 import { forTheAnswer, waitForAction } from "../support/actions";
 import { expectAccessible } from "../support/accessibility";
 import {
+  accountRequests,
   backUpNow,
   createAccount,
   logIn,
@@ -39,9 +40,6 @@ const rename = async (page: Page, name: string) => {
   await page.getByRole("button", { name: "Save" }).first().click();
   await saved;
 };
-
-/* The account's side of Supabase (data and files), not the app or login. */
-const accountRequests = /127\.0\.0\.1:54621\/(rest|storage)\//;
 
 const yourData = (page: Page) =>
   page.getByRole("region", { name: "Your data" });
