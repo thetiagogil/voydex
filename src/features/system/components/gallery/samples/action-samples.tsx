@@ -135,6 +135,19 @@ const ButtonSample = () => {
         <Button variant="inverse">Log in</Button>
       </Specimen>
       <Specimen
+        label="well"
+        note="A tool on the red top bar, so the current page stays the one white pill"
+        ground="bar"
+      >
+        <Button variant="well">
+          <AppIcon icon={appIcons.actions.search} inline="start" />
+          Search
+        </Button>
+        <Button variant="well" size="icon" aria-label="Search">
+          <AppIcon icon={appIcons.actions.search} />
+        </Button>
+      </Specimen>
+      <Specimen
         label="ghost"
         note="Bare words, only inside a field, a calendar, a menu or a card's corner"
       >
