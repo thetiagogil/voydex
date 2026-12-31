@@ -1,3 +1,4 @@
+import type { VersionGroupOrderRow } from "@/modules/reference/features/games/domain/version-groups";
 import { getPrebuiltDataPath } from "@/platform/prebuilt-data/prebuilt-data";
 import type { IdMove } from "@/platform/local-db/id-changes";
 import type { ReferenceRow } from "@/shared/types/database-helpers";
@@ -110,8 +111,8 @@ export type SharedTeamData = {
   natures: SharedTeamNature[];
   teraTypes: { id: number; name: string }[];
   types: { id: number; name: string; slug: string }[];
-  /* In release order: an ability's effect is read as of the team's game. */
-  versionGroups: { id: number; sort_order: number }[];
+  /* What orders them by release: an ability's effect is read as of the team's game. */
+  versionGroups: VersionGroupOrderRow[];
 };
 
 /* The tables a team link's ids come from. */

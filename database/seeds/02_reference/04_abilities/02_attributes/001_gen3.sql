@@ -15,7 +15,7 @@
 INSERT INTO reference.ability_attributes (ability_id, version_group_start_id, effect_summary)
 VALUES
   -- Stench
-  (1, 5, 'No battle effect. No overworld effect before Emerald.'),
+  (1, 5, 'No battle effect. As lead, lowers wild encounter rate.'),
   -- Drizzle
   (2, 5, 'Summons rain indefinitely when entering battle.'),
   -- Speed Boost

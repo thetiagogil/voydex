@@ -1,3 +1,4 @@
+import { resolveAbilityEffects } from "@/modules/reference/features/pokemon/data/ability-effects";
 import { byId } from "@/modules/reference/reference-data";
 import type {
   Ability,
@@ -40,53 +41,6 @@ const pokemonDetailAbilitySlotDefinitions = [
   },
 ] satisfies PokemonDetailAbilitySlotDefinition[];
 
-const getVersionGroupSortOrder = (
-  versionGroupId: number,
-  versionGroupById: Map<number, VersionGroup>,
-) => {
-  return versionGroupById.get(versionGroupId)?.sort_order ?? versionGroupId;
-};
-
-const getPokemonDetailAbilityEffectSummary = ({
-  ability,
-  abilityAttributes,
-  currentVersionGroup,
-  versionGroupById,
-}: {
-  ability: Ability;
-  abilityAttributes: AbilityAttribute[];
-  currentVersionGroup: VersionGroup | null;
-  versionGroupById: Map<number, VersionGroup>;
-}) => {
-  const currentVersionGroupSortOrder =
-    currentVersionGroup?.sort_order ?? Number.POSITIVE_INFINITY;
-
-  return (
-    abilityAttributes
-      .filter((attribute) => {
-        return (
-          attribute.ability_id === ability.id &&
-          getVersionGroupSortOrder(
-            attribute.version_group_start_id,
-            versionGroupById,
-          ) <= currentVersionGroupSortOrder
-        );
-      })
-      .sort((firstAttribute, secondAttribute) => {
-        return (
-          getVersionGroupSortOrder(
-            secondAttribute.version_group_start_id,
-            versionGroupById,
-          ) -
-          getVersionGroupSortOrder(
-            firstAttribute.version_group_start_id,
-            versionGroupById,
-          )
-        );
-      })[0]?.effect_summary ?? null
-  );
-};
-
 export const getPokemonDetailAbilitySlots = ({
   abilities,
   abilityAttributes,
@@ -105,7 +59,11 @@ export const getPokemonDetailAbilitySlots = ({
   }
 
   const abilityById = byId(abilities);
-  const versionGroupById = byId(versionGroups);
+  const effectByAbilityId = resolveAbilityEffects(
+    abilityAttributes,
+    currentVersionGroup?.id ?? null,
+    versionGroups,
+  );
 
   return pokemonDetailAbilitySlotDefinitions.flatMap((slot) => {
     const abilityId = attributes[slot.abilityKey];
@@ -117,12 +75,7 @@ export const getPokemonDetailAbilitySlots = ({
 
     return {
       ability,
-      effectSummary: getPokemonDetailAbilityEffectSummary({
-        ability,
-        abilityAttributes,
-        currentVersionGroup,
-        versionGroupById,
-      }),
+      effectSummary: effectByAbilityId.get(ability.id) ?? null,
       label: slot.label,
       token: slot.token,
     };

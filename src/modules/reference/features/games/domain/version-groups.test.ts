@@ -4,6 +4,7 @@ import {
   getBaseVersionGroupsForGeneration,
   getVersionGroupFamilyIds,
   getVersionGroupGames,
+  getVersionGroupReleaseOrder,
   resolveVersionGroupRoute,
 } from "@/modules/reference/features/games/domain/version-groups";
 import type {
@@ -119,5 +120,28 @@ describe("version group families", () => {
         (entry) => entry.slug,
       ),
     ).toEqual(["sword", "shield"]);
+  });
+});
+
+describe("getVersionGroupReleaseOrder", () => {
+  const releaseOrder = getVersionGroupReleaseOrder(versionGroups);
+
+  it("puts an older generation first, whatever its own order", () => {
+    /* Emerald is third in its generation, Sword and Shield first in theirs. */
+    expect(releaseOrder.compare(7, 18)).toBeLessThan(0);
+    expect(releaseOrder.compare(5, 7)).toBeLessThan(0);
+    expect(releaseOrder.hasStartedBy(7, 18)).toBe(true);
+    expect(releaseOrder.hasStartedBy(18, 7)).toBe(false);
+    expect(releaseOrder.hasStartedBy(7, 5)).toBe(false);
+  });
+
+  it("counts a game's expansions as the game", () => {
+    expect(releaseOrder.hasStartedBy(20, 18)).toBe(true);
+    expect(releaseOrder.hasStartedBy(20, 21)).toBe(true);
+    expect(releaseOrder.hasStartedBy(21, 20)).toBe(false);
+  });
+
+  it("falls back to ids for a group it does not know", () => {
+    expect(releaseOrder.compare(5, 99)).toBeLessThan(0);
   });
 });
