@@ -32,9 +32,12 @@ const labels: Record<OfflineDataState, string> = {
 };
 
 const StatusMark = ({
+  onRed = false,
   percent,
   state,
 }: {
+  /* On the red bar's dark pill, where blue is hard to see: drawn in white. */
+  onRed?: boolean;
   percent: number;
   state: OfflineDataState;
 }) => {
@@ -48,11 +51,22 @@ const StatusMark = ({
 
   if (state === "ready") {
     return (
-      <AppIcon icon={appIcons.status.ready} size="md" className="text-calm" />
+      <AppIcon
+        icon={appIcons.status.ready}
+        size="md"
+        className={cn(!onRed && "text-calm")}
+      />
     );
   }
 
-  return <ProgressDonut size="xs" value={percent} className="size-5" />;
+  return (
+    <ProgressDonut
+      size="xs"
+      tone={onRed ? "white" : "progress"}
+      value={percent}
+      className="size-5"
+    />
+  );
 };
 
 export const OfflineStatus = () => {
@@ -81,7 +95,7 @@ export const OfflineStatus = () => {
          * reads as busy; round with its mark otherwise.
          */
         <Button
-          variant="secondary"
+          variant="well"
           size={busy ? "default" : "icon"}
           /* On a tablet the bar keeps its room for the sections: the ring alone. */
           className={cn(busy && "max-lg:w-9 max-lg:px-0")}
@@ -94,7 +108,7 @@ export const OfflineStatus = () => {
             ? tourTarget("nav-download")
             : null)}
         >
-          <StatusMark percent={percent} state={state} />
+          <StatusMark onRed percent={percent} state={state} />
           {busy ? (
             <span aria-hidden className="tabular-nums max-lg:hidden">
               {percent}%

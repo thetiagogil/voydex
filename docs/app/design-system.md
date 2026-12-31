@@ -267,7 +267,10 @@ and calm meanings (settled 2026-10-19).
   straight edge. Its words are white, the V tile is white with a red V, the
   current section is a white tab with red words, the Codex sits with the
   other sections, and your
-  initial sits on the soft red tint (as on your trainer card and the You tab) in a white band at the right; its menu holds only Settings and Log out, as far from the edge as the V on the left.
+  icon (or your initial) sits at the right; its menu holds only Settings and Log out, as far from the edge as the V on the left.
+  Everything on the bar is 36px tall with no outline and no band: the V tile,
+  the sections, your icon, and the search and the offline status, which are
+  a darker red pill (`well`) so the current section is the one white pill.
 - **Pickers on phones**: below 768px every select, searchable select and
   dropdown menu opens as a sheet from the bottom over the scrim
   (`menuSheet*` in `menu-surface.ts`), full width with room for long lists.
@@ -326,7 +329,8 @@ glass.
 - **Controls wear no band.** Every other control you press is white with a
   1.5px outline (`lip`), the same on the wall, on a band and inside a card;
   a pick is filled. The white band (`bubble`, the `--band` token) is only
-  for a small mark on a card and your initial. A switched-off button keeps
+  for a small mark on a card. On the red top bar a tool is a darker red pill
+  with no outline (`well`). A switched-off button keeps
   its own colour, paler and without its shadow.
 - **Card corners (two rules)**: every Pokémon card carries its marks
   drawn by the shared marks in `corner-bubble.tsx` and placed by
@@ -564,7 +568,7 @@ section holds the look each one keeps.
 Restyled primitives under `src/shared/components/ui` keep their names:
 `Button` (two looks: `default` is the page's main action, solid in the
 one red on a soft shadow; every other button is white with a thin outline: `secondary` the quiet action, `destructive` the same button for an action that
-removes something, and for the way out (`useWayOut`: Leave the app keeps Log out's look), its words in wine (`text-danger-deep`), `quiet` that button stepped back for a small tool beside a section's title or at a list's foot (Mark all, Collapse, See details, Archived: the outline alone with softer words and no white fill, so it never draws the eye from what the section holds), `inverse` an action on the red top bar (Log in: white, with the action's ink); `ghost` is bare words or a bare
+removes something, and for the way out (`useWayOut`: Leave the app keeps Log out's look), its words in wine (`text-danger-deep`), `quiet` that button stepped back for a small tool beside a section's title or at a list's foot (Mark all, Collapse, See details, Archived: the outline alone with softer words and no white fill, so it never draws the eye from what the section holds), `inverse` an action on the red top bar (Log in: white, with the action's ink); `well` a tool on that bar (the search, the offline status: a darker red pill, white words, no outline); `ghost` is bare words or a bare
 icon inside something that has its own outline (a field, a calendar, a
 menu's row, a breadcrumb's picker, the more-actions dots in a card's corner) and shows `aria-pressed`. One height: a button is 36px
 wherever it sits (a page's head, a card, a row, a sheet, a dialog), as tabs,

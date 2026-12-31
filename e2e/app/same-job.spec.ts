@@ -629,6 +629,54 @@ test("every tip card is drawn the same @phone", async ({ isMobile, page }) => {
   misses.expectNone();
 });
 
+/*
+ * The top bar's own rule: the logo, the sections, the search and your icon are
+ * one height on one line, and none has an outline or a band.
+ */
+test("everything on the top bar is one height with no edge", async ({
+  page,
+}) => {
+  await openDevice(page);
+
+  for (const width of [1280, 820]) {
+    await page.setViewportSize({ height: 800, width });
+
+    const items = await page.locator("[data-top-bar]").evaluate((bar) =>
+      [
+        ...bar.querySelectorAll(
+          "a[aria-label='Voydex home'] > :first-child > :first-child, nav a, nav button, [data-control=button], button[aria-label=You]",
+        ),
+      ]
+        .filter((item) => item.getClientRects().length > 0)
+        .map((item) => {
+          const { height, top } = item.getBoundingClientRect();
+          const { borderTopColor, borderTopWidth, boxShadow } =
+            getComputedStyle(item);
+
+          return {
+            edge:
+              (parseFloat(borderTopWidth) > 0 &&
+                borderTopColor !== "rgba(0, 0, 0, 0)") ||
+              /* An empty shadow is written as see-through layers. */
+              /(?:^|\s)(?!0px)-?[\d.]+px/.test(boxShadow),
+            height,
+            name: item.getAttribute("aria-label") ?? item.textContent ?? "logo",
+            top,
+          };
+        }),
+    );
+
+    /* The logo, six sections, the search and you, at least. */
+    expect(items.length, `items at ${width}`).toBeGreaterThanOrEqual(9);
+
+    const [{ top }] = items;
+
+    expect(items, `the bar at ${width}`).toEqual(
+      items.map(({ name }) => ({ edge: false, height: 36, name, top })),
+    );
+  }
+});
+
 /* The measuring itself: a card, a row and a tip drawn off are all named. */
 test("a surface drawn off its measure is named", async ({ page }) => {
   await openDevice(page);

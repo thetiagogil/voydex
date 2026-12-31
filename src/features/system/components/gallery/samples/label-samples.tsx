@@ -295,10 +295,15 @@ const IconDiscSample = () => (
 );
 
 const ProgressDonutSample = () => (
-  <Specimen label="ProgressDonut">
-    <ProgressDonut label="Story" value={77} className="w-20" />
-    <ProgressDonut label="Pokédex" value={0} className="w-20" />
-  </Specimen>
+  <>
+    <Specimen label="ProgressDonut">
+      <ProgressDonut label="Story" value={77} className="w-20" />
+      <ProgressDonut label="Pokédex" value={0} className="w-20" />
+    </Specimen>
+    <Specimen label="white" note="On the red top bar" ground="bar">
+      <ProgressDonut size="xs" tone="white" value={40} className="size-5" />
+    </Specimen>
+  </>
 );
 
 const ProgressSample = () => (
