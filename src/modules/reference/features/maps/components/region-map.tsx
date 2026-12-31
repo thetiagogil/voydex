@@ -41,6 +41,7 @@ import {
   mapRoadWidth as roadWidth,
   toSheet,
   toSheetShare,
+  type MapRoadDrawing,
 } from "../data/region-map-drawing";
 import { getRoadTapRoom } from "../data/region-map-taps";
 import type {
@@ -259,6 +260,56 @@ const PlaceBox = ({
     <div className={className} style={style}>
       {children}
     </div>
+  );
+};
+
+const chartedRoadTones = {
+  lit: { end: "fill-action-lit", line: "stroke-action-lit" },
+  open: { end: "fill-action", line: "stroke-action" },
+};
+
+/*
+ * A road of a charted map in red: the same squares, the same width and the
+ * same ends as the grey road under it. An end that reaches nothing is round.
+ */
+const ChartedRoad = ({
+  road,
+  tone,
+}: {
+  road: MapRoadDrawing;
+  tone: keyof typeof chartedRoadTones;
+}) => {
+  const { end, line } = chartedRoadTones[tone];
+
+  if (road.dots) {
+    return (
+      <path
+        d={road.dotsPath ?? road.path}
+        className={cn(line, "fill-none")}
+        strokeWidth={roadWidth}
+        strokeLinecap="round"
+        strokeDasharray={road.dotsPath ? undefined : tunnelDash}
+      />
+    );
+  }
+
+  return (
+    <>
+      <path
+        d={road.path}
+        className={cn(line, "fill-none")}
+        strokeWidth={roadWidth}
+      />
+      {road.openEnds.map(([x, y]) => (
+        <circle
+          key={`${x}/${y}`}
+          className={end}
+          cx={x}
+          cy={y}
+          r={roadWidth / 2}
+        />
+      ))}
+    </>
   );
 };
 
@@ -1023,30 +1074,40 @@ export const RegionMap = ({
                 />
               ) : null,
             )}
-            {/* Lit together: a soft red that fades out and back. */}
+            {/*
+             * Lit together: a soft red that fades out and back. On a charted
+             * map it is the road itself, as the open one is, so it never
+             * runs past its corner or over the road it meets.
+             */}
             {lit ? (
               <g className="animate-map-glow motion-reduce:animate-none">
                 {roads.map((road) =>
                   roadState(road.slug).lit ? (
                     <g key={`${road.slug}/${road.path}`} data-lit={road.slug}>
-                      <path
-                        d={road.path}
-                        className="stroke-action/12 fill-none"
-                        strokeWidth={roadWidth + 18}
-                        strokeLinecap="round"
-                      />
-                      <path
-                        d={road.path}
-                        className="stroke-surface fill-none"
-                        strokeWidth={roadWidth + 6}
-                        strokeLinecap="round"
-                      />
-                      <path
-                        d={road.path}
-                        className="stroke-action-lit fill-none"
-                        strokeWidth={roadWidth + 1}
-                        strokeLinecap="round"
-                      />
+                      {charted ? (
+                        <ChartedRoad road={road} tone="lit" />
+                      ) : (
+                        <>
+                          <path
+                            d={road.path}
+                            className="stroke-action/12 fill-none"
+                            strokeWidth={roadWidth + 18}
+                            strokeLinecap="round"
+                          />
+                          <path
+                            d={road.path}
+                            className="stroke-surface fill-none"
+                            strokeWidth={roadWidth + 6}
+                            strokeLinecap="round"
+                          />
+                          <path
+                            d={road.path}
+                            className="stroke-action-lit fill-none"
+                            strokeWidth={roadWidth + 1}
+                            strokeLinecap="round"
+                          />
+                        </>
+                      )}
                     </g>
                   ) : null,
                 )}
@@ -1070,37 +1131,13 @@ export const RegionMap = ({
                       <g key={slug} data-picked={slug}>
                         {open
                           .filter((road) => road.slug === slug)
-                          .map((road) =>
-                            road.dots ? (
-                              <path
-                                key={road.path}
-                                d={road.dotsPath ?? road.path}
-                                className="stroke-action fill-none"
-                                strokeWidth={roadWidth}
-                                strokeLinecap="round"
-                                strokeDasharray={
-                                  road.dotsPath ? undefined : tunnelDash
-                                }
-                              />
-                            ) : (
-                              <g key={road.path}>
-                                <path
-                                  d={road.path}
-                                  className="stroke-action fill-none"
-                                  strokeWidth={roadWidth}
-                                />
-                                {road.openEnds.map(([x, y]) => (
-                                  <circle
-                                    key={`${x}/${y}`}
-                                    className="fill-action"
-                                    cx={x}
-                                    cy={y}
-                                    r={roadWidth / 2}
-                                  />
-                                ))}
-                              </g>
-                            ),
-                          )}
+                          .map((road) => (
+                            <ChartedRoad
+                              key={road.path}
+                              road={road}
+                              tone="open"
+                            />
+                          ))}
                       </g>
                     ),
                   );
