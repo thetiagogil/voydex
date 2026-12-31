@@ -387,6 +387,9 @@ glass.
   scroller. `e2e/app/focus-rings.spec.ts` focuses every control on the main
   pages, desktop and phone, and fails on a ring or a corner mark a parent
   cuts off.
+  One control draws the ring on a piece of its own: a road on a
+  region's map, whose tap area lies over the towns at its ends. Only the
+  ring is lifted, so a click on a town is still the town's.
 - **Cards inside cards**: a card loses its line inside another card, a
   sheet or a dialog (`Card` handles this); the Codex's reference cards (a
   Pokémon or a game you don't own) share one surface, `plain-card`: white

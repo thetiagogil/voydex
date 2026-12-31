@@ -79,7 +79,10 @@ const measure = async (
               preventScroll: true,
             } as FocusOptions);
           }
-          const focused = getComputedStyle(element);
+          /* A road on a region's map draws its ring on a piece of its own. */
+          const focused = getComputedStyle(
+            element.querySelector(":scope > [data-focus-ring]") ?? element,
+          );
           reachPx =
             focused.outlineStyle === "none"
               ? 0

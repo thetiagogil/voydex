@@ -253,6 +253,60 @@ test.describe("Story map", () => {
     ).toBeVisible(forTheAnswer);
   });
 
+  /* A focused road was lifted over the towns at its ends, and took their clicks (#734). */
+  test("opens a town while a road beside it has the keyboard's focus @phone", async ({
+    page,
+  }) => {
+    const playId = await startPlay(page, {
+      game: "Pokémon Red, 1996",
+      name: uniquePlayName("Focused road run"),
+      partner: "Bulbasaur",
+    });
+
+    await page.goto(`/app/plays/play/progress/story?id=${playId}`, {
+      waitUntil: "networkidle",
+    });
+
+    const map = page.getByRole("group", { name: "Kanto map" });
+    const detail = page
+      .getByRole("dialog")
+      .or(page.locator("[data-story-panel]"));
+
+    await expect(map).toBeVisible(forTheAnswer);
+
+    for (const [road, town] of [
+      ["Route 6", "Vermilion City"],
+      ["Route 1", "Viridian City"],
+    ]) {
+      const roadButton = map.getByRole("button", {
+        name: new RegExp(`^${road}(,|$)`),
+      });
+
+      /* Reached with the keyboard, so its ring shows: whole, over the towns. */
+      await roadButton.focus();
+      await page.keyboard.press("Shift+Tab");
+      await page.keyboard.press("Tab");
+      await expect(roadButton).toBeFocused();
+      await expect(roadButton.locator("[data-focus-ring]")).toHaveCSS(
+        "outline-width",
+        "3px",
+      );
+      await expect(roadButton.locator("[data-focus-ring]")).toHaveCSS(
+        "z-index",
+        "20",
+      );
+
+      /* The middle of the town is the town's. */
+      await map
+        .getByRole("button", { name: new RegExp(`^${town}(,|$)`) })
+        .click({ timeout: 5_000 });
+      await expect(detail.getByRole("heading", { name: town })).toBeVisible(
+        forTheAnswer,
+      );
+      await page.keyboard.press("Escape");
+    }
+  });
+
   test("lists what a town gives access to, and comes back from it @phone", async ({
     page,
   }) => {
