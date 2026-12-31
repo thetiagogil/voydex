@@ -142,10 +142,10 @@ const data: SharedTeamData = {
     { id: 18, name: "Fairy", slug: "fairy" },
   ],
   versionGroups: [
-    { id: 1, sort_order: 1 },
-    { id: 5, sort_order: 5 },
-    { id: 20, sort_order: 20 },
-    { id: 23, sort_order: 23 },
+    { generation_id: 1, id: 1, parent_version_group_id: null, sort_order: 1 },
+    { generation_id: 3, id: 5, parent_version_group_id: null, sort_order: 1 },
+    { generation_id: 8, id: 20, parent_version_group_id: null, sort_order: 1 },
+    { generation_id: 9, id: 23, parent_version_group_id: null, sort_order: 1 },
   ],
 };
 const build: SharedTeamBuild = {

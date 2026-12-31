@@ -311,10 +311,14 @@ export const toSharedTeamData = (
     natures: rows.natures,
     teraTypes: rows.teraTypes,
     types: rows.types,
-    versionGroups: rows.versionGroups.map(({ id, sort_order }) => ({
-      id,
-      sort_order,
-    })),
+    versionGroups: rows.versionGroups.map(
+      ({ generation_id, id, parent_version_group_id, sort_order }) => ({
+        generation_id,
+        id,
+        parent_version_group_id,
+        sort_order,
+      }),
+    ),
   };
 };
 

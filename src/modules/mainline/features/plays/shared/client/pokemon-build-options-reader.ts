@@ -147,7 +147,7 @@ export const readPokemonBuildOptions = async (
       ? supabase
           .schema("reference")
           .from("version_groups")
-          .select("id, sort_order")
+          .select("generation_id, id, parent_version_group_id, sort_order")
       : null,
     hasHeldItems
       ? readHeldItemOptions(supabase, {

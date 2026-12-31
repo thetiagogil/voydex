@@ -23,12 +23,58 @@ export type VersionGroupRoute = {
   versionGroup: VersionGroup;
 };
 
-const compareVersionGroups = (first: VersionGroup, second: VersionGroup) => {
+/* What it takes to put version groups in release order. */
+export type VersionGroupOrderRow = Pick<
+  VersionGroup,
+  "generation_id" | "id" | "parent_version_group_id" | "sort_order"
+>;
+
+const compareVersionGroups = (
+  first: VersionGroupOrderRow,
+  second: VersionGroupOrderRow,
+) => {
   return (
     first.generation_id - second.generation_id ||
     first.sort_order - second.sort_order ||
     first.id - second.id
   );
+};
+
+/*
+ * Release order across generations, by version group id. `sort_order` starts
+ * again at 1 in every generation, so it never orders two groups by itself.
+ */
+export const getVersionGroupReleaseOrder = (
+  versionGroups: readonly VersionGroupOrderRow[],
+) => {
+  const versionGroupById = new Map(
+    versionGroups.map((versionGroup) => [versionGroup.id, versionGroup]),
+  );
+  /* Ids follow release order too, for a group that is not in the list. */
+  const compare = (firstId: number, secondId: number) => {
+    const first = versionGroupById.get(firstId);
+    const second = versionGroupById.get(secondId);
+
+    return first && second
+      ? compareVersionGroups(first, second)
+      : firstId - secondId;
+  };
+  const getBaseId = (id: number) =>
+    versionGroupById.get(id)?.parent_version_group_id ?? id;
+
+  return {
+    compare,
+    /*
+     * Whether what starts in one group is part of another group's game: it
+     * came out no later, or it is one of that game's own expansions.
+     */
+    hasStartedBy: (startId: number, versionGroupId: number) => {
+      const startBaseId = getBaseId(startId);
+      const baseId = getBaseId(versionGroupId);
+
+      return startBaseId === baseId || compare(startBaseId, baseId) < 0;
+    },
+  };
 };
 
 const isBaseVersionGroup = (versionGroup: VersionGroup) => {
