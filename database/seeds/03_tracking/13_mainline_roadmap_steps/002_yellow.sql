@@ -89,7 +89,7 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (2, 27, 9, NULL, 'Back in town, the police officer has gone. Go through the robbed house and beat the Team Rocket Grunt in the back yard for TM28 Dig. A girl in the house next to the Pokémon Center gives you a Bulbasaur if Pikachu likes you enough.', NULL, NULL),
   -- 28: Route 5
   (2, 28, 58, NULL, 'South of Cerulean City. A thirsty guard keeps you out of Saffron City, so take the Underground Path south instead. The Day Care here raises one Pokémon for you.', NULL, NULL),
-  -- 29: Underground Path (Kanto Routes 5-6)
+  -- 29: Underground Path (Routes 5 and 6)
   (2, 29, 73, NULL, 'A long tunnel that runs under Saffron City from Route 5 to Route 6.', NULL, NULL),
   -- 30: Route 6
   (2, 30, 59, NULL, 'Leads south to Vermilion City. Its gate into Saffron City has a guard who''s just as thirsty.', NULL, NULL),
@@ -119,7 +119,7 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (2, 42, 23, NULL, 'A small, quiet town. Pokémon Tower is full of ghosts you can''t see without the Silph Scope, and Mr. Fuji has gone missing. Blue waits on the tower''s second floor. Battle him now or when you come back.', NULL, NULL),
   -- 43: Route 8
   (2, 43, 61, NULL, 'Leads west toward Saffron City, whose guard still won''t let you in. Take the Underground Path to Route 7 instead.', NULL, NULL),
-  -- 44: Underground Path (Kanto Routes 7-8)
+  -- 44: Underground Path (Routes 7 and 8)
   (2, 44, 809, NULL, 'Another tunnel under Saffron City, this time from Route 8 to Route 7.', NULL, NULL),
   -- 45: Route 7
   (2, 45, 60, NULL, 'A short road west to Celadon City.', NULL, NULL),
@@ -133,7 +133,7 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (2, 49, NULL, 20020, NULL, NULL, NULL),
   -- 50: Route 7
   (2, 50, 60, NULL, 'Back east with the Silph Scope.', NULL, NULL),
-  -- 51: Underground Path (Kanto Routes 7-8)
+  -- 51: Underground Path (Routes 7 and 8)
   (2, 51, 809, NULL, 'The same tunnel under Saffron City, the way you came.', NULL, NULL),
   -- 52: Route 8
   (2, 52, 61, NULL, 'East again to Lavender Town.', NULL, NULL),

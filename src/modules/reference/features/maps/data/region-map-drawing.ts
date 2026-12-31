@@ -633,6 +633,27 @@ export const getDrawnMapPlace = (
     : null;
 };
 
+/*
+ * Every drawn place a location is entered from, the one it is drawn as
+ * first: itself, the town it is inside, or both routes an Underground Path
+ * joins. Empty when the map doesn't have it.
+ */
+export const getDrawnMapSlugs = (
+  map: Pick<RegionMapDrawing, "places">,
+  slug: string,
+): string[] => {
+  const drawn = getDrawnMapPlace(map, slug);
+  const place = map.places[slug];
+
+  if (!drawn) {
+    return [];
+  }
+
+  return place?.kind === "inside" && place.alsoInside
+    ? [drawn.slug, place.alsoInside]
+    : [drawn.slug];
+};
+
 /* Which of a map's regions a square is in: 0 for the first, or for a map of one. */
 export const getMapAreaIndex = (map: RegionMapDrawing, [x]: MapPoint) => {
   const count = map.areas?.length ?? 1;

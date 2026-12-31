@@ -23,6 +23,7 @@ const city: StoryPlace = { id: 3, name: "Second City" };
 const gym: StoryPlace = { id: 4, name: "Second Gym" };
 const tower: StoryPlace = { id: 5, name: "Old Tower" };
 const cave: StoryPlace = { id: 6, name: "Far Cave" };
+const tunnel: StoryPlace = { id: 7, name: "Tunnel" };
 
 const slugs = new Map([
   [town.id, "first-town"],
@@ -158,7 +159,7 @@ describe("buildStoryMap", () => {
       ["route-1", []],
       ["second-city", [1]],
     ]);
-    expect(storyMap?.slugByPlaceId.get(gym.id)).toBe("second-city");
+    expect(storyMap?.slugsByPlaceId.get(gym.id)).toEqual(["second-city"]);
   });
 
   it("keeps a choice and a legendary off the map", () => {
@@ -265,7 +266,12 @@ describe("buildStoryMap", () => {
     const storyMap = buildStoryMap(
       scope({
         milestones: [
-          milestone(1, { place: gym }),
+          milestone(1, {
+            badge: {
+              name: "First Badge",
+            } as unknown as StoryMilestone["badge"],
+            place: gym,
+          }),
           milestone(2, { place: tower }),
         ],
         placePokemon: [[tower.id, [group(92)]]],
@@ -279,6 +285,90 @@ describe("buildStoryMap", () => {
         .find((place) => place.slug === "second-city")
         ?.inner.map(({ place }) => place.name),
     ).toEqual(["Old Tower"]);
+  });
+
+  /* The S.S. Anne was missing from Vermilion City: only its captain is there. */
+  it("lists a place inside a town for the milestone that happens there, but not a Gym", () => {
+    const captain = milestone(2, { place: tower });
+    const storyMap = buildStoryMap(
+      scope({
+        milestones: [
+          milestone(1, {
+            badge: {
+              name: "First Badge",
+            } as unknown as StoryMilestone["badge"],
+            place: gym,
+          }),
+          captain,
+        ],
+      }),
+      slugs,
+      [map],
+    );
+
+    expect(
+      storyMap?.places.find((place) => place.slug === "second-city")?.inner,
+    ).toEqual([{ entry: null, milestone: captain, place: tower }]);
+  });
+
+  it("lists no place whose only moment is one you may skip", () => {
+    const storyMap = buildStoryMap(
+      scope({
+        milestones: [
+          milestone(1, { place: city }),
+          milestone(2, { place: tower, typeSlug: "legendary" }),
+        ],
+      }),
+      slugs,
+      [map],
+    );
+
+    expect(
+      storyMap?.places.find((place) => place.slug === "second-city")?.inner,
+    ).toEqual([]);
+  });
+});
+
+/* The Underground Path between Routes 5 and 6 opened from Route 5 only. */
+describe("a place with two ways in", () => {
+  const storyMap = buildStoryMap(
+    scope({
+      milestones: [milestone(1, { place: city })],
+      steps: [town, tunnel, road, city],
+    }),
+    new Map([...slugs, [tunnel.id, "tunnel"]]),
+    [
+      {
+        ...map,
+        places: {
+          ...map.places,
+          tunnel: {
+            alsoInside: "route-1",
+            inside: "first-town",
+            kind: "inside",
+          },
+        },
+      },
+    ],
+  )!;
+
+  it("is listed at both", () => {
+    for (const place of [town, road]) {
+      expect(
+        getStoryMapAccess(storyMap, place.id)?.inner.map(
+          (inner) => inner.place.name,
+        ),
+      ).toEqual(["Tunnel"]);
+    }
+  });
+
+  it("goes back to the one you came from, else the first", () => {
+    const getBack = (fromId?: number) =>
+      getStoryMapAccess(storyMap, tunnel.id, fromId)?.within?.place;
+
+    expect(getBack(road.id)).toEqual(road);
+    expect(getBack(town.id)).toEqual(town);
+    expect(getBack()).toEqual(town);
   });
 });
 

@@ -307,6 +307,87 @@ test.describe("Story map", () => {
     ).toBeFocused();
   });
 
+  test("opens an Underground Path from both its routes, and goes back to yours @phone", async ({
+    page,
+  }) => {
+    const playId = await startPlay(page, {
+      game: "Pokémon Red, 1996",
+      name: uniquePlayName("Two ways in run"),
+      partner: "Bulbasaur",
+    });
+
+    await page.goto(`/app/plays/play/progress/story?id=${playId}`, {
+      waitUntil: "networkidle",
+    });
+
+    const map = page.getByRole("group", { name: "Kanto map" });
+    const drawn = page.locator('[data-slot="region-map"]');
+    const detail = page
+      .getByRole("dialog")
+      .or(page.locator("[data-story-panel]"));
+
+    await expect(map).toBeVisible(forTheAnswer);
+    /* Route 6 had no way into it: it was Route 5's alone. */
+    await map.getByRole("button", { name: /^Route 6(,|$)/ }).click();
+    await detail.getByRole("button", { name: /^Underground Path/ }).click();
+    await expect(
+      detail.getByRole("heading", { name: "Underground Path", exact: true }),
+    ).toBeVisible(forTheAnswer);
+    await expect(detail.getByText("In Routes 5 and 6")).toBeVisible();
+
+    for (const slug of ["kanto-route-5", "kanto-route-6"]) {
+      await expect(drawn.locator(`[data-picked="${slug}"]`)).toHaveCount(1);
+    }
+
+    /* Back goes to the route you came from. */
+    await detail.getByRole("button", { name: "Back to Route 6" }).click();
+    await expect(detail.getByRole("heading", { name: "Route 6" })).toBeVisible(
+      forTheAnswer,
+    );
+    await expect(
+      detail.getByRole("button", { name: /^Underground Path/ }),
+    ).toBeFocused();
+  });
+
+  test("opens the S.S. Anne from Vermilion City, and comes back @phone", async ({
+    page,
+  }) => {
+    const playId = await startPlay(page, {
+      game: "Pokémon Red, 1996",
+      name: uniquePlayName("Harbour run"),
+      partner: "Bulbasaur",
+    });
+
+    await page.goto(`/app/plays/play/progress/story?id=${playId}`, {
+      waitUntil: "networkidle",
+    });
+
+    const map = page.getByRole("group", { name: "Kanto map" });
+    const detail = page
+      .getByRole("dialog")
+      .or(page.locator("[data-story-panel]"));
+
+    await expect(map).toBeVisible(forTheAnswer);
+    /* No wild Pokémon aboard: it opens the captain's milestone. */
+    await map.getByRole("button", { name: /^Vermilion City(,|$)/ }).click();
+    await detail.getByRole("button", { name: /^S\.S\. Anne/ }).click();
+    await expect(
+      detail.getByRole("heading", { name: "S.S. Anne", exact: true }),
+    ).toBeVisible(forTheAnswer);
+    await expect(
+      detail.getByText("In Vermilion City", { exact: true }),
+    ).toBeVisible();
+    await expectAccessible(page);
+
+    const back = detail.getByRole("button", { name: "Back to Vermilion City" });
+
+    await expect(back).toBeFocused();
+    await back.click();
+    await expect(
+      detail.getByRole("button", { name: /^S\.S\. Anne/ }),
+    ).toBeFocused();
+  });
+
   test("draws a Johto journey with Kanto beside it @phone", async ({
     isMobile,
     page,

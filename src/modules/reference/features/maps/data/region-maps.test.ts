@@ -7,6 +7,7 @@ import type { MapPoint } from "../types";
 import { johtoCrystalMap, johtoHgssMap, johtoMap } from "./johto-map";
 import {
   getDrawnMapPlace,
+  getDrawnMapSlugs,
   getMapAreaIndex,
   getMapPlaceAnchor,
   getMapSheet,
@@ -493,10 +494,27 @@ describe("regionMaps", () => {
       for (const [slug, place] of Object.entries(map.places)) {
         if (place.kind === "inside") {
           expect(getDrawnMapPlace(map, slug)?.slug, slug).toBe(place.inside);
+
+          if (place.alsoInside) {
+            expect(getDrawnMapPlace(map, place.alsoInside)?.slug, slug).toBe(
+              place.alsoInside,
+            );
+          }
         }
       }
     },
   );
+
+  it("enters each Underground Path of Red, Blue and Yellow from both its routes", () => {
+    const kanto = findVersionGroupRegionMap("rb")!;
+
+    expect(
+      getDrawnMapSlugs(kanto, "kanto-underground-path-kanto-routes-5-6"),
+    ).toEqual(["kanto-route-5", "kanto-route-6"]);
+    expect(
+      getDrawnMapSlugs(kanto, "kanto-underground-path-kanto-routes-7-8"),
+    ).toEqual(["kanto-route-8", "kanto-route-7"]);
+  });
 
   /* A frame of another shape would stretch the land (Kanto was 19% too tall). */
   it.each(pages)(

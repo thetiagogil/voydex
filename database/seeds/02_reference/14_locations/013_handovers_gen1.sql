@@ -38,7 +38,7 @@ VALUES
   -- Cerulean City in rb
   -- Jynx for Poliwhirl
   (124, 12400, 9, 1, NULL, 28, NULL, NULL, NULL, 'A man in the trade house', 61, 6100, 'LOLA', NULL, NULL),
-  -- Underground Path (Kanto Routes 5-6) in rb
+  -- Underground Path (Routes 5 and 6) in rb
   -- Nidoran F for Nidoran M
   (29, 2900, 73, 1, NULL, 28, NULL, NULL, NULL, 'A girl in the Route 5 entrance', 32, 3200, 'SPOT', NULL, NULL),
   -- Vermilion City in rb
@@ -114,7 +114,7 @@ VALUES
   -- Route 24 in yellow
   -- Charmander (gift)
   (4, 400, 54, 2, NULL, 27, 10, 10, NULL, 'Damian', NULL, NULL, NULL, NULL, NULL),
-  -- Underground Path (Kanto Routes 5-6) in yellow
+  -- Underground Path (Routes 5 and 6) in yellow
   -- Machoke for Cubone
   (67, 6700, 73, 2, NULL, 28, NULL, NULL, NULL, 'A girl in the Route 5 entrance', 104, 10400, 'RICKY', NULL, NULL),
   -- Vermilion City in yellow

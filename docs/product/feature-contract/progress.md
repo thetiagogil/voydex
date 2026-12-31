@@ -105,7 +105,12 @@ and each colour's roads are drawn as one shape, so no line shows where two
 meet. A place entered through a town (the S.S. Anne in
 Vermilion City, the Safari Zone in Fuchsia City) has no mark of its own: the
 open town lists it under "Access to", and the place opened from there shows
-the town under its name, with an arrow back to it. Only a place with its own
+the town under its name, with an arrow back to it. A place with no visit and
+no Pokémon of its own opens the milestone that happens there (the S.S. Anne),
+but a Gym is not listed, since its badge stands on its town. An Underground
+Path is entered from both routes it joins (`alsoInside`): both list it, both
+are red while it is open, and the arrow goes back to the one you came from.
+Only a place with its own
 ground (a cave, a forest, the Power Plant, the Seafoam Islands) has a mark.
 A place on the map stands for the place, not for one time the story comes
 there: opened from the map, a place the story comes to more than once

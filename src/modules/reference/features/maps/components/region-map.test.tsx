@@ -1,7 +1,11 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
-import { getMapRoads, joinMapDrawings } from "../data/region-map-drawing";
+import {
+  getMapRoads,
+  joinMapDrawings,
+  mapRoadWidth,
+} from "../data/region-map-drawing";
 import type { RegionMap as RegionMapData } from "../types";
 import { RegionMap, type RegionMapPlaceView } from "./region-map";
 
@@ -132,6 +136,22 @@ describe("RegionMap", () => {
     expect(markup).toContain('data-picked="route-2"');
     expect(markup).toContain('data-map-tag="route-2"');
     expect(markup).not.toContain('data-map-tag="route-1"');
+  });
+
+  it("marks both roads a place with two ways in is entered from", () => {
+    const markup = render({
+      map: {
+        ...map,
+        places: {
+          ...map.places,
+          path: { alsoInside: "route-2", inside: "route-1", kind: "inside" },
+        },
+      },
+      selectedSlug: "path",
+    });
+
+    expect(markup).toContain('data-picked="route-1"');
+    expect(markup).toContain('data-picked="route-2"');
   });
 
   it("marks a name that stands over its road, to move it clear of the map's buttons", () => {
@@ -392,6 +412,26 @@ describe("RegionMap", () => {
       /* No glow and no white edge of its own. */
       expect(getPicked(charted)).not.toContain("opacity=");
       expect(getPicked(charted)).not.toContain("stroke-surface");
+    });
+
+    /* Route 22's light ran past its corner and over Route 23. */
+    it("lights a charted map's road as the road itself, never past its ends", () => {
+      const getLit = (drawing: RegionMapData, slug: string) =>
+        render({ litSlugs: new Set([slug]), map: drawing }, shown).match(
+          new RegExp(`<g data-lit="${slug}".*?</g>`),
+        )?.[0];
+      const getRoad = (slug: string) =>
+        getMapRoads(charted).find((road) => road.slug === slug);
+
+      expect(getLit(charted, "route-2")).toBe(
+        `<g data-lit="route-2"><path d="${getRoad("route-2")?.path}" class="stroke-action-lit fill-none" stroke-width="${mapRoadWidth}"></path></g>`,
+      );
+      /* A way over the water stays dots. */
+      expect(getLit(charted, "sea")).toContain(
+        `d="${getRoad("sea")?.dotsPath}"`,
+      );
+      /* The first look keeps its soft edge. */
+      expect(getLit(map, "route-2")).toContain('stroke-linecap="round"');
     });
 
     /* Route 9 into Route 10 showed a hairline where the two roads touched. */

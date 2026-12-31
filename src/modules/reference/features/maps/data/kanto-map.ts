@@ -128,8 +128,9 @@ export const kantoDrawing: RegionMapDrawing = {
       name: "Route 5",
       roads: [[cerulean, saffron]],
     },
-    /* The Underground Paths run under their routes, so each is in the one you enter it from. */
+    /* Each Underground Path joins two routes, with a way in on both. */
     "kanto-underground-path-kanto-routes-5-6": {
+      alsoInside: "kanto-route-6",
       inside: "kanto-route-5",
       kind: "inside",
     },
@@ -202,6 +203,7 @@ export const kantoDrawing: RegionMapDrawing = {
       roads: [[saffron, lavender]],
     },
     "kanto-underground-path-kanto-routes-7-8": {
+      alsoInside: "kanto-route-7",
       inside: "kanto-route-8",
       kind: "inside",
     },
