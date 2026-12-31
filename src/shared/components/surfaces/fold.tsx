@@ -5,6 +5,7 @@ import {
   useContext,
   useEffect,
   useId,
+  useLayoutEffect,
   useRef,
   useState,
   type ReactNode,
@@ -28,19 +29,57 @@ const FOLD_MS = 300;
  * contents are inert, so the keyboard skips them. The contents are placed
  * from the fold itself (`relative`), so words kept for screen readers fold
  * away with it instead of holding the page open under a closed fold.
+ * `uncovers` is for a list of long folds (Story's chapters). Its contents
+ * stay solid, uncovered as it grows and covered as it folds, and only the
+ * part on screen moves: a fold many screens tall would otherwise rush past
+ * and leave a blank card behind. They are drawn only while they show.
  */
 export const FoldPanel = ({
   children,
   id,
   open,
+  uncovers = false,
 }: {
   children: ReactNode;
   id: string;
   open: boolean;
+  uncovers?: boolean;
 }) => {
   const [isSettled, setIsSettled] = useState(open);
+  /* Still drawn while it folds, so there is something to see folding. */
+  const [isDrawn, setIsDrawn] = useState(open);
+
+  if (open && !isDrawn) {
+    setIsDrawn(true);
+  }
+
+  const clipRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const wasOpen = useRef(open);
+
+  /* While it moves it reaches the foot of the screen at most. */
+  useLayoutEffect(() => {
+    const clip = clipRef.current;
+
+    if (!uncovers || !clip || wasOpen.current === open) {
+      return;
+    }
+
+    const reach = window.innerHeight - clip.getBoundingClientRect().top;
+
+    clip.style.maxHeight = `${Math.max(reach, 0)}px`;
+
+    /* Folding, it keeps that height until the next opening. */
+    if (!open) {
+      return;
+    }
+
+    const moved = window.setTimeout(() => {
+      clip.style.maxHeight = "";
+    }, FOLD_MS);
+
+    return () => window.clearTimeout(moved);
+  }, [open, uncovers]);
 
   useEffect(() => {
     if (open && !wasOpen.current) {
@@ -57,27 +96,43 @@ export const FoldPanel = ({
       open ? FOLD_MS : 0,
     );
 
-    return () => window.clearTimeout(timer);
+    const folded = window.setTimeout(() => setIsDrawn(open), FOLD_MS);
+
+    return () => {
+      window.clearTimeout(timer);
+      window.clearTimeout(folded);
+    };
   }, [open]);
+
+  /* Fully open, nothing is cut. */
+  const isWhole = open && isSettled;
 
   return (
     <div
       id={id}
       inert={!open}
       className={cn(
-        "grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none",
+        "grid grid-cols-1 transition-[grid-template-rows] duration-300 motion-reduce:transition-none",
+        uncovers ? "ease-in-out" : "ease-out",
+        /* Cut at the fold's own foot (halfway, its row is shorter than it is), never at its sides. */
+        uncovers && !isWhole && "overflow-y-clip",
         open ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
       )}
     >
-      <div className={cn("min-h-0", !(open && isSettled) && "overflow-hidden")}>
+      <div
+        ref={clipRef}
+        className={cn("min-h-0", !uncovers && !isWhole && "overflow-hidden")}
+      >
         <div
           ref={contentRef}
           className={cn(
-            "relative transition-opacity duration-300 ease-out motion-reduce:transition-none",
-            open ? "opacity-100 delay-100" : "opacity-0",
+            "relative",
+            !uncovers &&
+              "transition-opacity duration-300 ease-out motion-reduce:transition-none",
+            !uncovers && (open ? "opacity-100 delay-100" : "opacity-0"),
           )}
         >
-          {children}
+          {uncovers && !open && !isDrawn ? null : children}
         </div>
       </div>
     </div>

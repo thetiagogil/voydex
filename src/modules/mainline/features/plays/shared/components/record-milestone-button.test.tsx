@@ -46,6 +46,16 @@ describe("RecordMilestoneButton", () => {
     );
   });
 
+  it("is the check alone on a row, named for a screen reader", () => {
+    const markup = renderToStaticMarkup(
+      <RecordMilestoneButton iconOnly label="Record Boulder Badge" />,
+    );
+
+    expect(markup).toContain('data-size="icon"');
+    expect(markup).toContain('aria-label="Record Boulder Badge"');
+    expect(markup).not.toMatch(/>[^<]*Record/);
+  });
+
   it("is the red button, and a quiet one where it is not your next step", () => {
     expect(
       renderToStaticMarkup(<RecordMilestoneButton label="Record" />),

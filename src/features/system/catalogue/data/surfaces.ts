@@ -105,9 +105,12 @@ export const surfaces: CatalogueFamily = {
     {
       id: "fold-panel",
       level: "special",
-      job: "What folds, when its button sits elsewhere (a list's filters)",
+      job: "What folds, when its button sits elsewhere (a list's filters, a Story chapter's sign)",
       names: ["FoldPanel", "FoldToggle", "FoldHead", "FoldsOpenProvider"],
-      options: ["Grows open, then its content fades in"],
+      options: [
+        "Grows open, then its content fades in",
+        "`uncovers` is for a list of long folds: the content stays solid, only the part on screen moves, and it is drawn only while it shows",
+      ],
       phone: "Same on a phone.",
       never: ["A height animation per screen"],
     },
@@ -221,7 +224,7 @@ export const surfaces: CatalogueFamily = {
         "`listWidth` `full` with no panel, for a list that shows it all",
         "`listWidth` `map`: the list takes the room, beside a panel of a fixed width",
         "`listWidth` `mapPanel`: the same two widths the other way round, a list of a fixed width beside a map in the panel's place",
-        "`over` shows the picked item in the list's place while the panel holds something else. It follows the scroll, and the list keeps its room and its place under it",
+        "`over` shows the picked item in the list's place while the panel holds something else. It follows the scroll, and the list keeps its room and its place under it. The two swap with a short slide",
       ],
       phone:
         "Below 1024px only the list shows. The page opens the picked item in a sheet.",

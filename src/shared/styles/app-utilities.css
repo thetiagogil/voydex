@@ -656,13 +656,35 @@
 }
 
 /*
- * A list with its first rows rolled up above it (Story's route, `StoryRoute`):
- * a clean cut at its top, which the rows unroll from under. A mask, not a
- * colour, as `scroll-fade` is. A mask cuts at its box's edge, so give the
- * box room for a focus ring round its rows.
+ * Two cards that swap in one place (Story's list and the step it opens,
+ * `ListWithPanel`): the card itself stays, so nothing blinks, and what is on
+ * it slides 16px and fades in. `card-swap-enter` is what is opened, from the
+ * right as it mounts; `card-swapped-out` holds the list to the left while it
+ * is out of sight, so it comes back from there. A transition, so a quick
+ * second press turns it round where it is.
  */
-@utility roll-fade {
-  mask-image: linear-gradient(#000, #000);
+@utility card-swap {
+  & > [data-slot="card"] > * {
+    transition:
+      opacity 200ms ease-out,
+      translate 200ms cubic-bezier(0.2, 0, 0, 1);
+  }
+}
+
+@utility card-swap-enter {
+  & > [data-slot="card"] > * {
+    @starting-style {
+      opacity: 0;
+      translate: 1rem 0;
+    }
+  }
+}
+
+@utility card-swapped-out {
+  & > [data-slot="card"] > * {
+    opacity: 0;
+    translate: -1rem 0;
+  }
 }
 
 /* Outside the theme so the stamp slap below always has it. */

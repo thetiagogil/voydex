@@ -150,7 +150,8 @@ describe("StoryRoadmap cascade", () => {
   });
 
   it("stamps a stop's medallion down once its turn comes", () => {
-    const markup = render([]);
+    /* A recorded stop open, so what is rolled up shows. */
+    const markup = render([], 2);
 
     expect(stop(markup, "Boulder Badge")).toContain("animate-stamp-slap");
     expect(stop(markup, "Cascade Badge")).toContain("animate-stamp-slap");
@@ -180,7 +181,8 @@ describe("StoryRoadmap", () => {
   });
 
   it("says where each stop stands in one quiet line", () => {
-    const markup = render([]);
+    /* A recorded stop open, so what is rolled up shows. */
+    const markup = render([], 2);
 
     expect(stop(markup, "Boulder Badge")).toContain("Recorded");
     expect(stop(markup, "Thunder Badge")).toContain("Next objective");
@@ -210,13 +212,9 @@ describe("StoryRoadmap with stops behind you", () => {
     expect(markup).toMatch(
       /aria-expanded="false"[^>]*data-route-roll|data-route-roll[^>]*aria-expanded="false"/,
     );
-    /* Rolled up, the keyboard skips them. The next one is there to press. */
-    expect(rows.map((row) => /^[^>]*inert=""/.test(row))).toEqual([
-      true,
-      true,
-      true,
-      false,
-    ]);
+    /* Only the next one is there to press. */
+    expect(rows).toHaveLength(1);
+    expect(rows[0]).toContain("Next objective");
     expect(markup).toContain("3 of 4");
   });
 
@@ -260,18 +258,20 @@ describe("StoryRoadmap with stops behind you", () => {
     );
     expect(markup).not.toContain("inert");
     /* Open, it says what pressing it does, never how many. */
-    expect(markup).toContain("Hide recorded");
-    /* A button beside the line, with no mark on it to read as a stop. */
-    expect(
-      markup.split("data-route-roll")[1].split("</button>")[0],
-    ).not.toContain("rounded-full");
-    expect(markup).not.toContain("3 recorded");
+    const button = markup.split("data-route-roll")[1].split("</button>")[0];
+    const [held, said] = button.split(/(?=<span[^>]*>Hide recorded)/);
+
+    expect(said).toMatch(/^<span aria-hidden="false"/);
+    /* What it held has faded out, and the line stops at no mark on it. */
+    expect(held).toMatch(/<span aria-hidden="true" class="[^"]*opacity-0/);
+    expect(button).not.toContain("data-route-mark");
   });
 });
 
 describe("StoryRoadmap beside the map", () => {
   it("puts what records your next objective on its row, beside the stop", () => {
-    const markup = render([], null, {
+    /* A recorded stop open, so what is rolled up shows. */
+    const markup = render([], 2, {
       beside: {
         nextAction: ({ name }) => <button type="button">Record {name}</button>,
       },
@@ -288,7 +288,8 @@ describe("StoryRoadmap beside the map", () => {
 
   it("lights the rows the map points at", () => {
     const cascadePlaceId = 12;
-    const markup = render([], null, {
+    /* A recorded stop open, so what is rolled up shows. */
+    const markup = render([], 1, {
       storyScope: buildScope([
         milestone({}),
         milestone({
@@ -315,7 +316,8 @@ describe("StoryRoadmap beside the map", () => {
   });
 
   it("marks the row you come back to with the landing ring, not the hover fill", () => {
-    const markup = render([], null, {
+    /* A recorded stop open, so what is rolled up shows. */
+    const markup = render([], 1, {
       beside: {
         linked: {
           isLanded: (key) => key === "stop-2",
