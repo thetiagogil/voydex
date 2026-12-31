@@ -189,8 +189,8 @@ VALUES
   (71, 1, 'kanto-trainer-tower', 'Trainer Tower'),
   -- Treasure Beach
   (72, 1, 'kanto-treasure-beach', 'Treasure Beach'),
-  -- Underground Path (Kanto Routes 5-6)
-  (73, 1, 'kanto-underground-path-kanto-routes-5-6', 'Underground Path (Kanto Routes 5-6)'),
+  -- Underground Path (Routes 5 and 6)
+  (73, 1, 'kanto-underground-path-kanto-routes-5-6', 'Underground Path (Routes 5 and 6)'),
   -- Vermilion City
   (74, 1, 'kanto-vermilion-city', 'Vermilion City'),
   -- Victory Road
@@ -1653,8 +1653,8 @@ VALUES
   (807, 1, 'kanto-ss-anne', 'S.S. Anne'),
   -- Rocket Hideout: a Story place with no wild Pokémon (Red / Blue's Rocket Hideout beat)
   (808, 1, 'kanto-rocket-hideout', 'Rocket Hideout'),
-  -- Underground Path (Kanto Routes 7-8): a Story place with no wild Pokémon (Red / Blue's way from Route 8 to Route 7)
-  (809, 1, 'kanto-underground-path-kanto-routes-7-8', 'Underground Path (Kanto Routes 7-8)'),
+  -- Underground Path (Routes 7 and 8): a Story place with no wild Pokémon (Red / Blue's way from Route 8 to Route 7)
+  (809, 1, 'kanto-underground-path-kanto-routes-7-8', 'Underground Path (Routes 7 and 8)'),
   -- Pewter Gym: a Story place with no wild Pokémon (Red / Blue's badge there)
   (810, 1, 'kanto-pewter-gym', 'Pewter Gym'),
   -- Vermilion Gym: a Story place with no wild Pokémon (Red / Blue's badge there)

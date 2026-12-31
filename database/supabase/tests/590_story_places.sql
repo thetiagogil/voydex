@@ -103,7 +103,7 @@ SELECT
             WHERE
                 location_version_groups.version_group_id = 1
                 AND location_version_groups.sort_order BETWEEN 19 AND 39 ORDER BY location_version_groups.sort_order $$, $$
-            VALUES ('Route 6'), ('Vermilion City'), ('S.S. Anne'), ('Vermilion Gym'), ('Route 11'), ('Diglett''s Cave'), ('Pewter Museum of Science'), ('Route 9'), ('Route 10'), ('Rock Tunnel'), ('Lavender Town'), ('Route 8'), ('Underground Path (Kanto Routes 7-8)'), ('Route 7'), ('Celadon City'), ('Celadon Condominiums'), ('Celadon Gym'), ('Rocket Hideout'), ('Pokémon Tower'), ('Route 12'), ('Route 13') $$, 'Red / Blue''s places from Route 6 to Route 13 follow the story');
+            VALUES ('Route 6'), ('Vermilion City'), ('S.S. Anne'), ('Vermilion Gym'), ('Route 11'), ('Diglett''s Cave'), ('Pewter Museum of Science'), ('Route 9'), ('Route 10'), ('Rock Tunnel'), ('Lavender Town'), ('Route 8'), ('Underground Path (Routes 7 and 8)'), ('Route 7'), ('Celadon City'), ('Celadon Condominiums'), ('Celadon Gym'), ('Rocket Hideout'), ('Pokémon Tower'), ('Route 12'), ('Route 13') $$, 'Red / Blue''s places from Route 6 to Route 13 follow the story');
 -- Mewtwo is post-game, optional, after the Pokémon League (where the team enters the Hall of Fame).
 SELECT
     results_eq ($$

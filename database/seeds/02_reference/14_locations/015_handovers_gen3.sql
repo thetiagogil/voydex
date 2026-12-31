@@ -70,7 +70,7 @@ VALUES
   -- Cerulean City in frlg
   -- Jynx for Poliwhirl
   (124, 12400, 9, 6, NULL, 28, NULL, NULL, NULL, 'Dontae', 61, 6100, 'ZYNX', NULL, NULL),
-  -- Underground Path (Kanto Routes 5-6) in frlg
+  -- Underground Path (Routes 5 and 6) in frlg
   -- Nidoran F for Nidoran M, Pokémon FireRed only
   (29, 2900, 73, 6, 9, 28, NULL, NULL, NULL, 'Saige', 32, 3200, 'MS. NIDO', NULL, NULL),
   -- Nidoran M for Nidoran F, Pokémon LeafGreen only
