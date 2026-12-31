@@ -14,7 +14,7 @@ const fakeClient = (stored: Session | null) => {
   return {
     client: {
       auth: {
-        getSession: vi.fn(async () => ({
+        getSession: vi.fn(async (): Promise<unknown> => ({
           data: { session: stored },
           error: null,
         })),
@@ -32,7 +32,10 @@ const fakeClient = (stored: Session | null) => {
 describe("createAuthSessionStore", () => {
   it("reads as loading until the stored session is read", async () => {
     const { client } = fakeClient(session("user-1", "ash@example.com"));
-    const store = createAuthSessionStore(() => client as never);
+    const store = createAuthSessionStore(
+      () => client as never,
+      () => null,
+    );
 
     expect(store.get()).toBeUndefined();
 
@@ -47,7 +50,10 @@ describe("createAuthSessionStore", () => {
 
   it("reads as signed out when nothing is stored", async () => {
     const { client } = fakeClient(null);
-    const store = createAuthSessionStore(() => client as never);
+    const store = createAuthSessionStore(
+      () => client as never,
+      () => null,
+    );
 
     store.subscribe(() => undefined);
     await vi.waitFor(() => expect(store.get()).toBeNull());
@@ -55,7 +61,10 @@ describe("createAuthSessionStore", () => {
 
   it("follows sign-in and sign-out, telling each listener once per change", async () => {
     const { client, emit } = fakeClient(null);
-    const store = createAuthSessionStore(() => client as never);
+    const store = createAuthSessionStore(
+      () => client as never,
+      () => null,
+    );
     const listener = vi.fn();
 
     store.subscribe(listener);
@@ -79,7 +88,7 @@ describe("createAuthSessionStore", () => {
   it("starts once, however many subscribe", () => {
     const { client } = fakeClient(null);
     const getClient = vi.fn(() => client as never);
-    const store = createAuthSessionStore(getClient);
+    const store = createAuthSessionStore(getClient, () => null);
 
     store.subscribe(() => undefined);
     store.subscribe(() => undefined);
@@ -89,9 +98,12 @@ describe("createAuthSessionStore", () => {
   });
 
   it("reads as signed out when Supabase isn't set up", () => {
-    const store = createAuthSessionStore(() => {
-      throw new Error("Missing NEXT_PUBLIC_SUPABASE_URL.");
-    });
+    const store = createAuthSessionStore(
+      () => {
+        throw new Error("Missing NEXT_PUBLIC_SUPABASE_URL.");
+      },
+      () => null,
+    );
 
     store.subscribe(() => undefined);
 
@@ -100,11 +112,64 @@ describe("createAuthSessionStore", () => {
 
   it("keeps a missing email as null", async () => {
     const { client } = fakeClient(session("user-3"));
-    const store = createAuthSessionStore(() => client as never);
+    const store = createAuthSessionStore(
+      () => client as never,
+      () => null,
+    );
 
     store.subscribe(() => undefined);
     await vi.waitFor(() =>
       expect(store.get()).toEqual({ email: null, userId: "user-3" }),
     );
+  });
+
+  describe("a login that needs renewing", () => {
+    it("reads as logged in at once, while the renewal is still asked for", () => {
+      const { client } = fakeClient(null);
+
+      client.auth.getSession.mockReturnValue(new Promise(() => undefined));
+
+      const store = createAuthSessionStore(
+        () => client as never,
+        () => session("user-4", "brock@example.com"),
+      );
+
+      store.subscribe(() => undefined);
+
+      expect(store.get()).toEqual({
+        email: "brock@example.com",
+        userId: "user-4",
+      });
+    });
+
+    it("stays logged in when the renewal can't be reached, since the login is still kept", async () => {
+      const { client, emit } = fakeClient(null);
+      const store = createAuthSessionStore(
+        () => client as never,
+        () => session("user-4", "brock@example.com"),
+      );
+
+      store.subscribe(() => undefined);
+      emit("INITIAL_SESSION", null);
+      await client.auth.getSession.mock.results[0]?.value;
+      await Promise.resolve();
+
+      expect(store.get()?.userId).toBe("user-4");
+    });
+
+    it("reads as signed out once the renewal is refused and the login is gone", () => {
+      const { client, emit } = fakeClient(null);
+      let stored: Session | null = session("user-4");
+      const store = createAuthSessionStore(
+        () => client as never,
+        () => stored,
+      );
+
+      store.subscribe(() => undefined);
+      stored = null;
+      emit("SIGNED_OUT", null);
+
+      expect(store.get()).toBeNull();
+    });
   });
 });
