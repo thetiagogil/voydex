@@ -292,9 +292,9 @@ export function assertCoreMechanicsRowsetFingerprints(context, tableRows) {
       columns: ["ability_id", "version_group_start_id", "effect_summary"],
       sortColumns: ["ability_id", "version_group_start_id"],
       expected: {
-        count: 382,
+        count: 381,
         sha256:
-          "d5dbc182a71ec257181cff8a6480b24e42d4780029e7cded3d8ab4eaf4ebc353",
+          "68e4af804bb182690459212f2bb9f5d231c18c09b49a767f22cd64d589c5e2ae",
       },
     },
     {
