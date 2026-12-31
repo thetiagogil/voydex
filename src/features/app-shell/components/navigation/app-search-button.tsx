@@ -12,6 +12,7 @@ const openSearch = () => setAppSearchOpen(true);
  * The app's search on the top bar. From 1280px a pill that says so with its
  * quick key (⌘K, Ctrl+K off a Mac); under it, where the sections need the
  * room, the magnifier alone, the key in its tip.
+ * A darker red pill (`well`): white is for the page you are on.
  */
 export const AppSearchButton = () => {
   const quickKey = useQuickKeyName();
@@ -20,7 +21,7 @@ export const AppSearchButton = () => {
     <>
       <Button
         type="button"
-        variant="secondary"
+        variant="well"
         aria-haspopup="dialog"
         aria-keyshortcuts={quickKey.shortcut}
         className="max-xl:hidden"
@@ -43,7 +44,7 @@ export const AppSearchButton = () => {
         trigger={
           <Button
             type="button"
-            variant="secondary"
+            variant="well"
             size="icon"
             aria-haspopup="dialog"
             aria-keyshortcuts={quickKey.shortcut}

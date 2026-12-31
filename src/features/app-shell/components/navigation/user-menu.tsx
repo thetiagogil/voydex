@@ -50,8 +50,8 @@ export const UserMenu = () => {
         }
       >
         {/*
-         * Your Pokémon (or your initial in your trainer colour) in a white
-         * band: yours, a sticker like the other things you own.
+         * Your Pokémon (or your initial in your trainer colour), as tall as
+         * the bar's pills and with no edge, like them.
          */}
         <AccountAvatar
           account={account}

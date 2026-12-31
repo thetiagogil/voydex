@@ -131,7 +131,7 @@ export const labels: CatalogueFamily = {
       id: "progress-donut",
       job: "How far, as a ring",
       names: ["ProgressDonut"],
-      options: ["`md`, `sm`, `xs`"],
+      options: ["`md`, `sm`, `xs`", "`tone` `white` on the red top bar"],
       phone: "Same on a phone.",
       never: ["A hand-drawn ring"],
     },

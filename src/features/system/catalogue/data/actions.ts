@@ -47,6 +47,7 @@ export const actions: CatalogueFamily = {
         "`quiet` a small tool beside a section's title or at a list's foot",
         "`inverse` an action on the red top bar",
         "`ghost` bare words or icon inside something that already has an outline",
+        "`well` a tool on the red top bar (the search, the offline status), a darker red pill with no outline",
         "`trail` a picker in the page trail",
         "`bar` a white icon on the phone's red title bar (use `PhoneBarButton` or `PhoneBarLink`)",
         "sizes `default` 36px, `lg` 48px, `icon` 36px, `icon-xs` 28px, `icon-lg` 48px (only the + in a Play's phone bottom bar), all pills, their tap reaching 44px on phones",
@@ -155,7 +156,7 @@ export const actions: CatalogueFamily = {
       options: [
         "`inline` quiet text in a line (a Play's trainer, playtime), padding pulled back",
         "`marks` a few marks that open a tip, 28px with a 44px reach on phones",
-        "`picture` a round picture (your icon on the bar), a 36px sticker in its white band that dims through `group-hover/avatar`",
+        "`picture` a round picture (your icon on the bar), a 36px disc with no band that dims through `group-hover/avatar`",
         "`tile` a small grey tile, its words stacked in the middle, that opens a tip (a region in Statistics). An open place beside it is an `empty-slot` box",
       ],
       phone:

@@ -13,6 +13,8 @@ type ProgressDonutProps = {
    * no figure: its label says it.
    */
   size?: "md" | "sm" | "xs";
+  /* `white` on the red top bar, where the progress blue is hard to see. */
+  tone?: "progress" | "white";
   /* 0 to 100. */
   value: number;
 };
@@ -25,6 +27,7 @@ export const ProgressDonut = ({
   className,
   label,
   size = "md",
+  tone = "progress",
   value,
 }: ProgressDonutProps) => {
   const percentage = Math.round(Math.min(Math.max(value, 0), 100));
@@ -61,7 +64,7 @@ export const ProgressDonut = ({
           r={RADIUS}
           fill="none"
           strokeWidth={size === "xs" ? 16 : 11}
-          className="stroke-track"
+          className={tone === "white" ? "stroke-white/30" : "stroke-track"}
         />
         <circle
           cx="50"
@@ -73,7 +76,8 @@ export const ProgressDonut = ({
           strokeDasharray={CIRCUMFERENCE}
           strokeDashoffset={CIRCUMFERENCE * (1 - percentage / 100)}
           className={cn(
-            "stroke-progress transition-[stroke-dashoffset] duration-700",
+            "transition-[stroke-dashoffset] duration-700",
+            tone === "white" ? "stroke-white" : "stroke-progress",
             percentage === 0 && "opacity-0",
           )}
         />

@@ -22,7 +22,10 @@ import { cva, type VariantProps } from "class-variance-authority";
  * breadcrumb's picker, the more-actions dots in a card's corner. It shows
  * `aria-pressed`. A button that stands on its own on a page is never
  * `ghost`. `bar` is a white icon on the phone's red title bar (back, search,
- * a page's + or Save), a soft white wash under the finger. Words that go somewhere are a
+ * a page's + or Save), a soft white wash under the finger. `well` is a tool on
+ * the red top bar (the search, the offline status): a darker red pill with
+ * white words and no outline, so the page you are on stays the bar's one white
+ * pill. Words that go somewhere are a
  * `TextLink`, not a button. A switched-off button keeps its own colour, paler
  * and without its shadow, whether it is `disabled` or only `aria-disabled`
  * (one that keeps focus).
@@ -51,6 +54,7 @@ const buttonStyles = cva(
         ghost:
           "font-bold text-ink-2 hover:bg-hover hover:text-ink aria-expanded:bg-hover aria-expanded:text-ink aria-pressed:bg-select-soft aria-pressed:text-select-ink",
         bar: "text-white hover:bg-(--bar-hover) active:bg-(--bar-hover) aria-expanded:bg-(--bar-hover) [&_svg:not([class*='size-'])]:size-5",
+        well: "bg-action-lip bg-clip-border font-bold text-white hover:bg-action-deep aria-expanded:bg-action-deep",
         /*
          * A picker at the end of a page trail (a Codex entry's Pokémon):
          * read as the link beside it with a chevron, never as a button.
