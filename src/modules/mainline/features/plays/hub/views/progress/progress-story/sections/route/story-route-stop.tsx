@@ -131,6 +131,8 @@ export const StoryRouteStop = ({
       aria-current={selected ? "true" : undefined}
       data-landed={landed ? "" : undefined}
       data-lit={lit ? "" : undefined}
+      /* Recorded, the line stops at its tinted row, else at its marker. */
+      data-route-mark={tint ? "" : undefined}
       {...(state === "next" ? tourTarget("story-next") : null)}
       {...pointing}
       onClick={onSelect}
@@ -151,9 +153,11 @@ export const StoryRouteStop = ({
     >
       <span
         data-route-node
-        className="grid size-14 shrink-0 place-items-center"
+        /* Its content centred too: a marker a little wider than this still stands on the line. */
+        className="grid size-14 shrink-0 place-content-center place-items-center"
       >
         <span
+          data-route-mark={tint ? undefined : ""}
           className={cn(
             "grid place-items-center rounded-full transition-[box-shadow,scale] duration-150",
             /* Not yet recorded: the place's light hover, its marker grows a little. */
@@ -321,6 +325,7 @@ export const StoryRoutePlace = ({
         className="grid min-h-10 w-14 shrink-0 place-items-center max-md:min-h-11"
       >
         <span
+          data-route-mark
           className={cn(
             /* A light hover: the dot grows a little and the name comes forward. */
             "size-3.5 rounded-full transition-[box-shadow,scale] duration-150 group-hover:scale-125 group-data-lit:scale-125",

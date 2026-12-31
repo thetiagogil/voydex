@@ -47,9 +47,8 @@ the one you're in starts open, and a folded one shows how far along it is as
 a percent, with a line for its optional milestones. The list opens on what
 comes next: the rows that were behind you when you came are rolled up into
 one stop at the head of the line ("9 recorded", from the first of them to
-the last), and pressing it unrolls them above where you are (the next step
-stays where it was on screen, and you scroll up to the earlier ones) and
-rolls them back. The roll stops at the first row still to do, so a milestone you
+the last), and pressing it opens them under it (the page stays where it
+is and the next step moves down) and folds them back. The roll stops at the first row still to do, so a milestone you
 skipped never hides, what you record on this visit stays where it is, a
 stop opened from the map unrolls the rows it is under, and a chapter with
 nothing left shows whole. There is no switch to hide recorded milestones.
@@ -165,8 +164,9 @@ list where you left it (or to the row of a step reached another way, in the
 middle of the screen). The row you come back to flashes the blue ring of
 every landing. A step has two arrows beside it
 that name the steps before and after. The list holds no open step at first,
-so your next objective has its Record on its own row, and recording there
-keeps the list. Pointing at a row, or moving the keyboard onto it, draws its
+so your next objective has its Record on its own row, a round check that
+records it at once (recording with your team is in the opened step), and
+recording there keeps the list. Pointing at a row, or moving the keyboard onto it, draws its
 place on the map as the open one, and pointing at a place on the map lights
 its rows in the list. A map still behind the switch keeps the panel beside
 it, which starts with two buttons that name the steps before and after, in

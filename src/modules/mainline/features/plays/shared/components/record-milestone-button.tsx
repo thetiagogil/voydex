@@ -2,6 +2,7 @@ import type { ComponentProps } from "react";
 
 import { ButtonLink } from "@/shared/components/actions/button-link";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { IconTip } from "@/shared/components/tips/icon-tip";
 import { Button } from "@/shared/components/ui/button";
 
 type RecordMilestoneButtonProps = Omit<
@@ -11,6 +12,11 @@ type RecordMilestoneButtonProps = Omit<
   className?: string;
   /* Opens a page instead, such as Story's record form for a choice. */
   href?: string;
+  /*
+   * Only the check, in a round button that names itself in a tip: the quick
+   * way to record on the milestone's own row. Never with `href`.
+   */
+  iconOnly?: boolean;
   /* "Record Cascade Badge", or a shorter word where the milestone is named beside it. */
   label: string;
   /* While it saves: a spinner in place of the check. */
@@ -33,11 +39,13 @@ type RecordMilestoneButtonProps = Omit<
  * next objective, Story's panel): the page's main action,
  * or a quiet one for a milestone further on (`quiet`),
  * led by a check, its long names wrapping on phones instead of overflowing,
- * or one short word there where the name is already beside it (`phoneLabel`).
+ * or one short word there where the name is already beside it (`phoneLabel`),
+ * or the check alone on the milestone's own row (`iconOnly`).
  */
 export const RecordMilestoneButton = ({
   className,
   href,
+  iconOnly = false,
   label,
   pending = false,
   phoneLabel,
@@ -65,6 +73,27 @@ export const RecordMilestoneButton = ({
       <ButtonLink href={href} wrap className={className}>
         {content}
       </ButtonLink>
+    );
+  }
+
+  if (iconOnly) {
+    return (
+      <IconTip
+        label={label}
+        trigger={
+          <Button
+            type="button"
+            size="icon"
+            pending={pending}
+            variant={quiet ? "secondary" : "default"}
+            aria-label={label}
+            className={className}
+            {...props}
+          >
+            <AppIcon icon={appIcons.status.active} />
+          </Button>
+        }
+      />
     );
   }
 

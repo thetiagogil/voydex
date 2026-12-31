@@ -43,7 +43,7 @@ export const showEveryPlace = async (page: Page) => {
 
 /*
  * The list opens at your next step, with what you had recorded when you came
- * rolled up above it. This unrolls it, so a recorded stop can be pressed.
+ * rolled up above it. This opens it, so a recorded stop can be pressed.
  */
 export const showRecorded = async (page: Page) => {
   const roll = page.locator('[data-route-roll][aria-expanded="false"]');

@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
@@ -72,5 +73,21 @@ describe("ListWithPanel", () => {
     expect(html).not.toContain('data-slot="list-with-panel-over"');
     expect(html).not.toContain("inert");
     expect(html).not.toContain("invisible");
+  });
+
+  it("slides only a list that swaps with what it opens", () => {
+    const draw = (over?: ReactNode) =>
+      renderToStaticMarkup(
+        <ListWithPanel
+          list={<ol />}
+          listWidth="mapPanel"
+          over={over}
+          panel={<p>Kanto</p>}
+        />,
+      ).match(/<div[^>]*data-slot="list-with-panel-list"[^>]*>/)?.[0] ?? "";
+
+    expect(draw()).not.toContain("card-swap");
+    expect(draw(null)).toContain("card-swap");
+    expect(draw(<p>Boulder Badge</p>)).toContain("card-swapped-out");
   });
 });

@@ -88,6 +88,238 @@ test.describe("Story's list beside the map", () => {
     ).toBeVisible();
   });
 
+  test("moves a little as a chapter, a step and the list open, and not on Motion None", async ({
+    page,
+  }) => {
+    const route = page.getByRole("region", { name: "Main game route" });
+    const chapter = route.locator('[data-slot="chapter-toggle"]').first();
+    const step = route.getByRole("button", { name: /^Boulder Badge(?!,)/ });
+
+    await expect(step).toBeVisible(forTheAnswer);
+    /* The longest each part took to move, in milliseconds, by what moved. */
+    await page.evaluate(() => {
+      const took: Record<string, number> = {};
+
+      Object.assign(window, { took });
+      document.addEventListener("transitionend", (event) => {
+        /* Only a fold, and what is straight on a card: a tip slides too. */
+        if (
+          event.propertyName !== "grid-template-rows" &&
+          !(event.target as Element).parentElement?.matches(
+            '[data-slot="card"]',
+          )
+        ) {
+          return;
+        }
+
+        took[event.propertyName] = Math.max(
+          took[event.propertyName] ?? 0,
+          Math.round(event.elapsedTime * 1000),
+        );
+      });
+    });
+    const readTook = (property: string) =>
+      page.evaluate(
+        (name) =>
+          (window as unknown as { took: Record<string, number> }).took[name] ??
+          0,
+        property,
+      );
+    const forget = () =>
+      page.evaluate(() => {
+        const { took } = window as unknown as { took: Record<string, number> };
+
+        for (const name of Object.keys(took)) {
+          delete took[name];
+        }
+      });
+    const foldChapter = async () => {
+      await chapter.click();
+      await expect(step).toHaveCount(0);
+      await chapter.click();
+      await expect(step).toBeVisible();
+    };
+
+    await foldChapter();
+    await expect.poll(() => readTook("grid-template-rows")).toBe(300);
+
+    await step.click();
+    await expect.poll(() => readTook("translate")).toBe(200);
+    await forget();
+    await showAllSteps(page);
+    await expect.poll(() => readTook("translate")).toBe(200);
+
+    await page.evaluate(() => {
+      document.documentElement.dataset.motion = "none";
+    });
+    await forget();
+    await foldChapter();
+    await step.click();
+    await expect(storyDetail(page, "Boulder Badge")).toBeVisible();
+    await showAllSteps(page);
+    await expect(step).toBeVisible();
+    expect(await readTook("grid-template-rows")).toBe(0);
+    expect(await readTook("translate")).toBe(0);
+  });
+
+  test("folds a long chapter from the foot of the screen, with no blank card", async ({
+    page,
+  }) => {
+    const route = page.getByRole("region", { name: "Main game route" });
+    const chapter = route.locator('[data-slot="chapter-toggle"]').first();
+
+    await expect(chapter).toHaveAttribute(
+      "aria-expanded",
+      "true",
+      forTheAnswer,
+    );
+
+    for (const pressed of ["folds", "opens"]) {
+      /* Every frame of the move: how tall it is, and any blank at its foot. */
+      const frames = await chapter.evaluate(async (button: HTMLElement) => {
+        const fold = document.getElementById(
+          button.getAttribute("aria-controls") ?? "",
+        );
+        const content = fold?.firstElementChild?.firstElementChild;
+
+        if (!fold || !content) {
+          throw new Error("The chapter has no fold.");
+        }
+
+        const seen: { blank: number; opacity: string; reach: number }[] = [];
+        const start = performance.now();
+
+        button.click();
+
+        /* Stops short of the end, when an open chapter takes its whole height. */
+        while (performance.now() - start < 250) {
+          await new Promise(requestAnimationFrame);
+
+          const box = fold.getBoundingClientRect();
+
+          seen.push({
+            blank: box.bottom - content.getBoundingClientRect().bottom,
+            opacity: getComputedStyle(content).opacity,
+            reach: box.bottom - window.innerHeight,
+          });
+        }
+
+        return seen;
+      });
+
+      expect(frames.length, pressed).toBeGreaterThan(1);
+
+      for (const frame of frames.slice(0, -1)) {
+        expect(frame.blank, pressed).toBeLessThanOrEqual(1);
+        expect(frame.reach, pressed).toBeLessThanOrEqual(1);
+        expect(frame.opacity, pressed).toBe("1");
+      }
+
+      /* Settled before the next press. */
+      await page.waitForTimeout(400);
+    }
+  });
+
+  test("opens what you've recorded under its row, and the page and map stay still", async ({
+    page,
+  }) => {
+    const roll = page.locator("[data-route-roll]");
+
+    await expect(roll).toHaveAttribute("aria-expanded", "false", forTheAnswer);
+
+    for (const expanded of ["true", "false"]) {
+      /* Every frame of the move: the page, the row pressed and the map. */
+      const places = await roll.evaluate(async (row: HTMLElement) => {
+        const panel = document.querySelector(
+          '[data-slot="list-with-panel-panel"]',
+        );
+        const seen = new Set<string>();
+        const start = performance.now();
+        const look = () =>
+          seen.add(
+            [
+              window.scrollY,
+              Math.round(row.getBoundingClientRect().top),
+              Math.round(panel?.getBoundingClientRect().top ?? -1),
+            ].join(" "),
+          );
+
+        look();
+        row.click();
+
+        while (performance.now() - start < 500) {
+          await new Promise(requestAnimationFrame);
+          look();
+        }
+
+        return [...seen];
+      });
+
+      await expect(roll).toHaveAttribute("aria-expanded", expanded);
+      expect(places).toHaveLength(1);
+      expect(places[0]).not.toMatch(/ -1$/);
+    }
+  });
+
+  test("draws the line in whole dashes, the same space at both markers", async ({
+    page,
+  }) => {
+    const route = page.getByRole("region", { name: "Main game route" });
+
+    await expect(route.locator("[data-route-mark]").first()).toBeVisible(
+      forTheAnswer,
+    );
+
+    /* For each dashed stretch, the space above its first dash and below its last. */
+    const readSpaces = () =>
+      route.evaluate((card) => {
+        const edges = [
+          ...card.querySelectorAll<HTMLElement>("[data-route-mark]"),
+        ]
+          .filter((mark) => !mark.closest("[inert]"))
+          .map((mark) => mark.getBoundingClientRect());
+
+        return [...card.querySelectorAll<SVGLineElement>("line")]
+          .filter(
+            (line) =>
+              !line.closest("[inert]") &&
+              /^\d/.test(line.getAttribute("stroke-dasharray") ?? ""),
+          )
+          .flatMap((line) => {
+            const top = line.ownerSVGElement?.getBoundingClientRect().top ?? 0;
+            const start = top + Number(line.getAttribute("y1"));
+            const end = top + Number(line.getAttribute("y2"));
+            const before = edges.filter((edge) => edge.bottom <= start).at(-1);
+            const after = edges.find((edge) => edge.top >= end);
+
+            /* What is rolled up has no marker showing. */
+            return before && after
+              ? [{ above: start - before.bottom, below: after.top - end }]
+              : [];
+          });
+      });
+
+    const chapter = route.locator('[data-slot="chapter-toggle"]').first();
+
+    for (const state of ["open", "folded"]) {
+      if (state === "folded") {
+        await chapter.click();
+        await expect(route.locator("[data-route-stop]")).toHaveCount(0);
+      }
+
+      await expect
+        .poll(async () => {
+          const spaces = await readSpaces();
+
+          return (
+            spaces.length > 0 &&
+            spaces.every(({ above, below }) => Math.abs(above - below) < 0.6)
+          );
+        }, state)
+        .toBe(true);
+    }
+  });
+
   test("lights a row's place on the map, and a place's rows in the list", async ({
     page,
   }) => {

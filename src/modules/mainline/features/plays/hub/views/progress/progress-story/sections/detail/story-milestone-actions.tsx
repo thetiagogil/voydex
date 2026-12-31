@@ -37,12 +37,15 @@ import {
  * a plus, updating the pencil. Beside the route they sit in the panel's
  * head, across from the milestone's name, so Record says just "Record"
  * there (#547); in the sheet a phone or tablet opens they fill its foot.
+ * On your next step's own row in the list there is only the quick way to
+ * record, a round check: the other ways wait in the opened step.
  */
 export const StoryMilestoneActions = ({
   className,
   inHead = false,
   milestone,
   onAction,
+  onRow = false,
   saving = false,
 }: {
   className?: string;
@@ -50,6 +53,8 @@ export const StoryMilestoneActions = ({
   inHead?: boolean;
   milestone: StoryMilestone;
   onAction: (choice: StoryMilestoneChoice) => void;
+  /* On its row in the list: the check alone, to record it at once. */
+  onRow?: boolean;
   /* Its Record is being saved. */
   saving?: boolean;
 }) => {
@@ -65,6 +70,45 @@ export const StoryMilestoneActions = ({
       earlierCount && !milestone.decisionOptions.length
         ? setAsking(choice)
         : onAction(choice);
+    const confirm = (
+      <ConfirmDialog
+        open={asking !== null}
+        onOpenChange={(open) => {
+          if (!open) {
+            setAsking(null);
+          }
+        }}
+        tone="default"
+        title={`Record ${total} milestones?`}
+        description={`${milestone.name} and the ${earlierCount === 1 ? "one" : earlierCount} before it will be recorded.`}
+        cancelLabel="Cancel"
+        confirmLabel={`Record ${total}`}
+        icon={<AppIcon icon={appIcons.status.active} />}
+        onConfirm={() => {
+          if (asking) {
+            onAction(asking);
+          }
+        }}
+      />
+    );
+
+    if (onRow) {
+      return (
+        <>
+          <RecordMilestoneButton
+            iconOnly
+            {...tourTarget("story-record")}
+            disabled={!milestone.isAvailable}
+            pending={saving}
+            quiet={earlierCount > 0}
+            onClick={() => record("complete")}
+            label={`Record ${milestone.name}`}
+            className={cn("shrink-0", className)}
+          />
+          {confirm}
+        </>
+      );
+    }
 
     /*
      * The main button. It hugs its words in the panel's head, and fills the
@@ -122,25 +166,7 @@ export const StoryMilestoneActions = ({
             </DropdownMenuContent>
           </DropdownMenu>
         ) : null}
-        <ConfirmDialog
-          open={asking !== null}
-          onOpenChange={(open) => {
-            if (!open) {
-              setAsking(null);
-            }
-          }}
-          tone="default"
-          title={`Record ${total} milestones?`}
-          description={`${milestone.name} and the ${earlierCount === 1 ? "one" : earlierCount} before it will be recorded.`}
-          cancelLabel="Cancel"
-          confirmLabel={`Record ${total}`}
-          icon={<AppIcon icon={appIcons.status.active} />}
-          onConfirm={() => {
-            if (asking) {
-              onAction(asking);
-            }
-          }}
-        />
+        {confirm}
       </ButtonGroup>
     );
   }
