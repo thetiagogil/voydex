@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useState } from "react";
 import { toast } from "sonner";
 
 import type { MainlinePlayTeamMember } from "@/modules/mainline/features/plays/shared/types";
@@ -14,6 +14,9 @@ import {
   type TeamMemberEditorSupport,
   type TeamMemberEditorValues,
 } from "@/modules/mainline/features/plays/shared/utils/team-member-editor-model";
+import { useLocalDataRevision } from "@/platform/local-db/local-db-context";
+import { currentPageReadRevision } from "@/platform/local-db/page-reads";
+import { useSaving } from "@/shared/hooks/use-saving";
 
 import { updateMainlinePlayPokemonAction } from "./team-member-mutation-actions";
 
@@ -43,11 +46,25 @@ export const useTeamMemberDraftEdit = ({
   supports: TeamMemberEditorSupport;
 }) => {
   const playPokemonId = member.play_pokemon_id ?? "";
-  const initial = getTeamMemberEditorValues(member);
+  /*
+   * What was just saved stands until the page is drawn with it (its
+   * revision catches up then): the form opened again meanwhile starts from
+   * it, so its next Save never puts the old values back.
+   */
+  const revision = useLocalDataRevision();
+  const [justSaved, setJustSaved] = useState<{
+    /* The first revision whose page has it. */
+    drawnFrom: number;
+    values: TeamMemberEditorValues;
+  } | null>(null);
+  const initial =
+    justSaved && revision < justSaved.drawnFrom
+      ? justSaved.values
+      : getTeamMemberEditorValues(member);
   const [values, setValues] = useState(initial);
   const [isReviewing, setIsReviewing] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [isSaving, startSaving] = useTransition();
+  const [isSaving, startSaving] = useSaving();
   /*
    * Each time the form shows it starts from what is saved now: a drag on
    * the roster, an Undo or a save since the last time must not leave a
@@ -87,7 +104,7 @@ export const useTeamMemberDraftEdit = ({
     const hasFieldChanges = changes.some((item) => item.field !== "slot");
     const toSlot = edited("slot") ? Number(values.slot) : null;
 
-    startSaving(async () => {
+    void startSaving(async () => {
       try {
         if (hasFieldChanges) {
           const result = await updateMainlinePlayPokemonAction({
@@ -101,6 +118,7 @@ export const useTeamMemberDraftEdit = ({
             return;
           }
 
+          setJustSaved({ drawnFrom: currentPageReadRevision(), values });
           toast.success(
             `${values.nickname.trim() || member.species_name} saved`,
           );

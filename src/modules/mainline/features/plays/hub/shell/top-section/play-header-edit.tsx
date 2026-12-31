@@ -1,7 +1,7 @@
 "use client";
 
 import { PlainButton } from "@/shared/components/actions/plain-button";
-import { useId, useState, useTransition, type ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
 import { toast } from "sonner";
 
 import { TRAINER_NAME_MAX_LENGTH } from "@/config/trainer-name";
@@ -26,6 +26,7 @@ import {
   FieldSet,
 } from "@/shared/components/ui/field";
 import { Input } from "@/shared/components/ui/input";
+import { useSaving } from "@/shared/hooks/use-saving";
 
 type PlayHeaderEditProps = {
   data: MainlinePlayShellData;
@@ -63,7 +64,7 @@ const HeaderEditDialog = ({
   title: string;
 }) => {
   const formId = useId();
-  const [isSaving, startSaving] = useTransition();
+  const [isSaving, startSaving] = useSaving();
 
   const save = () =>
     startSaving(async () => {
@@ -114,7 +115,8 @@ const HeaderEditDialog = ({
         className="grid gap-4"
         onSubmit={(event) => {
           event.preventDefault();
-          if (canSave) save();
+          /* Closed, it fades out: nothing left to save. */
+          if (open && canSave) void save();
         }}
       >
         {children}

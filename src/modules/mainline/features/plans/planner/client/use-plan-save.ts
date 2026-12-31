@@ -9,6 +9,7 @@ import { clearPlanDraft } from "@/modules/mainline/features/plans/planner/client
 import { savePlanAction } from "@/modules/mainline/features/plans/planner/client/save-plan-action";
 import { untitledPlanName } from "@/modules/mainline/features/plans/planner/utils/plan-save-input";
 import type { PlanMember } from "@/modules/mainline/features/plans/types";
+import { useSaving } from "@/shared/hooks/use-saving";
 
 type PlanContents = {
   expansions: number[];
@@ -57,7 +58,11 @@ export const usePlanSave = ({
   trainerId: string;
 }) => {
   const router = useRouter();
-  const [isSaving, startSaving] = useTransition();
+  /* Until the page is drawn with it: a new Plan then has its own address. */
+  const [isPending, startTransition] = useTransition();
+  /* Only the save itself, so a saved Plan's next change can be saved at once. */
+  const [isWriting, startWriting] = useSaving();
+  const isSaving = isWriting || (planId === null && isPending);
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
   const [savedSnapshot, setSavedSnapshot] = useState(() =>
     savedContents ? toSnapshot(savedContents) : null,
@@ -70,8 +75,8 @@ export const usePlanSave = ({
    * name dialog shows it), else null.
    */
   const saveAs = ({ name: planName }: { name: string }) =>
-    new Promise<string | null>((resolve) =>
-      startSaving(async () => {
+    new Promise<string | null>((resolve) => {
+      const saving = startWriting(async () => {
         const result = await savePlanAction({
           expansionVersionGroupIds: contents.expansions,
           members: contents.members,
@@ -102,8 +107,10 @@ export const usePlanSave = ({
         setSavedSnapshot(toSnapshot(contents));
         toast.success(`${savedName} saved`);
         resolve(null);
-      }),
-    );
+      });
+
+      startTransition(() => saving);
+    });
 
   const save = () => {
     if (!planId) {
