@@ -53,14 +53,18 @@ test.describe("Story choices", () => {
       .click();
     await picked;
 
+    /* Recorded, it is rolled up as you come back. */
     await page.goto(storyPath);
-    await expect(stop(page)).toBeVisible(forTheAnswer);
+    await expect(page.locator("[data-route-roll]").first()).toBeVisible(
+      forTheAnswer,
+    );
+    await showRecorded(page);
+    await expect(stop(page)).toBeVisible();
     /* Totodile shows once, on the stop's right, and the marker is unchanged. */
     await expect(totodile(stop(page))).toHaveCount(1);
     expect(await routeMark(page)).toEqual(undecided);
 
     /* Its detail names Totodile once, under Decision, not in its head too. */
-    await showRecorded(page);
     await stop(page).click();
     const detail = storyDetail(page, "Choose Starter");
 

@@ -240,18 +240,16 @@ test.describe("Progress on a phone", () => {
 
     await expect(next).toBeInViewport({ ratio: 1 });
 
-    /* What's behind it waits above, rolled up under its button, not to be pressed. */
+    /* What's behind it waits above, rolled up in its button. */
     await expect(page.locator("[data-route-roll]").first()).toBeInViewport({
       ratio: 1,
     });
-    expect(
-      await page
+    await expect(
+      page
         .getByRole("region", { name: "Main Story" })
         .locator("li")
-        .filter({ hasText: "Thunder Badge" })
-        .first()
-        .evaluate((row) => (row as HTMLElement).inert),
-    ).toBe(true);
+        .filter({ hasText: "Thunder Badge" }),
+    ).toHaveCount(0);
     expect(await findSmallTaps(page)).toEqual([]);
   });
 

@@ -37,6 +37,7 @@ type ListWithPanelProps = {
    * What the picked item shows in the list's place, from 1024px, where the
    * panel holds something else (a map). The list keeps its room and its
    * place in the scroll under it, so closing it finds the list as it was.
+   * Null while nothing is open: a list that never swaps leaves it out.
    */
   over?: ReactNode;
   /*
@@ -54,13 +55,15 @@ type ListWithPanelProps = {
  * the panel is hidden and the page opens the picked item in a sheet.
  * With `over`, the picked item stands where the list was and follows the
  * scroll as the panel does, and the list waits under it, out of sight and
- * out of reach.
+ * out of reach. The two swap with a short slide of what is on their cards
+ * (`card-swap`): the item comes in from the right, the list back from the
+ * left. Going from one open item to the next has none.
  */
 export const ListWithPanel = ({
   head,
   list,
   listWidth,
-  over = null,
+  over,
   panel,
 }: ListWithPanelProps) => {
   const [panelStyle, bindPanel] = useStickyPanel<HTMLDivElement>();
@@ -88,7 +91,7 @@ export const ListWithPanel = ({
         className={cn(
           "grid min-w-0 content-start gap-6 lg:col-start-1",
           head ? "lg:row-start-2" : "lg:row-start-1",
-          over && "invisible",
+          over ? "card-swapped-out invisible" : over === null && "card-swap",
         )}
       >
         {list}
@@ -99,7 +102,7 @@ export const ListWithPanel = ({
           data-slot="list-with-panel-over"
           style={overStyle}
           className={cn(
-            "sticky-panel min-w-0 lg:col-start-1",
+            "sticky-panel card-swap card-swap-enter min-w-0 lg:col-start-1",
             head ? "lg:row-start-2" : "lg:row-start-1",
           )}
         >

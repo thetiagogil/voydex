@@ -207,7 +207,6 @@ test.describe("Progress", () => {
     await expect(route.locator('[data-slot="card"]')).toHaveCount(0);
     const mainStory = route.getByRole("region", { name: "Main Story" });
     const pokedex = route.getByRole("button", { name: /^Receive Pokédex/ });
-    const rolledUp = mainStory.locator("li[inert]");
 
     await pokedex.click();
     const panel = storyDetail(page, "Receive Pokédex");
@@ -245,42 +244,69 @@ test.describe("Progress", () => {
     await expect(pokedex).toBeVisible();
     await expect(mainStory.getByText(/^2 of \d+$/)).toBeVisible();
 
-    /* Come back, and it is rolled up with the rest behind you: there, but not to be pressed. */
+    /* Come back, and it is rolled up with the rest behind you. */
     await page.reload();
     const roll = mainStory.locator("[data-route-roll]");
     const next = route.getByRole("button", { name: /^Boulder Badge(?!,)/ });
 
     await expect(roll).toHaveAttribute("aria-expanded", "false", forTheAnswer);
     await expect(roll).toHaveAccessibleName(/^2 recorded/);
-    await expect(rolledUp).not.toHaveCount(0);
-    expect(await pokedex.evaluate((stop) => stop.closest("li")?.inert)).toBe(
-      true,
-    );
+    await expect(pokedex).toHaveCount(0);
+    /* On a small phone a long "from where to where" is cut, and never widens the list. */
+    const screen = page.viewportSize();
+
+    if (screen && screen.width < 768) {
+      await page.setViewportSize({ ...screen, width: 360 });
+      expect(
+        await mainStory.evaluate((card) => {
+          const right = (element: Element) =>
+            Math.floor(element.getBoundingClientRect().right);
+
+          return {
+            card: right(card) <= document.documentElement.clientWidth,
+            rows: [...card.querySelectorAll("button")].every(
+              (row) => right(row) <= right(card),
+            ),
+          };
+        }),
+      ).toEqual({ card: true, rows: true });
+      await page.setViewportSize(screen);
+    }
+
     /* The first row to press is one still to do. */
-    await expect(
-      mainStory.locator("li:not([inert])").first(),
-    ).not.toContainText(/Receive Pokédex|Choose Starter/);
+    await expect(mainStory.getByRole("listitem").first()).not.toContainText(
+      /Receive Pokédex|Choose Starter/,
+    );
     await expect(next).toBeVisible();
     await expectAccessible(page);
 
-    /* The button unrolls them above where you are: your next step stays where it was. */
-    const before = await next.boundingBox();
+    /* The button opens them under it, and the page stays where it was. */
+    await roll.scrollIntoViewIfNeeded();
+    const readPlace = async () => ({
+      row: Math.round((await roll.boundingBox())!.y),
+      scroll: await page.evaluate(() => window.scrollY),
+    });
+    const before = await readPlace();
 
     await roll.click();
     await expect(roll).toHaveAttribute("aria-expanded", "true");
     /* Open, it says what pressing it does. */
     await expect(roll).toHaveAccessibleName("Hide recorded");
-    await expect(rolledUp).toHaveCount(0);
-    expect((await next.boundingBox())!.y).toBeCloseTo(before!.y, 0);
-    /* The earlier ones are above it, a scroll away. */
-    await pokedex.scrollIntoViewIfNeeded();
     await expect(pokedex).toBeVisible();
+    /* Fully open, your next step stands under the earlier ones. */
+    await expect
+      .poll(
+        async () =>
+          (await next.boundingBox())!.y > (await pokedex.boundingBox())!.y,
+      )
+      .toBe(true);
+    expect(await readPlace()).toEqual(before);
     await expectAccessible(page);
 
     /* And rolls them back. */
     await roll.click();
     await expect(roll).toHaveAttribute("aria-expanded", "false");
-    await expect(rolledUp).not.toHaveCount(0);
+    await expect(pokedex).toHaveCount(0);
   });
 
   test("shows the places on the way, with their battles and Pokémon", async ({

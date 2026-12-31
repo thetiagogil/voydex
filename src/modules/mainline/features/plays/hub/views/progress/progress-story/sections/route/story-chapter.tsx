@@ -1,6 +1,7 @@
 import { useId, type ReactNode } from "react";
 
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { FoldPanel } from "@/shared/components/surfaces/fold";
 import { cn } from "@/shared/utils/cn";
 
 import {
@@ -68,12 +69,10 @@ export const StoryChapter = ({
         {lineIn ? (
           <StoryRouteLine className="top-0 h-1/2" kind={lineIn} />
         ) : null}
-        {lineOut ? (
-          <StoryRouteLine className="top-1/2 h-1/2" kind={lineOut} />
-        ) : null}
         {/* On the line, where a stop's marker stands. */}
         <span className="relative grid w-14 shrink-0 place-items-center">
           <span
+            data-route-mark
             className={cn(
               "grid size-7 place-items-center rounded-full",
               isFinished
@@ -86,8 +85,11 @@ export const StoryChapter = ({
             <AppIcon icon={appIcons.milestones.story} size="sm" />
           </span>
         </span>
-        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <span className="flex min-w-0 flex-wrap items-baseline gap-x-2">
+        {lineOut ? (
+          <StoryRouteLine className="top-1/2 h-1/2" kind={lineOut} />
+        ) : null}
+        <div className="min-w-0 flex-1">
+          <div className="flex min-w-0 flex-wrap items-baseline gap-x-2">
             <h3
               className={cn(
                 "title-bar",
@@ -112,16 +114,19 @@ export const StoryChapter = ({
                 {done} of {total}
               </span>
             ) : null}
-          </span>
-          {!open && optionalTotal ? (
-            <span className="text-ink-3 copy-meta">
-              {optionalDone} of {optionalTotal} optional recorded
-            </span>
+          </div>
+          {/* It folds the other way, so the name glides instead of jumping. */}
+          {optionalTotal ? (
+            <FoldPanel id={`${bodyId}-optional`} open={!open} uncovers>
+              <p className="text-ink-3 copy-meta pt-0.5">
+                {optionalDone} of {optionalTotal} optional recorded
+              </p>
+            </FoldPanel>
           ) : null}
-        </span>
+        </div>
         {/* Folded, how far along it is, as a figure. */}
         {!open && total ? (
-          <span className="text-ink-2 copy-meta shrink-0 tabular-nums">
+          <span className="text-ink-2 copy-meta shrink-0 tabular-nums transition-opacity duration-300 starting:opacity-0">
             {percent}%
           </span>
         ) : null}
@@ -134,7 +139,9 @@ export const StoryChapter = ({
         />
       </div>
 
-      <div id={bodyId}>{open ? children : null}</div>
+      <FoldPanel id={bodyId} open={open} uncovers>
+        {children}
+      </FoldPanel>
     </section>
   );
 };
