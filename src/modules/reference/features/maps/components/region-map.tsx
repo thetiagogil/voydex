@@ -104,6 +104,26 @@ const maxNamedLit = 8;
 const tagClassName =
   "bg-surface text-link copy-mark inset-ring-action/25 grid min-h-6 place-items-center rounded-full px-2 whitespace-nowrap inset-ring";
 
+/* A town's or a cave's button: what it takes past its picture lies under a short road's spot. */
+const placeReachClassName =
+  "min-h-6 min-w-6 place-items-center outline-none after:absolute after:-inset-2 after:z-1 pointer-coarse:after:-inset-3.5";
+
+/*
+ * The focus ring of a button whose reach lies over its neighbours. Only the
+ * ring goes over them: `focus-ring` lifts all of the button, and its reach
+ * would take their clicks.
+ */
+const MapFocusRing = ({ className }: { className: string }) => (
+  <span
+    aria-hidden
+    data-focus-ring
+    className={cn(
+      "pointer-events-none absolute inset-0 z-20 rounded-[inherit] outline-offset-2 outline-(--focus)",
+      className,
+    )}
+  />
+);
+
 /* A road's straight stretches as boxes round it, on the sheet. */
 const getRoadBoxes = (map: RegionMapDrawing, roads: readonly MapRoad[]) => {
   const stretches = roads.flatMap((road) =>
@@ -236,7 +256,13 @@ const getMiddle = (points: readonly MapPoint[]): MapPoint | null => {
   ];
 };
 
-/* A town's or a cave's place on the map, with its tip when it has one. */
+/*
+ * A town's or a cave's place on the map, with its tip when it has one.
+ * It has no layer of its own (no `z-index`, no `translate`), so what is in
+ * it takes its own on the sheet: the reach of a tap at the bottom (`z-1`),
+ * then the spot of a short road (`z-5`), then all you can see (`z-10`). A
+ * click on a picture or a name is then always its own.
+ */
 const PlaceBox = ({
   children,
   style,
@@ -246,19 +272,20 @@ const PlaceBox = ({
   style: { left: string; top: string };
   tip?: ReactNode;
 }) => {
-  const className =
-    "absolute z-10 grid -translate-x-1/2 -translate-y-1/2 place-items-center";
+  const className = "relative grid w-max place-items-center";
 
-  return tip ? (
-    <Tooltip>
-      <TooltipTrigger render={<div className={className} style={style} />}>
-        {children}
-      </TooltipTrigger>
-      <TooltipContent variant="card">{tip}</TooltipContent>
-    </Tooltip>
-  ) : (
-    <div className={className} style={style}>
-      {children}
+  return (
+    <div className="absolute grid size-0 place-content-center" style={style}>
+      {tip ? (
+        <Tooltip>
+          <TooltipTrigger render={<div className={className} />}>
+            {children}
+          </TooltipTrigger>
+          <TooltipContent variant="card">{tip}</TooltipContent>
+        </Tooltip>
+      ) : (
+        <div className={className}>{children}</div>
+      )}
     </div>
   );
 };
@@ -1279,7 +1306,7 @@ export const RegionMap = ({
               </span>
             );
             const caveDotClassName = cn(
-              "relative transition-[scale,opacity] duration-150 group-hover/place:scale-125",
+              "relative z-10 transition-[scale,opacity] duration-150 group-hover/place:scale-125",
               charted ? "size-4 rounded-xs" : "size-3.5 rounded-full",
               paleClassName,
               view.walked
@@ -1294,7 +1321,7 @@ export const RegionMap = ({
               <span
                 data-map-town={view.slug}
                 className={cn(
-                  "relative grid min-h-6 min-w-6 place-items-center border-2 transition-[scale,opacity] duration-150 group-hover/place:scale-105",
+                  "relative z-10 grid min-h-6 min-w-6 place-items-center border-2 transition-[scale,opacity] duration-150 group-hover/place:scale-105",
                   /* A block stays solid while others are lit, so no road shows through it: only its picture fades. */
                   pale && "grayscale",
                   view.walked
@@ -1345,7 +1372,7 @@ export const RegionMap = ({
               <span
                 data-map-town={view.slug}
                 className={cn(
-                  "bubble relative grid size-6.5 place-items-center rounded-full transition-[scale,opacity] duration-150 group-hover/place:scale-115",
+                  "bubble relative z-10 grid size-6.5 place-items-center rounded-full transition-[scale,opacity] duration-150 group-hover/place:scale-115",
                   paleClassName,
                   view.walked
                     ? "bg-progress text-white"
@@ -1374,7 +1401,6 @@ export const RegionMap = ({
                   aria-current={selected ? "true" : undefined}
                   aria-label={`${view.name}${view.walked ? ", passed" : ""}`}
                   onClick={() => onPlaceSelect(view.slug)}
-                  /* No `focus-ring`: it lifts all of the button, and its reach would take the towns' clicks. */
                   className="group/road pointer-events-none absolute rounded-full outline-none"
                   style={{
                     height: share(height, sheet.height),
@@ -1398,12 +1424,13 @@ export const RegionMap = ({
                   ))}
                   {/*
                    * A short road lies under the reach of the towns and roads
-                   * beside it: its own spot goes over them, clear of their dots.
+                   * beside it: its own spot goes over them, clear of their
+                   * dots and under every name.
                    */}
                   {spot ? (
                     <span
                       data-map-road-spot={view.slug}
-                      className="pointer-events-auto absolute z-20 cursor-pointer"
+                      className="pointer-events-auto absolute z-5 cursor-pointer"
                       style={{
                         height: share(spot.bottom - spot.top, height),
                         left: share(spot.left - box.left, width),
@@ -1412,12 +1439,7 @@ export const RegionMap = ({
                       }}
                     />
                   ) : null}
-                  {/* Only its ring goes over the towns at its ends. */}
-                  <span
-                    aria-hidden
-                    data-focus-ring
-                    className="pointer-events-none absolute inset-0 z-20 rounded-full outline-offset-2 outline-(--focus) group-focus-visible/road:outline-3"
-                  />
+                  <MapFocusRing className="group-focus-visible/road:outline-3" />
                 </button>
               ) : null;
 
@@ -1530,26 +1552,39 @@ export const RegionMap = ({
                             aria-current={mark.selected ? "true" : undefined}
                             aria-label={mark.label}
                             onClick={mark.onSelect}
-                            className={cn(
-                              "focus-ring relative grid place-items-center rounded-full transition-[scale] duration-150 hover:scale-108 max-md:after:absolute max-md:after:-inset-x-0.5 max-md:after:-inset-y-2",
-                              /* Over its neighbours, so they never cut its ring. */
-                              mark.selected &&
-                                "outline-action z-10 outline-[3px] outline-offset-1",
-                            )}
+                            /* Its reach lies under a short road's spot, as a town's does. */
+                            className="group/mark relative grid place-items-center rounded-full outline-none max-md:after:absolute max-md:after:-inset-x-0.5 max-md:after:-inset-y-2 max-md:after:z-1"
                           >
-                            {mark.node}
+                            <span
+                              className={cn(
+                                "relative z-10 grid place-items-center rounded-full transition-[scale] duration-150 group-hover/mark:scale-108",
+                                /* Over its neighbours, so they never cut its ring. */
+                                mark.selected &&
+                                  "outline-action z-11 outline-[3px] outline-offset-1",
+                              )}
+                            >
+                              {mark.node}
+                            </span>
+                            <MapFocusRing className="group-focus-visible/mark:outline-3" />
                           </button>
                         ))}
                         {glow}
                       </span>
                     ) : null}
                     {isRoad ? (
-                      <span className={cn("absolute", nameSide)}>{name}</span>
+                      <span
+                        className={cn(
+                          "pointer-events-none absolute z-10",
+                          nameSide,
+                        )}
+                      >
+                        {name}
+                      </span>
                     ) : view.plain ? (
                       <span className="relative grid place-items-center">
                         {dot}
                         <span
-                          className={cn("absolute", nameSide)}
+                          className={cn("absolute z-10", nameSide)}
                           style={nameStyle}
                         >
                           {name}
@@ -1564,15 +1599,15 @@ export const RegionMap = ({
                         onClick={() => onPlaceSelect(view.slug)}
                         style={marks.length ? undefined : buttonStyle}
                         className={cn(
-                          "focus-ring group/place rounded-full",
+                          "group/place rounded-full",
                           marks.length
                             ? /* A name is short: its tap area is 24px at least. */
                               cn(
-                                "absolute grid min-h-6 min-w-6 place-items-center",
+                                "focus-ring absolute z-10 grid min-h-6 min-w-6 place-items-center",
                                 nameSide,
                                 "mt-0 mb-0",
                               )
-                            : "relative grid min-h-6 min-w-6 place-items-center after:absolute after:-inset-2 pointer-coarse:after:-inset-3.5",
+                            : cn("relative grid", placeReachClassName),
                         )}
                       >
                         {marks.length ? null : dot}
@@ -1580,11 +1615,14 @@ export const RegionMap = ({
                           name
                         ) : (
                           <span
-                            className={cn("absolute", nameSide)}
+                            className={cn("absolute z-10", nameSide)}
                             style={nameStyle}
                           >
                             {name}
                           </span>
+                        )}
+                        {marks.length ? null : (
+                          <MapFocusRing className="group-focus-visible/place:outline-3" />
                         )}
                       </button>
                     )}
@@ -1628,9 +1666,13 @@ export const RegionMap = ({
                             aria-current={selected ? "true" : undefined}
                             aria-label={`${view.name}, its other way in`}
                             onClick={() => onPlaceSelect(view.slug)}
-                            className="focus-ring group/place relative grid min-h-6 min-w-6 place-items-center rounded-full after:absolute after:-inset-2 pointer-coarse:after:-inset-3.5"
+                            className={cn(
+                              "group/place relative grid rounded-full",
+                              placeReachClassName,
+                            )}
                           >
                             {doorDot}
+                            <MapFocusRing className="group-focus-visible/place:outline-3" />
                           </button>
                         )}
                       </PlaceBox>
