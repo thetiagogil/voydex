@@ -3,7 +3,10 @@
 import type { Session } from "@supabase/supabase-js";
 import { useSyncExternalStore } from "react";
 
-import { getBrowserSupabaseClient } from "@/platform/supabase/browser-client";
+import {
+  getBrowserSupabaseClient,
+  readStoredSession,
+} from "@/platform/supabase/browser-client";
 
 /* Who is signed in on this browser. Signing in is only for backups. */
 export type AuthSession = {
@@ -43,8 +46,16 @@ const sameSession = (a: AuthSessionState, b: AuthSessionState) =>
  * browser's storage, then kept current by Supabase's sign-in, sign-out,
  * refresh and email-change events. A missing Supabase setting reads as
  * signed out, so the app still opens.
+ *
+ * A login is renewed about every hour, which needs the network. Offline
+ * Supabase tries for half a minute and then answers "no session", though
+ * the login is still kept (`readStored`). So the kept login counts from the
+ * start, and you are logged out only once it is gone.
  */
-export const createAuthSessionStore = (getClient: () => AuthClient) => {
+export const createAuthSessionStore = (
+  getClient: () => AuthClient,
+  readStored: () => Session | null,
+) => {
   let current: AuthSessionState = undefined;
   let started = false;
   const listeners = new Set<() => void>();
@@ -72,12 +83,16 @@ export const createAuthSessionStore = (getClient: () => AuthClient) => {
       return;
     }
 
-    client.auth.onAuthStateChange((_event, session) => {
-      set(toAuthSession(session));
-    });
+    const settle = (session: Session | null) =>
+      set(toAuthSession(session ?? readStored()));
+    const stored = toAuthSession(readStored());
+
+    if (stored) set(stored);
+
+    client.auth.onAuthStateChange((_event, session) => settle(session));
     client.auth.getSession().then(
-      ({ data }) => set(toAuthSession(data.session)),
-      () => set(null),
+      ({ data }) => settle(data.session),
+      () => settle(null),
     );
   };
 
@@ -94,7 +109,10 @@ export const createAuthSessionStore = (getClient: () => AuthClient) => {
   };
 };
 
-const store = createAuthSessionStore(getBrowserSupabaseClient);
+const store = createAuthSessionStore(
+  getBrowserSupabaseClient,
+  readStoredSession,
+);
 
 /* The signed-in account on this browser; see `AuthSessionState`. */
 export const useAuthSession = (): AuthSessionState =>

@@ -20,16 +20,14 @@ import {
 } from "@/platform/supabase/browser-client";
 
 /*
- * Signs this browser out of the account. Signing out everywhere needs the
- * network; without it Supabase keeps the session, so this browser is signed
- * out on its own instead and never stays signed in after Log out.
+ * Signs this browser out of the account, and only this one: your other
+ * devices stay logged in and keep backing up. It needs no network: the login
+ * leaves this browser first, and the server hears of it when it can.
  */
 export const signOutOfAccount = async (
   auth: Pick<BrowserSupabaseClient["auth"], "signOut">,
 ) => {
-  const { error } = await auth.signOut();
-
-  if (error) await auth.signOut({ scope: "local" });
+  await auth.signOut({ scope: "local" });
 };
 
 /*

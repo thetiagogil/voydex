@@ -97,12 +97,14 @@ above as the source of truth but moves where they live:
   up to the account one last time, empties the device's own tables (Plays,
   Plans, tags, rules, favourites, the profile and settings), brings back
   what the device had before the account logged in (with nothing set aside
-  it is left as a new device) and signs the browser out. Its downloaded
-  game data stays. If the last backup can't go up, nothing is removed:
+  it is left as a new device) and signs this browser out. Your other
+  devices stay logged in. Its downloaded game data stays. If the last backup can't go up, nothing is removed:
   offline, you stay logged in or log out anyway and lose what changed since
   the last backup; when another device saved a newer one, you choose which
   to keep first, or log out anyway.
-- **Login** stays with Supabase Auth.
+- **Login** stays with Supabase Auth. It is renewed about every hour, which
+  needs the network: offline the app opens at once with the login the browser
+  keeps, and you are logged out only when the server refuses to renew it.
 
 Data lives per browser: moving it to another browser or device takes a backup
 file or an account. A Play saves game data IDs, so an ID never disappears or

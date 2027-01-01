@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "../support/test";
 
-import { newDevice } from "../support/accounts";
+import { newDevice, newTestEmail } from "../support/accounts";
+import { ageLogin, logInToNewAccount } from "../support/auth";
 import { startPlay, uniquePlayName } from "../support/plays";
 
 /*
@@ -92,6 +93,31 @@ test.describe("Offline", () => {
 
     await page.goto(playUrl);
     await expect(page.getByRole("heading", { level: 1, name })).toBeVisible();
+  });
+
+  test("logged in, the app opens at once however long ago you used it", async ({
+    context,
+    page,
+  }) => {
+    test.slow();
+
+    const email = newTestEmail("offline-open");
+
+    await logInToNewAccount(page, email);
+    await waitForOfflineCopy(page);
+    await page.goto("/app/settings?section=account");
+    await expect(page.getByText(email).first()).toBeVisible();
+
+    /* Its login is due to be renewed, which needs the network. */
+    await ageLogin(page);
+    await context.setOffline(true);
+    await page.reload();
+    /* Supabase gives up after about 25 seconds: the app never waits for it. */
+    await expect(page.getByText(email).first()).toBeVisible({
+      timeout: 10_000,
+    });
+    await page.waitForTimeout(30_000);
+    await expect(page.getByText(email).first()).toBeVisible();
   });
 
   test("a page never opened says it isn't saved, and one opened before opens", async ({

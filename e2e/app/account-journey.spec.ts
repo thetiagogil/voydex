@@ -1,20 +1,15 @@
 import { readFile } from "node:fs/promises";
 
-import {
-  expect,
-  test,
-  type Browser,
-  type Page,
-  passTourOffer,
-  passTrainerStep,
-} from "../support/test";
+import { expect, test, type Page } from "../support/test";
 
 import { newTestEmail, newDevice } from "../support/accounts";
 import { forTheAnswer, waitForAction } from "../support/actions";
 import {
+  accountRequests,
   backUpNow,
   createAccount,
   logIn,
+  newDeviceFor,
   waitForFirstBackup,
 } from "../support/auth";
 import { startPlay, uniquePlayName } from "../support/plays";
@@ -30,19 +25,6 @@ import { startPlay, uniquePlayName } from "../support/plays";
  * them.
  */
 test.use({ storageState: newDevice });
-
-const accountRequests = /127\.0\.0\.1:54621\/(rest|storage)\//;
-
-const newDeviceFor = async (browser: Browser) => {
-  const context = await browser.newContext({ storageState: newDevice });
-
-  const page = await context.newPage();
-
-  await passTrainerStep(page);
-  await passTourOffer(page);
-
-  return { context, page };
-};
 
 const appReady = (page: Page) =>
   expect(page.getByRole("navigation").first()).toBeVisible(forTheAnswer);
