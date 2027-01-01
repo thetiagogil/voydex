@@ -85,6 +85,8 @@ export type AccountBackupStatus =
 const saveDelayMs = 5000;
 /* After a failure, try again this much later. */
 const retryDelayMs = 60_000;
+/* Sooner while the app waits behind it: the account didn't open after Log in. */
+const openRetryDelayMs = 10_000;
 const offlineBackupMessage =
   "You're offline. Your account backs up when you're back online.";
 /* After losing an upload race, look again soon. */
@@ -204,18 +206,21 @@ const showOpen = (pending: boolean) => {
   if (!pending) {
     openProgress = null;
     openProblem = null;
-
-    if (openStall !== null) clearTimeout(openStall);
-
-    openStall = null;
+    stopOpenStall();
   }
 
   tellOpen();
 };
 
+const stopOpenStall = () => {
+  if (openStall !== null) clearTimeout(openStall);
+
+  openStall = null;
+};
+
 /* Something moved: the stall guard starts again. */
 const watchOpenStall = () => {
-  if (openStall !== null) clearTimeout(openStall);
+  stopOpenStall();
 
   const round = openRound;
 
@@ -445,6 +450,8 @@ const run = async ({
   if (!offline) setStatus({ status: "saving" });
 
   let opening = false;
+  /* Trying again can't help: another account's changes wait for you here. */
+  let needsYou = false;
 
   try {
     const { db } = await openLocalDb();
@@ -460,19 +467,24 @@ const run = async ({
      */
     if (state.accountId !== userId) {
       opening = true;
-      setOpenProblem(null);
+
+      if (openPending) watchOpenStall();
 
       if (
         state.accountId &&
         (await hasUnsavedChanges(db)) &&
         !(await isAccountDeleted(state.accountId))
       ) {
+        needsYou = true;
         throw new LocalDbError(
           "This device has changes from another account that aren't backed up yet. Log out, log in to that account so they back up, then log in here again.",
         );
       }
 
       const [newest = null] = await account.list();
+
+      /* What stopped the last try stays on its step until this one gets on. */
+      setOpenProblem(null);
 
       if (!state.accountId && (await hasOwnData(db))) {
         await setOwnDataAside(db, ownDataStore);
@@ -550,7 +562,13 @@ const run = async ({
     setStatus({ message, status: "failed" });
 
     if (opening) {
-      setOpenProblem(message, { needsNewest: needsNewestApp(error) });
+      const needsNewest = needsNewestApp(error);
+
+      stopOpenStall();
+      setOpenProblem(message, { needsNewest });
+
+      /* Offline, coming back online runs it again (`startAccountBackups`). */
+      if (!offline && !needsNewest && !needsYou) schedule(openRetryDelayMs);
 
       return "unopened";
     }

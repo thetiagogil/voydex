@@ -3,8 +3,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 const reloadNewest = vi.fn(async () => undefined);
 const takeAccountBackup = vi.fn<() => Promise<void>>();
 const backUpDevice = vi.fn(async () => ({ status: "unchanged" }));
-/* The account this device holds. */
-const device = vi.hoisted(() => ({ accountId: null as string | null }));
+/* The account this device holds, and whether it has changes not backed up. */
+const device = vi.hoisted(() => ({
+  accountId: null as string | null,
+  unsaved: false,
+}));
 
 vi.mock("@/platform/offline/release-copy", () => ({ reloadNewest }));
 vi.mock("@/platform/supabase/browser-client", () => ({
@@ -21,7 +24,7 @@ vi.mock("@/platform/local-db/account-backups", () => ({
 vi.mock("@/platform/local-db/device-account", () => ({
   backUpDevice,
   hasOwnData: async () => false,
-  hasUnsavedChanges: async () => false,
+  hasUnsavedChanges: async () => device.unsaved,
   readDeviceAccount: async () => ({ accountId: device.accountId }),
   takeAccountBackup,
 }));
@@ -75,14 +78,14 @@ beforeEach(() => {
 
   vi.stubGlobal("window", {
     addEventListener: () => undefined,
-    clearTimeout,
+    clearTimeout: (id?: number) => clearTimeout(id),
     localStorage: {
       getItem: (key: string) => store.get(key) ?? null,
       removeItem: (key: string) => store.delete(key),
       setItem: (key: string, value: string) => store.set(key, value),
     },
     removeEventListener: () => undefined,
-    setTimeout,
+    setTimeout: (run: () => void, delayMs?: number) => setTimeout(run, delayMs),
   });
   vi.stubGlobal("document", {
     addEventListener: () => undefined,
@@ -95,7 +98,9 @@ afterEach(() => {
   stop?.();
   stop = undefined;
   device.accountId = null;
+  device.unsaved = false;
   vi.clearAllMocks();
+  vi.useRealTimers();
   vi.unstubAllGlobals();
 });
 
@@ -135,6 +140,73 @@ describe("Try again when the account didn't open", () => {
 
     expect(reloadNewest).not.toHaveBeenCalled();
     expect(takeAccountBackup).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe("An account that didn't open tries again by itself", () => {
+  const problem = "The account backup didn't download.";
+
+  beforeEach(() => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+  });
+
+  it("keeps trying every few seconds while the connection is the problem", async () => {
+    const runner = await openFailing(notDownloaded);
+
+    expect(runner.useAccountOpenProblem()).toBe(problem);
+
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(takeAccountBackup).toHaveBeenCalledTimes(2);
+
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(takeAccountBackup).toHaveBeenCalledTimes(3);
+    expect(runner.useAccountOpenProblem()).toBe(problem);
+  });
+
+  it("stops once the account is in", async () => {
+    const runner = await openFailing(notDownloaded);
+
+    takeAccountBackup.mockImplementation(async () => {
+      device.accountId = "trainer";
+    });
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(takeAccountBackup).toHaveBeenCalledTimes(2);
+    expect(runner.useAccountOpenProblem()).toBeNull();
+
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect(takeAccountBackup).toHaveBeenCalledTimes(2);
+  });
+
+  it.each([
+    ["the backup doesn't fit this tab's Voydex", doesNotFit, true],
+    ["it is offline, and coming back online does it", notDownloaded, false],
+  ])("doesn't when %s", async (_, reason, online) => {
+    const runner = await openFailing(reason, { online });
+    const before = runner.useAccountOpenProblem();
+
+    await vi.advanceTimersByTimeAsync(120_000);
+
+    expect(takeAccountBackup).toHaveBeenCalledTimes(1);
+    /* Nothing is running, so it never turns into "taking longer than usual". */
+    expect(runner.useAccountOpenProblem()).toBe(before);
+  });
+
+  it("doesn't when another account's changes wait on this device", async () => {
+    vi.resetModules();
+    vi.stubGlobal("navigator", { onLine: true });
+    device.accountId = "someone-else";
+    device.unsaved = true;
+
+    const runner = await import("@/platform/local-db/account-runner");
+    const waits = vi.spyOn(window, "setTimeout");
+
+    runner.expectAccountOpen();
+    stop = runner.startAccountBackups("trainer");
+    await vi.waitFor(() =>
+      expect(runner.useAccountOpenProblem()).toContain("another account"),
+    );
+
+    expect(waits).not.toHaveBeenCalled();
   });
 });
 
