@@ -125,6 +125,8 @@ export type StoryRoadmapStep = {
   milestoneId: number | null;
   /* What happens at a place, in a line (pick up Oak's Parcel); null where nothing does. */
   note: string | null;
+  /* A place you ticked as passed yourself (#725); a milestone is recorded, never ticked. */
+  passed: boolean;
   place: StoryPlace | null;
 };
 
@@ -233,6 +235,8 @@ export type MainlinePlayProgressStoryData = {
   /* The snapshots' and the choices' Pokémon types, at the Play's game. */
   formTypeSlugs: Record<number, PokemonTypeSlug[]>;
   milestones: StoryMilestoneSource[];
+  /* The roadmap's place steps the trainer ticked as passed, by step id. */
+  passedStepIds: number[];
   placePokemon: StoryPlacePokemonSource[];
   /* Every roadmap and milestone place's slug by its id, which finds it on a map. */
   placeSlugs: [number, string][];

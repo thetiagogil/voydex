@@ -126,6 +126,7 @@ const scope = ({
       /* The road and the towns lead to the last milestone. */
       milestoneId: index === steps.length - 1 ? last : null,
       note: null,
+      passed: false,
       place,
     })),
   } as unknown as StoryScope;

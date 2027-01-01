@@ -163,7 +163,8 @@ const getDecisionPokemonFormIds = (
 
 /*
  * Story's read: the Play's categories and milestones, its game's roadmap
- * (places and milestones in the walkthrough's order), the team snapshots
+ * (places and milestones in the walkthrough's order), the places ticked as
+ * passed, the team snapshots
  * recorded with them, the decision Pokémon's art, every Pokémon's types as
  * the Play's game has them, and the badge types, so a gym badge (or Alola
  * trial) wears its type on the stamp card and in its row.
@@ -173,36 +174,52 @@ export const readMainlinePlayStoryProgress = async (
   playId: string,
   generationId: number | null,
 ): Promise<MainlinePlayProgressStoryData> => {
-  const [categoriesResult, milestonesResult, snapshotEvents, playResult] =
-    await Promise.all([
-      supabase
-        .schema("views")
-        .from("mainline_play_milestone_category_summary")
-        .select(
-          "category_id, category_name, category_slug, category_sort_order, chapter_kind, completed_required_milestone_count, content_scope_sort_order, is_open_world, milestone_count, plays_in_any_order, required_milestone_count, version_group_id, version_group_name",
-        )
-        .eq("play_id", playId)
-        .order("content_scope_sort_order", { ascending: true })
-        .order("category_sort_order", { ascending: true }),
-      supabase
-        .schema("views")
-        .from("mainline_play_milestone_detail")
-        .select(
-          "badge_refs, category_id, category_name, category_slug, completed_at, completion_event_id, completion_event_team_snapshot_count, decision_options, description, is_completed, is_required_for_completion, location_id, location_name, milestone_id, milestone_name, milestone_type_name, milestone_type_slug, pokemon_refs, prerequisites, progress_notes, selected_decision_option_id, selected_decision_option_label, snapshot_policy_slug, sort_order, version_group_id",
-        )
-        .eq("play_id", playId)
-        .order("category_sort_order", { ascending: true })
-        .order("sort_order", { ascending: true }),
-      readMainlinePlayMilestoneTimelineSnapshots(supabase, playId),
-      supabase
-        .schema("gameplay")
-        .from("mainline_plays")
-        .select("game_id")
-        .eq("id", playId)
-        .maybeSingle(),
-    ]);
+  const [
+    categoriesResult,
+    milestonesResult,
+    snapshotEvents,
+    playResult,
+    passedResult,
+  ] = await Promise.all([
+    supabase
+      .schema("views")
+      .from("mainline_play_milestone_category_summary")
+      .select(
+        "category_id, category_name, category_slug, category_sort_order, chapter_kind, completed_required_milestone_count, content_scope_sort_order, is_open_world, milestone_count, plays_in_any_order, required_milestone_count, version_group_id, version_group_name",
+      )
+      .eq("play_id", playId)
+      .order("content_scope_sort_order", { ascending: true })
+      .order("category_sort_order", { ascending: true }),
+    supabase
+      .schema("views")
+      .from("mainline_play_milestone_detail")
+      .select(
+        "badge_refs, category_id, category_name, category_slug, completed_at, completion_event_id, completion_event_team_snapshot_count, decision_options, description, is_completed, is_required_for_completion, location_id, location_name, milestone_id, milestone_name, milestone_type_name, milestone_type_slug, pokemon_refs, prerequisites, progress_notes, selected_decision_option_id, selected_decision_option_label, snapshot_policy_slug, sort_order, version_group_id",
+      )
+      .eq("play_id", playId)
+      .order("category_sort_order", { ascending: true })
+      .order("sort_order", { ascending: true }),
+    readMainlinePlayMilestoneTimelineSnapshots(supabase, playId),
+    supabase
+      .schema("gameplay")
+      .from("mainline_plays")
+      .select("game_id")
+      .eq("id", playId)
+      .maybeSingle(),
+    /* The places ticked as passed (#725). */
+    supabase
+      .schema("gameplay")
+      .from("mainline_play_roadmap_step_progress")
+      .select("roadmap_step_id")
+      .eq("play_id", playId),
+  ]);
 
-  if (categoriesResult.error || milestonesResult.error || playResult.error) {
+  if (
+    categoriesResult.error ||
+    milestonesResult.error ||
+    playResult.error ||
+    passedResult.error
+  ) {
     throw new Error("Unable to load Mainline Story progress.");
   }
 
@@ -335,6 +352,9 @@ export const readMainlinePlayStoryProgress = async (
     decisionForms: decisionFormsResult.data ?? [],
     formTypeSlugs,
     milestones,
+    passedStepIds: (passedResult.data ?? []).map(
+      (progress) => progress.roadmap_step_id,
+    ),
     placePokemon,
     placeSlugs: (locationsResult.data ?? []).map((location) => [
       location.id,

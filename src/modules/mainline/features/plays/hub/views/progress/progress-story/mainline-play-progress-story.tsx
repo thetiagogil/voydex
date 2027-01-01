@@ -31,7 +31,16 @@ import {
   isStoryMapFirst,
   type StoryMapPlaceEntry,
 } from "./data/story-map-model";
-import { getStoryRouteMilestones } from "./data/story-route-model";
+import {
+  applyStoryPassedOverrides,
+  getStoryPlacesToPass,
+  keepPendingPassedOverrides,
+  type StoryPassedOverrides,
+} from "./data/story-passed-places";
+import {
+  buildStoryRoute,
+  getStoryRouteMilestones,
+} from "./data/story-route-model";
 import { getStoryPlacePokemonByForm } from "./data/story-place-pokemon";
 import { buildStoryProgressModel } from "./data/story-progress-model";
 import {
@@ -41,6 +50,7 @@ import {
 } from "./data/story-recording-overrides";
 import type { StoryMilestoneActionIntent } from "./client/story-milestone-action";
 import { useStoryListPlace } from "./client/use-story-list-place";
+import { useStoryPlaceTicks } from "./client/use-story-place-ticks";
 import { useStoryMapPointing } from "./client/use-story-map-pointing";
 import { getStoryArrivalTarget } from "./utils/story-arrival";
 import {
@@ -112,6 +122,7 @@ const noBattles: StoryMatchupBattle[] = [];
 
 const noStamps: StampOrder = new Map();
 const noOverrides: StoryRecordingOverrides = new Map();
+const noPassedOverrides: StoryPassedOverrides = new Map();
 const noFades: ReadonlySet<number> = new Set();
 
 const withoutMilestone = (order: StampOrder, milestoneId: number) => {
@@ -142,10 +153,13 @@ const getChapterName = (scope: StoryScope, milestone: StoryMilestone | null) =>
  * map follows the scroll, a step or place opens in the list's place with the
  * way back to all steps, your next objective has its Record on its row, and
  * a row pointed at lights its place on the map as a place lights its rows.
+ * A place on the list has a tick (#725): one tap passes it and the places
+ * before it, never a milestone, with Undo, and the map shows them passed.
  * A map still behind the switch keeps the panel beside it, which starts
  * with the steps before and after.
- * A phone opens on your next objective with the empty places folded away (its
- * options bring them back; one with a battle, a gift or a trade stays). The
+ * A phone opens on your next objective with the empty places past it folded
+ * away (its options bring them back; one with a battle, a gift or a trade
+ * stays), and every place on the way to it shown, to tick as you walk. The
  * objective's sheet records it, as the red + does from anywhere.
  */
 export const MainlinePlayProgressStory = ({
@@ -169,19 +183,29 @@ export const MainlinePlayProgressStory = ({
   const [overrides, setOverrides] =
     useState<StoryRecordingOverrides>(noOverrides);
   const [overriddenAt, setOverriddenAt] = useState("");
+  /* A place's tick shows the same way, once it is saved. */
+  const [passedOverrides, setPassedOverrides] =
+    useState<StoryPassedOverrides>(noPassedOverrides);
   const [seenData, setSeenData] = useState(data);
 
   if (data !== seenData) {
     setSeenData(data);
     setOverrides((current) => keepPendingOverrides(data, current));
+    setPassedOverrides((current) =>
+      keepPendingPassedOverrides(data.passedStepIds, current),
+    );
   }
 
   const model = useMemo(
     () =>
-      buildStoryProgressModel(
-        applyStoryRecordingOverrides(data, overrides, overriddenAt),
-      ),
-    [data, overriddenAt, overrides],
+      buildStoryProgressModel({
+        ...applyStoryRecordingOverrides(data, overrides, overriddenAt),
+        passedStepIds: applyStoryPassedOverrides(
+          data.passedStepIds,
+          passedOverrides,
+        ),
+      }),
+    [data, overriddenAt, overrides, passedOverrides],
   );
   const battlesByMilestone = useMemo(
     () => groupStoryBattlesByMilestone(matchups),
@@ -278,6 +302,17 @@ export const MainlinePlayProgressStory = ({
     return () => window.clearTimeout(timer);
   }, [waitingMilestoneIds]);
   const recording = useRecordMilestone(playId);
+  const placeTicks = useStoryPlaceTicks(playId, (stepIds, passed) =>
+    setPassedOverrides((current) => {
+      const next = new Map(current);
+
+      for (const stepId of stepIds) {
+        next.set(stepId, passed);
+      }
+
+      return next;
+    }),
+  );
 
   const waitingSet = useMemo(
     () => new Set(waitingMilestoneIds),
@@ -839,6 +874,19 @@ export const MainlinePlayProgressStory = ({
           next.delete(milestoneId);
           return next;
         });
+      }}
+      onPlaceTick={(entry) => {
+        if (entry.stepId === null) {
+          return;
+        }
+
+        /* A tick of your own comes off alone; a new one takes the places before it too. */
+        placeTicks.setPassed(
+          entry.ticked
+            ? [{ name: entry.place.name, stepId: entry.stepId }]
+            : getStoryPlacesToPass(buildStoryRoute(activeScope), entry.key),
+          !entry.ticked,
+        );
       }}
       onPlaceSelect={(entry) => {
         leaveList(entry.key);

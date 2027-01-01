@@ -126,27 +126,36 @@
  * The same landing on an item that is its own shape, with no card inside (a
  * row of Story's list you come back to from its step): the flash on the row
  * itself, lifted above its neighbours as a focused row is. A row the
- * keyboard is on keeps the keyboard's ring instead, which stays.
+ * keyboard is on, or on a button inside it, keeps the keyboard's ring
+ * instead, which stays.
  */
 @utility landed-ring-own {
-  &[data-landed]:not(:focus-visible) {
+  &[data-landed]:not(:focus-visible, :has(:focus-visible)) {
     outline: 2.5px solid transparent;
     outline-offset: 2px;
     animation: landed-flash 900ms ease-out;
     z-index: 20;
   }
 
-  &[data-landed]:not(:focus-visible, .absolute, .fixed, .relative, .sticky) {
+  &[data-landed]:not(
+      :focus-visible,
+      :has(:focus-visible),
+      .absolute,
+      .fixed,
+      .relative,
+      .sticky
+    ) {
     position: relative;
   }
 
-  :root[data-motion="none"] &[data-landed]:not(:focus-visible) {
+  :root[data-motion="none"]
+    &[data-landed]:not(:focus-visible, :has(:focus-visible)) {
     outline-color: var(--calm);
     animation: none;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    &[data-landed]:not(:focus-visible) {
+    &[data-landed]:not(:focus-visible, :has(:focus-visible)) {
       outline-color: var(--calm);
       animation: none;
     }

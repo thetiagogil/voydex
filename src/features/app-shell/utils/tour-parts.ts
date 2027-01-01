@@ -213,7 +213,7 @@ export const tourParts: readonly TourPart[] = [
       {
         target: "story-place",
         title: "Places on the way",
-        text: "Open one for its battles, gifts, trades and wild Pokémon.",
+        text: "Open one for its battles, gifts, trades and wild Pokémon. Tick its circle once you've passed it.",
       },
       {
         target: "story-record",

@@ -923,8 +923,15 @@ text-select-ink` (a mode switch or scope picker takes `bg-calm`); tips that expl
   each chapter, which cut the line in two), its milestones as stops down it
   (solid in the progress tint behind you, dashed ahead, dotted to an
   optional stop, every stretch with whole dashes and the same space at both
-  ends, `fitRouteDashes`) and the places on the way between them as small quiet
-  dots. Each chapter is a sign on that line (`StoryChapter`): a flag in a
+  ends, `fitRouteDashes`) and the places on the way between them as small
+  circles, each the place's tick (`StoryRoutePlace`'s `tick`, chosen
+  2027-01-01 over a check box at the row's end, which put a second column of
+  marks beside the line): 22px, white with a dashed ring until you pass it,
+  the progress blue with a white check once passed, and a blue ring with a
+  pale check under the pointer, so it says what a tap does. The circle is
+  its own button and the name beside it still opens the place. A place held
+  by a recorded milestone shows the check with no button, and a battle's own
+  stop keeps the small dot, since a battle isn't ticked. Each chapter is a sign on that line (`StoryChapter`): a flag in a
   ring where a stop's marker stands (filled in the progress blue once the
   chapter is done), its name and its count, and the line runs through it
   from the chapter above and on (`StoryRouteLine`, `leadIn` and `leadOut`
@@ -1281,7 +1288,8 @@ layout. The look is the same Center look.
   chapter's name stay in sight, and brings it up under the title bar with
   the stop before it when it is further down the route,
   the places with nothing to do there folded (one with a battle, a gift or
-  a trade stays). The objective's sheet records it, as the red + does. Its
+  a trade stays), but never the ones on the way to your next objective,
+  which are the ones you tick as you play. The objective's sheet records it, as the red + does. Its
   options (which story when the game has DLC, and every place on the way)
   wait behind one button at the end of the views' row. A battle report keeps
   the verdict's sentence, their team as one row you swipe and your six

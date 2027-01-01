@@ -41,7 +41,14 @@ walkthrough's places and milestones in order, `tracking.mainline_roadmap_steps`)
 the route follows it: the places the story passes sit between the milestones
 as quiet stops (Route 1, Viridian City, back to Pallet Town for the Pokédex),
 a place coming back as often as the story returns to it, and side content
-where the walkthrough meets it. The whole list is one card with one line down
+where the walkthrough meets it. A place's mark on the line is its tick: one
+tap passes that place and every place before it that isn't passed yet, never
+a milestone, and the toast says so ("Mt. Moon and the 6 before it passed")
+with Undo, which takes back exactly those. A tap on a place you ticked takes
+that one tick off. A place before a recorded milestone is passed by itself
+and has no tick to take off. Ticks change no count: Story's percent is its
+milestones. A place opened from the map has no tick, since it stands for the
+place and not one visit, and the map draws a ticked place as passed. The whole list is one card with one line down
 it: each chapter is a sign on that line that folds, only
 the one you're in starts open, and a folded one shows how far along it is as
 a percent, with a line for its optional milestones. The list opens on what

@@ -62,6 +62,7 @@ const data: MainlinePlayProgressStoryData = {
   categories: [category],
   placePokemon: [],
   placeSlugs: [],
+  passedStepIds: [],
   steps: [],
   decisionForms: [],
   formTypeSlugs: {},

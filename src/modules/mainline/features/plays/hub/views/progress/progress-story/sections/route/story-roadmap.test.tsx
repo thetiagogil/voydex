@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { createStampOrder } from "@/modules/mainline/features/plays/shared/data/play-stamps";
 
 import { buildStoryProgressModel } from "../../data/story-progress-model";
-import type { StoryMilestoneSource } from "../../types";
+import type { StoryMilestoneSource, StoryRoadmapStepSource } from "../../types";
 import { StoryRoadmap } from "./story-roadmap";
 
 const milestone = (
@@ -38,7 +38,13 @@ const milestone = (
   ...overrides,
 });
 
-const buildScope = (milestones: StoryMilestoneSource[]) =>
+const buildScope = (
+  milestones: StoryMilestoneSource[],
+  {
+    passedStepIds = [],
+    steps = [],
+  }: { passedStepIds?: number[]; steps?: StoryRoadmapStepSource[] } = {},
+) =>
   buildStoryProgressModel({
     badgeTypes: [],
     categories: [
@@ -62,7 +68,8 @@ const buildScope = (milestones: StoryMilestoneSource[]) =>
     ],
     placePokemon: [],
     placeSlugs: [],
-    steps: [],
+    passedStepIds,
+    steps,
     decisionForms: [],
     formTypeSlugs: {},
     milestones,
@@ -107,11 +114,14 @@ const render = (
   selected: number | null = null,
   {
     beside = {},
+    showPlaces,
     stamped = [1, 2],
     storyScope = scope,
   }: {
     /* What the list gets beside the map (#702). */
     beside?: Pick<Parameters<typeof StoryRoadmap>[0], "linked" | "nextAction">;
+    /* Off on a phone, until its options show every place. */
+    showPlaces?: boolean;
     stamped?: number[];
     storyScope?: typeof scope;
   } = {},
@@ -124,8 +134,10 @@ const render = (
       onMilestoneSelect={() => {}}
       onMotionEnd={() => {}}
       onPlaceSelect={() => {}}
+      onPlaceTick={() => {}}
       opensSheet
       scope={storyScope}
+      showPlaces={showPlaces}
       selectedKey={selected === null ? null : `stop-${selected}`}
       stampOrder={createStampOrder(stamped)}
       waitingMilestoneIds={new Set(waiting)}
@@ -335,5 +347,84 @@ describe("StoryRoadmap beside the map", () => {
 
   it("lights no row away from the map", () => {
     expect(render([])).not.toContain("data-lit=");
+  });
+});
+
+describe("StoryRoadmap place ticks", () => {
+  const step = (
+    sortOrder: number,
+    place: string | null,
+    milestoneId: number | null = null,
+  ): StoryRoadmapStepSource => ({
+    battle_id: null,
+    id: 6000 + sortOrder,
+    location_id: place ? sortOrder : null,
+    location_name: place,
+    milestone_id: milestoneId,
+    note: null,
+    sort_order: sortOrder,
+    version_group_id: 6,
+  });
+  /* The first badge recorded, the second next, the third after it. */
+  const walking = buildScope(
+    [
+      milestone({}),
+      {
+        ...thunderAhead,
+        milestone_id: 2,
+        milestone_name: "Cascade Badge",
+        sort_order: 2,
+      },
+      thunderAhead,
+    ],
+    {
+      passedStepIds: [6003],
+      steps: [
+        step(1, "Viridian Forest"),
+        step(2, null, 1),
+        step(3, "Route 3"),
+        step(4, "Mt. Moon"),
+        step(5, null, 2),
+        step(6, "Route 5"),
+        step(7, null, 3),
+      ],
+    },
+  );
+  const row = (markup: string, name: string) =>
+    rowsOf(markup).find((part) => part.includes(`>${name}<`)) ?? "";
+
+  it("gives a place still to walk a tick to press", () => {
+    const moon = row(render([], null, { storyScope: walking }), "Mt. Moon");
+
+    expect(moon).toContain('aria-label="Mt. Moon passed"');
+    expect(moon).toContain('aria-pressed="false"');
+    expect(moon).not.toContain(", passed");
+  });
+
+  it("shows a place you ticked as passed, with its tick to take off", () => {
+    /* Behind you when you came, so it is rolled up: the recorded stop open shows it. */
+    const road = row(render([], 1, { storyScope: walking }), "Route 3");
+
+    expect(road).toContain('aria-pressed="true"');
+    /* The tick says it, so the name doesn't say it again. */
+    expect(road).not.toContain(", passed");
+  });
+
+  it("holds a place passed once the milestone it leads to is recorded", () => {
+    /* The recorded stop open, so what is rolled up shows. */
+    const forest = row(
+      render([], 1, { storyScope: walking }),
+      "Viridian Forest",
+    );
+
+    expect(forest).toContain(", passed");
+    expect(forest).not.toContain("aria-pressed");
+  });
+
+  it("keeps the places on the way to your next objective on a phone", () => {
+    const markup = render([], null, { showPlaces: false, storyScope: walking });
+
+    expect(row(markup, "Mt. Moon")).not.toBe("");
+    expect(row(markup, "Route 5")).toBe("");
   });
 });

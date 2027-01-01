@@ -61,7 +61,9 @@ const getStoryMilestoneState = (
  * Story as a roadmap (#108, #199, #698): one card with one line down it,
  * every chapter in order as a sign on that line (`StoryChapter`) with its
  * route under it, the places on the way to each milestone between them and
- * side content as optional stops where it sits (`buildStoryRoute`). Every
+ * side content as optional stops where it sits (`buildStoryRoute`). A place
+ * has a tick of its own (#725), until the milestone it leads to is recorded
+ * and holds it passed. Every
  * chapter folds; only the one you're in starts open, and a folded one shows
  * how far along it is. An open chapter starts on what comes next: what you
  * had recorded when you came is rolled up above it under a fade
@@ -79,6 +81,7 @@ export const StoryRoadmap = ({
   onMilestoneSelect,
   onMotionEnd,
   onPlaceSelect,
+  onPlaceTick,
   opensNextStop = false,
   opensSheet,
   scope,
@@ -116,6 +119,8 @@ export const StoryRoadmap = ({
   /* Called once a marker has stamped or popped. */
   onMotionEnd: (milestoneId: number) => void;
   onPlaceSelect: (entry: StoryRoutePlaceEntry) => void;
+  /* A place's tick was tapped: pass it, or take its tick off. */
+  onPlaceTick: (entry: StoryRoutePlaceEntry) => void;
   /*
    * Starts open the chapter that shows the next objective even when that
    * is side content, which opens no chapter by itself (a phone, whose dock
@@ -129,8 +134,9 @@ export const StoryRoadmap = ({
   selectedKey: string | null;
   /*
    * Every place on the way between milestones. Off (a phone, until All
-   * places), the route keeps its milestones and only the places with a
-   * battle, a gift or a trade.
+   * places), the route keeps its milestones, the places on the way to your
+   * next objective, which you tick as you walk (#725), and past those only
+   * the places with a battle, a gift or a trade.
    */
   showPlaces?: boolean;
   /* The milestones recorded a moment ago, whose markers stamp as they turn. */
@@ -256,6 +262,17 @@ export const StoryRoadmap = ({
           later={later && !item.reached}
           reached={item.reached}
           selected={item.key === selectedKey}
+          tick={
+            item.stepId === null
+              ? null
+              : {
+                  /* Its milestone recorded holds it passed, with or without a tick. */
+                  onToggle: item.toward.isCompleted
+                    ? null
+                    : () => onPlaceTick(item),
+                  ticked: item.ticked,
+                }
+          }
         />
       );
     }
@@ -368,11 +385,17 @@ export const StoryRoadmap = ({
   };
 
   const laterChapterKeys = findLaterChapterKeys(blocks, nextMilestoneId);
-  /* A chapter's rows as the list shows them: on a phone, only the places with something there. */
+  /*
+   * A chapter's rows as the list shows them: on a phone, only the places on
+   * the way to your next objective and the ones with something there.
+   */
   const getShownEntries = (chapter: StoryRouteChapter) =>
     chapter.entries.filter(
       (entry) =>
-        showPlaces || entry.kind === "stop" || hasSomethingThere(entry),
+        showPlaces ||
+        entry.kind === "stop" ||
+        entry.toward.id === nextMilestoneId ||
+        hasSomethingThere(entry),
     );
   /* Every chapter in the order it stands on the line. */
   const chapterGroups = blocks.map((block) => ({
