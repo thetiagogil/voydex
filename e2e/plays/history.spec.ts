@@ -1,78 +1,18 @@
-import type { Page } from "@playwright/test";
-
 import { expect, test } from "../support/test";
 
 import { expectAccessible } from "../support/accessibility";
 import { waitForAction } from "../support/actions";
 import {
+  holdQueriesAfterSave,
+  refuseQuery,
+  releaseQueries,
+  watchDeviceQueries,
+} from "../support/device-queries";
+import {
   recordShownObjective,
   startPlay,
   uniquePlayName,
 } from "../support/plays";
-
-type DeviceQueries = {
-  /* Queries wait from the moment the next save is made until `release`. */
-  holdAfterSave: () => void;
-  /* The next note is refused by the database. */
-  refuseNote: () => void;
-  release: () => void;
-};
-
-/*
- * Stands between the page and its database worker, so a test can make the
- * device slow to read or refuse a save at the moment it needs. Call it
- * before the page opens.
- */
-const watchDeviceQueries = (page: Page) =>
-  page.addInitScript(() => {
-    const send = Worker.prototype.postMessage;
-    const held: (() => void)[] = [];
-    let holding = false;
-    let refusing = false;
-
-    Worker.prototype.postMessage = function (this: Worker, ...args: unknown[]) {
-      const pass = () => Reflect.apply(send, this, args);
-      const query = args[0] as { sql?: string; type?: string } | undefined;
-
-      if (query?.type !== "voydex-query") return pass();
-
-      if (refusing && query.sql?.includes("add_mainline_play_event")) {
-        refusing = false;
-        args[0] = { ...query, params: [], sql: "SELECT 1 / 0" };
-      }
-
-      if (holding) held.push(pass);
-      else pass();
-    };
-
-    const queries: DeviceQueries = {
-      holdAfterSave: () =>
-        new MutationObserver((_, observer) => {
-          observer.disconnect();
-          holding = true;
-        }).observe(document.documentElement, {
-          attributeFilter: ["data-saves-started"],
-        }),
-      refuseNote: () => {
-        refusing = true;
-      },
-      release: () => {
-        holding = false;
-        for (const pass of held.splice(0)) pass();
-      },
-    };
-
-    Object.assign(window, { deviceQueries: queries });
-  });
-
-const tellDeviceQueries = (page: Page, ask: keyof DeviceQueries) =>
-  page.evaluate(
-    (name) =>
-      (window as unknown as { deviceQueries: DeviceQueries }).deviceQueries[
-        name
-      ](),
-    ask,
-  );
 
 test.describe("History", () => {
   test("saves a note while the one before is still being drawn", async ({
@@ -95,7 +35,7 @@ test.describe("History", () => {
     const save = dialog.getByRole("button", { name: "Save note" });
 
     /* The first note is saved, and History can't read it yet. */
-    await tellDeviceQueries(page, "holdAfterSave");
+    await holdQueriesAfterSave(page);
     await add.click();
     await dialog.getByRole("textbox", { name: "Note" }).fill("First note");
     await save.click();
@@ -109,7 +49,7 @@ test.describe("History", () => {
 
     await save.click();
     await expect(save).toHaveAttribute("aria-busy", "true");
-    await tellDeviceQueries(page, "release");
+    await releaseQueries(page);
     await saved;
     await expect(dialog).toBeHidden();
 
@@ -141,7 +81,7 @@ test.describe("History", () => {
     const save = dialog.getByRole("button", { name: "Save note" });
 
     await note.fill("Lost to Misty");
-    await tellDeviceQueries(page, "refuseNote");
+    await refuseQuery(page, "add_mainline_play_event");
     await save.click();
     await expect(dialog).toContainText("Unable to add this moment to History.");
     await expect(note).toHaveValue("Lost to Misty");

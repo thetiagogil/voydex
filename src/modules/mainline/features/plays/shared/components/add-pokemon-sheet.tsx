@@ -1,14 +1,7 @@
 "use client";
 
 import { useLocalDataRevision } from "@/platform/local-db/local-db-context";
-import {
-  useCallback,
-  useEffect,
-  useId,
-  useRef,
-  useState,
-  useTransition,
-} from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
@@ -32,6 +25,7 @@ import { SearchControl } from "@/shared/components/fields/search-control";
 import { appRoutes } from "@/config/routes";
 import { Button } from "@/shared/components/ui/button";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
+import { useSaving } from "@/shared/hooks/use-saving";
 
 import { addMainlinePlayPokemonAction } from "@/modules/mainline/features/plays/shared/client/add-team-member-action";
 import { loadPokemonBuildOptionsAction } from "@/modules/mainline/features/plays/shared/client/pokemon-build-options-action";
@@ -203,7 +197,7 @@ export const AddPokemonSheet = ({
   }
   const isPhone = useIsMobile();
   const [error, setError] = useState<string | null>(null);
-  const [isSaving, startSaving] = useTransition();
+  const [isSaving, startSaving] = useSaving();
   const isReplace = mode.kind === "replace";
   const rosterIsFull = !isReplace && teamIsFull && reserveIsFull;
   const pickedFormId = picked?.formId ?? null;
@@ -374,7 +368,7 @@ export const AddPokemonSheet = ({
       return;
     }
 
-    startSaving(async () => {
+    void startSaving(async () => {
       const name = nickname || picked.speciesName;
 
       if (mode.kind === "replace") {

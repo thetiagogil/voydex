@@ -13,6 +13,7 @@ import {
   type InstantRecordOptions,
   type RecordableMilestone,
 } from "@/modules/mainline/features/plays/hub/client/instant-milestone-record";
+import { useSaving } from "@/shared/hooks/use-saving";
 
 type RecordOptions = {
   decisionOptionId?: number | null;
@@ -34,7 +35,15 @@ type RecordOptions = {
  * the milestones before it and shows them through `onChange`.
  */
 export const useRecordMilestone = (playId: string) => {
+  /* Until the page is drawn with it: what still shows the old objective. */
   const [isPending, startTransition] = useTransition();
+  /* Only the save itself, so the next milestone can be recorded at once. */
+  const [isSaving, startSaving] = useSaving();
+  const track = (save: () => Promise<void>) => {
+    const saving = startSaving(save);
+
+    startTransition(() => saving);
+  };
   const [pendingMilestoneId, setPendingMilestoneId] = useState<number | null>(
     null,
   );
@@ -73,12 +82,12 @@ export const useRecordMilestone = (playId: string) => {
     options: InstantRecordOptions,
   ) => {
     /* One record at a time: a second tap while saving does nothing. */
-    if (isPending) {
+    if (isSaving) {
       return;
     }
 
     setPendingMilestoneId(milestone.id);
-    startTransition(async () => {
+    track(async () => {
       await recordMilestoneInstantly(
         {
           addTeam,
@@ -99,12 +108,12 @@ export const useRecordMilestone = (playId: string) => {
     options: RecordOptions = {},
   ) => {
     /* One record at a time: a second tap while saving does nothing. */
-    if (isPending) {
+    if (isSaving) {
       return;
     }
 
     setPendingMilestoneId(milestone.id);
-    startTransition(async () => {
+    track(async () => {
       const result = await recordMainlinePlayMilestoneAction({
         decisionOptionId: options.decisionOptionId ?? null,
         earlierMilestoneIds: [],
