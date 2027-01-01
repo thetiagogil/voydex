@@ -139,8 +139,11 @@ test.describe("The list key for search and filters", () => {
 
     const search = page.locator("input:focus");
 
-    await search.fill("type");
-    await page.keyboard.press(listKey);
+    /*
+     * Real key presses: `fill` drops the word in at once, and in a field that
+     * opened a moment ago the browser can leave the cursor before it.
+     */
+    await page.keyboard.type(`type${listKey}`);
     await expect(search).toHaveValue("type/");
 
     await page.goto("/app/settings", { waitUntil: "networkidle" });
