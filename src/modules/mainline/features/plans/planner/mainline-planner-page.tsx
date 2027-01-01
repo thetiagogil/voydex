@@ -21,8 +21,9 @@ const readyGames = new Set<number>();
 const ensureAfterMs = 1000;
 
 /*
- * The Team Planner's page: one workspace, keyed so a new Plan starts clean
- * and a saved one restarts on its freshly saved Pokémon. An archived Plan
+ * The Team Planner's page: one workspace, keyed so a new Plan starts clean.
+ * A save doesn't start it over: the workspace follows the saved Plan and
+ * keeps what you changed since. An archived Plan
  * never opens here: its route sends it back to the archived list.
  *
  * Its Pokémon come from the game's pre-built file; the game itself
@@ -54,7 +55,7 @@ export const MainlinePlannerPage = ({
 
   return (
     <PlannerWorkspace
-      key={`${data.plan?.id ?? "new"}:${data.plan?.updatedAt ?? ""}:${data.context.versionGroup.slug}`}
+      key={`${data.plan?.id ?? "new"}:${data.context.versionGroup.slug}`}
       data={data}
       embedding={embedding}
       initialVersionGameSlug={initialVersionGameSlug}

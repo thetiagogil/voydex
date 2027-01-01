@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, useTransition, type ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
 import { toast } from "sonner";
 
 import { TRAINER_NAME_MAX_LENGTH } from "@/config/trainer-name";
@@ -16,6 +16,8 @@ import { Input } from "@/shared/components/ui/input";
 import { PlayPlaytimeFields } from "@/modules/mainline/features/plays/hub/components/play-playtime-fields";
 import { PlayStatusRadioGroup } from "@/modules/mainline/features/plays/shared/components/play-status-radio-group";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
+import { useSavedValues } from "@/shared/hooks/use-saved-values";
+import { useSaving } from "@/shared/hooks/use-saving";
 import { updatePlayGeneralSettingsAction } from "../../client/play-settings-actions";
 import type { MainlinePlaySettingsData } from "../../types";
 import type { PlayGeneralSettingsInput } from "@/modules/mainline/features/plays/shared/utils/play-general-settings";
@@ -65,14 +67,15 @@ export const PlaySettingsGeneralSection = ({
 }) => {
   const id = useId();
   const isPhone = useIsMobile();
-  const initial = toFormValues(data.general);
-  const [values, setValues] = useState(initial);
+  const { saved, setSaved, setValues, values } = useSavedValues(
+    toFormValues(data.general),
+  );
   const [error, setError] = useState<string | null>(null);
-  const [isSaving, startTransition] = useTransition();
+  const [isSaving, startSaving] = useSaving();
   const edited = (key: keyof PlayGeneralSettingsInput) =>
-    values[key] !== initial[key];
+    values[key] !== saved[key];
   const isDirty = (
-    Object.keys(initial) as (keyof PlayGeneralSettingsInput)[]
+    Object.keys(saved) as (keyof PlayGeneralSettingsInput)[]
   ).some(edited);
   const playtimeEdited = edited("playtimeHours") || edited("playtimeMinutes");
 
@@ -85,7 +88,7 @@ export const PlaySettingsGeneralSection = ({
   };
 
   const save = () => {
-    startTransition(async () => {
+    void startSaving(async () => {
       const result = await updatePlayGeneralSettingsAction({
         input: values,
         playId,
@@ -96,6 +99,8 @@ export const PlaySettingsGeneralSection = ({
         return;
       }
 
+      setSaved(values);
+      setError(null);
       toast.success(result.message);
     });
   };
@@ -201,7 +206,7 @@ export const PlaySettingsGeneralSection = ({
           <UnsavedChangesFooter
             isSaving={isSaving}
             onCancel={() => {
-              setValues(initial);
+              setValues(saved);
               setError(null);
             }}
           />
