@@ -83,6 +83,9 @@ const readStop = (page: Page): Promise<Stop | null> =>
           shown &&
           (focused.contains(shown) ||
             shown.contains(focused) ||
+            /* A road's ring is drawn over all else on its map, and lets the towns under it be tapped. */
+            (focused.querySelector(":scope > [data-focus-ring]") &&
+              focused.closest('[data-slot="region-map"]')?.contains(shown)) ||
             /* A mark on the card's own corner. */
             shown.closest("li")?.contains(focused))
         ) &&
