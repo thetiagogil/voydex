@@ -684,6 +684,50 @@ describe("RegionMap", () => {
     expect(html).not.toContain('data-map-road-spot="route-1"');
   });
 
+  it("lays a short road's spot over the towns' reach and under their names and pictures", () => {
+    const close: RegionMapData = {
+      ...map,
+      places: {
+        east: { at: [5.9, 5], kind: "town", name: "East" },
+        lane: {
+          kind: "route",
+          name: "Lane",
+          roads: [
+            [
+              [5, 5],
+              [5.9, 5],
+            ],
+          ],
+        },
+        west: { at: [5, 5], kind: "town", name: "West" },
+      },
+    };
+    const getClassNames = (markup: string) =>
+      [...markup.matchAll(/class="([^"]*)"/g)].map(([, value]) => value);
+    const html = render({ map: close }, [
+      { name: "West", slug: "west", walked: false },
+      { name: "Lane", slug: "lane", walked: false },
+    ]);
+    const [, town] = html.split('data-map-place="west"');
+    const toName = town.split('data-map-name="west"')[0];
+    const [box, inner, button] = getClassNames(toName);
+    const picture = toName.split('data-map-town="west"')[1];
+
+    /* A layer on the box would hold the reach and the name together. */
+    for (const className of [box, inner]) {
+      expect(className).not.toMatch(/(^|\s)-?(z|translate|scale)-/);
+    }
+
+    expect(button).toContain("after:z-1 ");
+    /* It would lift the reach too, while the town has the focus. */
+    expect(button).not.toContain("focus-ring");
+    expect(
+      getClassNames(html.split('data-map-road-spot="lane"')[1])[0],
+    ).toMatch(/\bz-5\b/);
+    expect(getClassNames(picture)[0]).toMatch(/\bz-10\b/);
+    expect(getClassNames(toName).at(-1)).toMatch(/\bz-10\b/);
+  });
+
   it("keeps a place with a tip a button", () => {
     const markup = render({}, [
       { ...places[0], tip: <b>About the town</b> },
