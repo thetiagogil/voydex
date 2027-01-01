@@ -691,7 +691,9 @@ starts over with it: the `PageReadScope` around it (one around the app's
 pages, one around a Play's sections) draws everything under it anew, so no
 form or picked row keeps a value it took from the old data. A sheet or a
 menu that reads this way says `showsLast: false` and waits, since starting
-over would close it. What a page had last is forgotten when other data
+over would close it. A form that saves in place and stays on screen follows
+the new data with `useSavedValues` (`src/shared/hooks`), which keeps what you
+typed since the save; never key it by its data. What a page had last is forgotten when other data
 takes its place (Log in, Log out, Restore, Import, a game data update) or
 something it lists is gone (`notifyLocalSave({ removes: true })`, for a
 deleted or archived Play or Plan and a removed Pokémon). Queries

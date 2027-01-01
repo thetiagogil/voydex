@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState } from "react";
 import { toast } from "sonner";
 
 import { TrainerCard } from "@/features/settings/components/trainer-card";
@@ -12,6 +12,7 @@ import {
 } from "@/features/settings/client/profile-actions";
 import type { TrainerDraft } from "@/features/settings/utils/trainer-profile";
 import { UnsavedChangesFooter } from "@/shared/components/rows/unsaved-changes-footer";
+import { followSaved, useSavedValues } from "@/shared/hooks/use-saved-values";
 
 type SettingsProfileSectionProps = {
   /* The Pokémon you can pick as your icon. */
@@ -25,11 +26,6 @@ type SettingsProfileSectionProps = {
 };
 
 type ProfileValues = TrainerDraft;
-
-const sameProfile = (left: ProfileValues, right: ProfileValues) =>
-  left.defaultTrainerName === right.defaultTrainerName &&
-  left.displayName === right.displayName &&
-  left.iconFormId === right.iconFormId;
 
 const initialState: ProfileFormState = { message: null, status: "idle" };
 
@@ -46,7 +42,7 @@ export const SettingsProfileSection = ({
   iconFormId,
   trainerSince,
 }: SettingsProfileSectionProps) => {
-  const incoming = {
+  const incoming: ProfileValues = {
     defaultTrainerName: defaultTrainerName ?? "",
     displayName: displayName ?? "",
     /* An icon that is no longer offered reads as none, so Save never posts it. */
@@ -54,20 +50,12 @@ export const SettingsProfileSection = ({
       ? iconFormId
       : null,
   };
-  const [saved, setSaved] = useState(incoming);
-  const [draft, setDraft] = useState(saved);
-  const [served, setServed] = useState(incoming);
-
-  /*
-   * The saved profile changed under the form (another device's backup,
-   * taken): follow it, unless you have unsaved changes of your own.
-   */
-  if (!sameProfile(served, incoming)) {
-    setServed(incoming);
-    setSaved(incoming);
-
-    if (sameProfile(draft, saved)) setDraft(incoming);
-  }
+  const {
+    saved,
+    setSaved,
+    setValues: setDraft,
+    values: draft,
+  } = useSavedValues(incoming);
   const [, formAction, isSaving] = useActionState(
     async (previousState: ProfileFormState, formData: FormData) => {
       const result = await saveProfileAction(previousState, formData);
@@ -80,7 +68,8 @@ export const SettingsProfileSection = ({
         };
 
         setSaved(next);
-        setDraft(next);
+        /* What you typed while it saved stays. */
+        setDraft((current) => followSaved(current, draft, next));
         toast.success(result.message);
       } else if (result.message) {
         toast.error(result.message);

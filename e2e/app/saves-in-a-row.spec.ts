@@ -167,4 +167,55 @@ test.describe("Two saves in a row", () => {
     await page.reload();
     await expect(team.getByText("3 of 6")).toBeVisible();
   });
+
+  test("keeps what you type in a Play's settings after a save", async ({
+    page,
+  }) => {
+    await openRedPlay(page, "/settings");
+    const general = page.getByRole("region", { name: "General" });
+    const name = general.getByRole("textbox", { name: "Play name" });
+    const trainer = general.getByRole("textbox", { name: "Trainer name" });
+    const save = general.getByRole("button", { name: "Save" });
+    const newName = uniquePlayName("Typed on");
+
+    await name.fill(newName);
+    await holdQueriesAfterSave(page);
+    await save.click();
+    await expect(save).toBeHidden();
+
+    await trainer.fill("Misty");
+    await releaseQueries(page);
+    await expect(
+      page.getByRole("heading", { level: 1, name: newName }),
+    ).toBeVisible(forTheAnswer);
+    await expect(name).toHaveValue(newName);
+    await expect(trainer).toHaveValue("Misty");
+    await expect(general.getByText("Unsaved changes")).toBeVisible();
+  });
+
+  test("keeps a Pokémon picked before a Plan's rename", async ({ page }) => {
+    await savePlan(page, uniquePlayName("Picked on"), ["Venusaur"]);
+    await page.waitForLoadState("networkidle");
+    const picker = page.getByRole("region", { name: "Pick your Pokémon" });
+    const newName = uniquePlayName("Renamed");
+
+    await openSearchBar(page);
+    await picker.getByRole("searchbox").fill("Charizard");
+    await picker.getByRole("button", { name: /^Charizard\b(?!:)/ }).click();
+    await page.getByRole("button", { name: "Rename" }).click();
+    const dialog = page.getByRole("dialog", { name: "Rename Plan" });
+
+    await dialog.getByRole("textbox", { name: "Plan name" }).fill(newName);
+    const renamed = waitForAction(page);
+
+    await dialog.getByRole("button", { name: "Rename" }).click();
+    await renamed;
+    await page.waitForLoadState("networkidle");
+    await expect(
+      page.getByRole("region", { name: "Your team" }).getByText("2 of 6"),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Save changes" }),
+    ).toBeEnabled();
+  });
 });
