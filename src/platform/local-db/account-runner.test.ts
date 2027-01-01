@@ -2,7 +2,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const reloadNewest = vi.fn(async () => undefined);
 const takeAccountBackup = vi.fn<() => Promise<void>>();
-const backUpDevice = vi.fn(async () => ({ status: "unchanged" }));
+const backUpDevice = vi.fn<(...args: unknown[]) => Promise<object>>(
+  async () => ({ status: "unchanged" }),
+);
+const clearAccountData = vi.fn(async () => undefined);
 /* The account this device holds, and whether it has changes not backed up. */
 const device = vi.hoisted(() => ({
   accountId: null as string | null,
@@ -23,10 +26,15 @@ vi.mock("@/platform/local-db/account-backups", () => ({
 }));
 vi.mock("@/platform/local-db/device-account", () => ({
   backUpDevice,
+  clearAccountData,
   hasOwnData: async () => false,
   hasUnsavedChanges: async () => device.unsaved,
   readDeviceAccount: async () => ({ accountId: device.accountId }),
   takeAccountBackup,
+}));
+vi.mock("@/platform/local-db/own-data-aside", () => ({
+  bringOwnDataBack: async () => false,
+  setOwnDataAside: async () => undefined,
 }));
 /* The status as the row reads it, outside a component. */
 vi.mock("react", async (original) => ({
@@ -248,5 +256,98 @@ describe("Backing up on a device that holds the account", () => {
     await vi.waitFor(() =>
       expect(runner.useAccountBackupStatus()).toEqual({ status: "idle" }),
     );
+  });
+});
+
+describe("Log out right after Keep this device's", () => {
+  /*
+   * A device asked which Plays to keep, with this device's on their way up:
+   * `finish` ends that upload. Until then the account's newest is still the
+   * other device's.
+   */
+  const keepThisOne = async () => {
+    vi.resetModules();
+    vi.stubGlobal("navigator", { onLine: true });
+    device.accountId = "trainer";
+
+    let kept = false;
+    let finish = () => undefined as void;
+    const uploaded = new Promise<void>((resolve) => {
+      finish = resolve;
+    });
+
+    backUpDevice.mockImplementation(async (_db, options) => {
+      if ((options as { keep: boolean }).keep) {
+        await uploaded;
+        kept = true;
+
+        return { backupId: "ours", status: "saved" };
+      }
+
+      return kept
+        ? { status: "unchanged" }
+        : { device: { id: "theirs", name: "Mac" }, status: "newer" };
+    });
+
+    const runner = await import("@/platform/local-db/account-runner");
+
+    stop = runner.startAccountBackups("trainer");
+    await vi.waitFor(() =>
+      expect(runner.useAccountBackupStatus().status).toBe("newer"),
+    );
+
+    const keeping = runner.keepThisDevice();
+
+    await vi.waitFor(() => expect(backUpDevice).toHaveBeenCalledTimes(2));
+
+    return { finish, keeping, runner };
+  };
+  const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
+
+  afterEach(() => {
+    backUpDevice.mockImplementation(async () => ({ status: "unchanged" }));
+  });
+
+  it("waits for them to go up instead of asking again", async () => {
+    const { finish, keeping, runner } = await keepThisOne();
+    const signOut = vi.fn(async () => undefined);
+    const loggingOut = runner.logOutClean("trainer", signOut);
+
+    await settle();
+    expect(clearAccountData).not.toHaveBeenCalled();
+
+    finish();
+    await keeping;
+
+    expect(await loggingOut).toBe("cleared");
+    expect(clearAccountData).toHaveBeenCalledTimes(1);
+    expect(signOut).toHaveBeenCalledTimes(1);
+  });
+
+  it("doesn't clear the device under them on Log out anyway", async () => {
+    const { finish, keeping, runner } = await keepThisOne();
+    const loggingOut = runner.logOutAnyway("trainer", async () => undefined);
+
+    await settle();
+    expect(clearAccountData).not.toHaveBeenCalled();
+
+    finish();
+    await Promise.all([keeping, loggingOut]);
+
+    expect(clearAccountData).toHaveBeenCalledTimes(1);
+  });
+
+  it("still logs out when the change before it failed", async () => {
+    const { finish, keeping, runner } = await keepThisOne();
+    const restoring = runner.withBackupsPaused(async () => {
+      throw new Error("The file didn't fit.");
+    });
+    const loggingOut = runner.logOutClean("trainer", async () => undefined);
+
+    finish();
+    await keeping;
+
+    await expect(restoring).rejects.toThrow("The file didn't fit.");
+    expect(await loggingOut).toBe("cleared");
   });
 });

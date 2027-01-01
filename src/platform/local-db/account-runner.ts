@@ -637,22 +637,34 @@ export const askAgain = () => {
   if (current.status === "newer") setStatus({ ...current });
 };
 
+/* Ends with the last held change, however it went. */
+let lastHeld: Promise<unknown> = Promise.resolve();
+
 /*
  * Runs `change` with backups held: it waits for one under way and starts
- * none until every held change is done, then backs up.
+ * none until every held change is done, then backs up. Held changes go one
+ * at a time, in the order asked: Log out right after "Keep this device's"
+ * waits for those Plays to go up, so it never asks again which to keep or
+ * clears the device under them.
  */
 const whilePaused = async <Result>(
   change: () => Promise<Result>,
 ): Promise<Result> => {
   pauses += 1;
 
-  try {
+  const held = lastHeld.then(async () => {
     if (timer !== null) window.clearTimeout(timer);
 
     timer = null;
     await running;
 
-    return await change();
+    return change();
+  });
+
+  lastHeld = held.catch(() => undefined);
+
+  try {
+    return await held;
   } finally {
     pauses -= 1;
 
