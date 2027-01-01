@@ -1,10 +1,14 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { toast } from "sonner";
 
 import { appRoutes } from "@/config/routes";
+import {
+  takePlanSwitchHandoff,
+  writePlanSwitchHandoff,
+} from "@/modules/mainline/features/plans/planner/client/plan-switch-handoff";
 import { clearPlanDraft } from "@/modules/mainline/features/plans/planner/client/use-plan-draft";
 import { savePlanAction } from "@/modules/mainline/features/plans/planner/client/save-plan-action";
 import { untitledPlanName } from "@/modules/mainline/features/plans/planner/utils/plan-save-input";
@@ -44,15 +48,24 @@ const toSnapshot = ({
 export const usePlanSave = ({
   contents,
   embedded = false,
+  onSavedRead,
   planId,
+  savedAt,
   savedContents,
   trainerId,
 }: {
   contents: PlanContents;
   /* A page hosts the Planner: the saved Plan opens as a step forward, so Back returns. */
   embedded?: boolean;
+  /*
+   * The saved Plan changed and was read again, called while drawing: show
+   * it. `keepsTeam` when the team has changes that aren't saved yet.
+   */
+  onSavedRead: (keepsTeam: boolean) => void;
   /* Null for a new Plan. */
   planId: string | null;
+  /* When the Plan read was last saved; null for a new Plan. */
+  savedAt: string | null;
   /* What was last saved; null for a new Plan. */
   savedContents: PlanContents | null;
   trainerId: string;
@@ -67,8 +80,38 @@ export const usePlanSave = ({
   const [savedSnapshot, setSavedSnapshot] = useState(() =>
     savedContents ? toSnapshot(savedContents) : null,
   );
-  const isDirty =
-    savedSnapshot === null || savedSnapshot !== toSnapshot(contents);
+  const snapshot = toSnapshot(contents);
+  const isDirty = savedSnapshot === null || savedSnapshot !== snapshot;
+  const [readAt, setReadAt] = useState(savedAt);
+
+  /* You may have picked on since the save, before the page read it. */
+  if (savedAt !== readAt) {
+    setReadAt(savedAt);
+    if (savedContents) setSavedSnapshot(toSnapshot(savedContents));
+    onSavedRead(isDirty);
+  }
+
+  /* The address a new Plan just got, until the page there opens. */
+  const [createdPlanId, setCreatedPlanId] = useState<string | null>(null);
+
+  /* What you pick before it opens goes along, as a game switch's team does. */
+  useEffect(() => {
+    if (!createdPlanId) return;
+
+    clearPlanDraft(trainerId);
+
+    if (isDirty) {
+      writePlanSwitchHandoff(createdPlanId, contents.versionGroupSlug, {
+        members: contents.members,
+        name: contents.name,
+        versionGameSlug: contents.versionGameSlug,
+      });
+    } else {
+      takePlanSwitchHandoff(createdPlanId, contents.versionGroupSlug);
+    }
+    // `snapshot` stands for `contents`.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [createdPlanId, isDirty, snapshot, trainerId]);
 
   /*
    * Saves the team under a name. Resolves with a message when it fails (the
@@ -96,6 +139,8 @@ export const usePlanSave = ({
 
         if (result.created) {
           clearPlanDraft(trainerId);
+          setSavedSnapshot(snapshot);
+          setCreatedPlanId(result.planId);
           toast.success(`${savedName} saved to Plans`);
           (embedded ? router.push : router.replace)(
             appRoutes.mainlinePlan(result.planId),
@@ -104,7 +149,7 @@ export const usePlanSave = ({
           return;
         }
 
-        setSavedSnapshot(toSnapshot(contents));
+        setSavedSnapshot(snapshot);
         toast.success(`${savedName} saved`);
         resolve(null);
       });

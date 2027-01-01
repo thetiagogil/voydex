@@ -133,12 +133,12 @@ export const PlannerWorkspace = ({
    * version: one saved before that for either, or a game opened without
    * one, takes the group's first.
    */
+  const savedVersionGameSlug =
+    plan?.versionGroupSlug === context.versionGroup.slug
+      ? plan.versionGameSlug
+      : null;
   const [versionGameSlug, setVersionGameSlug] = useState<string | null>(
-    plan
-      ? plan.versionGroupSlug === context.versionGroup.slug
-        ? plan.versionGameSlug
-        : null
-      : initialVersionGameSlug,
+    plan ? savedVersionGameSlug : initialVersionGameSlug,
   );
   const firstGame = context.versionGroup.games[0];
   const versionGame =
@@ -268,7 +268,21 @@ export const PlannerWorkspace = ({
         versionGroupSlug: context.versionGroup.slug,
       },
       embedded: Boolean(embedding),
+      onSavedRead: (keepsTeam) => {
+        if (!plan) return;
+
+        setName(plan.name);
+
+        if (keepsTeam) return;
+
+        team.setSlots(toPlannerSlots(fitToVersionGroup(plan.members)));
+        setExpansions(plan.expansionVersionGroupIds);
+        setVersionGameSlug(savedVersionGameSlug);
+        /* Saved, a followed Plan locks again, but not under an open sheet. */
+        if (openSlot === null) setIsUnlocked(followerCount === 0);
+      },
       planId: plan?.id ?? null,
+      savedAt: plan?.updatedAt ?? null,
       savedContents: plan
         ? {
             expansions: plan.expansionVersionGroupIds,

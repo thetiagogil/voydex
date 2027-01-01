@@ -170,7 +170,7 @@ export const MainlinePlaySettings = ({
           {/* A tablet has no list of the sections: the first stands for them. */}
           <div className={onPhone("general")} {...tourTarget("play-settings")}>
             <PlaySettingsGeneralSection
-              key={`general:${JSON.stringify(data.general)}`}
+              key={`general:${playId}`}
               data={data}
               playId={playId}
             />

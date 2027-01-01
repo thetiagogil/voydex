@@ -174,7 +174,7 @@ export type SavedPlan = {
   members: PlanMember[];
   isArchived: boolean;
   name: string;
-  /* When it was last saved; a new save remounts the Planner on fresh ids. */
+  /* When it was last saved; the open Planner follows a newer one. */
   updatedAt: string | null;
   /* The version it is for, by its game's slug. */
   versionGameSlug: string | null;
