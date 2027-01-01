@@ -17,11 +17,11 @@ INSERT INTO tracking.mainline_encounter_unlocks (
   minimum_level,
   sort_order
 ) VALUES
-  -- Surfing, step 67: HM03 in the Safari Zone, after the Soul Badge
-  (1, 6, NULL, NULL, 1, 67),
-  -- Old Rod, step 31: Vermilion City
-  (1, 31, NULL, NULL, 1, 31),
-  -- Good Rod, step 65: Fuchsia City
-  (1, 32, NULL, NULL, 1, 65),
-  -- Super Rod, step 70: Route 12
-  (1, 33, NULL, NULL, 1, 70);
+  -- Surfing, step 72: HM03 in the Safari Zone, after the Soul Badge
+  (1, 6, NULL, NULL, 1, 72),
+  -- Old Rod, step 32: Vermilion City
+  (1, 31, NULL, NULL, 1, 32),
+  -- Good Rod, step 70: Fuchsia City
+  (1, 32, NULL, NULL, 1, 70),
+  -- Super Rod, step 75: Route 12
+  (1, 33, NULL, NULL, 1, 75);

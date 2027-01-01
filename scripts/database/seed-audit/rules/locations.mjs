@@ -379,7 +379,8 @@ function assertFishingRods(context, encounters, ways, versionGroups) {
 
 /* A roadmap step is one of its version group's places or one of its
    milestones, never both. A version group with a roadmap lists every one of
-   its milestones exactly once, its steps counting 1, 2, 3. */
+   its milestones exactly once, its steps counting 1, 2, 3. Each step has a
+   fixed id in its version group's own thousand. */
 function assertRoadmapStepRows(context, tableRows, placed) {
   const table = "tracking.mainline_roadmap_steps";
   const steps = tableRows.get(table) ?? [];
@@ -389,6 +390,16 @@ function assertRoadmapStepRows(context, tableRows, placed) {
   const stepsByMilestone = new Map();
   for (const { row, filePath } of steps) {
     roadmapGroups.add(row.version_group_id);
+    /* A Play's passed places point at the id, so it is fixed and says its game. */
+    if (
+      !Number.isInteger(row.id) ||
+      Math.floor(row.id / 1000) !== row.version_group_id ||
+      row.id % 1000 === 0
+    ) {
+      context.errors.push(
+        `${relative(filePath)}: ${table} step ${row.version_group_id}/${row.sort_order} has id ${row.id}; it must be its version group's id times 1000 plus a number from 1 to 999.`,
+      );
+    }
     const hasLocation =
       row.location_id !== null && row.location_id !== undefined;
     const hasMilestone =

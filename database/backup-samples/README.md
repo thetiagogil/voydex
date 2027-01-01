@@ -24,6 +24,7 @@ with its optional details left out):
 | `format-3-plans-december-28` | 28 December 2026    | Format 3 with format 4's tables                                         |
 | `format-4-journey`           | 29 December 2026    | Format 4                                                                |
 | `format-4-plans`             | 29 December 2026    | Format 4                                                                |
+| `format-4-passed-places`     | 1 January 2027      | `format-4-plans` with places of the Red Play's path ticked as passed    |
 
 ## Rules
 

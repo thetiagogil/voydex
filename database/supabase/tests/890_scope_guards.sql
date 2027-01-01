@@ -25,7 +25,7 @@ VALUES
     ('89000000-0000-0000-0000-0000000000c1', '00000000-0000-0000-0000-0000000000f1', 5, 'mine', 'Mine'),
     ('89000000-0000-0000-0000-0000000000c2', '00000000-0000-0000-0000-0000000000f2', 5, 'theirs', 'Theirs');
 SELECT
-    plan (26);
+    plan (32);
 -- A Play's optional content: only its game's own expansions.
 SELECT
     throws_ok ($$ INSERT INTO gameplay.mainline_play_optional_content_scopes (play_id, game_id, version_group_id)
@@ -75,7 +75,25 @@ SELECT
 SELECT
     throws_ok ($$ INSERT INTO gameplay.mainline_play_pokedex_species_progress (play_id, species_id)
             VALUES ('89000000-0000-0000-0000-0000000000e1', 1) $$, '23514', 'Species 1 is not in an enabled Pokedex scope for play 89000000-0000-0000-0000-0000000000e1', 'Bulbasaur needs The Isle of Armor on a Sword Play');
--- With The Isle of Armor on the Play, its milestones, collectibles and Pokédex open.
+-- Passed places: a place step of the Play's own roadmap, never a milestone or a battle.
+SELECT
+    throws_ok ($$ INSERT INTO gameplay.mainline_play_roadmap_step_progress (play_id, roadmap_step_id)
+            VALUES ('89000000-0000-0000-0000-0000000000e2', 18001) $$, '23514', 'Roadmap step 18001 is not available for play 89000000-0000-0000-0000-0000000000e2', 'a Red Play cannot pass a place on Sword''s route');
+SELECT
+    throws_ok ($$ INSERT INTO gameplay.mainline_play_roadmap_step_progress (play_id, roadmap_step_id)
+            VALUES ('89000000-0000-0000-0000-0000000000e1', 19001) $$, '23514', 'Roadmap step 19001 is not available for play 89000000-0000-0000-0000-0000000000e1', 'a place on The Isle of Armor''s route needs the expansion on the Play');
+SELECT
+    throws_ok ($$ INSERT INTO gameplay.mainline_play_roadmap_step_progress (play_id, roadmap_step_id)
+            VALUES ('89000000-0000-0000-0000-0000000000e2', 1002) $$, '23514', 'Roadmap step 1002 is not a place', 'a milestone step is recorded, not passed');
+SELECT
+    throws_ok ($$ INSERT INTO gameplay.mainline_play_roadmap_step_progress (play_id, roadmap_step_id)
+            VALUES ('89000000-0000-0000-0000-0000000000e2', 1011) $$, '23514', 'Roadmap step 1011 is not a place', 'a battle on the way is not a place to pass');
+SELECT
+    lives_ok ($$ INSERT INTO gameplay.mainline_play_roadmap_step_progress (play_id, roadmap_step_id)
+        VALUES
+            ('89000000-0000-0000-0000-0000000000e2', 1001),
+            ('89000000-0000-0000-0000-0000000000e2', 1006) $$, 'a Red Play passes Pallet Town, once for each visit');
+-- With The Isle of Armor on the Play, its milestones, collectibles, Pokédex and places open.
 SELECT
     lives_ok ($$ INSERT INTO gameplay.mainline_play_optional_content_scopes (play_id, game_id, version_group_id)
             VALUES ('89000000-0000-0000-0000-0000000000e1', 31, 19) $$, 'a Sword Play adds The Isle of Armor');
@@ -88,6 +106,9 @@ SELECT
 SELECT
     lives_ok ($$ INSERT INTO gameplay.mainline_play_pokedex_species_progress (play_id, species_id)
             VALUES ('89000000-0000-0000-0000-0000000000e1', 1) $$, 'then it sees Bulbasaur');
+SELECT
+    lives_ok ($$ INSERT INTO gameplay.mainline_play_roadmap_step_progress (play_id, roadmap_step_id)
+            VALUES ('89000000-0000-0000-0000-0000000000e1', 19001) $$, 'then it passes the first place on the Isle of Armor');
 -- Challenge rules: a Play keeps only its owner's rules.
 SELECT
     throws_ok ($$ INSERT INTO gameplay.mainline_play_challenge_rules (play_id, challenge_rule_id)

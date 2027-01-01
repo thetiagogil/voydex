@@ -3,7 +3,7 @@
 -- The Story roadmap of a version group, step by step in walkthrough order.
 -- ============================================================================
 CREATE TABLE tracking.mainline_roadmap_steps (
-    id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    id integer PRIMARY KEY,
     version_group_id integer NOT NULL REFERENCES reference.version_groups (id) ON UPDATE CASCADE ON DELETE RESTRICT,
     sort_order integer NOT NULL,
     location_id integer,
@@ -39,6 +39,8 @@ WHERE
     location_id IS NOT NULL;
 
 COMMENT ON TABLE tracking.mainline_roadmap_steps IS 'A version group''s Story roadmap in walkthrough order. A step is a place you pass (location_id), a battle fought there on the way (location_id and battle_id, right after the place), or a milestone (milestone_id), which carries its own place. Places may repeat (revisits); a milestone and a battle appear once.';
+
+COMMENT ON COLUMN tracking.mainline_roadmap_steps.id IS 'Fixed for good, since a Play''s passed places point at it: the version group''s id times 1000 plus a number of its own. A step keeps its id when steps are added before it, and a new step takes the group''s next free number.';
 
 COMMENT ON COLUMN tracking.mainline_roadmap_steps.sort_order IS 'The step''s position on the version group''s roadmap, counting 1, 2, 3.';
 

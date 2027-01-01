@@ -545,11 +545,17 @@ describe("userTables", () => {
       "gameplay.mainline_play_settings",
       "gameplay.mainline_play_pokemon_tags",
     ];
+    /* Device update 0024 added this one, which had no older rows to record. */
+    const addedSince = ["gameplay.mainline_play_roadmap_step_progress"];
     const listed = [...sql.matchAll(/\('([a-z_]+\.[a-z_]+)', '/g)]
       .map((match) => match[1])
       .filter((name) => !removedSince.includes(name));
 
-    expect(listed).toEqual(userTables.map((table) => table.name));
+    expect(listed).toEqual(
+      userTables
+        .map((table) => table.name)
+        .filter((name) => !addedSince.includes(name)),
+    );
   });
 
   let db: PGlite;

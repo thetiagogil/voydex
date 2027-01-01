@@ -793,6 +793,33 @@ export type Database = {
         };
         Relationships: [];
       };
+      mainline_play_roadmap_step_progress: {
+        Row: {
+          created_at: string;
+          play_id: string;
+          roadmap_step_id: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          play_id: string;
+          roadmap_step_id: number;
+        };
+        Update: {
+          created_at?: string;
+          play_id?: string;
+          roadmap_step_id?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "mainline_play_roadmap_step_progress_play_id_fkey";
+            columns: ["play_id"];
+            isOneToOne: false;
+            referencedRelation: "mainline_plays";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       mainline_play_statuses: {
         Row: {
           created_at: string;
@@ -5512,7 +5539,7 @@ export type Database = {
           battle_id?: number | null;
           created_at?: string;
           game_id?: number | null;
-          id?: never;
+          id: number;
           location_id?: number | null;
           milestone_id?: number | null;
           note?: string | null;
@@ -5523,7 +5550,7 @@ export type Database = {
           battle_id?: number | null;
           created_at?: string;
           game_id?: number | null;
-          id?: never;
+          id?: number;
           location_id?: number | null;
           milestone_id?: number | null;
           note?: string | null;

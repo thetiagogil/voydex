@@ -73,7 +73,10 @@ columns, foreign keys, constraints, grants, and policies are authoritative in
   with several battles (Hop on Route 2 and in Motostoke); pgTAP holds that
   no two opponents are copies and that no battle is left off the Story.
 - `tracking.mainline_roadmap_steps` is a version group's Story roadmap in
-  walkthrough order (`sort_order` 1, 2, 3, unique per version group). Each
+  walkthrough order (`sort_order` 1, 2, 3, unique per version group). A step
+  has its own fixed id (`version_group_id` × 1000 + n), since a Play's passed
+  places point at it: it keeps that id when steps are added before it, and a
+  new step takes the group's next free number. Each
   step is either a place you pass (`location_id`, one of the version group's
   places), a battle fought on the way (`battle_id` with its place, and no
   note) or a milestone (`milestone_id`, of the same version group, which
@@ -173,6 +176,11 @@ row directly; no function is needed.
   default incomplete state.
 - Pokedex progress is species-level: a row is a Pokémon seen, and `is_caught`
   marks the ones caught too.
+- A place ticked as passed on Story's route is a row of
+  `gameplay.mainline_play_roadmap_step_progress` for its roadmap step, so one
+  visit of a place is ticked, not the place. The database refuses a step that
+  is a milestone or a battle, or that the Play's game doesn't walk. A place
+  before a recorded milestone counts as passed with no row.
 - Timeline events are user-facing history, not a technical audit log.
 - Exact timestamps may be absent for imported historical plays; play-local
   ordering remains explicit.

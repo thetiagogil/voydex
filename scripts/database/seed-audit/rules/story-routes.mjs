@@ -3,7 +3,9 @@
  * neighbouring place, or one place back through somewhere already visited.
  * A longer way, or a move the map has no road for, must be said in the note
  * of the place you arrive at (a flight, a ship, a walk back) or at the end of
- * the side trip you leave ("Then back to Mossdeep City").
+ * the side trip you leave ("Then back to Mossdeep City"). A game whose route
+ * has every place, so each can be ticked, is held to more: see
+ * EVERY_PLACE_VERSION_GROUP_SLUGS.
  *
  * The links (data/place-links.json, pairs of place ids) come from each
  * place's own page: its north, south, east and west exits, what it gives
@@ -46,6 +48,18 @@ function readPlaceLinks(filePath = dataPath) {
   }
   return links;
 }
+
+/*
+ * The games whose route names every place you walk through, so each one can
+ * be ticked (a game joins the list once its route is checked place by
+ * place). There a move goes next door and nowhere further: no way through
+ * places already visited, and only a note that says you are carried (Fly, a
+ * ship) explains a jump.
+ */
+const EVERY_PLACE_VERSION_GROUP_SLUGS = new Set(["rb", "yellow"]);
+
+const CARRIED_THERE =
+  /\b(Fly|fly|flies|flight|ship|ferry|boat|[Ss]ails?|train|Train|Teleport|warp)\b/;
 
 /* The shortest way from a to b through places already visited. */
 function findWay(links, from, to, visited) {
@@ -130,6 +144,73 @@ export function findUnsaidMoves({ steps, milestonesById, placeNames, links }) {
   return unsaid;
 }
 
+/*
+ * The moves of one route that skip a place. Two places are next door when
+ * the map links them. A place with one door (a Gym, a tower, a forest off a
+ * road) is inside the place it opens onto: you walk out of it into that
+ * place, so the route goes on from there, but you only get in from there.
+ */
+export function findSkippedPlaces({
+  steps,
+  milestonesById,
+  placeNames,
+  links,
+}) {
+  const nextDoor = (from, to) => {
+    if (from === to || links.get(from)?.has(to)) return true;
+    const doors = [...(links.get(from) ?? [])];
+    return doors.length === 1 && Boolean(links.get(doors[0])?.has(to));
+  };
+  const skipped = [];
+  let current = null;
+  let milestonePlace = null;
+  for (const step of steps) {
+    let place;
+    let note = "";
+    if (step.milestone_id === null || step.milestone_id === undefined) {
+      place = step.location_id;
+      note = step.note ?? "";
+    } else {
+      const milestone = milestonesById.get(step.milestone_id);
+      if (!milestone?.is_required_for_completion || !milestone.location_id) {
+        continue;
+      }
+      place = milestone.location_id;
+    }
+    const starts = [milestonePlace, current].filter((start) => start !== null);
+    if (
+      starts.length &&
+      !starts.some((start) => nextDoor(start, place)) &&
+      !CARRIED_THERE.test(note)
+    ) {
+      skipped.push({
+        from: placeNames.get(starts[0]) ?? String(starts[0]),
+        sortOrder: step.sort_order,
+        to: placeNames.get(place) ?? String(place),
+      });
+    }
+    if (step.milestone_id === null || step.milestone_id === undefined) {
+      current = place;
+      milestonePlace = null;
+    } else {
+      milestonePlace = place;
+    }
+  }
+  return skipped;
+}
+
+/* A region's links between the places one version group has. */
+function linksWithin(links, places) {
+  const within = new Map();
+  for (const place of places) {
+    within.set(
+      place,
+      new Set([...(links.get(place) ?? [])].filter((next) => places.has(next))),
+    );
+  }
+  return within;
+}
+
 export function assertStoryRouteMoves(
   context,
   tableRows,
@@ -161,10 +242,33 @@ export function assertStoryRouteMoves(
     }
     stepsByVersionGroup.get(row.version_group_id).push(row);
   }
+  const placesByVersionGroup = new Map();
+  for (const { row } of tableRows.get("reference.location_version_groups") ??
+    []) {
+    if (!placesByVersionGroup.has(row.version_group_id)) {
+      placesByVersionGroup.set(row.version_group_id, new Set());
+    }
+    placesByVersionGroup.get(row.version_group_id).add(row.location_id);
+  }
   for (const [versionGroupId, steps] of stepsByVersionGroup) {
     const slug = slugById.get(versionGroupId) ?? String(versionGroupId);
     if (OPEN_WORLD_VERSION_GROUP_SLUGS.has(slug)) continue;
     steps.sort((a, b) => a.sort_order - b.sort_order);
+    if (EVERY_PLACE_VERSION_GROUP_SLUGS.has(slug)) {
+      for (const move of findSkippedPlaces({
+        links: linksWithin(
+          links,
+          placesByVersionGroup.get(versionGroupId) ?? new Set(),
+        ),
+        milestonesById,
+        placeNames,
+        steps,
+      })) {
+        context.errors.push(
+          `tracking.mainline_roadmap_steps: ${slug} step ${move.sortOrder} goes from ${move.from} to ${move.to}, which aren't next to each other. Add the places walked through between them, or say in the note how you are carried there.`,
+        );
+      }
+    }
     for (const move of findUnsaidMoves({
       links,
       milestonesById,
