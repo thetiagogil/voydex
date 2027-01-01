@@ -1374,7 +1374,8 @@ export const RegionMap = ({
                   aria-current={selected ? "true" : undefined}
                   aria-label={`${view.name}${view.walked ? ", passed" : ""}`}
                   onClick={() => onPlaceSelect(view.slug)}
-                  className="focus-ring pointer-events-none absolute rounded-full"
+                  /* No `focus-ring`: it lifts all of the button, and its reach would take the towns' clicks. */
+                  className="group/road pointer-events-none absolute rounded-full outline-none"
                   style={{
                     height: share(height, sheet.height),
                     left: share(box.left, sheet.width),
@@ -1411,6 +1412,12 @@ export const RegionMap = ({
                       }}
                     />
                   ) : null}
+                  {/* Only its ring goes over the towns at its ends. */}
+                  <span
+                    aria-hidden
+                    data-focus-ring
+                    className="pointer-events-none absolute inset-0 z-20 rounded-full outline-offset-2 outline-(--focus) group-focus-visible/road:outline-3"
+                  />
                 </button>
               ) : null;
 
