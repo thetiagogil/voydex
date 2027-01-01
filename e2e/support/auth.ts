@@ -1,16 +1,53 @@
-import { expect, type Page } from "@playwright/test";
+import { expect, type Browser, type Page } from "@playwright/test";
 
-import { testPassword } from "./accounts";
+import { newDevice, testPassword } from "./accounts";
 import { forTheAnswer } from "./actions";
+import { passTourOffer, passTrainerStep } from "./test";
+
+/* The account's side of Supabase (data and files), not the app or login. */
+export const accountRequests = /127\.0\.0\.1:54621\/(rest|storage)\//;
+
+/* Another device: a browser of its own that has never opened Voydex. */
+export const newDeviceFor = async (browser: Browser) => {
+  const context = await browser.newContext({ storageState: newDevice });
+  const page = await context.newPage();
+
+  await passTrainerStep(page);
+  await passTourOffer(page);
+
+  return { context, page };
+};
+
+/* An hour later: the login this browser keeps is due to be renewed. */
+export const ageLogin = async (page: Page) => {
+  const aged = await page.evaluate(() => {
+    const key = Object.keys(localStorage).find((name) =>
+      /^sb-.+-auth-token$/.test(name),
+    );
+
+    if (!key) return false;
+
+    const login = JSON.parse(localStorage.getItem(key) ?? "{}");
+
+    login.expires_at = Math.floor(Date.now() / 1000) - 60;
+    localStorage.setItem(key, JSON.stringify(login));
+
+    return true;
+  });
+
+  expect(aged).toBe(true);
+};
 
 const localHosts = new Set(["127.0.0.1", "localhost"]);
 
 /*
- * Makes an account straight on the local Supabase, since Voydex has no
- * Sign up. Only ever on this machine: a test must never make accounts on
- * the hosted project.
+ * Asks the local Supabase directly. Only ever on this machine: a test must
+ * never make accounts on the hosted project.
  */
-export const createAccount = async (email: string) => {
+const askLocalSupabase = async (
+  path: string,
+  init: { body: BodyInit; headers?: Record<string, string> },
+) => {
   const url = URL.parse(process.env.NEXT_PUBLIC_SUPABASE_URL ?? "");
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 
@@ -20,15 +57,59 @@ export const createAccount = async (email: string) => {
     );
   }
 
-  const response = await fetch(new URL("/auth/v1/signup", url), {
-    body: JSON.stringify({ email, password: testPassword }),
-    headers: { apikey: key, "Content-Type": "application/json" },
+  const response = await fetch(new URL(path, url), {
+    ...init,
+    headers: {
+      apikey: key,
+      "Content-Type": "application/json",
+      ...init.headers,
+    },
     method: "POST",
   });
 
   if (!response.ok) {
-    throw new Error(`Could not make ${email}: ${response.status}`);
+    throw new Error(`${path} answered ${response.status}`);
   }
+
+  return response.json();
+};
+
+/* Makes an account straight on the local Supabase, since Voydex has no Sign up. */
+export const createAccount = async (email: string) => {
+  await askLocalSupabase("/auth/v1/signup", {
+    body: JSON.stringify({ email, password: testPassword }),
+  });
+};
+
+/*
+ * A new account whose one backup is this file, saved by an older Voydex
+ * (`database/backup-samples`).
+ */
+export const createAccountWithBackup = async (
+  email: string,
+  { bytes, format }: { bytes: Buffer; format: number },
+) => {
+  await createAccount(email);
+
+  const login = await askLocalSupabase("/auth/v1/token?grant_type=password", {
+    body: JSON.stringify({ email, password: testPassword }),
+  });
+  const headers = { Authorization: `Bearer ${login.access_token}` };
+  const objectPath = `${login.user.id}/${Date.now()}-${crypto.randomUUID()}.json.gz`;
+
+  await askLocalSupabase(`/storage/v1/object/backups/${objectPath}`, {
+    body: new Uint8Array(bytes),
+    headers: { ...headers, "Content-Type": "application/gzip" },
+  });
+  await askLocalSupabase("/rest/v1/rpc/add_user_backup", {
+    body: JSON.stringify({
+      p_byte_size: bytes.byteLength,
+      p_format: format,
+      p_object_path: objectPath,
+      p_saved_at: "2026-12-20T10:00:00.000Z",
+    }),
+    headers,
+  });
 };
 
 export const logIn = async (
