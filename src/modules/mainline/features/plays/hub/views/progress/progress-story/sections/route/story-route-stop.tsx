@@ -1,7 +1,7 @@
 import type {
   AnimationEventHandler,
-  ButtonHTMLAttributes,
   CSSProperties,
+  HTMLAttributes,
   ReactNode,
 } from "react";
 
@@ -39,16 +39,16 @@ const selectedRing =
  * a white disc of its own size, so the line never shows through it.
  */
 const laterRow =
-  "grayscale transition-[filter] duration-150 hover:grayscale-0 focus-visible:grayscale-0";
+  "grayscale transition-[filter] duration-150 hover:grayscale-0 focus-visible:grayscale-0 has-focus-visible:grayscale-0";
 const laterWords =
-  "opacity-60 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100";
+  "opacity-60 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 group-has-focus-visible:opacity-100";
 
 /*
  * What a row answers to beside the map (#702): pointing at it, or moving
  * the keyboard onto it, lights its place on the map.
  */
 export type StoryRoutePointing = Pick<
-  ButtonHTMLAttributes<HTMLButtonElement>,
+  HTMLAttributes<HTMLElement>,
   "onBlur" | "onFocus" | "onPointerEnter" | "onPointerLeave"
 >;
 
@@ -257,12 +257,25 @@ const PlaceMark = ({
 );
 
 /*
+ * A place's tick (#725). With `onToggle` its mark is a button: a tap passes
+ * the place, or takes off a tick of your own (`ticked`). Without it the
+ * place is passed by the milestone it leads to, which holds it until that
+ * milestone is un-recorded.
+ */
+export type StoryRoutePlaceTick = {
+  onToggle: (() => void) | null;
+  ticked: boolean;
+};
+
+/*
  * A place the route passes between milestones (Route 1, Viridian Forest): a
- * small quiet dot on the line with its name and how many battles are fought
+ * quiet circle on the line with its name and how many battles are fought
  * there and how many Pokémon are given or traded there (#322), so you see
- * the way to the next milestone and what not to miss on it. Nothing to
- * record; it opens what is there (its note, its battles, the Pokémon found
- * there). The dot fills once you're past it.
+ * the way to the next milestone and what not to miss on it. The circle is
+ * its tick (#725): tap it once you've passed the place and it fills with a
+ * check, as it does by itself once the milestone it leads to is recorded.
+ * The name opens what is there (its note, its battles, the Pokémon found
+ * there). A battle's own stop has no tick and keeps the small dot.
  */
 export const StoryRoutePlace = ({
   battleCount,
@@ -277,6 +290,7 @@ export const StoryRoutePlace = ({
   pointing,
   reached,
   selected,
+  tick = null,
   tradeCount,
 }: {
   battleCount: number;
@@ -295,111 +309,143 @@ export const StoryRoutePlace = ({
   pointing?: StoryRoutePointing;
   reached: boolean;
   selected: boolean;
+  /* Its tick; null for a battle's own stop, which has none. */
+  tick?: StoryRoutePlaceTick | null;
   /* In-game trades offered there. */
   tradeCount: number;
 }) => {
   const later = comesLater && !lit && !landed;
   const place = splitPlaceName(name);
+  /* Its mark sets the line's step, 40px and 44px on phones, as a milestone's marker does. */
+  const node = (
+    <span
+      data-route-node
+      className="grid min-h-10 w-14 shrink-0 place-items-center max-md:min-h-11"
+    >
+      <span
+        data-route-mark
+        className={cn(
+          "grid place-items-center rounded-full transition-[background-color,box-shadow,color,scale] duration-150 group-data-lit:scale-110",
+          tick ? "size-5.5 group-hover/tick:scale-110" : "size-3.5",
+          reached
+            ? "bg-progress text-white"
+            : "bg-surface inset-ring-dash group-hover/tick:text-progress group-hover/tick:inset-ring-progress text-transparent inset-ring-[3px]",
+          selected && selectedRing,
+        )}
+      >
+        {tick ? (
+          <AppIcon
+            icon={appIcons.product.completion}
+            size="sm"
+            strokeWidth={3.5}
+          />
+        ) : null}
+      </span>
+    </span>
+  );
 
   return (
-    <button
-      id={id}
-      type="button"
-      aria-haspopup={opensSheet ? "dialog" : undefined}
-      {...tourTarget("story-place")}
-      aria-current={selected ? "true" : undefined}
+    <div
       data-landed={landed ? "" : undefined}
       data-lit={lit ? "" : undefined}
       {...pointing}
-      onClick={onSelect}
       className={cn(
-        "focus-ring group flex w-full items-center gap-3 rounded-lg pr-2 pl-1.5 text-left",
+        "group flex w-full min-w-0 items-center rounded-lg pl-1.5",
         landedRow,
         litRow,
         later && !selected && laterRow,
       )}
     >
-      {/* Its dot sets the line's step, 40px and 44px on phones, as a milestone's marker does. */}
-      <span
-        data-route-node
-        className="grid min-h-10 w-14 shrink-0 place-items-center max-md:min-h-11"
+      {tick?.onToggle ? (
+        <button
+          type="button"
+          aria-label={`${name} passed`}
+          aria-pressed={tick.ticked}
+          onClick={tick.onToggle}
+          className="focus-ring group/tick shrink-0 rounded-full"
+        >
+          {node}
+        </button>
+      ) : (
+        node
+      )}
+      <button
+        id={id}
+        type="button"
+        aria-haspopup={opensSheet ? "dialog" : undefined}
+        {...tourTarget("story-place")}
+        aria-current={selected ? "true" : undefined}
+        onClick={onSelect}
+        className="focus-ring flex min-w-0 flex-1 items-center self-stretch rounded-lg pr-2 pl-3 text-left"
       >
+        {/* Its name, and on the same line, what's there. Its note is in its detail. */}
         <span
-          data-route-mark
+          data-later-words={later && !selected ? "" : undefined}
           className={cn(
-            /* A light hover: the dot grows a little and the name comes forward. */
-            "size-3.5 rounded-full transition-[box-shadow,scale] duration-150 group-hover:scale-125 group-data-lit:scale-125",
-            reached
-              ? "bg-progress"
-              : "bg-surface inset-ring-dash inset-ring-[3px]",
-            selected && selectedRing,
-          )}
-        />
-      </span>
-      {/* Its name, and on the same line, what's there. Its note is in its detail. */}
-      <span
-        data-later-words={later && !selected ? "" : undefined}
-        className={cn(
-          "flex min-w-0 flex-1 items-baseline gap-3 py-1",
-          later && !selected && laterWords,
-        )}
-      >
-        <span
-          className={cn(
-            "copy-note min-w-0 truncate transition-colors",
-            selected
-              ? "text-select-ink"
-              : later
-                ? "text-ink-3 group-hover:text-ink"
-                : "text-ink-2 group-hover:text-ink group-data-lit:text-ink",
+            "flex min-w-0 flex-1 items-baseline gap-3 py-1",
+            later && !selected && laterWords,
           )}
         >
-          {place.name}
-          {place.routes ? (
-            <span className="text-ink-3 copy-meta block truncate">
-              <span className="sr-only">, </span>
-              {place.routes}
-            </span>
-          ) : null}
-          {reached ? <span className="sr-only">, passed</span> : null}
-        </span>
-        {battleCount || giftCount || tradeCount ? (
           <span
             className={cn(
-              "text-ink-3 copy-meta ml-auto inline-flex shrink-0 items-center gap-3",
-              /* What's there steps back further: its icons are solid, so they read darker than words. */
-              later &&
-                !selected &&
-                "opacity-70 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100",
+              "copy-note min-w-0 truncate transition-colors",
+              selected
+                ? "text-select-ink"
+                : later
+                  ? "text-ink-3 group-hover:text-ink"
+                  : "text-ink-2 group-hover:text-ink group-data-lit:text-ink",
             )}
           >
-            {battleCount ? (
-              <PlaceMark
-                count={battleCount}
-                icon={appIcons.product.battle}
-                one="battle"
-                many="battles"
-              />
+            {place.name}
+            {place.routes ? (
+              <span className="text-ink-3 copy-meta block truncate">
+                <span className="sr-only">, </span>
+                {place.routes}
+              </span>
             ) : null}
-            {giftCount ? (
-              <PlaceMark
-                count={giftCount}
-                icon={appIcons.product.gift}
-                one="gift"
-                many="gifts"
-              />
-            ) : null}
-            {tradeCount ? (
-              <PlaceMark
-                count={tradeCount}
-                icon={appIcons.product.trade}
-                one="trade"
-                many="trades"
-              />
+            {/* Its tick says so where it has one to press. */}
+            {reached && !tick?.onToggle ? (
+              <span className="sr-only">, passed</span>
             ) : null}
           </span>
-        ) : null}
-      </span>
-    </button>
+          {battleCount || giftCount || tradeCount ? (
+            <span
+              className={cn(
+                "text-ink-3 copy-meta ml-auto inline-flex shrink-0 items-center gap-3",
+                /* What's there steps back further: its icons are solid, so they read darker than words. */
+                later &&
+                  !selected &&
+                  "opacity-70 transition-opacity group-hover:opacity-100 group-has-focus-visible:opacity-100",
+              )}
+            >
+              {battleCount ? (
+                <PlaceMark
+                  count={battleCount}
+                  icon={appIcons.product.battle}
+                  one="battle"
+                  many="battles"
+                />
+              ) : null}
+              {giftCount ? (
+                <PlaceMark
+                  count={giftCount}
+                  icon={appIcons.product.gift}
+                  one="gift"
+                  many="gifts"
+                />
+              ) : null}
+              {tradeCount ? (
+                <PlaceMark
+                  count={tradeCount}
+                  icon={appIcons.product.trade}
+                  one="trade"
+                  many="trades"
+                />
+              ) : null}
+            </span>
+          ) : null}
+        </span>
+      </button>
+    </div>
   );
 };

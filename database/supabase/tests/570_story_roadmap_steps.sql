@@ -10,7 +10,7 @@ INSERT INTO auth.users (instance_id, id, aud, role, email, encrypted_password, e
 INSERT INTO gameplay.mainline_plays (id, user_id, game_id, version_group_id, status_id, name)
     VALUES ('60000000-0000-0000-0000-0000000000f1', '00000000-0000-0000-0000-0000000000f1', 1, 1, 2, 'Roadmap Red');
 SELECT
-    plan (27);
+    plan (29);
 SELECT
     has_table ('tracking', 'mainline_roadmap_steps', 'the roadmap steps table exists');
 SELECT
@@ -19,15 +19,15 @@ SELECT
     col_is_unique ('tracking', 'mainline_roadmap_steps', ARRAY['version_group_id', 'sort_order'], 'a version group has one step at each position');
 -- A step is a place or a milestone, never both and never neither.
 SELECT
-    throws_ok ($$ INSERT INTO tracking.mainline_roadmap_steps (version_group_id, sort_order, location_id, milestone_id)
-            VALUES (1, 999, 30, 10001) $$, '23514', NULL, 'a step cannot be both a place and a milestone');
+    throws_ok ($$ INSERT INTO tracking.mainline_roadmap_steps (id, version_group_id, sort_order, location_id, milestone_id)
+            VALUES (1999, 1, 999, 30, 10001) $$, '23514', NULL, 'a step cannot be both a place and a milestone');
 SELECT
-    throws_ok ($$ INSERT INTO tracking.mainline_roadmap_steps (version_group_id, sort_order, location_id, milestone_id)
-            VALUES (1, 999, NULL, NULL) $$, '23514', NULL, 'a step must be a place or a milestone');
+    throws_ok ($$ INSERT INTO tracking.mainline_roadmap_steps (id, version_group_id, sort_order, location_id, milestone_id)
+            VALUES (1999, 1, 999, NULL, NULL) $$, '23514', NULL, 'a step must be a place or a milestone');
 -- A note says what happens at a place; a milestone has its own description.
 SELECT
-    throws_ok ($$ INSERT INTO tracking.mainline_roadmap_steps (version_group_id, sort_order, milestone_id, note)
-            VALUES (1, 999, 10001, 'A note.') $$, '23514', NULL, 'a milestone step carries no note');
+    throws_ok ($$ INSERT INTO tracking.mainline_roadmap_steps (id, version_group_id, sort_order, milestone_id, note)
+            VALUES (1999, 1, 999, 10001, 'A note.') $$, '23514', NULL, 'a milestone step carries no note');
 SELECT
     IS ((
             SELECT
@@ -42,22 +42,22 @@ SELECT
 -- A step belongs to its version group: Route 26 and Yellow's Receive Pikachu are not Red / Blue's
 -- (its own step is taken off first, so the version group check is what refuses it).
 SELECT
-    throws_ok ($$ INSERT INTO tracking.mainline_roadmap_steps (version_group_id, sort_order, location_id)
-            VALUES (1, 999, 107) $$, '23503', NULL, 'a step cannot pass a place its version group does not have');
+    throws_ok ($$ INSERT INTO tracking.mainline_roadmap_steps (id, version_group_id, sort_order, location_id)
+            VALUES (1999, 1, 999, 107) $$, '23503', NULL, 'a step cannot pass a place its version group does not have');
 DELETE FROM tracking.mainline_roadmap_steps
 WHERE milestone_id = 20001;
 SELECT
-    throws_ok ($$ INSERT INTO tracking.mainline_roadmap_steps (version_group_id, sort_order, milestone_id)
-            VALUES (1, 999, 20001) $$, '23503', NULL, 'a step cannot be another version group''s milestone');
+    throws_ok ($$ INSERT INTO tracking.mainline_roadmap_steps (id, version_group_id, sort_order, milestone_id)
+            VALUES (1999, 1, 999, 20001) $$, '23503', NULL, 'a step cannot be another version group''s milestone');
 SELECT
-    throws_ok ($$ INSERT INTO tracking.mainline_roadmap_steps (version_group_id, sort_order, milestone_id)
-            VALUES (1, 999, 10001) $$, '23505', NULL, 'a milestone appears on the roadmap once');
+    throws_ok ($$ INSERT INTO tracking.mainline_roadmap_steps (id, version_group_id, sort_order, milestone_id)
+            VALUES (1999, 1, 999, 10001) $$, '23505', NULL, 'a milestone appears on the roadmap once');
 SELECT
-    throws_ok ($$ INSERT INTO tracking.mainline_roadmap_steps (version_group_id, sort_order, location_id)
-            VALUES (1, 1, 38) $$, '23505', NULL, 'two steps cannot share a position');
+    throws_ok ($$ INSERT INTO tracking.mainline_roadmap_steps (id, version_group_id, sort_order, location_id)
+            VALUES (1999, 1, 1, 38) $$, '23505', NULL, 'two steps cannot share a position');
 SELECT
-    lives_ok ($$ INSERT INTO tracking.mainline_roadmap_steps (version_group_id, sort_order, location_id)
-            VALUES (1, 999, 30) $$, 'a place can come back on the roadmap');
+    lives_ok ($$ INSERT INTO tracking.mainline_roadmap_steps (id, version_group_id, sort_order, location_id)
+            VALUES (1999, 1, 999, 30) $$, 'a place can come back on the roadmap');
 -- Every Red / Blue milestone is one step.
 SELECT
     is_empty ($$
@@ -97,8 +97,8 @@ SELECT
                 mainline_roadmap_steps.version_group_id = 1
                 AND mainline_roadmap_steps.sort_order < 999
                 AND locations.name IN ('Pallet Town', 'Route 1', 'Viridian City')),
-            10,
-            'Red / Blue passes Pallet Town and Viridian City three times and Route 1 four times');
+            11,
+            'Red / Blue passes Pallet Town three times and Route 1 and Viridian City four times');
 SELECT
     IS ((
             SELECT
@@ -122,6 +122,7 @@ SELECT
                 AND mainline_roadmap_steps.sort_order < 999 ORDER BY mainline_roadmap_steps.sort_order DESC LIMIT 1 $$, $$
         VALUES ('mewtwo'::text) $$, 'Red / Blue''s roadmap ends at Cerulean Cave');
 -- The League is one step: Route 22 (and Blue's battle there), Route 23, Victory Road and the Indigo Plateau lead to it, then Cerulean Cave.
+-- Victory Road is a place of its own on the way, before Moltres inside it.
 SELECT
     results_eq ($$
         SELECT
@@ -133,8 +134,8 @@ SELECT
         LEFT JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_battles.opponent_id
         WHERE
             mainline_roadmap_steps.version_group_id = 1
-            AND mainline_roadmap_steps.sort_order BETWEEN 88 AND 998 ORDER BY mainline_roadmap_steps.sort_order $$, $$
-        VALUES (88, 'Route 22'::text), (89, 'blue-rival'), (90, 'Route 23'), (91, 'moltres'), (92, 'Indigo Plateau'), (93, 'pokemon-league'), (94, 'mewtwo') $$, 'Red / Blue''s League is one step after the Indigo Plateau, before Cerulean Cave');
+            AND mainline_roadmap_steps.sort_order BETWEEN 94 AND 998 ORDER BY mainline_roadmap_steps.sort_order $$, $$
+        VALUES (94, 'Route 22'::text), (95, 'blue-rival'), (96, 'Route 23'), (97, 'Victory Road'), (98, 'moltres'), (99, 'Indigo Plateau'), (100, 'pokemon-league'), (101, 'mewtwo') $$, 'Red / Blue''s League is one step after the Indigo Plateau, before Cerulean Cave');
 SELECT
     IS ((
             SELECT
@@ -144,8 +145,8 @@ SELECT
             WHERE
                 version_group_id = 1
                 AND sort_order < 999),
-            94,
-            'Red / Blue''s roadmap runs 1 to 94 with no gaps');
+            101,
+            'Red / Blue''s roadmap runs 1 to 101 with no gaps');
 SELECT
     IS ((
             SELECT
@@ -155,8 +156,26 @@ SELECT
             WHERE
                 version_group_id = 1
                 AND sort_order < 999),
-            94,
-            'Red / Blue''s roadmap has 94 steps');
+            101,
+            'Red / Blue''s roadmap has 101 steps');
+-- Every place walked through is a step (#725): the way back from the museum to Cerulean City names each one.
+SELECT
+    results_eq ($$
+        SELECT
+            mainline_roadmap_steps.sort_order, locations.name FROM tracking.mainline_roadmap_steps
+            JOIN reference.locations ON locations.id = mainline_roadmap_steps.location_id
+            WHERE
+                mainline_roadmap_steps.version_group_id = 1
+                AND mainline_roadmap_steps.sort_order BETWEEN 38 AND 43 ORDER BY mainline_roadmap_steps.sort_order $$, $$
+            VALUES (38, 'Pewter City'::text), (39, 'Pewter Museum of Science'), (40, 'Route 3'), (41, 'Mt. Moon'), (42, 'Route 4'), (43, 'Cerulean City') $$, 'Red / Blue walks back from the museum through Route 3, Mt. Moon and Route 4');
+-- A step's id is its own for good: the version group's thousand plus a number.
+SELECT
+    is_empty ($$
+        SELECT
+            id FROM tracking.mainline_roadmap_steps
+            WHERE
+                id / 1000 <> version_group_id
+                OR id % 1000 = 0 $$, 'every step''s id sits in its version group''s thousand');
 -- The Pewter Museum of Science is Kanto's (it was filed under Johto).
 SELECT
     results_eq ($$
@@ -189,8 +208,8 @@ SELECT
             WHERE
                 version_group_id = 1) > 0, 'a signed-in trainer reads the roadmap');
 SELECT
-    throws_ok ($$ INSERT INTO tracking.mainline_roadmap_steps (version_group_id, sort_order, location_id)
-            VALUES (1, 1000, 30) $$, '42501', NULL, 'a signed-in trainer cannot add a step');
+    throws_ok ($$ INSERT INTO tracking.mainline_roadmap_steps (id, version_group_id, sort_order, location_id)
+            VALUES (1998, 1, 1000, 30) $$, '42501', NULL, 'a signed-in trainer cannot add a step');
 SELECT
     throws_ok ($$ UPDATE
             tracking.mainline_roadmap_steps

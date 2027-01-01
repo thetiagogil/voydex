@@ -80,7 +80,7 @@ const getSeededStoryPlaces = (file: string) => {
     "utf8",
   );
   const ids = [
-    ...[...steps.matchAll(/^\s*\(\d+, \d+, (\d+), NULL,/gm)].map(
+    ...[...steps.matchAll(/^\s*\(\d+, \d+, \d+, (\d+), NULL,/gm)].map(
       (row) => row[1]!,
     ),
     ...[...milestones.matchAll(/,\s*(\d+)\s*\)\s*[,;]\s*$/gm)].map(

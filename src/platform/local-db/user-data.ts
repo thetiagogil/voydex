@@ -42,6 +42,7 @@ export const userTables: readonly UserTable[] = [
   { name: "gameplay.mainline_play_milestone_decisions" },
   { name: "gameplay.mainline_play_collectible_entry_progress" },
   { name: "gameplay.mainline_play_pokedex_species_progress" },
+  { name: "gameplay.mainline_play_roadmap_step_progress" },
   { name: "gameplay.mainline_play_events" },
   { name: "gameplay.mainline_play_event_pokemon_refs" },
   { name: "gameplay.mainline_play_event_team_snapshots" },

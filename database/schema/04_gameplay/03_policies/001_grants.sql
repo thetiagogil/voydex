@@ -25,6 +25,8 @@ REVOKE ALL ON TABLE gameplay.mainline_play_collectible_entry_progress FROM anon,
 
 REVOKE ALL ON TABLE gameplay.mainline_play_pokedex_species_progress FROM anon, authenticated;
 
+REVOKE ALL ON TABLE gameplay.mainline_play_roadmap_step_progress FROM anon, authenticated;
+
 REVOKE ALL ON TABLE gameplay.mainline_play_event_origins FROM anon, authenticated;
 
 REVOKE ALL ON TABLE gameplay.mainline_play_event_types FROM anon, authenticated;
@@ -70,6 +72,8 @@ GRANT ALL ON TABLE gameplay.mainline_play_milestone_decisions TO service_role;
 GRANT ALL ON TABLE gameplay.mainline_play_collectible_entry_progress TO service_role;
 
 GRANT ALL ON TABLE gameplay.mainline_play_pokedex_species_progress TO service_role;
+
+GRANT ALL ON TABLE gameplay.mainline_play_roadmap_step_progress TO service_role;
 
 GRANT ALL ON TABLE gameplay.mainline_play_event_origins TO service_role;
 

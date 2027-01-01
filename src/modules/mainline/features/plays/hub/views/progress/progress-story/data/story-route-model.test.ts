@@ -214,11 +214,12 @@ describe("buildStoryRoute signs", () => {
 });
 
 describe("buildStoryRoute from a roadmap", () => {
-  const place = (id: number) => ({
+  const place = (id: number, passed = false) => ({
     battleId: null,
     id: 100 + id,
     milestoneId: null,
     note: id === 2 ? "Pick up the Parcel." : null,
+    passed,
     place: { id, name: `Place ${id}` },
   });
   const at = (milestoneId: number) => ({
@@ -226,6 +227,7 @@ describe("buildStoryRoute from a roadmap", () => {
     id: 200 + milestoneId,
     milestoneId,
     note: null,
+    passed: false,
     place: null,
   });
   /* A battle fought on the way, on its own step at a place. */
@@ -234,6 +236,7 @@ describe("buildStoryRoute from a roadmap", () => {
     id: 300 + battleId,
     milestoneId: null,
     note: null,
+    passed: false,
     place: { id: placeId, name: `Place ${placeId}` },
   });
   const roadmap = (
@@ -298,6 +301,41 @@ describe("buildStoryRoute from a roadmap", () => {
       [2, 12, false, "Pick up the Parcel."],
       [3, 12, false, null],
     ]);
+  });
+
+  it("walks a place you ticked, whatever the milestone it leads to", () => {
+    const places = buildStoryRoute(
+      roadmap(
+        [section(1, "main-story", [milestone(11)])],
+        [place(1, true), place(2), at(11)],
+      ),
+    ).flatMap((block) =>
+      block.kind === "route"
+        ? block.entries.filter((entry) => entry.kind === "place")
+        : [],
+    );
+
+    expect(
+      places.map((entry) => [entry.stepId, entry.ticked, entry.reached]),
+    ).toEqual([
+      [101, true, true],
+      [102, false, false],
+    ]);
+  });
+
+  it("gives a battle's own stop no step to tick", () => {
+    const places = buildStoryRoute(
+      roadmap(
+        [section(1, "main-story", [milestone(11)])],
+        [place(1), battle(1, 7), battle(2, 8), at(11)],
+      ),
+    ).flatMap((block) =>
+      block.kind === "route"
+        ? block.entries.filter((entry) => entry.kind === "place")
+        : [],
+    );
+
+    expect(places.map((entry) => entry.stepId)).toEqual([101, null]);
   });
 
   it("marks only the first pass of a place on the way to a milestone", () => {

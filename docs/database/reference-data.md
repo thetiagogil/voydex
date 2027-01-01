@@ -652,7 +652,15 @@ sources remain authoritative for game-specific mechanics and availability.
   step, copied from Bulbapedia's walkthrough for the version group, so a
   place shows each time the story comes back to it (Red / Blue passes Pallet
   Town three times). Every milestone of the version group is one step, side
-  content and post-game included, where the walkthrough reaches it.
+  content and post-game included, where the walkthrough reaches it. A step's
+  `id` is written in its seed row and never changes (the version group's id
+  times 1000 plus a number), since a Play's passed places point at it: a step
+  added in the middle takes the group's next free number and only
+  `sort_order` moves. In Red / Blue and Yellow every place you walk through
+  is a step, the way back included, so each can be ticked, and the seed audit
+  fails on two steps in a row that aren't next to each other unless the note
+  says how you are carried there (`rules/story-routes.mjs`). The other games
+  join that list as their routes are filled in.
   `570_story_roadmap_steps.sql` pins Red / Blue's.
 - When a wild Pokémon can first be met or caught
   (`17_mainline_encounter_unlocks`): a row sits on the step that gives the

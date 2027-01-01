@@ -296,11 +296,13 @@ export const buildStoryProgressModel = ({
   decisionForms,
   formTypeSlugs,
   milestones,
+  passedStepIds,
   placePokemon,
   snapshotEvents,
   steps,
   subjects,
 }: MainlinePlayProgressStoryData): StoryProgressModel => {
+  const passedSteps = new Set(passedStepIds);
   const subjectByMilestoneId = new Map(subjects);
   const completedMilestoneIds = new Set(
     milestones
@@ -476,6 +478,7 @@ export const buildStoryProgressModel = ({
           id: step.id,
           milestoneId: step.milestone_id,
           note: step.note,
+          passed: passedSteps.has(step.id),
           place: toPlace(step.location_id, step.location_name),
         })),
       sections: [section],

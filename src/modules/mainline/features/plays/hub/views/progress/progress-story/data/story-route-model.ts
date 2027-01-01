@@ -22,7 +22,9 @@ import type {
  * right after its place (Red and Blue's rival on Route 22), so it shows on
  * that visit of the place and no other. A battle step that doesn't follow
  * its place is a stop at that place of its own (Petrel at the Radio Tower,
- * before Silver in the Underground).
+ * before Silver in the Underground). A place you ticked as passed (#725)
+ * is walked too, whatever the milestone it leads to: the tick is the place
+ * step's own, so a battle's own stop has none.
  */
 
 export type StoryRouteEntry =
@@ -60,8 +62,12 @@ export type StoryRouteEntry =
       note: string | null;
       optional: false;
       place: StoryPlace;
-      /* The milestone it leads to is recorded: you've walked it. */
+      /* You've walked it: the milestone it leads to is recorded, or you ticked it. */
       reached: boolean;
+      /* Its place step on the roadmap, which a tick is saved for; null for a battle's own stop. */
+      stepId: number | null;
+      /* You ticked it as passed yourself. */
+      ticked: boolean;
       /* The milestone it leads to: the next required one, else the next of any kind. */
       toward: StoryMilestone;
     };
@@ -194,7 +200,10 @@ const buildRoadmapRoute = (scope: StoryScope): StoryRouteBlock[] => {
     id: number;
     milestone: StoryMilestone | null;
     note: string | null;
+    passed: boolean;
     place: StoryPlace | null;
+    /* A place step of its own, which can be ticked. */
+    tickable: boolean;
   };
 
   /* A battle step joins the place step it follows, or stands as that place on its own. */
@@ -211,7 +220,9 @@ const buildRoadmapRoute = (scope: StoryScope): StoryRouteBlock[] => {
         id: step.id,
         milestone,
         note: null,
+        passed: false,
         place: null,
+        tickable: false,
       });
     } else if (step.place && step.battleId !== null) {
       if (previous?.place?.id === step.place.id) {
@@ -222,7 +233,9 @@ const buildRoadmapRoute = (scope: StoryScope): StoryRouteBlock[] => {
           id: step.id,
           milestone: null,
           note: null,
+          passed: false,
           place: step.place,
+          tickable: false,
         });
       }
     } else if (step.place) {
@@ -231,7 +244,9 @@ const buildRoadmapRoute = (scope: StoryScope): StoryRouteBlock[] => {
         id: step.id,
         milestone: null,
         note: step.note,
+        passed: step.passed,
         place: step.place,
+        tickable: true,
       });
     }
   }
@@ -312,8 +327,10 @@ const buildRoadmapRoute = (scope: StoryScope): StoryRouteBlock[] => {
         note: step.note,
         optional: false,
         place: step.place,
-        /* Walked once the milestone it leads to is recorded, never past it. */
-        reached: leadsTo.isCompleted,
+        /* Walked once the milestone it leads to is recorded, or once you tick it. */
+        reached: leadsTo.isCompleted || step.passed,
+        stepId: step.tickable ? step.id : null,
+        ticked: step.passed,
         toward: leadsTo,
       });
     }

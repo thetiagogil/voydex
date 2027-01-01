@@ -101,8 +101,8 @@ SELECT
             WHERE
                 battle_id = 1020 $$, '23514', NULL, 'a battle on the way sits at a place');
 SELECT
-    throws_ok ($$ INSERT INTO tracking.mainline_roadmap_steps (version_group_id, sort_order, location_id, battle_id)
-            VALUES (1, 998, 38, 1020) $$, '23505', NULL, 'a battle sits on one step only');
+    throws_ok ($$ INSERT INTO tracking.mainline_roadmap_steps (id, version_group_id, sort_order, location_id, battle_id)
+            VALUES (1998, 1, 998, 38, 1020) $$, '23505', NULL, 'a battle sits on one step only');
 -- A battle on a one-game step is fought by an opponent of that game, or of both.
 SELECT
     is_empty ($$

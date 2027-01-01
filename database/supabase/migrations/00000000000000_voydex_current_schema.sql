@@ -4054,7 +4054,7 @@ COMMENT ON COLUMN tracking.mainline_opponent_team_member_moves.move_id IS 'A reg
 -- The Story roadmap of a version group, step by step in walkthrough order.
 -- ============================================================================
 CREATE TABLE tracking.mainline_roadmap_steps (
-    id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    id integer PRIMARY KEY,
     version_group_id integer NOT NULL REFERENCES reference.version_groups (id) ON UPDATE CASCADE ON DELETE RESTRICT,
     sort_order integer NOT NULL,
     location_id integer,
@@ -4090,6 +4090,8 @@ WHERE
     location_id IS NOT NULL;
 
 COMMENT ON TABLE tracking.mainline_roadmap_steps IS 'A version group''s Story roadmap in walkthrough order. A step is a place you pass (location_id), a battle fought there on the way (location_id and battle_id, right after the place), or a milestone (milestone_id), which carries its own place. Places may repeat (revisits); a milestone and a battle appear once.';
+
+COMMENT ON COLUMN tracking.mainline_roadmap_steps.id IS 'Fixed for good, since a Play''s passed places point at it: the version group''s id times 1000 plus a number of its own. A step keeps its id when steps are added before it, and a new step takes the group''s next free number.';
 
 COMMENT ON COLUMN tracking.mainline_roadmap_steps.sort_order IS 'The step''s position on the version group''s roadmap, counting 1, 2, 3.';
 
@@ -4973,6 +4975,56 @@ GRANT EXECUTE ON FUNCTION private.enforce_mainline_play_collectible_entry_scope 
 
 COMMENT ON FUNCTION private.enforce_mainline_play_collectible_entry_scope () IS 'Prevents play collectible progress from referencing unavailable collectible entries.';
 
+CREATE FUNCTION private.enforce_mainline_play_roadmap_step_scope ()
+    RETURNS TRIGGER
+    LANGUAGE plpgsql
+    SECURITY DEFINER
+    SET search_path = ''
+    AS $$
+DECLARE
+    step_version_group_id integer;
+    step_game_id integer;
+    step_is_place boolean;
+BEGIN
+    SELECT
+        mainline_roadmap_steps.version_group_id,
+        mainline_roadmap_steps.game_id,
+        mainline_roadmap_steps.location_id IS NOT NULL
+        AND mainline_roadmap_steps.battle_id IS NULL
+    INTO
+        step_version_group_id,
+        step_game_id,
+        step_is_place
+    FROM
+        tracking.mainline_roadmap_steps
+    WHERE
+        mainline_roadmap_steps.id = NEW.roadmap_step_id;
+    IF step_version_group_id IS NULL THEN
+        RAISE EXCEPTION 'Unknown roadmap_step_id %', NEW.roadmap_step_id
+            USING ERRCODE = '23503';
+    END IF;
+    IF NOT step_is_place THEN
+        RAISE EXCEPTION 'Roadmap step % is not a place', NEW.roadmap_step_id
+            USING ERRCODE = '23514';
+    END IF;
+    IF NOT private.mainline_play_allows_tracking_scope (NEW.play_id, step_version_group_id, step_game_id) THEN
+        RAISE EXCEPTION 'Roadmap step % is not available for play %', NEW.roadmap_step_id, NEW.play_id
+            USING ERRCODE = '23514';
+    END IF;
+    RETURN NEW;
+END;
+$$;
+
+REVOKE ALL ON FUNCTION private.enforce_mainline_play_roadmap_step_scope () FROM PUBLIC;
+
+REVOKE ALL ON FUNCTION private.enforce_mainline_play_roadmap_step_scope () FROM anon;
+
+REVOKE ALL ON FUNCTION private.enforce_mainline_play_roadmap_step_scope () FROM authenticated;
+
+GRANT EXECUTE ON FUNCTION private.enforce_mainline_play_roadmap_step_scope () TO service_role;
+
+COMMENT ON FUNCTION private.enforce_mainline_play_roadmap_step_scope () IS 'Keeps a Play''s passed places to place steps of its own roadmap: its version group or a selected expansion, and its game where a step belongs to one.';
+
 CREATE FUNCTION private.enforce_mainline_play_pokedex_species_scope ()
     RETURNS TRIGGER
     LANGUAGE plpgsql
@@ -5797,6 +5849,37 @@ CREATE INDEX user_favourite_pokemon_species_form_idx ON gameplay.user_favourite_
 CREATE INDEX user_favourite_pokemon_user_created_idx ON gameplay.user_favourite_pokemon (user_id, created_at DESC);
 
 COMMENT ON TABLE gameplay.user_favourite_pokemon IS 'Pokémon forms a user marked as favourite from the Codex. Independent from Plays; Stats keeps Most used separate.';
+
+-- ============================================================================
+-- Source: database/schema/04_gameplay/01_tables/029_mainline_play_roadmap_step_progress.sql
+-- ============================================================================
+-- ============================================================================
+-- Table: gameplay.mainline_play_roadmap_step_progress
+-- The places on its Story roadmap a Play has passed, one row per visit.
+-- ============================================================================
+CREATE TABLE gameplay.mainline_play_roadmap_step_progress (
+    play_id uuid NOT NULL REFERENCES gameplay.mainline_plays (id) ON UPDATE CASCADE ON DELETE CASCADE,
+    roadmap_step_id integer NOT NULL REFERENCES tracking.mainline_roadmap_steps (id) ON UPDATE CASCADE ON DELETE RESTRICT,
+    created_at timestamptz NOT NULL DEFAULT NOW(),
+    CONSTRAINT play_roadmap_step_progress_primary_key PRIMARY KEY (play_id, roadmap_step_id)
+);
+
+CREATE TRIGGER enforce_mainline_play_roadmap_step_scope
+    BEFORE INSERT OR UPDATE OF play_id,
+    roadmap_step_id ON gameplay.mainline_play_roadmap_step_progress
+    FOR EACH ROW
+    EXECUTE FUNCTION private.enforce_mainline_play_roadmap_step_scope ();
+
+CREATE INDEX play_roadmap_step_progress_step_idx ON gameplay.mainline_play_roadmap_step_progress (roadmap_step_id);
+
+COMMENT ON TABLE gameplay.mainline_play_roadmap_step_progress IS 'Sparse positive place progress on the Story roadmap. Row existence means the Play passed that place on that visit. It never counts towards Story''s percentage or completion, which milestones alone decide.';
+
+COMMENT ON COLUMN gameplay.mainline_play_roadmap_step_progress.roadmap_step_id IS 'A place step of the Play''s roadmap. A place the story comes back to has one step per visit, so each visit is passed on its own.';
+
+CREATE TRIGGER touch_play_after_change
+    AFTER INSERT OR UPDATE OR DELETE ON gameplay.mainline_play_roadmap_step_progress
+    FOR EACH ROW
+    EXECUTE FUNCTION private.touch_play ();
 
 -- ============================================================================
 -- Source: database/schema/04_gameplay/02_functions/001_mainline_play_milestone_mutations.sql
@@ -8021,6 +8104,8 @@ REVOKE ALL ON TABLE gameplay.mainline_play_collectible_entry_progress FROM anon,
 
 REVOKE ALL ON TABLE gameplay.mainline_play_pokedex_species_progress FROM anon, authenticated;
 
+REVOKE ALL ON TABLE gameplay.mainline_play_roadmap_step_progress FROM anon, authenticated;
+
 REVOKE ALL ON TABLE gameplay.mainline_play_event_origins FROM anon, authenticated;
 
 REVOKE ALL ON TABLE gameplay.mainline_play_event_types FROM anon, authenticated;
@@ -8066,6 +8151,8 @@ GRANT ALL ON TABLE gameplay.mainline_play_milestone_decisions TO service_role;
 GRANT ALL ON TABLE gameplay.mainline_play_collectible_entry_progress TO service_role;
 
 GRANT ALL ON TABLE gameplay.mainline_play_pokedex_species_progress TO service_role;
+
+GRANT ALL ON TABLE gameplay.mainline_play_roadmap_step_progress TO service_role;
 
 GRANT ALL ON TABLE gameplay.mainline_play_event_origins TO service_role;
 

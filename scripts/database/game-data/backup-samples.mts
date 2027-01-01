@@ -80,6 +80,11 @@ const summarySql = `SELECT jsonb_build_object(
         FROM gameplay.mainline_play_collectible_entry_progress done
         JOIN tracking.mainline_collectible_entries entry ON entry.id = done.collectible_entry_id
         WHERE done.play_id = play.id),
+      'passed', (SELECT string_agg(step.id || ' ' || place.slug, ', ' ORDER BY step.id)
+        FROM gameplay.mainline_play_roadmap_step_progress done
+        JOIN tracking.mainline_roadmap_steps step ON step.id = done.roadmap_step_id
+        JOIN reference.locations place ON place.id = step.location_id
+        WHERE done.play_id = play.id),
       'caught', (SELECT string_agg(species.slug, ' ' ORDER BY species.slug)
         FROM gameplay.mainline_play_pokedex_species_progress entry
         JOIN reference.pokemon_species species ON species.id = entry.species_id

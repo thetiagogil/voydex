@@ -5,6 +5,7 @@
     "gameplay.mainline_play_milestone_decisions",
     "gameplay.mainline_play_collectible_entry_progress",
     "gameplay.mainline_play_pokedex_species_progress",
+    "gameplay.mainline_play_roadmap_step_progress",
     "gameplay.mainline_play_pokemon_moves",
     "gameplay.mainline_play_event_team_snapshot_moves",
     "gameplay.mainline_play_optional_content_scopes",
