@@ -60,15 +60,14 @@ const DetailBlock = ({
 
 /*
  * One milestone read in full, under its sheet's title: where it stands, what
- * it asks, what has to come first (or, for side content, what opens it) and,
- * once recorded, the team then, the decision and the note.
+ * it asks, what blocks it (or, for side content, what opens it) and, once
+ * recorded, the team then, the decision and the note. Its chapter, its kind
+ * and the milestone before it are the list's to say (#725).
  */
 export const StoryMilestoneDetail = ({
-  chapterName,
   isNext,
   milestone,
 }: {
-  chapterName: string | null;
   isNext: boolean;
   milestone: StoryMilestone;
 }) => {
@@ -80,76 +79,59 @@ export const StoryMilestoneDetail = ({
   const blockingNames = milestone.blockingPrerequisites
     .filter((prerequisite) => !prerequisite.completed)
     .map((prerequisite) => prerequisite.name);
-  const prerequisiteNames = milestone.prerequisites
-    .filter((prerequisite) => prerequisite.kindSlug !== "opens-after")
-    .map((prerequisite) => prerequisite.name);
 
   return (
     <div className="min-w-0">
-      {/*
-       * Its chapter as words, then what it is and where it stands as
-       * badges: both come from a short fixed list, as a Play's status does.
-       */}
-      {chapterName ? (
-        <p className="text-ink-2 font-semibold">{chapterName}</p>
-      ) : null}
-      {milestone.typeName || status ? (
-        <div className="mt-2 flex flex-wrap items-center gap-2">
-          {milestone.typeName ? (
-            <StatusBadge dot={false}>{milestone.typeName}</StatusBadge>
-          ) : null}
-          {status ? (
-            <StatusBadge tone={status.tone} dot={!status.locked}>
-              {status.locked ? (
-                <AppIcon icon={appIcons.status.locked} size="sm" />
-              ) : null}
-              {status.label}
-            </StatusBadge>
-          ) : null}
-        </div>
-      ) : null}
-      {milestone.description ? (
-        <p className="text-ink-2 mt-3 leading-relaxed">
-          {milestone.description}
-        </p>
-      ) : null}
+      {/* What it asks and where it stands, spaced as one group. */}
+      <div className="grid gap-3">
+        {status ? (
+          <StatusBadge
+            tone={status.tone}
+            dot={!status.locked}
+            className="justify-self-start"
+          >
+            {status.locked ? (
+              <AppIcon icon={appIcons.status.locked} size="sm" />
+            ) : null}
+            {status.label}
+          </StatusBadge>
+        ) : null}
+        {milestone.description ? (
+          <p className="text-ink-2 leading-relaxed">{milestone.description}</p>
+        ) : null}
 
-      {!milestone.isCompleted && blockingNames.length ? (
-        <p className="text-ink-2 copy-meta mt-3 flex items-start gap-1.5">
-          <AppIcon
-            icon={appIcons.status.locked}
-            size="sm"
-            className="icon-first-line shrink-0"
-          />
-          <span>
-            Record{" "}
+        {!milestone.isCompleted && blockingNames.length ? (
+          <p className="text-ink-2 copy-meta flex items-start gap-1.5">
+            <AppIcon
+              icon={appIcons.status.locked}
+              size="sm"
+              className="icon-first-line shrink-0"
+            />
+            <span>
+              Record{" "}
+              <b className="text-ink font-extrabold">
+                {joinNames(blockingNames)}
+              </b>{" "}
+              first.
+            </span>
+          </p>
+        ) : milestone.opensAfter ? (
+          <p className="text-ink-2 copy-meta">
+            Opens after{" "}
             <b className="text-ink font-extrabold">
-              {joinNames(blockingNames)}
-            </b>{" "}
-            first.
-          </span>
-        </p>
-      ) : milestone.opensAfter ? (
-        <p className="text-ink-2 copy-meta mt-2.5">
-          Opens after{" "}
-          <b className="text-ink font-extrabold">{milestone.opensAfter.name}</b>
-        </p>
-      ) : !milestone.isCompleted && prerequisiteNames.length ? (
-        <p className="text-ink-2 copy-meta mt-2.5">
-          After{" "}
-          <b className="text-ink font-extrabold">
-            {joinNames(prerequisiteNames)}
-          </b>
-        </p>
-      ) : null}
+              {milestone.opensAfter.name}
+            </b>
+          </p>
+        ) : null}
 
-      {!milestone.isCompleted && milestone.earlierToRecord.length ? (
-        /* Record takes them too; the arrow offers "Record only this one". */
-        <p className="text-ink-2 copy-meta mt-2.5">
-          Recording it also records{" "}
-          {formatMilestoneRange(milestone.earlierToRecord.length, "before")}.
-        </p>
-      ) : null}
+        {!milestone.isCompleted && milestone.earlierToRecord.length ? (
+          /* Record takes them too; the arrow offers "Record only this one". */
+          <p className="text-ink-2 copy-meta">
+            Recording it also records{" "}
+            {formatMilestoneRange(milestone.earlierToRecord.length, "before")}.
+          </p>
+        ) : null}
+      </div>
 
       {hasRecordedStoryMilestoneSnapshot(milestone) ? (
         <DetailBlock label="Your team then">

@@ -184,7 +184,6 @@ export type StoryMilestone = {
   snapshotPolicySlug: string;
   /* Who or what it is about, for its medallion; null where it has only its mark. */
   subject: MomentMilestoneSubject | null;
-  typeName: string;
   typeSlug: string;
 };
 

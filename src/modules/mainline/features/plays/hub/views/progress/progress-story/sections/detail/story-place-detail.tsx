@@ -28,10 +28,9 @@ import {
 } from "./story-place-pokemon-list";
 
 /*
- * Where a place opened from the map leads (#690): the places entered
- * through it, each with how many Pokémon are found there or the milestone it
- * is opened for (the S.S. Anne), or for one of those the place it is entered
- * through, which its head says and goes back to (`StoryAccessBack`).
+ * Where an open place leads (#690): the places entered through it, each
+ * with how many Pokémon are found there or the milestone it is opened for
+ * (the S.S. Anne).
  */
 export type StoryPlaceAccess = {
   places: {
@@ -41,7 +40,6 @@ export type StoryPlaceAccess = {
     name: string;
     pokemon: number;
   }[];
-  within: { id: number; name: string } | null;
 };
 
 export const getStoryAccessRowId = (placeId: number) =>
@@ -49,14 +47,15 @@ export const getStoryAccessRowId = (placeId: number) =>
 export const storyAccessBackId = "story-access-back";
 
 /*
- * The way back from a place to the one it is entered through: an arrow
- * where the place's mark would stand, beside its name.
+ * The way back from what was opened from another (a place from the town it
+ * is entered through, or from the step that leads to it): an arrow where
+ * its mark would stand, beside its name.
  */
 export const StoryAccessBack = ({
   name,
   onSelect,
 }: {
-  /* The place it goes back to. */
+  /* The step or place it goes back to. */
   name: string;
   onSelect: () => void;
 }) => (
@@ -79,11 +78,11 @@ export const StoryAccessBack = ({
  * route (`compact`) they are one line of small pictures, each once and
  * every way together (#538), and See details opens them in full; in a
  * sheet they are in full at once: a part per way, two across, a gift's
- * giver and when said once for the ones that share them. Opened from the
- * map, a town lists the places entered through it under Access to (its
- * tower, its Safari Zone), and a place the story comes to more than once
- * lists every visit in order, the ones behind you numbered in blue and the
- * next one marked (#702), where a row of the list opens the one visit it is.
+ * giver and when said once for the ones that share them. A town lists the
+ * places entered through it under Access to (its tower, its Safari Zone).
+ * Opened from the map, a place the story comes to more than once lists
+ * every visit in order, the ones behind you numbered in blue and the next
+ * one marked (#702), where a step of the list is the one visit it is.
  */
 export const StoryPlaceDetail = ({
   access,

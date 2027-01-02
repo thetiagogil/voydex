@@ -41,31 +41,39 @@ const milestone = (
 const buildScope = (
   milestones: StoryMilestoneSource[],
   {
+    chapters = [[1, "Main Story"]],
     passedStepIds = [],
     steps = [],
-  }: { passedStepIds?: number[]; steps?: StoryRoadmapStepSource[] } = {},
+  }: {
+    /* Each chapter's id and name, in order. */
+    chapters?: [number, string][];
+    passedStepIds?: number[];
+    steps?: StoryRoadmapStepSource[];
+  } = {},
 ) =>
   buildStoryProgressModel({
     badgeTypes: [],
-    categories: [
-      {
-        category_id: 1,
-        category_name: "Main Story",
-        category_slug: "main-story",
-        category_sort_order: 1,
-        completed_required_milestone_count: milestones.filter(
+    categories: chapters.map(([id, name], index) => {
+      const own = milestones.filter(({ category_id }) => category_id === id);
+
+      return {
+        category_id: id,
+        category_name: name,
+        category_slug: `chapter-${id}`,
+        category_sort_order: index + 1,
+        completed_required_milestone_count: own.filter(
           ({ is_completed }) => is_completed,
         ).length,
         content_scope_sort_order: 1,
         chapter_kind: "main-story",
         is_open_world: false,
         plays_in_any_order: false,
-        milestone_count: milestones.length,
-        required_milestone_count: milestones.length,
+        milestone_count: own.length,
+        required_milestone_count: own.length,
         version_group_id: 6,
         version_group_name: "FireRed / LeafGreen",
-      },
-    ],
+      };
+    }),
     placePokemon: [],
     placeSlugs: [],
     passedStepIds,
@@ -277,6 +285,45 @@ describe("StoryRoadmap with stops behind you", () => {
     /* What it held has faded out, and the line stops at no mark on it. */
     expect(held).toMatch(/<span aria-hidden="true" class="[^"]*opacity-0/);
     expect(button).not.toContain("data-route-mark");
+  });
+});
+
+describe("StoryRoadmap chapters", () => {
+  const twoChapters = buildScope(
+    [
+      { ...thunderAhead, sort_order: 1 },
+      milestone({
+        category_id: 2,
+        completed_at: null,
+        is_completed: false,
+        milestone_id: 9,
+        milestone_name: "Champion",
+        sort_order: 2,
+      }),
+    ],
+    {
+      chapters: [
+        [1, "Main Story"],
+        [2, "Pokémon League"],
+      ],
+    },
+  );
+  /* Each chapter's sign, open or folded, in order. */
+  const signs = (markup: string) =>
+    [...markup.matchAll(/aria-expanded="(true|false)"/g)].map(
+      ([, open]) => open === "true",
+    );
+
+  it("starts with only the chapter you are in open", () => {
+    expect(
+      signs(render([], null, { stamped: [], storyScope: twoChapters })),
+    ).toEqual([true, false]);
+  });
+
+  it("opens the chapter of a step opened from elsewhere", () => {
+    expect(
+      signs(render([], 9, { stamped: [], storyScope: twoChapters })),
+    ).toEqual([true, true]);
   });
 });
 

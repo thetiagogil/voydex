@@ -414,7 +414,6 @@ export const buildStoryProgressModel = ({
               subjectByMilestoneId.get(
                 toFiniteNumber(milestone.milestone_id),
               ) ?? null,
-            typeName: milestone.milestone_type_name ?? "Story",
             typeSlug: milestone.milestone_type_slug ?? "story",
           };
         });
