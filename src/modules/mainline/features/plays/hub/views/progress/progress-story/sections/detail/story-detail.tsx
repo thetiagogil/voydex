@@ -43,7 +43,6 @@ import { StoryMilestoneDetail } from "./story-milestone-detail";
 import {
   StoryAccessBack,
   StoryPlaceDetail,
-  storyWhereId,
   type StoryPlaceAccess,
 } from "./story-place-detail";
 import { StoryPokemonByWay } from "./story-place-pokemon-list";
@@ -79,12 +78,12 @@ export type StoryDetailTarget =
  * apart by their head (#725). A step (a row of the list, or one the arrows
  * reach) wears its own mark: a milestone's marker, a place's tick, which
  * ticks from here too. It has the ways to the steps before and after,
- * first in the panel (`steps`) or at the sheet's foot (`walk`), and a small
- * link under its name that opens the town it is in, or shows it on the map
- * (`where`). A place the map opened wears the pin and has no arrows. What
- * was opened from another (a place from a step or from the town it is
- * entered through) has the way back in its mark's place (`back`) and says
- * where it is under its name. A battle opens its report in a sheet of its own
+ * first in the panel (`steps`) or at the sheet's foot (`walk`). It opens
+ * nothing else: under its name it says the town it is in, or has a small
+ * link that shows it on the map (`where`). A place the map opened wears
+ * the pin, has no arrows and lists the places entered through it. One of
+ * those, opened from its town, has the way back in its mark's place
+ * (`back`). A battle opens its report in a sheet of its own
  * beside the route, or in the same sheet below 1024px with a way back, so
  * the route behind never changes. Focus follows: onto the
  * report's title when it opens, back onto the battle's row on the way back.
@@ -93,7 +92,6 @@ export const StoryDetail = ({
   access,
   back: wayBack = null,
   battles,
-  chapterName,
   layout,
   onAccessSelect,
   onAction,
@@ -115,7 +113,6 @@ export const StoryDetail = ({
   back?: { name: string; onSelect: () => void } | null;
   /* The battles at this milestone or place. */
   battles: StoryMatchupBattle[];
-  chapterName: string | null;
   layout: "panel" | "sheet";
   /* Opens a place of the Access to list. */
   onAccessSelect?: (placeId: number) => void;
@@ -143,7 +140,7 @@ export const StoryDetail = ({
   tick?: { reached: boolean; tick: StoryRoutePlaceTick | null } | null;
   /* The ways to the steps before and after, at the sheet's foot. */
   walk?: ReactNode;
-  /* Where it is, under its name: a link where it opens that place or shows it on the map. */
+  /* Where it is, under its name: plain words, or a link that shows it on the map. */
   where?: { label: string; onSelect?: () => void } | null;
 }) => {
   const targetKey =
@@ -282,7 +279,6 @@ export const StoryDetail = ({
     <span className="text-ink-3 copy-meta">In {placeName.routes}</span>
   ) : where?.onSelect ? (
     <TextLink
-      id={storyWhereId}
       tone="quiet"
       size="sm"
       arrow="forward"
@@ -330,7 +326,6 @@ export const StoryDetail = ({
   ) : milestone ? (
     <>
       <StoryMilestoneDetail
-        chapterName={chapterName}
         isNext={milestone.id === scope.nextMilestone?.id}
         milestone={milestone}
       />

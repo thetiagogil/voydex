@@ -982,8 +982,8 @@ text-select-ink` (a mode switch or scope picker takes `bg-calm`); tips that expl
   its side at the first and last step, under Record on a milestone (chosen
   2027-01-02: arrows where there is "All steps" beside them, names where a
   thumb presses). An open place step wears its tick in its head, a 36px
-  circle in the 48px room a place's pin has, and the link under a step's
-  name is a quiet `sm` `TextLink` with the forward arrow. Your next objective's Record is on its row, at the row's end:
+  circle in the 48px room a place's pin has, and "See on the map" under a
+  step's name is a quiet `sm` `TextLink` with the forward arrow. Your next objective's Record is on its row, at the row's end:
   a round red check only (chosen 2026-12-31), the quick way to record, with
   its name in an `IconTip`. Its other ways ("Record with your team") are in
   the opened step.

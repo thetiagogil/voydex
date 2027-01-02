@@ -46,9 +46,6 @@ export const getStoryAccessRowId = (placeId: number) =>
   `story-access-${placeId}`;
 export const storyAccessBackId = "story-access-back";
 
-/* The link under an open step's name, so focus comes back to it. */
-export const storyWhereId = "story-step-where";
-
 /*
  * The way back from what was opened from another (a place from the town it
  * is entered through, or from the step that leads to it): an arrow where

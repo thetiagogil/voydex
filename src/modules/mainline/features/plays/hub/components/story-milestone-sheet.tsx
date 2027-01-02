@@ -114,7 +114,6 @@ export const StoryMilestoneSheet = ({
       <StoryDetail
         /* Its own battles, as Story's sheet shows them. */
         battles={getOwnStoryBattles(battlesByMilestone.get(milestone.id) ?? [])}
-        chapterName={section.name}
         layout="sheet"
         onAction={act}
         onOpenChange={onOpenChange}

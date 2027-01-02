@@ -414,7 +414,7 @@ test.describe("Overview on a phone", () => {
     /* Read with the sheet open: the tap may have moved the page under the toast. */
     const scrolled = await page.evaluate(() => window.scrollY);
 
-    await expect(sheet).toContainText("Main Story");
+    await expect(sheet).toContainText("Recorded");
     expect(page.url()).toBe(overview);
     await expectAccessible(page);
 

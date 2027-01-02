@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 
 import type { StoryScope } from "../../types";
 import { StoryDetail, type StoryDetailTarget } from "./story-detail";
-import { storyAccessBackId, storyWhereId } from "./story-place-detail";
+import { storyAccessBackId } from "./story-place-detail";
 
 const scope = {
   nextMilestone: null,
@@ -26,7 +26,6 @@ const render = (
   renderToStaticMarkup(
     <StoryDetail
       battles={[]}
-      chapterName={null}
       layout="panel"
       onAction={() => {}}
       open
@@ -75,17 +74,22 @@ describe("StoryDetail's head (#725)", () => {
     expect(markup).not.toContain("aria-pressed");
   });
 
-  it("links a step to the town it is in", () => {
-    const markup = head(
-      render({ where: { label: "In Second City", onSelect: () => {} } }),
-    );
+  it("says the town a step is in as plain words", () => {
+    const markup = head(render({ where: { label: "In Second City" } }));
 
-    expect(markup).toMatch(
-      new RegExp(`<button[^>]*id="${storyWhereId}"[^>]*>In Second City`),
-    );
+    expect(markup).toContain("In Second City");
+    expect(markup).not.toMatch(/<button[^>]*>In Second City/);
   });
 
-  it("only says where a place opened from another is", () => {
+  it("links a step the map draws to the map", () => {
+    const markup = head(
+      render({ where: { label: "See on the map", onSelect: () => {} } }),
+    );
+
+    expect(markup).toMatch(/<button[^>]*>See on the map/);
+  });
+
+  it("gives what a place's list opened the way back to that place", () => {
     const markup = head(
       render({
         back: { name: "Second City", onSelect: () => {} },
@@ -94,7 +98,6 @@ describe("StoryDetail's head (#725)", () => {
     );
 
     expect(markup).toContain("In Second City");
-    expect(markup).not.toContain(storyWhereId);
     /* Its way back stands where its mark would. */
     expect(markup).toContain(`id="${storyAccessBackId}"`);
     expect(markup).toContain('aria-label="Back to Second City"');

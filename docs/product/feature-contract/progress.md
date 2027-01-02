@@ -185,18 +185,20 @@ row of the step's sheet, each on its side, under Record on a milestone. On
 a phone the ways go over the places its list folds away.
 
 A step of the story and a place on the map share one layout (what happens
-there, the places entered through it under Access to, its battles, the
-Pokémon found there) and read apart by their head (#725). A step is a row
-of the list, or one the arrows reach: a milestone wears its marker and a
-place its tick, which ticks from there as on its row. A step never has a
-button back to a town. Under its name a small link opens the town it is
-inside ("In Celadon City"), and a step the map draws itself has "See on
-the map" while the list stands in the map's place: the map comes with that
-place drawn as the open one, beside the step from 1024px and with the sheet
-closed below it. A place the map opened wears the pin and has no arrows.
-What is opened from a step or a place (the link, a row of Access to) has a
-round way back to it where its mark would stand, and says where it is
-under its name as plain words. Overview's milestone sheet has no arrows.
+there, its battles, the Pokémon found there) and read apart by their head
+(#725). A step is a row of the list, or one the arrows reach: a milestone
+wears its marker and a place its tick, which ticks from there as on its
+row. A step opens nothing else (chosen 2027-01-02: a second level inside a
+step was too much, and the arrows and the map already reach those places).
+It has no Access to list and no button back to a town. Under its name it
+says the town it is inside as plain words ("In Celadon City"), and a step
+the map draws itself has "See on the map" while the list stands in the
+map's place: the map comes with that place drawn as the open one, beside
+the step from 1024px and with the sheet closed below it. A place the map
+opened wears the pin, has no arrows and lists the places entered through
+it under Access to. One of those, opened from its town, has a round way
+back to the town where its mark would stand, and says where it is under
+its name. Overview's milestone sheet has no arrows.
 
 Story holds story beats, not one milestone per battle. A beat is a required
 visit where the story stops you: a Gym, trial or League match; a confrontation
@@ -252,10 +254,13 @@ Story has no stamp card of its own: its badges are the stops of its list and
 the marks of its map.
 
 A stop shows completion state, identity and one quiet line (the date it was
-recorded, Next objective, Locked or Optional). The sheet owns the
-description, prerequisites (or what opens side content), the recorded
+recorded, Next objective, Locked or Optional). The sheet owns where it
+stands as one badge (Recorded with its date, Next objective or Locked), the
+description, what blocks it (or what opens side content), the recorded
 decision, the team saved with it, notes, the battles and the actions, and
-closes back to the stop that opened it.
+closes back to the stop that opened it. It does not repeat its chapter, its
+kind (Gym, Legendary) or the milestone before it: the list says them
+(chosen 2027-01-02).
 
 **One count.** A journey (one version group: the main game, or one DLC)
 counts its required milestones only, and the same count reads everywhere: the
