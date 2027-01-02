@@ -127,6 +127,8 @@ type StorySelection = (
       fromId?: number;
       /* Opened as the place, which stands for every visit of it: from the map, a step or another place. */
       fromMap?: boolean;
+      /* The step open beside an older map when the map opened it, by its route key. */
+      fromStepKey?: string;
       key: string;
       kind: "place";
       note: string | null;
@@ -164,7 +166,7 @@ const toStepSelection = (step: StoryRouteStep): StorySelection =>
 const toPlaceSelection = (
   place: StoryPlace,
   entry: StoryMapPlaceEntry | null,
-): StorySelection => ({
+): Extract<StorySelection, { kind: "place" }> => ({
   battleIds: entry?.battleIds ?? [],
   firstPass: entry?.firstPass ?? false,
   fromMap: true,
@@ -663,10 +665,15 @@ export const MainlinePlayProgressStory = ({
   const { after: stepAfter, before: stepBefore } = isStorySelectionStep(shown)
     ? getStoryStepWays(routeSteps, getSelectionKey(shown), isStepShown)
     : { after: null, before: null };
-  /* From a place an older map opened, one way: back to the step you were on. */
+  /*
+   * From a place an older map opened, one way: back to the step you were
+   * on, else to the one the panel would stand on.
+   */
   const stepBack =
-    mapStep && shown && !isStorySelectionStep(shown) && !shown.back
-      ? mapStep
+    mapStep && shown?.kind === "place" && shown.fromMap && !shown.back
+      ? (routeSteps.find(
+          ({ key }) => key === (shown.fromStepKey ?? `stop-${mapStep.id}`),
+        ) ?? null)
       : null;
   const wayBefore: StoryStepWay | null = stepBefore
     ? {
@@ -1036,7 +1043,15 @@ export const MainlinePlayProgressStory = ({
           onMilestoneSelect={(milestone) => selectMilestone(milestone)}
           onPlacePoint={pointing?.map.onPlacePoint}
           onPlaceSelect={(place, entry) => {
-            setSelection(toPlaceSelection(place, entry));
+            setSelection({
+              ...toPlaceSelection(place, entry),
+              /* From place to place on the map, the step you were on is kept. */
+              fromStepKey: isStorySelectionStep(shown)
+                ? (getSelectionKey(shown) ?? undefined)
+                : shown?.kind === "place"
+                  ? shown.fromStepKey
+                  : undefined,
+            });
             setIsDetailSheetOpen(usesDetailSheet);
           }}
           opensSheet={usesDetailSheet}
@@ -1156,10 +1171,10 @@ export const MainlinePlayProgressStory = ({
               stepBack
                 ? {
                     back: true,
-                    name: stepBack.name,
+                    name: getStoryStepName(stepBack),
                     onOpen: () => {
                       pendingFocusId.current = storyStepBeforeId;
-                      selectMilestone(stepBack);
+                      openStep(stepBack);
                     },
                   }
                 : wayBefore

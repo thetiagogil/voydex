@@ -133,39 +133,42 @@ test.describe("Story map", () => {
     const before = panel.getByRole("button", { name: /^Step before: / });
     const after = panel.getByRole("button", { name: /^Step after: / });
 
-    /* It opens on your next objective, the steps round it named. */
+    /* It opens on your next objective, the steps round it named, places too. */
     await expect(panel).toHaveAccessibleName("Receive Pokédex", forTheAnswer);
-    await expect(before).toHaveAccessibleName(/Choose Starter/);
-    await expect(after).toHaveAccessibleName(/Zephyr Badge/);
+    await expect(before).toHaveAccessibleName(/Route 30/);
+    await expect(after).toHaveAccessibleName(/Route 30/);
     await expectAccessible(page);
 
     /* Recorded, it stays in the panel, and the ways still go from it. */
     await panel.getByRole("button", { name: "Record Receive Pokédex" }).click();
     await expect(panel.getByText(/^Recorded /)).toBeVisible(forTheAnswer);
     await expect(panel).toHaveAccessibleName("Receive Pokédex");
-    await expect(before).toHaveAccessibleName(/Choose Starter/);
-    await expect(after).toHaveAccessibleName(/Zephyr Badge/);
+    await expect(after).toHaveAccessibleName(/Route 30/);
 
     /* A step on keeps focus on the same way, so it can be pressed again. */
     await after.click();
-    await expect(panel).toHaveAccessibleName("Zephyr Badge");
+    await expect(panel).toHaveAccessibleName("Route 30");
     await expect(after).toBeFocused();
     await page.keyboard.press("Enter");
-    await expect(panel).toHaveAccessibleName("Slowpoke Well");
+    await expect(panel).toHaveAccessibleName("Cherrygrove City");
 
-    /* From a place there is one way: back to the step you were on. */
+    /* From a place the map opened there is one way: back to the step you were on. */
     await page
       .getByRole("group", { name: "Johto map", exact: true })
-      .getByRole("button", { name: /^Cherrygrove City/ })
+      .getByRole("button", { name: /^Violet City/ })
       .click();
+    await expect(panel).toHaveAccessibleName("Violet City");
     await expect(after).toHaveCount(0);
-    await panel.getByRole("button", { name: "Back to Slowpoke Well" }).click();
-    await expect(panel).toHaveAccessibleName("Slowpoke Well");
+    await panel
+      .getByRole("button", { name: "Back to Cherrygrove City" })
+      .click();
+    await expect(panel).toHaveAccessibleName("Cherrygrove City");
 
     /* At the first step focus goes to the only way left. */
-    await before.click();
-    await before.click();
-    await before.click();
+    for (let step = 0; step < 12 && (await before.count()) > 0; step += 1) {
+      await before.click();
+    }
+
     await expect(before).toHaveCount(0);
     await expect(after).toBeFocused();
   });

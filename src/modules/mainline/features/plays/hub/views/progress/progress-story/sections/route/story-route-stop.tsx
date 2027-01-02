@@ -325,6 +325,10 @@ export const StoryPlaceTick = ({
           />
         ) : null}
       </span>
+      {/* Its row says so beside its name. In the head the mark has to. */}
+      {head && reached && !tick?.onToggle ? (
+        <span className="sr-only">Passed</span>
+      ) : null}
     </span>
   );
 

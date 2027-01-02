@@ -172,7 +172,8 @@ export const StoryRoadmap = ({
 
   /*
    * Every chapter folds from its sign. The one you're in starts open and
-   * the rest folded; a chapter you open or fold stays as you left it.
+   * the rest folded; a chapter you open or fold stays as you left it. A
+   * step opened from elsewhere (the arrows, the map) opens its chapter.
    */
   const getArrivalChapterKey = () =>
     getCurrentChapterKey(scope) ??

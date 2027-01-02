@@ -170,14 +170,33 @@ map, stands where the list was, under "All steps", which leads back to the
 list where you left it (or to the row of a step reached another way, in the
 middle of the screen). The row you come back to flashes the blue ring of
 every landing. A step has two arrows beside it
-that name the steps before and after. The list holds no open step at first,
+that name the steps before and after, in the list's order, places too
+(#725). The list holds no open step at first,
 so your next objective has its Record on its own row, a round check that
 records it at once (recording with your team is in the opened step), and
 recording there keeps the list. Pointing at a row, or moving the keyboard onto it, draws its
 place on the map as the open one, and pointing at a place on the map lights
 its rows in the list. A map still behind the switch keeps the panel beside
 it, which starts with two buttons that name the steps before and after, in
-the same order, and from a place there is one, back to the step you were on.
+the same order, and from a place the map opened there is one, back to the
+step you were on. The panel beside the list (a game with no map, or List
+picked) starts with the same two buttons. Below 1024px they are the last
+row of the step's sheet, each on its side, under Record on a milestone. On
+a phone the ways go over the places its list folds away.
+
+A step of the story and a place on the map share one layout (what happens
+there, the places entered through it under Access to, its battles, the
+Pokémon found there) and read apart by their head (#725). A step is a row
+of the list, or one the arrows reach: a milestone wears its marker and a
+place its tick, which ticks from there as on its row. A step never has a
+button back to a town. Under its name a small link opens the town it is
+inside ("In Celadon City"), and a step the map draws itself has "See on
+the map" while the list stands in the map's place: the map comes with that
+place drawn as the open one, beside the step from 1024px and with the sheet
+closed below it. A place the map opened wears the pin and has no arrows.
+What is opened from a step or a place (the link, a row of Access to) has a
+round way back to it where its mark would stand, and says where it is
+under its name as plain words. Overview's milestone sheet has no arrows.
 
 Story holds story beats, not one milestone per battle. A beat is a required
 visit where the story stops you: a Gym, trial or League match; a confrontation

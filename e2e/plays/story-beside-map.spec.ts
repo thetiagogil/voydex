@@ -49,21 +49,32 @@ test.describe("Story's list beside the map", () => {
     await expect(map).toBeVisible();
     await expectAccessible(page);
 
-    /* The arrows walk the steps, and focus stays on the one pressed. */
+    /* The arrows walk every step, places too, and focus stays on the one pressed. */
     const after = page.getByRole("button", { name: /^Step after: / });
 
+    await expect(
+      page.getByRole("button", { name: "Step before: Pewter City" }),
+    ).toBeVisible();
     await after.click();
-    await expect(storyDetail(page, "Choose Fossil")).toBeVisible();
+    await expect(storyDetail(page, "Route 3")).toBeVisible();
     await expect(after).toBeFocused();
     await expect(
       page.getByRole("button", { name: "Step before: Boulder Badge" }),
     ).toBeVisible();
 
+    /* A place step wears its tick, which ticks from here too, and no pin. */
+    const route3 = storyDetail(page, "Route 3");
+
+    await route3.getByRole("button", { name: "Route 3 passed" }).click();
+    await expect(
+      route3.getByRole("button", { name: "Route 3 passed" }),
+    ).toHaveAttribute("aria-pressed", "true");
+
     /* Back in the list, the row of the step you were on has focus. */
     await showAllSteps(page);
     await expect(route).toBeVisible();
     await expect(
-      route.getByRole("button", { name: /^Choose Fossil/ }),
+      route.getByRole("button", { name: /^Route 3(?! passed)/ }),
     ).toBeFocused();
   });
 
