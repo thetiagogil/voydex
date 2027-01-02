@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { splitPlaceName } from "@/modules/reference/features/maps/utils/place-name";
+import { TextLink } from "@/shared/components/actions/text-link";
 import { MilestoneMarker } from "@/modules/mainline/features/plays/shared/components/milestone-marker";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { IconDisc } from "@/shared/components/labels/icon-disc";
@@ -29,6 +30,8 @@ import {
 import {
   getStoryRoutePlaceId,
   getStoryRouteStopId,
+  StoryPlaceTick,
+  type StoryRoutePlaceTick,
 } from "../route/story-route-stop";
 import type { StoryMilestoneChoice } from "../../utils/story-milestone-choice";
 import { StoryMilestoneActions } from "./story-milestone-actions";
@@ -40,6 +43,7 @@ import { StoryMilestoneDetail } from "./story-milestone-detail";
 import {
   StoryAccessBack,
   StoryPlaceDetail,
+  storyWhereId,
   type StoryPlaceAccess,
 } from "./story-place-detail";
 import { StoryPokemonByWay } from "./story-place-pokemon-list";
@@ -68,17 +72,26 @@ export type StoryDetailTarget =
  * what it asks, what has to come first and what was recorded with it, and
  * its battles one line each, then the Pokémon handed over at its place
  * (#322) that no choice offers, with Record (or Edit, once recorded) at its
- * foot. A place shows the milestone it leads to, its battles and the
- * Pokémon found there. A place entered through another (the Safari Zone
- * in its city) has the way back in its mark's place and says where it is
- * under its name. Beside the map the panel starts with the steps before and
- * after (`steps`). A battle opens its report in a sheet of its own
+ * foot. A place shows what happens there, the places entered through it,
+ * its battles and the Pokémon found there.
+ *
+ * A step of the story and a place on the map share that layout and read
+ * apart by their head (#725). A step (a row of the list, or one the arrows
+ * reach) wears its own mark: a milestone's marker, a place's tick, which
+ * ticks from here too. It has the ways to the steps before and after,
+ * first in the panel (`steps`) or at the sheet's foot (`walk`), and a small
+ * link under its name that opens the town it is in, or shows it on the map
+ * (`where`). A place the map opened wears the pin and has no arrows. What
+ * was opened from another (a place from a step or from the town it is
+ * entered through) has the way back in its mark's place (`back`) and says
+ * where it is under its name. A battle opens its report in a sheet of its own
  * beside the route, or in the same sheet below 1024px with a way back, so
  * the route behind never changes. Focus follows: onto the
  * report's title when it opens, back onto the battle's row on the way back.
  */
 export const StoryDetail = ({
   access,
+  back: wayBack = null,
   battles,
   chapterName,
   layout,
@@ -92,14 +105,19 @@ export const StoryDetail = ({
   scope,
   steps,
   target,
+  tick = null,
+  walk,
+  where = null,
 }: {
-  /* Where the open place leads, when it was opened from the map. */
+  /* The places entered through the open one. */
   access?: StoryPlaceAccess | null;
+  /* The step or place it was opened from, which its way back returns to. */
+  back?: { name: string; onSelect: () => void } | null;
   /* The battles at this milestone or place. */
   battles: StoryMatchupBattle[];
   chapterName: string | null;
   layout: "panel" | "sheet";
-  /* Opens a place of the Access to list, or the way back from one. */
+  /* Opens a place of the Access to list. */
   onAccessSelect?: (placeId: number) => void;
   onAction: (milestone: StoryMilestone, choice: StoryMilestoneChoice) => void;
   /* The sheet's open state; the panel beside the route is always there. */
@@ -118,9 +136,15 @@ export const StoryDetail = ({
   /* The milestone whose Record is being saved, if any. */
   savingMilestoneId?: number | null;
   scope: StoryScope;
-  /* The way to the steps before and after, first in the panel beside the map. */
+  /* The ways to the steps before and after, first in the panel. */
   steps?: ReactNode;
   target: StoryDetailTarget | null;
+  /* A place step's own mark, and its tick where it has one. */
+  tick?: { reached: boolean; tick: StoryRoutePlaceTick | null } | null;
+  /* The ways to the steps before and after, at the sheet's foot. */
+  walk?: ReactNode;
+  /* Where it is, under its name: a link where it opens that place or shows it on the map. */
+  where?: { label: string; onSelect?: () => void } | null;
 }) => {
   const targetKey =
     target?.kind === "place"
@@ -253,18 +277,26 @@ export const StoryDetail = ({
       </Button>
     </div>
   ) : null;
-  /* The place this one is entered through, when it was opened from there. */
-  const within = access?.within ?? null;
   /* Where it is: the routes it joins, else the place it is inside. */
-  const whereName = placeName?.routes ?? within?.name;
-  const whereabouts = whereName ? (
-    <span className="text-ink-3 copy-meta">In {whereName}</span>
+  const whereabouts = placeName?.routes ? (
+    <span className="text-ink-3 copy-meta">In {placeName.routes}</span>
+  ) : where?.onSelect ? (
+    <TextLink
+      id={storyWhereId}
+      tone="quiet"
+      size="sm"
+      arrow="forward"
+      standalone={false}
+      className="inline-flex items-center gap-1 justify-self-start"
+      onClick={where.onSelect}
+    >
+      {where.label}
+    </TextLink>
+  ) : where ? (
+    <span className="text-ink-3 copy-meta">{where.label}</span>
   ) : null;
-  const marker = within ? (
-    <StoryAccessBack
-      name={within.name}
-      onSelect={() => onAccessSelect?.(within.id)}
-    />
+  const marker = wayBack ? (
+    <StoryAccessBack name={wayBack.name} onSelect={wayBack.onSelect} />
   ) : milestone ? (
     <MilestoneMarker
       ahead="art"
@@ -280,6 +312,13 @@ export const StoryDetail = ({
             : "todo"
       }
       typeSlug={milestone.typeSlug}
+    />
+  ) : tick ? (
+    <StoryPlaceTick
+      at="head"
+      name={name}
+      reached={tick.reached}
+      tick={tick.tick}
     />
   ) : (
     <IconDisc size="xl">
@@ -416,7 +455,17 @@ export const StoryDetail = ({
       /* As tall while a battle plays, whoever is out. */
       tall={Boolean(watching)}
       footer={
-        watching ? <BattleReplayActions battle={replay} /> : actions(false)
+        watching ? (
+          <BattleReplayActions battle={replay} />
+        ) : reportInPlace || !walk ? (
+          actions(false)
+        ) : (
+          /* Record stays over the two ways, which keep the sheet's last row. */
+          <div className="grid w-full min-w-0 gap-2">
+            {actions(false)}
+            {walk}
+          </div>
+        )
       }
     >
       {body}

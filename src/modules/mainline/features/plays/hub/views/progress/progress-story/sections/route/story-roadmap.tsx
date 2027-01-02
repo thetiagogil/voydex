@@ -27,6 +27,7 @@ import {
   type StoryRouteEntry,
 } from "../../data/story-route-model";
 import { countStoryPlaceHandovers } from "../../data/story-place-pokemon";
+import { staysWhenPlacesFold } from "../../data/story-route-steps";
 import type { StoryMilestone, StoryScope } from "../../types";
 import { StoryChapter } from "./story-chapter";
 import { StoryMilestoneMemento } from "./story-milestone-memento";
@@ -225,13 +226,6 @@ export const StoryRoadmap = ({
       ? countStoryPlaceHandovers(scope.placePokemon.get(item.place.id) ?? [])
       : { gifts: 0, trades: 0 };
 
-  /* A place with a battle, a gift or a trade: it stays when places fold. */
-  const hasSomethingThere = (item: StoryRoutePlaceEntry) => {
-    const handovers = getHandovers(item);
-
-    return handovers.gifts + handovers.trades + getPlaceBattleCount(item) > 0;
-  };
-
   /* A row names its place while the pointer or the keyboard is on it. */
   const getPointing = (
     placeId: number | null,
@@ -392,10 +386,7 @@ export const StoryRoadmap = ({
   const getShownEntries = (chapter: StoryRouteChapter) =>
     chapter.entries.filter(
       (entry) =>
-        showPlaces ||
-        entry.kind === "stop" ||
-        entry.toward.id === nextMilestoneId ||
-        hasSomethingThere(entry),
+        showPlaces || staysWhenPlacesFold(entry, scope, getPlaceBattleCount),
     );
   /* Every chapter in the order it stands on the line. */
   const chapterGroups = blocks.map((block) => ({
@@ -602,6 +593,15 @@ export const StoryRoadmap = ({
 
   if (selectedKey !== seenSelectedKey) {
     setSeenSelectedKey(selectedKey);
+
+    /* A step opened from elsewhere (an arrow, the map) opens the chapter it is in. */
+    const opened = chapters.find((chapter) =>
+      chapter.entries.some((entry) => entry.key === selectedKey),
+    );
+
+    if (opened && !isChapterOpen(opened.key)) {
+      setChapterOpen((current) => new Map(current).set(opened.key, true));
+    }
   }
 
   return (

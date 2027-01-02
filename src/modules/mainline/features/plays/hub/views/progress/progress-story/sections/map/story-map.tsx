@@ -54,6 +54,7 @@ export const StoryMap = ({
   scope,
   selectedMilestoneId,
   selectedPlaceId,
+  shownSlug = null,
   stepMilestoneId,
   storyMap,
 }: {
@@ -71,6 +72,8 @@ export const StoryMap = ({
   selectedMilestoneId: number | null;
   /* The open place's location, which may be one inside a drawn place. */
   selectedPlaceId: number | null;
+  /* A place asked for from outside the map (See on the map): the map moves to it. */
+  shownSlug?: string | null;
   /* The step in the middle of the row under the map: the map moves to it. */
   stepMilestoneId: number | null;
   storyMap: StoryMapModel;
@@ -171,7 +174,7 @@ export const StoryMap = ({
         opensSheet={opensSheet}
         places={places}
         selectedSlug={selectedSlug}
-        shownSlug={findSlug(stepMilestoneId)}
+        shownSlug={shownSlug ?? findSlug(stepMilestoneId)}
       />
     </div>
   );

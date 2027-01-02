@@ -30,7 +30,6 @@ describe("StoryPlaceDetail", () => {
         { id: 7, name: "Harbour Ship", pokemon: 0 },
         { id: 8, isMilestone: true, name: "Captain's Ship", pokemon: 0 },
       ],
-      within: null,
     });
 
     expect(html).toContain("Access to");
@@ -43,12 +42,10 @@ describe("StoryPlaceDetail", () => {
   });
 
   it("lists nothing for a place inside a town", () => {
-    expect(
-      render({ places: [], within: { id: 1, name: "Second City" } }),
-    ).not.toContain("Access to");
+    expect(render({ places: [] })).not.toContain("Access to");
   });
 
-  it("says nothing of access for a place opened from the list", () => {
+  it("says nothing of access for a place no map has", () => {
     expect(render(null)).not.toContain("Access to");
   });
 });

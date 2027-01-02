@@ -268,6 +268,82 @@ export type StoryRoutePlaceTick = {
 };
 
 /*
+ * A place's mark: the circle of its tick, a small dot for a battle's own
+ * stop, which has none. On its row (`row`) it sets the line's step; in the
+ * head of the open step (`head`) it stands where a place has its pin, so a
+ * step of the story reads apart from a place on the map, and ticks from
+ * there too.
+ */
+export const StoryPlaceTick = ({
+  at = "row",
+  name,
+  reached,
+  selected = false,
+  tick,
+}: {
+  at?: "head" | "row";
+  name: string;
+  reached: boolean;
+  /* Its row is the open one: the mark wears the ring. */
+  selected?: boolean;
+  tick: StoryRoutePlaceTick | null;
+}) => {
+  const head = at === "head";
+  const node = (
+    <span
+      data-route-node={head ? undefined : true}
+      className={
+        head
+          ? "grid size-12 shrink-0 place-items-center"
+          : /* Its mark sets the line's step, 40px and 44px on phones, as a milestone's marker does. */
+            "grid min-h-10 w-14 shrink-0 place-items-center max-md:min-h-11"
+      }
+    >
+      <span
+        data-route-mark={head ? undefined : true}
+        className={cn(
+          "grid place-items-center rounded-full transition-[background-color,box-shadow,color,scale] duration-150 group-data-lit:scale-110",
+          tick
+            ? cn(head ? "size-9" : "size-5.5", "group-hover/tick:scale-110")
+            : head
+              ? "size-5"
+              : "size-3.5",
+          reached
+            ? "bg-progress text-white"
+            : cn(
+                "bg-surface inset-ring-dash group-hover/tick:text-progress group-hover/tick:inset-ring-progress text-transparent",
+                head ? "inset-ring-4" : "inset-ring-[3px]",
+              ),
+          selected && selectedRing,
+        )}
+      >
+        {tick ? (
+          <AppIcon
+            icon={appIcons.product.completion}
+            size={head ? "lg" : "sm"}
+            strokeWidth={3.5}
+          />
+        ) : null}
+      </span>
+    </span>
+  );
+
+  return tick?.onToggle ? (
+    <button
+      type="button"
+      aria-label={`${name} passed`}
+      aria-pressed={tick.ticked}
+      onClick={tick.onToggle}
+      className="focus-ring group/tick shrink-0 rounded-full"
+    >
+      {node}
+    </button>
+  ) : (
+    node
+  );
+};
+
+/*
  * A place the route passes between milestones (Route 1, Viridian Forest): a
  * quiet circle on the line with its name and how many battles are fought
  * there and how many Pokémon are given or traded there (#322), so you see
@@ -316,34 +392,6 @@ export const StoryRoutePlace = ({
 }) => {
   const later = comesLater && !lit && !landed;
   const place = splitPlaceName(name);
-  /* Its mark sets the line's step, 40px and 44px on phones, as a milestone's marker does. */
-  const node = (
-    <span
-      data-route-node
-      className="grid min-h-10 w-14 shrink-0 place-items-center max-md:min-h-11"
-    >
-      <span
-        data-route-mark
-        className={cn(
-          "grid place-items-center rounded-full transition-[background-color,box-shadow,color,scale] duration-150 group-data-lit:scale-110",
-          tick ? "size-5.5 group-hover/tick:scale-110" : "size-3.5",
-          reached
-            ? "bg-progress text-white"
-            : "bg-surface inset-ring-dash group-hover/tick:text-progress group-hover/tick:inset-ring-progress text-transparent inset-ring-[3px]",
-          selected && selectedRing,
-        )}
-      >
-        {tick ? (
-          <AppIcon
-            icon={appIcons.product.completion}
-            size="sm"
-            strokeWidth={3.5}
-          />
-        ) : null}
-      </span>
-    </span>
-  );
-
   return (
     <div
       data-landed={landed ? "" : undefined}
@@ -356,19 +404,12 @@ export const StoryRoutePlace = ({
         later && !selected && laterRow,
       )}
     >
-      {tick?.onToggle ? (
-        <button
-          type="button"
-          aria-label={`${name} passed`}
-          aria-pressed={tick.ticked}
-          onClick={tick.onToggle}
-          className="focus-ring group/tick shrink-0 rounded-full"
-        >
-          {node}
-        </button>
-      ) : (
-        node
-      )}
+      <StoryPlaceTick
+        name={name}
+        reached={reached}
+        selected={selected}
+        tick={tick}
+      />
       <button
         id={id}
         type="button"

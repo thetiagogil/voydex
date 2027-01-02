@@ -170,69 +170,67 @@ export const StoryMapSteps = ({
   );
 };
 
-/* The two ways' ids, so focus stays on them as the panel changes. */
-const stepBeforeId = "story-step-before";
-const stepAfterId = "story-step-after";
+/* The two ways' ids, so focus stays on them as the open step changes. */
+export const storyStepBeforeId = "story-step-before";
+export const storyStepAfterId = "story-step-after";
+
+/* One way from the open step: the step it leads to, and what opens it. */
+export type StoryStepWay = { name: string; onOpen: () => void };
 
 /*
- * The way to the steps before and after, first in the panel beside the map
- * (#698), where it stays under the pointer whatever the panel shows. In the
- * list's order, as the cards below 1024px. From a place there is one way:
- * back to the step you were on.
+ * The steps before and after the open one as two buttons that name them
+ * (#725), in the list's order, places too. First in the panel beside the
+ * list or an older map (#698), where they stay under the pointer whatever
+ * the panel shows, and at the foot of the sheet a phone or tablet opens
+ * (`foot`), where the two share the width and each keeps its side, so a
+ * thumb walks the story without moving. From a place the map opened there
+ * is one way: back to the step you were on (`back`). Nothing when there is
+ * no way at all.
  */
-export const StoryMapWalk = ({
-  current,
-  isOpen,
-  milestones,
-  onOpen,
+export const StoryStepWalk = ({
+  after,
+  before,
+  foot = false,
 }: {
-  /* The step you are on. */
-  current: StoryMilestone;
-  /* Whether the panel shows it; false while it shows a place. */
-  isOpen: boolean;
-  milestones: StoryMilestone[];
-  /* Opens a step, and says which way holds focus once it is open. */
-  onOpen: (milestone: StoryMilestone, focusId: string) => void;
-}) => {
-  const index = milestones.findIndex(({ id }) => id === current.id);
-  const before = isOpen ? milestones[index - 1] : current;
-  const after = isOpen ? milestones[index + 1] : undefined;
-
-  return (
-    <div className="mb-5 flex items-center justify-between gap-3">
+  after: StoryStepWay | null;
+  before: (StoryStepWay & { back?: boolean }) | null;
+  foot?: boolean;
+}) =>
+  before || after ? (
+    <div
+      className={
+        foot
+          ? "flex w-full min-w-0 gap-2"
+          : "mb-5 flex items-center justify-between gap-3"
+      }
+    >
       {before ? (
         <Button
-          id={stepBeforeId}
+          id={storyStepBeforeId}
           type="button"
           variant="secondary"
-          className="min-w-0"
-          onClick={() =>
-            /* The first step has none before it: focus goes to the other way. */
-            onOpen(before, isOpen && index === 1 ? stepAfterId : stepBeforeId)
-          }
+          className={cn("min-w-0", foot && "flex-1")}
+          onClick={before.onOpen}
         >
           <AppIcon icon={appIcons.actions.back} inline="start" />
           <span className="truncate">
             <span className="sr-only">
-              {isOpen ? "Step before: " : "Back to "}
+              {before.back ? "Back to " : "Step before: "}
             </span>
             {before.name}
           </span>
         </Button>
+      ) : foot ? (
+        /* The first step: the way on keeps its side. */
+        <span className="flex-1" />
       ) : null}
       {after ? (
         <Button
-          id={stepAfterId}
+          id={storyStepAfterId}
           type="button"
           variant="secondary"
-          className="ml-auto min-w-0"
-          onClick={() =>
-            /* Nor has the last one any after it. */
-            onOpen(
-              after,
-              index === milestones.length - 2 ? stepBeforeId : stepAfterId,
-            )
-          }
+          className={cn("min-w-0", foot ? "flex-1" : "ml-auto")}
+          onClick={after.onOpen}
         >
           <span className="truncate">
             <span className="sr-only">Step after: </span>
@@ -240,10 +238,11 @@ export const StoryMapWalk = ({
           </span>
           <AppIcon icon={appIcons.actions.continue} inline="end" />
         </Button>
+      ) : foot ? (
+        <span className="flex-1" />
       ) : null}
     </div>
-  );
-};
+  ) : null;
 
 /* The way back's id, so focus lands on it when a step takes the list's place. */
 export const storyAllStepsId = "story-all-steps";
@@ -251,83 +250,62 @@ export const storyAllStepsId = "story-all-steps";
 /*
  * Over a step or place open in the list's place, beside the map (#702): the
  * way back to the list, and for a step the ones before and after as two
- * arrows, each named on hover and focus. In the list's order, as
- * `StoryMapWalk`. A place has only the way back.
+ * arrows, each named on hover and focus. In the list's order, places too
+ * (#725). A place the map opened has only the way back.
  */
 export const StoryListWay = ({
-  current,
-  milestones,
+  after,
+  before,
   onBack,
-  onOpen,
 }: {
-  /* The open step; null while a place is open. */
-  current: StoryMilestone | null;
-  milestones: StoryMilestone[];
+  after: StoryStepWay | null;
+  before: StoryStepWay | null;
   onBack: () => void;
-  /* Opens a step, and says which arrow holds focus once it is open. */
-  onOpen: (milestone: StoryMilestone, focusId: string) => void;
-}) => {
-  const index = current
-    ? milestones.findIndex(({ id }) => id === current.id)
-    : -1;
-  const before = index > 0 ? milestones[index - 1] : undefined;
-  const after = index >= 0 ? milestones[index + 1] : undefined;
-
-  return (
-    <div className="mb-5 flex items-center gap-2">
-      <Button
-        id={storyAllStepsId}
-        type="button"
-        variant="secondary"
-        className="mr-auto"
-        onClick={onBack}
-      >
-        <AppIcon icon={appIcons.actions.back} inline="start" />
-        All steps
-      </Button>
-      {before ? (
-        <IconTip
-          label={before.name}
-          trigger={
-            <Button
-              id={stepBeforeId}
-              type="button"
-              variant="secondary"
-              size="icon"
-              aria-label={`Step before: ${before.name}`}
-              onClick={() =>
-                /* The first step has none before it: focus goes to the other arrow. */
-                onOpen(before, index === 1 ? stepAfterId : stepBeforeId)
-              }
-            >
-              <AppIcon icon={appIcons.actions.previous} />
-            </Button>
-          }
-        />
-      ) : null}
-      {after ? (
-        <IconTip
-          label={after.name}
-          trigger={
-            <Button
-              id={stepAfterId}
-              type="button"
-              variant="secondary"
-              size="icon"
-              aria-label={`Step after: ${after.name}`}
-              onClick={() =>
-                /* Nor has the last one any after it. */
-                onOpen(
-                  after,
-                  index === milestones.length - 2 ? stepBeforeId : stepAfterId,
-                )
-              }
-            >
-              <AppIcon icon={appIcons.actions.next} />
-            </Button>
-          }
-        />
-      ) : null}
-    </div>
-  );
-};
+}) => (
+  <div className="mb-5 flex items-center gap-2">
+    <Button
+      id={storyAllStepsId}
+      type="button"
+      variant="secondary"
+      className="mr-auto"
+      onClick={onBack}
+    >
+      <AppIcon icon={appIcons.actions.back} inline="start" />
+      All steps
+    </Button>
+    {before ? (
+      <IconTip
+        label={before.name}
+        trigger={
+          <Button
+            id={storyStepBeforeId}
+            type="button"
+            variant="secondary"
+            size="icon"
+            aria-label={`Step before: ${before.name}`}
+            onClick={before.onOpen}
+          >
+            <AppIcon icon={appIcons.actions.previous} />
+          </Button>
+        }
+      />
+    ) : null}
+    {after ? (
+      <IconTip
+        label={after.name}
+        trigger={
+          <Button
+            id={storyStepAfterId}
+            type="button"
+            variant="secondary"
+            size="icon"
+            aria-label={`Step after: ${after.name}`}
+            onClick={after.onOpen}
+          >
+            <AppIcon icon={appIcons.actions.next} />
+          </Button>
+        }
+      />
+    ) : null}
+  </div>
+);

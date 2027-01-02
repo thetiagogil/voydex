@@ -10,6 +10,7 @@ import {
   type StampOrder,
 } from "@/modules/mainline/features/plays/shared/data/play-stamps";
 import { getPlayTeamMemberTip } from "@/modules/mainline/features/plays/shared/utils/play-team-member-display";
+import { splitPlaceName } from "@/modules/reference/features/maps/utils/place-name";
 import { PokemonAvatar } from "@/modules/reference/features/pokemon/components/pokemon-avatar";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { IconDisc } from "@/shared/components/labels/icon-disc";
@@ -41,6 +42,13 @@ import {
   buildStoryRoute,
   getStoryRouteMilestones,
 } from "./data/story-route-model";
+import {
+  getStoryRouteSteps,
+  getStoryStepName,
+  getStoryStepWays,
+  staysWhenPlacesFold,
+  type StoryRouteStep,
+} from "./data/story-route-steps";
 import { getStoryPlacePokemonByForm } from "./data/story-place-pokemon";
 import { buildStoryProgressModel } from "./data/story-progress-model";
 import {
@@ -66,6 +74,7 @@ import {
 import {
   getStoryAccessRowId,
   storyAccessBackId,
+  storyWhereId,
   type StoryPlaceAccess,
 } from "./sections/detail/story-place-detail";
 import { StoryPageHead } from "./sections/head/story-page-head";
@@ -79,7 +88,10 @@ import {
   storyAllStepsId,
   StoryListWay,
   StoryMapSteps,
-  StoryMapWalk,
+  storyStepAfterId,
+  storyStepBeforeId,
+  StoryStepWalk,
+  type StoryStepWay,
 } from "./sections/map/story-map-steps";
 import { useStoryView } from "./sections/map/use-story-view";
 import { StoryRoadmap } from "./sections/route/story-roadmap";
@@ -94,8 +106,12 @@ import type {
   StoryScope,
 } from "./types";
 
-/* What is open in the detail: a milestone, or a place on the way to one. */
-type StorySelection =
+/*
+ * What is open in the detail: a milestone, or a place on the way to one. A
+ * milestone, or a place opened as a row of the list, is a step of the story;
+ * a place the map stands for (`fromMap`) is a place.
+ */
+type StorySelection = (
   | {
       /* The town it was opened from, as a place it gives access to. */
       fromId?: number;
@@ -109,14 +125,55 @@ type StorySelection =
       firstPass: boolean;
       /* The place it was entered through, for one with two ways in. */
       fromId?: number;
-      /* Opened from the map, which stands for the place and every visit of it. */
+      /* Opened as the place, which stands for every visit of it: from the map, a step or another place. */
       fromMap?: boolean;
       key: string;
       kind: "place";
       note: string | null;
       place: StoryPlace;
       towardId: number;
-    };
+    }
+) & {
+  /* What it was opened from (a step's link, an Access to list): its way back returns there. */
+  back?: StorySelection;
+};
+
+/* A step's route key, a milestone's (`stop-<id>`) or a place's. */
+const getSelectionKey = (picked: StorySelection | null) =>
+  picked?.kind === "place" ? picked.key : picked ? `stop-${picked.id}` : null;
+
+/* A step of the story, not a place the map stands for. */
+const isStorySelectionStep = (picked: StorySelection | null) =>
+  picked !== null && (picked.kind === "milestone" || !picked.fromMap);
+
+/* A step of the route as what is open in the detail. */
+const toStepSelection = (step: StoryRouteStep): StorySelection =>
+  step.kind === "stop"
+    ? { id: step.milestone.id, kind: "milestone" }
+    : {
+        battleIds: step.battleIds,
+        firstPass: step.firstPass,
+        key: step.key,
+        kind: "place",
+        note: step.note,
+        place: step.place,
+        towardId: step.toward.id,
+      };
+
+/* A place opened as the place, with the visit to show when the route has one. */
+const toPlaceSelection = (
+  place: StoryPlace,
+  entry: StoryMapPlaceEntry | null,
+): StorySelection => ({
+  battleIds: entry?.battleIds ?? [],
+  firstPass: entry?.firstPass ?? false,
+  fromMap: true,
+  key: entry?.key ?? `map-${place.id}`,
+  kind: "place",
+  note: entry?.note ?? null,
+  place,
+  towardId: entry?.toward.id ?? 0,
+});
 
 const noBattles: StoryMatchupBattle[] = [];
 
@@ -155,8 +212,13 @@ const getChapterName = (scope: StoryScope, milestone: StoryMilestone | null) =>
  * a row pointed at lights its place on the map as a place lights its rows.
  * A place on the list has a tick (#725): one tap passes it and the places
  * before it, never a milestone, with Undo, and the map shows them passed.
- * A map still behind the switch keeps the panel beside it, which starts
- * with the steps before and after.
+ * A map still behind the switch keeps the panel beside it.
+ * An open step has the ways to the steps before and after it, in the
+ * list's order and places too (#725): two arrows beside the way back to all
+ * steps, two named buttons first in a panel beside the list or an older map,
+ * and at the foot of the sheet below 1024px. A step that is inside a town
+ * has a link to it, and one the map draws has See on the map where the map
+ * is not on the screen. What you open from a step goes back to that step.
  * A phone opens on your next objective with the empty places past it folded
  * away (its options bring them back; one with a battle, a gift or a trade
  * stays), and every place on the way to it shown, to tick as you walk. The
@@ -251,6 +313,11 @@ export const MainlinePlayProgressStory = ({
   const [showsPlaces, setShowsPlaces] = useState(false);
   /* The step you picked or swiped to; null stands on the next objective. */
   const [mapStepId, setMapStepId] = useState<number | null>(null);
+  /* The place See on the map asked for, and what was open and shown then. */
+  const [seenOnMap, setSeenOnMap] = useState<{
+    at: string;
+    slug: string;
+  } | null>(null);
   /* Where focus goes once the page has drawn what a tap changed. */
   const pendingFocusId = useRef<string | null>(null);
 
@@ -327,6 +394,12 @@ export const MainlinePlayProgressStory = ({
     () => (activeScope ? buildStoryMap(activeScope, placeSlugs) : null),
     [activeScope, placeSlugs],
   );
+  /* The scope's route, and its steps in the list's order. */
+  const route = useMemo(
+    () => (activeScope ? buildStoryRoute(activeScope) : []),
+    [activeScope],
+  );
+  const routeSteps = useMemo(() => getStoryRouteSteps(route), [route]);
   const [storedView, setView] = useStoryView(isStoryMapFirst(storyMap));
   /*
    * From 1024px a story whose map opens first has its list beside the map
@@ -334,12 +407,7 @@ export const MainlinePlayProgressStory = ({
    */
   const besideMap = !usesDetailSheet && isStoryMapFirst(storyMap);
   const view = storyMap ? (besideMap ? "map" : storedView) : "list";
-  const openKey =
-    selection?.kind === "place"
-      ? selection.key
-      : selection
-        ? `stop-${selection.id}`
-        : null;
+  const openKey = getSelectionKey(selection);
   const rememberListPlace = useStoryListPlace({
     active: besideMap,
     getRowId: getStoryRouteRowId,
@@ -471,11 +539,12 @@ export const MainlinePlayProgressStory = ({
    * Beside the route, the next objective shows until you pick another.
    * Beside the map the list shows until you open a step, which takes its place.
    */
-  const panelTarget =
-    sheetTarget ??
-    (activeScope.nextMilestone && !besideMap
-      ? { kind: "milestone" as const, milestone: activeScope.nextMilestone }
+  const shown: StorySelection | null =
+    selection ??
+    (activeScope.nextMilestone && !besideMap && !usesDetailSheet
+      ? { id: activeScope.nextMilestone.id, kind: "milestone" }
       : null);
+  const panelTarget = toTarget(shown);
   const getTargetKey = (target: StoryDetailTarget | null) =>
     target?.kind === "place"
       ? target.key
@@ -508,9 +577,9 @@ export const MainlinePlayProgressStory = ({
       : null
     : panelTarget;
 
-  const selectMilestone = (milestone: StoryMilestone, fromId?: number) => {
+  const selectMilestone = (milestone: StoryMilestone) => {
     setActiveScopeId(findScope(milestone.id)?.id ?? activeScope.id);
-    setSelection({ fromId, id: milestone.id, kind: "milestone" });
+    setSelection({ id: milestone.id, kind: "milestone" });
     setMapStepId(milestone.id);
     /* Beside the route the panel shows it; only below 1024px is it a sheet. */
     setIsDetailSheetOpen(usesDetailSheet);
@@ -552,99 +621,252 @@ export const MainlinePlayProgressStory = ({
   const partner =
     matchups?.chapters.flatMap((chapter) => chapter.battles)[0]?.members[0]
       ?.member ?? null;
-  /*
-   * A place opened from the map, with the visit to show when the route has
-   * one, and the place it was entered through.
-   */
-  const openMapPlace = (
-    place: StoryPlace,
-    entry: StoryMapPlaceEntry | null,
-    fromId?: number,
-  ) => {
-    setSelection({
-      battleIds: entry?.battleIds ?? [],
-      firstPass: entry?.firstPass ?? false,
-      fromId,
-      fromMap: true,
-      key: entry?.key ?? `map-${place.id}`,
+  /* A place's battles on the way at one visit, as its row counts them. */
+  const getPlaceBattleCount = (entry: StoryMapPlaceEntry) =>
+    getTargetBattles({
+      battleIds: entry.battleIds,
+      key: entry.key,
       kind: "place",
-      note: entry?.note ?? null,
-      place,
-      towardId: entry?.toward.id ?? 0,
-    });
+      note: entry.note,
+      place: entry.place,
+      toward: entry.firstPass ? entry.toward : null,
+    }).length;
+  /* A step the list shows: a phone folds the places with nothing to do there. */
+  const isStepShown = (step: StoryRouteStep) =>
+    !isPhone ||
+    showsPlaces ||
+    staysWhenPlacesFold(step, activeScope, getPlaceBattleCount);
+  /* A step opens as its row does. */
+  const openStep = (step: StoryRouteStep) => {
+    if (step.kind === "stop") {
+      selectMilestone(step.milestone);
+
+      return;
+    }
+
+    setSelection(toStepSelection(step));
+    setIsDetailSheetOpen(usesDetailSheet);
   };
   /*
-   * Where a place open on the map leads: the places entered through it, or
-   * the one it is entered through. A milestone has only the way back to the
-   * town it was opened from.
+   * The ways from the open step to the ones before and after it. Focus
+   * stays on the way you pressed, or goes to the other at either end of
+   * the story, which has one.
    */
-  const findAccess = (target: StoryDetailTarget | null) => {
-    const place =
-      target?.kind === "place"
-        ? target.place
-        : selection?.fromId !== undefined
-          ? target?.milestone.place
-          : null;
+  const walkTo = (step: StoryRouteStep, way: "after" | "before") => {
+    const next = getStoryStepWays(routeSteps, step.key, isStepShown);
 
-    return onMap && storyMap && place
-      ? getStoryMapAccess(storyMap, place.id, selection?.fromId)
+    pendingFocusId.current = (way === "before" ? next.before : !next.after)
+      ? storyStepBeforeId
+      : storyStepAfterId;
+    openStep(step);
+  };
+  const { after: stepAfter, before: stepBefore } = isStorySelectionStep(shown)
+    ? getStoryStepWays(routeSteps, getSelectionKey(shown), isStepShown)
+    : { after: null, before: null };
+  /* From a place an older map opened, one way: back to the step you were on. */
+  const stepBack =
+    mapStep && shown && !isStorySelectionStep(shown) && !shown.back
+      ? mapStep
       : null;
-  };
-  /*
-   * Opens a place from the open one's Access to list, or goes back to the
-   * place it is entered through. Focus goes with you: onto the way back
-   * going in, onto the place's row coming back.
-   */
-  const selectAccess = (target: StoryDetailTarget | null, placeId: number) => {
-    const found = findAccess(target);
-
-    const openPlace =
-      target?.kind === "place" ? target.place : target?.milestone.place;
-
-    if (!found || !openPlace) {
-      return;
-    }
-
-    if (found.within?.place.id === placeId) {
-      pendingFocusId.current = getStoryAccessRowId(openPlace.id);
-      openMapPlace(found.within.place, found.within.entry);
-
-      return;
-    }
-
-    const next = found.inner.find(({ place }) => place.id === placeId);
-
-    if (next) {
-      pendingFocusId.current = storyAccessBackId;
-
-      if (next.milestone) {
-        selectMilestone(next.milestone, openPlace.id);
-      } else {
-        openMapPlace(next.place, next.entry, openPlace.id);
+  const wayBefore: StoryStepWay | null = stepBefore
+    ? {
+        name: getStoryStepName(stepBefore),
+        onOpen: () => walkTo(stepBefore, "before"),
       }
+    : null;
+  const wayAfter: StoryStepWay | null = stepAfter
+    ? {
+        name: getStoryStepName(stepAfter),
+        onOpen: () => walkTo(stepAfter, "after"),
+      }
+    : null;
+  /* A place's tick was tapped: a tick of your own comes off alone; a new one takes the places before it too. */
+  const tickPlace = (entry: StoryMapPlaceEntry) => {
+    if (entry.stepId !== null) {
+      placeTicks.setPassed(
+        entry.ticked
+          ? [{ name: entry.place.name, stepId: entry.stepId }]
+          : getStoryPlacesToPass(route, entry.key),
+        !entry.ticked,
+      );
     }
   };
-  const getAccess = (
-    target: StoryDetailTarget | null,
-  ): StoryPlaceAccess | null => {
-    const found = findAccess(target);
-
-    return found
+  /* An open place step's own mark, with its tick where it has one. */
+  const shownStep =
+    shown?.kind === "place" && !shown.fromMap
+      ? routeSteps.find((step) => step.key === shown.key)
+      : null;
+  const stepTick =
+    shownStep?.kind === "place"
       ? {
-          places: found.inner.map(({ milestone, place }) => ({
-            id: place.id,
-            isMilestone: milestone !== null,
-            name: place.name,
-            pokemon: getStoryPlacePokemonByForm(
-              activeScope.placePokemon.get(place.id) ?? [],
-            ).length,
-          })),
-          within: found.within
-            ? { id: found.within.place.id, name: found.within.place.name }
-            : null,
+          reached: shownStep.reached,
+          tick:
+            shownStep.stepId === null
+              ? null
+              : {
+                  /* Its milestone recorded holds it passed, with or without a tick. */
+                  onToggle: shownStep.toward.isCompleted
+                    ? null
+                    : () => tickPlace(shownStep),
+                  ticked: shownStep.ticked,
+                },
         }
       : null;
+  const getPlace = (picked: StorySelection) =>
+    picked.kind === "place"
+      ? picked.place
+      : (findMilestone(picked.id)?.place ?? null);
+  /*
+   * Where what is open leads on the map: the places entered through it, or
+   * the drawn place it is inside. Nothing where no map has it.
+   */
+  const findAccess = (picked: StorySelection | null) => {
+    const place = picked ? getPlace(picked) : null;
+
+    return storyMap && place
+      ? getStoryMapAccess(storyMap, place.id, picked?.fromId)
+      : null;
   };
+  /*
+   * Opens a place of the open one's Access to list, with the way back to
+   * where you were. Focus goes with you, onto that way back.
+   */
+  const selectAccess = (placeId: number) => {
+    const openPlace = shown ? getPlace(shown) : null;
+    const next = findAccess(shown)?.inner.find(
+      ({ place }) => place.id === placeId,
+    );
+
+    if (!shown || !openPlace || !next) {
+      return;
+    }
+
+    pendingFocusId.current = storyAccessBackId;
+
+    if (next.milestone) {
+      setSelection({
+        back: shown,
+        fromId: openPlace.id,
+        id: next.milestone.id,
+        kind: "milestone",
+      });
+      setMapStepId(next.milestone.id);
+    } else {
+      setSelection({
+        ...toPlaceSelection(next.place, next.entry),
+        back: shown,
+        fromId: openPlace.id,
+      });
+    }
+  };
+  /*
+   * Back to what the open one was opened from, with focus onto what opened
+   * it: its row of the Access to list, else the link under the name.
+   */
+  const wayBack = shown?.back
+    ? {
+        name:
+          shown.back.kind === "place"
+            ? splitPlaceName(shown.back.place.name).name
+            : (findMilestone(shown.back.id)?.name ?? ""),
+        onSelect: () => {
+          const from = shown.back;
+          const openPlace = getPlace(shown);
+
+          if (!from) {
+            return;
+          }
+
+          pendingFocusId.current =
+            openPlace &&
+            findAccess(from)?.inner.some(
+              ({ place }) => place.id === openPlace.id,
+            )
+              ? getStoryAccessRowId(openPlace.id)
+              : storyWhereId;
+          setSelection(from);
+
+          if (from.kind === "milestone") {
+            setMapStepId(from.id);
+          }
+        },
+      }
+    : null;
+  /*
+   * See on the map, from a step open beside the list or in a sheet: the
+   * map takes the list's place with the step's place drawn as the open one.
+   * Beside the map the step stays open. Below 1024px its sheet closes, so
+   * the map shows.
+   */
+  const seeOnMap = (picked: StorySelection) => {
+    const place = getPlace(picked);
+    const slug = place ? storyMap?.slugsByPlaceId.get(place.id)?.[0] : null;
+
+    if (!slug) {
+      return;
+    }
+
+    const stepId = picked.kind === "milestone" ? picked.id : mapStepId;
+
+    setView("map");
+    setSelection(picked);
+    setMapStepId(stepId);
+    setSeenOnMap({ at: `${getSelectionKey(picked)}/${stepId}`, slug });
+
+    if (usesDetailSheet) {
+      setIsDetailSheetOpen(false);
+    } else {
+      pendingFocusId.current = getStoryMapPlaceId(slug);
+    }
+  };
+  /* Until you open another step or place, or move on along the steps under the map. */
+  const seenSlug =
+    seenOnMap?.at === `${openKey}/${mapStepId}` ? seenOnMap.slug : null;
+  /*
+   * Where the open one is, under its name. A step inside a town (its
+   * tower, its Gym) links to the town, which opens with the way back to the
+   * step. A step the map draws has See on the map while the list stands in
+   * the map's place. What was opened from another only says where it is,
+   * as its way back is right beside it.
+   */
+  const shownAccess = findAccess(shown);
+  const within = shownAccess?.within ?? null;
+  const where =
+    !shown || !shownAccess
+      ? null
+      : shown.back
+        ? within
+          ? { label: `In ${within.place.name}` }
+          : null
+        : !isStorySelectionStep(shown)
+          ? null
+          : within
+            ? {
+                label: `In ${within.place.name}`,
+                onSelect: () => {
+                  pendingFocusId.current = storyAccessBackId;
+                  setSelection({
+                    ...toPlaceSelection(within.place, within.entry),
+                    back: shown,
+                  });
+                },
+              }
+            : view === "list"
+              ? { label: "See on the map", onSelect: () => seeOnMap(shown) }
+              : null;
+  /* The places entered through the open one, for its Access to list. */
+  const access: StoryPlaceAccess | null = shownAccess
+    ? {
+        places: shownAccess.inner.map(({ milestone, place }) => ({
+          id: place.id,
+          isMilestone: milestone !== null,
+          name: place.name,
+          pokemon: getStoryPlacePokemonByForm(
+            activeScope.placePokemon.get(place.id) ?? [],
+          ).length,
+        })),
+      }
+    : null;
   /* Back onto what opened the sheet: on the map, its step, mark or place. */
   const getSheetReturn = () => {
     if (!onMap || !storyMap || !sheetTarget) {
@@ -666,6 +888,18 @@ export const MainlinePlayProgressStory = ({
       placeId === null ? null : storyMap.slugsByPlaceId.get(placeId)?.[0];
 
     return slug ? document.getElementById(getStoryMapPlaceId(slug)) : null;
+  };
+  /* On the list, a place opened from a step goes back onto that step's row. */
+  const getListReturn = () => {
+    let root = selection;
+
+    while (root?.back) {
+      root = root.back;
+    }
+
+    const key = getSelectionKey(root);
+
+    return key ? document.getElementById(getStoryRouteRowId(key)) : null;
   };
 
   const startRecordingReward = (milestoneIds: number[]) => {
@@ -802,11 +1036,12 @@ export const MainlinePlayProgressStory = ({
           onMilestoneSelect={(milestone) => selectMilestone(milestone)}
           onPlacePoint={pointing?.map.onPlacePoint}
           onPlaceSelect={(place, entry) => {
-            openMapPlace(place, entry);
+            setSelection(toPlaceSelection(place, entry));
             setIsDetailSheetOpen(usesDetailSheet);
           }}
           opensSheet={usesDetailSheet}
-          pointedSlug={pointing?.map.pointedSlug}
+          pointedSlug={pointing?.map.pointedSlug ?? seenSlug}
+          shownSlug={seenSlug}
           scope={activeScope}
           /* Beside the list nothing is ringed until you open a step. */
           selectedMilestoneId={
@@ -853,16 +1088,7 @@ export const MainlinePlayProgressStory = ({
             )
           : undefined
       }
-      getPlaceBattleCount={(entry) =>
-        getTargetBattles({
-          battleIds: entry.battleIds,
-          key: entry.key,
-          kind: "place",
-          note: entry.note,
-          place: entry.place,
-          toward: entry.firstPass ? entry.toward : null,
-        }).length
-      }
+      getPlaceBattleCount={getPlaceBattleCount}
       onMilestoneSelect={(milestone) => {
         leaveList(`stop-${milestone.id}`);
         selectMilestone(milestone);
@@ -875,31 +1101,10 @@ export const MainlinePlayProgressStory = ({
           return next;
         });
       }}
-      onPlaceTick={(entry) => {
-        if (entry.stepId === null) {
-          return;
-        }
-
-        /* A tick of your own comes off alone; a new one takes the places before it too. */
-        placeTicks.setPassed(
-          entry.ticked
-            ? [{ name: entry.place.name, stepId: entry.stepId }]
-            : getStoryPlacesToPass(buildStoryRoute(activeScope), entry.key),
-          !entry.ticked,
-        );
-      }}
+      onPlaceTick={tickPlace}
       onPlaceSelect={(entry) => {
         leaveList(entry.key);
-        setSelection({
-          battleIds: entry.battleIds,
-          firstPass: entry.firstPass,
-          key: entry.key,
-          kind: "place",
-          note: entry.note,
-          place: entry.place,
-          towardId: entry.toward.id,
-        });
-        setIsDetailSheetOpen(usesDetailSheet);
+        openStep(entry);
       }}
       opensSheet={usesDetailSheet}
       scope={activeScope}
@@ -926,8 +1131,9 @@ export const MainlinePlayProgressStory = ({
           ? getChapterName(activeScope, panelTarget.milestone)
           : null
       }
-      access={getAccess(panelTarget)}
-      onAccessSelect={(placeId) => selectAccess(panelTarget, placeId)}
+      access={access}
+      back={wayBack}
+      onAccessSelect={selectAccess}
       layout="panel"
       onAction={openEditor}
       open
@@ -939,36 +1145,30 @@ export const MainlinePlayProgressStory = ({
       steps={
         besideMap ? (
           <StoryListWay
-            current={
-              panelTarget?.kind === "milestone"
-                ? (mapSteps.find(({ id }) => id === panelTarget.milestone.id) ??
-                  null)
-                : null
-            }
-            milestones={mapSteps}
+            after={wayAfter}
+            before={wayBefore}
             onBack={showAllSteps}
-            onOpen={(milestone, focusId) => {
-              pendingFocusId.current = focusId;
-              selectMilestone(milestone);
-            }}
           />
-        ) : mapStep ? (
-          <StoryMapWalk
-            /* From the step the panel shows, which stays on one you just recorded. */
-            current={
-              (panelTarget?.kind === "milestone"
-                ? mapSteps.find(({ id }) => id === panelTarget.milestone.id)
-                : undefined) ?? mapStep
+        ) : (
+          <StoryStepWalk
+            after={wayAfter}
+            before={
+              stepBack
+                ? {
+                    back: true,
+                    name: stepBack.name,
+                    onOpen: () => {
+                      pendingFocusId.current = storyStepBeforeId;
+                      selectMilestone(stepBack);
+                    },
+                  }
+                : wayBefore
             }
-            isOpen={panelTarget?.kind !== "place"}
-            milestones={mapSteps}
-            onOpen={(milestone, focusId) => {
-              pendingFocusId.current = focusId;
-              selectMilestone(milestone);
-            }}
           />
-        ) : null
+        )
       }
+      tick={stepTick}
+      where={where}
       target={panelTarget}
     />
   );
@@ -1010,16 +1210,26 @@ export const MainlinePlayProgressStory = ({
             ? getChapterName(activeScope, sheetTarget.milestone)
             : null
         }
-        access={getAccess(sheetTarget)}
-        onAccessSelect={(placeId) => selectAccess(sheetTarget, placeId)}
+        access={access}
+        back={wayBack}
+        onAccessSelect={selectAccess}
         layout="sheet"
         onAction={openEditor}
         onOpenChange={setIsDetailSheetOpen}
-        returnTo={onMap ? getSheetReturn : undefined}
+        returnTo={
+          onMap ? getSheetReturn : selection?.back ? getListReturn : undefined
+        }
         open={isDetailSheetOpen && usesDetailSheet}
         returnsFocus={!isEditorOpen}
         scope={activeScope}
         target={sheetTarget}
+        tick={stepTick}
+        walk={
+          stepBefore || stepAfter ? (
+            <StoryStepWalk after={wayAfter} before={wayBefore} foot />
+          ) : undefined
+        }
+        where={where}
       />
 
       <StoryMilestoneEditor
